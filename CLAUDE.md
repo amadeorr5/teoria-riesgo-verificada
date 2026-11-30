@@ -31,6 +31,7 @@ Proyecto Lean/                 (es el repo git)
 5. Nada de archivos sueltos en la raíz.
 6. **Git:** commit al terminar cada tarea del plan. `correspondencia/`, `.claude/`, `.venv/`, `.lake/` y los datos crudos pesados no se versionan. Antes de cualquier push o de crear un repo público, mostrarle a Amadeo qué se sube y pedirle el OK.
 7. **LinkedIn:** al cerrar cada hito, dejar un borrador en `linkedin/` según `linkedin/README.md`. Nunca publicarlo: lo publica Amadeo.
+8. **Canales:** al cerrar cada hito, recorrer `CANALES.md` canal por canal (GitHub propio, formal-mathfin, actlib, Mathlib, Zulip, LinkedIn, cátedra, revistas, congresos, preprints) y anotar qué se manda y qué queda pendiente. Mantener `CANALES.md` al día: fechas límite, issues y PRs abiertos, respuestas. Los mails a personas se dejan como borrador en `correspondencia/` y los manda Amadeo.
 
 ## Formato de la bitácora
 
