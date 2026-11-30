@@ -156,3 +156,23 @@ Amadeo confirmó los enunciados del punto de control.
 - **Recíprocos:** cuentas directas con `Nat.choose_succ_right_eq` y `ascPochhammer_succ_eval`.
 
 **Herramientas nuevas usadas:** `Nat.find` (el mínimo natural que cumple algo), `convert … using 1` (igualar objetivo y término salvo un nivel de diferencias), `hasSum_sum_of_ne_finset_zero` (serie con soporte finito), `field_simp` (saca denominadores), `nlinarith`, `positivity`, `push_cast`.
+
+## 2026-11-30 — Fase 3 cerrada: teorema completo
+
+**`sundt_jewell` demostrado sin `sorry`.** `#print axioms` da `[propext, Classical.choice, Quot.sound]`; `lake build` limpio. Los enunciados no cambiaron respecto del punto de control: solo se reemplazaron los `sorry`, y en dos recíprocos `:= by` pasó a `where`.
+
+- **5a** (`not_one_le_a`):
+  - en lugar del criterio del cociente se usa una cota que cubre también $a = 1$: $a + b/(k+1) > k/(k+1)$, porque $a(k+1) + b - k = (a-1)k + (a+b) > 0$;
+  - por telescopio, $p_{n+1} \ge p_0(a+b)/(n+1)$, y la armónica no es sumable (`Real.not_summable_one_div_natCast`);
+  - es más simple que el plan en papel, que separaba $a > 1$ de $a = 1$.
+- **5b** (`negBinomial_of_a_pos`):
+  - el factor es $a(r+k)/(k+1)$, así que $p_n = p_0 a^n (r)_n/n!$;
+  - la suma usa `Real.one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero`, cuyos coeficientes son `Ring.choose (r+n-1) n`;
+  - el puente con Pochhammer es `Ring.multichoose_eq` + `factorial_nsmul_multichoose_eq_ascPochhammer`.
+- **Recíprocos** de la binomial negativa y de la binomial, con cuentas directas.
+- **Tropiezos:**
+  - `ascPochhammer_succ_eval` y `ascPochhammer_pos` están en la raíz, no en `Polynomial.`;
+  - `set C := …` no sobrevive a `rw [hC]`, así que el paso se cerró con `nlinarith`.
+- **Subproductos aportables:**
+  - `hasSum_negBinomial_series`: serie binomial real en forma de Pochhammer;
+  - `negBinomial` con $r$ real y su `IsAB0`, que sirven de base para la Etapa 2 (PR a Mathlib).

@@ -99,9 +99,9 @@ Ninguna otra combinación de $(a,b)$ da una distribución válida.
 - [x] Lema 2: $a + b < 0$ es imposible.
 - [x] Lema 3: $a + b = 0$ da la degenerada.
 - [x] Lema 4: $a = 0$ da Poisson, con $p_0 = e^{-b}$.
-- [ ] Lema 5: $a \ge 1$ no es sumable (**ojo, $a = 1$ no sale por el criterio del cociente**); $0 < a < 1$ da binomial negativa.
+- [x] Lema 5: $a \ge 1$ no es sumable (**ojo, $a = 1$ no sale por el criterio del cociente**); $0 < a < 1$ da binomial negativa.
 - [x] Lema 6: $a < 0$ fuerza $b = -a(m+1)$ y da binomial.
-- [ ] Teorema final ensamblado y `#print axioms` limpio.
+- [x] Teorema final ensamblado y `#print axioms` limpio.
 - [x] Ilustración con datos: freMTPL2freq (CASdatasets), ficha de procedencia, limpieza con `DECISIONES.md`, y gráfico diagnóstico $n\,\hat p_n / \hat p_{n-1} = a n + b$ (**la pendiente estima $a$ y la ordenada al origen estima $b$**).
 - [ ] Nota técnica corta en LaTeX (inglés) en `proyectos/01-sundt-jewell/nota/`.
 
@@ -216,7 +216,7 @@ Alternativa: cotas de VaR con dependencia desconocida (puente con transporte óp
 
 | Etapa | Entregable | Estado | Link |
 |---|---|---|---|
-| 1 | Nota Sundt–Jewell / PR actlib | en curso | |
+| 1 | Nota Sundt–Jewell / PR actlib | teorema demostrado (30/11); nota en curso | https://github.com/amadeorr5/teoria-riesgo-verificada |
 | 2 | PR binomial negativa a Mathlib | pendiente | |
 | 3 | Panjer verificada | pendiente | |
 | 4 | PR Poisson compuesta a Mathlib | pendiente | |

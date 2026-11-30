@@ -8,7 +8,7 @@ La ruta completa está en [`PLAN.md`](PLAN.md).
 
 | Etapa | Resultado | Archivo | Estado |
 |---|---|---|---|
-| 1 | Teorema de Sundt y Jewell: clase (a, b, 0) | [`RiesgoVerificado/SundtJewell.lean`](RiesgoVerificado/SundtJewell.lean) | En curso: lemas 0–4 y 6 demostrados; quedan 5a, 5b y dos recíprocos |
+| 1 | Teorema de Sundt y Jewell: clase (a, b, 0) | [`RiesgoVerificado/SundtJewell.lean`](RiesgoVerificado/SundtJewell.lean) | **Demostrado completo** (sin `sorry`; axiomas: `propext`, `Classical.choice`, `Quot.sound`) |
 | 2 | Binomial negativa (para Mathlib) | — | Pendiente |
 | 3 | Recursión de Panjer | — | Pendiente |
 
@@ -16,17 +16,15 @@ La ruta completa está en [`PLAN.md`](PLAN.md).
 
 Si $(p_n)_{n\ge0}$ es una distribución de probabilidad en $\mathbb N$ con $p_{n} = (a + b/n)\,p_{n-1}$ para $n \ge 1$, entonces es la degenerada en 0, una Poisson, una binomial negativa o una binomial, con parámetros determinados por $(a,b)$.
 
-Demostrado sin `sorry`; `#print axioms` da solo `propext`, `Classical.choice` y `Quot.sound`:
+**Demostrado completo, sin `sorry`.** `#print axioms sundt_jewell` da solo `propext`, `Classical.choice` y `Quot.sound`. Incluye:
 
 - fórmula cerrada $p_n = p_0 \prod_{k<n}(a + b/(k+1))$ y $p_0 > 0$;
-- $a + b < 0$ es imposible;
-- $a + b = 0$ da la degenerada;
+- $a + b < 0$ es imposible; $a + b = 0$ da la degenerada;
 - $a = 0$ da Poisson($b$);
+- $a \ge 1$ es imposible, incluido el caso límite $a = 1$, donde el criterio del cociente no decide: se compara con la serie armónica;
+- $0 < a < 1$ da binomial negativa con $r = (a+b)/a$, vía la serie binomial real de Mathlib;
 - $a < 0$ fuerza $b = -a(m+1)$ con $m \ge 1$ y da binomial($m$, $-a/(1-a)$);
-- los cuatro casos de parámetros son excluyentes;
-- la degenerada y la Poisson están en la clase.
-
-Falta: $a \ge 1$ imposible (lema 5a), $0 < a < 1$ da binomial negativa (5b), y los recíprocos de la binomial negativa y de la binomial.
+- recíproco: las cuatro familias están en la clase, y los casos son excluyentes.
 
 **Ilustración con datos** ([`proyectos/01-sundt-jewell/datos`](proyectos/01-sundt-jewell/datos)):
 - datos: 170.179 pólizas de auto de un año de `freMTPL2freq` (CASdatasets);

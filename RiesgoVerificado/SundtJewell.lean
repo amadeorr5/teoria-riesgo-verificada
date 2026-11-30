@@ -141,16 +141,108 @@ theorem poisson_of_a_eq_zero (h : IsAB0 a b p) (ha : a = 0) (hab : 0 < a + b) :
   rw [hp n, h0, poisson]
   ring
 
+/-- Auxiliar: el coeficiente de la binomial negativa en forma de Pochhammer coincide con el binomial
+generalizado `C(r + n - 1, n)` de Mathlib. -/
+theorem ascPochhammer_div_factorial_eq_choose (r : ℝ) (n : ℕ) :
+    (ascPochhammer ℝ n).eval r / n.factorial = Ring.choose (r + n - 1) n := by
+  rw [← Ring.multichoose_eq, div_eq_iff (by positivity), mul_comm, ← nsmul_eq_mul,
+    Ring.factorial_nsmul_multichoose_eq_ascPochhammer, Polynomial.ascPochhammer_smeval_eq_eval]
+
+/-- Auxiliar: **serie binomial con exponente real**,
+`∑ₙ (r)ₙ/n! xⁿ = (1 - x)^{-r}` para `|x| < 1` (vía `Real.one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero`). -/
+theorem hasSum_negBinomial_series (r x : ℝ) (hx : |x| < 1) :
+    HasSum (fun n : ℕ => (ascPochhammer ℝ n).eval r / n.factorial * x ^ n) (1 / (1 - x) ^ r) := by
+  have hball : x ∈ Metric.eball (0 : ℝ) 1 := by
+    rw [Metric.mem_eball, edist_zero_right, eNorm_eq_ofReal_abs, ENNReal.ofReal_lt_one]
+    exact hx
+  have := (Real.one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero r).hasSum hball
+  simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add] at this
+  simpa only [ascPochhammer_div_factorial_eq_choose] using this
+
+/-- Auxiliar: `∏_{k<n} (r + k)/(k + 1) = (r)ₙ / n!`. -/
+theorem prod_add_div_eq_ascPochhammer (r : ℝ) (n : ℕ) :
+    ∏ k ∈ range n, ((r + k) / ((k : ℝ) + 1)) = (ascPochhammer ℝ n).eval r / n.factorial := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [prod_range_succ, ih, ascPochhammer_succ_eval, Nat.factorial_succ]
+    push_cast
+    field_simp
+
 /-- **Lema 5a.** Si `a ≥ 1` y `a + b > 0`, no hay distribución: la serie no es sumable.
 Ojo: con `a = 1` el criterio del cociente no decide. -/
 theorem not_one_le_a (h : IsAB0 a b p) (ha : 1 ≤ a) (hab : 0 < a + b) : False := by
-  sorry
+  -- Cada factor cumple `a + b/(k+1) > k/(k+1)`, porque `a(k+1) + b - k = (a - 1) k + (a + b) > 0`.
+  have hfac : ∀ k : ℕ, (k : ℝ) / ((k : ℝ) + 1) < a + b / ((k : ℝ) + 1) := by
+    intro k
+    have hk : (0 : ℝ) < (k : ℝ) + 1 := by positivity
+    rw [div_lt_iff₀ hk, add_mul, div_mul_cancel₀ _ hk.ne']
+    nlinarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+  -- Por telescopio, `∏_{k<n} (a + b/(k+2)) ≥ ∏_{k<n} (k+1)/(k+2) = 1/(n+1)`.
+  have hprod : ∀ n : ℕ, 1 / ((n : ℝ) + 1) ≤ ∏ k ∈ range n, (a + b / (((k + 1 : ℕ) : ℝ) + 1)) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [prod_range_succ]
+      have h1 := hfac (n + 1)
+      have hpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
+      calc 1 / (((n + 1 : ℕ) : ℝ) + 1)
+          = 1 / ((n : ℝ) + 1) * (((n + 1 : ℕ) : ℝ) / (((n + 1 : ℕ) : ℝ) + 1)) := by
+            push_cast; field_simp
+        _ ≤ (∏ k ∈ range n, (a + b / (((k + 1 : ℕ) : ℝ) + 1))) *
+              (a + b / (((n + 1 : ℕ) : ℝ) + 1)) := by
+            apply mul_le_mul ih h1.le (by positivity) (hpos.le.trans ih)
+  -- Entonces `p (n+1) ≥ C/(n+1)` con `C = p 0 (a + b) > 0`, y la armónica no es sumable.
+  set C := p 0 * (a + b) with hC
+  have hCpos : 0 < C := mul_pos (p_zero_pos h) hab
+  have hlow : ∀ n : ℕ, C * (1 / ((n : ℝ) + 1)) ≤ p (n + 1) := by
+    intro n
+    rw [closed_form h (n + 1), prod_range_succ']
+    have h0 : a + b / (((0 : ℕ) : ℝ) + 1) = a + b := by simp
+    rw [h0]
+    have key := mul_le_mul_of_nonneg_left (hprod n) hCpos.le
+    rw [hC] at key ⊢
+    nlinarith [key]
+  have hsum : Summable (fun n : ℕ => p (n + 1)) := (summable_nat_add_iff 1).mpr h.hasSum.summable
+  have hharm : Summable (fun n : ℕ => C * (1 / ((n : ℝ) + 1))) :=
+    Summable.of_nonneg_of_le (fun n => by positivity) hlow hsum
+  have hharm' : Summable (fun n : ℕ => 1 / ((n : ℝ) + 1)) := by
+    simpa [← mul_assoc, inv_mul_cancel₀ hCpos.ne'] using hharm.mul_left C⁻¹
+  apply Real.not_summable_one_div_natCast
+  rw [← summable_nat_add_iff 1]
+  simpa using hharm'
 
 /-- **Lema 5b.** Si `0 < a < 1` y `a + b > 0`, la distribución es binomial negativa con
 `r = (a + b) / a` (es decir `r = 1 + b / a`). -/
 theorem negBinomial_of_a_pos (h : IsAB0 a b p) (ha₀ : 0 < a) (ha₁ : a < 1) (hab : 0 < a + b) :
     ∀ n, p n = negBinomial ((a + b) / a) a n := by
-  sorry
+  set r := (a + b) / a with hr
+  have hrpos : 0 < r := div_pos hab ha₀
+  -- Cada factor es `a (r + k)/(k + 1)`, porque `b = a (r - 1)`.
+  have hb : b = a * (r - 1) := by rw [hr]; field_simp; ring
+  have hfac : ∀ k : ℕ, a + b / ((k : ℝ) + 1) = a * ((r + k) / ((k : ℝ) + 1)) := by
+    intro k; rw [hb]; field_simp; ring
+  have hp : ∀ n, p n = p 0 * ((ascPochhammer ℝ n).eval r / n.factorial * a ^ n) := by
+    intro n
+    rw [closed_form h n]
+    simp_rw [hfac]
+    rw [prod_mul_distrib, prod_const, card_range, prod_add_div_eq_ascPochhammer]
+    ring
+  -- La suma es `p 0 (1 - a)^{-r}` por la serie binomial; como vale 1, `p 0 = (1 - a)^r`.
+  have h1a : 0 < 1 - a := by linarith
+  have hser := hasSum_negBinomial_series r a (by rw [abs_lt]; constructor <;> linarith)
+  have hs : HasSum p (p 0 * (1 / (1 - a) ^ r)) := by
+    convert hser.mul_left (p 0) using 1
+    exact funext hp
+  have hp0 : p 0 = (1 - a) ^ r := by
+    have h1 : p 0 * (1 / (1 - a) ^ r) = 1 := hs.unique h.hasSum
+    have hpow : 0 < (1 - a) ^ r := Real.rpow_pos_of_pos h1a r
+    field_simp at h1
+    linarith
+  intro n
+  rw [hp n, hp0, negBinomial]
+  ring
 
 /-- Auxiliar: `∏_{j<n} (m - j)/(j + 1) = C(m, n)`, también cuando `n > m` (ambos lados valen 0). -/
 theorem prod_sub_div_eq_choose (m n : ℕ) :
@@ -313,12 +405,68 @@ theorem isAB0_poisson {lam : ℝ} (hlam : 0 < lam) : IsAB0 0 lam (poisson lam) w
     ring
 
 theorem isAB0_negBinomial {r a : ℝ} (hr : 0 < r) (ha₀ : 0 < a) (ha₁ : a < 1) :
-    IsAB0 a ((r - 1) * a) (negBinomial r a) := by
-  sorry
+    IsAB0 a ((r - 1) * a) (negBinomial r a) where
+  nonneg n := by
+    have h1 := ascPochhammer_pos n r hr
+    have h1a : 0 < 1 - a := by linarith
+    have h2 := Real.rpow_pos_of_pos h1a r
+    unfold negBinomial
+    positivity
+  hasSum := by
+    have h1a : 0 < 1 - a := by linarith
+    have hser := hasSum_negBinomial_series r a (by rw [abs_lt]; constructor <;> linarith)
+    convert hser.mul_left ((1 - a) ^ r) using 1
+    · funext n; unfold negBinomial; ring
+    · have := Real.rpow_pos_of_pos h1a r
+      field_simp
+  recur n := by
+    unfold negBinomial
+    rw [ascPochhammer_succ_eval, Nat.factorial_succ]
+    push_cast
+    field_simp
+    ring
 
 theorem isAB0_binomial {m : ℕ} {q : ℝ} (hq₀ : 0 < q) (hq₁ : q < 1) :
-    IsAB0 (-q / (1 - q)) ((m + 1) * q / (1 - q)) (binomial m q) := by
-  sorry
+    IsAB0 (-q / (1 - q)) ((m + 1) * q / (1 - q)) (binomial m q) where
+  nonneg n := by
+    have : 0 < 1 - q := by linarith
+    unfold binomial; positivity
+  hasSum := by
+    have hfin : ∀ n ∉ range (m + 1), binomial m q n = 0 := by
+      intro n hn
+      rw [mem_range, not_lt] at hn
+      simp [binomial, Nat.choose_eq_zero_of_lt (show m < n by omega)]
+    convert hasSum_sum_of_ne_finset_zero hfin using 1
+    · have := add_pow q (1 - q) m
+      rw [show q + (1 - q) = 1 by ring, one_pow] at this
+      rw [this]
+      refine sum_congr rfl fun n _ => ?_
+      unfold binomial; ring
+    · infer_instance
+  recur n := by
+    have h1q : (1 : ℝ) - q ≠ 0 := by linarith
+    have hn1 : ((n : ℝ) + 1) ≠ 0 := by positivity
+    -- el factor de la recursión es `q/(1-q) · (m - n)/(n + 1)`
+    have hfac : -q / (1 - q) + (m + 1) * q / (1 - q) / ((n : ℝ) + 1)
+        = q / (1 - q) * (((m : ℝ) - n) / ((n : ℝ) + 1)) := by
+      field_simp; ring
+    rw [hfac]
+    unfold binomial
+    rcases lt_trichotomy n m with hnm | hnm | hnm
+    · -- `n < m`: `C(m, n+1) (n+1) = C(m, n) (m - n)` y `(1-q)^(m-n) = (1-q)^(m-n-1) (1-q)`
+      have hc : ((m.choose (n + 1) : ℕ) : ℝ) * ((n : ℝ) + 1) = (m.choose n : ℝ) * ((m : ℝ) - n) := by
+        have := congrArg (fun x : ℕ => (x : ℝ)) (Nat.choose_succ_right_eq m n)
+        push_cast [Nat.cast_sub hnm.le] at this
+        linarith
+      have hexp : m - n = (m - (n + 1)) + 1 := by omega
+      rw [hexp, pow_succ]
+      have hc' : ((m.choose (n + 1) : ℕ) : ℝ) = (m.choose n : ℝ) * ((m : ℝ) - n) / ((n : ℝ) + 1) := by
+        rw [eq_div_iff hn1]; exact hc
+      rw [hc']
+      field_simp
+      ring
+    · subst hnm; simp
+    · simp [Nat.choose_eq_zero_of_lt hnm, Nat.choose_eq_zero_of_lt (Nat.lt_succ_of_lt hnm)]
 
 /-! ### Pruebas de cordura -/
 
