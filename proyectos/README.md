@@ -4,7 +4,8 @@ Una carpeta por proyecto, numerada en orden de inicio. Para arrancar uno nuevo, 
 
 | # | Carpeta | Qué es | Estado |
 |---|---|---|---|
-| 01 | `01-sundt-jewell` | Las únicas distribuciones de la clase (a, b, 0) son la Poisson, la binomial y la binomial negativa | Compila con `sorry` (punto de control) |
+| 01 | `01-sundt-jewell` | Las únicas distribuciones de la clase (a, b, 0) son la Poisson, la binomial y la binomial negativa | Completo (sin `sorry`); nota enviada al EAJ (EUAJ-S-26-00253) |
+| 02 | `02-orden-convexo-minimo` | ¿Existe un mínimo en orden convexo para sumas de conteos de Panjer con dependencia libre? (problema abierto, Wang 2015 OP11) | Chequeo de novedad + experimento 01 |
 | 02 | `02-recursion-panjer` (a crear) | Recursión de Panjer para la distribución del agregado | Planeado |
 | 03 | `03-stop-loss-ruina` (a crear) | Prima stop-loss y probabilidad de ruina a partir de Panjer | Planeado |
 

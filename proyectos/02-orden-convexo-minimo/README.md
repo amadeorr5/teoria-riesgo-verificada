@@ -1,0 +1,15 @@
+# 02 — Orden convexo mínimo con marginales de conteo
+
+**Estado:** Fase 1 hecha (chequeo de novedad + experimento exploratorio).
+**Inicio:** 2026-11-30
+
+## Enunciado
+Dadas marginales de conteo $F_1,\dots,F_n$ de la familia de Panjer (binomial, Poisson, binomial negativa), ¿cuándo existe una dependencia cuya suma $S_0$ sea mínima en orden convexo entre todas las sumas posibles? Es el problema abierto OP11 de Wang (2015), MF-OP-018 en formal-mathfin, restringido a conteos.
+
+## Novedad / estado del arte
+Ver `BITACORA.md`. Problema general abierto. El caso de conteos de Panjer no aparece tratado.
+
+## Plan
+1. LP exacto (racional) y barrido de parámetros.
+2. Contraejemplo certificado en Lean, o teorema para una familia (binomial).
+3. Nota: *Letter* en EAJ, o artículo en IME / Dependence Modeling.
