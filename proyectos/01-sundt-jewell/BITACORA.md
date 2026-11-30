@@ -1,0 +1,121 @@
+# Bitácora de investigación — 01 Sundt–Jewell
+
+Registro técnico del proyecto: fuentes, veredictos, intentos fallidos. La bitácora diaria general está en `/bitacora/`.
+
+---
+
+## 2026-11-30 — Fase 1: estado del arte (`investigacion-frontera`)
+
+### Enunciado preciso (propuesto)
+
+Sea $(p_n)_{n\ge 0}$ con $p_n \ge 0$, $\sum_n p_n = 1$ y $p_n = (a + b/n)\,p_{n-1}$ para todo $n \ge 1$, con $a, b \in \mathbb{R}$. Entonces vale exactamente uno de estos casos:
+
+| Caso | Parámetros | Ley |
+|---|---|---|
+| D | $a + b = 0$ | degenerada en 0 |
+| P | $a = 0,\ b > 0$ | Poisson($\lambda = b$) |
+| NB | $0 < a < 1,\ a + b > 0$ | binomial negativa, $r = (a+b)/a$, $p_0 = (1-a)^r$ |
+| B | $a < 0,\ b = -a(m+1)$, $m \ge 1$ | binomial($m$, $q = -a/(1-a)$) |
+
+Además, ningún otro par $(a, b)$ admite una distribución.
+
+**Correcciones al enunciado original:**
+1. *"Exactamente una"* falla si $m$ puede ser 0: con $m = 0$ queda $b = -a$, o sea $a + b = 0$, y la binomial(0) es la degenerada. Hay que pedir $m \ge 1$ en B o dejar de afirmar exclusividad. En Lean conviene una disyunción de los cuatro casos y probar la exclusividad aparte, si hace falta.
+2. **Paso 5 del plan con $a = 1$:** el cociente tiende a 1 y el criterio del cociente no decide. Con $a = 1$ y $b > -1$, $p_n \asymp n^{b}$ y la serie diverge. Hace falta otro argumento: comparación con $\prod (1 + b/k)$ de tipo Raabe o Gamma. Un camino más simple: para $a \ge 1$ y $a + b > 0$ todos los factores son positivos y $p_n \ge p_0 \prod_{k\le n}(1 + b/k)$. Hay que acotar ese producto por debajo con $c\,n^{b}$ cuando $b > -1$. Es la trampa principal de la formalización.
+3. **Diagnóstico gráfico:** $n\,p_n/p_{n-1} = a n + b$. La **pendiente estima $a$ y la ordenada al origen estima $b$**, no al revés.
+
+**Sinónimos para buscar:** clase (a,b,0), clase de Panjer, familia de Katz (Katz 1965), Poisson-type family, Panjer class of order 0, Sundt–Jewell class, recursión de Panjer.
+
+### Barrido de formalizaciones (30/11/2026)
+
+| Fuente | Qué revisé | Resultado | Nivel |
+|---|---|---|---|
+| **Mathlib** (commit `e5c22707`, 30/11/2026, Lean v4.37.0-rc1) | `Probability/Distributions/*`, `RingTheory/Binomial`, `Analysis/Analytic/Binomial`, `SpecificLimits` | Hay Poisson (`poissonMeasure`), binomial (`PMF.binomial`, `binomial` como medida), geométrica, `Ring.choose` (binomial generalizado, con instancia `BinomialRing` para módulos sobre ℚ≥0, así que sirve en ℝ), serie binomial real `one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero`, `hasSum_choose_mul_geometric_of_norm_lt_one` y el criterio del cociente (`summable_of_ratio_test_tendsto_lt_one`, `not_summable_of_ratio_test_tendsto_gt_one`). **No hay binomial negativa, ni clase (a,b,0), ni Panjer.** | A (lo que existe) |
+| **actlib** (`bjoernkjoshanssen/actlib`, commit `39a01c53`, 25/11/2026, Lean v4.33.0) | Árbol completo, grep, PRs (2) e issues | Cubre Cramér–Lundberg, Tweedie, Laplace, GEV, GPD, interés y Redington. **Nada de Panjer ni (a,b,0).** Acepta PRs; el #2 (Pareto) sigue abierto. | A |
+| **formal-mathfin** (`formal-applied-math/formal-mathfin`, commit `f8477b53`, 28/11/2026, 872 archivos, Lean v4.35.0) | grep completo | Tiene la mezcla Poisson–Gamma, que da la PGF de la binomial negativa (`integral_integral_pow_poissonMeasure_gammaMeasure_eq_negBinomial`), la recursión stop-loss en retícula (`StopLossGap.lean`), Cramér–Lundberg, Lundberg, Bühlmann, chain ladder, y **cotas de VaR con dependencia desconocida** (`DependenceUncertainty.lean`, `CompleteMixability.lean`, `WorstCaseRisk.lean`). **No tiene la caracterización (a,b,0) ni la recursión de Panjer.** | A |
+| **GitHub, búsqueda de código Lean** "Panjer", "Sundt" | `gh search code` | Solo menciones a Klugman–Panjer–Willmot en referencias de formal-mathfin y de su espejo LeanPool. | — |
+| **Rocq: coq-actuary** (`Yosuke-Ito-345/Actuary`) | `theories/` | Interés, tablas de vida, primas y reservas. Nada de distribuciones de conteo. | A |
+| **Isabelle: HOL-Probability** (`Probability_Mass_Function.thy`, espejo en GitHub) | definiciones | `poisson_pmf`, `binomial_pmf`, `geometric_pmf`, `neg_binomial_pmf` (solo $r \in \mathbb{N}$). Sin (a,b,0). | A |
+| **Isabelle: AFP** `Actuarial_Mathematics` (Ito) | resumen | Interés, modelo de supervivencia y tabla de vida. Nada de conteo. La búsqueda de "Panjer" o "Sundt" en el índice de temas da 0. | A |
+| **Zulip de Lean** | búsqueda web | Hilo de 2024, "negative binomial distribution" en "Is there code for X?": sin formalización terminada. No hay nada de Panjer. | — |
+
+### Literatura matemática
+
+- Sundt & Jewell (1981): caracterización de orden 0. Nivel B. Visto solo por citas secundarias. *[VERIFICAR datos bibliográficos exactos: ASTIN Bulletin 12(1)?]*
+- Katz (1965), "Unified treatment of a broad class of discrete probability distributions", en *Classical and Contagious Discrete Distributions*, Pergamon, pp. 175–182. Es la misma familia en estadística, anterior a Sundt–Jewell. Nivel B. Citado vía Wikipedia y Pestana–Velosa (REVSTAT).
+- Willmot (1988): clase (a,b,1). Hess, Liewald & Schmidt (2002, ASTIN Bulletin 32(2)): orden k general. Nivel B, por citas.
+- Sundt (1992): clase generalizada $R_k$. Panjer & Wang: aspectos computacionales. Nivel B.
+- Tzaninis & Bozikas (2024), arXiv:2406.17726: Panjer mixto y reparametrización de Panjer(a,b;k). Nivel C.
+- Gathy & Lefèvre: familia de Katz lagrangiana. Nivel B. *[VERIFICAR año]*
+
+### Veredicto de novedad
+
+- **Matemática: RESUELTO.** Katz (1965) en estadística; Sundt & Jewell (1981) en actuarial; órdenes 1 y k por Willmot (1988) y Hess et al. (2002).
+- **Formalización: no encontrada en Lean, Rocq ni Isabelle** al 30/11/2026, tras revisar Mathlib, actlib, formal-mathfin, la búsqueda de código de GitHub, coq-actuary, HOL-Probability y el AFP. Formalizarla es un aporte legítimo y nuevo. Mathlib tampoco tiene la binomial negativa con $r$ real, que sería un subproducto aportable.
+
+### Puentes
+
+| Estructura | Área | Herramienta | ¿Se usó en formalización? |
+|---|---|---|---|
+| Cociente de términos racional de grado 1 en $n$ | Series hipergeométricas (combinatoria analítica) | $P(s) = {}_1F_0$: la PGF cumple $(1 - a s)P'(s) = (a+b)P(s)$, así que $P(s) = (1 - a s)^{-(a+b)/a}$. Mathlib tiene `ordinaryHypergeometricSeries` y `binomialSeries_eq_ordinaryHypergeometricSeries`. | No. Es una prueba alternativa vía PGF y EDO. |
+| Recursión lineal de primer orden | Ecuaciones en diferencias | Fórmula cerrada por producto, inducción | Sí (plan en papel, paso 1) |
+| Sumabilidad con cociente → 1 | Análisis (Raabe, Gauss) | Comparación con $n^{b}$ vía Gamma o producto | No. Es el punto difícil del caso $a = 1$. |
+| Familia de Katz | Estadística | Misma clase, otro nombre | — |
+
+### Candidatos de aporte (de más factible a más ambicioso)
+
+1. **Formalizar Sundt–Jewell (a,b,0)** en Lean 4 + Mathlib. Primer paso: el archivo con `sorry` (Fase 3).
+2. **Definir la binomial negativa con $r > 0$ real** como `PMF ℕ`, con su suma por la serie binomial. Sirve como PR a Mathlib o actlib.
+3. **Recursión de Panjer** para el agregado compuesto. Encadena con `StopLossGap` de formal-mathfin.
+4. **Clase (a,b,1)** (Willmot 1988): incluye la ETNB con $r \in (-1, 0)$ y la logarítmica. No está formalizada.
+5. **Orden k** (Hess et al. 2002).
+
+### Qué no pude verificar
+
+- Los PDF originales de Sundt & Jewell (1981) y de Willmot (1988): solo vi citas.
+- El AFP completo: revisé el índice y la entrada actuarial, no las más de 900 entradas.
+- Si hay trabajo en curso en el Zulip de 2026 que no esté indexado.
+
+### Aviso para el plan de mediano plazo
+
+formal-mathfin ya formalizó **cotas duales de VaR con dependencia desconocida** (Embrechts–Puccetti, Puccetti–Rüschendorf) y **mezclabilidad completa**. Antes de encarar ese tema hay que leer lo que tienen y buscar el hueco, no empezar de cero.
+
+### Intentos fallidos
+
+- (ninguno todavía)
+
+---
+
+## 2026-11-30 — Fase 2: ilustración con datos (`extraccion-de-datos` → `limpieza-de-datos` → `diseno-de-modelo`)
+
+- **Dataset:** freMTPL2freq, CASdatasets 1.2-1, blob `d4c70038`, 677.991 pólizas. Ficha en `datos/data/raw/freMTPL2freq.FUENTE.md`.
+- **Limpieza** (`datos/data/clean/DECISIONES.md`):
+  - muestra principal: pólizas con exposición en [0,99; 1,01] años, 170.179 pólizas;
+  - 1 póliza con 5 siniestros marcada como sospechosa;
+  - tabla de frecuencias: $N = (161245, 8522, 400, 11, 0, 1)$.
+- **Especificación:** `datos/ESPECIFICACION.md`. Los criterios se fijaron antes de ajustar.
+- **Resultado, muestra principal:**
+  - **Diagnóstico** $k\hat p_k/\hat p_{k-1}$ en $k = 1, 2, 3$: 0,0529, 0,0939 y 0,0825. Por mínimos cuadrados ponderados, $\hat a = 0{,}038$ (IC 95 % bootstrap 0,028 a 0,046) y $\hat b = 0{,}015$ (0,007 a 0,025).
+  - **Binomial negativa por máxima verosimilitud:** $a = 0{,}038$, $b = 0{,}015$, $r = 1{,}38$, $\beta = 0{,}040$. IC bootstrap de $a$: 0,030 a 0,047.
+  - **Poisson contra binomial negativa:** LR = 107,4, p ≈ 2e-25 con $\bar\chi^2$. Pearson: Poisson $\chi^2 = 125{,}7$ (p ≈ 5e-28); binomial negativa $\chi^2 = 2{,}06$ con 1 gl (p = 0,15).
+  - **Binomial:** la máxima verosimilitud empuja $m$ al borde de la búsqueda (399) con $q \to 0$, o sea al límite Poisson. No hay evidencia de $a < 0$.
+  - **Conclusión:** el dato sugiere **binomial negativa**, con $a$ claramente en $(0, 1)$, cerca de 0: sobredispersión moderada, varianza/media ≈ $1 + \beta$ ≈ 1,04. **Es una ley marginal de cartera**: la sobredispersión es compatible con heterogeneidad Poisson–Gamma entre pólizas.
+- **Sensibilidad:**
+  - Sin la póliza sospechosa, o con exposición exactamente 1: $a$ entre 0,036 y 0,038. Misma conclusión.
+  - **Con todas las pólizas (exposición mezclada):** $a = 0{,}077$ y $b = -0{,}041$, es decir $r = 0{,}47$. La sobredispersión se duplica. Es justo el sesgo que R1 evita: el resultado cambia, y por eso la regla importa.
+- **Parametrización:** quedó verificado que la **pendiente es $a$ y la ordenada es $b$**. El enunciado original del pedido decía lo contrario.
+- **Figura:** `datos/figuras/diagnostico_ab0.pdf`. El punto $k = 3$ cae bajo la recta, pero su IC (0,03 a 0,13) la contiene.
+
+## 2026-11-30 — Fase 3: esqueleto Lean (`lean-formalizacion`)
+
+- **Entorno:**
+  - elan 4.5.0;
+  - Lean `v4.36.0`;
+  - Mathlib `v4.36.0`, commit `fc4f59e5`;
+  - caché de 9117 archivos.
+  - `import Mathlib` completo tarda unos 2,5 min por compilación; conviene acotar los imports más adelante.
+- `RiesgoVerificado/SundtJewell.lean`: **compila con 14 `sorry`, sin errores.**
+- **Tropiezos:**
+  - Un campo `rec` dentro de la `structure` choca con el recursor automático `IsAB0.rec`; se renombró a `recur`.
+  - `λ'` no es un identificador válido; se usa `lam`.
+- **Detenido en el punto de control:** falta la confirmación de enunciados por parte de Amadeo.

@@ -1,0 +1,23 @@
+# Privado
+correspondencia/
+.claude/
+# Entornos y build
+.venv/
+.lake/
+__pycache__/
+# Datos crudos pesados: se reconstruyen con los scripts de extracción (ver *.FUENTE.md)
+**/data/raw/*.rda
+**/data/raw/*.csv.gz
+# LaTeX auxiliares
+*.aux
+*.log
+*.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.bbl
+*.blg
+**/data/clean/polizas.csv.gz
+
+# Bitácora diaria: privada
+bitacora/

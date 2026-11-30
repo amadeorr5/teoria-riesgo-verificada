@@ -1,0 +1,51 @@
+# Proyecto Lean
+
+Formalización de matemática actuarial en Lean 4 + Mathlib, con la idea de llegar a resultados nuevos y contribuir a la investigación. Las habilidades del flujo de investigación están en `.claude/skills/` (`investigacion-frontera` → `lean-formalizacion` → `redaccion-de-papers`, más las de datos y estadística).
+
+**Ruta de trabajo: `PLAN.md`.** Leerlo al empezar cada sesión, junto con la bitácora del último día y la `BITACORA.md` del proyecto en curso.
+
+## Estructura
+
+```
+Proyecto Lean/                 (es el repo git)
+├── CLAUDE.md                  este archivo: reglas del proyecto
+├── PLAN.md                    ruta por etapas (sujeta a cambios)
+├── RiesgoVerificado/          biblioteca Lean: un archivo por etapa
+├── bitacora/                  un archivo por día: AAAA-MM-DD.md
+│   └── README.md              índice de días con una línea cada uno
+├── proyectos/                 una carpeta por proyecto o demostración
+│   ├── README.md              índice y estado de cada proyecto
+│   ├── _plantilla/            copiar para arrancar uno nuevo
+│   └── NN-nombre-corto/       BITACORA.md de investigación, datos/, nota/
+├── linkedin/                  borradores de posts (Amadeo publica)
+└── correspondencia/           mails enviados y adjuntos — PRIVADO, fuera de git
+    └── AAAA-MM-DD_persona/
+```
+
+## Reglas
+
+1. **Bitácora diaria, siempre.** Al terminar cualquier trabajo del día, agregar o actualizar `bitacora/AAAA-MM-DD.md` (formato abajo) y su línea en `bitacora/README.md`. Si el día ya tiene archivo, se suma una sección; no se reescribe lo anterior. Fechas absolutas, nunca "ayer" u "hoy".
+2. **Una carpeta por proyecto o demostración** en `proyectos/`, numerada en orden de inicio (`01-`, `02-`…), nombre corto en minúsculas con guiones. Se crea copiando `_plantilla/` y se registra en `proyectos/README.md`.
+3. Cada proyecto tiene su `README.md` con enunciado, estado, fuentes y decisiones. El código Lean vive dentro de la carpeta del proyecto.
+4. Lo que se manda a otras personas va a `correspondencia/` con el texto del mail y los adjuntos tal como salieron.
+5. Nada de archivos sueltos en la raíz.
+6. **Git:** commit al terminar cada tarea del plan. `correspondencia/`, `.claude/`, `.venv/`, `.lake/` y los datos crudos pesados no se versionan. Antes de cualquier push o de crear un repo público, mostrarle a Amadeo qué se sube y pedirle el OK.
+7. **LinkedIn:** al cerrar cada hito, dejar un borrador en `linkedin/` según `linkedin/README.md`. Nunca publicarlo: lo publica Amadeo.
+
+## Formato de la bitácora
+
+```markdown
+# AAAA-MM-DD
+
+## Qué hicimos
+- ...
+
+## Decisiones
+- ...
+
+## Pendientes
+- [ ] ...
+
+## Archivos tocados
+- `ruta` — qué cambió
+```

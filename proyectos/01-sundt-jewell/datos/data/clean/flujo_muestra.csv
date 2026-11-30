@@ -1,0 +1,4 @@
+paso,filas,nota
+crudo,677991,
+|Exposure-1| <= 0.01 (R1),170179,"salen 507812 pólizas de exposición parcial o > 1,01"
+"sin ClaimNb >= 5 (R2, sensibilidad)",170178,sale 1 póliza
