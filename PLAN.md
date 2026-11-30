@@ -201,7 +201,7 @@ formal-mathfin reduce el problema a la caminata embebida; actlib tiene la ecuaci
 
 ## Etapa 9: Problema abierto (exploración)
 
-**Dividendos de De Finetti en modelos de renovación.** Un preprint de noviembre de 2026 (arXiv 2611.00827 *[VERIFICAR: no lo abrí]*) deja abierto si una barrera que se ajusta al tiempo transcurrido desde el último siniestro puede ser óptima.
+**Corrección (30/11):** arXiv 2611.00827 (Miao) **no** deja abierta la optimalidad de barreras dependientes del tiempo, sino que la resuelve: dentro de la clase IFR, son óptimas si y solo si los siniestros son exponenciales. Sus problemas abiertos reales están en su §7. **Desde el 30/11, la prioridad de Amadeo es probar algo nuevo.** El radar completo está en `proyectos/relevamientos/2026-11-30_problemas-abiertos.md`. El candidato principal es Wang OP11 / formal-mathfin MF-OP-018 (orden convexo mínimo con marginales de la familia de Panjer).
 
 - [ ] Leer el preprint y verificar el enunciado exacto de lo que queda abierto.
 - [ ] Barrido completo con `investigacion-frontera`, puentes con control estocástico y parada óptima.
