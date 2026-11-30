@@ -29,11 +29,19 @@ Regla general: **nada sale sin el OK de Amadeo.** Claude prepara borradores; Ama
 
 ## 4. Revistas
 
-Detalle y verificación en `proyectos/01-sundt-jewell/DESTINOS.md`. La lista ampliada se completa con el relevamiento de revistas en curso.
+Lista completa en `proyectos/relevamientos/2026-11-30_revistas-y-candidatos.md`. Las principales:
 
-| Revista | Para qué tipo de trabajo | Nota |
+| Revista | Para qué | Nota |
 |---|---|---|
-| *Annals of Formalized Mathematics* (https://afm.episciences.org) | Formalización **con aprendizaje matemático**, no solo replicar un resultado conocido | No acepta formalizaciones "sin aporte". Apuntar con Etapas 1 + 3 juntas. |
+| **European Actuarial Journal, *Letters*** (https://link.springer.com/journal/13385/aims-and-scope) | Notas de hasta **5 páginas** con resultados cortos o aplicaciones nuevas | **Destino de la nota de Sundt–Jewell** (hay que recortarla de 6 a 5 páginas) |
+| *Annals of Formalized Mathematics* (https://afm.episciences.org) | Formalización con aporte nuevo; gratis | Para "Panjer class revisited" (Fackler 2023 + Willmot + Hess et al.) |
+| ASTIN Bulletin | Actuarial en general; pide el código como material suplementario | Para síntesis más grandes (recursiones certificadas, Mack) |
+| Scandinavian Actuarial Journal / Annals of Actuarial Science | Actuarial matemática | Credibilidad (Bühlmann–Straub, Jewell) |
+| North American Actuarial Journal | Docencia | Hattendorff |
+| Journal of Automated Reasoning (*Proof Pearls*), ITP, CICM, CPP 2028 | Mundo de la formalización | ITP y CICM 2027 todavía sin convocatoria |
+| Lean Together (enero, virtual) | Charla | Gratis |
+
+**Política de IA:** Cambridge, Taylor & Francis, Springer y Elsevier exigen declarar el uso de IA (herramienta, versión, propósito) y no permiten que figure como autora.
 
 ## 5. Congresos y eventos
 
