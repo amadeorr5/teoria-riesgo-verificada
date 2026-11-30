@@ -33,7 +33,7 @@ Lista completa en `proyectos/relevamientos/2026-11-30_revistas-y-candidatos.md`.
 
 | Revista | Para qué | Nota |
 |---|---|---|
-| **European Actuarial Journal, *Letters*** (https://link.springer.com/journal/13385/aims-and-scope) | Notas de hasta **5 páginas** con resultados cortos o aplicaciones nuevas | **Destino de la nota de Sundt–Jewell** (hay que recortarla de 6 a 5 páginas) |
+| **European Actuarial Journal, *Letters*** (https://link.springer.com/journal/13385/aims-and-scope) | Notas de hasta **5 páginas** con resultados cortos o aplicaciones nuevas | **ENVIADA el 30/11/2026** como *Letter*. Manuscrito EUAJ-S-26-00253, por Editorial Manager (https://www.editorialmanager.com/euaj/, usuario `arodriguezribas`). Solo se subió el PDF; las fuentes se entregan en la revisión. Esperar la decisión del editor. |
 | *Annals of Formalized Mathematics* (https://afm.episciences.org) | Formalización con aporte nuevo; gratis | Para "Panjer class revisited" (Fackler 2023 + Willmot + Hess et al.) |
 | ASTIN Bulletin | Actuarial en general; pide el código como material suplementario | Para síntesis más grandes (recursiones certificadas, Mack) |
 | Scandinavian Actuarial Journal / Annals of Actuarial Science | Actuarial matemática | Credibilidad (Bühlmann–Straub, Jewell) |

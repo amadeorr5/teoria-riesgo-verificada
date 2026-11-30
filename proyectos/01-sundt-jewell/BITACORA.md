@@ -200,3 +200,10 @@ Amadeo confirmó los enunciados del punto de control.
 - `nota/sundt_jewell_lean.pdf`: 6 páginas, sin errores, sin referencias ni citas sin resolver y sin líneas desbordadas.
 - Se agregó la figura en inglés (`datos/scripts/04_figura_en.py`); no recalcula nada, solo lee los resultados guardados.
 - Destinos investigados en `DESTINOS.md`. **Hallazgo:** *Annals of Formalized Mathematics* excluye las formalizaciones de resultados conocidos que no aportan nada nuevo, así que la nota como está no entra.
+
+## 2026-11-30 — Envío al European Actuarial Journal
+
+- **Enviada como *Letter*:** manuscrito **EUAJ-S-26-00253**, vía Editorial Manager. Va solo el PDF de 5 páginas; las fuentes LaTeX se entregan en la revisión.
+- **Problema en el envío:** al subir el `.tex`, el sistema compiló su propia versión, sin BibTeX, con referencias rotas ("??"). Esa versión quedó asociada al PDF aunque después se borró el `.tex`. La solución fue subir el PDF con otro nombre y sin fuentes. **Lección para próximos envíos a Editorial Manager:** en la primera ronda subir solo el PDF.
+- **Corrección posterior al envío** (se incorpora en la revisión): la observación sobre `tsum` en la Remark 2 era imprecisa. En Mathlib, `∑' p = 1` implica que la serie es sumable, porque una serie no sumable vale 0. Así que es equivalente a `HasSum p 1`, pero solo por esa convención. El repo ya tiene la versión corregida.
+- **Apunte de estudio** en `apunte/apunte_sundt_jewell.pdf`: 12 páginas, 7 figuras y 5 libros verificados.

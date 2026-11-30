@@ -1,0 +1,676 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{listings}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+% ---------------------------------------------------------------- Lean
+\lstdefinelanguage{lean}{
+  keywords={theorem,lemma,def,structure,where,by,fun,have,show,intro,exact,rw,simp,ring,induction,with,rcases,obtain,calc,noncomputable,namespace,end,open,variable,Prop},
+  comment=[l]{--}, morecomment=[s]{/-}{-/},
+  string=[b]",
+}
+\lstset{language=lean, basicstyle=\ttfamily\small, keywordstyle=\bfseries\color{blue!50!black},
+  commentstyle=\itshape\color{black!60},
+  columns=fullflexible, breaklines=true, frame=lines, framerule=0.3pt, xleftmargin=1em, xrightmargin=1em,
+  aboveskip=6pt,
+  literate={ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+           {≤}{{$\le$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {→}{{$\to$}}1 {¬}{{$\neg$}}1
+           {∏}{{$\prod$}}1 {∈}{{$\in$}}1}
+
+% ---------------------------------------------------------------- entornos
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\BN}{\mathrm{BN}}
+
+% números generados por figuras.py
+\input{tablas/valores.tex}
+
+\title{El teorema de Sundt--Jewell\\[3pt]
+\large Por qué la recursión de Panjer funciona solo con cuatro distribuciones\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{30 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Expone resultados clásicos de la teoría del riesgo; no contiene
+investigación nueva. Todos los números salen del script \texttt{figuras.py} o de los resultados
+guardados del análisis de datos. Uso punto decimal, igual que en el código.
+\end{minipage}
+\end{center}
+
+
+% =====================================================================
+\section{Motivación: el problema actuarial}
+% =====================================================================
+
+\begin{idea}
+Una aseguradora no necesita saber solo \emph{cuántos} siniestros va a tener, ni solo \emph{cuánto}
+cuesta cada uno: necesita la distribución del \emph{total}. Combinar ``cuántos'' con ``cuánto'' es
+caro, salvo que la distribución de ``cuántos'' tenga una estructura muy particular. El teorema de
+Sundt--Jewell dice exactamente qué distribuciones tienen esa estructura: solo cuatro.
+\end{idea}
+
+Pensá en una cooperativa de seguros de Argentina con una cartera de automotores. Para el año que viene
+le interesa el monto total de siniestros
+\[
+  S = X_1 + X_2 + \dots + X_N ,
+\]
+donde $N$ es la cantidad de siniestros de la cartera (o de una póliza) en el año y $X_i$ es el
+costo del $i$-ésimo siniestro. Es el \emph{modelo de riesgo colectivo}: $N$ independiente de las
+$X_i$, y las $X_i$ i.i.d.\ con distribución $f_j=P(X=j)$ (montos discretizados en unidades). Otros
+ejemplos con la misma estructura:
+\begin{itemize}
+  \item una cartera de granizo agrícola, donde $N$ es la cantidad de lotes dañados en la campaña y $X_i$
+        la indemnización de cada lote;
+  \item la frecuencia por póliza: $N$ es la cantidad de siniestros de un auto en un año, el dato
+        básico de una tarifa o de un sistema bonus-malus.
+\end{itemize}
+
+Por probabilidad total,
+\[
+  g_s := P(S=s) = \sum_{n\ge0} p_n\, f^{*n}_s ,\qquad p_n=P(N=n),
+\]
+donde $f^{*n}$ es la convolución $n$-ésima de $f$ (la distribución de $X_1+\dots+X_n$). Calcular
+$f^{*n}$ hasta el monto $s_{\max}$ cuesta del orden de $s_{\max}^2$ operaciones \emph{por cada} $n$,
+así que la cuenta directa cuesta del orden de $n_{\max}\, s_{\max}^2$, y en carteras grandes $n_{\max}$
+es grande. Panjer \cite{Panjer1981} mostró que, si
+\begin{equation}\label{eq:ab0}
+  \boxed{\;p_n=\Bigl(a+\frac{b}{n}\Bigr)p_{n-1},\qquad n\ge1,\;}
+\end{equation}
+entonces $g_s$ se calcula con una recursión en $s$ que cuesta del orden de $s_{\max}^2$ en total, sin
+ninguna convolución (lo vemos en la Sección~\ref{sec:conexiones}). La pregunta natural es:
+\emph{¿qué distribuciones cumplen \eqref{eq:ab0}?} Sundt y Jewell \cite{SundtJewell1981} la
+respondieron en el mismo número de \emph{ASTIN Bulletin}: solo la degenerada en $0$, la Poisson, la
+binomial y la binomial negativa. La misma familia había aparecido antes en estadística, en el trabajo
+de Katz \cite{Katz1965}.
+
+% =====================================================================
+\section{La recursión \texorpdfstring{$p_n=(a+b/n)\,p_{n-1}$}{pn=(a+b/n)pn-1}}
+% =====================================================================
+
+\begin{idea}
+La recursión dice que el cociente entre dos probabilidades consecutivas, $p_n/p_{n-1}$, es una
+función muy simple de $n$: una constante $a$ más un término $b/n$ que se apaga. Para $n$ grande el
+cociente tiende a $a$, así que $a$ gobierna la \emph{cola}: si $a>0$ la cola decae como una
+geométrica de razón $a$; si $a=0$ decae más rápido que cualquier geométrica (Poisson); si $a<0$ los
+factores terminan siendo negativos, y la única salida es que la distribución se corte (binomial).
+El parámetro $b$ ajusta el comienzo: $p_1/p_0=a+b$.
+\end{idea}
+
+\subsection{Tres ejemplos a mano}
+
+La Tabla~\ref{tab:recursion} calcula los primeros términos de tres distribuciones de dos maneras: con la
+recursión \eqref{eq:ab0}, arrancando de $p_0$, y con la fórmula cerrada. Coinciden hasta el error de
+redondeo de la máquina (diferencia máxima $\verrMaxRecursion$).
+
+\begin{table}[ht]
+\centering
+\caption{Recursión \eqref{eq:ab0} frente a la fórmula cerrada. Poisson: $a=\vaPoisson$,
+$b=\vbPoisson$. Binomial: $a=-q/(1-q)=\vaBinomial$, $b=(m+1)q/(1-q)=\vbBinomial$. Binomial
+negativa: $a=\beta/(1+\beta)=\vaBinNeg$, $b=(r-1)a=\vbBinNeg$.}\label{tab:recursion}
+\resizebox{\textwidth}{!}{\input{tablas/tabla_recursion.tex}}
+\end{table}
+
+Mirá la columna de la binomial. Los factores $a+b/n$ bajan: $\vfactorBina$, $\vfactorBinb$,
+$\vfactorBinc$, \dots{} y en $n=6=m+1$ valen \emph{exactamente} cero, porque
+$b=-a(m+1)$. A partir de ahí todos los $p_n$ son cero: la recursión ``sabe'' que no puede haber más
+de $m=5$ siniestros. Este cero exacto es el corazón del caso binomial del teorema.
+
+\subsection{Qué significan \texorpdfstring{$a$}{a} y \texorpdfstring{$b$}{b}: media y varianza}
+
+De la recursión salen la media y la varianza sin conocer la distribución. Multiplicá
+\eqref{eq:ab0} por $n$ y escribí $an+b=a(n-1)+(a+b)$:
+\[
+  n\,p_n=\bigl(a(n-1)+(a+b)\bigr)\,p_{n-1}.
+\]
+Sumando en $n\ge1$ (si las series convergen, cosa que pasa en las cuatro familias):
+$\E N = a\,\E N + (a+b)$. Multiplicando en cambio por $(n-1)$ y sumando, con el mismo truco, sale
+$\E N^2-\E N = a\,\E N^2+(a+b)\,\E N$. Despejando,
+\begin{equation}\label{eq:momentos}
+  \E N=\frac{a+b}{1-a},\qquad \Var N=\frac{a+b}{(1-a)^2},\qquad
+  \boxed{\;\frac{\Var N}{\E N}=\frac{1}{1-a}\;}\quad\text{o sea}\quad a = 1-\frac{\E N}{\Var N}.
+\end{equation}
+Esta identidad es la mejor manera de recordar el teorema: \textbf{el signo de $a$ es el signo de la
+sobredispersión}.
+
+\begin{table}[ht]
+\centering
+\caption{Las tres familias no degeneradas de la clase $(a,b,0)$.}\label{tab:familias}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+familia & $a$ & $b$ & inversa & $\E N$ & $\Var N$ & $\Var/\E$ \\
+\midrule
+Poisson$(\lambda)$ & $0$ & $\lambda$ & $\lambda=b$ & $\lambda$ & $\lambda$ & $=1$\\[2pt]
+Binomial$(m,q)$ & $-\dfrac{q}{1-q}$ & $\dfrac{(m+1)q}{1-q}$ & $m=-\dfrac{b}{a}-1,\ q=\dfrac{-a}{1-a}$
+  & $mq$ & $mq(1-q)$ & $<1$\\[8pt]
+BN$(r,\beta)$ & $\dfrac{\beta}{1+\beta}$ & $\dfrac{(r-1)\beta}{1+\beta}$ & $r=1+\dfrac{b}{a},\ \beta=\dfrac{a}{1-a}$
+  & $r\beta$ & $r\beta(1+\beta)$ & $>1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Poisson} ($a=0$): varianza igual a la media. Es el modelo de una cartera
+        homogénea, donde todos los riesgos tienen la misma frecuencia.
+  \item \textbf{Binomial} ($a<0$): \emph{subdispersión}. Hay un tope: a lo sumo $m$ siniestros
+        (por ejemplo, $m$ máquinas aseguradas que pueden romperse una vez cada una).
+  \item \textbf{Binomial negativa} ($0<a<1$): \emph{sobredispersión}. Es lo típico en frecuencias de
+        automotores, porque los asegurados no son todos iguales (Sección~\ref{sec:conexiones}).
+\end{itemize}
+
+La Figura~\ref{fig:tres} muestra las tres con media $2$: la binomial está apretada alrededor de la
+media, la Poisson un poco menos, y la binomial negativa pone más masa en el $0$ y en la cola.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/tres_familias.pdf}
+\caption{Tres distribuciones $(a,b,0)$ con la misma media $\E N=2$ (línea punteada). La varianza
+crece con $a$: $\Var N = 2/(1-a)$ da $1$, $2$ y $4$.}\label{fig:tres}
+\end{figure}
+
+% =====================================================================
+\section{El teorema}
+% =====================================================================
+
+\begin{teorema}[Sundt--Jewell, 1981]\label{thm:sj}
+Sean $a,b\in\mathbb{R}$ y $(p_n)_{n\ge0}$ una distribución de probabilidad en $\N$ ($p_n\ge0$,
+$\sum_n p_n=1$ con la serie convergente) que cumple \eqref{eq:ab0}. Entonces ocurre exactamente uno de
+estos casos:
+\begin{enumerate}
+  \item $a+b=0$ y $p$ es la degenerada en $0$ ($p_0=1$);
+  \item $a=0$, $b>0$ y $p$ es Poisson con $\lambda=b$;
+  \item $0<a<1$, $a+b>0$ y $p$ es binomial negativa con $r=(a+b)/a$ y $\beta=a/(1-a)$;
+  \item $a<0$, existe un entero $m\ge1$ con $b=-a(m+1)$, y $p$ es binomial con $m$ ensayos y
+        $q=-a/(1-a)$.
+\end{enumerate}
+Recíprocamente, cada una de esas distribuciones cumple \eqref{eq:ab0}.
+\end{teorema}
+
+La Figura~\ref{fig:plano} es el teorema en un dibujo. Cada punto $(a,b)$ del plano es un candidato.
+Casi todos los candidatos son imposibles: el teorema dice que solo sobreviven una recta, una
+semirrecta, una franja y una cantidad numerable de semirrectas.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.74\textwidth]{figuras/plano_ab.pdf}
+\caption{El plano $(a,b)$. Debajo de la recta $a+b=0$ no hay nada ($p_1<0$). Sobre la recta, la
+degenerada. Sobre el eje $a=0$ con $b>0$, la Poisson. En la franja $0<a<1$, la binomial negativa. Con
+$a<0$ solo sirven las semirrectas $b=-a(m+1)$, una por cada entero $m\ge1$ (binomial con $m$
+ensayos). Con $a\ge1$, nada. Los puntos son los tres ejemplos de la Tabla~\ref{tab:recursion}.}
+\label{fig:plano}
+\end{figure}
+
+% =====================================================================
+\section{Por qué no hay otras: la demostración}\label{sec:prueba}
+% =====================================================================
+
+\begin{idea}
+Toda la prueba sale de escribir $p_n$ como un producto y preguntarse dos cosas: ¿algún factor es
+negativo? (entonces alguna probabilidad sería negativa) y ¿la suma da finita? (si no, no se puede
+normalizar a 1). El signo de los factores descarta $a+b<0$ y casi todo $a<0$; la suma descarta
+$a\ge1$.
+\end{idea}
+
+Escribimos $c_k:=a+\frac{b}{k+1}$, de modo que la recursión es $p_{k+1}=c_k\,p_k$.
+
+\begin{lema}[forma cerrada]
+$p_n=p_0\prod_{k=0}^{n-1}c_k$, y $p_0>0$.
+\end{lema}
+\begin{proof}
+La fórmula es inducción directa. Si fuera $p_0=0$, todos los $p_n$ serían $0$ y la suma no daría 1.
+\end{proof}
+
+\paragraph{Paso 1: $a+b\ge0$, y si $a+b=0$ es la degenerada.} Como $p_1=(a+b)\,p_0$ con $p_0>0$, si
+$a+b<0$ tendríamos $p_1<0$. Si $a+b=0$, entonces $p_1=0$ y por la recursión $p_n=0$ para todo
+$n\ge1$; como la suma es 1, $p_0=1$. De acá en adelante, $a+b>0$.
+
+\paragraph{Paso 2: $a=0$ da Poisson.} El producto es $\prod_{k<n} b/(k+1)=b^n/n!$, así que
+$p_n=p_0\,b^n/n!$. Sumando, $1=p_0\sum_n b^n/n!=p_0\,e^b$, de donde $p_0=e^{-b}$. Es la Poisson con
+$\lambda=b$.
+
+\paragraph{Paso 3: $a\ge1$ es imposible.} Si $a>1$ es fácil: los factores tienden a $a>1$ y los
+términos crecen. El caso delicado es $a=1$: los factores tienden a $1$ y el criterio del cociente no
+decide. Hace falta una cota uniforme. Para todo $k\ge0$,
+\[
+  c_k-\frac{k}{k+1}=\frac{a(k+1)+b-k}{k+1}=\frac{(a-1)\,k+(a+b)}{k+1}>0,
+\]
+porque $a-1\ge0$ y $a+b>0$. Entonces, por telescopio,
+\[
+  p_{n+1}=p_0\,c_0\prod_{k=1}^{n}c_k\;\ge\;p_0\,(a+b)\prod_{k=1}^{n}\frac{k}{k+1}
+  =\frac{p_0\,(a+b)}{n+1}.
+\]
+La serie $\sum_n p_n$ domina a un múltiplo positivo de la serie armónica $\sum 1/(n+1)$, que diverge.
+No hay forma de que sume 1.
+
+La Figura~\ref{fig:auno} lo muestra con $a=1$, $b=-0.5$. Los términos decaen, pero como $n^{-1/2}$
+(más despacio que la cota $(a+b)/n$), y las sumas parciales no se estabilizan: valen
+$\vsumaParcialUnoCien$ con $N=100$ y $\vsumaParcialUnoDiezmil$ con $N=10\,000$. Con $a=0.9$ y el mismo
+$b$ la suma ya está estable en $\vsumaParcialCeroNueveDiezmil$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figuras/a_uno.pdf}
+\caption{Izquierda: $p_n/p_0=\prod_{k<n}c_k$ en escala log-log. Con $a=1$ (gris) los términos decaen
+como $n^{-1/2}$, por encima de la cota $(a+b)/n$ del Paso~3. Con $a<1$ (binomial negativa) el decaimiento
+es geométrico. Derecha: las sumas parciales con $a=1$ crecen sin límite; con $a<1$ se estabilizan.}
+\label{fig:auno}
+\end{figure}
+
+\paragraph{Paso 4: $0<a<1$ da binomial negativa.} Definí $r:=(a+b)/a=1+b/a>0$. Entonces $b=a(r-1)$ y
+\[
+  c_k=a+\frac{a(r-1)}{k+1}=a\,\frac{r+k}{k+1},\qquad
+  \prod_{k<n}c_k=a^n\,\frac{r(r+1)\cdots(r+n-1)}{n!}=a^n\binom{r+n-1}{n}.
+\]
+Para sumar usamos la \emph{serie binomial con exponente real} (la de Newton, que vale para $r$ no
+entero):
+\[
+  \sum_{n\ge0}\binom{r+n-1}{n}x^n=(1-x)^{-r},\qquad |x|<1.
+\]
+Con $x=a\in(0,1)$ queda $1=p_0(1-a)^{-r}$, o sea $p_0=(1-a)^r$, y
+\[
+  p_n=\binom{r+n-1}{n}(1-a)^r a^n
+  =\binom{r+n-1}{n}\Bigl(\frac{1}{1+\beta}\Bigr)^{r}\Bigl(\frac{\beta}{1+\beta}\Bigr)^{n},
+  \qquad \beta=\frac{a}{1-a}.
+\]
+Notá que $r$ puede ser cualquier real positivo: no hace falta que sea entero (con $r$ entero es la
+distribución de Pascal, el número de fracasos antes del $r$-ésimo éxito).
+
+\paragraph{Paso 5: $a<0$ da binomial, y solo sobre las semirrectas.} Como $a<0<a+b$, es $b>0$. Los
+factores $c_k=a+b/(k+1)$ decrecen y tienden a $a<0$, así que en algún momento dejan de ser positivos.
+Sea $K$ el \emph{primer} índice con $c_K\le0$. Hay dos posibilidades:
+\begin{itemize}
+  \item Si $c_K<0$: los factores anteriores son positivos, así que
+        $p_{K+1}=p_0\,c_0\cdots c_{K-1}\,c_K<0$. Imposible.
+  \item Si $c_K=0$: entonces $p_n=0$ para todo $n>K$, y $a+b/(K+1)=0$, es decir $b=-a(K+1)$.
+        Además $K\ge1$ porque $c_0=a+b>0$.
+\end{itemize}
+O sea: \textbf{la sucesión de factores tiene que pegar \emph{exactamente} en el cero}, y eso solo pasa
+si $b/(-a)-1$ es un entero $m:=K\ge1$. Con $b=-a(m+1)$ los factores son
+$c_k=(-a)\,\frac{m-k}{k+1}$, el producto es $(-a)^n\binom{m}{n}$, y por el binomio de Newton
+$1=p_0\sum_{n=0}^m\binom{m}{n}(-a)^n=p_0(1-a)^m$. Con $q=-a/(1-a)$ (que cumple $1-q=1/(1-a)$) queda
+$p_n=\binom{m}{n}q^n(1-q)^{m-n}$.
+
+La Figura~\ref{fig:aneg} muestra los dos casos con $a=-1$. Con $b=3$ (semirrecta $m=2$) el factor $c_2$
+es exactamente $0$ y la sucesión se corta: es la Binomial$(2,\,0.5)$. Con $b=3.4$ el factor
+$c_3=\vcNegTres$ es negativo y queda $p_4/p_0=\vpNegCuatro<0$: no es una distribución.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figuras/a_negativo.pdf}
+\caption{El caso $a<0$. Izquierda: los factores $c_k$ bajan hacia $a=-1$. Derecha: los productos
+$p_n/p_0$. Si $c_k$ pega justo en $0$ (verde), la sucesión se corta y es binomial. Si cruza el cero
+sin tocarlo (rojo), aparecen ``probabilidades'' negativas, con signo alternado.}\label{fig:aneg}
+\end{figure}
+
+Esto completa la prueba: los casos $a+b<0$, $a+b=0$, $a=0$, $0<a<1$, $a\ge1$ y $a<0$ cubren todo el
+plano. El recíproco (que cada familia cumple \eqref{eq:ab0}) es una cuenta directa con los
+cocientes $p_n/p_{n-1}$.
+
+% =====================================================================
+\section{Conexiones con lo que ya sabés}\label{sec:conexiones}
+% =====================================================================
+
+\subsection{Mezcla Poisson--Gamma: heterogeneidad, credibilidad y bonus-malus}
+
+\begin{idea}[: de dónde sale la binomial negativa]
+Cada asegurado tiene su propia frecuencia $\Lambda$, que el asegurador no observa. Dado $\Lambda$,
+sus siniestros son Poisson. Si en la cartera las $\Lambda$ se reparten como una Gamma, la cantidad de
+siniestros de un asegurado tomado al azar es binomial negativa.
+\end{idea}
+
+Sea $\Lambda\sim\text{Gamma}(r,\beta)$ (forma $r$, escala $\beta$) y $N\mid\Lambda\sim\text{Poisson}(\Lambda)$.
+Integrando,
+\[
+  P(N=n)=\int_0^\infty e^{-\lambda}\frac{\lambda^n}{n!}\,
+  \frac{\lambda^{r-1}e^{-\lambda/\beta}}{\Gamma(r)\beta^r}\,d\lambda
+  =\frac{\Gamma(r+n)}{n!\,\Gamma(r)}\Bigl(\frac{1}{1+\beta}\Bigr)^{r}\Bigl(\frac{\beta}{1+\beta}\Bigr)^{n},
+\]
+que es la BN$(r,\beta)$. La Figura~\ref{fig:mezcla} hace la integral numéricamente y coincide con la
+fórmula (diferencia máxima $\vmezclaErr$). Por la ley de la varianza total,
+\[
+  \Var N=\E[\Var(N\mid\Lambda)]+\Var(\E[N\mid\Lambda])=\E\Lambda+\Var\Lambda ,
+\]
+y como $a=1-\E N/\Var N$ por \eqref{eq:momentos},
+\[
+  \boxed{\;a=\frac{\Var\Lambda}{\Var N}\;}
+\]
+\emph{$a$ es la fracción de la varianza de los siniestros que se debe a la heterogeneidad entre
+asegurados}. Esto vale para cualquier Poisson mixta; con la Gamma, además, la mezcla cae dentro de la clase
+$(a,b,0)$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figuras/mezcla_gamma.pdf}
+\caption{Izquierda: frecuencias individuales $\Lambda\sim$ Gamma$(2,1)$. Derecha: con la misma media
+$2$, la cartera homogénea es Poisson$(2)$; la heterogénea es la mezcla, que coincide con la BN$(2,1)$
+(puntos).}\label{fig:mezcla}
+\end{figure}
+
+\begin{conexion}{Conexión con credibilidad}
+Es el modelo Poisson--Gamma conjugado que viste en credibilidad (ver, por ejemplo,
+\cite[sec.~2.4.1]{BuhlmannGisler2005}). Si un asegurado tuvo $k$ siniestros en $t$ años, la posterior de
+$\Lambda$ es Gamma$(r+k,\ \beta/(1+t\beta))$ y
+\[
+  \E[\Lambda\mid k]=\frac{(r+k)\beta}{1+t\beta}=Z\,\frac{k}{t}+(1-Z)\,r\beta,\qquad
+  Z=\frac{t\beta}{1+t\beta}=\frac{t}{t+1/\beta}.
+\]
+La constante de Bühlmann es $1/\beta$, y para $t=1$ el factor de credibilidad es
+$Z=\beta/(1+\beta)=a$. \textbf{El parámetro $a$ de la recursión es la credibilidad de un año de
+experiencia.} Con el ajuste de la Sección~\ref{sec:datos} da $Z=\vcredZ$ (constante de Bühlmann
+$\approx\vcredK$ años): un año de historia mueve muy poco la prima.
+
+Un \emph{bonus-malus} bayesiano cobra en proporción a $\E[\Lambda\mid k]/\E\Lambda=(r+k)/\bigl(r(1+\beta)\bigr)$.
+Con esos parámetros, después de un año con $0$, $1$ o $2$ siniestros la prima relativa sería
+$\vbmCero$, $\vbmUno$ y $\vbmDos$. (Es una cuenta ilustrativa, no una tarifa: una tarifa real usa
+covariables y más años.)
+\end{conexion}
+
+\subsection{Funciones generatrices: la recursión es una ecuación diferencial}
+
+Sea $P(s)=\sum_n p_n s^n$. Multiplicando $n\,p_n=(a(n-1)+(a+b))\,p_{n-1}$ por $s^{n-1}$ y sumando,
+\[
+  P'(s)=a\,s\,P'(s)+(a+b)\,P(s)\quad\Longleftrightarrow\quad \boxed{(1-as)\,P'(s)=(a+b)\,P(s).}
+\]
+Es una EDO lineal de primer orden. Separando variables y usando $P(1)=1$:
+\[
+  P(s)=e^{b(s-1)}\ \ (a=0),\qquad
+  P(s)=\Bigl(\frac{1-a s}{1-a}\Bigr)^{-(a+b)/a}\ \ (a\ne0).
+\]
+Con los parámetros de la Tabla~\ref{tab:familias} salen las generatrices conocidas: $(1-\beta(s-1))^{-r}$
+para la BN y $(1-q+qs)^m$ para la binomial. La EDO da un candidato para \emph{cualquier} $(a,b)$, pero
+ese candidato solo es una generatriz de probabilidades si sus coeficientes son $\ge0$ y $P(1)=1$ tiene
+sentido. Si $a<0$ y el exponente $\gamma=-(a+b)/a$ no es entero, el desarrollo de $(1-as)^{\gamma}$
+tiene coeficientes negativos (Ejercicio~\ref{ej:edo}): es lo mismo que vimos en la
+Figura~\ref{fig:aneg}. Si $a=1$, el factor $1-a$ se anula y no se puede normalizar: es el Paso~3.
+
+\subsection{La recursión de Panjer}
+
+\begin{teorema}[Panjer, 1981]
+Si $N$ está en la clase $(a,b,0)$ y $S=X_1+\dots+X_N$ con severidades $f_j=P(X=j)$, $j\in\N$, entonces
+$g_0=P_N(f_0)$ y
+\[
+  g_s=\frac{1}{1-a f_0}\sum_{j=1}^{s}\Bigl(a+\frac{b\,j}{s}\Bigr)f_j\,g_{s-j},\qquad s\ge1.
+\]
+\end{teorema}
+
+\begin{proof}[Idea de la prueba]
+Por simetría, si $X_1+\dots+X_n=s$ entonces $\E[X_1\mid X_1+\dots+X_n=s]=s/n$, así que
+$a+\frac{b}{n}=\E\bigl[a+\frac{b X_1}{s}\,\big|\,X_1+\dots+X_n=s\bigr]$. Reemplazando en
+$g_s=\sum_n p_n f^{*n}_s=\sum_n (a+b/n)\,p_{n-1}f^{*n}_s$ y condicionando en el valor $j$ de $X_1$,
+\[
+  g_s=\sum_{j=0}^{s}\Bigl(a+\frac{bj}{s}\Bigr)f_j\sum_{n\ge1}p_{n-1}f^{*(n-1)}_{s-j}
+     =\sum_{j=0}^{s}\Bigl(a+\frac{bj}{s}\Bigr)f_j\,g_{s-j}.
+\]
+El término $j=0$ es $a f_0 g_s$; pasándolo a la izquierda queda la fórmula.
+\end{proof}
+
+Fijate que la prueba usa \emph{exactamente} que $p_n/p_{n-1}=a+b/n$: por eso, gracias al
+Teorema~\ref{thm:sj}, la recursión de Panjer sirve para estas cuatro familias y ninguna otra.
+
+\begin{ejemplo}
+$N\sim$ Poisson$(2)$ ($a=0$, $b=2$) y severidades $f_1=0.5$, $f_2=0.3$, $f_3=0.2$ (en unidades de,
+digamos, un millón de pesos). Como $f_0=0$, $g_0=e^{-2}$. La Tabla~\ref{tab:panjer} hace los primeros
+pasos y la Figura~\ref{fig:panjer} muestra la distribución completa. La recursión coincide con la suma
+de convoluciones (diferencia máxima $\vpanjerErr$). Controles: $\E X=\vpanjerEX$, $\E S=\lambda\,\E X=\vpanjerES$
+(la recursión truncada en $s=20$ da $\vpanjerESnum$), $\Var S=\lambda\,\E X^2=\vpanjerVarS$. La
+probabilidad de no tener ningún siniestro es $\vpanjerCeroPct\%$, y $P(S>10)=\vpanjerColaDiez$.
+\end{ejemplo}
+
+\begin{table}[ht]
+\centering
+\caption{Recursión de Panjer paso a paso, Poisson$(2)$ con $f=(0,\,0.5,\,0.3,\,0.2)$.}\label{tab:panjer}
+\small\input{tablas/tabla_panjer.tex}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.66\textwidth]{figuras/panjer.pdf}
+\caption{Distribución del monto total $S$ con la recursión de Panjer (barras) y con la suma de
+convoluciones (círculos).}\label{fig:panjer}
+\end{figure}
+
+\subsection{Exposición: mezclar períodos también infla la sobredispersión}
+
+Todo lo anterior supone que cada $N$ mide siniestros en el \emph{mismo} período. Si una póliza estuvo
+vigente una fracción $T$ del año y $N\mid T\sim$ Poisson$(\lambda T)$, aunque $\lambda$ sea la misma para
+todos,
+\[
+  \Var N=\lambda\,\E T+\lambda^2\Var T>\E N .
+\]
+La variabilidad de la exposición se disfraza de heterogeneidad y aumenta $a$. En los datos de la
+sección siguiente, con solo las pólizas de un año completo la razón $\Var/\E$ es $\vdatosRatio$ y la BN
+ajustada tiene $a=\vnbA$. Con todas las pólizas ($\vtodasN$, de exposiciones muy distintas) la razón sube a
+$\vtodasRatio$ y $a$ se duplica: $\vtodasNbA$. Por eso, en la práctica, la frecuencia se modela con la
+exposición como \emph{offset} en un GLM, y no mezclando períodos.
+
+% =====================================================================
+\section{Un ejemplo con datos reales}\label{sec:datos}
+% =====================================================================
+
+\begin{idea}
+Si \eqref{eq:ab0} vale, entonces $k\,p_k/p_{k-1}=ak+b$: graficando el cociente empírico
+$k\,\hat p_k/\hat p_{k-1}$ contra $k$ tendría que salir una \emph{recta}. Horizontal es Poisson, con
+pendiente positiva es binomial negativa, con pendiente negativa es binomial. La pendiente estima $a$
+y la ordenada al origen estima $b$.
+\end{idea}
+
+Uso la base \texttt{freMTPL2freq} del paquete CASdatasets \cite{CASdatasets}: pólizas francesas de
+responsabilidad civil de automotores. Me quedo con las $\vdatosN$ pólizas con exposición de un año
+(entre $0.99$ y $1.01$), para que todas midan el mismo período. Las frecuencias observadas de
+$0,1,\dots,5$ siniestros son $161\,245$; $8\,522$; $400$; $11$; $0$ y $1$.
+
+\begin{itemize}
+  \item \textbf{Momentos.} Media $\vdatosMedia$, varianza $\vdatosVar$, razón $\Var/\E=\vdatosRatio$.
+        Por \eqref{eq:momentos}, $a\approx1-\E/\Var=\vdatosAmom$.
+  \item \textbf{Diagnóstico.} Los cocientes empíricos son $\vdiagRUno$, $\vdiagRDos$ y $\vdiagRTres$ para
+        $k=1,2,3$. Una recta por mínimos cuadrados ponderados da $\hat a=\vdiagA$ y $\hat b=\vdiagB$, con
+        intervalo bootstrap del 95\% para $a$ de $[\vdiagAlo,\ \vdiagAhi]$: no incluye el $0$
+        (Figura~\ref{fig:datos}).
+  \item \textbf{Máxima verosimilitud.} La BN da $a=\vnbA$, $r=\vnbR$, $\beta=\vnbBeta$; la Poisson da
+        $\hat\lambda=\vpoiLambda$. La razón de verosimilitudes Poisson vs.\ BN es $\vlrStat$ (AIC
+        $\vaicPoi$ contra $\vaicNB$). La binomial no mejora: su ajuste se va al límite Poisson.
+  \item \textbf{Bondad de ajuste} (Tabla~\ref{tab:datos}). La Poisson subestima los $2$ y los $\ge3$
+        siniestros; la BN ajusta bien.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{figuras/diagnostico_datos.pdf}
+\caption{Diagnóstico $(a,b,0)$ en \texttt{freMTPL2freq} (pólizas de un año). El punto de $k=3$
+tiene un intervalo enorme porque se basa en solo $11$ pólizas con $3$ siniestros.}\label{fig:datos}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Frecuencias observadas y esperadas (pólizas de un año, $3$ o más siniestros agrupados).}
+\label{tab:datos}
+\small\input{tablas/tabla_datos.tex}
+\end{table}
+
+\paragraph{Cómo leerlo.} Los datos están en la franja de la binomial negativa de la
+Figura~\ref{fig:plano}, muy cerca del eje Poisson: $a=\vnbA$ es chico pero claramente positivo. Según
+la Sección~\ref{sec:conexiones}, cerca del $4\%$ de la varianza de los siniestros se debe a heterogeneidad
+entre asegurados, y un año de experiencia tiene credibilidad $Z\approx a$. Ojo: es la distribución
+\emph{marginal} de la cartera, no la de una póliza individual. Parte de esa heterogeneidad podría
+explicarse con covariables (edad del conductor, zona, potencia) en un GLM de frecuencia.
+
+% =====================================================================
+\section{Qué aporta Lean}
+% =====================================================================
+
+Formalicé el teorema en Lean~4 con la biblioteca Mathlib \cite{Mathlib2020}
+(repositorio \cite{ThisRepo}, archivo \nolinkurl{RiesgoVerificado/SundtJewell.lean}). ``Verificado'' quiere decir que
+cada paso de la prueba de la Sección~\ref{sec:prueba} lo chequea el núcleo de Lean, un programa chico
+que acepta solo inferencias lógicas válidas: no hay ``es fácil ver que''. El archivo no tiene
+\texttt{sorry} (huecos) y depende solo de los axiomas estándar. La hipótesis y el enunciado son:
+
+\begin{lstlisting}
+structure IsAB0 (a b : ℝ) (p : ℕ → ℝ) : Prop where
+  nonneg : ∀ n, 0 ≤ p n
+  hasSum : HasSum p 1
+  recur  : ∀ n : ℕ, p (n + 1) = (a + b / ((n : ℝ) + 1)) * p n
+
+theorem sundt_jewell (h : IsAB0 a b p) :
+    (a + b = 0 ∧ ∀ n, p n = degenerate n) ∨
+    (a = 0 ∧ 0 < b ∧ ∀ n, p n = poisson b n) ∨
+    (0 < a ∧ a < 1 ∧ 0 < a + b ∧ ∀ n, p n = negBinomial ((a + b) / a) a n) ∨
+    (a < 0 ∧ ∃ m : ℕ, 1 ≤ m ∧ b = -a * ((m : ℝ) + 1) ∧
+      ∀ n, p n = binomial m (-a / (1 - a)) n)
+\end{lstlisting}
+
+Formalizar obliga a decir cosas que en el papel quedan implícitas:
+\begin{itemize}
+  \item \textbf{Convergencia explícita.} \texttt{HasSum p 1} dice ``la serie converge y su suma es 1''.
+        En Lean, $\sum'$ asigna el valor $0$ a las series que no convergen. Escribir
+        $\sum'_n p_n=1$ (\texttt{tsum}) terminaría siendo equivalente (porque $1\ne0$), pero solo gracias a esa
+        convención; con \texttt{HasSum} la convergencia queda dicha sin depender de ella.
+  \item \textbf{$m\ge1$ en el caso binomial.} Con $m=0$ la binomial es la degenerada, y ``exactamente uno
+        de los casos'' fallaría. Lean exige probar por separado que los casos son excluyentes
+        (\texttt{cases\_exclusive}).
+  \item \textbf{Índices sin divisiones por cero.} La recursión se escribe $p_{n+1}=(a+b/(n+1))\,p_n$
+        para todo $n\in\N$, en vez de $p_n=(a+b/n)\,p_{n-1}$ para $n\ge1$: así no aparecen ni $b/0$ ni la
+        resta truncada $0-1=0$ de los naturales.
+  \item \textbf{La sutileza de $a=1$.} Muchas presentaciones dicen ``si $a\ge1$ la serie diverge''.
+        Para $a>1$ es inmediato, pero para $a=1$ el criterio del cociente no decide, y Lean no acepta
+        el atajo: hizo falta la cota $c_k>k/(k+1)$ y la serie armónica (Paso~3).
+  \item \textbf{Recíproco.} También está probado que las cuatro familias cumplen \texttt{IsAB0}, lo que
+        garantiza que las hipótesis no son contradictorias.
+\end{itemize}
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+
+Solo incluyo obras cuya existencia y datos verifiqué; los capítulos se indican cuando pude
+confirmarlos en el índice.
+
+\begin{itemize}
+  \item \textbf{Klugman, Panjer y Willmot}, \emph{Loss Models} \cite{KlugmanPanjerWillmot2019}. Cubre el
+        material del examen STAM de la SOA. Leé el capítulo 6 (distribuciones discretas, donde
+        está la clase $(a,b,0)$) y el capítulo 9 (modelos de pérdida agregada;
+        la sección~9.5 trata el cálculo de la distribución agregada).
+  \item \textbf{Dickson}, \emph{Insurance Risk and Ruin} \cite{Dickson2016}. Capítulo 4, ``The collective
+        risk model'', que incluye la recursión de Panjer; las secciones~4.6 y~4.7 tratan sus extensiones y aplicaciones. Corto y muy
+        claro; ideal como segunda lectura.
+  \item \textbf{Kaas, Goovaerts, Dhaene y Denuit}, \emph{Modern Actuarial Risk Theory}
+        \cite{Kaas2008}. Capítulo 3, ``Collective risk models'', sección~3.5, ``Panjer's recursion''.
+        El mismo libro tiene capítulos de bonus-malus y de credibilidad que conectan con la
+        Sección~\ref{sec:conexiones}.
+  \item \textbf{Bühlmann y Gisler}, \emph{A Course in Credibility Theory and its Applications}
+        \cite{BuhlmannGisler2005}. Sección~2.4.1, ``The Poisson--Gamma case'': la prima bayesiana del
+        modelo de mezcla.
+  \item \textbf{Johnson, Kemp y Kotz}, \emph{Univariate Discrete Distributions} \cite{JohnsonKempKotz2005}.
+        La enciclopedia de distribuciones discretas: capítulos sobre familias de distribuciones
+        discretas, binomial, Poisson y binomial negativa, y sobre mezclas.
+  \item \textbf{Los artículos originales.} Panjer \cite{Panjer1981} (la recursión, 5 páginas) y Sundt y
+        Jewell \cite{SundtJewell1981} (la caracterización). Katz \cite{Katz1965} estudió la familia en
+        estadística. Willmot \cite{Willmot1988} extendió la caracterización a la clase $(a,b,1)$, donde
+        aparecen la logarítmica y la binomial negativa truncada extendida; Hess, Liewald y Schmidt
+        \cite{HessLiewaldSchmidt2002} la llevaron a órdenes superiores, y Fackler \cite{Fackler2023}
+        da una fórmula única para todas las clases de Panjer $(a,b,n)$.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:id}
+Para cada par $(a,b)$, decí qué distribución es (con sus parámetros) o por qué no existe:
+(i) $(0,\,3)$; (ii) $(0.25,\,0.75)$; (iii) $(-0.25,\,1.25)$; (iv) $(-0.25,\,1.1)$; (v) $(1,\,0.5)$;
+(vi) $(0.5,\,-0.5)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:rec}
+Sea $N\sim$ BN$(r=3,\ \beta=0.5)$. Calculá $a$, $b$, $p_0$ y, con la recursión, $p_1$, $p_2$ y $p_3$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:var}
+Usando \eqref{eq:momentos}, mostrá que la binomial negativa tiene $\Var N>\E N$ y la binomial
+$\Var N<\E N$. Para una Poisson mixta, mostrá que $a=\Var\Lambda/\Var N$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:m}
+Una distribución $(a,b,0)$ tiene $a=-1/3$ y $b=2$. Encontrá $m$ y $q$, y verificá que $\E N=(a+b)/(1-a)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:panjer}
+Sea $N\sim$ Poisson$(1)$ con severidades $f_1=0.6$, $f_2=0.4$. Calculá $g_0,g_1,g_2,g_3$ con la
+recursión de Panjer.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:edo}
+Sea $a<0$ y $\gamma=-(a+b)/a>0$ no entero. Mostrá que el desarrollo de $(1-as)^{\gamma}$ en potencias
+de $s$ tiene algún coeficiente negativo, y concluí que $(a,b)$ no está en la clase.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:id}.} (i) Poisson con $\lambda=3$. (ii) BN con $r=1+b/a=4$ y $\beta=a/(1-a)=\vejUnoBetaNB$.
+(iii) $b/(-a)=5=m+1$: binomial con $m=4$ y $q=0.25/1.25=0.2$. (iv) $b/(-a)=4.4$ no es entero: no
+existe (algún $p_n$ daría negativo). (v) $a\ge1$: no existe (la serie no converge). (vi) $a+b=0$:
+degenerada en $0$.
+
+\textbf{\ref{ej:rec}.} $a=\beta/(1+\beta)=\vejDosA$, $b=(r-1)a=\vejDosB$, $p_0=(1+\beta)^{-r}=\vejDosPCero$.
+$p_1=(a+b)\,p_0=\vejDosPUno$, $p_2=(a+b/2)\,p_1=\vejDosPDos$, $p_3=(a+b/3)\,p_2=\vejDosPTres$
+(coinciden con la fórmula cerrada).
+
+\textbf{\ref{ej:var}.} $\Var/\E=1/(1-a)$: es $>1$ si $0<a<1$ y $<1$ si $a<0$. Para una Poisson mixta,
+$\E N=\E\Lambda$ y $\Var N=\E\Lambda+\Var\Lambda$, así que $a=1-\E N/\Var N=\Var\Lambda/\Var N$.
+
+\textbf{\ref{ej:m}.} $m+1=b/(-a)=6$, o sea $m=5$, y $q=-a/(1-a)=(1/3)/(4/3)=0.25$. Además
+$\E N=mq=1.25$ y $(a+b)/(1-a)=(5/3)/(4/3)=1.25$.
+
+\textbf{\ref{ej:panjer}.} $a=0$, $b=1$. $g_0=e^{-1}=\vejCincoGCero$; $g_1=f_1g_0=\vejCincoGUno$;
+$g_2=\tfrac12f_1g_1+f_2g_0=\vejCincoGDos$; $g_3=\tfrac13f_1g_2+\tfrac23f_2g_1=\vejCincoGTres$.
+
+\textbf{\ref{ej:edo}.} El coeficiente de $s^n$ es $\binom{\gamma}{n}(-a)^n$ con $(-a)^n>0$, y
+$\binom{\gamma}{n}=\gamma(\gamma-1)\cdots(\gamma-n+1)/n!$. Sea $\lceil\gamma\rceil$ el menor entero
+$\ge\gamma$. Para $n=\lceil\gamma\rceil+1$ el único factor negativo es $\gamma-\lceil\gamma\rceil$, así que el
+coeficiente es negativo. Como $P(s)$ es proporcional a $(1-as)^\gamma$ y sus coeficientes son los
+$p_n$, algún $p_n$ sería negativo. Es la versión ``generatriz'' del Paso~5.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+}
+
+\end{document}
