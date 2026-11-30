@@ -176,3 +176,20 @@ Amadeo confirmó los enunciados del punto de control.
 - **Subproductos aportables:**
   - `hasSum_negBinomial_series`: serie binomial real en forma de Pochhammer;
   - `negBinomial` con $r$ real y su `IsAB0`, que sirven de base para la Etapa 2 (PR a Mathlib).
+
+## 2026-11-30 — Fase 4: nota técnica (`redaccion-de-papers`)
+
+- `nota/sundt_jewell_lean.tex` y `nota/referencias.bib`, en inglés.
+- **No está compilada:** esta máquina no tiene LaTeX. La instalación de MiKTeX que usaron los papers de lluvia está en otro perfil.
+- **Referencias verificadas con búsqueda:** Panjer (1981), Sundt & Jewell (1981), Willmot (1988) (hay discrepancia de páginas entre fuentes), Self & Liang (1987).
+- **Con `[VERIFICAR]`:**
+  - Katz (1965): solo lo vi en fuentes secundarias;
+  - Hess et al. (2002): última página e iniciales;
+  - Mathlib (CPP 2020): datos del congreso;
+  - Tzaninis & Bozikas: nombres de pila;
+  - la política de IA del destino.
+- **Destinos candidatos**, todos a verificar en el sitio de cada uno:
+  1. PR a actlib (acepta PRs, es actuarial y tiene autor contactable).
+  2. *Annals of Formalized Mathematics*, para formalizaciones de resultados conocidos.
+  3. Charla en la ARC 2027.
+  4. Anuncio en el Zulip de Lean.

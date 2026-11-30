@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{listings}
+
+\lstdefinelanguage{lean}{
+  keywords={theorem,lemma,def,structure,where,by,fun,have,show,intro,exact,rw,simp,ring,induction,with,rcases,obtain,calc,noncomputable,namespace,end,open,variable},
+  comment=[l]{--}, morecomment=[s]{/-}{-/},
+  string=[b]",
+}
+\lstset{language=lean, basicstyle=\ttfamily\small, keywordstyle=\bfseries,
+  columns=fullflexible, breaklines=true, frame=single, framerule=0.3pt,
+  literate={ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+           {≤}{{$\le$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {→}{{$\to$}}1 {¬}{{$\neg$}}1
+           {∏}{{$\prod$}}1 {∈}{{$\in$}}1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\VER}[1]{\textcolor{red}{[VERIFICAR: #1]}}
+
+\title{A Formal Verification of the Sundt--Jewell Characterization\\ of the $(a,b,0)$ Class in Lean~4}
+\author{Amadeo Rodr\'iguez Ribas}
+\date{30 November 2026 --- draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The $(a,b,0)$ (Panjer) class consists of the distributions $(p_n)_{n\ge0}$ on $\mathbb{N}$ with
+$p_n=(a+b/n)\,p_{n-1}$ for $n\ge1$. Sundt and Jewell (1981) showed that its only members are the
+degenerate distribution at zero and the Poisson, negative binomial and binomial distributions.
+This result underlies Panjer's recursion for aggregate claims. We give a complete, machine-checked
+proof of the characterization and of its converse in the Lean~4 proof assistant on top of Mathlib.
+The formal statement makes all hypotheses explicit and only depends on the standard axioms of
+Lean's logic. To our knowledge this is the first formalization of the result in any proof
+assistant. As an illustration, we apply the classical $(a,b,0)$ diagnostic plot to 170{,}179
+one-year French motor policies (\texttt{freMTPL2freq}). The data point to a negative binomial law
+with $\hat a=0.038$ (95\% bootstrap interval $0.028$--$0.046$) and reject the Poisson.
+\end{abstract}
+
+\section{Introduction}
+
+Panjer's recursion \cite{Panjer1981} computes the distribution of an aggregate claim amount
+$S=X_1+\dots+X_N$ without convolutions, provided that the claim number $N$ satisfies
+\begin{equation}\label{eq:ab0}
+  p_n=\Bigl(a+\frac{b}{n}\Bigr)p_{n-1},\qquad n\ge1 .
+\end{equation}
+In the same issue of \emph{ASTIN Bulletin}, Sundt and Jewell \cite{SundtJewell1981} characterized
+this family. The family had also been studied in statistics by Katz \cite{Katz1965}. The
+characterization was extended to the $(a,b,1)$ class by Willmot \cite{Willmot1988} and to general
+order $k$ by Hess, Liewald and Schmidt \cite{HessLiewaldSchmidt2002}.
+
+\paragraph{Contribution.} We formalize the characterization (Theorem~\ref{thm:main}) and its
+converse in Lean~4 with Mathlib \cite{Mathlib2020}. The development is about 480 lines and is
+available at \cite{ThisRepo}. It has no \texttt{sorry}, and \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{Prior formal work.} On 30 November 2026 we searched for an existing formalization in:
+\begin{itemize}
+  \item Lean: Mathlib, actlib \cite{actlib}, formal-mathfin \cite{formalmathfin}, and a code search
+        over GitHub;
+  \item Rocq/Coq: \texttt{coq-actuary};
+  \item Isabelle: the HOL-Probability library and the \emph{Archive of Formal Proofs}.
+\end{itemize}
+We found no formalization of the characterization. Mathlib has the Poisson and binomial
+distributions but no negative binomial distribution. Isabelle's HOL-Probability has a negative
+binomial pmf with integer parameter only.
+
+\section{Statement}
+
+\begin{theorem}[Sundt--Jewell]\label{thm:main}
+Let $a,b\in\mathbb{R}$. Let $p:\mathbb{N}\to\mathbb{R}$ satisfy $p_n\ge0$ for all $n$,
+$\sum_{n\ge0}p_n=1$ (with the series convergent), and \eqref{eq:ab0}. Then exactly one of the
+following holds:
+\begin{enumerate}
+  \item $a+b=0$ and $p=\delta_0$;
+  \item $a=0$, $b>0$ and $p_n=e^{-b}b^n/n!$ (Poisson with mean $b$);
+  \item $0<a<1$, $a+b>0$ and
+        $p_n=\dfrac{r(r+1)\cdots(r+n-1)}{n!}(1-a)^r a^n$ with $r=(a+b)/a$ (negative binomial);
+  \item $a<0$ and there is an integer $m\ge1$ with $b=-a(m+1)$, and
+        $p_n=\binom{m}{n}q^n(1-q)^{m-n}$ with $q=-a/(1-a)$ (binomial).
+\end{enumerate}
+Conversely, each of these distributions satisfies the hypotheses.
+\end{theorem}
+
+\begin{remark}[Hypotheses made explicit by the formalization]
+\leavevmode
+\begin{itemize}
+  \item In case~4 we require $m\ge1$. With $m=0$ the binomial law coincides with $\delta_0$, and
+        ``exactly one'' would fail.
+  \item Summability is part of the hypothesis (\texttt{HasSum p 1}). In Lean the value of a
+        non-convergent series is $0$, so writing $\sum' p = 1$ instead would assume something
+        different.
+  \item The recursion is indexed as $p_{n+1}=(a+b/(n+1))\,p_n$ for all $n\in\mathbb{N}$. This
+        avoids division by zero and truncated subtraction.
+\end{itemize}
+\end{remark}
+
+\section{Proof outline}
+
+All steps below are formalized. Let $c_k=a+b/(k+1)$.
+
+\begin{enumerate}
+  \item \emph{Closed form:} $p_n=p_0\prod_{k<n}c_k$, by induction. Consequently $p_0>0$, since
+        otherwise $p\equiv0$.
+  \item \emph{$a+b\ge0$:} $p_1=(a+b)p_0\ge0$. If $a+b=0$, then $p_n=0$ for $n\ge1$ and $p_0=1$.
+  \item \emph{$a=0$:} the product is $b^n/n!$, and the exponential series forces $p_0=e^{-b}$.
+  \item \emph{$a\ge1$ is impossible.} The ratio test is inconclusive at $a=1$, so we use a
+        uniform bound. Since $a(k+1)+b-k=(a-1)k+(a+b)>0$, we have $c_k>k/(k+1)$. By telescoping,
+        $\prod_{k<n}c_{k+1}\ge 1/(n+1)$, hence $p_{n+1}\ge p_0(a+b)/(n+1)$. Then $\sum p_n$
+        dominates a multiple of the harmonic series.
+  \item \emph{$0<a<1$:} $c_k=a(r+k)/(k+1)$ with $r=(a+b)/a>0$, so $p_n=p_0\,a^n(r)_n/n!$.
+        Mathlib's real binomial series,
+        \[
+          \sum_n \binom{r+n-1}{n}x^n=(1-x)^{-r}\qquad(|x|<1),
+        \]
+        together with $\binom{r+n-1}{n}=(r)_n/n!$, gives $p_0=(1-a)^r$.
+  \item \emph{$a<0$:} the factors $c_k$ tend to $a<0$. Let $K$ be the least index with
+        $c_K\le0$. If $c_K<0$, then $p_{K+1}<0$, so $c_K=0$, that is $b=-a(K+1)$, and $K\ge1$
+        because $c_0=a+b>0$. Then $c_k=(-a)(K-k)/(k+1)$, so
+        $\prod_{k<n}c_k=(-a)^n\binom{K}{n}$, and the binomial theorem gives $p_0=(1-a)^{-K}$.
+\end{enumerate}
+
+\section{Formalization}
+
+\paragraph{Reproducibility.}
+\begin{itemize}
+  \item Lean \texttt{v4.36.0}; Mathlib \texttt{v4.36.0} (commit \texttt{fc4f59e5});
+  \item file \texttt{RiesgoVerificado/SundtJewell.lean} in \cite{ThisRepo}, at commit
+        \texttt{025dae50};
+  \item build with \texttt{lake exe cache get \&\& lake build}.
+\end{itemize}
+
+\paragraph{The hypothesis.}
+\begin{lstlisting}
+structure IsAB0 (a b : ℝ) (p : ℕ → ℝ) : Prop where
+  nonneg : ∀ n, 0 ≤ p n
+  hasSum : HasSum p 1
+  recur  : ∀ n : ℕ, p (n + 1) = (a + b / ((n : ℝ) + 1)) * p n
+\end{lstlisting}
+
+\paragraph{Correspondence.}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean name \\
+\midrule
+Theorem \ref{thm:main} & \texttt{SundtJewell.sundt\_jewell} \\
+Exclusivity of the cases & \texttt{cases\_exclusive} \\
+Closed form; $p_0>0$ & \texttt{closed\_form}, \texttt{p\_zero\_pos} \\
+$a+b<0$ impossible; degenerate & \texttt{not\_add\_neg}, \texttt{degenerate\_of\_add\_eq\_zero} \\
+Poisson & \texttt{poisson\_of\_a\_eq\_zero} \\
+$a\ge1$ impossible & \texttt{not\_one\_le\_a} \\
+Negative binomial & \texttt{negBinomial\_of\_a\_pos} \\
+Binomial & \texttt{binomial\_of\_a\_neg} \\
+Converse & \texttt{isAB0\_degenerate}, \texttt{isAB0\_poisson}, \\
+         & \texttt{isAB0\_negBinomial}, \texttt{isAB0\_binomial} \\
+Real binomial series (Pochhammer form) & \texttt{hasSum\_negBinomial\_series} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Design choices.}
+\begin{itemize}
+  \item The distributions are explicit functions $\mathbb{N}\to\mathbb{R}$, not measures. This
+        keeps the statement elementary. A bridge to Mathlib's \texttt{poissonMeasure} and
+        \texttt{PMF.binomial} is left for future work.
+  \item The negative binomial coefficient uses the rising factorial (\texttt{ascPochhammer}).
+        We prove that it agrees with Mathlib's generalized binomial coefficient
+        \texttt{Ring.choose (r+n-1) n}.
+  \item No measure theory is needed; Mathlib's real binomial series is the main analytic input.
+\end{itemize}
+
+\section{Illustration with insurance data}
+
+\paragraph{Data.} We use \texttt{freMTPL2freq} from CASdatasets \cite{CASdatasets} (677{,}991 French
+motor third-party liability policies). The diagnostic below assumes counts over a common period,
+so we keep the 170{,}179 policies with exposure in $[0.99,1.01]$ years. Their observed frequencies
+for $0,1,\dots,5$ claims are $(161245,\,8522,\,400,\,11,\,0,\,1)$.
+
+\paragraph{Diagnostic.} By \eqref{eq:ab0}, $k\,p_k/p_{k-1}=ak+b$: the slope estimates $a$ and the
+intercept estimates $b$. A weighted least-squares fit over $k=1,2,3$ gives $\hat a=0.038$ and
+$\hat b=0.015$. Parametric bootstrap 95\% intervals are $[0.028,0.046]$ for $a$ and
+$[0.007,0.025]$ for $b$ (Figure~\ref{fig:diag}).
+
+\paragraph{Model comparison.}
+\begin{itemize}
+  \item Maximum likelihood for the negative binomial gives $a=0.038$ and $r=1.38$.
+  \item The likelihood-ratio test of Poisson against negative binomial gives $107.4$. The null
+        value lies on the boundary of the parameter space \cite{SelfLiang1987}, so we use the
+        $\tfrac12\chi^2_0+\tfrac12\chi^2_1$ reference distribution: $p\approx2\times10^{-25}$.
+  \item Pearson's goodness of fit (counts $\ge3$ pooled): $\chi^2=125.7$ for the Poisson and
+        $\chi^2=2.06$ ($p=0.15$) for the negative binomial.
+  \item The binomial fit degenerates to its Poisson limit.
+\end{itemize}
+
+\paragraph{Sensitivity.} Without exposure filtering, the estimated $a$ doubles ($0.077$), as
+expected from mixing exposures.
+
+\paragraph{Interpretation.} The fitted law is the marginal law of a heterogeneous portfolio. Its
+overdispersion is consistent with Poisson--Gamma heterogeneity between policies; it does not
+describe a single policy.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{../datos/figuras/diagnostico_ab0.pdf}
+\caption{$(a,b,0)$ diagnostic for one-year policies in \texttt{freMTPL2freq}. Points: empirical
+ratios $k\hat p_k/\hat p_{k-1}$ with 95\% intervals. Lines: fitted Poisson ($a=0$) and negative
+binomial.}\label{fig:diag}
+\end{figure}
+
+\section{Discussion}
+
+\paragraph{By-products.} The development provides a negative binomial distribution with real
+parameter $r>0$ and the $(a,b,0)$ recursion for all four families. Both are natural candidates
+for contributions to Mathlib or actlib.
+
+\paragraph{Next steps.}
+\begin{itemize}
+  \item Panjer's recursion itself, via generating functions;
+  \item the $(a,b,1)$ class \cite{Willmot1988}, which adds the logarithmic and extended truncated
+        negative binomial laws;
+  \item the order-$k$ classes \cite{HessLiewaldSchmidt2002}.
+\end{itemize}
+
+\paragraph{Use of AI.} The Lean proofs were written with the assistance of an AI system (Claude,
+Anthropic). The author checked the statements against the literature, and the proofs are checked
+by Lean's kernel. \VER{policy of the target venue on AI assistance}
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+
+\end{document}
