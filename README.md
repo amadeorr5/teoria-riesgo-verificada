@@ -63,4 +63,4 @@ Las demostraciones se escriben con ayuda de herramientas de IA (Claude). Por eso
 
 ## Autor
 
-Amadeo Rodríguez Ribas. Licencia Apache 2.0 para el código (ver [`LICENSE`](LICENSE)).
+Amadeo Rodríguez Ribas (Facultad de Ciencias Económicas, Universidad de Buenos Aires). ORCID: [0009-0006-9363-9605](https://orcid.org/0009-0006-9363-9605). Licencia Apache 2.0 para el código (ver [`LICENSE`](LICENSE)).

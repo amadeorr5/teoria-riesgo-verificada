@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Si usás este trabajo, por favor citalo así."
+title: "Teoría del riesgo verificada: formalización en Lean 4 del modelo colectivo de riesgo"
+authors:
+  - family-names: "Rodríguez Ribas"
+    given-names: "Amadeo"
+    affiliation: "Facultad de Ciencias Económicas, Universidad de Buenos Aires"
+    orcid: "https://orcid.org/0009-0006-9363-9605"
+repository-code: "https://github.com/amadeorr5/teoria-riesgo-verificada"
+license: Apache-2.0
