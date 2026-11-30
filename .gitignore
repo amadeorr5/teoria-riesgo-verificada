@@ -21,3 +21,6 @@ __pycache__/
 
 # Bitácora diaria: privada
 bitacora/
+
+# Versión de envío a revistas (contiene datos de contacto)
+proyectos/*/envio_*/

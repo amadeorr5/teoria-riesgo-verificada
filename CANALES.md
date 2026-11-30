@@ -25,7 +25,7 @@ Regla general: **nada sale sin el OK de Amadeo.** Claude prepara borradores; Ama
 
 | Persona | Para qué | Estado |
 |---|---|---|
-| Profesora de Estadística Actuarial (FCE-UBA) | Primera lectora del área; contacto con investigadores | Mail del 30/11 enviado. Borrador de la nota de Sundt–Jewell **sin enviar** (lo manda Amadeo). |
+| Profesora de Estadística Actuarial (FCE-UBA) | Primera lectora del área; contacto con investigadores | Mail del 30/11 enviado. Nota de Sundt–Jewell enviada el 30/11 (por error de Claude; Amadeo pensaba mandarla más adelante). Esperar respuesta. |
 
 ## 4. Revistas
 

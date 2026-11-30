@@ -8,6 +8,7 @@
 \usepackage{enumitem}
 \setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
 \usepackage{xcolor}
+\usepackage[numbers,sort]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{listings}
 
@@ -31,7 +32,7 @@
 
 \title{A Formal Verification of the Sundt--Jewell Characterization\\ of the $(a,b,0)$ Class in Lean~4}
 \author{Amadeo Rodr\'iguez Ribas}
-\date{30 November 2026 --- draft}
+\date{30 November 2026}
 
 \begin{document}
 \maketitle
@@ -47,6 +48,9 @@ Lean's logic. To our knowledge this is the first formalization of the result in 
 assistant. As an illustration, we apply the classical $(a,b,0)$ diagnostic plot to 170{,}179
 one-year French motor policies (\texttt{freMTPL2freq}). The data point to a negative binomial law
 with $\hat a=0.038$ (95\% bootstrap interval $0.028$--$0.046$) and reject the Poisson.
+\smallskip
+\noindent\textbf{Keywords:} Panjer class; $(a,b,0)$ distributions; Sundt--Jewell theorem; formal
+verification; Lean 4; claim count distributions
 \end{abstract}
 
 \section{Introduction}
@@ -240,12 +244,19 @@ for contributions to Mathlib or actlib.
   \item the order-$k$ classes \cite{HessLiewaldSchmidt2002}.
 \end{itemize}
 
+\section*{Statements and Declarations}
+\paragraph{Competing interests.} The author has no competing interests to declare that are relevant
+to the content of this article.
+\paragraph{Funding.} No funding was received for conducting this study.
+\paragraph{Data and code availability.} The Lean development, the data-processing scripts and the
+derived frequency tables are available at \url{https://github.com/amadeorr5/teoria-riesgo-verificada}.
+The raw data are from the CASdatasets R package \cite{CASdatasets}.
 \paragraph{AI use declaration.} This work is the author's. AI tools (Claude, Anthropic) were used,
 as described in Section~4, to help explore proof strategies and translate the proofs into Lean.
 The author takes full responsibility for the content.
 
 {\small
-\bibliographystyle{plain}
+\bibliographystyle{plainnat}
 \bibliography{referencias}
 }
 
