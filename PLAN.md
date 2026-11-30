@@ -103,7 +103,7 @@ Ninguna otra combinación de $(a,b)$ da una distribución válida.
 - [x] Lema 6: $a < 0$ fuerza $b = -a(m+1)$ y da binomial.
 - [x] Teorema final ensamblado y `#print axioms` limpio.
 - [x] Ilustración con datos: freMTPL2freq (CASdatasets), ficha de procedencia, limpieza con `DECISIONES.md`, y gráfico diagnóstico $n\,\hat p_n / \hat p_{n-1} = a n + b$ (**la pendiente estima $a$ y la ordenada al origen estima $b$**).
-- [x] Nota técnica corta en LaTeX (inglés) en `proyectos/01-sundt-jewell/nota/`: borrador escrito, **sin compilar** (no hay LaTeX en esta máquina); referencias con [VERIFICAR] pendientes.
+- [x] Nota técnica corta en LaTeX (inglés) en `proyectos/01-sundt-jewell/nota/`: borrador compilado (6 p., MiKTeX 25.12); quedan referencias con [VERIFICAR]. Destinos en `proyectos/01-sundt-jewell/DESTINOS.md`.
 
 **Entregable:** nota técnica y/o PR a actlib o a formal-mathfin.
 

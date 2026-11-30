@@ -193,3 +193,10 @@ Amadeo confirmó los enunciados del punto de control.
   2. *Annals of Formalized Mathematics*, para formalizaciones de resultados conocidos.
   3. Charla en la ARC 2027.
   4. Anuncio en el Zulip de Lean.
+
+## 2026-11-30 — Nota compilada y destinos
+
+- Se instaló MiKTeX 25.12 con winget, para el usuario, con instalación automática de paquetes.
+- `nota/sundt_jewell_lean.pdf`: 6 páginas, sin errores, sin referencias ni citas sin resolver y sin líneas desbordadas.
+- Se agregó la figura en inglés (`datos/scripts/04_figura_en.py`); no recalcula nada, solo lee los resultados guardados.
+- Destinos investigados en `DESTINOS.md`. **Hallazgo:** *Annals of Formalized Mathematics* excluye las formalizaciones de resultados conocidos que no aportan nada nuevo, así que la nota como está no entra.

@@ -15,7 +15,7 @@
   string=[b]",
 }
 \lstset{language=lean, basicstyle=\ttfamily\small, keywordstyle=\bfseries,
-  columns=fullflexible, breaklines=true, frame=single, framerule=0.3pt,
+  columns=fullflexible, breaklines=true, frame=lines, framerule=0.3pt, xleftmargin=1em, xrightmargin=1em, aboveskip=6pt,
   literate={ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
            {≤}{{$\le$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {→}{{$\to$}}1 {¬}{{$\neg$}}1
            {∏}{{$\prod$}}1 {∈}{{$\in$}}1}
@@ -140,7 +140,7 @@ All steps below are formalized. Let $c_k=a+b/(k+1)$.
   \item build with \texttt{lake exe cache get \&\& lake build}.
 \end{itemize}
 
-\paragraph{The hypothesis.}
+\paragraph{The hypothesis.} The class is a structure bundling three hypotheses:
 \begin{lstlisting}
 structure IsAB0 (a b : ℝ) (p : ℕ → ℝ) : Prop where
   nonneg : ∀ n, 0 ≤ p n
@@ -212,7 +212,7 @@ describe a single policy.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.72\textwidth]{../datos/figuras/diagnostico_ab0.pdf}
+\includegraphics[width=0.72\textwidth]{../datos/figuras/diagnostico_ab0_en.pdf}
 \caption{$(a,b,0)$ diagnostic for one-year policies in \texttt{freMTPL2freq}. Points: empirical
 ratios $k\hat p_k/\hat p_{k-1}$ with 95\% intervals. Lines: fitted Poisson ($a=0$) and negative
 binomial.}\label{fig:diag}
