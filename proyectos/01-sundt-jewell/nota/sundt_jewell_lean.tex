@@ -4,7 +4,9 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage[margin=2.6cm]{geometry}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{listings}
@@ -57,7 +59,8 @@ $S=X_1+\dots+X_N$ without convolutions, provided that the claim number $N$ satis
 In the same issue of \emph{ASTIN Bulletin}, Sundt and Jewell \cite{SundtJewell1981} characterized
 this family. The family had also been studied in statistics by Katz \cite{Katz1965}. The
 characterization was extended to the $(a,b,1)$ class by Willmot \cite{Willmot1988} and to general
-order $k$ by Hess, Liewald and Schmidt \cite{HessLiewaldSchmidt2002}.
+order $k$ by Hess, Liewald and Schmidt \cite{HessLiewaldSchmidt2002}; Fackler \cite{Fackler2023} gives
+a single formula, via the binomial series, for all Panjer $(a,b,n)$ classes.
 
 \paragraph{Contribution.} We formalize the characterization (Theorem~\ref{thm:main}) and its
 converse in Lean~4 with Mathlib \cite{Mathlib2020}. The development is about 480 lines and is
@@ -132,6 +135,11 @@ All steps below are formalized. Let $c_k=a+b/(k+1)$.
 
 \section{Formalization}
 
+\paragraph{Methods and use of AI tools.} All mathematics in this note is the author's: the
+choice of results, the statements, and their check against the literature. The author used an AI
+assistant (Claude, Anthropic) to explore proof strategies and to translate the proofs into Lean~4.
+Correctness does not rely on the assistant, because every proof is checked by Lean's kernel.
+
 \paragraph{Reproducibility.}
 \begin{itemize}
   \item Lean \texttt{v4.36.0}; Mathlib \texttt{v4.36.0} (commit \texttt{fc4f59e5});
@@ -185,7 +193,7 @@ Real binomial series (Pochhammer form) & \texttt{hasSum\_negBinomial\_series} \\
 \paragraph{Data.} We use \texttt{freMTPL2freq} from CASdatasets \cite{CASdatasets} (677{,}991 French
 motor third-party liability policies). The diagnostic below assumes counts over a common period,
 so we keep the 170{,}179 policies with exposure in $[0.99,1.01]$ years. Their observed frequencies
-for $0,1,\dots,5$ claims are $(161245,\,8522,\,400,\,11,\,0,\,1)$.
+for $0,1,\dots,5$ claims are $161{,}245$; $8{,}522$; $400$; $11$; $0$ and $1$.
 
 \paragraph{Diagnostic.} By \eqref{eq:ab0}, $k\,p_k/p_{k-1}=ak+b$: the slope estimates $a$ and the
 intercept estimates $b$. A weighted least-squares fit over $k=1,2,3$ gives $\hat a=0.038$ and
@@ -212,7 +220,7 @@ describe a single policy.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.72\textwidth]{../datos/figuras/diagnostico_ab0_en.pdf}
+\includegraphics[width=0.56\textwidth]{../datos/figuras/diagnostico_ab0_en.pdf}
 \caption{$(a,b,0)$ diagnostic for one-year policies in \texttt{freMTPL2freq}. Points: empirical
 ratios $k\hat p_k/\hat p_{k-1}$ with 95\% intervals. Lines: fitted Poisson ($a=0$) and negative
 binomial.}\label{fig:diag}
@@ -232,11 +240,13 @@ for contributions to Mathlib or actlib.
   \item the order-$k$ classes \cite{HessLiewaldSchmidt2002}.
 \end{itemize}
 
-\paragraph{Use of AI.} The Lean proofs were written with the assistance of an AI system (Claude,
-Anthropic). The author checked the statements against the literature, and the proofs are checked
-by Lean's kernel. \VER{policy of the target venue on AI assistance}
+\paragraph{AI use declaration.} This work is the author's. AI tools (Claude, Anthropic) were used,
+as described in Section~4, to help explore proof strategies and translate the proofs into Lean.
+The author takes full responsibility for the content.
 
+{\small
 \bibliographystyle{plain}
 \bibliography{referencias}
+}
 
 \end{document}
