@@ -119,3 +119,40 @@ formal-mathfin ya formalizó **cotas duales de VaR con dependencia desconocida**
   - Un campo `rec` dentro de la `structure` choca con el recursor automático `IsAB0.rec`; se renombró a `recur`.
   - `λ'` no es un identificador válido; se usa `lam`.
 - **Detenido en el punto de control:** falta la confirmación de enunciados por parte de Amadeo.
+
+## 2026-11-30 — Fase 3: demostraciones (`lean-formalizacion`)
+
+Amadeo confirmó los enunciados del punto de control.
+
+**Demostrado** (`#print axioms`: solo `propext`, `Classical.choice`, `Quot.sound`):
+- `closed_form` (lema 1): inducción + `prod_range_succ`.
+- `p_zero_pos` (lema 0): si `p 0 = 0`, la sucesión es nula y `HasSum 0 1` contradice `hasSum_zero`.
+- `not_add_neg` (lema 2): `p 1 = (a+b) p 0` con `p 0 > 0`.
+- `degenerate_of_add_eq_zero` (lema 3): `p (n+1) = 0` por inducción, y `hasSum_single` da `p 0 = 1`.
+- `poisson_of_a_eq_zero` (lema 4):
+  - `∏ b/(k+1) = b^n/n!`;
+  - serie de la exponencial vía `Real.exp_eq_exp_ℝ` + `NormedSpace.expSeries_div_hasSum_exp`;
+  - `p 0 = e^{-b}`.
+- `binomial_of_a_neg` (lema 6):
+  - el primer factor no positivo existe (arquimediano) y es el `K` de `Nat.find`;
+  - si fuera negativo, `p (K+1) < 0`, así que es cero;
+  - eso da `b = -a(K+1)`;
+  - cada factor es `(-a)(K-j)/(j+1)`, y por el lema auxiliar `prod_sub_div_eq_choose` el producto es `(-a)^n C(K,n)`;
+  - la suma es finita, y con el binomio de Newton `p 0 = (1-a)^{-K}`.
+- `sundt_jewell`: ensamblado por casos sobre el signo de `a + b` y de `a`. Compila, pero **depende de 5a y 5b** (`sorryAx`).
+- `cases_exclusive`, `isAB0_degenerate`, `isAB0_poisson`.
+
+**Queda en `sorry`:** `not_one_le_a` (5a), `negBinomial_of_a_pos` (5b), `isAB0_negBinomial`, `isAB0_binomial`.
+
+**Plan para lo que falta:**
+- **5b:**
+  - factor `a(r+k)/(k+1)` con `r = (a+b)/a`, así que `p n = p 0 a^n (r)_n / n!` (Pochhammer ascendente);
+  - falta la serie binomial real `∑ (r)_n/n! xⁿ = (1-x)^{-r}` para `|x| < 1`. Candidato en Mathlib: `one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero` (`Mathlib/Analysis/Analytic/Binomial.lean`). Hay que traducir sus coeficientes a Pochhammer.
+- **5a:**
+  - `a > 1`: criterio del cociente (`not_summable_of_ratio_test_tendsto_gt_one`).
+  - `a = 1`, `b > -1`: todos los factores son positivos y `p n ≥ p 0 ∏(1 + b/(k+1))`.
+    - Si `b ≥ 0`, el producto es ≥ 1 y `p n` no tiende a 0.
+    - Si `-1 < b < 0`, hay que acotar `∏(1 + b/(k+1)) ≥ c/(n+1)`, que diverge al sumar. Idea: `(1 + b/(k+1)) ≥ (k+1+b)/(k+1)` y comparar con la armónica, o usar `1 + x ≥ e^{x/(1+x)}`.
+- **Recíprocos:** cuentas directas con `Nat.choose_succ_right_eq` y `ascPochhammer_succ_eval`.
+
+**Herramientas nuevas usadas:** `Nat.find` (el mínimo natural que cumple algo), `convert … using 1` (igualar objetivo y término salvo un nivel de diferencias), `hasSum_sum_of_ne_finset_zero` (serie con soporte finito), `field_simp` (saca denominadores), `nlinarith`, `positivity`, `push_cast`.

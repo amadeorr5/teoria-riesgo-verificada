@@ -78,7 +78,7 @@ Proyecto Lean/
 - [x] Fijar las versiones de Lean y Mathlib (Lean v4.36.0, Mathlib v4.36.0 `fc4f59e5`). No actualizar en medio de una etapa.
 - [x] Anotar en la bitácora la fecha y las versiones fijadas.
 - [x] Compilar un archivo de prueba que importe `Mathlib.Probability.Distributions.Poisson.Basic`.
-- [ ] Crear el repo público en GitHub. **Necesita OK de Amadeo: nombre, visibilidad y qué se sube.**
+- [x] Crear el repo público en GitHub: `amadeorr5/teoria-riesgo-verificada` (OK de Amadeo el 30/11; la bitácora diaria queda privada).
 
 ---
 
@@ -94,13 +94,13 @@ Ninguna otra combinación de $(a,b)$ da una distribución válida.
 
 - [x] Chequeo de novedad (30/11/2026): la matemática está resuelta; la formalización no existe en Lean, Rocq ni Isabelle. Ver `proyectos/01-sundt-jewell/BITACORA.md`.
 - [x] Esqueleto en `SundtJewell.lean` con todos los lemas en `sorry`, compilando.
-- [ ] **PUNTO DE CONTROL:** enunciados en LaTeX y en Lean, con auditoría de trampas (división por cero, `tsum` no sumable, coerciones, hipótesis satisfacibles).
-- [ ] Lema 1: fórmula cerrada $p_n = p_0 \prod_{k=1}^n (a + b/k)$.
-- [ ] Lema 2: $a + b < 0$ es imposible.
-- [ ] Lema 3: $a + b = 0$ da la degenerada.
-- [ ] Lema 4: $a = 0$ da Poisson, con $p_0 = e^{-b}$.
+- [x] **PUNTO DE CONTROL:** enunciados en LaTeX y en Lean, con auditoría de trampas (división por cero, `tsum` no sumable, coerciones, hipótesis satisfacibles).
+- [x] Lema 1: fórmula cerrada $p_n = p_0 \prod_{k=1}^n (a + b/k)$.
+- [x] Lema 2: $a + b < 0$ es imposible.
+- [x] Lema 3: $a + b = 0$ da la degenerada.
+- [x] Lema 4: $a = 0$ da Poisson, con $p_0 = e^{-b}$.
 - [ ] Lema 5: $a \ge 1$ no es sumable (**ojo, $a = 1$ no sale por el criterio del cociente**); $0 < a < 1$ da binomial negativa.
-- [ ] Lema 6: $a < 0$ fuerza $b = -a(m+1)$ y da binomial.
+- [x] Lema 6: $a < 0$ fuerza $b = -a(m+1)$ y da binomial.
 - [ ] Teorema final ensamblado y `#print axioms` limpio.
 - [x] Ilustración con datos: freMTPL2freq (CASdatasets), ficha de procedencia, limpieza con `DECISIONES.md`, y gráfico diagnóstico $n\,\hat p_n / \hat p_{n-1} = a n + b$ (**la pendiente estima $a$ y la ordenada al origen estima $b$**).
 - [ ] Nota técnica corta en LaTeX (inglés) en `proyectos/01-sundt-jewell/nota/`.
