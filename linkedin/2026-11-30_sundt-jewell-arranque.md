@@ -1,4 +1,4 @@
-Estado: borrador
+Estado: no se publica por separado; su contenido se unió al post publicado el 2026-11-30 (`2026-11-30_sundt-jewell-completo.md`).
 
 ---
 

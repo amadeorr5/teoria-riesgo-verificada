@@ -19,7 +19,7 @@ Regla general: **nada sale sin el OK de Amadeo.** Claude prepara borradores; Ama
 | Canal | Qué va | Estado |
 |---|---|---|
 | **Zulip de Lean**: https://leanprover.zulipchat.com | Consultas de diseño antes de los PRs a Mathlib; anuncio de resultados terminados | Sin usar. **Mostrarle cada mensaje a Amadeo antes de mandarlo.** |
-| **LinkedIn** (cuenta de Amadeo) | Un post por hito, con borradores en `linkedin/` | Dos borradores de la Etapa 1 pendientes de publicar |
+| **LinkedIn** (cuenta de Amadeo) | Un post por hito, con borradores en `linkedin/` | Post de la Etapa 1 publicado el 30/11/2026 (une los dos borradores). Próximo post: al cerrar un hito del Proyecto 02; no más de uno por hito. |
 
 ## 3. Personas (privado: los textos van en `correspondencia/`, fuera de git)
 
