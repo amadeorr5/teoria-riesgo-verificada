@@ -12,7 +12,8 @@ X es una lotería de San Petersburgo (P(X = 2^j) = 2^{-j}, j ≥ 1) y X_i son co
 - **Teorema 2 [demostrado]:** con n = 2 y θ = (1/2+ε, 1/2−ε), 0 < ε < 1/4, hay una fórmula exacta: P(S ≥ 2^{m+1}) = 2^{-m} − 2^{-m-2} P(X < ε2^{m+3}/(1+2ε)). El primer umbral que falla es m*(ε) = min{m : 2^{m+2} > 2 + 1/ε}. Con t ≤ 1/4 falla en m = 1.
 - **Teorema 3 [demostrado]:** X̄_k ≤_st X̄_ℓ ⇔ ℓ/k ∈ {1, 2, 4, …}. Responde la primera pregunta de la Obs. 6.2.
 - **Lean:** `lean/Contraejemplos.lean` modela la ley producto en ℕ×ℕ con `tsum` y certifica que (3/4, 1/4) y (17/32, 15/32) no dominan. El segundo cae en el umbral exacto m* = 4. Compila sin `sorry` y con axiomas estándar.
-- **Abierto [C]:** ¿cuándo S_θ ≤_st S_φ para dos vectores de pesos? Hay una condición necesaria de primer orden, pero falta escribirla con cuidado en los saltos de G (TEOREMA.md §5).
+- **Teorema 4 [demostrado]:** S_θ ≤_st S_φ ⇒ para cada clase de fase diádica (pesos cuyo cociente es potencia de 2), la masa total de θ y la de φ coinciden. Contiene a los Teoremas 1 y 3.
+- **Conjetura 5 [abierta]:** S_θ ≤_st S_φ ⇔ dentro de cada fase, φ se obtiene de θ partiendo pesos en mitades. "⇐" es un teorema; "⇒" tiene evidencia exacta (exp04), pero no está demostrada.
 
 ## Novedad / estado del arte (chequeo del 02/12/2026)
 - Vincent, arXiv:2507.16265 v3, Obs. 6.2: "A complete characterization … remains an open problem". Su teorema de una canasta (Thm 4.2) es sólo suficiente: no cubre, por ejemplo, (1/2, 1/4, 1/4).
