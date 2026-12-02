@@ -1,0 +1,32 @@
+# INTENTOS — 06 apuestas reactivas (R10)
+
+## Intento 1 (2026-12-02): enunciado y novedad
+- Leí §5 de arXiv:2512.10754v2 (la última versión, del 22/09/2026). La pregunta textual es: "for which p ∈ (0, 1/2) does N(z) ≤ 1 hold for every z?". El paper certifica N(2¹³⁰⁰) > 1 en p ∈ [0,49998, 1/2) y no localiza el umbral. No encontré trabajos posteriores. **Abierta.**
+- Del paper uso la fórmula (5.7), la dicotomía del Cor. 5.4 (o N ≤ 1 en todo z, o sup N = ∞) y la reescritura con acarreos de la prueba de la Prop. 5.5.
+
+## Intento 2 (2026-12-02): polinomios exactos y la serie de g
+- `exp01`: N(z) como polinomio exacto en t para z ≤ 128. **La dominación coeficiente a coeficiente N(z) ≤ N(2^k) es falsa** (ya en z = 3: N(3) = 2t² + t³ y N(4) = t + t² + 3t³ + t⁴). Así que una inyección combinatoria directa no sirve; la desigualdad sólo puede valer numéricamente, en t ≤ 1/4.
+- `exp02`: los coeficientes de N(2^k) se estabilizan. g(t) = Σc_n tⁿ con c_n = 1, 1, 3, 7, 23, 63, 231, 729, 2595, … (suma exacta sobre acarreos, PRUEBA §3).
+- `exp03` (punto flotante, n ≤ 200; todos los términos son positivos): c_n 4^{−n} decae aproximadamente como n^{−1.08} y la pendiente local tiende lentamente a −1. n·c_n4^{−n} ≈ 0,07 → 0,06 entre n = 40 y n = 200. Así que g(1/4) es finita con convergencia muy lenta, o infinita. Las sumas parciales en t = 1/4 son 0,675 en n = 200.
+
+## Intento 3 (2026-12-02): cotas por popcount y por el bit más alto (descartadas)
+- `exp04`: N(z) ≤ N(2^K)^{b(z)} **falla** (por mucho en z = 2^K − 1). El cociente máximo N(z + 2^k)/N(z) supera 1 en t = 1/4 ya con k = 14, aunque N(2^14) < 1. "Agregar un bit arriba no aumenta N" sería suficiente pero es falso; no es el camino.
+- En cambio, el máximo de N en 1 ≤ z ≤ 2^16 está siempre en z = 2^16 (t = 0,15 a 0,25).
+
+## Intento 4 (2026-12-02): operadores de arriba hacia abajo y supersolución
+- Representación N(z) = (T_{b_{K−1}}⋯T_{b_0}w)(1) y criterio de supersolución (PRUEBA §4). h = lím T_0^K w cumple h(1) = g.
+- `exp05`: T_1h ≤ h numéricamente, con margen, para c < 150 y t = 0,15 a 0,249. h no es monótona, así que no hay prueba término a término. → **Conjetura A** ⇒ sup_{z≥1} N = g ⇒ t* = t_g.
+- Probado: existe el umbral, t* ≥ 1/24 (cota de conteo), N(2z) ≥ N(z), y t* ≤ t_g (PRUEBA §§2–3).
+
+## Intento 5 (2026-12-02): g(t) cerca de 1/4 con la cadena de acarreos
+- `exp06` (estados completos), `exp07` (banda |f′ − f| ≤ 5√f + 1, que coincide con los completos) y `exp08` (vectorizado, con escala D = 2^{f′+2f}D̃, que deja todas las entradas ≤ 1). Iteración de punto fijo desde 0, monótona; da cotas inferiores salvo redondeo.
+- Valores de g (acarreos ≤ F):
+
+| p | F=40 | 80 | 160 | 320 | 640 | 1280 |
+|---|---|---|---|---|---|---|
+| 0,45 | 0,5849 | 0,5849 | 0,5849 | 0,5849 | | |
+| 0,48 | 0,6977 | 0,7027 | 0,7029 | 0,7029 | | |
+| 0,49 | 0,7457 | 0,7732 | 0,7791 | 0,7793 | | |
+| 0,495 | 0,7633 | 0,8130 | 0,8409 | 0,8472 | | |
+| 0,498 | 0,7689 | 0,8290 | 0,8801 | 0,9143 | | |
+| 0,5 | 0,7700 | 0,8324 | 0,8908 | 0,9449 | | |
