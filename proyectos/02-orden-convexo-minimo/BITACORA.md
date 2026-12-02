@@ -171,3 +171,15 @@ Dadas marginales $F_1,\dots,F_n$ en $\mathbb N_0$, sea $D_n = \{X_1+\dots+X_n : 
   donde M y m son el máximo y el mínimo de #{i∈I : xᵢ≥1} + #{j∈J : xⱼ=2} sobre los patrones permitidos.
   - **Conjetura H:** esa descripción vale para todo n.
   - Plan: (1) probar H; (2) probar que "decrecientes + T > 1 ⇒ desigualdades de conteo con c = ⌊μ⌋" (elemental). Así queda T(ii) y el caso L = 2 de C3.
+
+### Teorema demostrado en papel (02/12/2026): caso {0,1,2} con μ ≤ 2
+**Teorema (c = 1).** Sean X₁,…,Xₙ en {0,1,2} con leyes **arbitrarias** (rᵢ, pᵢ, qᵢ). Sean αᵢ = pᵢ + qᵢ, T = Σαᵢ y μ = Σ(pᵢ + 2qᵢ), con 1 ≤ μ ≤ 2. Hay un acoplamiento con S ∈ {1, 2} **si y sólo si** T ≥ 1 y αₖ + Σ_{j≠k} qⱼ ≤ 1 para todo k.
+- *Necesidad.* S ≥ 1 obliga a que alguien valga ≥ 1, de donde T ≥ 1. Si Xⱼ = 2, los demás valen 0; entonces los eventos {Xₖ ≥ 1} y {Xⱼ = 2} (j ≠ k) son disjuntos dos a dos.
+- *Suficiencia* (construcción explícita). D ⊂ [0,1) con |D| = T − 1, donde S = 2. Se eligen dᵢ ∈ [0, min(pᵢ, T−1)] con Σdᵢ = 2(T−1). Esto es posible si y sólo si Σ min(pᵢ, T−1) ≥ 2(T−1), que equivale a μ ≤ 2 más la condición sobre αₖ. Los dᵢ se ponen consecutivos en un segmento de largo 2|D| y se pliegan sobre D: cada punto de D queda cubierto por dos riesgos distintos con Xᵢ = 1. En Dᶜ, de medida 2 − T, se ponen consecutivas las partes propias αᵢ − dᵢ ≥ qᵢ, y en cada una se marca un subconjunto Gᵢ de medida qᵢ donde Xᵢ = 2. Resultado: S = 2 en D y S ∈ {1, 2} en Dᶜ.
+- **Corolario (C3 con L = 2, μ ≤ 2).** Con pmf decrecientes (r ≥ p ≥ q) y T > 1, la condición vale. De r ≥ p sale 2pₖ + qₖ ≤ 1; de p ≥ q sale qⱼ ≤ μⱼ/3. Entonces αₖ + Σ_{j≠k} qⱼ < (2αₖ − qₖ + 2)/3 ≤ 1. Así **el mínimo convexo existe y es la ley de dos puntos en {1, 2}**. Si T ≤ 1, el acoplamiento excluyente alcanza la cota del Lema y es el mínimo (vale para cualquier marginal en ℕ).
+- Por simetría X ↦ 2 − X sale el caso μ ≥ 2n − 2.
+
+### μ > 2 (en curso)
+- `exp16`: restringir a B = #{Xᵢ ≥ 1} ∈ {⌊T⌋, ⌈T⌉} no pierde factibilidad: 0/1.800 fallas, n = 2..7. Es la estructura a probar.
+- `exp15`: la inducción por fusiones dentro de la clase decreciente no cierra.
+- `exp17`: la inducción en c por fusiones complementarias Z = Xᵢ + Xⱼ − 1, cerrando con la caracterización exacta de c = 1, tampoco cierra (44/150 casos sin cadena con n = 3). Hay que pasar de dos riesgos a la vez a una construcción por capas.
