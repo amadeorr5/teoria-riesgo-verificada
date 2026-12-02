@@ -21,3 +21,6 @@
 (5, 5, 4) 3 error QH6154 Qhull precision error: Initial simplex is f
 (5, 5, 4) c= 4 facetas: 84 no 0/±1: 0 []
 (5, 5, 4) c= 5 facetas: 193 no 0/±1: 22 [(1, 1, 0, 2, 0, 0, 1, 1, 1, 1, 1, 0, 2, 0, 5), (1, 1, 0, 1, 2, 0, 1, 1, 1, 1, 0, 2, 1, 0, 5)]
+(5, 5, 4) c= 6 facetas: 286 no 0/±1: 58 [(1, 1, 2, 0, 2, 0, 2, 1, 1, 2, 1, 1, 2, 0, 8), (1, 1, 1, 1, 2, 2, 0, 2, 1, 1, 0, 2, 1, 1, 8)]
+(6, 6, 6) 3 error QH6154 Qhull precision error: Initial simplex is f
+(6, 6, 6) 4 error QH6154 Qhull precision error: Initial simplex is f
