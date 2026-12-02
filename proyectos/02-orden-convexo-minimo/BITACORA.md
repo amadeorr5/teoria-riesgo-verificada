@@ -256,3 +256,18 @@ En consecuencia, **C3 vale con $L_i\le2$, para todo $n$**. Antes estaba probado 
   - la reducción al Teorema A por estados, que falla por el déficit en 0 (exp46);
   - "Σ-CM ⇒ mínimo" (exp53) y "Σ-CM ⇒ dos puntos" (exp54).
 - **Revisión independiente del Teorema A:** "correcto, con huecos de redacción". Los 6 huecos se cerraron (intento 33).
+
+## K3 por Σ-contramonotonía (intentos 35–41): estado
+- **Demostrado** (`lema_sigma_cm.md`):
+  - π* (el lexicográfico: E f_2, luego E S²) existe y es Σ-CM.
+  - Si T > 1, entonces S ≥ 1.
+  - El catálogo de los 9 pares (Lema 5) es exhaustivo.
+  - **Lema 6:** si π* tiene un punto con S = 1, entonces S ≤ 3.
+  - **Lema 7:** los sub-casos C2 y C7 de S_min = 2.
+- **Reducción:** K3 ⇐ Afirmación Z. Con pmf decrecientes en {0..3} y μ ≤ 3, si hay un acoplamiento con S ≥ 2, hay uno con S ∈ {2,3}.
+- **Numérico:**
+  - MILP sobre marginales libres: GAP(3,2) para n ≤ 4.
+  - Z: 1221/1221 casos, también con soporte {0..L} y c ≥ L − 1.
+  - GAP: 250/250 instancias con n ≤ 6.
+  - Con μ ≥ 3, π*_c es de dos puntos: 196/196.
+- **Lo que falta:** las clases C1, C3, C5 y C6 (y justificar a mano el soporte posible de C4 y C8). Necesitan ciclos de 3 o más puntos; los pares y el conteo no alcanzan (exp63).
