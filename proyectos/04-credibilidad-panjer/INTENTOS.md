@@ -41,3 +41,9 @@
 - **Qué se testeó.** `exp06` (mpmath, 40 dígitos, previa Gamma): ℓ'(r₀) = 0 numéricamente; T·Cov converge al valor de Laplace φ'(r₀)p₀'(r₀)/(−ℓ''(r₀)) > 0; y la violación aparece desde T = 20 con (ρ, κ) = (5; 0,25), el caso que exp03 no rompía, y desde T = 50 con κ = 0,1.
 - **Resultado.** Teorema 5 en `TEOREMA.md` §8, con prueba elemental (Taylor, sin invocar Laplace). Cuadro completo para la BN de media λR: con κ ≥ 1 falla con toda previa no degenerada; con κ < 1 vale si el soporte está en (0, r*] y falla si hay densidad positiva más allá de r*. **La conjetura del radar R9 queda demostrada.**
 - **Decisión.** Siguiente: Lean del Teorema 1 con previa finita.
+
+## Intento 8 (2026-12-02): Lean de las piezas algebraicas
+- **Idea.** Formalizar lo que es álgebra pura: la desigualdad de Chebyshev con razón de verosimilitudes monótona sobre una previa finita (es la suficiencia con previa finita), la necesidad con dos puntos, la combinación de Panjer y el no-go.
+- **Qué se testeó.** `lean/Teorema.lean` con `lake env lean`; `#print axioms` de los cuatro teoremas.
+- **Resultado.** Compila sin `sorry`, con axiomas estándar. `cheb_finito` usa productos cruzados (sin dividir) y una doble suma con términos ≥ 0, sin hipótesis de positividad de L ni de L'. `no_go` usa `Real.rpow`, con ν > 0 real.
+- **Decisión.** El modelo completo con historias queda para después: hace falta definir historias, el orden ≤_H y la factorización en movimientos elementales.

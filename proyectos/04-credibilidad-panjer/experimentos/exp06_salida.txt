@@ -1,0 +1,16 @@
+alpha=1 rho=5 lam=1 kappa=0.25: r*=15.0 r0=20 s=81.0 ell'(r0)=-8.88e-18 limite T*Cov=4.83253e-6
+   T=    1: T*Cov=-7.49921e-5  D_T=-0.000205725  no viola
+   T=    5: T*Cov=-6.39791e-6  D_T=-3.36843e-6  no viola
+   T=   20: T*Cov=3.03779e-6  D_T=3.99528e-7  VIOLA
+   T=  100: T*Cov=4.55895e-6  D_T=1.20331e-7  VIOLA
+   T=  400: T*Cov=4.76875e-6  D_T=3.15017e-8  VIOLA
+alpha=1 rho=1 lam=1 kappa=0.5: r*=1.0 r0=3 s=3.0 ell'(r0)=0.0 limite T*Cov=0.0147618
+   T=    1: T*Cov=0.00306289  D_T=0.00655975  VIOLA
+   T=    5: T*Cov=0.0086056  D_T=0.00384152  VIOLA
+   T=   20: T*Cov=0.0125044  D_T=0.00142816  VIOLA
+   T=  100: T*Cov=0.0142479  D_T=0.000328268  VIOLA
+alpha=2 rho=2 lam=1 kappa=0.1: r*=18.0 r0=30 s=57.375 ell'(r0)=-9.57e-45 limite T*Cov=8.77532e-5
+   T=    1: T*Cov=-0.000492983  D_T=-0.000799407  no viola
+   T=   10: T*Cov=-7.94464e-5  D_T=-1.184e-5  no viola
+   T=   50: T*Cov=3.47579e-5  D_T=1.03291e-6  VIOLA
+   T=  200: T*Cov=7.01769e-5  D_T=5.23874e-7  VIOLA

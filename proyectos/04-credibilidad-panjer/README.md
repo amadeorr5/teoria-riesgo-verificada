@@ -44,7 +44,8 @@ Modelo colectivo con efecto aleatorio común R > 0 (comonótono, como en el Thm 
 
 ## Estado de la formalización
 - `lean/Contraejemplo.lean`: contraejemplo exacto, compila sin `sorry`; `#print axioms` da propext, Classical.choice y Quot.sound.
-- El Teorema 1 no está formalizado: el paso de medida (posterior, Chebyshev) es pesado. Candidato: la versión con previa finita, que es álgebra pura.
+- `lean/Teorema.lean`: piezas algebraicas del Teorema 1 y de los corolarios, sin `sorry` y con axiomas estándar. Son `cheb_finito` (suficiencia con previa finita: la razón de verosimilitudes monótona hace crecer la esperanza posterior), `dos_puntos_necesidad` (Paso 5), `panjer_combinacion` (Corolario 2) y `no_go` (Corolario 3: a(r)/r^ν no decreciente, a < 1 y soporte no acotado ⇒ a ≡ 0).
+- Falta en Lean: el modelo completo con historias (la factorización de la verosimilitud en movimientos elementales) y el paso de medida (previas generales, Teorema 5).
 
 ## Decisiones
 - 2026-12-02: se usan (a,b) para Panjer y κ (o ν en general) para la forma de la severidad, porque el paper llama a a la forma Gamma.
