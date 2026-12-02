@@ -145,3 +145,29 @@ Dadas marginales $F_1,\dots,F_n$ en $\mathbb N_0$, sea $D_n = \{X_1+\dots+X_n : 
 ### Enunciado agregado para el punto de control
 - **LaTeX.** Para las pmf en {0..5} con pesos (3,1,1,1,1,1)/8, (1,1,20,1,1,1)/25 y (1,1,1,1,8,1)/13 (unimodales) no existe una suma mínima en orden convexo.
 - **Lean.** `Chico.no_existe_minimo : ¬ ∃ π, EsMinimoConvexo f1 f2 f3 π`.
+
+## 2026-12-02 (noche): Fase 5, conjetura C3 (pmf decrecientes heterogéneas)
+
+### Literatura
+- **Jakobsons, Han & Wang (2016, SAJ)**, PDF leído (versión del 15/01/2015). Prueban que el mínimo existe con marginales **heterogéneas con densidades decrecientes**: "in the case of decreasing densities the problem is fully solved" (p. 17). La estructura es colas mutuamente excluyentes más un cuerpo *jointly mixable* (constante). → **C3 es la versión DISCRETA** de ese teorema. En lo discreto no hay suma constante por los átomos, y la prueba continua no se traslada.
+- Búsqueda (02/12): no encontré *joint mixability* discreta para pmf decrecientes. Wang & Wang (MOR) trabaja en el caso continuo (densidades escalonadas). Cossette et al. 2025 = arXiv:2504.17679, "Extremal negative dependence and the strongly Rayleigh property" (título corregido en la bib).
+
+### Evidencia de C3 (`exp08`)
+- **550/550 casos con certificado EXACTO de existencia**: n = 3 con L ≤ 5 (400) y n = 4 con L ≤ 3 (150).
+- Forma explícita "colas excluyentes + cuerpo en {t*−1, t*}" con t* = min{k ≥ 1 : Σ E min(Xᵢ,k) ≤ k}: vale en 371/400 (n = 3) y en 150/150 (n = 4, L ≤ 3). Con L = 2 vale en 300/300.
+- **Diferencia con el caso continuo:** en ~7 % de los casos con n = 3 el mínimo existe pero NO tiene esa forma. Tampoco lo describen la cota del Lema ni la cota por particiones (`exp09`, 10/150 fallas). Lo discreto es genuinamente distinto.
+
+### Subproblema: marginales decrecientes en {0,1,2} (`exp10`–`exp14`)
+- **Teorema candidato T.** Sean Xᵢ con pmf no crecientes en {0,1,2} (rᵢ ≥ pᵢ ≥ qᵢ).
+  - (i) Si Σ P(Xᵢ ≥ 1) ≤ 1, el acoplamiento excluyente es el mínimo (trivial).
+  - (ii) Si no, existe un acoplamiento con S ∈ {⌊μ⌋, ⌈μ⌉}, que por lo tanto es el mínimo.
+- `exp10`: (ii) vale en 1.200/1.200 (n = 2..5). Con sólo p ≥ q falla (74/300 con n = 2); sin restricciones falla aún más. **La hipótesis r ≥ p también hace falta.**
+- Construcciones que NO alcanzan:
+  - (`exp11`) Fᵢ contiguos con los G al final.
+  - (`exp12`) Apilado puro de los 2n arcos en cualquier orden: falla en 191/200 casos con n = 2.
+  - (`exp13`) Fᵢ consecutivos con los G repartidos por flujo: falla en 82/150 casos con n = 3. Hace falta repartir los solapamientos de los F, no concentrarlos en una sola costura.
+- **`exp14`: descripción poliedral.** Las facetas de conv{(1{xᵢ≥1}, 1{xᵢ=2})ᵢ : x ∈ {0,1,2}ⁿ, Σx ∈ {c, c+1}} son, con n = 3 y n = 4 y todo c, las triviales más las **desigualdades de conteo**: para I, J disjuntos,
+  m(I,J,c) ≤ Σ_{i∈I} P(Xᵢ≥1) + Σ_{j∈J} P(Xⱼ=2) ≤ M(I,J,c),
+  donde M y m son el máximo y el mínimo de #{i∈I : xᵢ≥1} + #{j∈J : xⱼ=2} sobre los patrones permitidos.
+  - **Conjetura H:** esa descripción vale para todo n.
+  - Plan: (1) probar H; (2) probar que "decrecientes + T > 1 ⇒ desigualdades de conteo con c = ⌊μ⌋" (elemental). Así queda T(ii) y el caso L = 2 de C3.

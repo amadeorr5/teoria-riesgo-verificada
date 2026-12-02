@@ -1,0 +1,4 @@
+50: fallas a=0 b=0 c=0 (5s)
+100: fallas a=0 b=0 c=0 (11s)
+150: fallas a=0 b=0 c=0 (17s)
+FIN {'a_falla': 0, 'b_falla': 0, 'c_falla': 0, 'probados': 150, 'certificados_exactos': 150}
