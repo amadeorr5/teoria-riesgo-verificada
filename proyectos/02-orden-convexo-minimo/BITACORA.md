@@ -183,3 +183,10 @@ Dadas marginales $F_1,\dots,F_n$ en $\mathbb N_0$, sea $D_n = \{X_1+\dots+X_n : 
 - `exp16`: restringir a B = #{Xᵢ ≥ 1} ∈ {⌊T⌋, ⌈T⌉} no pierde factibilidad: 0/1.800 fallas, n = 2..7. Es la estructura a probar.
 - `exp15`: la inducción por fusiones dentro de la clase decreciente no cierra.
 - `exp17`: la inducción en c por fusiones complementarias Z = Xᵢ + Xⱼ − 1, cerrando con la caracterización exacta de c = 1, tampoco cierra (44/150 casos sin cadena con n = 3). Hay que pasar de dos riesgos a la vez a una construcción por capas.
+
+### 2026-12-02 — μ > 2, intento con arcos + flujo (exp18)
+
+- Idea probada: poner cada F_i = {X_i ≥ 1} como arco en el círculo, apilados (así N_F ∈ {b, b+1}), y elegir G_i = {X_i = 2} ⊂ F_i con un LP de flujo por átomos para que S ∈ {c, c+1}. Se prueban los n! órdenes de apilado.
+- Resultado (leyes decrecientes al azar, μ > 2): n = 3, sólo 52/300 casos admiten algún orden; n = 4, 176/200. **Los F en arcos no alcanzan**: el acoplamiento mínimo necesita F que no sean arcos consecutivos (en el LP de exp16 aparecen patrones con B = b y B = b+1 mezclados de forma no cíclica).
+- Conclusión: descartada la construcción de arcos (confirma lo visto en exp11/exp13). Queda la vía de las desigualdades de conteo (conjetura H) o una construcción de F por "plegado doble" como en el caso c = 1.
+- Archivo: `experimentos/exp18_arcos_flujo.py`.
