@@ -33,3 +33,9 @@
 - **Qué se testeó.** `exp05`: convergencia de P(S≥y)y/2 a G_θ(w) (exacto, N = 5, 7, 9). `exp04`: 10 pares, con comparación exacta en todos los átomos ≤ 2^9.
 - **Resultado.** Teorema 4 demostrado: dominancia ⇒ masas por fase iguales. Contiene a los Teoremas 1 y 3 como casos. **Conjetura 5:** dominancia ⇔ refinamiento por mitades dentro de cada fase. "⇐" es un teorema; "⇒" tiene evidencia (exp04: 4/4 refinamientos dominan en la dirección predicha y 3/3 cruzados no dominan en ninguna), pero no está probada.
 - **Decisión.** Siguiente: un segundo orden para "⇒".
+
+## Intento 7 (2026-12-02): ⇒ de la Conjetura 5, búsqueda exhaustiva en la clase diádica
+- **Idea.** Antes de buscar el segundo orden, probar la conjetura en todos los pares de vectores de Kraft chicos.
+- **Qué se testeó.** `exp06` (k ≤ 3, largo ≤ 5) y `exp07` (k ≤ 4, largo ≤ 6, 132 pares ordenados). La dominancia se verificó exacta en todos los umbrales ≤ 2^{10}, con aritmética entera (`diad.py`, cruzado contra el método lento de `sp.py` en los casos chicos).
+- **Resultado.** **Hay dominancia sin refinamiento en 9 pares**: el más chico es (1/2, 1/8, 1/8, 1/8, 1/8) ≤_st (1/4, 1/4, 1/4, 1/8, 1/8), verificado hasta y ≤ 2048. La Conjetura 5 es probablemente falsa, aunque no está demostrado porque falta controlar la cola infinita. La reducción por bloques no sirve: (2/3, 1/6, 1/6) y (1/3, 1/3, 1/3) no se comparan. La mayorización tampoco caracteriza: hay 3 pares con θ ≻ φ y sin dominancia (eso sí es exacto, porque fallan en un umbral finito). En cambio, no hubo dominancia sin mayorización: **Conjetura 6**, dominancia ⇒ mayorización.
+- **Decisión.** Para refutar la Conjetura 5 con rigor hace falta probar la dominancia del par anterior para todo y. Eso pide la expansión de la cola a segundo orden con constantes explícitas (Δ₂(y) ≥ c·y^{-2} uniforme en la fase) más el chequeo finito ya hecho. Es el siguiente paso.
