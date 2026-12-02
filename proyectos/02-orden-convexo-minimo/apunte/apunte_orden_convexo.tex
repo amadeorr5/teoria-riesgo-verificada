@@ -1,0 +1,1580 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{listings}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepgfplotslibrary{groupplots}
+
+% ---------------------------------------------------------------- Lean
+\lstdefinelanguage{lean}{
+  keywords={theorem,lemma,def,structure,where,by,fun,have,show,intro,exact,rw,simp,ring,induction,with,rcases,obtain,calc,noncomputable,namespace,end,open,variable,Prop},
+  comment=[l]{--}, morecomment=[s]{/-}{-/},
+  string=[b]",
+}
+\lstset{language=lean, basicstyle=\ttfamily\small, keywordstyle=\bfseries\color{blue!50!black},
+  commentstyle=\itshape\color{black!60},
+  columns=fullflexible, breaklines=true, frame=lines, framerule=0.3pt, xleftmargin=1em, xrightmargin=1em,
+  aboveskip=6pt,
+  literate={ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+           {≤}{{$\le$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {→}{{$\to$}}1 {¬}{{$\neg$}}1
+           {∏}{{$\prod$}}1 {∈}{{$\in$}}1
+           {ℤ}{{$\mathbb{Z}$}}1 {π}{{$\pi$}}1 {φ}{{$\varphi$}}1 {∑}{{$\sum$}}1
+           {₁}{{$_1$}}1 {₂}{{$_2$}}1 {₃}{{$_3$}}1 {₊}{{$_+$}}1 {<}{{$<$}}1}
+
+% ---------------------------------------------------------------- entornos
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+% etiquetas de estado
+\newcommand{\etiq}[2]{\tcbox[on line,colback=#1!12!white,colframe=#1!70!black,boxrule=0.4pt,arc=1.5pt,
+  left=2pt,right=2pt,top=0.5pt,bottom=0.5pt,boxsep=0pt,fontupper=\scriptsize\sffamily\bfseries]{#2}}
+\newcommand{\clasico}{\etiq{black}{CLÁSICO}}
+\newcommand{\nuevo}{\etiq{green}{NUEVO (PROYECTO 02)}}
+\newcommand{\enlean}{\etiq{blue}{VERIFICADO EN LEAN}}
+\newcommand{\enpapel}{\etiq{teal}{DEMOSTRADO EN PAPEL}}
+\newcommand{\conj}{\etiq{red}{CONJETURA}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cx}{\le_{\mathrm{cx}}}
+\newcommand{\TVaR}{\operatorname{TVaR}}
+\newcommand{\VaR}{\operatorname{VaR}}
+\newcommand{\Bin}{\mathrm{Bin}}
+
+\title{La suma más segura de riesgos de conteo\\[3pt]
+\large Orden convexo mínimo, un contraejemplo unimodal y tres conjeturas\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{2 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Expone resultados clásicos sobre orden convexo y dependencia extrema y,
+además, los resultados y conjeturas propios del Proyecto~02 (orden convexo mínimo), siempre
+marcados con una etiqueta: \clasico, \nuevo, \enpapel, \enlean\ o \conj. Lo que lleva la etiqueta
+de conjetura no está demostrado. Todos los números salen de los scripts de
+\texttt{proyectos/02-orden-convexo-minimo/experimentos/} (corridos para este apunte, en aritmética
+racional cuando se indica) o de la bitácora del proyecto. Uso punto decimal, igual que en el código.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{Motivación: riesgos con marginales conocidas y dependencia desconocida}
+% =====================================================================
+
+\begin{idea}
+Muchas veces conocemos bien cada riesgo por separado (su distribución \emph{marginal}) pero no
+sabemos cómo se mueven juntos. Entonces la ley de la suma no está determinada: hay toda una familia
+de sumas posibles. La más ``peligrosa'' se conoce desde hace mucho (la comonótona). La pregunta de
+este apunte es la opuesta: \emph{¿hay una suma que sea la más segura de todas a la vez, para
+cualquier medida de riesgo razonable?} A veces sí, a veces no, y no se sabe bien cuándo.
+\end{idea}
+
+Pensá en una aseguradora con tres líneas de negocio (automotores, hogar, granizo). Para cada línea
+tiene un buen modelo de la \emph{cantidad} de siniestros del año: $X_1$, $X_2$, $X_3$, ajustadas con un
+GLM de frecuencia (Poisson o binomial negativa) o, en carteras chicas, binomiales. Lo que no tiene es
+un buen modelo de la dependencia entre líneas: hay pocos años de historia y la correlación estimada
+es muy ruidosa. La cantidad total
+\[
+  S = X_1 + X_2 + X_3
+\]
+determina, por ejemplo, la carga operativa de liquidación o el costo de un reaseguro por cantidad de
+siniestros. Si solo conocemos las marginales, $S$ puede ser cualquier elemento de la clase
+\[
+  \mathcal{S}_n(F_1,\dots,F_n) = \{X_1+\dots+X_n : X_i\sim F_i,\ \text{con cualquier dependencia}\}.
+\]
+Esta clase aparece con este nombre en Bernard, Jiang y Wang~\cite{BJW2014} (\emph{admissible risk
+class}). Preguntas naturales:
+\begin{itemize}
+  \item ¿Cuál es la \textbf{prima stop-loss} $\E(S-k)_+$ más chica posible para una prioridad $k$?
+  \item ¿Cuál es la \textbf{varianza} más chica posible de $S$?
+  \item ¿Cuál es el $\TVaR_p(S)$ (\emph{expected shortfall}) más chico posible?
+\end{itemize}
+Cada pregunta, por separado, es un problema de optimización que se puede resolver. Lo sorprendente
+es que a veces una \emph{misma} dependencia resuelve todas a la vez: hay una suma $S^*$ que es
+la más chica en \emph{orden convexo}, $S^*\cx S$ para toda $S$ de la clase. Esa suma da cotas
+inferiores ajustadas para todas las primas stop-loss, la varianza y el TVaR simultáneamente. Es el
+mejor caso posible de diversificación: el ``piso'' del riesgo agregado.
+
+\paragraph{¿Por qué sirve un piso?} El techo (la suma comonótona) es lo que se usa en un enfoque
+prudente de capital. El piso sirve para otras cosas: mide cuánto beneficio de diversificación es
+\emph{posible} como máximo (si un modelo interno promete más diversificación que el piso, está mal),
+da la cota inferior en la tarificación de un reaseguro cuando no se conoce la dependencia, y cuando
+la dependencia se puede elegir (por ejemplo, al combinar posiciones que se compensan) es la
+combinación óptima simultánea para todas esas medidas.
+
+\paragraph{Conexión con el apunte anterior.} En el apunte de Sundt--Jewell vimos que las
+distribuciones de conteo con recursión $p_n=(a+b/n)p_{n-1}$ son exactamente la degenerada, la
+Poisson, la binomial y la binomial negativa (la clase de Panjer). El Proyecto~02 nació de
+preguntar: \emph{si las marginales son de la clase de Panjer, ¿existe siempre la suma mínima en orden
+convexo?} El problema general (con marginales arbitrarias) es abierto~\cite{Wang2015}; para conteos
+de Panjer no encontramos que nadie lo hubiera tratado. En el camino aparecieron un resultado negativo
+nuevo (Sección~\ref{sec:contraej}), un teorema positivo nuevo para un caso chico
+(Sección~\ref{sec:012}) y tres conjeturas (Sección~\ref{sec:conjeturas}).
+
+\paragraph{Mapa del apunte.} Secciones~\ref{sec:orden}--\ref{sec:lp}: herramientas clásicas (orden
+convexo, acoplamientos, programación lineal). Secciones~\ref{sec:contraej}--\ref{sec:012}: lo
+nuevo. Sección~\ref{sec:conexiones}: conexiones con lo que ya sabés. Al final de cada sección hay
+ejercicios; las pistas y soluciones están en el Apéndice~\ref{sec:soluciones}.
+
+% =====================================================================
+\section{El orden convexo}\label{sec:orden}
+% =====================================================================
+
+\begin{definicion}[Orden convexo]\clasico\
+Sean $X$, $Y$ variables aleatorias con media finita. Decimos que $X$ es \emph{menor en orden
+convexo} que $Y$, y escribimos $X\cx Y$, si
+\[
+  \E\varphi(X)\le\E\varphi(Y)\qquad\text{para toda función convexa } \varphi
+\]
+(para la que las esperanzas existan).
+\end{definicion}
+
+\begin{idea}[: misma media, menos dispersión]
+Con $\varphi(x)=x$ y $\varphi(x)=-x$ (las dos convexas) sale $\E X=\E Y$: el orden convexo solo
+compara variables con \emph{la misma media}. Con $\varphi(x)=x^2$ sale $\Var X\le\Var Y$. Pero es
+mucho más fuerte que comparar varianzas: dice que $Y$ es ``más dispersa'' en todos los sentidos
+convexos. Una forma de verlo: $X\cx Y$ si y solo si se puede construir $Y$ como $X$ más un ruido
+de media cero condicional (una martingala de un paso); es el teorema de Strassen, ver
+\cite[Cap.~1]{MullerStoyan2002} o \cite[Cap.~3]{ShakedShanthikumar2007}.
+\end{idea}
+
+\subsection{Primas stop-loss}
+
+Para una prioridad (retención) $k$, la prima stop-loss pura es $\pi_X(k)=\E(X-k)_+$, con
+$x_+=\max(x,0)$. Como $x\mapsto(x-k)_+$ es convexa, $X\cx Y$ implica $\pi_X(k)\le\pi_Y(k)$ para todo
+$k$. La recíproca, con igualdad de medias, es el criterio clásico:
+
+\begin{teorema}[Criterio stop-loss]\clasico\label{thm:sl}
+Si $\E X=\E Y$, entonces $X\cx Y$ si y solo si $\E(X-k)_+\le\E(Y-k)_+$ para todo $k\in\mathbb{R}$.
+\end{teorema}
+
+Ver \cite[Cap.~1]{MullerStoyan2002} o \cite[Cap.~3]{ShakedShanthikumar2007}; en el lenguaje
+actuarial, $X\cx Y$ es ``orden stop-loss con igual media'' \cite{KaasEtAl2008,DenuitEtAl2005}.
+
+Para variables \emph{enteras} alcanza con prioridades enteras, porque $k\mapsto\E(X-k)_+$ es lineal
+entre dos enteros consecutivos (Ejercicio~\ref{ej:lineal}). Esta versión es la que usamos todo el
+tiempo, y la demostramos completa porque es la que está formalizada en Lean.
+
+\begin{teorema}[Criterio stop-loss entero]\clasico\ \enlean\label{thm:slent}
+Sean $S$, $S'$ con valores en $\{0,1,\dots,N\}$ y $\E S=\E S'$. Si $\E(S-k)_+\le\E(S'-k)_+$ para
+todo $k\in\N$, entonces $\E\varphi(S)\le\E\varphi(S')$ para toda $\varphi$ convexa.
+\end{teorema}
+
+La herramienta es una fórmula de Taylor discreta. Para $\varphi$ definida en los enteros escribimos
+$\Delta\varphi(j)=\varphi(j+1)-\varphi(j)$ y
+$\Delta^2\varphi(j)=\varphi(j+2)-2\varphi(j+1)+\varphi(j)$.
+
+\begin{lema}[Taylor discreto]\label{lem:taylor}
+Para todo $s\in\N$,
+\[
+  \varphi(s)=\varphi(0)+s\,\Delta\varphi(0)+\sum_{j\ge0}\Delta^2\varphi(j)\,(s-j-1)_+ .
+\]
+\end{lema}
+
+\begin{proof}
+Por telescopía, $\Delta\varphi(m)=\Delta\varphi(0)+\sum_{j<m}\Delta^2\varphi(j)$. Sumando para
+$m=0,\dots,s-1$:
+\[
+  \varphi(s)-\varphi(0)=\sum_{m<s}\Delta\varphi(m)
+  = s\,\Delta\varphi(0)+\sum_{m<s}\sum_{j<m}\Delta^2\varphi(j)
+  = s\,\Delta\varphi(0)+\sum_{j}\Delta^2\varphi(j)\cdot\#\{m: j<m<s\}.
+\]
+Y $\#\{m:j+1\le m\le s-1\}=(s-j-1)_+$.
+\end{proof}
+
+\begin{proof}[Demostración del Teorema~\ref{thm:slent}]
+Si $\varphi$ es convexa, $\Delta^2\varphi(j)\ge0$ (la pendiente de una convexa crece). Tomando
+esperanza en el Lema~\ref{lem:taylor},
+\[
+  \E\varphi(S)=\varphi(0)+\E S\,\Delta\varphi(0)+\sum_{j=0}^{N}\Delta^2\varphi(j)\,\E(S-j-1)_+ ,
+\]
+y lo mismo para $S'$. El término de la media coincide, y cada término de la suma es menor o igual
+para $S$ porque $\Delta^2\varphi(j)\ge0$ y $\E(S-(j+1))_+\le\E(S'-(j+1))_+$.
+\end{proof}
+
+\begin{idea}[: por qué alcanza con las stop-loss]
+La fórmula de Taylor dice que toda función convexa en los enteros es ``una recta más una suma con
+pesos positivos de funciones stop-loss''. Las stop-loss son los ladrillos de las convexas. Por
+eso, comparar todas las stop-loss es comparar todas las convexas.
+\end{idea}
+
+\subsection{Un ejemplo: tres dependencias para las mismas binomiales}\label{sec:ejbin}
+
+Tomemos $X_1\sim\Bin(2;0.3)$, $X_2\sim\Bin(3;0.5)$ y $X_3\sim\Bin(4;0.2)$, con $\E S=2.9$.
+Comparamos tres sumas de la clase:
+\begin{itemize}
+  \item \textbf{independiente:} la convolución de las tres;
+  \item \textbf{comonótona:} $X_i=F_i^{-1}(U)$ con la misma uniforme $U$; todas grandes a la vez;
+  \item \textbf{mínima:} la que encuentra el programa lineal de la Sección~\ref{sec:lp}, con ley
+  \[
+    P(S^*=2)=\tfrac{127}{1250},\qquad P(S^*=3)=\tfrac{1121}{1250},\qquad P(S^*=4)=\tfrac{1}{625}.
+  \]
+  Que esta suma es el mínimo en orden convexo está \emph{verificado en Lean}: es el teorema
+  \texttt{Binomiales.existe\_minimo} de la Sección~\ref{sec:lean}.
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\caption{Primas stop-loss $\E(S-k)_+$ de las tres sumas del ejemplo (exactas, redondeadas a 4
+decimales). La mínima coincide con la cota de Jensen $(\mu-k)_+$ salvo en $k=3$, donde vale
+$1/625=0.0016$.}\label{tab:sl}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+mínima & 2.9 & 1.9 & 0.9 & 0.0016 & 0 & 0 & 0 & 0 & 0\\
+independiente & 2.9 & 1.9251 & 1.0720 & 0.4695 & 0.1527 & 0.0349 & 0.0052 & 0.0005 & 0.0000\\
+comonótona & 2.9 & 2.025 & 1.4346 & 0.9246 & 0.4246 & 0.2438 & 0.1188 & 0.0288 & 0.0016\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=6.2cm,xlabel={prioridad $k$},ylabel={$\E(S-k)_+$},
+  xmin=0,xmax=9,ymin=0,ymax=3,legend style={font=\small,at={(0.98,0.98)},anchor=north east},
+  grid=major,grid style={black!10}]
+\addplot[black!60,dashed,thick,domain=0:9,samples=50] {max(2.9-x,0)};
+\addlegendentry{cota de Jensen $(\mu-k)_+$}
+\addplot[blue!70!black,very thick,mark=*,mark size=1.6pt] coordinates
+  {(0,2.9)(1,1.9)(2,0.9)(3,0.0016)(4,0)(5,0)(6,0)(7,0)(8,0)(9,0)};
+\addlegendentry{mínima $S^*$}
+\addplot[green!50!black,thick,mark=square*,mark size=1.4pt] coordinates
+  {(0,2.9)(1,1.925088)(2,1.072032)(3,0.469536)(4,0.152704)(5,0.034914)(6,0.005246)(7,0.000462)(8,0.000018)(9,0)};
+\addlegendentry{independiente}
+\addplot[red!70!black,thick,mark=triangle*,mark size=1.8pt] coordinates
+  {(0,2.9)(1,2.025)(2,1.4346)(3,0.9246)(4,0.4246)(5,0.2438)(6,0.1188)(7,0.0288)(8,0.0016)(9,0)};
+\addlegendentry{comonótona}
+\end{axis}
+\end{tikzpicture}
+\caption{Transformadas stop-loss $k\mapsto\E(S-k)_+$ de tres sumas con las mismas marginales
+$\Bin(2;0.3)$, $\Bin(3;0.5)$, $\Bin(4;0.2)$. Las curvas están ordenadas de abajo hacia arriba:
+$S^*\cx S_{\text{indep}}\cx S_{\text{comon}}$. Todas arrancan en $\mu=2.9$ (pendiente $-1$ a la
+izquierda) y terminan en $0$. Ninguna puede pasar por debajo de la recta quebrada $(\mu-k)_+$.}
+\label{fig:sl}
+\end{figure}
+
+Las varianzas confirman el orden: $\Var S^*=233/2500=0.0932$, $\Var S_{\text{indep}}=1.81$,
+$\Var S_{\text{comon}}=4.8936$. El TVaR también (cuentas exactas):
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & mínima & independiente & comonótona\\
+\midrule
+$\TVaR_{0.90}(S)$ & $3.016$ & $5.3491$ & $7.188$\\
+$\TVaR_{0.95}(S)$ & $3.032$ & $5.6983$ & $7.576$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El motivo es la fórmula de Rockafellar--Uryasev
+$\TVaR_p(S)=\min_t\{t+\E(S-t)_+/(1-p)\}$: el TVaR es un mínimo de funciones stop-loss, así que
+respeta el orden convexo \cite{DenuitEtAl2005}.
+
+\begin{idea}[: dos puntos consecutivos es lo mejor posible]
+Para una variable entera con media $\mu$, la ley más concentrada posible pone toda la masa en los
+dos enteros que rodean a $\mu$: $\lfloor\mu\rfloor$ y $\lfloor\mu\rfloor+1$. Esa ley alcanza la
+cota de Jensen $(\mu-k)_+$ en todo $k$ entero, así que es mínima en orden convexo entre
+\emph{todas} las variables enteras con media $\mu$ (Ejercicio~\ref{ej:dospuntos}). En el ejemplo, $S^*$
+casi lo logra: pone masa $1/625$ en $4$, y eso es inevitable porque con probabilidad
+$0.2^4=1/625$ la tercera línea sola ya tiene 4 siniestros.
+\end{idea}
+
+\subsection*{Ejercicios}
+
+\begin{ejercicio}\label{ej:momentos}
+Mostrá que $X\cx Y$ implica $\E X=\E Y$ y $\Var X\le\Var Y$. Dá un ejemplo de $X$, $Y$ con igual
+media, $\Var X<\Var Y$ y $X\not\cx Y$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:bern}
+Sean $X_1,X_2\sim$ Bernoulli$(1/2)$. Calculá $\E(S-k)_+$ para $k=0,1,2$ y $\Var S$ en tres casos:
+contramonótonas ($X_2=1-X_1$), independientes y comonótonas ($X_2=X_1$). Ordená las tres sumas.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:lineal}
+Si $S$ es entera, mostrá que $k\mapsto\E(S-k)_+$ es lineal en cada $[j,j+1]$, con pendiente
+$-P(S\ge j+1)$. Concluí que en el Teorema~\ref{thm:sl} alcanza con $k$ enteros.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:taylor}
+Verificá el Lema~\ref{lem:taylor} para $\varphi(s)=s^2$ y $s=3$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:dospuntos}
+Sea $\mu\ge 0$ y $c=\lfloor\mu\rfloor$. Sea $T$ la ley en $\{c,c+1\}$ con media $\mu$. Probá que
+$\E(T-k)_+=(\mu-k)_+$ para todo $k$ entero y concluí que $T\cx S$ para toda $S$ entera con
+$\E S=\mu$.
+\end{ejercicio}
+
+% =====================================================================
+\section{Acoplamientos, comonotonía y mezclabilidad}\label{sec:acople}
+% =====================================================================
+
+\subsection{La clase de Fréchet}
+
+Un \emph{acoplamiento} de $F_1,\dots,F_n$ es una ley conjunta del vector $(X_1,\dots,X_n)$ con esas
+marginales. El conjunto de todos es la \emph{clase de Fréchet}. Si las marginales viven en
+$\{0,\dots,L_i\}$, un acoplamiento es simplemente una tabla $\pi(x_1,\dots,x_n)\ge0$ con sumas
+marginales dadas: para $n=2$, una matriz con sumas por filas $f_1$ y por columnas $f_2$ (como en
+un problema de transporte); para $n=3$, un ``cubo'' de números.
+
+\begin{definicion}\clasico\
+Decimos que $S^*\in\mathcal{S}_n$ es la \emph{suma mínima en orden convexo} si $S^*\cx S$ para
+toda $S\in\mathcal{S}_n$. Si existe, su ley es única (dos mínimos son mutuamente menores, y el orden
+convexo es antisimétrico en leyes).
+\end{definicion}
+
+\subsection{El techo: la comonotonía}
+
+\begin{teorema}[Máximo comonótono]\clasico\
+Para cualquier acoplamiento, $X_1+\dots+X_n\cx F_1^{-1}(U)+\dots+F_n^{-1}(U)$, con $U$ uniforme en
+$(0,1)$.
+\end{teorema}
+
+Es el resultado central de la teoría de comonotonía en seguros
+\cite{DhaeneEtAl2002,KaasEtAl2008,DenuitEtAl2005}. Funciona para cualquier $n$ y cualquier
+marginal: el máximo \emph{siempre existe}. El mínimo es otra historia.
+
+\subsection{El piso para dos riesgos: la contramonotonía}
+
+\begin{teorema}[Mínimo contramonótono, $n=2$]\clasico\
+Para $n=2$, la suma $F_1^{-1}(U)+F_2^{-1}(1-U)$ es la mínima en orden convexo.
+\end{teorema}
+
+Ver \cite{MullerStoyan2002,Ruschendorf2013}. La idea: cuando uno es grande, el otro es chico.
+Con dos riesgos esa idea se puede llevar al extremo sin contradicciones. Con tres no: si $X_1$ es
+grande, queremos $X_2$ y $X_3$ chicos, pero entonces $X_2$ y $X_3$ son ``chicos juntos'', o sea que
+están positivamente asociados entre sí. La contramonotonía no se generaliza directamente a
+$n\ge3$, y ahí empieza el problema.
+
+\subsection{Mezclabilidad completa}
+
+\begin{definicion}\clasico\
+$F$ es \emph{$n$-completamente mezclable} si existen $X_1,\dots,X_n\sim F$ con
+$X_1+\dots+X_n$ constante. Más en general, $(F_1,\dots,F_n)$ es \emph{conjuntamente mezclable} si
+existe un acoplamiento con suma constante.
+\end{definicion}
+
+Si hay mezclabilidad, la suma constante $\mu$ es obviamente el mínimo: por Jensen,
+$\E\varphi(S)\ge\varphi(\mu)$ para toda $S$ con media $\mu$. Un ejemplo discreto: si $X_i$ es
+uniforme en $\{0,1,2\}$ y $n=3$, el cuadrado latino
+\[
+  (X_1,X_2,X_3)\in\{(0,1,2),\,(1,2,0),\,(2,0,1)\},\quad\text{cada uno con prob. } 1/3,
+\]
+da $S\equiv3$. El panorama de la mezclabilidad está en las reseñas de Wang~\cite{Wang2015} y de
+Puccetti y Wang~\cite{PuccettiWang2015}. Para variables enteras la mezcla completa exacta es rara
+(la media de la suma tiene que ser entera, entre otras cosas), y por eso la pregunta relevante es
+qué pasa cuando \emph{no} hay mezcla completa.
+
+\subsection{Qué se sabe del mínimo para \texorpdfstring{$n\ge3$}{n>=3}}
+
+\begin{itemize}
+  \item \textbf{No siempre existe.} Bernard, Jiang y Wang~\cite[Ej.~3.1]{BJW2014} dan tres
+  marginales uniformes en tres puntos sin mínimo: $\{0,3,8\}$, $\{0,6,16\}$ y $\{0,7,13\}$.
+  En la Sección~\ref{sec:lp} lo reconstruimos con nuestras herramientas.
+  \item \textbf{Densidades decrecientes, caso homogéneo.} Si $F_1=\dots=F_n$ tiene densidad
+  decreciente, el mínimo existe y tiene una forma explícita: \emph{colas mutuamente excluyentes}
+  (cuando una variable es grande, las demás están en su mínimo) y un \emph{cuerpo constante}
+  \cite[Teos.~3.1--3.3]{BJW2014}.
+  \item \textbf{Densidades decrecientes, caso heterogéneo.} Jakobsons, Han y Wang~\cite{JHW2016}
+  resuelven el caso de marginales distintas con densidades decrecientes, con la misma estructura
+  (colas excluyentes y un cuerpo conjuntamente mezclable).
+  \item \textbf{Expectativa de BJW.} En su §7, BJW escriben que esperan que la cota sea alcanzable
+  ``para todas las densidades unimodales'' bajo condiciones de suavidad.
+  \item \textbf{Bernoulli.} Para marginales Bernoulli el mínimo siempre existe, según Cossette,
+  Marceau, Mutti y Semeraro~\cite{Cossette2025}.\footnote{En la lectura del 30/11/2026 quedó anotada
+  una frase de su §4.2 que parece contradecir su Remark~2; conviene verificarlo en el PDF antes de
+  citarlo en un trabajo.}
+  \item \textbf{Estructura necesaria.} Si el mínimo existe, el vector es
+  \emph{$\Sigma$-contramonótono}, y toda clase de Fréchet tiene algún vector
+  $\Sigma$-contramonótono \cite[Teos.~3.7 y 3.8]{PuccettiWang2015}. O sea: ser
+  $\Sigma$-contramonótono es necesario pero no suficiente.
+  \item \textbf{El problema general es abierto}: Wang~\cite{Wang2015} lo lista como pregunta abierta
+  (``no queda claro bajo qué condiciones existe un mínimo''). En el catálogo de problemas de
+  \texttt{formal-mathfin} figura como MF-OP-018.
+\end{itemize}
+
+\subsection*{Ejercicios}
+
+\begin{ejercicio}\label{ej:bern2}
+Sean $X_1\sim$ Bernoulli$(p)$ y $X_2\sim$ Bernoulli$(q)$ con $p+q\le1$. Describí el acoplamiento
+contramonótono y la ley de la suma. ¿Qué pasa si $p+q>1$?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:mezcla}
+(i) Probá que si existe un acoplamiento con $S$ constante, esa $S$ es la mínima en orden convexo.
+(ii) Mostrá que la uniforme en $\{0,1,2\}$ es $2$-completamente mezclable (pista: contramonotonía) y
+$3$-completamente mezclable (el cuadrado latino del texto). (iii) Mostrá que la Bernoulli$(1/2)$ es
+$2$-completamente mezclable pero no $3$-completamente mezclable, y encontrá la suma mínima para
+$n=3$.
+\end{ejercicio}
+
+% =====================================================================
+\section{Programación lineal y dualidad}\label{sec:lp}
+% =====================================================================
+
+\begin{idea}
+Con soporte finito, un acoplamiento es un vector de números no negativos que cumple ecuaciones
+lineales (las marginales). Minimizar una prima stop-loss es entonces un \emph{programa lineal}:
+el problema de transporte de toda la vida, pero con $n$ marginales en vez de dos. La pregunta
+``¿existe el mínimo?'' se vuelve: ¿hay un \emph{único} plan de transporte que sea óptimo para
+\emph{todas} las prioridades $k$ a la vez?
+\end{idea}
+
+\subsection{Los mínimos uno por uno}
+
+Para cada $k$ entero definimos
+\[
+  m_k=\min_{\pi}\ \E_\pi(S-k)_+ = \min_\pi\sum_{x}\pi(x)\,(x_1+\dots+x_n-k)_+ ,
+\]
+con el mínimo sobre los acoplamientos $\pi$. Es un programa lineal con costo $(x_1+\dots+x_n-k)_+$.
+Su dual es el de \emph{Kantorovich}:
+\[
+  m_k=\max\Big\{\sum_i\sum_v f_i(v)\,u_i(v)\ :\ u_1(x_1)+\dots+u_n(x_n)\le(x_1+\dots+x_n-k)_+
+  \ \text{para todo } x\Big\}.
+\]
+Las $u_i$ son los \emph{potenciales}. La desigualdad fácil de la dualidad (\emph{dualidad débil})
+es la que usamos para certificar: si las $u_i$ cumplen la restricción, entonces para \emph{cualquier}
+acoplamiento,
+\[
+  \sum_i\E u_i(X_i)=\E\Big[\sum_iu_i(X_i)\Big]\le\E(S-k)_+ .
+\]
+Esto es una cuenta de una línea: integrar la desigualdad punto a punto (Ejercicio~\ref{ej:debil}).
+El \emph{transporte óptimo} \cite{Villani2003} y su versión multimarginal estudian justamente estos
+problemas.
+
+\begin{obs}
+Por el Teorema~\ref{thm:slent}, y como todos los acoplamientos dan la misma media,
+\[
+  \text{existe la suma mínima}\iff\text{hay un } \pi \text{ con } \E_\pi(S-k)_+=m_k\ \text{para todo } k.
+\]
+Solo hay finitos $k$ relevantes: para $k\ge\sum_iL_i$ todo vale $0$, y para $k\le0$ vale $\mu-k$.
+\end{obs}
+
+\subsection{El gap}
+
+Para medir cuánto falta para que exista el mínimo definimos el \emph{gap}
+\[
+  t^*=\min_\pi\ \max_k\ \big[\E_\pi(S-k)_+-m_k\big]\ \ge0 .
+\]
+Existe el mínimo si y solo si $t^*=0$. Calcular $t^*$ es otro programa lineal (se agrega una
+variable $t$ y las restricciones $\E_\pi(S-k)_+-m_k\le t$). Su dual entrega \emph{pesos}
+$w_k\ge0$ con $\sum_kw_k=1$ que dicen qué prioridades están ``en conflicto''. Es lo que calcula
+la función \texttt{gap()} de \texttt{lp\_comun.py}.
+
+\begin{obs}[Una lección práctica]
+Con un único peso positivo el gap tiene que ser cero (un $m_k$ aislado siempre se alcanza). En el
+primer experimento aparecieron ``gaps'' de $10^{-6}$ para Poisson truncadas con todo el peso en un
+solo $k$: era ruido numérico del solver. Desde entonces la regla del proyecto es que \emph{ningún
+``no existe'' cuenta sin un certificado exacto en racionales}.
+\end{obs}
+
+\subsection{Certificados}
+
+\begin{proposicion}[Certificado de no existencia]\enlean\label{prop:noex}
+Supongamos que hay prioridades $k_1,\dots,k_r$, pesos $w_j\ge0$, potenciales $u_i$ y acoplamientos
+$\pi_1,\dots,\pi_r$ tales que
+\[
+  \sum_iu_i(x_i)\le\sum_jw_j\,(x_1+\dots+x_n-k_j)_+\quad\text{para todo } x,
+  \qquad\text{y}\qquad
+  \sum_i\sum_vf_i(v)u_i(v)>\sum_jw_j\,\E_{\pi_j}(S-k_j)_+ .
+\]
+Entonces no existe la suma mínima en orden convexo.
+\end{proposicion}
+
+\begin{proof}
+Si $\pi^*$ fuera mínimo, $\E_{\pi^*}(S-k_j)_+\le\E_{\pi_j}(S-k_j)_+$ para cada $j$. Sumando con
+pesos: $\sum_jw_j\E_{\pi^*}(S-k_j)_+\le\sum_jw_j\E_{\pi_j}(S-k_j)_+$. Pero por dualidad débil,
+aplicada a la función convexa $g=\sum_jw_j(\cdot-k_j)_+$, el lado izquierdo es
+$\ge\sum_i\sum_vf_iu_i$. Contradicción con la segunda desigualdad.
+\end{proof}
+
+\begin{proposicion}[Certificado de existencia]\enlean\label{prop:ex}
+Sea $\pi^*$ un acoplamiento. Si para cada $k$ relevante hay potenciales $u_i^k$ factibles (es decir,
+$\sum_iu^k_i(x_i)\le(\sum_ix_i-k)_+$ en toda la grilla) con
+$\E_{\pi^*}(S-k)_+\le\sum_i\sum_vf_i(v)u^k_i(v)$, entonces $S_{\pi^*}$ es la suma mínima.
+\end{proposicion}
+
+\begin{proof}
+Por dualidad débil, $\E_\pi(S-k)_+\ge\sum_i\sum_vf_iu^k_i\ge\E_{\pi^*}(S-k)_+$ para todo $\pi$ y
+todo $k$. Concluye el Teorema~\ref{thm:slent}.
+\end{proof}
+
+Las dos proposiciones son estándar como ideas (dualidad débil); lo propio del proyecto es el formato ``certificado
+finito, chequeable en enteros'' es el aporte metodológico del proyecto: todo se reduce a finitos
+números racionales que una computadora (y Lean) puede verificar sin confiar en el solver. Los
+certificados se obtienen con HiGHS (vía SciPy) en punto flotante y después se \emph{rehacen
+exactos}: los acoplamientos por eliminación de Gauss--Jordan sobre el soporte, y los potenciales
+por holgura complementaria. Al final se chequean todas las desigualdades en racionales
+(\texttt{certificado.py}, \texttt{certificado\_existencia.py}).
+
+\subsection{Un ejemplo chico resuelto a mano}\label{sec:ejmano}
+
+\begin{ejemplo}[El contraejemplo de \texttt{formal-mathfin}]\clasico\label{ej:fm}
+Sean $X_1$, $X_2$, $X_3$ uniformes en los multiconjuntos $\{0,0,4\}$, $\{0,2,5\}$ y $\{0,4,6\}$
+(cada valor con probabilidad $1/3$; $X_1$ vale $0$ con probabilidad $2/3$). Este ejemplo está
+verificado en Lean en la biblioteca \texttt{formal-mathfin} (\texttt{MathFin.exists\_not\_convexOrder\_sum}).
+La media es $\mu=\tfrac43+\tfrac73+\tfrac{10}3=7$.
+\begin{enumerate}
+  \item \emph{$m_6=1=\mu-6$.} Como $\E(S-6)_+\ge\E(S-6)=1$, el mínimo vale $1$ si y solo si se puede
+  lograr $S\ge6$ siempre. Se puede: $(4,2,0)$, $(0,0,6)$, $(0,5,4)$, cada uno con probabilidad
+  $1/3$, dan $S\in\{6,6,9\}$.
+  \item \emph{$m_8=0$.} Hay que lograr $S\le8$ siempre: $(4,0,4)$, $(0,2,6)$, $(0,5,0)$ dan
+  $S\in\{8,8,5\}$.
+  \item \emph{No se pueden las dos cosas a la vez.} Un mínimo tendría que dar $S\in\{6,7,8\}$ casi
+  seguramente. Miremos el evento $\{X_2=5\}$, de probabilidad $1/3$: ahí $S=5+X_1+X_3$, con
+  $X_1+X_3\in\{0,4,6,8,10\}$, así que $S\in\{5,9,11,13,15\}$. Nunca cae en $\{6,7,8\}$.
+\end{enumerate}
+Con nuestro LP: $t^*=1/6$, con pesos $\tfrac12$ en $k=6$ y $k=8$. El mínimo conjunto de
+$\E(S-6)_++\E(S-8)_+$ es $4/3$, mientras que $m_6+m_8=1$; el certificado exacto de la
+Proposición~\ref{prop:noex} tiene margen $\tfrac12(\tfrac43-1)=\tfrac16$.
+\end{ejemplo}
+
+\begin{idea}[: qué ve el certificado]
+El valor $5$ de $X_2$ es un ``átomo incómodo'': no hay forma de completarlo hasta caer en la
+ventana $\{6,7,8\}$ con los valores disponibles de las otras dos. Bajar la stop-loss en $6$ pide
+mandarlo hacia arriba ($S=9$); bajar la de $8$ pide mandarlo hacia abajo ($S=5$). El certificado
+dual mide el costo de ese conflicto: con pesos $\frac12$ y $\frac12$, cualquier acoplamiento paga al
+menos $\frac16$ más que la suma de los dos óptimos por separado.
+\end{idea}
+
+\begin{ejemplo}[Bernard--Jiang--Wang, Ej.~3.1]\clasico\
+Las uniformes en $\{0,3,8\}$, $\{0,6,16\}$ y $\{0,7,13\}$ tienen media total $53/3$. Corriendo
+\texttt{gap()} y \texttt{certificar()} obtenemos $t^*=2/9$, con pesos $\tfrac23$ en $k=16$ y
+$\tfrac13$ en $k=19$, y un certificado exacto de no existencia con margen $2/9$. El mecanismo es el
+mismo: valores muy separados, con huecos grandes en la grilla entera.
+\end{ejemplo}
+
+Los dos ejemplos clásicos tienen marginales con \emph{huecos}: vistas como leyes en los enteros,
+no son unimodales (suben, bajan a cero y vuelven a subir). Uno podría pensar que el problema son
+los huecos. El Hallazgo~5 de la bitácora ya muestra que no alcanza con taparlos: si a las marginales
+del Ejemplo~\ref{ej:fm} se les agrega una masa $\varepsilon$ en cada punto de $\{0,\dots,6\}$ (o sea,
+soporte completo), el mínimo sigue sin existir, con certificado exacto, hasta $\varepsilon=1/20$ por
+punto (el 35\,\% de la masa repartida en forma uniforme), con margen $1/120$. El gap es continuo en las marginales. La pregunta interesante pasa a ser: \emph{¿y si las
+marginales tienen forma ``linda'', por ejemplo unimodal?}
+
+\subsection*{Ejercicios}
+
+\begin{ejercicio}\label{ej:debil}
+Probá la dualidad débil: si $\sum_iu_i(x_i)\le g(x_1+\dots+x_n)$ para todo $x$, entonces
+$\sum_i\E u_i(X_i)\le\E g(S)$ para cualquier acoplamiento.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:unk}
+Explicá por qué, si el dual del gap pone todo el peso en una sola prioridad $k$, entonces
+necesariamente $t^*=0$. (Esto fue lo que delató el ruido numérico en el caso Poisson.)
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:fm2}
+En el Ejemplo~\ref{ej:fm}, encontrá un acoplamiento con $\E(S-6)_++\E(S-8)_+=4/3$. (Pista: probá
+con tres permutaciones de probabilidad $1/3$ cada una.)
+\end{ejercicio}
+
+% =====================================================================
+\section{Resultado nuevo: marginales unimodales sin suma mínima}\label{sec:contraej}
+% =====================================================================
+
+Una pmf $f$ en $\{0,\dots,L\}$ es \emph{unimodal} si crece (débilmente) hasta una moda $M$ y decrece
+(débilmente) después; \emph{estrictamente unimodal} si las dos monotonías son estrictas.
+
+\begin{teorema}[La unimodalidad no alcanza]\nuevo\ \enlean\label{thm:chico}
+\begin{enumerate}[label=(\alph*)]
+\item Sean $f_1,f_2,f_3$ las pmf en $\{0,\dots,5\}$ con pesos
+\[
+  f_1=\tfrac18(3,1,1,1,1,1),\qquad f_2=\tfrac1{25}(1,1,20,1,1,1),\qquad f_3=\tfrac1{13}(1,1,1,1,8,1).
+\]
+Las tres son unimodales (modas en $0$, $2$ y $4$) y \emph{no existe} ningún acoplamiento cuya suma
+sea mínima en orden convexo.
+\item Lo mismo vale para las pmf \emph{estrictamente} unimodales en $\{0,\dots,6\}$ con pesos
+\[
+  \begin{gathered}
+  \tfrac{1}{1315}(50,51,52,53,54,55,1000),\qquad
+  \tfrac{1}{2820}(55,2500,55,54,53,52,51),\\
+  \tfrac{1}{2823}(52,53,54,55,2500,55,54).
+  \end{gathered}
+\]
+\end{enumerate}
+\end{teorema}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.1cm},
+  width=0.36\textwidth,height=4.6cm,ybar,/pgf/bar width=7pt,ymin=0,ymax=0.85,
+  xtick={0,...,5},xmin=-0.6,xmax=5.6,ytick={0,0.2,0.4,0.6,0.8},
+  tick label style={font=\scriptsize},title style={font=\small},xlabel={$x$},
+  xlabel style={font=\small}]
+\nextgroupplot[title={$f_1=\tfrac18(3,1,1,1,1,1)$},ylabel={$P(X_i=x)$},ylabel style={font=\small}]
+\addplot[fill=blue!45,draw=blue!60!black] coordinates {(0,0.375)(1,0.125)(2,0.125)(3,0.125)(4,0.125)(5,0.125)};
+\nextgroupplot[title={$f_2=\tfrac1{25}(1,1,20,1,1,1)$}]
+\addplot[fill=orange!55,draw=orange!60!black] coordinates {(0,0.04)(1,0.04)(2,0.8)(3,0.04)(4,0.04)(5,0.04)};
+\nextgroupplot[title={$f_3=\tfrac1{13}(1,1,1,1,8,1)$}]
+\addplot[fill=green!45,draw=green!50!black] coordinates {(0,0.076923)(1,0.076923)(2,0.076923)(3,0.076923)(4,0.615385)(5,0.076923)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Las marginales del Teorema~\ref{thm:chico}(a). Son unimodales: $f_1$ es decreciente (moda
+en $0$), $f_2$ tiene un pico en $2$ y $f_3$ un pico en $4$, los tres sobre colas planas.}
+\label{fig:pmf}
+\end{figure}
+
+\subsection{Los números}
+
+Trabajamos en unidades de $1/2600$ (el mínimo común múltiplo de $8$, $25$ y $13$ es $2600$). Las
+medias son $\tfrac{15}8$, $\tfrac{53}{25}$ y $\tfrac{43}{13}$, y $\mu=\tfrac{18987}{2600}\approx7.30$.
+Los mínimos por separado, calculados exactos con \texttt{acoplamiento\_k()}, son
+\[
+  m_k=\mu-k\ \ (k\le6),\qquad m_7=\tfrac{1250}{2600},\qquad m_8=\tfrac{17}{2600},\qquad m_k=0\ \ (k\ge9).
+\]
+Que $m_6=\mu-6$ significa que se puede lograr $S\ge6$ siempre; que $m_9=0$, que se puede lograr
+$S\le8$ siempre. Pero $m_7=1250/2600$ es bastante más que $\mu-7=787/2600$: no se puede lograr
+$S\ge7$ siempre.
+
+El conflicto está entre $k=7$ y $k=8$. El mínimo \emph{conjunto} es
+\[
+  \min_\pi\big[\E_\pi(S-7)_++\E_\pi(S-8)_+\big]=\tfrac{1321}{2600}\ >\ m_7+m_8=\tfrac{1267}{2600}.
+\]
+Un mínimo en orden convexo tendría que alcanzar $m_7$ y $m_8$ a la vez, y no puede. El certificado
+de la Proposición~\ref{prop:noex} usa $k\in\{7,8\}$, pesos $w=(\tfrac12,\tfrac12)$ y tiene margen
+exacto $\tfrac12\cdot\tfrac{1321-1267}{2600}=\tfrac{27}{2600}$. Los potenciales (racionales) que
+encuentra \texttt{certificar()} son
+\[
+  u_1=(\tfrac32,\tfrac32,2,3,\tfrac72,4),\quad u_2=(-3,-\tfrac52,-\tfrac32,-\tfrac32,-1,0),\quad
+  u_3=(-\tfrac52,-2,-\tfrac32,-1,0,0),
+\]
+con $\sum_i\E u_i(X_i)=\tfrac{1321}{5200}$ frente a $\tfrac12(m_7+m_8)=\tfrac{1267}{5200}$.
+En el archivo Lean se usan los mismos potenciales multiplicados por $2$ (\texttt{U1}, \texttt{U2},
+\texttt{U3}), para trabajar con enteros.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.72\textwidth,height=7cm,xmin=1235,xmax=1345,ymin=0,ymax=100,
+  xlabel={$2600\cdot\E_\pi(S-7)_+$},ylabel={$2600\cdot\E_\pi(S-8)_+$},
+  grid=major,grid style={black!8},tick label style={font=\small},
+  xticklabel style={/pgf/number format/1000 sep={}}]
+\addplot[fill=blue!10,draw=none] coordinates {(1250,100)(1250,71)(1304,17)(1345,17)(1345,100)} -- cycle;
+\addplot[black!50,dotted,thick] coordinates {(1250,0)(1250,100)};
+\addplot[black!50,dotted,thick] coordinates {(1235,17)(1345,17)};
+\addplot[blue!70!black,very thick] coordinates {(1250,71)(1304,17)};
+\addplot[blue!70!black,only marks,mark=*,mark size=2pt] coordinates {(1250,71)(1304,17)};
+\addplot[red!70!black,dashed,thick] coordinates {(1236,31)(1264,3)};
+\addplot[red!70!black,only marks,mark=x,mark size=4pt,thick] coordinates {(1250,17)};
+\node[font=\small,anchor=west,red!70!black] at (axis cs:1261,9) {$(m_7,m_8)=(1250,17)$};
+\node[font=\scriptsize,anchor=south west,blue!60!black] at (axis cs:1251,72) {$(1250,71)$};
+\node[font=\scriptsize,anchor=south west,blue!60!black] at (axis cs:1305,18) {$(1304,17)$};
+\node[font=\small,blue!60!black,anchor=south west] at (axis cs:1281,46) {$E_7+E_8=1321$};
+\node[font=\small,red!70!black,anchor=south west] at (axis cs:1236,32) {$E_7+E_8=1267$};
+\node[font=\small,align=center] at (axis cs:1316,70) {zona compatible\\con las tres cotas};
+\end{axis}
+\end{tikzpicture}
+\caption{El conflicto entre las prioridades $7$ y $8$ en el Teorema~\ref{thm:chico}(a), en unidades
+de $1/2600$. Todo acoplamiento da un punto $(E_7,E_8)$ con $E_7\ge m_7=1250$, $E_8\ge m_8=17$ y
+$E_7+E_8\ge1321$ (zona sombreada). El borde inferior izquierdo del conjunto alcanzable es el segmento
+azul, con extremos $(1250,71)$ y $(1304,17)$, calculado barriendo pesos $\lambda E_7+(1-\lambda)E_8$
+con el LP. El punto ideal $(m_7,m_8)=(1250,17)$, que un mínimo en orden convexo tendría que
+alcanzar, queda afuera. Si se logra el óptimo en $7$, en $8$ se paga al menos $71$; si se logra el
+óptimo en $8$, en $7$ se paga al menos $1304$.}
+\label{fig:gap}
+\end{figure}
+
+\subsection{¿Por qué pasa?}
+
+\begin{idea}[: dos picos que no se ponen de acuerdo]
+$f_2$ y $f_3$ concentran casi toda su masa en $2$ y en $4$, con colas planas a los costados; $f_1$ es
+decreciente. El ``cuerpo'' $(0,2,4)$ suma $6$, un poco menos que la media $7.30$, así que las
+colas tienen que repartirse para llevar la suma hacia $7$ y $8$. Bajar $\E(S-7)_+$ y bajar
+$\E(S-8)_+$ piden \emph{emparejar de distinta forma} las colas de $f_2$ y $f_3$ con los valores de
+$f_1$: lo que conviene para una prioridad empuja masa por encima de la otra. Es el mismo conflicto
+del Ejemplo~\ref{ej:fm}, pero producido por picos en lugares distintos en vez de por huecos. La
+unimodalidad de cada marginal no impide que las \emph{modas estén desalineadas}.
+\end{idea}
+
+Tres observaciones sobre el alcance:
+\begin{itemize}
+  \item \textbf{Es heterogéneo.} Las tres marginales son distintas. Con marginales iguales no
+  encontramos ningún contraejemplo (Conjetura~\ref{conj:homog}). Además $f_1$ ya es decreciente:
+  alcanzan \emph{dos} marginales unimodales no monótonas para romper la existencia.
+  \item \textbf{Es estable.} El fenómeno sobrevive a perturbaciones de los pesos; así se obtuvo la
+  versión estrictamente unimodal (b), a partir de un ejemplo de la misma forma en $\{0,\dots,6\}$.
+  Su margen exacto es $1526237/1395804120$.
+  \item \textbf{Es el más chico que encontramos.} En una grilla exhaustiva de ``picos'' (peso $1$ en
+  todos lados salvo una moda alta) no hay contraejemplos con soporte $\{0,\dots,L\}$, $L\le4$; con
+  $L=5$ aparecen $126$, todos certificados. El de (a) es el más simple de esos $126$.
+\end{itemize}
+
+\begin{obs}[Relación con la literatura]
+No contradice a BJW~\cite{BJW2014}: su expectativa es para marginales \emph{iguales} y densidades
+suaves. Sí marca un límite en el caso heterogéneo y discreto. El contraejemplo de
+Mohammed~\cite[Ej.~B.1]{Mohammed2026} busca el mínimo dentro de una clase restringida
+(vectores ``conjuntamente excluyentes'' $X_i=B_iY_i$ con severidades independientes) y una de sus
+marginales, $\frac12\delta_0+\frac14\delta_1+\frac14\delta_3$, tiene un hueco en $2$. No encontramos
+publicado ningún contraejemplo con marginales unimodales (chequeo de novedad del 02/12/2026).
+\end{obs}
+
+\subsection{Qué quiere decir ``verificado en Lean''}\label{sec:lean}
+
+El teorema no se apoya en el solver: está demostrado en Lean~4 con Mathlib
+\cite{Lean4,Mathlib2020}, en dos archivos de la biblioteca:
+\begin{itemize}
+  \item \texttt{RiesgoVerificado/OrdenConvexoMinimo.lean} (teoría general);
+  \item \texttt{RiesgoVerificado/OrdenConvexoMinimoEjemplos.lean} (ejemplos).
+\end{itemize}
+Las definiciones centrales son, para tres marginales (las copio abreviadas: omito los tipos de los argumentos y los argumentos implícitos; el texto completo está en los archivos):
+
+\begin{lstlisting}
+def EsAcople (f₁ f₂ f₃) (π) : Prop :=
+  (∀ a b c, 0 ≤ π a b c) ∧
+  (∀ a, ∑ b, ∑ c, π a b c = f₁ a) ∧
+  (∀ b, ∑ a, ∑ c, π a b c = f₂ b) ∧
+  (∀ c, ∑ a, ∑ b, π a b c = f₃ c)
+
+def esp (π) (φ : ℝ → ℝ) := ∑ a, ∑ b, ∑ c, π a b c * φ (a + b + c)
+
+def EsMinimoConvexo (f₁ f₂ f₃) (π) : Prop :=
+  EsAcople f₁ f₂ f₃ π ∧
+    ∀ π', EsAcople f₁ f₂ f₃ π' → ∀ φ : ℝ → ℝ, ConvexOn ℝ Set.univ φ →
+      esp π φ ≤ esp π' φ
+\end{lstlisting}
+
+Fijate que \texttt{EsMinimoConvexo} compara contra \emph{toda} función convexa $\varphi$, no solo
+contra las stop-loss: la reducción a stop-loss (Teorema~\ref{thm:slent}) también está demostrada
+(\texttt{taylor\_discreto}, \texttt{dif2\_nonneg}, \texttt{cx\_de\_stoploss}). Los enunciados
+principales (también abreviados):
+
+\begin{lstlisting}
+theorem cx_de_stoploss (h : EsAcople f₁ f₂ f₃ π) (h' : EsAcople f₁ f₂ f₃ π')
+    (hsl : ∀ k : ℕ, esp π (fun x => max (x - k) 0) ≤ esp π' (fun x => max (x - k) 0))
+    (φ : ℝ → ℝ) (hφ : ConvexOn ℝ Set.univ φ) : esp π φ ≤ esp π' φ
+
+theorem Chico.f_unimodal : EsUnimodal f1 ∧ EsUnimodal f2 ∧ EsUnimodal f3
+theorem Chico.no_existe_minimo : ¬ ∃ π, EsMinimoConvexo f1 f2 f3 π
+theorem Estricta.no_existe_minimo : ¬ ∃ π, EsMinimoConvexo f1 f2 f3 π
+theorem Binomiales.existe_minimo :
+  EsMinimoConvexo f1 f2 f3 (fun a b c => (P a b c : ℝ) / 5000)
+\end{lstlisting}
+
+\begin{itemize}
+  \sloppy\item \textbf{Qué se verificó.} Que las $f_i$ son pmf y son unimodales; que existen acoplamientos
+  (así el ``no existe'' no es vacío); la dualidad débil; las dos proposiciones de certificados
+  (\texttt{no\_existe\_minimo\_de\_certificado}, \texttt{es\_minimo\_de\_certificados}) para
+  marginales reales arbitrarias; y las cuentas finitas de cada ejemplo.
+  \item \textbf{Cómo.} Los datos se escalan a enteros (por $2600$ en el ejemplo chico) y cada
+  hipótesis finita es una cuenta cerrada en $\Z$ que el núcleo de Lean chequea con
+  \texttt{decide +kernel}, sin \texttt{native\_decide} (no hay que confiar en el compilador).
+  \texttt{\#print axioms} muestra solo \texttt{propext}, \texttt{Classical.choice} y
+  \texttt{Quot.sound}, los axiomas estándar.
+  \item \textbf{Qué no se verificó.} La búsqueda (los barridos y el LP en punto flotante) no está
+  en Lean, y no hace falta: el certificado alcanza. La teoría general está para $n=3$
+  marginales, no para $n$ arbitrario. Los resultados de las Secciones~\ref{sec:cota}
+  y~\ref{sec:012} están demostrados solo en papel.
+  \item \textbf{Punto de control pendiente.} Antes de publicar hay que confirmar, a mano, que los
+  enunciados Lean dicen lo mismo que el texto (está anotado en la bitácora del proyecto).
+\end{itemize}
+
+\subsection*{Ejercicios}
+
+\begin{ejercicio}\label{ej:chico}
+Verificá que las tres marginales del Teorema~\ref{thm:chico}(a) son unimodales y que
+$\mu=18987/2600$. Explicá qué significa, en términos de la ley de $S$, que $m_6=\mu-6$ y que
+$m_9=0$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:margen}
+Con los datos de la Figura~\ref{fig:gap}, recalculá el margen $27/2600$. ¿Cuál sería el margen si se
+usaran pesos $w=(\lambda,1-\lambda)$ con $\lambda\ne\frac12$? (Pista: el mínimo conjunto de
+$\lambda E_7+(1-\lambda)E_8$ se alcanza en uno de los extremos del segmento azul.)
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:lean}
+Leé el enunciado de \texttt{EsMinimoConvexo}. ¿Por qué es importante que cuantifique sobre toda
+$\varphi$ convexa y no solo sobre las stop-loss? ¿Qué teorema del archivo hace falta para pasar de
+un certificado (que habla de stop-loss) a \texttt{EsMinimoConvexo}?
+\end{ejercicio}
+
+% =====================================================================
+\section{Una cota inferior: colas excluyentes}\label{sec:cota}
+% =====================================================================
+
+Cuando el mínimo existe, ¿cómo es? Mirando las soluciones exactas apareció un patrón, que es la
+versión discreta de la estructura de BJW: \emph{colas mutuamente excluyentes} arriba y abajo, y un
+\emph{cuerpo} en dos enteros consecutivos $\{c,c+1\}$.
+
+Sea $X_i$ con valores en $\{a_i,\dots,b_i\}$ (con $a_i$ y $b_i$ el mínimo y el máximo del soporte),
+$A=\sum_ia_i$, $B=\sum_ib_i$, $\mu=\sum_i\E X_i$.
+
+\begin{lema}[Cota de colas excluyentes]\nuevo\ \enpapel\label{lem:cota}
+Para toda suma $S$ de la clase y todo $k$ entero,
+\[
+  \E(S-k)_+\ \ge\ \max\Big\{(\mu-k)_+,\ \ \underbrace{\sum_i\E\big(X_i-a_i-(k-A)\big)_+}_{\text{si } k\ge A},\ \
+  \underbrace{\mu-k+\sum_i\E\big(b_i-X_i-(B-k)\big)_+}_{\text{si } k\le B}\Big\}.
+\]
+\end{lema}
+
+\begin{proof}
+El primer término es Jensen. Para el segundo, sean $Y_i=X_i-a_i\ge0$ y $t=k-A\ge0$. Vale la
+\emph{superaditividad}
+\[
+  \Big(\sum_iY_i-t\Big)_+\ \ge\ \sum_i(Y_i-t)_+ \qquad(Y_i,t\ge0):
+\]
+si ningún término de la derecha es positivo es obvio; si no, sea $P\neq\emptyset$ el conjunto de
+índices con $Y_i>t$, y entonces $\sum_{i\in P}(Y_i-t)\le\sum_{i\in P}Y_i-t\le\sum_iY_i-t$ (porque
+$|P|\ge1$ y $t\ge0$). Como $\sum_iY_i-t=S-k$, tomando esperanza sale el segundo término. Para el
+tercero, $\E(S-k)_+=\mu-k+\E(k-S)_+$ y el mismo argumento se aplica a $Z_i=b_i-X_i\ge0$ con
+$t=B-k$.
+\end{proof}
+
+El lema es elemental y probablemente se conozca en alguna forma; no hicimos un chequeo de
+novedad específico para él. Lo marcamos como propio del proyecto porque es la herramienta que
+explica la forma de los mínimos encontrados.
+
+\begin{idea}[: cuándo se alcanza la cota]
+La desigualdad de superaditividad es igualdad cuando a lo sumo un $Y_i$ supera $t$: cuando una
+variable está en su cola alta, las demás están en su mínimo. Eso es lo que llamamos \emph{colas
+superiores excluyentes}. Lo simétrico abajo: cuando una está en su cola baja, las demás están en su
+máximo. Si un acoplamiento logra las dos cosas y además deja el resto de la masa en dos enteros
+consecutivos, alcanza la cota en todos los $k$ a la vez.
+\end{idea}
+
+\begin{definicion}[Ley $G_c$]\label{def:G}
+Para cada $c$ entero, $G_c$ es la ley que
+\begin{itemize}
+  \item para $j\ge c+2$ pone $P(G_c=j)=\sum_iP(X_i-a_i+A=j)$ (cola superior excluyente);
+  \item para $j\le c-1$ pone $P(G_c=j)=\sum_iP(X_i-b_i+B=j)$ (cola inferior excluyente);
+  \item reparte la masa que falta en $\{c,c+1\}$ de modo que la media sea $\mu$.
+\end{itemize}
+Es una ley válida si las dos masas del cuerpo quedan $\ge0$ (función \texttt{leyes\_G2()} de
+\texttt{cota\_G.py}).
+\end{definicion}
+
+\begin{corolario}\nuevo\ \enpapel\label{cor:G}
+Si $G_c$ es válida, entonces $G_c\cx S$ para toda $S$ de la clase. En particular, si $G_c$ es la
+ley de la suma de algún acoplamiento, esa suma es la mínima, y su ley es explícita.
+\end{corolario}
+
+\begin{proof}
+Las medias coinciden por construcción. Para $k\ge c+1$, en $\E(G_c-k)_+$ solo cuenta la cola
+superior, y vale $\sum_i\E(X_i-a_i-(k-A))_+$, que por el Lema es $\le\E(S-k)_+$. Para $k\le c$,
+$\E(G_c-k)_+=\mu-k+\E(k-G_c)_+$, y en $\E(k-G_c)_+$ solo cuenta la cola inferior, que vale
+$\sum_i\E(b_i-X_i-(B-k))_+\le\E(k-S)_+$. Concluye el criterio stop-loss.
+\end{proof}
+
+\begin{ejemplo}[Las binomiales de la Sección~\ref{sec:ejbin}]
+Para $\Bin(2;0.3)$, $\Bin(3;0.5)$, $\Bin(4;0.2)$ se tiene $A=0$, $B=9$, y la única $G_c$ válida es la
+de $c=2$:
+\[
+  P(G_2=2)=\tfrac{127}{1250},\quad P(G_2=3)=\tfrac{1121}{1250},\quad P(G_2=4)=\tfrac1{625}.
+\]
+Es exactamente la ley mínima que encontró el LP. La masa en $4$ es la cola superior excluyente:
+$P(X_3=4)=0.2^4$, con las otras dos en $0$.
+\end{ejemplo}
+
+\paragraph{¿Qué tan seguido el mínimo es $G_c$?} En los experimentos, el LP coincide con $G_c$ en
+$373$ de $400$ ternas binomiales al azar y en $149$ de $150$ ternas log-cóncavas. En los ``picos''
+no coincide: ahí el mínimo, cuando existe, tiene otra forma. Y en el contraejemplo del
+Teorema~\ref{thm:chico}, la única $G_c$ válida es la de $c=7$, que es simplemente la ley en $\{7,8\}$
+con media $\mu$ (la cota de Jensen); como $m_7=1250/2600>787/2600$, no es alcanzable.
+
+\subsection*{Ejercicios}
+
+\begin{ejercicio}\label{ej:superad}
+Probá $(y_1+y_2-t)_+\ge(y_1-t)_++(y_2-t)_+$ para $y_1,y_2,t\ge0$, y mostrá con un ejemplo que falla
+si $t<0$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:excl}
+Sean $X_i\ge0$ enteras con $\sum_iP(X_i\ge1)\le1$. Construí el acoplamiento ``excluyente'' (a lo
+sumo una variable distinta de cero) y probá que su suma es la mínima en orden convexo.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:G}
+Para las binomiales del ejemplo, verificá con la definición que $G_2$ tiene media $2.9$ y que
+$\E(G_2-3)_+=1/625$.
+\end{ejercicio}
+
+% =====================================================================
+\section{Tres conjeturas}\label{sec:conjeturas}
+% =====================================================================
+
+El contraejemplo dice dónde \emph{no} buscar. Las búsquedas exactas dicen dónde parece haber un
+teorema. Antes de las conjeturas, un resumen de la evidencia (todos los ``no existe'' con
+certificado exacto, todos los ``existe'' con gap exactamente cero o con certificado exacto de
+existencia):
+
+\begin{table}[ht]
+\centering\small
+\caption{Evidencia experimental del Proyecto~02 (bitácora, Fases 2--5).}\label{tab:evid}
+\begin{tabular}{p{9.5cm}rl}
+\toprule
+Clase de marginales & casos & contraejemplos\\
+\midrule
+Ternas $\Bin(m_i,p_i)$, $m_i\le5$, $p_i\in\{0.1,\dots,0.9\}$ & 16\,050 & 0\\
+Log-cóncavas al azar & 1\,000 & 0\\
+Log-cóncavas ``difíciles'' (búsqueda dirigida) & 600 & 0\\
+Unimodales al azar & 1\,000 & 0\\
+Unimodales tipo ``pico con colas planas'' & 600 & 9\\
+Grilla de picos, $L\le4$ / $L=5$ & --- & 0 / 126\\
+Decrecientes heterogéneas, $L=3,\dots,6$ & 1\,600 & 0\\
+Decrecientes: certificado exacto de existencia & 550 & (550 existen)\\
+Unimodales iguales ($n=3$, $L\le8$; $n=4$, $L\le5$) & 2\,700 & 0\\
+Arbitrarias, $L=6$ & 300 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{conjetura}[Log-cóncavas]\conj\label{conj:lc}
+Si $f_1,\dots,f_n$ son pmf log-cóncavas en $\Z$, la suma mínima en orden convexo existe.
+\end{conjetura}
+
+Una pmf es \emph{log-cóncava} si $f(j)^2\ge f(j-1)f(j+1)$ y no tiene ceros intermedios.
+\emph{Por qué sería cierta:} log-concavidad es la versión discreta de ``forma de campana sin colas
+pesadas''; las colas decaen al menos geométricamente, que es lo que hace funcionar la estructura de
+colas excluyentes. \emph{Qué falta:} una prueba de que $G_c$ (o una variante) es alcanzable; la
+cota del Lema~\ref{lem:cota} da el ``qué'', falta el ``cómo'' (una construcción del acoplamiento).
+También falta evidencia exacta para soporte infinito: Poisson y binomial negativa solo se
+exploraron truncadas y en punto flotante.
+
+\begin{obs}[La clase de Panjer y la Conjetura~\ref{conj:lc}]
+En términos del apunte de Sundt--Jewell, una pmf con $p_n/p_{n-1}=a+b/n$ es log-cóncava si y solo
+si el cociente es no creciente, o sea $b\ge0$. Eso incluye a la binomial y a la Poisson, y a la
+binomial negativa con $r\ge1$ (porque $b=(r-1)a$). La binomial negativa con $r<1$ \emph{no} es
+log-cóncava, pero es decreciente (Conjetura~\ref{conj:dec}). Para cubrir toda la clase de Panjer con
+marginales mezcladas haría falta algo más que las dos conjeturas por separado.
+\end{obs}
+
+\begin{conjetura}[Unimodales iguales]\conj\label{conj:homog}
+Si $f_1=\dots=f_n$ es unimodal en $\Z$, la suma mínima en orden convexo existe.
+\end{conjetura}
+
+\emph{Por qué sería cierta:} es la contraparte discreta de la expectativa de BJW~§7, y $0$ en
+$2\,700$ casos. El Teorema~\ref{thm:chico} muestra que la hipótesis de marginales iguales no se
+puede sacar: en el contraejemplo, el problema es justamente que las modas están en lugares
+distintos. \emph{Qué falta:} todo; no hay todavía un mecanismo de prueba.
+
+\begin{conjetura}[Decrecientes heterogéneas]\conj\label{conj:dec}
+Si $f_1,\dots,f_n$ son pmf no crecientes en $\N$, posiblemente distintas, la suma mínima existe.
+\end{conjetura}
+
+\emph{Por qué sería cierta:} es la versión discreta del teorema continuo de
+Jakobsons--Han--Wang~\cite{JHW2016}. Evidencia: $0$ contraejemplos en $1\,600$ ternas, y $550$ de
+$550$ casos con \emph{certificado exacto de existencia} ($n=3$ con $L\le5$ y $n=4$ con $L\le3$).
+\emph{La diferencia con lo continuo:} en el caso continuo el cuerpo es constante (mezcla
+conjunta); en lo discreto los átomos lo impiden, y la prueba continua no se traslada. La forma
+explícita ``colas excluyentes más cuerpo en $\{t^*-1,t^*\}$'', con
+$t^*=\min\{k\ge1:\sum_i\E\min(X_i,k)\le k\}$, vale en $371$ de $400$ casos con $n=3$ y en $150$ de
+$150$ con $n=4$, $L\le3$; en cerca del 7\,\% de los casos con $n=3$ el mínimo existe pero
+\emph{no} tiene esa forma. Lo discreto es genuinamente distinto. \emph{Qué falta:} el caso
+general; la Sección~\ref{sec:012} prueba el primer caso no trivial.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,
+  caja/.style={draw,rounded corners=3pt,thick,align=left,inner sep=5pt},
+  tag/.style={font=\scriptsize\sffamily\bfseries}]
+% clase general
+\node[caja,draw=red!60!black,fill=red!4,minimum width=11.2cm,minimum height=8.9cm,anchor=north west] (all) at (0,0) {};
+\node[anchor=north west,align=left] at (0.15,-0.1) {\textbf{Todas las pmf en $\N$, $n\ge3$}: \textcolor{red!60!black}{no siempre existe}
+  \\[-1pt]{\footnotesize BJW Ej.~3.1; \texttt{formal-mathfin} (Lean); con soporte completo (Hallazgo~5)}};
+% unimodales
+\node[caja,draw=orange!70!black,fill=orange!6,minimum width=10.6cm,minimum height=7.6cm,anchor=north west] (uni) at (0.3,-1.3) {};
+\node[anchor=north west,align=left] at (0.45,-1.4) {\textbf{Unimodales}: \textcolor{red!60!black}{no siempre existe}
+  \\[-1pt]{\footnotesize heterogéneas: Teorema~\ref{thm:chico} \textcolor{green!40!black}{(nuevo, Lean)}}};
+% log-concavas
+\node[caja,draw=violet!70!black,fill=violet!6,minimum width=4.9cm,minimum height=3.0cm,anchor=north west] (lc) at (0.6,-2.65) {};
+\node[anchor=north west,align=left] at (0.7,-2.75) {\textbf{Log-cóncavas}\\ \textcolor{red!70!black}{C1, conjetura}\\
+  {\footnotesize Bin, Poisson, BN ($r\ge1$)}\\{\footnotesize 16\,050 ternas binomiales}\\{\footnotesize terna binomial: \textcolor{blue!60!black}{Lean}}};
+% decrecientes
+\node[caja,draw=teal!70!black,fill=teal!6,minimum width=4.6cm,minimum height=3.0cm,anchor=north west] (dec) at (6.0,-2.65) {};
+\node[anchor=north west,align=left] at (6.1,-2.75) {\textbf{Decrecientes}\\ \textcolor{red!70!black}{C3, conjetura}\\
+  {\footnotesize 550/550 certificados}\\{\footnotesize $\{0,1,2\}$, $\mu\le2$: \textcolor{teal!50!black}{teorema}}\\{\footnotesize BN ($r<1$)}};
+% homogeneas
+\node[caja,draw=brown!70!black,fill=brown!6,minimum width=10.0cm,minimum height=1.7cm,anchor=north west] (hom) at (0.6,-6.95) {};
+\node[anchor=north west,align=left] at (0.7,-7.05) {\textbf{Unimodales iguales} ($f_1=\dots=f_n$): \textcolor{red!70!black}{C2, conjetura}
+  \\{\footnotesize 0 candidatos en 2\,700; contraparte discreta de BJW §7}};
+% siempre existe
+\node[caja,draw=green!50!black,fill=green!5,minimum width=4.6cm,minimum height=8.9cm,anchor=north west] (si) at (11.5,0) {};
+\node[anchor=north west,align=left,text width=4.3cm] at (11.6,-0.1) {\textbf{Siempre existe}\\[2pt]
+  {\footnotesize $\bullet$ $n=2$ (contramonótona)\\
+  $\bullet$ mezcla completa\\
+  $\bullet$ Bernoulli (Cossette et al.)\\
+  $\bullet$ $\sum_iP(X_i\ge1)\le1$ (excluyente)\\
+  $\bullet$ continuas decrecientes (BJW homog., JHW heterog.)\\
+  $\bullet$ \textcolor{teal!50!black}{$\{0,1,2\}$ decrecientes con $\mu\le2$ (nuevo, en papel)}}};
+\end{tikzpicture}
+\caption{Paisaje del problema. En rojo, clases donde hay contraejemplos; en las cajas internas, las
+tres conjeturas; a la derecha, lo que está probado. Las cajas no son disjuntas: la geométrica es
+log-cóncava y decreciente a la vez, y $f_1$ del Teorema~\ref{thm:chico} es decreciente (pero las otras
+dos marginales no). La terna binomial de la Sección~\ref{sec:ejbin} está certificada en Lean.}
+\label{fig:paisaje}
+\end{figure}
+
+\subsection*{Ejercicios}
+
+\begin{ejercicio}\label{ej:logc}
+Probá que una pmf de la clase de Panjer $(a,b)$ es log-cóncava si y solo si $b\ge0$, y que una
+binomial negativa con $r<1$ es decreciente.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:busqueda}
+(Exploratorio.) Con \texttt{lp\_comun.gap()}, probá $10$ ternas log-cóncavas de tu elección en
+$\{0,\dots,6\}$ y verificá que el gap da $0$ (salvo tolerancia). Si alguna da un gap positivo, pasala
+por \texttt{certificado.certificar()} antes de creerle.
+\end{ejercicio}
+
+% =====================================================================
+\section{El caso \texorpdfstring{$\{0,1,2\}$}{\{0,1,2\}}: un teorema nuevo}\label{sec:012}
+% =====================================================================
+
+El primer caso no trivial de la Conjetura~\ref{conj:dec} es el de marginales en $\{0,1,2\}$. Lo
+atacamos en general, sin pedir monotonía, y llegamos a una caracterización exacta cuando la media
+total es a lo sumo $2$.
+
+\paragraph{Notación.} $X_i\in\{0,1,2\}$ con $P(X_i=0)=r_i$, $P(X_i=1)=p_i$, $P(X_i=2)=q_i$. Sean
+\[
+  \alpha_i=p_i+q_i=P(X_i\ge1),\qquad T=\sum_i\alpha_i,\qquad \mu=\sum_i(p_i+2q_i)=T+\sum_iq_i .
+\]
+
+\begin{teorema}[Caracterización para $1\le\mu\le2$]\nuevo\ \enpapel\label{thm:012}
+Sean $X_1,\dots,X_n$ con leyes \emph{arbitrarias} en $\{0,1,2\}$ y $1\le\mu\le2$. Existe un
+acoplamiento con $S\in\{1,2\}$ casi seguramente si y solo si
+\[
+  T\ge1\qquad\text{y}\qquad \alpha_k+\sum_{j\ne k}q_j\le1\quad\text{para todo } k.
+\]
+En ese caso esa suma es la mínima en orden convexo, con ley $P(S=2)=\mu-1$, $P(S=1)=2-\mu$.
+\end{teorema}
+
+La última frase sale del Ejercicio~\ref{ej:dospuntos}: una ley en dos enteros consecutivos es la
+mínima posible.
+
+\begin{proof}[Necesidad]
+Si $S\ge1$ siempre, algún $X_i$ vale $\ge1$ en cada $\omega$, así que
+$1=P(\bigcup_i\{X_i\ge1\})\le\sum_i\alpha_i=T$. Si $S\le2$ siempre y $X_j=2$, entonces todas las
+demás valen $0$. Por lo tanto, fijado $k$, los eventos $\{X_k\ge1\}$ y $\{X_j=2\}$ ($j\ne k$) son
+disjuntos dos a dos, y sus probabilidades suman a lo sumo $1$: $\alpha_k+\sum_{j\ne k}q_j\le1$.
+\end{proof}
+
+La suficiencia es una construcción explícita en el espacio de probabilidad $[0,1)$ con la medida de
+Lebesgue. Primero un lema de cuentas.
+
+\begin{lema}\label{lem:cuentas}
+Sea $t=T-1\in[0,1]$. Si $\mu\le2$ y $\alpha_k+\sum_{j\ne k}q_j\le1$ para todo $k$, entonces
+$\sum_i\min(p_i,t)\ge2t$.
+\end{lema}
+
+\begin{proof}
+Sea $K=\{i:p_i>t\}$. Si $|K|\ge2$, la suma ya es $\ge2t$. Si $K=\{k\}$, la suma es
+$t+\sum_{j\ne k}p_j$, y $\sum_{j\ne k}p_j\ge t=\sum_i\alpha_i-1$ equivale a
+$1\ge\alpha_k+\sum_{j\ne k}(\alpha_j-p_j)=\alpha_k+\sum_{j\ne k}q_j$, que es la hipótesis. Si
+$K=\emptyset$, la suma es $\sum_ip_i$, y $\sum_ip_i\ge2T-2$ equivale a
+$2\ge\sum_i(2\alpha_i-p_i)=\sum_i(p_i+2q_i)=\mu$.
+\end{proof}
+
+(Que $t\le1$ sale de $T\le\mu\le2$.)
+
+\begin{proof}[Suficiencia: la construcción plegada]
+\textbf{Paso 1: dónde va a valer $S=2$ ``por dos unos''.} Sea $D=[0,t)$, de medida $t=T-1$. Por el
+Lema~\ref{lem:cuentas} podemos elegir $d_i\in[0,\min(p_i,t)]$ con $\sum_id_i=2t$.
+
+\textbf{Paso 2: plegar.} Ponemos intervalos consecutivos de largos $d_1,d_2,\dots,d_n$ en un
+segmento $[0,2t)$ y lo \emph{enrollamos dos veces} sobre $D$ (es decir, tomamos la posición módulo
+$t$). En el intervalo de $i$ ponemos $X_i=1$. Cada punto de $D$ queda cubierto exactamente dos veces,
+y por \emph{dos riesgos distintos}: un mismo intervalo de largo $d_i\le t$ no puede contener dos
+puntos que difieren en exactamente $t$. Entonces en $D$ hay exactamente dos variables iguales a $1$ y
+las demás en $0$: $S=2$.
+
+\textbf{Paso 3: el resto.} En $D^c=[t,1)$, de medida $1-t=2-T$, ponemos intervalos consecutivos de
+largos $\alpha_i-d_i$ (suman $T-2t=2-T$, justo). Como $d_i\le p_i$, cada uno tiene largo
+$\ge q_i$; dentro del intervalo de $i$ marcamos un subintervalo $G_i$ de largo $q_i$ donde $X_i=2$,
+y en el resto del intervalo $X_i=1$. En $D^c$ hay exactamente una variable $\ge1$, así que
+$S\in\{1,2\}$.
+
+\textbf{Paso 4: las marginales.} $P(X_i=2)=q_i$, $P(X_i=1)=d_i+(\alpha_i-d_i-q_i)=p_i$, y
+$P(X_i=0)=1-\alpha_i=r_i$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10cm,y=1cm,font=\small]
+\definecolor{cA}{RGB}{120,160,220}\definecolor{cB}{RGB}{240,170,90}\definecolor{cC}{RGB}{120,190,120}
+% segmento desplegado
+\node[anchor=east] at (-0.01,4.05) {$[0,2t)$};
+\fill[cA] (0,3.8) rectangle (0.3,4.3); \fill[cB] (0.3,3.8) rectangle (0.6,4.3); \fill[cC] (0.6,3.8) rectangle (0.8,4.3);
+\draw (0,3.8) rectangle (0.8,4.3); \draw (0.3,3.8)--(0.3,4.3); \draw (0.6,3.8)--(0.6,4.3);
+\node at (0.15,4.05) {$d_1=0.3$}; \node at (0.45,4.05) {$d_2=0.3$}; \node at (0.7,4.05) {$d_3=0.2$};
+\draw[-{Stealth},thick,black!60] (0.15,3.75) -- (0.15,3.05) node[midway,right,font=\scriptsize]{1.ª vuelta};
+\draw[-{Stealth},thick,black!60] (0.6,3.75) to[out=-90,in=0] (0.41,2.1);
+\node[font=\scriptsize,anchor=west] at (0.62,3.2) {2.ª vuelta (se corre $t$ a la izquierda)};
+% capas sobre D
+\node[anchor=east] at (-0.01,2.75) {capa 1};
+\fill[cA] (0,2.5) rectangle (0.3,3.0); \fill[cB] (0.3,2.5) rectangle (0.4,3.0);
+\draw (0,2.5) rectangle (0.4,3.0); \draw (0.3,2.5)--(0.3,3.0);
+\node at (0.15,2.75) {$X_1=1$}; \node[font=\scriptsize] at (0.35,2.75) {$X_2$};
+\node[anchor=east] at (-0.01,2.1) {capa 2};
+\fill[cB] (0,1.85) rectangle (0.2,2.35); \fill[cC] (0.2,1.85) rectangle (0.4,2.35);
+\draw (0,1.85) rectangle (0.4,2.35); \draw (0.2,1.85)--(0.2,2.35);
+\node at (0.1,2.1) {$X_2=1$}; \node at (0.3,2.1) {$X_3=1$};
+% D^c
+\node[anchor=east] at (0.39,1.45) {en $D^c$:};
+\fill[cA!70!black] (0.4,1.2) rectangle (0.6,1.7); \fill[cB!70!black] (0.6,1.2) rectangle (0.7,1.7);
+\fill[cC!70!black] (0.7,1.2) rectangle (0.8,1.7); \fill[cC] (0.8,1.2) rectangle (1.0,1.7);
+\draw (0.4,1.2) rectangle (1.0,1.7); \foreach \x in {0.6,0.7,0.8} \draw (\x,1.2)--(\x,1.7);
+\node[white] at (0.5,1.45) {$X_1=2$}; \node[white,font=\scriptsize] at (0.65,1.45) {$X_2$};
+\node[white,font=\scriptsize] at (0.75,1.45) {$X_3$}; \node at (0.9,1.45) {$X_3=1$};
+% eje [0,1)
+\draw[thick] (0,0.85) -- (1,0.85);
+\foreach \x/\l in {0/0,0.4/{t=0.4},0.6/0.6,0.7/0.7,0.8/0.8,1/1} {\draw (\x,0.77)--(\x,0.93); \node[below,font=\scriptsize] at (\x,0.75) {$\l$};}
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] (0,0.3) -- (0.4,0.3) node[midway,below=5pt] {$D$: $S=1+1=2$};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] (0.4,0.3) -- (0.8,0.3) node[midway,below=5pt] {$S=2$ (un solo riesgo vale $2$)};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] (0.8,0.3) -- (1.0,0.3) node[midway,below=5pt] {$S=1$};
+% circulo
+\begin{scope}[shift={(1.22,2.4)},x=1cm,y=1cm]
+  \def\ri{0.55}\def\rm{0.95}\def\ro{1.35}
+  \fill[cA] (90:\ri) arc (90:-180:\ri) -- (-180:\rm) arc (-180:90:\rm) -- cycle;
+  \fill[cB] (-180:\ri) arc (-180:-270:\ri) -- (-270:\rm) arc (-270:-180:\rm) -- cycle;
+  \fill[cB] (90:\rm) arc (90:-90:\rm) -- (-90:\ro) arc (-90:90:\ro) -- cycle;
+  \fill[cC] (-90:\rm) arc (-90:-270:\rm) -- (-270:\ro) arc (-270:-90:\ro) -- cycle;
+  \draw (0,0) circle (\ri) (0,0) circle (\rm) (0,0) circle (\ro);
+  \foreach \a in {90,-180} \draw (\a:\ri)--(\a:\rm);
+  \foreach \a in {90,-90} \draw (\a:\rm)--(\a:\ro);
+  \node[font=\scriptsize] at (-45:0.75) {$1$}; \node[font=\scriptsize] at (135:0.75) {$2$};
+  \node[font=\scriptsize] at (0:1.15) {$2$}; \node[font=\scriptsize] at (180:1.15) {$3$};
+  \node[font=\scriptsize,align=center] at (0,-1.8) {$D$ como círculo\\de largo $t$};
+\end{scope}
+\end{tikzpicture}
+\caption{La construcción del Teorema~\ref{thm:012} para $X_1=(0.5,0.3,0.2)$,
+$X_2=(0.6,0.3,0.1)$, $X_3=(0.5,0.4,0.1)$ (leyes $(r_i,p_i,q_i)$): $T=1.4$, $t=0.4$, $\mu=1.8$. Arriba,
+los $d_i$ puestos en fila; en el medio, el plegado sobre $D=[0,0.4)$ (dos capas) y el resto en
+$D^c$, con los tonos oscuros donde $X_i=2$ (los bloques angostos son de $X_2$ y $X_3$, de largo
+$0.1$). A la derecha, la misma idea vista como dar dos vueltas
+a un círculo de circunferencia $t$ (anillo interno: primera vuelta; externo: segunda; los números
+indican el riesgo). Cada punto de $D$ queda cubierto por dos riesgos distintos. Resultado:
+$P(S=2)=0.8=\mu-1$, $P(S=1)=0.2$.}
+\label{fig:plegado}
+\end{figure}
+
+\begin{ejemplo}[El de la figura]\label{ej:plegado}
+Con $X_1=(0.5,0.3,0.2)$, $X_2=(0.6,0.3,0.1)$, $X_3=(0.5,0.4,0.1)$: $T=1.4$, $\mu=1.8$, y
+$\alpha_k+\sum_{j\ne k}q_j$ vale $0.7$, $0.7$ y $0.8$. El teorema da un acoplamiento con
+$P(S=1)=0.2$ y $P(S=2)=0.8$. El LP lo confirma: $m_1=0.8=\mu-1$, $m_2=0$, gap $0$, y la ley óptima
+en $k=2$ es exactamente $\{1:\tfrac15,\ 2:\tfrac45\}$.
+\end{ejemplo}
+
+\begin{ejemplo}[Cuando falla la condición]\label{ej:falla}
+Sean $X_1=(0.2,0.7,0.1)$ y $X_2=(0.6,0.1,0.3)$ ($X_2$ no es decreciente: $q_2>p_2$). Entonces
+$\mu=1.6$, $T=1.2$, pero $\alpha_1+q_2=0.8+0.3=1.1>1$: no hay acoplamiento con $S\in\{1,2\}$. Con
+$n=2$ el mínimo existe igual (contramonotonía), y el LP da su ley:
+$P(S=1)=\tfrac12$, $P(S=2)=\tfrac25$, $P(S=3)=\tfrac1{10}$. La masa en $3$ es exactamente el exceso
+$1.1-1$: con probabilidad al menos $0.1$ se tiene a la vez $X_1\ge1$ y $X_2=2$.
+\end{ejemplo}
+
+\begin{corolario}[Conjetura~\ref{conj:dec} para $\{0,1,2\}$ y $\mu\le2$]\nuevo\ \enpapel\label{cor:dec012}
+Si las pmf son no crecientes en $\{0,1,2\}$ ($r_i\ge p_i\ge q_i$) y $\mu\le2$, la suma mínima en
+orden convexo existe:
+\begin{itemize}
+  \item si $T\le1$, es la del acoplamiento excluyente (vale para cualquier marginal en $\N$,
+  Ejercicio~\ref{ej:excl});
+  \item si $T>1$, es la ley en $\{1,2\}$ con $P(S=2)=\mu-1$.
+\end{itemize}
+\end{corolario}
+
+\begin{proof}
+Si $T>1$, entonces $\mu\ge T>1$ y hay que chequear la condición del Teorema~\ref{thm:012}. De
+$p_j\ge q_j$ sale $q_j\le\mu_j/3$, con $\mu_j=p_j+2q_j$; entonces
+$\sum_{j\ne k}q_j\le(\mu-\mu_k)/3\le(2-\mu_k)/3$, y
+\[
+  \alpha_k+\sum_{j\ne k}q_j\ \le\ p_k+q_k+\frac{2-p_k-2q_k}{3}=\frac{2p_k+q_k+2}{3}\ \le\ 1,
+\]
+donde la última desigualdad es $2p_k+q_k\le1$, que sale de $r_k\ge p_k$ y $r_k+p_k+q_k=1$.
+\end{proof}
+
+Por la simetría $X_i\mapsto2-X_i$, que manda $S$ en $2n-S$ y preserva el orden convexo
+(Ejercicio~\ref{ej:sim}), sale también el caso $\mu\ge2n-2$. Además, en el experimento \texttt{exp10}, la
+afirmación ``decrecientes y $T>1$ implica un acoplamiento con $S\in\{\lfloor\mu\rfloor,\lceil\mu\rceil\}$''
+valió en $1\,200$ de $1\,200$ casos ($n=2,\dots,5$); con solo $p\ge q$ falla ($74$ de $300$ con $n=2$),
+así que la hipótesis $r\ge p$ también hace falta.
+
+\subsection{El caso \texorpdfstring{$\mu>2$}{mu>2}: abierto, en curso}
+
+Para $\mu>2$ el cuerpo tiene que estar en $\{c,c+1\}$ con $c\ge2$ y la construcción plegada ya no
+alcanza. Lo que se sabe hasta ahora (bitácora, Fase~5):
+\begin{itemize}
+  \item \textbf{Estructura B en dos valores} (\texttt{exp16}): si además se exige que la cantidad de
+  riesgos no nulos $B=\#\{i:X_i\ge1\}$ tome solo los valores $\lfloor T\rfloor$ y $\lceil T\rceil$,
+  no se pierde factibilidad: $0$ fallas en $1\,800$ casos con $n=2,\dots,7$. Es la estructura que
+  habría que demostrar.
+  \item \textbf{Descripción poliedral} (\texttt{exp14}): para $n=3$ y $n=4$, las desigualdades que
+  describen los vectores $(P(X_i\ge1),P(X_i=2))_i$ factibles son ``desigualdades de conteo'' sobre
+  pares de conjuntos disjuntos $I,J$. Que eso valga para todo $n$ es la \emph{Conjetura~H} del
+  proyecto. \conj
+  \item \textbf{Lo que no funcionó}: apilar los $2n$ arcos en cualquier orden (falla en $191$ de
+  $200$ casos con $n=2$), poner los arcos consecutivos y repartir los $G_i$ por flujo (falla en $82$
+  de $150$ con $n=3$), la inducción por fusiones dentro de la clase decreciente, y la inducción en
+  $c$ por fusiones complementarias ($44$ de $150$ casos sin cadena con $n=3$). Hace falta una
+  construcción ``por capas''.
+\end{itemize}
+
+\subsection*{Ejercicios}
+
+\begin{ejercicio}\label{ej:aplicar}
+Para $X_1=(0.4,0.4,0.2)$, $X_2=(0.5,0.3,0.2)$, $X_3=(0.7,0.2,0.1)$, calculá $T$, $\mu$ y las tres
+cantidades $\alpha_k+\sum_{j\ne k}q_j$. ¿Se aplica el Teorema~\ref{thm:012}? Si sí, construí los
+$d_i$ y el plegado, y dá la ley de la suma mínima.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:excesos}
+En el Ejemplo~\ref{ej:falla}, probá que todo acoplamiento cumple $P(S\ge3)\ge0.1$ y concluí que
+$\E(S-2)_+\ge0.1$ para todo acoplamiento.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:sim}
+Justificá la simetría: si $S^*$ es la suma mínima para las marginales de $X_i$, entonces $2n-S^*$ es
+la mínima para las de $2-X_i$. Usala para enunciar el teorema en el rango $\mu\ge2n-2$.
+\end{ejercicio}
+
+\begin{ejercicio}[de investigación]\label{ej:inv1}
+Con $n=3$ y pmf decrecientes en $\{0,1,2\}$ con $2<\mu\le3$, intentá construir a mano un
+acoplamiento con $S\in\{2,3\}$ y $B\in\{\lfloor T\rfloor,\lceil T\rceil\}$. ¿Qué parte de la
+construcción plegada se puede reusar?
+\end{ejercicio}
+
+\begin{ejercicio}[de investigación]\label{ej:inv2}
+Buscá el contraejemplo más chico posible con dos marginales iguales y una distinta, todas
+unimodales. ¿Aparece con $L\le5$? ¿Qué dice eso sobre la Conjetura~\ref{conj:homog}?
+\end{ejercicio}
+
+% =====================================================================
+\section{Mapa de conexiones}\label{sec:conexiones}
+% =====================================================================
+
+\begin{conexion}{Conexión con Panjer y Sundt--Jewell}
+La pregunta original fue para marginales de la clase de Panjer. Lo que mostró el proyecto es que la
+propiedad relevante no es la recursión sino la \emph{forma} de la pmf: log-concavidad
+($b\ge0$ en la parametrización $(a,b)$) o monotonía. La binomial negativa con $r<1$ cae del lado
+decreciente; el resto de la clase, del lado log-cóncavo. Y la recursión de Panjer sigue siendo útil
+para lo de siempre: calcular la ley del monto total una vez que se fijó la dependencia de los
+conteos.
+\end{conexion}
+
+\begin{conexion}{Conexión con los GLM de frecuencia}
+En la práctica las marginales salen de un GLM de frecuencia por línea (Poisson o binomial negativa
+con exposición y covariables). El GLM no dice nada de la dependencia \emph{entre} líneas. La suma
+comonótona y la suma mínima (cuando existe) acotan todo lo que la dependencia puede hacer con la
+cantidad total de siniestros, sin modelarla.
+\end{conexion}
+
+\begin{conexion}{Conexión con credibilidad}
+En los modelos de credibilidad y de mezcla (Poisson--Gamma con un factor de riesgo común) la
+dependencia que se induce entre conteos es positiva: un año ``malo'' sube todas las líneas a la
+vez. Ese tipo de dependencia empuja la suma \emph{hacia arriba} en orden convexo respecto de la
+independencia (orden supermodular, ver \cite{DenuitEtAl2005}). La suma mínima está en el extremo
+opuesto: es lo que pasaría con la dependencia más ``compensadora'' posible.
+\end{conexion}
+
+\begin{conexion}{Conexión con TVaR y primas stop-loss}
+Como $\TVaR_p(S)=\min_t\{t+\E(S-t)_+/(1-p)\}$, cualquier cota inferior en orden convexo es una cota
+inferior simultánea para el TVaR en todos los niveles $p$ y para todas las primas stop-loss. Si el
+mínimo no existe (Teorema~\ref{thm:chico}), cada medida tiene su propio acoplamiento óptimo: el
+``mejor caso'' depende de la medida de riesgo elegida.
+\end{conexion}
+
+\begin{conexion}{Conexión con el transporte óptimo}
+Cada $m_k$ es un problema de transporte multimarginal con costo $(x_1+\dots+x_n-k)_+$, y los
+potenciales $u_i$ son los de Kantorovich \cite{Villani2003}. Lo particular de nuestro problema es que
+pedimos un plan que sea óptimo para una \emph{familia} de costos a la vez. Que eso sea posible es una
+propiedad rara; el gap $t^*$ mide cuánto falta.
+\end{conexion}
+
+\begin{conexion}{Conexión con el Rearrangement Algorithm}
+El RA \cite{EmbrechtsPuccettiRuschendorf2013} busca dependencias extremas reordenando cada columna
+de una matriz de escenarios para que sea contramonótona con la suma de las demás. Es la idea de
+``hacer contramonótonos los pares'', llevada a $n$ riesgos de manera iterativa. En el proyecto, la
+versión secuencial más simple (contramonótona $X_1$ contra $X_2$ y después la suma contra $X_3$)
+alcanzó el mínimo en solo $6$ de $200$ casos log-cóncavos, y falló incluso para la terna binomial de
+la Sección~\ref{sec:ejbin} (exceso $0.09$). Cuando el mínimo existe, usa acoplamientos más finos.
+\end{conexion}
+
+% =====================================================================
+\section{Para seguir estudiando: bibliografía comentada}\label{sec:biblio}
+% =====================================================================
+
+\paragraph{Libros de base.}
+\begin{itemize}
+  \item Müller y Stoyan~\cite{MullerStoyan2002}: la referencia para órdenes estocásticos con mirada
+  aplicada (Cap.~1: orden convexo, stop-loss, Strassen; capítulos de dependencia y orden
+  supermodular).
+  \item Shaked y Shanthikumar~\cite{ShakedShanthikumar2007}: el tratado; el Cap.~3 es el orden
+  convexo y sus variantes. Más denso, para consultar.
+  \item Kaas, Goovaerts, Dhaene y Denuit~\cite{KaasEtAl2008}: el libro de teoría del riesgo
+  ``moderna''; los capítulos de ordenamiento de riesgos y de comonotonía son la puerta de entrada
+  actuarial.
+  \item Denuit, Dhaene, Goovaerts y Kaas~\cite{DenuitEtAl2005}: todo sobre riesgos dependientes:
+  medidas de riesgo, órdenes, cotas con marginales fijas. El nivel justo para este proyecto.
+  \item Rüschendorf~\cite{Ruschendorf2013}: cotas de riesgo con dependencia desconocida, contado por
+  uno de los creadores del área; conecta con transporte óptimo.
+  \item Villani~\cite{Villani2003}: introducción al transporte óptimo (dualidad de Kantorovich).
+\end{itemize}
+
+\paragraph{Artículos del núcleo del problema.}
+\begin{itemize}
+  \item Dhaene et al.~\cite{DhaeneEtAl2002}: comonotonía en ciencia actuarial; el techo.
+  \item Bernard, Jiang y Wang~\cite{BJW2014}: plantean la clase admisible, el contraejemplo 3.1, el
+  caso homogéneo decreciente y la expectativa de §7. Lectura obligada.
+  \item Jakobsons, Han y Wang~\cite{JHW2016}: el caso heterogéneo con densidades decrecientes, en
+  continuo. Es el modelo de la Conjetura~\ref{conj:dec}.
+  \item Wang~\cite{Wang2015}: reseña de preguntas abiertas en mezclabilidad completa; ahí está el
+  problema abierto de la existencia del mínimo.
+  \item Puccetti y Wang~\cite{PuccettiWang2015}: conceptos de dependencia extrema
+  ($\Sigma$-contramonotonía, mezclabilidad). Ordena todo el panorama.
+  \item Embrechts, Puccetti y Rüschendorf~\cite{EmbrechtsPuccettiRuschendorf2013}: el
+  Rearrangement Algorithm en el contexto de agregación de VaR.
+\end{itemize}
+
+\paragraph{Trabajos recientes (preprints).}
+\begin{itemize}
+  \item Cossette, Marceau, Mutti y Semeraro~\cite{Cossette2025}: dependencia negativa extrema y la
+  propiedad \emph{strongly Rayleigh}; el caso Bernoulli.
+  \item Mohammed~\cite{Mohammed2026}: \emph{joint exclusivity} en agregados de frecuencia y
+  severidad; su Apéndice~B tiene un contraejemplo en una clase restringida.
+\end{itemize}
+
+\paragraph{Lean.} De Moura y Ullrich~\cite{Lean4} (el sistema) y la comunidad
+Mathlib~\cite{Mathlib2020} (la biblioteca).
+
+\paragraph{Orden sugerido.} Kaas et al.\ (ordenamiento y comonotonía) $\to$ Denuit et al.\ (cotas
+con marginales fijas) $\to$ BJW 2014 $\to$ Puccetti--Wang 2015 $\to$ Wang 2015 $\to$ JHW 2016.
+En paralelo, Villani (Cap.~1) para la dualidad.
+
+% =====================================================================
+\appendix
+\section{Pistas y soluciones}\label{sec:soluciones}
+% =====================================================================
+
+\textbf{\ref{ej:momentos}.} $\varphi(x)=\pm x$ dan las medias; $\varphi(x)=x^2$ da
+$\E X^2\le\E Y^2$, y con medias iguales eso es $\Var X\le\Var Y$. Contraejemplo: $X$ con
+$P(X=\pm2)=\frac14$, $P(X=0)=\frac12$ ($\Var X=2$) e $Y$ uniforme en $\{-\sqrt3,\sqrt3\}$
+($\Var Y=3$). Con $\varphi(x)=(x-1.8)_+$: $\E\varphi(X)=0.2\cdot\frac14=0.05>0=\E\varphi(Y)$, porque
+$\sqrt3<1.8$. Moraleja: la varianza mira el ``centro'' de la dispersión; el orden convexo mira también
+las colas.
+
+\textbf{\ref{ej:bern}.} Contramonótonas: $S\equiv1$; $\E(S-k)_+=1,0,0$; $\Var=0$. Independientes:
+$S\sim\Bin(2,\frac12)$; $1,\frac14,0$; $\Var=\frac12$. Comonótonas: $S\in\{0,2\}$; $1,\frac12,0$;
+$\Var=1$. Orden: contramonótona $\cx$ independiente $\cx$ comonótona.
+
+\textbf{\ref{ej:lineal}.} Para $k\in[j,j+1]$, $(s-k)_+=s-k$ si $s\ge j+1$ y $=0$ si $s\le j$
+(enteros). Entonces $\E(S-k)_+=\E[(S-k)\mathbf 1\{S\ge j+1\}]$, lineal en $k$ con pendiente
+$-P(S\ge j+1)$. Dos funciones lineales en $[j,j+1]$ ordenadas en los extremos están ordenadas en
+todo el intervalo.
+
+\textbf{\ref{ej:taylor}.} $\varphi(0)=0$, $\Delta\varphi(0)=1$, $\Delta^2\varphi\equiv2$:
+$0+3\cdot1+2[(2)_++(1)_++(0)_+]=3+6=9=3^2$.
+
+\textbf{\ref{ej:dospuntos}.} Si $k\le c$, $T\ge k$ siempre y $\E(T-k)_+=\mu-k$. Si $k\ge c+1$,
+$T\le k$ siempre y $\E(T-k)_+=0$. En ambos casos es $(\mu-k)_+$ (porque $c\le\mu<c+1$). Para
+cualquier $S$ con media $\mu$, Jensen da $\E(S-k)_+\ge(\mu-k)_+$; concluye el
+Teorema~\ref{thm:slent} (o el~\ref{thm:sl} con el Ejercicio~\ref{ej:lineal}).
+
+\textbf{\ref{ej:bern2}.} Con $p+q\le1$: $X_1=\mathbf 1\{U<p\}$, $X_2=\mathbf 1\{U\ge1-q\}$; nunca
+valen $1$ a la vez, $S\sim$ Bernoulli$(p+q)$. Si $p+q>1$, valen $1$ a la vez con probabilidad
+$p+q-1$ y $S\in\{1,2\}$: de nuevo dos enteros consecutivos, y por el Ejercicio~\ref{ej:dospuntos} es
+la mínima.
+
+\textbf{\ref{ej:mezcla}.} (i) Jensen: $\E\varphi(S)\ge\varphi(\E S)=\varphi(\mu)$. (ii) $X_2=2-X_1$
+tiene la misma ley que $X_1$ y da $S\equiv2$; el cuadrado latino da $S\equiv3$. (iii) $X_2=1-X_1$ da
+$S\equiv1$. Con $n=3$ la suma constante tendría que valer $\E S=3/2$, que no es entero: imposible.
+Por el Ejercicio~\ref{ej:dospuntos}, la mínima es cualquier ley en $\{1,2\}$ con media $3/2$, o sea
+$P(S=1)=P(S=2)=\frac12$; se logra con $(1,0,0)$ y $(0,1,1)$, cada uno con probabilidad $\frac12$.
+
+\textbf{\ref{ej:debil}.} Multiplicar la desigualdad por $\pi(x)\ge0$ y sumar en $x$; el lado
+izquierdo da
+\[\textstyle\sum_x\pi(x)\sum_iu_i(x_i)=\sum_i\sum_vu_i(v)\sum_{x:x_i=v}\pi(x)=\sum_i\sum_vu_i(v)f_i(v).\]
+
+\textbf{\ref{ej:unk}.} Si $w$ está concentrado en $k_0$, el valor dual es
+$\min_\pi\E_\pi(S-k_0)_+-m_{k_0}=0$, y por dualidad de LP el gap $t^*$ es ese valor.
+
+\textbf{\ref{ej:fm2}.} Por ejemplo $(4,0,4)$, $(0,2,6)$, $(0,5,0)$ da
+$S\in\{8,8,5\}$: $\E(S-6)_+=\frac{2+2+0}{3}=\frac43$ y $\E(S-8)_+=0$. Total $\frac43$.
+
+\textbf{\ref{ej:chico}.} Modas en $0$ (decreciente débil), $2$ y $4$. $\mu=\frac{15}8+\frac{53}{25}+
+\frac{43}{13}=\frac{4875+5512+8600}{2600}=\frac{18987}{2600}$. $m_6=\mu-6$ si y solo si hay un
+acoplamiento con $S\ge6$ casi seguramente; $m_9=0$ si y solo si hay uno con $S\le8$.
+
+\textbf{\ref{ej:margen}.} Con $w=(\frac12,\frac12)$: $\frac12(1321-1267)/2600=27/2600$. Con
+$w=(\lambda,1-\lambda)$: el mínimo de $\lambda E_7+(1-\lambda)E_8$ es
+$\min\{1250\lambda+71(1-\lambda),\,1304\lambda+17(1-\lambda)\}$ (en unidades de $1/2600$), y hay que
+restar $1250\lambda+17(1-\lambda)$. El margen es $\min\{54(1-\lambda),54\lambda\}$, máximo en
+$\lambda=\frac12$: $27$.
+
+\textbf{\ref{ej:lean}.} El orden convexo se define con todas las convexas; un certificado solo habla
+de stop-loss. El puente es \texttt{cx\_de\_stoploss} (Taylor discreto). Para el ``no existe'' alcanza
+con que las stop-loss sean convexas (\texttt{convexOn\_parte\_pos}).
+
+\textbf{\ref{ej:superad}.} Si $y_1,y_2\le t$, la derecha es $0$. Si $y_1>t\ge y_2$, la derecha es
+$y_1-t\le y_1+y_2-t$. Si ambos $>t$, la derecha es $y_1+y_2-2t\le y_1+y_2-t$. Con $t=-1$,
+$y_1=y_2=0$: izquierda $1$, derecha $2$.
+
+\textbf{\ref{ej:excl}.} Sea $U$ uniforme; partir $[0,1)$ en intervalos disjuntos de largo
+$P(X_i\ge1)$ y, dentro del de $i$, poner $X_i$ con su ley condicional a $\{X_i\ge1\}$. La suma
+cumple $\E(S-k)_+=\sum_i\E(X_i-k)_+$ para $k\ge0$, que es la cota del Lema~\ref{lem:cota} con
+$a_i=0$, $A=0$; para $k\le0$ es $\mu-k$. Concluye el criterio stop-loss.
+
+\textbf{\ref{ej:G}.} $2\cdot\frac{127}{1250}+3\cdot\frac{1121}{1250}+4\cdot\frac{2}{1250}=
+\frac{254+3363+8}{1250}=\frac{3625}{1250}=2.9$. $\E(G_2-3)_+=1\cdot\frac1{625}$.
+
+\textbf{\ref{ej:logc}.} Log-concavidad equivale a que $p_n/p_{n-1}$ sea no creciente; $a+b/n$ es no
+creciente en $n$ si y solo si $b\ge0$. Para la BN, $b=(r-1)a$ con $a\in(0,1)$; si $r<1$,
+$p_n/p_{n-1}=a(1+(r-1)/n)<a<1$.
+
+\textbf{\ref{ej:busqueda}.} Abierto. Recordá la regla: un gap positivo no cuenta sin certificado
+exacto.
+
+\textbf{\ref{ej:aplicar}.} $\alpha=(0.6,0.5,0.3)$, $T=1.4$, $q=(0.2,0.2,0.1)$, $\mu=T+\sum q=1.9$. Las
+cantidades: $0.6+0.3=0.9$, $0.5+0.3=0.8$, $0.3+0.4=0.7$: todas $\le1$. Se aplica (además las tres
+pmf son decrecientes). $t=0.4$, $\min(p_i,t)=(0.4,0.3,0.2)$, suma $0.9\ge0.8$: por ejemplo
+$d=(0.4,0.3,0.1)$. Ley mínima: $P(S=2)=0.9$, $P(S=1)=0.1$.
+
+\textbf{\ref{ej:excesos}.} $P(X_1\ge1,X_2=2)\ge P(X_1\ge1)+P(X_2=2)-1=0.8+0.3-1=0.1$, y en ese evento
+$S\ge3$. Entonces $\E(S-2)_+\ge P(S\ge3)\ge0.1$. La ley mínima del ejemplo alcanza la igualdad.
+
+\textbf{\ref{ej:sim}.} Si $Y_i=2-X_i$, entonces $\sum Y_i=2n-S$, y $\varphi$ convexa si y solo si
+$x\mapsto\varphi(2n-x)$ es convexa; las dos clases están en biyección y la biyección preserva
+$\cx$. Si $\mu_Y\le2$, o sea $\mu_X\ge2n-2$, se aplica el teorema a las $Y_i$ (con $r$ y $q$
+intercambiados).
+
+\textbf{\ref{ej:inv1} y \ref{ej:inv2}.} Abiertos: son las preguntas en las que está trabajando el
+proyecto. Los scripts \texttt{exp16\_B\_dos\_valores.py} y \texttt{exp06\_contraejemplo\_minimo.py}
+son buenos puntos de partida.
+
+% =====================================================================
+\begin{thebibliography}{99}\small
+
+\bibitem{BJW2014}
+C.~Bernard, X.~Jiang y R.~Wang.
+\newblock Risk aggregation with dependence uncertainty.
+\newblock \emph{Insurance: Mathematics and Economics}, 54:93--108, 2014.
+
+\bibitem{Cossette2025}
+H.~Cossette, É.~Marceau, A.~Mutti y P.~Semeraro.
+\newblock Extremal negative dependence and the strongly {R}ayleigh property.
+\newblock Preprint, arXiv:2504.17679, 2025.
+
+\bibitem{DenuitEtAl2005}
+M.~Denuit, J.~Dhaene, M.~Goovaerts y R.~Kaas.
+\newblock \emph{Actuarial Theory for Dependent Risks: Measures, Orders and Models}.
+\newblock Wiley, 2005.
+
+\bibitem{DhaeneEtAl2002}
+J.~Dhaene, M.~Denuit, M.~J. Goovaerts, R.~Kaas y D.~Vyncke.
+\newblock The concept of comonotonicity in actuarial science and finance: theory.
+\newblock \emph{Insurance: Mathematics and Economics}, 31(1):3--33, 2002.
+
+\bibitem{EmbrechtsPuccettiRuschendorf2013}
+P.~Embrechts, G.~Puccetti y L.~Rüschendorf.
+\newblock Model uncertainty and {VaR} aggregation.
+\newblock \emph{Journal of Banking \& Finance}, 37(8):2750--2764, 2013.
+
+\bibitem{JHW2016}
+E.~Jakobsons, X.~Han y R.~Wang.
+\newblock General convex order on risk aggregation.
+\newblock \emph{Scandinavian Actuarial Journal}, 2016.
+
+\bibitem{KaasEtAl2008}
+R.~Kaas, M.~Goovaerts, J.~Dhaene y M.~Denuit.
+\newblock \emph{Modern Actuarial Risk Theory: Using R}.
+\newblock 2.ª ed., Springer, 2008.
+
+\bibitem{Lean4}
+L.~de~Moura y S.~Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock En \emph{Automated Deduction -- CADE 28}, LNCS 12699, 625--635, 2021.
+
+\bibitem{Mathlib2020}
+The mathlib Community.
+\newblock The {Lean} mathematical library.
+\newblock En \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs (CPP 2020)}, 367--381, 2020.
+
+\bibitem{Mohammed2026}
+N.~Mohammed.
+\newblock Joint exclusivity.
+\newblock Preprint, arXiv:2604.17490, v4, 2026.
+
+\bibitem{MullerStoyan2002}
+A.~Müller y D.~Stoyan.
+\newblock \emph{Comparison Methods for Stochastic Models and Risks}.
+\newblock Wiley, 2002.
+
+\bibitem{PuccettiWang2015}
+G.~Puccetti y R.~Wang.
+\newblock Extremal dependence concepts.
+\newblock \emph{Statistical Science}, 30(4):485--517, 2015.
+
+\bibitem{Ruschendorf2013}
+L.~Rüschendorf.
+\newblock \emph{Mathematical Risk Analysis: Dependence, Risk Bounds, Optimal Allocations and
+Portfolios}.
+\newblock Springer, 2013.
+
+\bibitem{ShakedShanthikumar2007}
+M.~Shaked y J.~G. Shanthikumar.
+\newblock \emph{Stochastic Orders}.
+\newblock Springer, 2007.
+
+\bibitem{Villani2003}
+C.~Villani.
+\newblock \emph{Topics in Optimal Transportation}.
+\newblock Graduate Studies in Mathematics 58, American Mathematical Society, 2003.
+
+\bibitem{Wang2015}
+R.~Wang.
+\newblock Current open questions in complete mixability.
+\newblock \emph{Probability Surveys}, 12:13--32, 2015.
+
+\end{thebibliography}
+
+\end{document}
