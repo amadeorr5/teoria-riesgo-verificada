@@ -39,3 +39,7 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
    - Verificación exacta de los certificados: `verifica_lema_P.py` (G ≤ 40, unos 4,8 millones de desigualdades, todas OK).
    - Control directo del Lema P por LP con β no de arcos: `exp36`, 373/373.
    - Estado: demostrado en papel, sin Lean.
+15. **(02/12) Capas de arriba hacia abajo con L = 3** (exp37): fijar {X_i = 3} como arcos consecutivos, en orden al azar, no pierde factibilidad (113/113 casos factibles, n = 2..4). Es la primera pieza de una inducción por capas. Falta el análogo del Lema P con dos niveles debajo.
+16. **(02/12) DJM2 es FALSA** (exp38). Contraejemplo con n = 2: X_1 ∝ (17, 11, 11, 8)/47 y X_2 ∝ (2, 2, 1, 1)/6, ambas decrecientes; c = 2, μ ≈ 2.379. Cumple todas las desigualdades prefijo/sufijo, pero no la de banda P(X_1 ≥ 1) + P(X_2 ≥ 2) ≥ 1 (30/47 + 1/3 < 1). El nivel 2 de X_2 es intermedio (L_2 = 3), así que no es ni prefijo ni sufijo. En exp29 no apareció porque los soportes eran cortos.
+17. **(02/12) Conjetura DJM3: familia de INTERVALOS de niveles** (exp39). Con pmf decrecientes, n = 3 y L ≤ 5 (leyes con escalones y mezclas de uniformes): 200/200. Con n = 2 está **demostrada**: los niveles sueltos son intervalos, todos los intervalos son necesarios y la banda alcanza. Con pmf arbitrarias falla (exp28: 2/250). **Reemplaza a DJM2.**
+18. **(02/12) Teorema A con Bernoulli arbitrarias** (exp40): si se agregan Bernoulli con p > 1/2 (no decrecientes), S ∈ {⌊μ⌋, ⌈μ⌉} deja de ser alcanzable (18/373). La hipótesis de monotonía en cada componente no se puede sacar.
