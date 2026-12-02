@@ -167,7 +167,42 @@ La violación en $x=0$ ocurre exactamente cuando $y<2\log(3/2)$. Verificado en r
 
 ---
 
-## 8. Lo que queda
+## 8. BN de media $\lambda R$ con $\kappa<1$: falla para toda previa con densidad más allá del pico
 
-- **[C] Conjetura 5.** Con previa Gamma (o cualquier previa con densidad positiva en un intervalo no acotado) y BN de media $\lambda R$, el orden falla para **todo** $\kappa>0$, también para $\kappa<1$, donde $\varphi$ es unimodal. Evidencia: exp03, donde con historias base cargadas ($n_0=2$, $s_0=20$, etc.) aparece la violación en $x=0$ y en la media. Idea de prueba: con $t$ períodos idénticos, la posterior se concentra (método de Laplace) en un punto $r_0$ elegible donde $\varphi$ y $p_0$ son estrictamente decrecientes, y la covarianza es $\approx\varphi'(r_0)p_0'(r_0)\,\sigma_t^2>0$. **No está escrito con rigor.**
-- La versión con efectos aleatorios no comonótonos o con funciones de enlace distintas para la frecuencia y la severidad (el Thm 2 del paper es un caso: $\lambda(r)=r^\beta$).
+**Teorema 5 [D].** Sean $N\mid r\sim$ BN$(\rho)$ de media $\lambda r$ en todos los períodos, $Y\mid r\sim$ Gamma$(\kappa,\text{escala }r)$ con $0<\kappa<1$, y $r^*=\frac{(1-\kappa)\rho}{\kappa\lambda}$, el máximo de $\varphi(r)=a(r)\,r^{-\kappa}$. Si la previa $\Pi$ tiene una densidad $\pi$ continua y positiva en algún punto $r_0>r^*$, entonces existen $T$ e historias $h\le_H h'$ con
+$$P(S_{T+1}>0\mid h')<P(S_{T+1}>0\mid h).$$
+Recíprocamente, para toda previa con soporte en $(0,r^*]$ el orden vale (Corolario 2).
+
+*Prueba.*
+
+**(A) Datos de cada período.** Cada período tiene un siniestro de monto
+$$s=r_0\Big[\frac{(\rho+1)\lambda r_0}{\rho+\lambda r_0}-(1-\kappa)\Big].$$
+Es $s>0$ porque $r_0>r^*$ da $\lambda r_0>(1-\kappa)(\rho+\lambda r_0)$. Salvo constantes, la log-verosimilitud de un período es
+$$\ell(r)=\log p_1(r)-\kappa\log r-\frac sr,\qquad \ell'(r)=\frac{1-\kappa}{r}-\frac{(\rho+1)\lambda}{\rho+\lambda r}+\frac{s}{r^2}.$$
+Sea $F(r)=r^2\ell'(r)=(1-\kappa)r-\frac{(\rho+1)\lambda r^2}{\rho+\lambda r}+s$. Entonces $F'(r)=(1-\kappa)-(\rho+1)\big(1-\frac{\rho^2}{(\rho+\lambda r)^2}\big)$ es estrictamente decreciente, así que $F$ es estrictamente cóncava. Además $F(0^+)=s>0$ y $F(r)\to-\infty$, porque $(\rho+1)>(1-\kappa)$. Por lo tanto $F$ tiene una única raíz positiva, que es $r_0$ (por la elección de $s$), y $F'(r_0)<0$: si fuera $F'(r_0)=0$, $r_0$ sería el máximo de $F$, con $F(r_0)=0<F(0^+)$. Entonces $r_0$ es el único máximo global de $\ell$ y $\ell''(r_0)=F'(r_0)/r_0^2<0$. Además $\ell\to-\infty$ en $0$ (por $-s/r$) y en $\infty$ (por $-\rho\log r$ y $-\kappa\log r$).
+
+**(B) Concentración.** Sea $h_T$ la historia con $T$ períodos así. Entonces $\Pi_T(dr)\propto e^{T(\ell(r)-\ell(r_0))}\pi(r)\,dr$. Las funciones $\varphi$ y $p_0(r)=(\rho/(\rho+\lambda r))^\rho$ son acotadas y $C^1$, con $\varphi'(r_0)<0$ y $p_0'<0$. Tomamos $\delta\in(0,r_0-r^*)$ tal que en $J=[r_0-\delta,r_0+\delta]$ valgan:
+- $\varphi',p_0'\le-m<0$;
+- $0<c_1\le\pi\le c_2$;
+- $\ell(r_0)-K(r-r_0)^2\le\ell(r)\le\ell(r_0)-k(r-r_0)^2$, con $0<k\le K$ (por Taylor).
+
+Sea $\eta=\ell(r_0)-\sup_{J^c}\ell>0$ (máximo único, continuidad y $\ell\to-\infty$ en los extremos).
+
+Para la normalización $Z_T=\int e^{T(\ell-\ell(r_0))}d\Pi$ hay dos cotas. Por arriba, $Z_T\le c_2\sqrt{\pi/(kT)}+e^{-(T-1)\eta}\le C/\sqrt T$, porque $\int e^{\ell-\ell(r_0)}d\Pi\le1$. Por abajo, con $A=[r_0-2/\sqrt T,\,r_0-1/\sqrt T]$ y $B=[r_0+1/\sqrt T,\,r_0+2/\sqrt T]$ (ambos $\subset J$ si $T\ge4/\delta^2$), cada uno tiene masa sin normalizar $\ge c_1e^{-4K}/\sqrt T$. Entonces $\Pi_T(A),\Pi_T(B)\ge c:=c_1e^{-4K}/C$, y $\Pi_T(J^c)\le e^{-(T-1)\eta}\sqrt T/(c_1e^{-4K})$.
+
+Con $X,X'$ i.i.d. $\sim\Pi_T$, escribimos $\operatorname{Cov}_{\Pi_T}(\varphi,p_0)=\tfrac12E[(\varphi(X)-\varphi(X'))(p_0(X)-p_0(X'))]$. El integrando es $\ge0$ en $J\times J$ y $\ge m^2(X-X')^2\ge m^2/T$ en $A\times B\cup B\times A$. Donde algún punto cae fuera de $J$, el integrando está acotado por $4\|\varphi\|_\infty\|p_0\|_\infty$. Por lo tanto
+$$\operatorname{Cov}_{\Pi_T}(\varphi,p_0)\ \ge\ \frac{c^2m^2}{T}-4\|\varphi\|_\infty\|p_0\|_\infty\,\Pi_T(J^c)\ >\ 0\qquad\text{para }T\text{ grande}.$$
+
+**(C) Siniestro chico.** Con $h=h_T$ y $h'=h_T$ más un siniestro de monto $y$ en el período $T$, se tiene $q_{T,1}=\frac{\rho+1}{2}a$, y la función $\varphi$ de la Proposición 4 es proporcional a $a(r)r^{-\kappa}$, que es acotada (y por lo tanto integrable). El paso al límite $y\to0$ de la prueba de la Proposición 4 da $P(N_{T+1}=0\mid h')\to P(N_{T+1}=0\mid h)+\operatorname{Cov}_{\Pi_T}(p_0,\varphi)/\int\varphi\,d\Pi_T$, que es estrictamente mayor que $P(N_{T+1}=0\mid h)$. $\square$
+
+**Verificación [N]** (`exp06`, previa Gamma). $T\cdot\operatorname{Cov}$ converge al valor de Laplace $\varphi'(r_0)p_0'(r_0)/(-\ell''(r_0))>0$, y la violación aparece desde $T=20$ con $(\rho,\kappa)=(5,\,0{,}25)$, el caso que `exp03` no había roto, y desde $T=50$ con $\kappa=0{,}1$.
+
+**Cuadro completo, BN de media $\lambda R$ con Gamma$(\kappa)$:**
+- con $\kappa\ge1$, falla para toda previa no degenerada (Proposición 4);
+- con $\kappa<1$, vale para toda previa con soporte en $(0,r^*]$ y falla para toda previa con densidad continua y positiva en algún punto $>r^*$ (Teorema 5). En particular, **falla para toda previa Gamma, lognormal, etc., con cualquier $\kappa>0$**: la conjetura del radar R9 queda demostrada.
+
+## 9. Lo que queda
+
+- Formalizar en Lean el Teorema 1 para previas de soporte finito (álgebra sobre sumas finitas) y el Corolario 3.
+- Efectos aleatorios no comonótonos (el paper da un contraejemplo) y vínculos distintos para frecuencia y severidad, más allá de $\lambda(r)=r^\beta$.
+- Versión dinámica (efectos que evolucionan en el tiempo), que el paper deja abierta.

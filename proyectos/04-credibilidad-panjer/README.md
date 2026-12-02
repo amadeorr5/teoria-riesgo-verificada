@@ -29,7 +29,7 @@ Modelo colectivo con efecto aleatorio común R > 0 (comonótono, como en el Thm 
 - **Contraejemplo exacto** (Ejemplo 1): geométrica de media R, exponencial de media R, previa en {1, 2}:
   P(S₂>0|h') = 77/138 < 17/30 = P(S₂>0|h) y E[S₂|h'] = 47/23 < 11/5 = E[S₂|h]. **Certificado en Lean**
   (`lean/Contraejemplo.lean`, sin `sorry`, axiomas estándar).
-- **Conjetura 5 (numérica):** con previa Gamma y BN de media λR, el orden falla también para κ < 1, con historias base cargadas (exp03).
+- **Teorema 5 (demostrado, 02/12):** BN de media λR y Gamma(κ < 1): el orden vale para toda previa con soporte en (0, r*], con r* = (1−κ)ρ/(κλ), y falla para toda previa con densidad continua y positiva en algún punto > r*. Se usa una historia de T períodos idénticos, que concentra la posterior más allá del pico, y un siniestro chico. Junto con la Proposición 4 (κ ≥ 1), **con previa Gamma la BN falla para todo κ > 0**: la conjetura del radar R9 queda demostrada. Verificado en exp06.
 
 ## Novedad / estado del arte
 - Park, Kim, Bae & Ahn, arXiv:2607.25623 (28/07/2026), §7: "the frequency-side results … are currently limited to the

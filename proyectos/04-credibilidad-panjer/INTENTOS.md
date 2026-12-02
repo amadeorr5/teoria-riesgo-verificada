@@ -35,3 +35,9 @@
 - **Qué se testeó.** `lean/Contraejemplo.lean`: los pesos posteriores (2/5 y 8/23), `viola_orden_estocastico` (77/138 < 17/30), `baja_la_prima` (47/23 < 11/5) e `yy_pos`.
 - **Resultado.** Compila sin `sorry` con `lake env lean`. `#print axioms` da propext, Classical.choice y Quot.sound.
 - **Decisión.** Siguiente paso: formalizar el Teorema 1 para previas de soporte finito, que es álgebra sobre sumas finitas.
+
+## Intento 7 (2026-12-02): κ < 1 con previa con densidad — DEMOSTRADO (Teorema 5)
+- **Idea.** Para κ < 1, φ = a/r^κ crece hasta r* y después decrece. Con T períodos idénticos, cada uno con un siniestro de monto s(r₀) elegido para que la log-verosimilitud ℓ tenga su máximo único en r₀ > r*, la posterior se concentra en r₀ a escala 1/√T. Ahí φ y p₀ son estrictamente decrecientes, y entonces Cov(φ, p₀) ≳ 1/T > 0, mientras que la masa fuera de un entorno es exponencialmente chica. Después se aplica el límite y → 0 de la Proposición 4.
+- **Qué se testeó.** `exp06` (mpmath, 40 dígitos, previa Gamma): ℓ'(r₀) = 0 numéricamente; T·Cov converge al valor de Laplace φ'(r₀)p₀'(r₀)/(−ℓ''(r₀)) > 0; y la violación aparece desde T = 20 con (ρ, κ) = (5; 0,25), el caso que exp03 no rompía, y desde T = 50 con κ = 0,1.
+- **Resultado.** Teorema 5 en `TEOREMA.md` §8, con prueba elemental (Taylor, sin invocar Laplace). Cuadro completo para la BN de media λR: con κ ≥ 1 falla con toda previa no degenerada; con κ < 1 vale si el soporte está en (0, r*] y falla si hay densidad positiva más allá de r*. **La conjetura del radar R9 queda demostrada.**
+- **Decisión.** Siguiente: Lean del Teorema 1 con previa finita.
