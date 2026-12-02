@@ -201,3 +201,18 @@ Pregunta: con conteos heterogéneos Poisson(λ), Bin(m,q) y BN(r,p) (incluida r 
 - **exp19, n = 4:** 120 casos al azar, gap = 0 en todos. El mínimo existe también con cuatro riesgos.
 - **exp21:** en los casos donde el mínimo no es G, los umbrales k con m_k > ψ(k) (cota del Lema) forman un bloque de enteros consecutivos alrededor de ⌊μ⌋, de largo variable (1 a 5 en 150 casos). **No hay una forma fija "colas + tres puntos"**: el cuerpo del mínimo puede ocupar varios valores. (Ojo: con Poisson/BN la cola inferior del Lema depende del truncado; conviene usar sólo la cota superior y (μ−k)₊.)
 - Conclusión provisoria: para la clase de Panjer la evidencia de existencia es fuerte (n = 3 y 4, 320 casos, incluida BN r < 1), pero el mínimo no tiene una fórmula cerrada simple. Lo demostrable a corto plazo es la existencia, no la forma; eso es un caso de C1/C3, todavía abierto en general.
+
+### 2026-12-02 — Conjetura DJM: mezclabilidad discreta de pmf decrecientes (exp22, exp23)
+
+Idea: JHW 2016 prueban el caso continuo de C3 con colas excluyentes + un cuerpo *jointly mixable*, y la pieza del cuerpo es el teorema de Wang & Wang (2011): densidades monótonas son conjuntamente mezclables sii vale la condición de medias. **Hace falta el análogo discreto**, que es exactamente lo que nuestro teorema de {0,1,2} resuelve para L = 2.
+
+**Conjetura DJM.** Sean f_1, …, f_n pmf decrecientes, f_i en {0, …, L_i} con f_i(L_i) > 0, B = Σ L_i y c un entero con 0 ≤ c < B. Entonces existe un acoplamiento con S = ΣX_i ∈ {c, c+1} **si y sólo si**
+  (i) max L_i ≤ c + 1,
+  (ii) Σ_i E min(X_i, c) ≥ c,
+  (iii) max L_i ≤ B − c,
+  (iv) Σ_i E min(L_i − X_i, B − c − 1) ≥ B − c − 1.
+(ii) y (iv) implican c ≤ μ ≤ c + 1. Las cuatro son exactamente "la ley de dos puntos en {c, c+1} no viola la cota del Lema" (cola superior e inferior), así que **"sólo si" ya está demostrado** (es el Lema). Lo abierto es el "si".
+- Consistente con el teorema de {0,1,2}: con L_i = 2 y c = 1, (ii) es T ≥ 1, (iv) es μ ≤ 2 y la condición α_k + Σ_{j≠k} q_j ≤ 1 es automática para decrecientes.
+- **Evidencia:** exp22 (cota del Lema numérica) 600 casos n = 3, 4 sin discrepancias; exp23 (forma explícita) 882 pares (leyes, c) con decrecientes y uniformes discretas, sin discrepancias (salvo el caso trivial B = 0).
+- **Hace falta que sean decrecientes:** con pmf arbitrarias la equivalencia falla (62/300); con log-cóncavas falla en 3/300 (casos que mezclan una ley creciente). Igual que en Wang–Wang, donde hace falta monotonía.
+- **Plan de demostración:** (1) toda pmf decreciente es mezcla de uniformes discretas U{0..m}, con pesos (m+1)(f(m) − f(m+1)); (2) probar DJM para uniformes (los "ladrillos"); (3) acoplar los índices de mezcla para que cada combinación cumpla (i)–(iv) con el mismo c (un problema de transporte). (4) Con DJM y el argumento de colas de JHW, atacar C3 completa.
