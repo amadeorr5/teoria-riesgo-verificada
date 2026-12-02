@@ -40,3 +40,10 @@
 - **Resultado.** **Hay dominancia sin refinamiento en 9 pares**: el más chico es (1/2, 1/8, 1/8, 1/8, 1/8) ≤_st (1/4, 1/4, 1/4, 1/8, 1/8), verificado hasta y ≤ 2048. La Conjetura 5 es probablemente falsa, aunque no está demostrado porque falta controlar la cola infinita. La reducción por bloques no sirve: (2/3, 1/6, 1/6) y (1/3, 1/3, 1/3) no se comparan. La mayorización tampoco caracteriza: hay 3 pares con θ ≻ φ y sin dominancia (eso sí es exacto, porque fallan en un umbral finito). En cambio, no hubo dominancia sin mayorización: **Conjetura 6**, dominancia ⇒ mayorización.
 - **Decisión.** Para refutar la Conjetura 5 con rigor hace falta probar la dominancia del par anterior para todo y. Eso pide la expansión de la cola a segundo orden con constantes explícitas (Δ₂(y) ≥ c·y^{-2} uniforme en la fase) más el chequeo finito ya hecho. Es el siguiente paso.
 - Agregado: el par (1/2, 1/8⁴) ≤_st (1/4³, 1/8²) se verificó exacto hasta y ≤ 2^{13} (diad.py).
+
+## Intento 8 (2026-12-02): correcciones de la revisión independiente (revision.md §7)
+- TEOREMA l.12: el autor (singular). Sólo los pesos son "problema abierto"; (k,ℓ) es una pregunta natural.
+- l.54: se borró el paso redundante (M ≥ x/n y la cadena η ≤ 1/n).
+- l.78: en el Teorema 2(b) se descarta primero a ≤ m, con S ≤ 3·2^{m−2} + ε2^{m−1} < 2^{m+1}.
+- l.135: la revisión muestra que el término x^{−2} se anula debajo de las potencias de 2, así que decide el tercer orden.
+- README: el Teorema 4 da sólo ⊆ del Teorema 1 y el caso ℓ > k del Teorema 3, y se agrega a lo nuevo. Se agrega la nota sobre Müller (2609.26398, Thm 2.1), cuyo caso (1−ε, ε) sale del Teorema 2(a).

@@ -9,7 +9,7 @@ Sea $X$ una lotería de San Petersburgo, $P(X=2^j)=2^{-j}$ para $j\ge1$, y sean 
 
 Vincent (arXiv:2507.16265, Obs. 6.2) pregunta: (i) si $\bar X_k\le_{st}\bar X_\ell$ puede valer cuando $\ell/k$ no es potencia de 2; (ii) cuál es la caracterización completa de
 $$\Theta_n=\{\theta\in\Delta_n:\ X\le_{st}S_\theta\}.$$
-Según los autores, ambas están abiertas.
+El autor plantea (i) como pregunta natural y llama "problema abierto" sólo a (ii), la caracterización de los pesos.
 
 **Respuestas (este archivo):**
 - $\Theta_n=\{\theta\in\Delta_n:\ \text{todo }\theta_i>0\text{ es de la forma }2^{-k_i}\}$ (Teorema 1).
@@ -51,7 +51,7 @@ En consecuencia, $X\not\le_{st}S_\theta$, y el orden falla en todo $m$ con $2^{-
 
 *Prueba de $(*)$.* Sea $x=2^{m+1}$ y sea $E=\{S_\theta\ge x\}$. Hay dos casos.
 - Algún $\theta_iX_i\ge x$. Por el Lema 2 y la cota de la unión, la probabilidad es a lo sumo $\sum_i2^{-m}d(\theta_i)=2^{-m}(1-D)$.
-- Ningún $\theta_iX_i\ge x$. Por el Lema 2, todos los sumandos son $\le\rho x$. Sea $M$ el mayor; entonces $M\ge x/n$, y los otros $n-1$ suman $\ge x-M\ge(1-\rho)x$, así que alguno es $\ge(1-\rho)x/(n-1)=\eta x$. Como $\rho\ge\tfrac12$, vale $\eta\le\frac1{2(n-1)}\le\frac1n$, así que también $M\ge\eta x$. Hay entonces dos índices distintos $i\ne k$ con $\theta_iX_i\ge\eta x$ y $\theta_kX_k\ge\eta x$. Por independencia y el Lema 2 ($P(X\ge y)\le2/y$, válido también para $y<2$),
+- Ningún $\theta_iX_i\ge x$. Por el Lema 2, todos los sumandos son $\le\rho x$. Sea $M$ el mayor. Los otros $n-1$ suman $\ge x-M\ge(1-\rho)x$, así que alguno es $\ge(1-\rho)x/(n-1)=\eta x$, y también $M\ge\eta x$. Hay entonces dos índices distintos $i\ne k$ con $\theta_iX_i\ge\eta x$ y $\theta_kX_k\ge\eta x$. Por independencia y el Lema 2 ($P(X\ge y)\le2/y$, válido también para $y<2$),
 $$P(\cdot)\le\sum_{i<k}\frac{2\theta_i}{\eta x}\cdot\frac{2\theta_k}{\eta x}\le\frac{4}{\eta^2x^2}\cdot\frac{(\sum\theta_i)^2}{2}=\frac{2}{\eta^2\,4^{m+1}}=\frac{2^{-2m}}{2\eta^2}.$$
 
 Sumando los dos casos sale $(*)$. Si $2^{-m}<2\eta^2D$, entonces $(*)$ da $P(S_\theta\ge2^{m+1})<2^{-m}$, y por el Lema 1 $X\not\le_{st}S_\theta$. $\square$
@@ -75,7 +75,7 @@ Por ejemplo, $\varepsilon=2^{-k}$ da $m^*=k-1$.
 *Prueba.* (a) Si $X_1=2$, entonces $S<4\iff tX_2<2+2t\Leftarrow X_2\le8$, porque $2/t+2\ge10$; probabilidad $\ge\tfrac12\cdot\tfrac78$. Si $X_1=4$, entonces $S<4\iff X_2<4$; probabilidad $\tfrac14\cdot\tfrac12$.
 
 (b) Con $X_1=2^a$, $X_2=2^b$ se tiene $S=S_0+\varepsilon(2^a-2^b)$, donde $S_0=2^{a-1}+2^{b-1}$. Para la suma no perturbada, Chen–Hu–Wang–Zou (Prop. 3) dan $P(S_0\ge2^{m+1})=2^{-m}$; ese evento es $\{\max(a,b)\ge m+2\}\cup\{a=b=m+1\}$. Comparamos los dos eventos:
-- **Ganancias** ($S_0<2^{m+1}\le S$). Requieren $a>b$ y $\max(a,b)\le m+1$, o sea $a=m+1$ y $b\le m$. Pero entonces $S\ge2^{m+1}\iff2^b(\tfrac12-\varepsilon)\ge2^{m+1}(\tfrac12-\varepsilon)\iff b\ge m+1$, absurdo. No hay ganancias.
+- **Ganancias** ($S_0<2^{m+1}\le S$). Requieren $a>b$ y $\max(a,b)\le m+1$. Si $a\le m$, entonces $S\le2^m(\tfrac12+\varepsilon)+2^{m-1}(\tfrac12-\varepsilon)=3\cdot2^{m-2}+\varepsilon2^{m-1}<2^{m+1}$, así que no hay ganancia. Queda $a=m+1$ y $b\le m$. Pero entonces $S\ge2^{m+1}\iff2^b(\tfrac12-\varepsilon)\ge2^{m+1}(\tfrac12-\varepsilon)\iff b\ge m+1$, absurdo. No hay ganancias.
 - **Pérdidas** ($S_0\ge2^{m+1}>S$). Requieren $b>a$. Si $b\ge m+3$, entonces $S\ge(\tfrac12-\varepsilon)2^{m+3}\ge2^{m+1}$, porque $\varepsilon\le\tfrac14$. El caso $a=b$ no cambia nada. Queda $b=m+2$, $a\le m+1$, y ahí $S<2^{m+1}\iff2^{a}(\tfrac12+\varepsilon)<\varepsilon2^{m+2}\iff X_1<\varepsilon2^{m+3}/(1+2\varepsilon)$. Como este valor es $<2^{m+1}$, la restricción $a\le m+1$ es automática.
 
 Entonces $P(S\ge2^{m+1})=2^{-m}-P(X_2=2^{m+2})\,P(X_1<c_m)$, con $P(X_2=2^{m+2})=2^{-m-2}$. Por último, $P(X<c)>0\iff c>2$, que es $\varepsilon2^{m+2}>1+2\varepsilon$. $\square$
@@ -132,7 +132,7 @@ Por el Lema 2, $P(\theta X\ge2^s)=2^{1-s}\theta\,g(s+L(\theta))$.
 
 **Actualización (02/12, `exp06`–`exp07`): la Conjetura 5 es probablemente FALSA [N].** Probé todos los vectores de Kraft con $k\le4$ y largo $\le6$ (12 vectores, 132 pares ordenados), con dominancia exacta en todos los umbrales $\le2^{10}$. Hay 9 pares que dominan **sin** que $\varphi$ refine a $\theta$. El más chico es
 $$\theta=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)\ \le_{st}\ \varphi=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)\quad(\text{verificado hasta }y\le2^{13}).$$
-No es una prueba: falta controlar la cola $y>2^{13}$, donde los términos de primer orden coinciden y decide el segundo orden. Tampoco sale por bloques: reduciendo a $(\tfrac23,\tfrac16,\tfrac16)$ contra $(\tfrac13,\tfrac13,\tfrac13)$, ninguno de los dos domina (`exp04`).
+No es una prueba: falta controlar la cola $y>2^{13}$, donde los términos de primer orden coinciden. Corrección de la revisión: justo debajo de las potencias de 2 **el término de orden $x^{-2}$ también se anula**, y el que decide es el de **tercer orden**, $(F_A-F_B)\,x^3\approx0{,}85$. La revisión verificó la dominancia exacta en todos los átomos $<2^{17}$. Tampoco sale por bloques: reduciendo a $(\tfrac23,\tfrac16,\tfrac16)$ contra $(\tfrac13,\tfrac13,\tfrac13)$, ninguno de los dos domina (`exp04`).
 
 **Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan.
 
