@@ -1,0 +1,30 @@
+{
+ "pico": {
+  "probados": 300,
+  "candidatos": 0,
+  "certificados": 0,
+  "gap_max": 0.0,
+  "ejemplos": []
+ },
+ "meseta": {
+  "probados": 300,
+  "candidatos": 0,
+  "certificados": 0,
+  "gap_max": 0.0,
+  "ejemplos": []
+ },
+ "geom": {
+  "probados": 300,
+  "candidatos": 0,
+  "certificados": 0,
+  "gap_max": 0.0,
+  "ejemplos": []
+ },
+ "logc": {
+  "probados": 300,
+  "candidatos": 0,
+  "certificados": 0,
+  "gap_max": 0.0,
+  "ejemplos": []
+ }
+}

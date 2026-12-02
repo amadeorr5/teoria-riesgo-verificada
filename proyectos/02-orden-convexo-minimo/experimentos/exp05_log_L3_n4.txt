@@ -1,0 +1,5 @@
+pico   : 300 probados (L=3, n=4), 0 candidatos, 0 certificados, gap max 0.0e+00
+meseta : 300 probados (L=3, n=4), 0 candidatos, 0 certificados, gap max 0.0e+00
+geom   : 300 probados (L=3, n=4), 0 candidatos, 0 certificados, gap max 0.0e+00
+logc   : 300 probados (L=3, n=4), 0 candidatos, 0 certificados, gap max 0.0e+00
+50s

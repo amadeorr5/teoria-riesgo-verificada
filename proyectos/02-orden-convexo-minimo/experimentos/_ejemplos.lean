@@ -1,0 +1,155 @@
+/-! ### PicoMeseta
+
+Marginales unimodales de tipo pico con meseta en `{0, …, 6}`: pesos
+`(1,1,1,1,1,1,20)/26`, `(1,50,1,1,1,1,1)/56` y `(1,1,1,1,50,1,1)/56`.
+
+Certificado: pesos en `k = 8` y `k = 10`; margen exacto `3/728`. -/
+namespace PicoMeseta
+
+/-- Pesos enteros de las marginales: `fᵢ(v) = Fᵢ(v) / 728`. -/
+def F1 : Fin 7 → ℤ := ![28, 28, 28, 28, 28, 28, 560]
+def F2 : Fin 7 → ℤ := ![13, 650, 13, 13, 13, 13, 13]
+def F3 : Fin 7 → ℤ := ![13, 13, 13, 13, 650, 13, 13]
+
+/-- Las tres marginales, como funciones reales. -/
+noncomputable def f1 : Fin 7 → ℝ := fun v => (F1 v : ℝ) / 728
+noncomputable def f2 : Fin 7 → ℝ := fun v => (F2 v : ℝ) / 728
+noncomputable def f3 : Fin 7 → ℝ := fun v => (F3 v : ℝ) / 728
+
+/-- Acoplamiento que alcanza el mínimo de `E(S - 8)₊` (escalado por 728). -/
+def P1 : Fin 7 → Fin 7 → Fin 7 → ℤ :=
+  ![![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 13, 0, 0], ![0, 0, 0, 0, 13, 0, 0], ![0, 0, 2, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 13], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 13, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 2, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 13, 0], ![0, 0, 0, 0, 6, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![6, 0, 0, 0, 3, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 28, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 13, 15, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 28, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 13, 0, 0], ![0, 11, 11, 0, 518, 0, 0], ![7, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]]]
+
+/-- Acoplamiento que alcanza el mínimo de `E(S - 10)₊` (escalado por 728). -/
+def P2 : Fin 7 → Fin 7 → Fin 7 → ℤ :=
+  ![![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 2, 0, 0], ![0, 0, 0, 0, 13, 0, 0], ![0, 0, 0, 0, 13, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 15, 0, 13], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 28, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 28, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 2, 13, 0], ![0, 0, 0, 0, 13, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 28, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 13, 0, 0], ![0, 2, 13, 13, 495, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![2, 11, 0, 0, 0, 0, 0], ![11, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]]]
+
+def U1 : Fin 7 → ℤ := ![3, 4, 5, 5, 6, 7, 9]
+def U2 : Fin 7 → ℤ := ![-6, -4, -4, -3, -2, -1, 0]
+def U3 : Fin 7 → ℤ := ![-5, -5, -4, -3, -1, -1, 0]
+
+/-- Las marginales son leyes de probabilidad. -/
+theorem f_pmf : (∀ v, 0 ≤ f1 v ∧ 0 ≤ f2 v ∧ 0 ≤ f3 v) ∧
+    ∑ v, f1 v = 1 ∧ ∑ v, f2 v = 1 ∧ ∑ v, f3 v = 1 := by
+  have h0 : ∀ v, 0 ≤ F1 v ∧ 0 ≤ F2 v ∧ 0 ≤ F3 v := by decide +kernel
+  have s1 : ∑ v, F1 v = 728 := by decide +kernel
+  have s2 : ∑ v, F2 v = 728 := by decide +kernel
+  have s3 : ∑ v, F3 v = 728 := by decide +kernel
+  refine ⟨fun v => ⟨div_nonneg (by exact_mod_cast (h0 v).1) (by norm_num),
+    div_nonneg (by exact_mod_cast (h0 v).2.1) (by norm_num),
+    div_nonneg (by exact_mod_cast (h0 v).2.2) (by norm_num)⟩, ?_, ?_, ?_⟩ <;>
+  · simp only [f1, f2, f3, ← Finset.sum_div]
+    rw [div_eq_one_iff_eq (by norm_num)]
+    first | exact_mod_cast s1 | exact_mod_cast s2 | exact_mod_cast s3
+
+/-- Las tres marginales son unimodales (modas en 6, 1 y 4). -/
+theorem f_unimodal : EsUnimodal f1 ∧ EsUnimodal f2 ∧ EsUnimodal f3 := by
+  refine ⟨unimodal_de_enteros F1 728 (by norm_num) 6 (by decide +kernel),
+    unimodal_de_enteros F2 728 (by norm_num) 1 (by decide +kernel),
+    unimodal_de_enteros F3 728 (by norm_num) 4 (by decide +kernel)⟩
+
+/-- Hay acoplamientos (el enunciado principal no es vacío). -/
+theorem existe_acople : ∃ π, EsAcople f1 f2 f3 π :=
+  ⟨_, esAcople_de_enteros F1 F2 F3 728 P1 728 (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩
+
+/-- **No existe la suma mínima en orden convexo** para estas marginales unimodales. -/
+theorem no_existe_minimo : ¬ ∃ π, EsMinimoConvexo f1 f2 f3 π :=
+  no_existe_minimo_de_enteros F1 F2 F3 728 P1 P2 728 U1 U2 U3 2 8 10 1 1 2
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)
+
+end PicoMeseta
+
+/-! ### Estricta
+
+Marginales **estrictamente** unimodales en `{0, …, 6}`: pesos
+`(50,51,52,53,54,55,1000)/1315`, `(55,2500,55,54,53,52,51)/2820` y
+`(52,53,54,55,2500,55,54)/2823`.
+
+Certificado: pesos en `k = 8` y `k = 10`; margen exacto `1526237/1395804120`. -/
+namespace Estricta
+
+/-- Pesos enteros de las marginales: `fᵢ(v) = Fᵢ(v) / 697902060`. -/
+def F1 : Fin 7 → ℤ := ![26536200, 27066924, 27597648, 28128372, 28659096, 29189820, 530724000]
+def F2 : Fin 7 → ℤ := ![13611565, 618707500, 13611565, 13364082, 13116599, 12869116, 12621633]
+def F3 : Fin 7 → ℤ := ![12855440, 13102660, 13349880, 13597100, 618050000, 13597100, 13349880]
+
+/-- Las tres marginales, como funciones reales. -/
+noncomputable def f1 : Fin 7 → ℝ := fun v => (F1 v : ℝ) / 697902060
+noncomputable def f2 : Fin 7 → ℝ := fun v => (F2 v : ℝ) / 697902060
+noncomputable def f3 : Fin 7 → ℝ := fun v => (F3 v : ℝ) / 697902060
+
+/-- Acoplamiento que alcanza el mínimo de `E(S - 8)₊` (escalado por 697902060). -/
+def P1 : Fin 7 → Fin 7 → Fin 7 → ℤ :=
+  ![![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 13116599, 0, 0], ![0, 0, 0, 0, 12869116, 0, 0], ![0, 0, 550485, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 13349880], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 13364082, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 352962, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 13597100, 0], ![0, 0, 0, 0, 2282362, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![1526237, 0, 0, 0, 10191949, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 28128372, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 13597100, 15061996, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 29189820, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 13611565, 0, 0], ![0, 12749698, 12799395, 0, 480234139, 0, 0], ![11329203, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]]]
+
+/-- Acoplamiento que alcanza el mínimo de `E(S - 10)₊` (escalado por 697902060). -/
+def P2 : Fin 7 → Fin 7 → Fin 7 → ℤ :=
+  ![![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 1045451, 0, 0], ![0, 0, 0, 0, 12869116, 0, 0], ![0, 0, 0, 0, 12621633, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 13717044, 0, 13349880], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 27597648, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 28128372, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 1450431, 13597100, 0], ![0, 0, 0, 0, 13611565, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 29189820, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 13611565, 0, 0], ![0, 522870, 13349880, 13597100, 464207355, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![784292, 12579790, 0, 0, 0, 0, 0], ![12071148, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0]]]
+
+def U1 : Fin 7 → ℤ := ![3, 4, 5, 5, 6, 7, 9]
+def U2 : Fin 7 → ℤ := ![-6, -4, -4, -3, -2, -1, 0]
+def U3 : Fin 7 → ℤ := ![-5, -5, -4, -3, -1, -1, 0]
+
+/-- Las marginales son leyes de probabilidad. -/
+theorem f_pmf : (∀ v, 0 ≤ f1 v ∧ 0 ≤ f2 v ∧ 0 ≤ f3 v) ∧
+    ∑ v, f1 v = 1 ∧ ∑ v, f2 v = 1 ∧ ∑ v, f3 v = 1 := by
+  have h0 : ∀ v, 0 ≤ F1 v ∧ 0 ≤ F2 v ∧ 0 ≤ F3 v := by decide +kernel
+  have s1 : ∑ v, F1 v = 697902060 := by decide +kernel
+  have s2 : ∑ v, F2 v = 697902060 := by decide +kernel
+  have s3 : ∑ v, F3 v = 697902060 := by decide +kernel
+  refine ⟨fun v => ⟨div_nonneg (by exact_mod_cast (h0 v).1) (by norm_num),
+    div_nonneg (by exact_mod_cast (h0 v).2.1) (by norm_num),
+    div_nonneg (by exact_mod_cast (h0 v).2.2) (by norm_num)⟩, ?_, ?_, ?_⟩ <;>
+  · simp only [f1, f2, f3, ← Finset.sum_div]
+    rw [div_eq_one_iff_eq (by norm_num)]
+    first | exact_mod_cast s1 | exact_mod_cast s2 | exact_mod_cast s3
+
+/-- Las tres marginales son unimodales (modas en 6, 1 y 4). -/
+theorem f_unimodal : EsUnimodal f1 ∧ EsUnimodal f2 ∧ EsUnimodal f3 := by
+  refine ⟨unimodal_de_enteros F1 697902060 (by norm_num) 6 (by decide +kernel),
+    unimodal_de_enteros F2 697902060 (by norm_num) 1 (by decide +kernel),
+    unimodal_de_enteros F3 697902060 (by norm_num) 4 (by decide +kernel)⟩
+
+/-- Hay acoplamientos (el enunciado principal no es vacío). -/
+theorem existe_acople : ∃ π, EsAcople f1 f2 f3 π :=
+  ⟨_, esAcople_de_enteros F1 F2 F3 697902060 P1 697902060 (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩
+
+/-- **No existe la suma mínima en orden convexo** para estas marginales unimodales. -/
+theorem no_existe_minimo : ¬ ∃ π, EsMinimoConvexo f1 f2 f3 π :=
+  no_existe_minimo_de_enteros F1 F2 F3 697902060 P1 P2 697902060 U1 U2 U3 2 8 10 1 1 2
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)
+
+end Estricta
+

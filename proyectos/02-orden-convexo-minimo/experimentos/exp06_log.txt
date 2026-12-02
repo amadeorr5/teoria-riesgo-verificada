@@ -1,0 +1,3 @@
+picos L=2: 0 contraejemplos certificados []
+picos L=3: 0 contraejemplos certificados []
+picos L=4: 0 contraejemplos certificados []

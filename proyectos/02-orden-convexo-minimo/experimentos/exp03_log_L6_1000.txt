@@ -1,0 +1,4 @@
+positiva   : 1000 probados, 0 candidatos, 0 contraejemplos certificados, gap max 0.00e+00
+unimodal   : 1000 probados, 0 candidatos, 0 contraejemplos certificados, gap max 0.00e+00
+logconcava : 1000 probados, 0 candidatos, 0 contraejemplos certificados, gap max 0.00e+00
+212s

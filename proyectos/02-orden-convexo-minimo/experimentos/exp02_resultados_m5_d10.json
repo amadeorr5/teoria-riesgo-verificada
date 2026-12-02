@@ -1,0 +1,20 @@
+{
+ "ternas": 16050,
+ "umbral": 1e-07,
+ "gap_maximo": 0.0,
+ "terna_gap_maximo": [
+  [
+   1,
+   "1/10"
+  ],
+  [
+   1,
+   "1/10"
+  ],
+  [
+   2,
+   "1/10"
+  ]
+ ],
+ "candidatos": []
+}

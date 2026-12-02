@@ -1,0 +1,23 @@
+{
+ "arbitraria": {
+  "probados": 300,
+  "candidatos": 0,
+  "certificados": 0,
+  "gap_max": 0.0,
+  "ejemplos": []
+ },
+ "unimodal": {
+  "probados": 300,
+  "candidatos": 0,
+  "certificados": 0,
+  "gap_max": 0.0,
+  "ejemplos": []
+ },
+ "logconcava": {
+  "probados": 300,
+  "candidatos": 0,
+  "certificados": 0,
+  "gap_max": 0.0,
+  "ejemplos": []
+ }
+}

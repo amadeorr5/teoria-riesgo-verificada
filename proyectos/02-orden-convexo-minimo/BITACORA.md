@@ -56,3 +56,47 @@ Dadas marginales $F_1,\dots,F_n$ en $\mathbb N_0$, sea $D_n = \{X_1+\dots+X_n : 
 - La §5 (open problems) de Puccetti–Wang.
 - La contradicción interna de 2504.17679.
 - Una búsqueda en citas de Wang (2015) con Semantic Scholar u OpenAlex.
+
+## 2026-12-02 — Fase 2: cálculo exacto y barridos
+
+### Herramientas nuevas (`experimentos/`)
+- `lp_comun.py`: calcula m_k = min E(S−k)₊ y el **gap** t* = min_π max_k [E_π(S−k)₊ − m_k]. Existe el mínimo ⇔ t* = 0. Del dual salen los pesos w_k.
+- `certificado.py`: **certificado exacto en racionales** de que no existe el mínimo. Pesos w ≥ 0, potenciales de Kantorovich u_i con Σ u_i(x_i) ≤ Σ_k w_k (s−k)₊ en toda la grilla, y acoplamientos exactos π_k. Si L := Σ_i E u_i(X_i) > U := Σ_k w_k E_{π_k}(S−k)₊, ningún S₀ es mínimo. Es un chequeo finito, ideal para Lean.
+  - **Control:** reproduce el contraejemplo de formal-mathfin ({0,0,4}, {0,2,5}, {0,4,6}) con margen exacto **1/6**, pesos 1/2 en k = 6 y en k = 8.
+
+### Hallazgo 1: los "no existe" de Poisson del exp01 eran ruido numérico
+- Con K creciente, el "gap" de Poisson(½,½,½) se queda en ~1e-6 aunque la masa truncada es ~1e-10. Además, todo el peso dual cae en **un solo k**, y eso es imposible: con un solo k, m_k es por definición alcanzable. Son tolerancias de HiGHS (~1e-7 por restricción, con 1000 variables).
+- **Regla desde ahora:** ningún "no existe" cuenta sin certificado exacto.
+
+### Hallazgo 2: con binomiales siempre existe el mínimo (16.050 ternas)
+- `exp02_barrido_binomial.py`: ternas Bin(mᵢ, pᵢ) con mᵢ ≤ 5 y pᵢ ∈ {0,1; …; 0,9}. En las 16.050 el gap fue **exactamente 0**. Con mᵢ ≤ 3 son 3.489 ternas, también todas con gap 0.
+
+### Hallazgo 3: la contramonotonía secuencial no alcanza (`exp04`)
+- X₁ contra X₂ y la suma contra X₃, probando los tres órdenes. Alcanza el mínimo en 6 de 200 casos log-cóncavos y falla incluso en Bin(2;0,3)+Bin(3;0,5)+Bin(4;0,2), con un exceso de 0,09. El mínimo, cuando existe, usa acoplamientos más finos.
+
+### Hallazgo 4: estructura de la suma mínima, ley explícita G (`cota_G.py`)
+- En los casos log-cóncavos el mínimo tiene **colas mutuamente excluyentes**: para k grande, P(S* ≥ k) = Σᵢ P(Xᵢ ≥ k), o sea que cuando una Xᵢ es grande las demás valen 0. Abajo vale lo simétrico: cuando una Xᵢ es chica, las demás están en su máximo. El cuerpo queda en dos enteros consecutivos {c, c+1}.
+- **Lema (cota inferior G).** Sea G_c la ley con cuerpo en {c, c+1}, cola superior excluyente (las demás en su mínimo aᵢ) y cola inferior excluyente (las demás en su máximo bᵢ). Si G_c es una ley válida (masas del cuerpo ≥ 0), entonces **G_c ≤cx S para toda suma S** con esas marginales.
+  - *Demostración.* Para k ≥ c+1, E_G(S−k)₊ sólo usa la cola superior y vale Σᵢ E(Xᵢ − aᵢ − (k − A))₊. Esto es ≤ E(S−k)₊ por la superaditividad de (·−t)₊ en ℝ≥0, aplicada a Xᵢ − aᵢ con t = k − A ≥ 0.
+  - Para k ≤ c, E(S−k)₊ = μ − k + E(k−S)₊, y el mismo argumento con bᵢ − Xᵢ acota E(k−S)₊.
+  - **Corolario:** si G_c se puede alcanzar, es el mínimo y su ley es explícita.
+- El LP coincide con G_c en 373 de 400 ternas binomiales al azar y en 149 de 150 log-cóncavas. Los "picos" no coinciden: ahí el mínimo, cuando existe, tiene otra forma.
+
+### Hallazgo 5: tener soporte completo no alcanza para que exista el mínimo
+- Al contraejemplo de formal-mathfin le agrego una masa ε en cada punto de {0..6}. Sigue sin haber mínimo, con certificado exacto, hasta ε = 1/20 (35 % de la masa uniforme): margen 1/120. La razón es que el gap es continuo en las marginales.
+
+### Hallazgo 6: **la unimodalidad no alcanza** (resultado nuevo)
+- `exp03`: 1.000 marginales positivas, 1.000 unimodales y 1.000 log-cóncavas tomadas al azar, sin ningún contraejemplo. Entre las arbitrarias con L = 6 hubo 4 de 300, todas certificadas.
+- `exp05`, búsqueda dura: los "picos" (una moda con mucha masa y colas planas) dan **9 contraejemplos unimodales certificados** en 600 casos. Las mesetas, las geométricas y las **log-cóncavas dan 0** en 600 casos cada una. Con n = 4 y L = 3 tampoco hubo contraejemplos.
+- `exp06`: con picos en una grilla y L = 2, 3, 4 no hay contraejemplos; el más chico encontrado tiene L = 6.
+- **Contraejemplo estrictamente unimodal**, con pesos (50,51,52,53,54,55,1000)/1315, (55,2500,55,54,53,52,51)/2820 y (52,53,54,55,2500,55,54)/2823. Margen exacto 1.526.237/1.395.804.120.
+- **Conjetura que queda en pie (C1):** con marginales enteras **log-cóncavas** (incluye binomial, Poisson y binomial negativa) siempre existe la suma mínima en orden convexo.
+
+### Lean: contraejemplos certificados (`RiesgoVerificado/OrdenConvexoMinimo*.lean`)
+- `OrdenConvexoMinimo.lean` define acoplamiento, `esp` y `EsMinimoConvexo`. Este último compara con **toda** φ convexa, no sólo con las stop-loss. También están la dualidad débil (`cota_dual`), el certificado real y su versión entera (`no_existe_minimo_de_enteros`), y la unimodalidad débil y estricta.
+- `OrdenConvexoMinimoEjemplos.lean` tiene dos ejemplos:
+  - `PicoMeseta`: pesos (1,1,1,1,1,1,20)/26, (1,50,1,1,1,1,1)/56 y (1,1,1,1,50,1,1)/56; pesos ½ en k = 8 y k = 10; margen **3/728**;
+  - `Estricta`.
+  Cada uno prueba que son pmf, que son unimodales (en `Estricta`, estrictamente), que hay acoplamientos (o sea, que el enunciado no es vacío) y `no_existe_minimo`.
+- Técnica: `decide` sobre `ℚ` se traba (no reduce `Rat.add`), así que todo se escala a `ℤ` y se verifica con `decide +kernel`, sin `native_decide`. `lake build` completo da OK y `#print axioms` muestra sólo propext, Classical.choice y Quot.sound.
+- **PUNTO DE CONTROL PENDIENTE (Amadeo):** confirmar que los enunciados Lean dicen lo que dice el LaTeX. Están en la bitácora diaria del 02/12. Amadeo pidió seguir sin parar, así que se demostró igual, pero no se publica nada hasta que lo confirme.
