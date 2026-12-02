@@ -111,3 +111,11 @@ Control: $(\frac12,\frac14,\frac18,\frac18)$ y $(\frac14,\frac14,\frac14,\frac14
 4. l. 128–131 y README l. 16: Conjetura 5 con el candidato a contraejemplo $A,B$.
 5. README l. 15: "contiene a ⊆ del Teorema 1 y al Teorema 3 salvo el signo".
 6. README l. 21–22: mencionar el ejemplo $(1-\varepsilon,\varepsilon)$ de Müller y agregar el Teorema 4 a lo nuevo.
+
+## Addendum (después del commit concurrente `a3367d0`)
+
+Mientras corría esta revisión, otra sesión publicó el commit `a3367d0`. Ese commit agrega a `TEOREMA.md` (líneas nuevas 133–137) que la Conjetura 5 es "probablemente FALSA", con el mismo par $A,B$ verificado hasta $y\le2^{11}$, y una Conjetura 6 (dominancia ⇒ mayorización). Por accidente, ese commit **también incluyó este `experimentos/revision.py`** (mismo contenido). Por eso el commit de esta revisión sólo agrega `revision.md`.
+
+Las dos búsquedas llegaron al mismo par. Esta revisión lo extiende a $2^{17}$. Corrección al texto nuevo (l. 135, "decide el segundo orden"): en los peores puntos, justo debajo de las potencias de 2, **el término de segundo orden $x^{-2}$ se anula**, y $(F_A-F_B)\,x^2\to0$, mientras que $(F_A-F_B)\,x^3\approx0.85$. Para probar $A\le_{st}B$ en la cola hace falta controlar el **tercer** orden cerca de $2^N$. El segundo orden no alcanza.
+
+Conjetura 6: no la revisé, porque está fuera del encargo. Es compatible con lo que vi: el control $(\frac12,\frac14,\frac18,\frac18)$ frente a $(\frac14)^4$ no domina, y coincide con su "recíproca falsa".
