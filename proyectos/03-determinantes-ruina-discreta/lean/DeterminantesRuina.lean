@@ -285,10 +285,28 @@ theorem grigutis_jankauskas' (hnn : ∀ k, 0 ≤ h k) (h0 : 0 < h 0)
     (by simp [sol]) (by simp [sol]) (by simp [sol]) (by simp [sol])
     hnn h0 hsum n
 
-/-- Prueba de cordura: con h = (1/3, 1/3, 1/3, 0, …) se cumplen las hipótesis. -/
-example : (∀ k, 0 ≤ (fun k : ℕ => if k < 3 then (1 / 3 : ℝ) else 0) k) ∧
-    0 < (fun k : ℕ => if k < 3 then (1 / 3 : ℝ) else 0) 0 := by
-  refine ⟨fun k => by positivity, by norm_num⟩
+/-- Prueba de cordura: h = (1/3, 1/3, 1/3, 0, …) cumple las tres hipótesis
+(incluida la de sumas parciales ≤ 1) y el teorema se le aplica. -/
+noncomputable def hTercios (k : ℕ) : ℝ := if k < 3 then 1 / 3 else 0
+
+lemma hTercios_sum (n : ℕ) : ∑ k ∈ range n, hTercios k ≤ 1 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ]
+    rcases (show n < 3 ∨ 3 ≤ n by omega) with hn | hn
+    · interval_cases n <;> simp [Finset.sum_range_succ, hTercios] <;> norm_num
+    · have h0 : hTercios n = 0 := by simp only [hTercios]; split_ifs <;> first | rfl | omega
+      rw [h0]; linarith
+
+example (n : ℕ) :
+    1 ≤ D (xGJ hTercios) (yGJ hTercios) (2 * n) ∧
+      D (xGJ hTercios) (yGJ hTercios) (2 * n) ≤ D (xGJ hTercios) (yGJ hTercios) (2 * n + 2) ∧
+      D (xGJ hTercios) (yGJ hTercios) (2 * n + 3) ≤ D (xGJ hTercios) (yGJ hTercios) (2 * n + 1) ∧
+      D (xGJ hTercios) (yGJ hTercios) (2 * n + 1) ≤ -1 :=
+  grigutis_jankauskas' hTercios
+    (fun k => by unfold hTercios; split_ifs <;> norm_num)
+    (by norm_num [hTercios]) hTercios_sum n
 
 end DeterminantesRuina
 

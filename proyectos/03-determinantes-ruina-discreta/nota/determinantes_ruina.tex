@@ -41,7 +41,7 @@ $\E Z$. More precisely, $D_{n+1}=-D_n\,r_n$ with an explicit $r_n\ge1$; probabil
 $1/r_n$ is the probability that the surplus process, started at $n$, first exceeds level $n$
 by jumping to $n+2$. The proof is elementary and has been formalized in Lean~4 with Mathlib.
 The same argument gives the $\kappa\times\kappa$ analogue for any integer premium rate $\kappa$,
-and, more generally, any skip-free-upward killed chain. As corollaries we settle the
+and, more generally, any killed chain with upward jumps of size at most $\kappa$. As corollaries we settle the
 non-vanishing conjectures of Alencenovi\v{c} and Grigutis for the bi-seasonal model. We also
 point out that the first of them, as printed in the arXiv version, has the wrong sign already
 at $n=0$.
@@ -176,13 +176,13 @@ In the model of \cite{AG2022}, the claims alternate between $X$ and $Y$ and the 
 two. Observed at even times, the survival function solves the equation above with
 $P(u,k)=s_{u+4-k}-\mathbf 1\{k=1\}(x_{u+3}y_0+x_{u+2}y_1)-\mathbf 1\{k=2\}x_{u+2}y_0$, where
 $s_k=\PP(X+Y=k)$. This kernel is nonnegative and substochastic. The determinants of
-\cite[(8)]{AG2022} are $D_n=\det[\mathbb 1,\alpha_m,\beta_m,\gamma_m]_{m=n}^{n+3}$. Writing
+\cite[(8)]{AG2022} are $D_n=\det[\mathbb 1,\alpha_m,\beta_m,\gamma_m]_{m=n}^{n+3}$. We only sketch the argument here; the full computation is in the project files. Writing
 $\mathbb 1$ in the basis $v_n,\dots,v_{n+3}$ gives $D_n=-W_nL(\rho_n)/s_0$, where $L$ is the
 positive linear form of \cite[(7)]{AG2022} and $\rho_n(u)$ is the probability of reaching
 $[n,\infty)$ without ruin. A short computation with the coordinates of
 Theorem~\ref{thm:G} gives $L(\rho_{n+1})\ge\pi_nL(\rho_n)$. Hence:
 
-\begin{corollary}\label{cor:bi}
+\begin{corollary}[proof sketched above]\label{cor:bi}
 If $s_0>0$, then $D_n=(-1)^{n+1}|D_n|$ and
 $(1+a+b+s_0)/s_0=|D_0|\le|D_1|\le\cdots$, where $a$ and $b$ are the coefficients in
 \cite[Thm.~2]{AG2022}. If $s_0=0<s_1$, then the determinants $\overline D_n$ of
@@ -195,6 +195,11 @@ $(1+a+b+s_0)/s_0=|D_0|\le|D_1|\le\cdots$, where $a$ and $b$ are the coefficients
 From the initial values of \cite[Thm.~2]{AG2022}, however,
 $D_0=-(1+a+b+s_0)/s_0<-1$ for every distribution. Corollary~\ref{cor:bi} gives the
 sign-corrected statement, together with the non-vanishing the authors were after.
+There are two further misprints on \cite[p.~6]{AG2022}, and neither affects $\overline D_n$. The
+recurrence for $\overline\alpha_n$ reads $\alpha_{n-3}$ where $\overline\alpha_{n-3}$ is meant. The
+recurrence for $\overline\delta_n$ carries the factor $1/s_0$, which is zero in that case, instead of
+$1/s_1$. The determinant $\overline D_n$ involves only $\overline\alpha$ and $\overline\beta$, and we
+used the corrected recurrence for $\overline\alpha$.
 \VER{versi\'on publicada en Comm.\ Statist.\ Theory Methods}
 \end{remark}
 
@@ -219,10 +224,10 @@ kernel, and the author takes full responsibility for the content.
 \begin{thebibliography}{9}
 \bibitem{AG2022} A.~Alencenovi\v{c}, A.~Grigutis, Bi-seasonal discrete time risk model with
 income rate two, \emph{Comm.\ Statist.\ Theory Methods} (2022),
-doi:10.1080/03610926.2022.2026962; arXiv:2104.14771.
+52(17) (2023), 6161--6178, doi:10.1080/03610926.2022.2026962; arXiv:2104.14771.
 \bibitem{Coffman} D.~P.~Coffman, \emph{On $n\times n$ recurrent determinants originating from
 survival probabilities in homogeneous discrete time risk model}, Master's thesis, Vilnius
-University (supervisor A.~Grigutis). \VER{a\~no}
+University (supervisor A.~Grigutis), 2021.
 \bibitem{GJ2022} A.~Grigutis, J.~Jankauskas, On $2\times2$ determinants originating from survival
 probabilities in homogeneous discrete time risk model, \emph{Results Math.} 77 (2022), 204;
 arXiv:2102.06987.

@@ -134,11 +134,11 @@ Por el Lema 1, $0<\beta_j\le1$. Entonces $|D_{N+1}|=|D_N|/\beta_N\ge|D_N|$, $|D_
 
 1. **No anulación.** Ya se ve en $M_NA_N=I$, sin usar las cotas.
 2. **Fórmula explícita.** $|D_N|=h_0^{-N}\prod_{j=0}^{N-1}(1-\sigma_j)$. Ejemplo: $D_2=(1-h_2)/h_0^2$, porque $\sigma_0=0$ y $\sigma_1=h_2c_{1,1}=h_2$.
-3. **Desigualdad estricta.** $\beta_j<1$ si y sólo si $1-\sigma_j>h_0$. Si $h_1>0$, todas las desigualdades de la conjetura son estrictas.
+3. **Desigualdad estricta.** $\beta_j<1$ si y sólo si $1-\sigma_j>h_0$. Si $h_1>0$, todas las desigualdades de la conjetura son estrictas, salvo $1\le D_0$, que es una igualdad ($D_0=1$).
 4. **Asintótica (numérico, no demostrado aquí).** Con $\mathbb EZ<2$, $\beta_j\to\theta$, donde $-\theta\in(-1,0)$ es la raíz negativa de $H(s)=s^2$ (en `exp02c`: $\theta=0{,}53112887\ldots$ y $\beta_{25}$ coincide en 10 cifras). Eso concuerda con el Teorema 3 de Grigutis–Jankauskas ($|D_n|\to\infty$ como $\theta^{-n}$).
 5. **Prima $\kappa$ general.** La misma prueba, con matrices compañeras $\kappa\times\kappa$
 $S_j=\begin{pmatrix}p_{j,1}&\cdots&p_{j,\kappa}\\ & I_{\kappa-1} & 0\end{pmatrix}$, donde $p_{j,\kappa}=h_0/(1-\sigma_j)$ y $\det S_j=(-1)^{\kappa-1}p_{j,\kappa}$, da
-$D^{(\kappa)}_N=\big((-1)^{\kappa-1}\big)^N/\prod_{j<N}p_{j,\kappa}$. Eso prueba la Conjetura 2 de la tesis de maestría de D. P. Coffman (Universidad de Vilnius, dir. A. Grigutis): no singularidad; $0<D_n\le D_{n+1}$ si $\kappa$ es impar; $0<D_{2n}\le D_{2n+2}$ y $0>D_{2n+1}\ge D_{2n+3}$ si $\kappa$ es par. Está verificado en racionales exactos para $\kappa=3,4$ (`exp02b`); la escritura detallada del caso general queda como pendiente (ver INTENTOS.md, intento 3).
+$D^{(\kappa)}_N=\big((-1)^{\kappa-1}\big)^N/\prod_{j<N}p_{j,\kappa}$. Eso prueba la Conjetura 2 de la tesis de maestría de D. P. Coffman (Universidad de Vilnius, dir. A. Grigutis): no singularidad; $0<D_n\le D_{n+1}$ si $\kappa$ es impar; $0<D_{2n}\le D_{2n+2}$ y $0>D_{2n+1}\ge D_{2n+3}$ si $\kappa$ es par. Está verificado en racionales exactos para $\kappa=3,4$ (`exp02b`); la prueba detallada está en §8.
 
 ## 6. Verificación numérica de cada paso
 
@@ -281,4 +281,4 @@ Ahora $P(u,u+4)=s_0=0$ y $P(u,u+3)=s_1>0$, o sea, $\kappa=3$. Las sucesiones del
 
 **Teorema B2.** Si $s_0=0<s_1$, $\overline D_n=\dfrac{L'(\rho_n)}{c\prod_{j<n}\pi_j}$ y $1<\frac{1+a+c}{c}=\overline D_0\le\overline D_1\le\cdots$. Es exactamente la Conjetura 2. $\square$
 
-*Verificación:* `exp04_biestacional.py` calcula $D_n$ y $\overline D_n$ con las recurrencias del paper, tal cual, y por separado $\rho_n(u)$ y $\pi_j$, resolviendo los sistemas lineales de absorción de la cadena matada. Con 30 pares $(X,Y)$ de cada caso, $n\le10$ y racionales exactos, la fórmula coincide siempre (0 fallas). La desigualdad impresa "$1\le D_{2n}$" falla en 30 de 30 casos. La Conjetura 2 vale en 30 de 30.
+*Verificación:* `exp04_biestacional.py` calcula $D_n$ y $\overline D_n$ con las recurrencias del paper, tal cual, y por separado $\rho_n(u)$ y $\pi_j$, resolviendo los sistemas lineales de absorción de la cadena matada. Con 40 pares $(X,Y)$ de cada caso, $n\le12$ y racionales exactos (`exp04_log.txt`), la fórmula coincide siempre (0 fallas). La desigualdad impresa "$1\le D_{2n}$" falla en 40 de 40 casos. La Conjetura 2 vale en 40 de 40.
