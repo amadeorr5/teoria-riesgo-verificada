@@ -27,3 +27,9 @@
 - **Qué se hizo.** `lean/Contraejemplos.lean`. La probabilidad es una serie (`tsum`) sobre ℕ×ℕ con los pesos producto, y se reduce a una suma finita con `tsum_eq_sum` (lemas de truncación generales). Se certifica P(S<4) = 9/16 > 1/2 = P(X<4) para (3/4, 1/4), y P(S<32) = 121/128 > 15/16 para (17/32, 15/32).
 - **Resultado.** Compila sin `sorry`, con axiomas propext, Classical.choice y Quot.sound.
 - **Decisión.** El Teorema 1 general en Lean (cota de la unión sobre la ley producto) queda pendiente.
+
+## Intento 6 (2026-12-02): invariante de fase para S_θ ≤_st S_φ (Teorema 4) y Conjetura 5
+- **Idea.** El primer orden de la cola en la fase w es G_θ(w) = Σ θ_i g(w + log₂(1/θ_i)). La dominancia da G_θ ≤ G_φ, y como todas las G tienen la misma integral, G_θ ≡ G_φ. Los saltos de G dan la masa de cada clase de fase.
+- **Qué se testeó.** `exp05`: convergencia de P(S≥y)y/2 a G_θ(w) (exacto, N = 5, 7, 9). `exp04`: 10 pares, con comparación exacta en todos los átomos ≤ 2^9.
+- **Resultado.** Teorema 4 demostrado: dominancia ⇒ masas por fase iguales. Contiene a los Teoremas 1 y 3 como casos. **Conjetura 5:** dominancia ⇔ refinamiento por mitades dentro de cada fase. "⇐" es un teorema; "⇒" tiene evidencia (exp04: 4/4 refinamientos dominan en la dirección predicha y 3/3 cruzados no dominan en ninguna), pero no está probada.
+- **Decisión.** Siguiente: un segundo orden para "⇒".

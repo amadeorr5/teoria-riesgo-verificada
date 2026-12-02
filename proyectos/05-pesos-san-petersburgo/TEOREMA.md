@@ -98,9 +98,39 @@ $$P(\bar X_\ell>x_N)\le \ell\cdot2^{1-N}(k/\ell)2^{-\delta}+O(4^{-N})=2^{1-N}k\,
 
 **Verificación [N].** `exp03`, en fracciones exactas: para $1\le k\le5$, $1\le\ell\le6$, $k\ne\ell$, el testigo $P(\sum_kX\ge2^N)>P(\sum_\ell X\ge\ell2^N/k)$ aparece para todo $N$ a partir de 3–7 en los 20 pares con $\log_2(\ell/k)\notin\mathbb Z$. No aparece en ningún par con $\ell/k$ potencia de 2.
 
-## 5. Qué sigue
+## 5. Comparación entre dos vectores de pesos: invariante de fase
 
-- **[C]** Condición necesaria general. Para $\theta\in\Delta_n$ y $\varphi\in\Delta_p$, si $S_\theta\le_{st}S_\varphi$, el mismo argumento de primer orden da
-$$G_\theta(w)\le G_\varphi(w)\ \ \forall w,\qquad G_\theta(w)=\sum_i\theta_i\,2^{(w+L(\theta_i))-\lceil w+L(\theta_i)\rceil}.$$
-Falta escribirlo con cuidado en los saltos de $G$. ¿Es también suficiente? Abierto.
-- Lean: el Teorema 2(a) y casos concretos ya tienen certificado aritmético (`lean/`). El Teorema 1 completo requiere modelar la ley (PMF en $\mathbb N$) y la cota de la unión.
+Para $\theta>0$ llamamos **fase** de $\theta$ a $\operatorname{frac}(L(\theta))=\operatorname{frac}(\log_2(1/\theta))\in[0,1)$: dos pesos tienen la misma fase si su cociente es una potencia de 2. Para $\theta\in\Delta_n$ y $f\in[0,1)$ definimos la **masa de la fase $f$**:
+$$W_\theta(f)=\sum_{i:\ \operatorname{frac}(L(\theta_i))=f}\theta_i .$$
+
+**Teorema 4 (condición necesaria) [D].** Si $S_\theta\le_{st}S_\varphi$, entonces $W_\theta(f)=W_\varphi(f)$ para toda fase $f$.
+
+*Prueba.* Sean $g(u)=2^{u-\lceil u\rceil}\in(\tfrac12,1]$ (de período 1, continua por izquierda) y
+$$G_\theta(w)=\sum_i\theta_i\,g(w+L(\theta_i))=2^w\sum_i2^{-\lceil w+L(\theta_i)\rceil}.$$
+Por el Lema 2, $P(\theta X\ge2^s)=2^{1-s}\theta\,g(s+L(\theta))$.
+
+(1) *Cota inferior.* Como $S_\theta\ge\theta_iX_i$, la unión y Bonferroni dan $P(S_\theta\ge2^s)\ge2^{1-s}G_\theta(s)-\sum_{i<k}\frac{2\theta_i}{2^s}\frac{2\theta_k}{2^s}\ge2^{1-s}G_\theta(s)-2\cdot4^{-s}$.
+
+(2) *Cota superior con fase fija.* Fijamos $w\in[0,1)$ y ponemos $s=N+w$. Para cada $j$, el mayor valor de $\varphi_jX$ menor que $2^s$ es $\rho_j(w)\,2^s$, con $\rho_j(w)<1$ que no depende de $N$ (como en el Lema 2). El argumento de dos sumandos grandes del Teorema 1 da $P(S_\varphi\ge2^s)\le2^{1-s}G_\varphi(w)+C_w4^{-s}$.
+
+(3) $S_\theta\le_{st}S_\varphi$ implica $P(S_\theta\ge y)\le P(S_\varphi\ge y)$ para todo $y$ (por límite de $P(\cdot>x)$ cuando $x\uparrow y$). Con $y=2^{N+w}$ y $N\to\infty$ queda $G_\theta(w)\le G_\varphi(w)$ para todo $w$.
+
+(4) $\int_0^1G_\theta=\sum_i\theta_i\int_0^1g=\int_0^1g=\int_0^1G_\varphi$. Una desigualdad puntual entre funciones con la misma integral obliga a igualdad casi en todas partes. Como ambas son continuas por izquierda (son escalonadas por $2^w$), $G_\theta\equiv G_\varphi$.
+
+(5) $2^{-w}G_\theta(w)=\sum_i2^{-\lceil w+L_i\rceil}$ salta sólo en los $w_0$ con $w_0+L_i\in\mathbb Z$. Allí el término $i$ pasa de $2^{-(w_0+L_i)}=2^{-w_0}\theta_i$ a la mitad. Entonces el salto de $2^{-w}G_\theta$ en $w_0$ es $-\tfrac12\,2^{-w_0}\,W_\theta(\operatorname{frac}(-w_0))$. Como las funciones son iguales, los saltos coinciden en todo $w_0$. $\square$
+
+**Recupera los teoremas anteriores.**
+- $\theta=(1)$ tiene toda su masa en la fase $0$; entonces $X\le_{st}S_\varphi$ obliga a que todo $\varphi_j$ tenga fase $0$, es decir, sea diádico. Es el Teorema 1 (⊆).
+- $\bar X_k$ tiene toda su masa en la fase de $k$; entonces $\bar X_k\le_{st}\bar X_\ell$ obliga a $\log_2(\ell/k)\in\mathbb Z$. Es el Teorema 3, salvo el signo, que se resuelve por estrictez.
+
+**Verificación [N].** `exp05`: $P(S_\theta\ge y)\,y/2\to G_\theta(w)$ en fracciones exactas, con $N=5,7,9$ y tres $\theta$. `exp04`: en los 3 pares con masas de fase distintas, ninguno de los dos domina.
+
+**Conjetura 5 (caracterización general) [C].** $S_\theta\le_{st}S_\varphi$ si y sólo si, dentro de cada clase de fase, los pesos de $\varphi$ se obtienen de los de $\theta$ partiendo pesos en mitades una y otra vez. Equivalentemente, a cada $\theta_i$ le corresponde un bloque de pesos de $\varphi$ que son fracciones diádicas de $\theta_i$ con suma $\theta_i$ (un árbol de Kraft escalado por $\theta_i$).
+- "⇐" es un teorema: partir $cX$ en $\tfrac c2X'+\tfrac c2X''$ domina, por Chen et al., y $\le_{st}$ se preserva bajo convolución.
+- "⇒" está abierta. El Teorema 4 da la igualdad de masas por clase; falta el orden de refinamiento.
+- Evidencia: `exp04`, exacto hasta $y\le2^9$. En los 4 pares de refinamiento domina en la dirección predicha y no al revés. En los 3 pares con masas iguales pero refinamientos cruzados, ninguno domina.
+
+## 6. Qué sigue
+
+- Probar "⇒" de la Conjetura 5. Hace falta un término de segundo orden en la cola (pares de sumandos grandes) que distinga, por ejemplo, $(\tfrac34,\tfrac18,\tfrac18)$ de $(\tfrac38,\tfrac38,\tfrac14)$.
+- Lean: el Teorema 1 general (cota de la unión sobre la ley producto en $\mathbb N^n$). Ya hay certificados de instancias concretas.
