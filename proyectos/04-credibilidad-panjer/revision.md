@@ -72,7 +72,7 @@ Leí la versión HTML v1.
 
   En los casos de `T:155` la integrabilidad vale: si $h$ tiene un siniestro, $\varphi L$ es acotada en $(0,\infty)$. **Correcto.** Detalle menor: si la primera previa está concentrada en $(r^*,\infty)$, se le puede aplicar la Proposición 4 directamente (φ es estrictamente decreciente ahí), y conviene decirlo en §8.
 - **Teorema 5 (`T:172-196`).**
-  - (A): rederivé $\ell'$, $F=r^2\ell'$, $F'$ y la fórmula de $s$. $s>0$ se cumple con margen (basta $(ho+1)ambda r_0>(1-kappa)(ho+ambda r_0)$, que es más débil que $r_0>r^*$). La concavidad estricta de $F$, la raíz única y $\ell''(r_0)<0$ también están bien.
+  - (A): rederivé $\ell'$, $F=r^2\ell'$, $F'$ y la fórmula de $s$. $s>0$ se cumple con margen (basta $(\rho+1)\lambda r_0>(1-\kappa)(\rho+\lambda r_0)$, que es más débil que $r_0>r^*$). La concavidad estricta de $F$, la raíz única y $\ell''(r_0)<0$ también están bien.
   - (B): verifiqué la cota $Z_T\le C/\sqrt T$ (la parte $J^c$ usa $\int e^{\ell-\ell_0}d\Pi\le1$, que vale para cualquier Π), la de $\Pi_T(A),\Pi_T(B)\ge c$, la de $\Pi_T(J^c)=O(\sqrt T e^{-T\eta})$ y la cota de la covarianza $\ge c^2m^2/T-O(\sqrt Te^{-T\eta})$. El factor ½ está bien contado.
   - (C): usa sólo el paso al límite de la Proposición 4, no la monotonía de φ. Bien.
 
