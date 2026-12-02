@@ -377,6 +377,7 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 ## Agregado por el prover
 - 2026-12-02: **Teorema A demostrado en papel** (Proyecto 02, `teorema_L2.md`): pmf decrecientes en {0,1,2} ⇒ existe la suma mínima convexa (excluyente o de dos puntos), para todo n. Falta: revisión de Amadeo; eventual Lean (Hoffman es pesado; alternativa: certificados por instancia).
 - 2026-12-02: **Conjetura H refutada** para marginales arbitrarias (L = (5,4,3), c = 5; exp35). Próximo: chequear DJM2 (sólo decrecientes) con L ≥ 5 y extender la construcción por capas (de arriba hacia abajo) a L = 3.
+- 2026-12-02: **R9 resuelto como caracterización** (Proyecto 04, `proyectos/04-credibilidad-panjer/TEOREMA.md`): con efecto común y severidad de escala log-cóncava en escala log (índice ν; Gamma(κ): ν = κ), el orden de credibilidad completo vale para toda previa ⇔ q_n(r)/r^ν no decreciente; en la (a,b,0), a/r^ν y (a+b)/r^ν. Con R no acotado sólo la Poisson; la BN falla siempre (contraejemplo exacto certificado en Lean). Falta: revisión de Amadeo; conjetura de falla con previa Gamma y κ < 1.
 
 ### R16. Cotas exactas de E[X₁⋯X_d] con marginales dadas cuando fallan las condiciones de paridad, y el caso discreto (2026-12-02)
 

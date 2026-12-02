@@ -1,0 +1,51 @@
+(1)-(2) Gamma_g(c) en grilla vs c^theta0
+  gamma0.5         c=1.1: log sup=-0.04766  pred=-0.04766  OK
+  gamma0.5         c=2.0: log sup=-0.34657  pred=-0.34657  OK
+  gamma0.5         c=5.0: log sup=-0.80472  pred=-0.80472  OK
+  gamma2           c=1.1: log sup=0.09531  pred=0.09531  OK
+  gamma2           c=2.0: log sup=0.69315  pred=0.69315  OK
+  gamma2           c=5.0: log sup=1.60944  pred=1.60944  OK
+  weibull0.7       c=1.1: log sup=-0.02859  pred=-0.02859  OK
+  weibull0.7       c=2.0: log sup=-0.20794  pred=-0.20794  OK
+  weibull0.7       c=5.0: log sup=-0.48283  pred=-0.48283  OK
+  weibull3         c=1.1: log sup=0.19062  pred=0.19062  OK
+  weibull3         c=2.0: log sup=1.38629  pred=1.38629  OK
+  weibull3         c=5.0: log sup=3.21888  pred=3.21888  OK
+  lomax2           c=1.1: log sup=-0.00000  pred=0.00000  OK
+  lomax2           c=2.0: log sup=-0.00000  pred=0.00000  OK
+  lomax2           c=5.0: log sup=-0.00000  pred=0.00000  OK
+  gengamma(2,0.5)  c=1.1: log sup=-0.00000  pred=0.00000  OK
+  gengamma(2,0.5)  c=2.0: log sup=-0.00000  pred=0.00000  OK
+  gengamma(2,0.5)  c=5.0: log sup=-0.00000  pred=0.00000  OK
+  lognormal        c=1.1: log sup=3.71255  pred=inf  OK
+  lognormal        c=2.0: log sup=26.79251  pred=inf  OK
+  lognormal        c=5.0: log sup=61.47293  pred=inf  OK
+  invgamma2        c=1.1: log sup=21398660621547296.00000  pred=inf  OK
+  invgamma2        c=2.0: log sup=117692633418509984.00000  pred=inf  OK
+  invgamma2        c=5.0: log sup=188308213469616000.00000  pred=inf  OK
+  (1)-(2): OK
+(3) Paso 2 en grilla: Gamma(kappa=0.5), Poisson con lam(r) = r^beta
+  discrepancias: 0
+(4) Paso 5 simbólico
+  P(S>0|h) - [1-p01 + w (p01-p02)] = 0
+(5)-(6) identidades de los corolarios
+   0
+   0
+   0
+(7) Proposición 4 con previa Gamma(alpha=2, escala 1/2)
+  BN media r kappa=1 n0=0 y=0.001: P0(h+)-P0(h) = 0.0449898  VIOLA
+  BN media r kappa=1 n0=0 y=1e-05: P0(h+)-P0(h) = 0.0454763  VIOLA
+  BN media r kappa=1 n0=1 y=0.001: P0(h+)-P0(h) = 0.0287568  VIOLA
+  BN media r kappa=1 n0=1 y=1e-05: P0(h+)-P0(h) = 0.028835  VIOLA
+  BN media r kappa=2 n0=0 y=0.001: P0(h+)-P0(h) = 0.194044  VIOLA
+  BN media r kappa=2 n0=0 y=1e-05: P0(h+)-P0(h) = 0.197113  VIOLA
+  BN media r kappa=2 n0=1 y=0.001: P0(h+)-P0(h) = 0.0822003  VIOLA
+  BN media r kappa=2 n0=1 y=1e-05: P0(h+)-P0(h) = 0.082312  VIOLA
+  Poisson r kappa=1.5 n0=0 y=0.001: P0(h+)-P0(h) = 0.0858584  VIOLA
+  Poisson r kappa=1.5 n0=0 y=1e-05: P0(h+)-P0(h) = 0.0870062  VIOLA
+  Poisson r kappa=1.5 n0=1 y=0.001: P0(h+)-P0(h) = 0.0403508  VIOLA
+  Poisson r kappa=1.5 n0=1 y=1e-05: P0(h+)-P0(h) = 0.0404723  VIOLA
+   control Poisson r con kappa=1 (debe dar no viola): -0.000553298
+(8) BN media lam r, a/r^kappa no decreciente en (0, R] <=> R <= (1-kappa) rho/(kappa lam)
+  kappa=0.5 rho=2 lam=1: umbral teórico 2.0000, máximo numérico en 2.0000
+  kappa=0.25 rho=1 lam=3: umbral teórico 1.0000, máximo numérico en 1.0000

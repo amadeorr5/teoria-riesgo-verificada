@@ -1,0 +1,80 @@
+poisson lam r^1                gamma0.5    criterio=VALE  violaciones 0/150
+poisson lam r^1                gamma1      criterio=VALE  violaciones 0/150
+poisson lam r^1                gamma3      criterio=FALLA testigo de violación hallado: True
+poisson lam r^1                weibull0.7  criterio=VALE  violaciones 0/150
+poisson lam r^1                weibull2    criterio=FALLA testigo de violación hallado: True
+poisson lam r^1                lomax2      criterio=VALE  violaciones 0/150
+poisson lam r^1                lognormal   criterio=FALLA testigo de violación hallado: True
+poisson lam r^1                invgamma2   criterio=FALLA testigo de violación hallado: True
+poisson lam r^2                gamma0.5    criterio=VALE  violaciones 0/150
+poisson lam r^2                gamma1      criterio=VALE  violaciones 0/150
+poisson lam r^2                gamma3      criterio=FALLA testigo de violación hallado: True
+poisson lam r^2                weibull0.7  criterio=VALE  violaciones 0/150
+poisson lam r^2                weibull2    criterio=VALE  violaciones 0/150
+poisson lam r^2                lomax2      criterio=VALE  violaciones 0/150
+poisson lam r^2                lognormal   criterio=FALLA testigo de violación hallado: True
+poisson lam r^2                invgamma2   criterio=FALLA testigo de violación hallado: True
+poisson lam r^0.5              gamma0.5    criterio=VALE  violaciones 0/150
+poisson lam r^0.5              gamma1      criterio=FALLA testigo de violación hallado: True
+poisson lam r^0.5              gamma3      criterio=FALLA testigo de violación hallado: True
+poisson lam r^0.5              weibull0.7  criterio=FALLA testigo de violación hallado: True
+poisson lam r^0.5              weibull2    criterio=FALLA testigo de violación hallado: True
+poisson lam r^0.5              lomax2      criterio=FALLA testigo de violación hallado: True
+poisson lam r^0.5              lognormal   criterio=FALLA testigo de violación hallado: True
+poisson lam r^0.5              invgamma2   criterio=FALLA testigo de violación hallado: True
+binom m=4 odds r               gamma0.5    criterio=VALE  violaciones 0/150
+binom m=4 odds r               gamma1      criterio=VALE  violaciones 0/150
+binom m=4 odds r               gamma3      criterio=FALLA testigo de violación hallado: True
+binom m=4 odds r               weibull0.7  criterio=VALE  violaciones 0/150
+binom m=4 odds r               weibull2    criterio=FALLA testigo de violación hallado: True
+binom m=4 odds r               lomax2      criterio=VALE  violaciones 0/150
+binom m=4 odds r               lognormal   criterio=FALLA testigo de violación hallado: True
+binom m=4 odds r               invgamma2   criterio=FALLA testigo de violación hallado: True
+binom m=3 odds r^3             gamma0.5    criterio=VALE  violaciones 0/150
+binom m=3 odds r^3             gamma1      criterio=VALE  violaciones 0/150
+binom m=3 odds r^3             gamma3      criterio=VALE  violaciones 0/150
+binom m=3 odds r^3             weibull0.7  criterio=VALE  violaciones 0/150
+binom m=3 odds r^3             weibull2    criterio=VALE  violaciones 0/150
+binom m=3 odds r^3             lomax2      criterio=VALE  violaciones 0/150
+binom m=3 odds r^3             lognormal   criterio=FALLA testigo de violación hallado: True
+binom m=3 odds r^3             invgamma2   criterio=FALLA testigo de violación hallado: True
+BN rho=2 media r               gamma0.5    criterio=FALLA testigo de violación hallado: True
+BN rho=2 media r               gamma1      criterio=FALLA testigo de violación hallado: True
+BN rho=2 media r               gamma3      criterio=FALLA testigo de violación hallado: True
+BN rho=2 media r               weibull0.7  criterio=FALLA testigo de violación hallado: True
+BN rho=2 media r               weibull2    criterio=FALLA testigo de violación hallado: True
+BN rho=2 media r               lomax2      criterio=FALLA testigo de violación hallado: True
+BN rho=2 media r               lognormal   criterio=FALLA testigo de violación hallado: True
+BN rho=2 media r               invgamma2   criterio=FALLA testigo de violación hallado: True
+BN rho=1.5 a=0.3 r^1 (r<3)     gamma0.5    criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.3 r^1 (r<3)     gamma1      criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.3 r^1 (r<3)     gamma3      criterio=FALLA testigo de violación hallado: True
+BN rho=1.5 a=0.3 r^1 (r<3)     weibull0.7  criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.3 r^1 (r<3)     weibull2    criterio=FALLA testigo de violación hallado: True
+BN rho=1.5 a=0.3 r^1 (r<3)     lomax2      criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.3 r^1 (r<3)     lognormal   criterio=FALLA testigo de violación hallado: True
+BN rho=1.5 a=0.3 r^1 (r<3)     invgamma2   criterio=FALLA testigo de violación hallado: True
+BN rho=1.5 a=0.1 r^3 (r<2)     gamma0.5    criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.1 r^3 (r<2)     gamma1      criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.1 r^3 (r<2)     gamma3      criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.1 r^3 (r<2)     weibull0.7  criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.1 r^3 (r<2)     weibull2    criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.1 r^3 (r<2)     lomax2      criterio=VALE  violaciones 0/150
+BN rho=1.5 a=0.1 r^3 (r<2)     lognormal   criterio=FALLA testigo de violación hallado: True
+BN rho=1.5 a=0.1 r^3 (r<2)     invgamma2   criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r^2)        gamma0.5    criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r^2)        gamma1      criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r^2)        gamma3      criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r^2)        weibull0.7  criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r^2)        weibull2    criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r^2)        lomax2      criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r^2)        lognormal   criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r^2)        invgamma2   criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r)          gamma0.5    criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r)          gamma1      criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r)          gamma3      criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r)          weibull0.7  criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r)          weibull2    criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r)          lomax2      criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r)          lognormal   criterio=FALLA testigo de violación hallado: True
+ZM-Poisson p0=1/(1+r)          invgamma2   criterio=FALLA testigo de violación hallado: True

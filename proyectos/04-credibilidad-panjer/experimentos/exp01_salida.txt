@@ -1,0 +1,7 @@
+posterior h  : [Fraction(3, 5), Fraction(2, 5)]
+posterior h' : [Fraction(15, 23), Fraction(8, 23)]
+P(S_2>0|h)  = 17/30 0.5666666666666667
+P(S_2>0|h') = 77/138 0.5579710144927537
+E[S_2|h]    = 11/5 2.2
+E[S_2|h']   = 47/23 2.0434782608695654
+CONTRAEJEMPLO CONFIRMADO (exacto)

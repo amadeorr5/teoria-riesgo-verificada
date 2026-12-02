@@ -1,0 +1,173 @@
+# Orden de credibilidad completo con frecuencia de la clase de Panjer: caracterización exacta
+
+Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar y probar ideas y para la verificación numérica.
+Fecha: 2026-12-02. Estado de cada resultado: **[D]** demostrado en papel, **[N]** verificado numéricamente, **[L]** certificado en Lean, **[C]** conjetura.
+
+---
+
+## 1. Modelo y notación
+
+Sea $\mathcal R\subset(0,\infty)$ un conjunto de Borel con al menos dos puntos. Una *previa admisible* es una probabilidad de Borel $\Pi$ con $\Pi(\mathcal R)=1$. Condicional a $R=r\in\mathcal R$:
+
+- **Frecuencia.** Los $N_t$, $t\ge1$, son independientes, con $P(N_t=n\mid r)=p_{t,n}(r)$. El soporte $\mathcal N_t=\{n:p_{t,n}(r)>0\}$ no depende de $r$: es $\{0,\dots,m_t\}$ o $\mathbb N_0$. Además $1\in\mathcal N_t$. Escribimos
+$$q_{t,n}(r):=\frac{p_{t,n+1}(r)}{p_{t,n}(r)},\qquad n,\,n+1\in\mathcal N_t .$$
+En la clase $(a,b,0)$, $q_{t,n}=a_t(r)+b_t(r)/(n+1)$ para todo $n\ge0$. En la $(a,b,1)$, lo mismo vale para $n\ge1$ y $q_{t,0}$ es libre.
+- **Severidad.** Los $Y_{t,k}$ son i.i.d. con densidad $\frac{1}{\mu_t r}\,g\!\big(\frac{y}{\mu_t r}\big)$, independientes de los conteos, con $\mu_t>0$ y $g$ una densidad continua y estrictamente positiva en $(0,\infty)$.
+- **Historias y orden.** Las historias $h_t=(n_{1:t},y_{1:t})$ y el orden $\le_H$ son los de Park–Kim–Bae–Ahn (arXiv:2607.25623, Def. 2): $h\le_H h'$ si $n_j\le n'_j$ y $y_{j,k}\le y'_{j,k}$ para $k\le n_j$, en cada período $j$.
+- **Verosimilitud.**
+$$L(h\mid r)=\prod_{j=1}^t p_{j,n_j}(r)\prod_{k=1}^{n_j}\frac{1}{\mu_j r}\,g\!\Big(\frac{y_{j,k}}{\mu_j r}\Big),$$
+y $m_\Pi(h)=\int L(h\mid r)\,\Pi(dr)$. Consideramos las historias con $0<m_\Pi(h)<\infty$ (así la posterior $\Pi_h(dr)=L(h\mid r)\Pi(dr)/m_\Pi(h)$ está bien definida). La predictiva es $P(S_{t+1}>x\mid h)=\int \bar F_r(x)\,\Pi_h(dr)$, donde $\bar F_r(x)=P(S_{t+1}>x\mid r)$.
+- **Orden de credibilidad completo** (su Def. 3), para una previa $\Pi$: $[S_{t+1}\mid h]\le_{st}[S_{t+1}\mid h']$ para todo $t\ge1$ y todo par $h\le_H h'$ de historias admisibles.
+
+Definimos, para $c>1$,
+$$\Gamma_g(c):=\sup_{x>0}\frac{g(cx)}{g(x)}\in(0,\infty].$$
+
+**Lema 0 [D].** $c\,\Gamma_g(c)\ge1$ para todo $c>1$.
+*Prueba.* Si $g(cx)<g(x)/c$ para todo $x$, integrando queda $1/c=\int g(cx)\,dx<\frac1c\int g=1/c$, absurdo. $\square$
+
+---
+
+## 2. Teorema principal
+
+**Hipótesis (P0).** Para todo período $s$, la función $r\mapsto p_{s,0}(r)$ es estrictamente decreciente en $\mathcal R$. (Sólo se usa para la necesidad; dice que la frecuencia depende de verdad del efecto.)
+
+**Teorema 1 [D].** Bajo (P0), son equivalentes:
+
+1. el orden de credibilidad completo vale para toda previa admisible;
+2. vale para toda previa concentrada en dos puntos de $\mathcal R$;
+3. se cumplen las dos condiciones siguientes:
+   - **(C1)** (la severidad es TP2 en la escala) para todos $r_1<r_2$ en $\mathcal R$ y $0<x<x'$: $\;g(x'/r_2)\,g(x/r_1)\ \ge\ g(x'/r_1)\,g(x/r_2)$;
+   - **(C2)** (la frecuencia le gana al "siniestro chico") para todo período $t$, todo $n$ con $n+1\in\mathcal N_t$ y todos $r_1<r_2$ en $\mathcal R$:
+$$\frac{q_{t,n}(r_2)}{q_{t,n}(r_1)}\ \ge\ c\,\Gamma_g(c),\qquad c=\frac{r_2}{r_1}.$$
+
+### Prueba
+
+**Paso 1: los movimientos elementales generan $\le_H$.** Si $h\le_H h'$, se pasa de $h$ a $h'$ en dos tipos de pasos, período por período: (M1) reemplazar un monto $y_{j,k}$ ($k\le n_j$) por $y'_{j,k}\ge y_{j,k}$; (M2) agregar al final del período $j$ un siniestro de monto $y>0$, cuando su cuenta pasa de $n$ a $n+1$. Cada paso deja una historia $\le_H$-mayor, y por la fórmula de $L$ los cocientes de verosimilitud son
+$$\text{(M1)}\ \ \frac{L(h^{+}\mid r)}{L(h\mid r)}=\frac{g\big(y'/(\mu_j r)\big)}{g\big(y/(\mu_j r)\big)},\qquad
+\text{(M2)}\ \ \frac{L(h^{+}\mid r)}{L(h\mid r)}=T_{j,n,y}(r):=q_{j,n}(r)\,\frac{1}{\mu_j r}\,g\!\Big(\frac{y}{\mu_j r}\Big).$$
+Entonces $\ell(r):=L(h'\mid r)/L(h\mid r)$ es un producto de factores de estas dos formas.
+
+**Paso 2: (C1) y (C2) equivalen a que cada factor sea no decreciente en $\mathcal R$.**
+(M1): con $x=y/\mu_j$ y $x'=y'/\mu_j$, que el factor sea no decreciente en $\mathcal R$ es exactamente (C1).
+(M2): $T(r_2)\ge T(r_1)$ para todo $y>0$ equivale a
+$$\frac{q(r_2)}{q(r_1)}\ \ge\ \frac{r_2}{r_1}\cdot\sup_{y>0}\frac{g\big(y/(\mu r_1)\big)}{g\big(y/(\mu r_2)\big)}=c\,\sup_{x>0}\frac{g(cx)}{g(x)}=c\,\Gamma_g(c),$$
+con $x=y/(\mu r_2)$, que recorre todo $(0,\infty)$. Eso es (C2).
+
+**Paso 3: (3) ⇒ (1).** Fijamos $\Pi$, $t$ y $h\le_H h'$ admisibles. Por los pasos 1 y 2, $\ell$ es positiva y no decreciente en $\mathcal R$, y $\int\ell\,d\Pi_h=m_\Pi(h')/m_\Pi(h)<\infty$.
+
+(a) *La posterior crece en razón de verosimilitudes.* $d\Pi_{h'}/d\Pi_h=\ell/\int\ell\,d\Pi_h$. Si $f$ es acotada y no decreciente en $\mathcal R$, entonces
+$$\int f\,d\Pi_{h'}-\int f\,d\Pi_h=\frac{\operatorname{Cov}_{\Pi_h}(f,\ell)}{\int\ell\,d\Pi_h}\ \ge 0 .$$
+La covarianza es $\tfrac12\,E[(f(X)-f(X'))(\ell(X)-\ell(X'))]$, con $X,X'$ i.i.d. $\sim\Pi_h$, y el integrando es $\ge0$ porque $f$ y $\ell$ son ambas no decrecientes (desigualdad de Chebyshev).
+
+(b) *$r\mapsto\bar F_r(x)$ es no decreciente en $\mathcal R$.* Por el Lema 0, (C2) da $q_{t+1,n}(r_2)\ge q_{t+1,n}(r_1)$. Entonces $p_{t+1,\cdot}(r_2)/p_{t+1,\cdot}(r_1)$ es no decreciente en $n$, así que $N_{t+1}\mid r_1\le_{lr}N_{t+1}\mid r_2$, y en particular $\le_{st}$. Acoplando $N\le N'$ y $Y_k=\mu r_1 Y^*_k\le\mu r_2Y^*_k$ se obtiene $S\le S'$ punto a punto. Luego $\bar F_{r_1}\le\bar F_{r_2}$.
+
+(c) Aplicando (a) con $f=\bar F_\cdot(x)$, que es acotada y no decreciente por (b), sale $P(S_{t+1}>x\mid h)\le P(S_{t+1}>x\mid h')$ para todo $x$.
+
+**Paso 4: (1) ⇒ (2).** Es trivial.
+
+**Paso 5: (2) ⇒ (3).** Tomamos $r_1<r_2$ en $\mathcal R$ y la previa $\Pi=\tfrac12(\delta_{r_1}+\delta_{r_2})$. Para cualquier historia $h$, la predictiva en $x=0$ es
+$$P(S_{t+1}>0\mid h)=1-p_{t+1,0}(r_1)+w(h)\,\big[p_{t+1,0}(r_1)-p_{t+1,0}(r_2)\big],\qquad w(h)=\frac{L(h\mid r_2)}{L(h\mid r_1)+L(h\mid r_2)},$$
+porque $S>0\iff N\ge1$ (las severidades son positivas). Por (P0), el corchete es $>0$. Por lo tanto el orden en $x=0$ obliga a $w(h')\ge w(h)$, es decir, $\ell(r_2)\ge\ell(r_1)$.
+
+Para (C2), sean $t$ y $n$ con $n+1\in\mathcal N_t$. Tomamos $h$ con $n$ siniestros en el período $t$ (con montos cualesquiera) y $h'=h$ más un siniestro de monto $y$ en el período $t$. Entonces $h\le_H h'$ y $\ell=T_{t,n,y}$, así que $T(r_2)\ge T(r_1)$ para todo $y>0$, que es (C2) por el Paso 2.
+
+Para (C1), tomamos $h$ con un siniestro de monto $y$ en el período 1 (posible porque $1\in\mathcal N_1$) y $h'$ con ese monto subido a $y'$. $\square$
+
+**Observaciones.**
+- La necesidad usa sólo $x=0$: cuando falla el orden, **falla ya en la probabilidad de tener algún siniestro**.
+- Si $\Gamma_g(c)=\infty$, (C2) no se cumple, y el orden falla para **toda** frecuencia.
+- Si $\mathcal R$ es un intervalo y $g$ es continua, (C1) equivale a que $B(v):=\log g(e^v)$ sea cóncava. Una dirección es inmediata. Para la otra, (C1) en un intervalo da que $B(v+d)-B(v)$ no crece al trasladar $v$ en cualquier $\delta$ chico, y por lo tanto en cualquier $\delta$. Eso es concavidad en el punto medio, y con continuidad, concavidad.
+
+---
+
+## 3. Severidades log-cóncavas en escala logarítmica
+
+**Lema 2 [D].** Si $B(v)=\log g(e^v)$ es cóncava, sea $\theta_0:=\lim_{v\to-\infty}B'_+(v)\in(-\infty,+\infty]$ y $\nu:=1+\theta_0$. Entonces:
+(i) $\Gamma_g(c)=c^{\theta_0}$ (y $=\infty$ si $\theta_0=\infty$);
+(ii) $\nu>0$;
+(iii) (C1) se cumple.
+
+*Prueba.* (i) $\log\frac{g(cx)}{g(x)}=B(v+\log c)-B(v)$, con $v=\log x$. Por concavidad, este incremento no crece en $v$ y su supremo es el límite en $-\infty$, que vale $\theta_0\log c$. (ii) Por concavidad, $B(v_0)-B(v)\le\theta_0(v_0-v)$ para $v<v_0$. Entonces $g(x)\ge g(x_0)(x/x_0)^{\theta_0}$ para $x<x_0$, y la integrabilidad de $g$ en $0$ obliga a $\theta_0>-1$. (iii) Que los incrementos no crezcan en $v$ es exactamente (C1). $\square$
+
+Ejemplos (verificados en `exp05`):
+
+| severidad (escala 1) | $x g'/g$ | $\nu$ |
+|---|---|---|
+| Gamma$(\kappa)$ | $\kappa-1-x$ | $\kappa$ |
+| Weibull$(w)$ | $w-1-wx^w$ | $w$ |
+| Lomax$(\alpha)$: $g=\alpha(1+x)^{-\alpha-1}$ | $-(\alpha+1)x/(1+x)$ | $1$ |
+| Gamma generalizada $(\alpha,\tau)$ | $\alpha\tau-1-\tau x^\tau$ | $\alpha\tau$ |
+| Lognormal | $-1-\log x/\sigma^2$ | $\infty$ |
+| Gamma inversa$(\alpha)$ | $-\alpha-1+1/x$ | $\infty$ |
+
+**Corolario 1 [D].** Si $B$ es cóncava, el orden vale para toda previa admisible si y sólo si, para todo período $t$ y todo $n$ con $n+1\in\mathcal N_t$,
+$$r\longmapsto \frac{q_{t,n}(r)}{r^{\nu}}\quad\text{es no decreciente en }\mathcal R.$$
+Con severidad lognormal o Gamma inversa ($\nu=\infty$) falla para toda frecuencia.
+
+---
+
+## 4. La clase (a,b,0)
+
+**Corolario 2 [D].** Si $B$ es cóncava con índice $\nu<\infty$ y la frecuencia del período $t$ es $(a_t(r),b_t(r),0)$, la condición del Corolario 1 para ese período equivale a:
+- **soporte infinito** ($a_t\ge0$: Poisson y binomial negativa): $a_t(r)/r^\nu$ y $(a_t(r)+b_t(r))/r^\nu$ son no decrecientes en $\mathcal R$;
+- **binomial** con $m_t$ fijo y probabilidad $p_t(r)$: la chance $p_t(r)/(1-p_t(r))$, dividida por $r^\nu$, es no decreciente en $\mathcal R$.
+
+*Prueba.* En el soporte infinito, $q_n=\big(1-\tfrac1{n+1}\big)a+\tfrac1{n+1}(a+b)$ es combinación con pesos no negativos, así que basta la condición en los extremos. Recíprocamente, $n=0$ da $a+b$, y $q_n\to a$ cuando $n\to\infty$; el límite puntual de funciones no decrecientes es no decreciente. En la binomial, $q_n=\frac{m-n}{n+1}\cdot\frac{p}{1-p}$. $\square$
+
+Casos concretos (Gamma$(\kappa)$, $\nu=\kappa$):
+
+| frecuencia | condición exacta |
+|---|---|
+| Poisson$(\lambda r)$ (Thm 1 del paper) | $\kappa\le1$ |
+| Poisson$(\lambda r^{\beta})$ (Thm 2 del paper) | $\beta\ge\kappa$ |
+| Binomial$(m,p(r))$ | $\frac{p(r)}{(1-p(r))\,r^\kappa}$ no decreciente; p. ej. chance $c\,r^\beta$ con $\beta\ge\kappa$ |
+| BN$(\rho,\ a(r))$ con $\rho$ fijo ($a+b=\rho a$) | $a(r)/r^\kappa$ no decreciente |
+| BN de media $\lambda r$: $a=\frac{\lambda r}{\rho+\lambda r}$ | si $\mathcal R$ es un intervalo: $\kappa<1$ y $\sup\mathcal R\le\frac{(1-\kappa)\rho}{\kappa\lambda}$ (para $\kappa=1$ ya no vale ningún par de puntos) |
+
+Así, los Thms 1 y 2 de Park–Kim–Bae–Ahn son **exactos**: sus condiciones suficientes también son necesarias si se pide el orden para toda previa.
+
+**Corolario 3 (no-go) [D].** Si $\sup\mathcal R=\infty$ y en algún período $t$ la frecuencia es $(a,b,0)$ con soporte infinito, el orden para toda previa admisible obliga a $a_t\equiv0$ en $\mathcal R$, es decir, Poisson en ese período. En particular, **con binomial negativa (con cualquier vínculo $r\mapsto(a(r),b(r))$, incluso con $\rho$ dependiente de $r$) y cualquier severidad de escala con $B$ cóncava, el orden falla para alguna previa.**
+
+*Prueba.* Como $0\le a_t<1$, si $a_t(r_0)>0$ entonces $a_t(r)\ge a_t(r_0)(r/r_0)^\nu\to\infty$ (porque $\nu>0$ por el Lema 2), absurdo. $\square$
+
+---
+
+## 5. La clase (a,b,1)
+
+**Corolario 4 [D].** Si $p_{t,k}=(a_t+b_t/k)\,p_{t,k-1}$ para $k\ge2$, con $p_{t,0}$ libre, la condición del Corolario 1 equivale a:
+- $q_{t,0}(r)/r^\nu$ no decreciente, con $q_{t,0}=p_{t,1}/p_{t,0}$;
+- **soporte infinito:** $a_t/r^\nu$ y $(a_t+b_t/2)/r^\nu$ no decrecientes, porque $a+\tfrac b{n+1}=\big(1-\tfrac2{n+1}\big)a+\tfrac2{n+1}\big(a+\tfrac b2\big)$ para $n\ge1$;
+- **soporte finito** (binomial cero-modificada): la chance $/r^\nu$ no decreciente.
+
+Si $\sup\mathcal R=\infty$ y el soporte es infinito, de nuevo $a_t\equiv0$ (en la $(a,b,1)$, $0\le a\le1$). Entonces la Poisson cero-modificada (con $q_0/r^\nu$ creciente) es la única posibilidad, y quedan **excluidas la BN cero-modificada o truncada, la ETNB y la logarítmica**. El modelo hurdle-Poisson comonótono de Lee et al. es un caso de la Poisson cero-modificada.
+
+---
+
+## 6. Falla para toda previa
+
+**Proposición 4 [D].** Supongamos $B$ cóncava, $\nu<\infty$ y $C:=\lim_{x\to0}g(x)\,x^{1-\nu}\in(0,\infty)$ (vale para Gamma, Weibull y Lomax). Si para un período $t$ y un $n$ la función $\varphi(r)=q_{t,n}(r)\,r^{-\nu}$ es **estrictamente decreciente** en $\mathcal R$ y $p_{t+1,0}$ es estrictamente decreciente, entonces para **toda** previa no degenerada $\Pi$ y toda historia $h$ con $n$ siniestros en el período $t$, $0<m_\Pi(h)<\infty$ y $\int\varphi\,d\Pi_h<\infty$, existe $y_0>0$ tal que, para todo $y\in(0,y_0)$, la historia $h^{+y}$ (agregar un siniestro de monto $y$ en el período $t$) cumple
+$$P(S_{t+1}>0\mid h^{+y})<P(S_{t+1}>0\mid h).$$
+
+*Prueba.* Escribimos $T_y(r)=q(r)\frac{1}{\mu r}g\big(\frac{y}{\mu r}\big)=C\,y^{\nu-1}\mu^{-\nu}\,\varphi(r)\,\psi\big(\frac{y}{\mu r}\big)$, con $\psi(x)=g(x)x^{1-\nu}/C$. Como $B(v)-\theta_0 v$ es no creciente (las pendientes de $B$ son $\le\theta_0$), $\psi$ es no creciente con $\psi(0^+)=1$; entonces $0<\psi\le1$ y $\psi(y/(\mu r))\to1$ cuando $y\to0$, para cada $r$. Por convergencia dominada (dominante $\varphi\in L^1(\Pi_h)$, y también $p_0\varphi$),
+$$P(N_{t+1}=0\mid h^{+y})=\frac{\int p_0\,\varphi\,\psi_y\,d\Pi_h}{\int\varphi\,\psi_y\,d\Pi_h}\ \longrightarrow\ \frac{\int p_0\varphi\,d\Pi_h}{\int\varphi\,d\Pi_h}=P(N_{t+1}=0\mid h)+\frac{\operatorname{Cov}_{\Pi_h}(p_0,\varphi)}{\int\varphi\,d\Pi_h}.$$
+$\Pi_h$ y $\Pi$ son equivalentes ($L>0$), así que $\Pi_h$ no es degenerada. Como $p_0$ y $\varphi$ son estrictamente decrecientes, $(p_0(X)-p_0(X'))(\varphi(X)-\varphi(X'))>0$ si $X\ne X'$, y por lo tanto la covarianza es $>0$. Por continuidad, la desigualdad estricta vale para todo $y$ chico. $\square$
+
+**Casos.** BN de media $\lambda r$ con Gamma$(\kappa\ge1)$: $\varphi\propto r^{1-\kappa}/(\rho+\lambda r)$ es estrictamente decreciente en $(0,\infty)$. Poisson$(\lambda r)$ con Gamma$(\kappa>1)$: $\varphi\propto r^{1-\kappa}$. En los dos casos, **ninguna** previa no degenerada da el orden: la restricción $\kappa\le1$ del Thm 1 del paper es necesaria para toda previa. La integrabilidad de $\varphi$ vale, por ejemplo, si $h$ tiene algún siniestro (el factor $e^{-s/(\mu r)}$ anula la singularidad en $0$) o si $E_\Pi[R^{1-\kappa}]<\infty$.
+
+---
+
+## 7. Ejemplo exacto [D][N][L]
+
+**Ejemplo 1.** $\Pi=\tfrac12(\delta_1+\delta_2)$, $N\mid r$ geométrica de media $r$ ($a=r/(1+r)$, $b=0$), $Y\mid r$ exponencial de media $r$ ($\kappa=1$). $h$: un período sin siniestros. $h'$: un siniestro de monto $y=2\log(6/5)$, de modo que $e^{-y/2}=5/6$ y $e^{-y}=25/36$. Entonces:
+- $w(h)=2/5$ y $w(h')=8/23$;
+- $P(S_2>0\mid h')=77/138<17/30=P(S_2>0\mid h)$;
+- $E[S_2\mid h']=47/23<11/5=E[S_2\mid h]$.
+
+La violación en $x=0$ ocurre exactamente cuando $y<2\log(3/2)$. Verificado en racionales (`exp01`) y en Lean (`lean/Contraejemplo.lean`).
+
+---
+
+## 8. Lo que queda
+
+- **[C] Conjetura 5.** Con previa Gamma (o cualquier previa con densidad positiva en un intervalo no acotado) y BN de media $\lambda R$, el orden falla para **todo** $\kappa>0$, también para $\kappa<1$, donde $\varphi$ es unimodal. Evidencia: exp03, donde con historias base cargadas ($n_0=2$, $s_0=20$, etc.) aparece la violación en $x=0$ y en la media. Idea de prueba: con $t$ períodos idénticos, la posterior se concentra (método de Laplace) en un punto $r_0$ elegible donde $\varphi$ y $p_0$ son estrictamente decrecientes, y la covarianza es $\approx\varphi'(r_0)p_0'(r_0)\,\sigma_t^2>0$. **No está escrito con rigor.**
+- La versión con efectos aleatorios no comonótonos o con funciones de enlace distintas para la frecuencia y la severidad (el Thm 2 del paper es un caso: $\lambda(r)=r^\beta$).
