@@ -1,3 +1,8 @@
 picos L=2: 0 contraejemplos certificados []
 picos L=3: 0 contraejemplos certificados []
 picos L=4: 0 contraejemplos certificados []
+picos L=5: 126 contraejemplos certificados [{'terna': ((0, 3), (2, 20), (4, 8)), 'margen': '27/2600', 'pesos': {7: '1/2', 8: '1/2'}}, {'terna': ((1, 8), (3, 20), (5, 3)), 'margen': '27/2600', 'pesos': {7: '1/2', 8: '1/2'}}]
+decrecientes L=3: 0 contraejemplos en 400
+decrecientes L=4: 0 contraejemplos en 400
+decrecientes L=5: 0 contraejemplos en 400
+decrecientes L=6: 0 contraejemplos en 400

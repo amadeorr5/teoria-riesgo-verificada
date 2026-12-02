@@ -1,6 +1,6 @@
 # 02 — Orden convexo mínimo con marginales de conteo
 
-**Estado:** Fase 1 hecha (chequeo de novedad + experimento exploratorio).
+**Estado (02/12/2026):** fases 1–3 hechas. Contraejemplos unimodales sin mínimo convexo (el más chico en {0..5}) y un ejemplo binomial con mínimo, todos certificados en Lean sin `sorry`. Borrador de nota en `nota/`. **Falta:** que Amadeo confirme los enunciados (punto de control) y teoría para las conjeturas C1 (log-cóncavas), C2 (homogéneas unimodales) y C3 (decrecientes heterogéneas).
 **Inicio:** 2026-11-30
 
 ## Enunciado

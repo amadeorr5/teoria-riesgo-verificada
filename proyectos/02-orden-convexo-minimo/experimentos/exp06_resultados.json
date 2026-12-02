@@ -1,0 +1,148 @@
+{
+ "picos": {
+  "2": {
+   "ternas": 3654,
+   "contraejemplos": 0,
+   "mejores": []
+  },
+  "3": {
+   "ternas": 8436,
+   "contraejemplos": 0,
+   "mejores": []
+  },
+  "4": {
+   "ternas": 16215,
+   "contraejemplos": 0,
+   "mejores": []
+  },
+  "5": {
+   "ternas": 27720,
+   "contraejemplos": 126,
+   "mejores": [
+    {
+     "terna": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       20
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "margen": "27/2600",
+     "pesos": {
+      "7": "1/2",
+      "8": "1/2"
+     }
+    },
+    {
+     "terna": [
+      [
+       1,
+       8
+      ],
+      [
+       3,
+       20
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "margen": "27/2600",
+     "pesos": {
+      "7": "1/2",
+      "8": "1/2"
+     }
+    },
+    {
+     "terna": [
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "margen": "1/100",
+     "pesos": {
+      "5": "1/2",
+      "6": "1/2"
+     }
+    },
+    {
+     "terna": [
+      [
+       1,
+       5
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       20
+      ]
+     ],
+     "margen": "1/100",
+     "pesos": {
+      "9": "1/2",
+      "10": "1/2"
+     }
+    },
+    {
+     "terna": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       20
+      ],
+      [
+       4,
+       10
+      ]
+     ],
+     "margen": "2/225",
+     "pesos": {
+      "7": "1/2",
+      "8": "1/2"
+     }
+    }
+   ]
+  }
+ },
+ "decrecientes": {
+  "3": {
+   "probados": 400,
+   "contraejemplos": 0
+  },
+  "4": {
+   "probados": 400,
+   "contraejemplos": 0
+  },
+  "5": {
+   "probados": 400,
+   "contraejemplos": 0
+  },
+  "6": {
+   "probados": 400,
+   "contraejemplos": 0
+  }
+ }
+}

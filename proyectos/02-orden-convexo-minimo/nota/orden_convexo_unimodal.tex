@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{listings}
+
+\lstdefinelanguage{lean}{
+  keywords={theorem,lemma,def,structure,where,by,fun,have,show,intro,exact,rw,simp,ring,noncomputable,namespace,end,open,variable},
+  comment=[l]{--}, morecomment=[s]{/-}{-/},
+}
+\lstset{language=lean, basicstyle=\ttfamily\small, keywordstyle=\bfseries,
+  columns=fullflexible, breaklines=true, frame=lines, framerule=0.3pt, xleftmargin=1em, xrightmargin=1em, aboveskip=6pt,
+  literate={ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {ℤ}{{$\mathbb{Z}$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+           {≤}{{$\le$}}1 {∧}{{$\wedge$}}1 {→}{{$\to$}}1 {¬}{{$\neg$}}1 {π}{{$\pi$}}1 {φ}{{$\varphi$}}1
+           {∑}{{$\sum$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {₃}{{$_3$}}1 {₊}{{$_+$}}1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\VER}[1]{\textcolor{red}{[VERIFICAR: #1]}}
+\newcommand{\cx}{\le_{\mathrm{cx}}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Unimodal marginals need not admit a convex-order minimal sum:\\ machine-checked certificates in Lean~4}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{Draft, 2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given marginal distributions $F_1,\dots,F_n$, the set of all sums $X_1+\dots+X_n$ with
+$X_i\sim F_i$ need not contain a smallest element in convex order. Bernard, Jiang and Wang (2014)
+gave a counterexample with three-point uniform marginals and showed existence under decreasing
+densities in the homogeneous case. They also conjectured that the convex lower bound is
+attainable for unimodal densities under smoothness conditions. We show that, for heterogeneous
+integer-valued marginals, unimodality, and even strict unimodality, does not suffice. The
+smallest counterexample we found uses three unimodal laws on $\{0,\dots,5\}$. A second one
+uses strictly unimodal laws on $\{0,\dots,6\}$. Non-existence is proved
+through a finite rational dual certificate, and the whole argument is checked in the Lean~4 proof
+assistant with Mathlib. The checked argument covers the reduction from all convex functions to
+stop-loss transforms, weak duality and the exact integer arithmetic. The same framework certifies
+existence in positive cases, for instance for three binomial marginals. Systematic exact searches
+find no counterexample with log-concave, nonincreasing or identical unimodal marginals, which
+leads to three conjectures.
+\smallskip
+
+\noindent\textbf{Keywords:} convex order; dependence uncertainty; risk aggregation; unimodal
+distributions; optimal transport duality; formal verification; Lean 4
+\end{abstract}
+
+\section{Introduction}
+
+Let $F_1,\dots,F_n$ be distributions on $\mathbb{R}$ with finite mean, and let
+\[
+  \mathcal{S}_n(F_1,\dots,F_n)=\{X_1+\dots+X_n : X_i\sim F_i\}
+\]
+be the \emph{admissible risk class} of \citet{BJW2014}. An element $S^*$ of this class is a
+\emph{convex-order minimal element} if $S^*\cx S$, that is, $\E\varphi(S^*)\le\E\varphi(S)$ for
+every convex $\varphi$ and every $S$ in the class. Such an $S^*$ gives sharp lower bounds for
+every convex risk functional (stop-loss premiums, variance, convex expectiles) at the same time.
+It is the ``safest'' dependence structure for the aggregate risk.
+
+The minimal element does not always exist. \citet[Example~3.1]{BJW2014} gave three uniform
+marginals on three points with no minimal sum. They proved existence in the homogeneous case
+$F_1=\dots=F_n$ when the common law has a decreasing density, with an explicit form: mutually
+exclusive tails and a constant body. When the marginals are completely mixable the minimum is a
+constant \citep{Wang2015,PuccettiWang2015}. For Bernoulli marginals a minimum always exists
+\citep{Cossette2025}. The general question of when a minimal element exists is open
+\citep{Wang2015}.
+
+In their concluding section, \citet[§7]{BJW2014} write that they expect their conjecture on
+sharpness to hold ``for all unimodal densities given some smooth conditions''. They also note that
+the heterogeneous case is open even for decreasing densities. This note studies the question for
+integer-valued marginals with finite support, where everything reduces to finite linear
+programmes. Our contributions are:
+
+\begin{enumerate}
+\item \textbf{Unimodality is not enough} (Theorem~\ref{thm:main}). There are three unimodal laws on
+  $\{0,\dots,5\}$, and three strictly unimodal laws on $\{0,\dots,6\}$, whose admissible classes
+  have no convex-order minimal element.
+  The marginals are heterogeneous. Their modes sit at different points.
+\item \textbf{Exact certificates.} Non-existence is witnessed by finitely many rational numbers:
+  two weights, Kantorovich potentials, and two couplings. Existence is witnessed by a coupling
+  and one family of potentials for each threshold. Both kinds of certificate are verified by the
+  Lean kernel, together with the general theorems that make them sound.
+\item \textbf{A lower bound and three conjectures.} We give an elementary lower bound for all
+  stop-loss transforms. In exact searches the minimum is usually explicit: mutually exclusive
+  tails and a two-point body. No counterexample with log-concave or nonincreasing marginals, or with identical
+  unimodal marginals, appears in several thousand exactly solved instances.
+\end{enumerate}
+
+\section{Setting and the stop-loss reduction}
+
+Fix integer marginals $f_i$ on $\{0,\dots,L_i\}$, $i=1,2,3$. Three marginals are enough for the
+examples, and everything below extends to $n$ marginals. A \emph{coupling} is a nonnegative array
+$\pi(a,b,c)$ with marginals $f_1,f_2,f_3$, and $S_\pi$ is the law of $a+b+c$ under $\pi$. Since all
+couplings have the same mean $\mu=\sum_i\E X_i$, the classical criterion
+\citep{MullerStoyan2002,ShakedShanthikumar2007} gives
+\begin{equation}\label{eq:stoploss}
+  S_\pi\cx S_{\pi'} \iff \E(S_\pi-k)_+\le\E(S_{\pi'}-k)_+\quad\text{for all } k\in\mathbb{N}.
+\end{equation}
+For integer-valued sums only integer thresholds are needed, because $k\mapsto\E(S-k)_+$ is
+piecewise linear between integers. The direction ``$\Leftarrow$'' is the one we use. In the Lean
+development it is proved from scratch (\texttt{cx\_de\_stoploss}). The proof uses the discrete
+Taylor formula
+\[
+  \varphi(s)=\varphi(0)+s\,(\varphi(1)-\varphi(0))+\sum_{j\ge0}\Delta^2\varphi(j)\,(s-j-1)_+,
+  \qquad s\in\mathbb{N},
+\]
+with $\Delta^2\varphi(j)=\varphi(j+2)-2\varphi(j+1)+\varphi(j)\ge0$ for convex $\varphi$.
+
+Write $m_k=\min_\pi\E(S_\pi-k)_+$. This is a transport problem with cost $(a+b+c-k)_+$. By
+\eqref{eq:stoploss},
+\begin{equation}\label{eq:exist}
+  \text{a minimal element exists}\iff\exists\,\pi\ \text{with}\ \E(S_\pi-k)_+=m_k\ \text{for all } k.
+\end{equation}
+
+\subsection{Certificates}
+
+\begin{proposition}[Non-existence certificate]\label{prop:noex}
+Suppose there are thresholds $k_1,\dots,k_r$, weights $w_j\ge0$, functions $u_i$ on
+$\{0,\dots,L_i\}$ and couplings $\pi_1,\dots,\pi_r$ such that
+\[
+  u_1(a)+u_2(b)+u_3(c)\le\sum_j w_j\,(a+b+c-k_j)_+\quad\text{for all } (a,b,c),
+\]
+and
+\[
+  \sum_i\sum_v f_i(v)u_i(v)\;>\;\sum_j w_j\,\E(S_{\pi_j}-k_j)_+ .
+\]
+Then no convex-order minimal element exists.
+\end{proposition}
+
+\begin{proof}
+If $\pi^*$ were minimal then, for each $j$, $\E(S_{\pi^*}-k_j)_+\le\E(S_{\pi_j}-k_j)_+$. Summing
+with weights gives $\sum_j w_j\E(S_{\pi^*}-k_j)_+\le\sum_jw_j\E(S_{\pi_j}-k_j)_+$. Weak duality,
+obtained by integrating the first inequality against $\pi^*$, gives
+$\sum_jw_j\E(S_{\pi^*}-k_j)_+\ge\sum_i\sum_vf_i(v)u_i(v)$. These contradict the second
+inequality.
+\end{proof}
+
+\begin{proposition}[Existence certificate]\label{prop:ex}
+Let $\pi^*$ be a coupling. Suppose that for every $k<\sum_i(L_i+1)$ there are $u^k_i$ with
+$\sum_iu^k_i(x_i)\le(\sum_ix_i-k)_+$ on the grid and
+$\E(S_{\pi^*}-k)_+\le\sum_i\sum_vf_i(v)u^k_i(v)$. Then $S_{\pi^*}$ is the convex-order minimal
+element.
+\end{proposition}
+
+\begin{proof}
+Weak duality gives $\E(S_\pi-k)_+\ge\sum_i\sum_vf_iu_i^k\ge\E(S_{\pi^*}-k)_+$ for every coupling
+$\pi$. For larger $k$ both sides vanish on $\pi^*$. Conclude with \eqref{eq:stoploss}.
+\end{proof}
+
+Both certificates consist of finitely many rationals. We obtain them from a floating-point LP
+solver (HiGHS through SciPy). We then recompute the couplings and potentials exactly in rational
+arithmetic: Gauss--Jordan elimination on the support, and complementary slackness for the
+potentials. Finally we check every inequality exactly.
+
+\section{Unimodal marginals without a minimal sum}
+
+A pmf $f$ on $\{0,\dots,L\}$ is \emph{unimodal} if it is nondecreasing up to some mode $M$ and
+nonincreasing after it. It is \emph{strictly unimodal} if both monotonicities are strict.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[label=(\alph*)]
+\item Let $f_1,f_2,f_3$ be the pmfs on $\{0,\dots,5\}$ with weights
+  \[
+  \tfrac{1}{8}(3,1,1,1,1,1),\qquad\tfrac{1}{25}(1,1,20,1,1,1),\qquad
+  \tfrac{1}{13}(1,1,1,1,8,1).
+  \]
+  They are unimodal. No coupling of $f_1,f_2,f_3$ gives a convex-order minimal sum.
+\item The same holds for the strictly unimodal pmfs with weights
+  \[
+  \tfrac{1}{1315}(50,51,52,53,54,55,1000),\quad
+  \tfrac{1}{2820}(55,2500,55,54,53,52,51),\quad
+  \tfrac{1}{2823}(52,53,54,55,2500,55,54).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch for (a)]
+Here $m_7=\tfrac{1250}{2600}$ and $m_8=\tfrac{17}{2600}$, but
+$\min_\pi\big[\E(S_\pi-7)_++\E(S_\pi-8)_+\big]=\tfrac{1321}{2600}>m_7+m_8=\tfrac{1267}{2600}$. A minimal element
+would have to attain both minima at once, so by \eqref{eq:exist} none exists. The certificate of
+Proposition~\ref{prop:noex} uses $k\in\{7,8\}$ and $w=(\tfrac12,\tfrac12)$, and has exact
+margin $\tfrac{27}{2600}$. Part (b) has the same structure, with exact margin
+$\tfrac{1526237}{1395804120}$.
+\end{proof}
+
+Intuitively, $f_2$ and $f_3$ have sharp peaks at different interior points ($2$ and $4$) above
+flat tails, and $f_1$ is nonincreasing. Reducing $\E(S-7)_+$ and reducing $\E(S-8)_+$ call for
+different pairings of the tails of $f_2$ and $f_3$ with $f_1$, and the two requirements cannot
+both be met. The phenomenon is stable: it survives perturbations of the weights, which is how
+part (b) was obtained from an example of the same shape on $\{0,\dots,6\}$.
+
+\begin{remark}[Relation to the literature]
+The marginals in \citet[Example~3.1]{BJW2014} are uniform on $\{0,3,8\}$, $\{0,6,16\}$ and
+$\{0,7,13\}$. As laws on the integers they have gaps and are not unimodal. The counterexample of
+\citet[Example~B.1]{Mohammed2026} concerns a restricted class (jointly exclusive vectors
+$X_i=B_iY_i$ with independent severities), and one of its marginals has a gap. We are not aware
+of a published counterexample with unimodal marginals. Theorem~\ref{thm:main} does not contradict
+the expectation of \citet{BJW2014}, which concerns identical marginals with smooth densities
+(see Conjecture~\ref{conj:homog}).
+\end{remark}
+
+\section{Formal verification}
+
+The development has two files in the library \texttt{RiesgoVerificado}:
+\texttt{OrdenConvexoMinimo.lean} and \texttt{OrdenConvexoMinimoEjemplos.lean}. It builds on Lean~4
+and Mathlib \citep{Lean4,Mathlib2020}. The central definition quantifies over \emph{all} convex
+functions, not only stop-loss functions:
+
+\begin{lstlisting}
+def EsMinimoConvexo (f₁ f₂ f₃) (π) : Prop :=
+  EsAcople f₁ f₂ f₃ π ∧
+  ∀ π', EsAcople f₁ f₂ f₃ π' → ∀ φ : ℝ → ℝ, ConvexOn ℝ Set.univ φ →
+    esp π φ ≤ esp π' φ
+\end{lstlisting}
+
+Here \texttt{EsAcople} states nonnegativity and the three marginal constraints, and
+\texttt{esp}~$\pi$~$\varphi$ is $\sum_{a,b,c}\pi(a,b,c)\,\varphi(a+b+c)$. The main statements are:
+
+\begin{lstlisting}
+theorem Chico.no_existe_minimo : ¬ ∃ π, EsMinimoConvexo f1 f2 f3 π
+theorem Estricta.f_estrictamenteUnimodal :
+  EsEstrictamenteUnimodal f1 ∧ EsEstrictamenteUnimodal f2 ∧ EsEstrictamenteUnimodal f3
+theorem Estricta.no_existe_minimo : ¬ ∃ π, EsMinimoConvexo f1 f2 f3 π
+theorem Binomiales.existe_minimo :
+  EsMinimoConvexo f1 f2 f3 (fun a b c => (P a b c : ℝ) / 5000)
+\end{lstlisting}
+
+The files also prove that each $f_i$ is a pmf and that couplings exist, so the non-existence
+statements are not vacuous. The general theorems (Propositions~\ref{prop:noex}
+and~\ref{prop:ex}, the discrete Taylor formula and \eqref{eq:stoploss}) are proved for arbitrary
+real marginals. For the examples, all data are scaled to integers. Each finite hypothesis is
+then a closed integer computation that the kernel checks with \texttt{decide +kernel}. We avoid
+\texttt{native\_decide}, so the compiler is not trusted. \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for every theorem.
+\VER{enlace al repositorio público y commit, una vez publicado}
+
+\section{When does a minimum exist? A lower bound and experiments}
+
+Let $X_i$ take values in $\{a_i,\dots,b_i\}$. Write $A=\sum a_i$, $B=\sum b_i$ and
+$\mu=\sum\E X_i$.
+
+\begin{lemma}\label{lem:lower}
+For every $S$ in the admissible class and every integer $k$,
+\[
+  \E(S-k)_+\ \ge\ \max\Big\{(\mu-k)_+,\ \ \sum_i\E\big(X_i-a_i-(k-A)\big)_+\ [k\ge A],\ \
+  \mu-k+\sum_i\E\big(b_i-X_i-(B-k)\big)_+\ [k\le B]\Big\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The first term is Jensen's inequality. For the second, put $Y_i=X_i-a_i\ge0$ and $t=k-A\ge0$.
+Then $(\sum_iY_i-t)_+\ge\sum_i(Y_i-t)_+$: if no term on the right is positive this is clear, and
+otherwise $\sum_{i\in P}(Y_i-t)\le\sum_iY_i-t$ for the nonempty set $P$ of positive terms. Take
+expectations. For the third term, $\E(S-k)_+=\mu-k+\E(k-S)_+$, and the same argument applies to
+$Z_i=b_i-X_i\ge0$ with $t=B-k$.
+\end{proof}
+
+The second bound is attained when the upper tails are mutually exclusive: when one $X_i$ is large,
+all others sit at their minimum. The third bound is attained when the lower tails are mutually
+exclusive. The minimal sums found numerically usually combine both. They have exclusive upper
+and lower tails and a body on two consecutive integers $\{c,c+1\}$, which is the discrete analogue
+of the structure in \citet{BJW2014}. When such a law can be realised by a coupling,
+Lemma~\ref{lem:lower} together with \eqref{eq:stoploss} shows that it is the minimum.
+
+\paragraph{Experiments.} All candidates below were confirmed or refuted with exact rational
+certificates.
+\begin{itemize}
+\item Binomial triples $\mathrm{Bin}(m_i,p_i)$ with $m_i\le5$ and $p_i$ on a grid of step $0.1$:
+  16{,}050 triples, and a minimum exists in all of them.
+\item Random log-concave triples (1{,}000), and hard log-concave families on supports up to
+  $\{0,\dots,6\}$: no counterexample. The explicit two-tail law matches the minimum in 149 of
+  150 log-concave and 373 of 400 binomial instances.
+\item Random unimodal triples: none in 1{,}000. A targeted ``peak with flat tails'' family gave
+  9 certified counterexamples in 600. An exhaustive grid of ``peak'' triples (weight $1$
+  everywhere except one raised mode) gave none on $\{0,\dots,L\}$ for $L\le4$, and 126 on
+  $\{0,\dots,5\}$.
+\item Heterogeneous \emph{nonincreasing} pmfs (the discrete analogue of decreasing densities) on
+  $\{0,\dots,L\}$ with $3\le L\le6$: no counterexample in 1{,}600 triples.
+\item Identical unimodal marginals, $n=3$ with $L\le8$ and $n=4$ with $L\le5$: no candidate in
+  2{,}700 instances.
+\end{itemize}
+
+\begin{conjecture}[log-concave marginals]\label{conj:lc}
+If $f_1,\dots,f_n$ are log-concave pmfs on $\mathbb{Z}$, the admissible class has a convex-order
+minimal element. This would cover the binomial, Poisson and negative binomial claim-count laws.
+\end{conjecture}
+
+\begin{conjecture}[identical unimodal marginals]\label{conj:homog}
+If $f_1=\dots=f_n$ is unimodal on $\mathbb{Z}$, the admissible class has a convex-order minimal
+element.
+\end{conjecture}
+
+\begin{conjecture}[nonincreasing marginals]\label{conj:dec}
+If $f_1,\dots,f_n$ are nonincreasing pmfs on $\mathbb{N}$, possibly different, the admissible
+class has a convex-order minimal element.
+\end{conjecture}
+
+Conjecture~\ref{conj:dec} is the discrete version of the heterogeneous case that
+\citet[§7]{BJW2014} describe as open even for decreasing densities. In
+Theorem~\ref{thm:main}(a) the marginal $f_1$ is already nonincreasing, so two non-monotone
+unimodal marginals are enough to break existence.
+Conjecture~\ref{conj:homog} is a discrete counterpart of the expectation of \citet[§7]{BJW2014}.
+Theorem~\ref{thm:main} shows that heterogeneity cannot be dropped from it.
+
+\section*{Data and code availability}
+The Python scripts (exact certificates, searches, export to Lean) and the Lean files are in the
+author's repository. \VER{URL pública}
+
+\section*{Declaration on the use of AI}
+AI tools were used to facilitate this research: to explore and test conjectures numerically, to
+search the literature, and to carry the proofs into Lean~4. All mathematical claims about the
+examples are checked by the Lean kernel, and the author takes full responsibility for the content.
+
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+\end{document}

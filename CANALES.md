@@ -19,7 +19,7 @@ Regla general: **nada sale sin el OK de Amadeo.** Claude prepara borradores; Ama
 | Canal | Qué va | Estado |
 |---|---|---|
 | **Zulip de Lean**: https://leanprover.zulipchat.com | Consultas de diseño antes de los PRs a Mathlib; anuncio de resultados terminados | Sin usar. **Mostrarle cada mensaje a Amadeo antes de mandarlo.** |
-| **LinkedIn** (cuenta de Amadeo) | Un post por hito, con borradores en `linkedin/` | Post de la Etapa 1 publicado el 30/11/2026 (une los dos borradores). Próximo post: al cerrar un hito del Proyecto 02; no más de uno por hito. |
+| **LinkedIn** (cuenta de Amadeo) | Un post por hito, con borradores en `linkedin/` | Post de la Etapa 1 publicado el 30/11/2026 (une los dos borradores). Borrador del Proyecto 02 (unimodal sin mínimo convexo) en `linkedin/2026-12-02_orden-convexo-unimodal.md`, **para después de que Amadeo confirme los enunciados Lean**. |
 
 ## 3. Personas (privado: los textos van en `correspondencia/`, fuera de git)
 
@@ -58,3 +58,13 @@ Lista completa en `proyectos/relevamientos/2026-11-30_revistas-y-candidatos.md`.
 |---|---|---|
 | arXiv (math.PR, q-fin.RM, cs.LO) | Desde enero de 2026, los autores nuevos necesitan el aval de alguien que ya publique en la categoría. Tope de 2 envíos por mes. | Buscar avalador (Kjos-Hanssen, mantenedores de formal-mathfin, alguien de la facultad) |
 | Zenodo | Sin aval; da DOI | Alternativa si no se consigue aval. **Ojo:** algunas revistas no aceptan manuscritos ya depositados; verificarlo antes. |
+
+## Recorrida 02/12/2026: Proyecto 02 (orden convexo mínimo)
+Hito: contraejemplos unimodales certificados en Lean, certificados de existencia y borrador de nota (`proyectos/02-orden-convexo-minimo/nota/`). **Todo queda en pausa hasta que Amadeo confirme los enunciados (punto de control) y dé el OK para subir.**
+- **GitHub propio:** pendiente del OK para el push. Ojo: la nota 01 ya tiene el mail del autor.
+- **formal-mathfin:** el issue #554 (MF-OP-018, mínimo convexo) es el canal natural. Propuesta: un comentario que cuente el contraejemplo unimodal y el certificado en Lean, y ofrezca un PR. Borrador a escribir; lo manda Amadeo.
+- **actlib / Mathlib:** el lema `cx_de_stoploss` (stop-loss ⇒ orden convexo para sumas enteras) podría ir a Mathlib, pero hace falta una versión general y preguntar antes en Zulip. Pendiente.
+- **Zulip:** después de formal-mathfin.
+- **Revistas:** la nota tiene 5 páginas. Candidatas: *Dependence Modeling*, *Insurance: Mathematics and Economics* (versión larga, con la teoría C1–C3) o EAJ *Letters* (ya hay un manuscrito en curso ahí: no mandar dos juntos). Decide Amadeo.
+- **Preprints:** arXiv (math.PR / q-fin.RM) cuando haya avalador.
+- **Cátedra / congresos:** sin cambios.

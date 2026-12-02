@@ -126,6 +126,22 @@ Dadas marginales $F_1,\dots,F_n$ en $\mathbb N_0$, sea $D_n = \{X_1+\dots+X_n : 
 - **Lean.** `EsMinimoConvexo f1 f2 f3 (fun a b c => P a b c / 5000)`.
 
 ### Pendientes
-- [ ] Mohammed (2026), Apéndice B: ¿sus marginales son unimodales?
+- [x] Mohammed (2026), Apéndice B (PDF leído el 02/12/2026). El Ejemplo B.1(1) **no** compite con el nuestro:
+  - el mínimo se busca dentro de la clase *jointly exclusive* Xᵢ = BᵢYᵢ con severidades independientes, no en toda la clase de Fréchet;
+  - las marginales son ½δ₀+½δ₁ (dos veces) y ½δ₀+¼δ₁+¼δ₃, que tiene un hueco en 2 y por eso **no es unimodal** en ℤ.
+  - El veredicto de novedad se mantiene.
 - [ ] Teoría para C1 (log-cóncavas) y C2 (homogéneas unimodales): condiciones para que G_c sea alcanzable.
 - [ ] Nota en LaTeX (inglés) con los dos lados certificados.
+
+### Fase 4 (02/12/2026): contraejemplo más chico y nota
+- `exp06` terminó:
+  - con picos en grilla (peso 1 y una moda alta) y L ≤ 4: 0 contraejemplos;
+  - con **L = 5: 126 certificados**. El más simple: (3,1,1,1,1,1)/8, (1,1,20,1,1,1)/25 y (1,1,1,1,8,1)/13. Pesos ½ en k = 7 y k = 8; margen **27/2600**. Ahí m₇ = 1250/2600 y m₈ = 17/2600, pero el mínimo conjunto es 1321/2600 > 1267/2600.
+  - pmf **decrecientes heterogéneas** con L = 3..6: 0 en 1.600. Lleva a la **conjetura C3**, la versión discreta del caso que BJW §7 declaran abierto.
+- Lean: ejemplo `Chico` (`no_existe_minimo` y `f_unimodal`). Build completo OK y axiomas estándar.
+- Nota: `nota/orden_convexo_unimodal.tex`, 5 páginas, en inglés, con autoría, ORCID y declaración de uso de IA. Marcas \VER pendientes: el título de Cossette et al. 2025 y la URL del repositorio.
+- LinkedIn: borrador `linkedin/2026-12-02_orden-convexo-unimodal.md`. CANALES: agregada la recorrida del 02/12.
+
+### Enunciado agregado para el punto de control
+- **LaTeX.** Para las pmf en {0..5} con pesos (3,1,1,1,1,1)/8, (1,1,20,1,1,1)/25 y (1,1,1,1,8,1)/13 (unimodales) no existe una suma mínima en orden convexo.
+- **Lean.** `Chico.no_existe_minimo : ¬ ∃ π, EsMinimoConvexo f1 f2 f3 π`.

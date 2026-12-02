@@ -216,6 +216,98 @@ theorem f_estrictamenteUnimodal :
 
 end Estricta
 
+/-! ### Chico
+
+El contraejemplo unimodal más chico hallado (soporte `{0, …, 5}`; con `{0, …, 4}` no hubo):
+pesos `(3,1,1,1,1,1)/8`, `(1,1,20,1,1,1)/25` y `(1,1,1,1,8,1)/13`.
+
+Certificado: pesos en `k = 7` y `k = 8`; margen exacto `27/2600`. -/
+namespace Chico
+
+/-- Pesos enteros de las marginales: `fᵢ(v) = Fᵢ(v) / 2600`. -/
+def F1 : Fin 6 → ℤ := ![975, 325, 325, 325, 325, 325]
+def F2 : Fin 6 → ℤ := ![104, 104, 2080, 104, 104, 104]
+def F3 : Fin 6 → ℤ := ![200, 200, 200, 200, 1600, 200]
+
+/-- Las tres marginales, como funciones reales. -/
+noncomputable def f1 : Fin 6 → ℝ := fun v => (F1 v : ℝ) / 2600
+noncomputable def f2 : Fin 6 → ℝ := fun v => (F2 v : ℝ) / 2600
+noncomputable def f3 : Fin 6 → ℝ := fun v => (F3 v : ℝ) / 2600
+
+/-- Acoplamiento que alcanza el mínimo de `E(S - 7)₊` (escalado por 2600). -/
+def P1 : Fin 6 → Fin 6 → Fin 6 → ℤ :=
+  ![![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 463, 200], ![0, 0, 0, 0, 104, 0], ![0, 0, 0, 0, 104, 0], ![0, 0, 104, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 325, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 325, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 104, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 96, 54, 71, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 104, 0], ![0, 200, 0, 21, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![200, 0, 0, 125, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0]]]
+
+/-- Acoplamiento que alcanza el mínimo de `E(S - 8)₊` (escalado por 2600). -/
+def P2 : Fin 6 → Fin 6 → Fin 6 → ℤ :=
+  ![![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 538, 200], ![0, 0, 0, 0, 100, 0], ![0, 0, 0, 0, 104, 0], ![0, 0, 0, 33, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 325, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 325, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 87, 0], ![0, 0, 0, 167, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![71, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 104, 0], ![0, 0, 0, 0, 17, 0], ![0, 0, 200, 0, 0, 0], ![0, 4, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0]],
+    ![![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![129, 196, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 0, 0]]]
+
+def U1 : Fin 6 → ℤ := ![3, 3, 4, 6, 7, 8]
+def U2 : Fin 6 → ℤ := ![-6, -5, -3, -3, -2, 0]
+def U3 : Fin 6 → ℤ := ![-5, -4, -3, -2, 0, 0]
+
+theorem f_eq : f1 = (fun v => (F1 v : ℝ) / ((2600 : ℤ) : ℝ)) ∧
+    f2 = (fun v => (F2 v : ℝ) / ((2600 : ℤ) : ℝ)) ∧ f3 = (fun v => (F3 v : ℝ) / ((2600 : ℤ) : ℝ)) := by
+  refine ⟨?_, ?_, ?_⟩ <;> funext v <;> simp [f1, f2, f3]
+
+/-- Las marginales son leyes de probabilidad. -/
+theorem f_pmf : (∀ v, 0 ≤ f1 v ∧ 0 ≤ f2 v ∧ 0 ≤ f3 v) ∧
+    ∑ v, f1 v = 1 ∧ ∑ v, f2 v = 1 ∧ ∑ v, f3 v = 1 := by
+  have h0 : ∀ v, 0 ≤ F1 v ∧ 0 ≤ F2 v ∧ 0 ≤ F3 v := by decide +kernel
+  have s1 : ∑ v, F1 v = 2600 := by decide +kernel
+  have s2 : ∑ v, F2 v = 2600 := by decide +kernel
+  have s3 : ∑ v, F3 v = 2600 := by decide +kernel
+  refine ⟨fun v => ⟨div_nonneg (by exact_mod_cast (h0 v).1) (by norm_num),
+    div_nonneg (by exact_mod_cast (h0 v).2.1) (by norm_num),
+    div_nonneg (by exact_mod_cast (h0 v).2.2) (by norm_num)⟩, ?_, ?_, ?_⟩
+  · simp only [f1, ← Finset.sum_div]
+    rw [div_eq_one_iff_eq (by norm_num)]
+    exact_mod_cast s1
+  · simp only [f2, ← Finset.sum_div]
+    rw [div_eq_one_iff_eq (by norm_num)]
+    exact_mod_cast s2
+  · simp only [f3, ← Finset.sum_div]
+    rw [div_eq_one_iff_eq (by norm_num)]
+    exact_mod_cast s3
+
+/-- Las tres marginales son unimodales (modas en 0, 2 y 4). -/
+theorem f_unimodal : EsUnimodal f1 ∧ EsUnimodal f2 ∧ EsUnimodal f3 := by
+  obtain ⟨e1, e2, e3⟩ := f_eq
+  rw [e1, e2, e3]
+  refine ⟨unimodal_de_enteros F1 2600 (by norm_num) 0 (by decide +kernel),
+    unimodal_de_enteros F2 2600 (by norm_num) 2 (by decide +kernel),
+    unimodal_de_enteros F3 2600 (by norm_num) 4 (by decide +kernel)⟩
+
+/-- Hay acoplamientos (el enunciado principal no es vacío). -/
+theorem existe_acople : ∃ π, EsAcople f1 f2 f3 π := by
+  obtain ⟨e1, e2, e3⟩ := f_eq
+  rw [e1, e2, e3]
+  exact ⟨_, esAcople_de_enteros F1 F2 F3 2600 P1 2600 (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩
+
+/-- **No existe la suma mínima en orden convexo** para estas marginales unimodales. -/
+theorem no_existe_minimo : ¬ ∃ π, EsMinimoConvexo f1 f2 f3 π := by
+  obtain ⟨e1, e2, e3⟩ := f_eq
+  rw [e1, e2, e3]
+  exact no_existe_minimo_de_enteros F1 F2 F3 2600 P1 P2 2600 U1 U2 U3 2 7 8 1 1 2
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)
+
+end Chico
+
+
 /-! ## Contraste: un caso donde el mínimo SÍ existe -/
 
 /-! ### Binomiales
@@ -310,6 +402,8 @@ end Binomiales
 #print axioms Estricta.no_existe_minimo
 #print axioms Estricta.f_unimodal
 #print axioms Estricta.f_estrictamenteUnimodal
+#print axioms Chico.no_existe_minimo
+#print axioms Chico.f_unimodal
 #print axioms Binomiales.existe_minimo
 #print axioms cx_de_stoploss
 #print axioms es_minimo_de_certificados
