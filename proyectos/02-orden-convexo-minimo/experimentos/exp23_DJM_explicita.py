@@ -12,15 +12,16 @@ def cond(ms, c):
     ii = sum(sum(v * min(j, c) for j, v in enumerate(m)) for m in ms) >= c - 1e-12
     iv = sum(sum(v * min(len(m) - 1 - j, B - c - 1) for j, v in enumerate(m)) for m in ms) >= B - c - 1 - 1e-12
     return i_ and ii and iii and iv
-rng = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
-for nombre, gen in [("decrecientes", lambda: (lambda w: [x / sum(w) for x in w])(sorted((rng.randint(1, 30) for _ in range(rng.randint(1, 4) + 1)), reverse=True))),
-                    ("uniformes", lambda: (lambda m: [1 / (m + 1)] * (m + 1))(rng.randint(0, 5)))]:
-    tab = {}; malos = []
-    for it in range(300):
-        n = rng.choice([2, 3, 4]); ms = [gen() for _ in range(n)]
-        mu = sum(j * v for m in ms for j, v in enumerate(m))
-        for c in {int(mu), int(mu) - 1, int(mu) + 1}:
-            if c < 0: continue
-            k = (E.alcanzable(ms, c), cond(ms, c)); tab[k] = tab.get(k, 0) + 1
-            if k[0] != k[1] and len(malos) < 4: malos.append(([len(m) - 1 for m in ms], c, round(mu, 3), k))
-    print(nombre, tab, malos)
+if __name__ == "__main__":
+    rng = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
+    for nombre, gen in [("decrecientes", lambda: (lambda w: [x / sum(w) for x in w])(sorted((rng.randint(1, 30) for _ in range(rng.randint(1, 4) + 1)), reverse=True))),
+                        ("uniformes", lambda: (lambda m: [1 / (m + 1)] * (m + 1))(rng.randint(0, 5)))]:
+        tab = {}; malos = []
+        for it in range(300):
+            n = rng.choice([2, 3, 4]); ms = [gen() for _ in range(n)]
+            mu = sum(j * v for m in ms for j, v in enumerate(m))
+            for c in {int(mu), int(mu) - 1, int(mu) + 1}:
+                if c < 0: continue
+                k = (E.alcanzable(ms, c), cond(ms, c)); tab[k] = tab.get(k, 0) + 1
+                if k[0] != k[1] and len(malos) < 4: malos.append(([len(m) - 1 for m in ms], c, round(mu, 3), k))
+        print(nombre, tab, malos)
