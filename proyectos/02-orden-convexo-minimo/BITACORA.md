@@ -190,3 +190,14 @@ Dadas marginales $F_1,\dots,F_n$ en $\mathbb N_0$, sea $D_n = \{X_1+\dots+X_n : 
 - Resultado (leyes decrecientes al azar, μ > 2): n = 3, sólo 52/300 casos admiten algún orden; n = 4, 176/200. **Los F en arcos no alcanzan**: el acoplamiento mínimo necesita F que no sean arcos consecutivos (en el LP de exp16 aparecen patrones con B = b y B = b+1 mezclados de forma no cíclica).
 - Conclusión: descartada la construcción de arcos (confirma lo visto en exp11/exp13). Queda la vía de las desigualdades de conteo (conjetura H) o una construcción de F por "plegado doble" como en el caso c = 1.
 - Archivo: `experimentos/exp18_arcos_flujo.py`.
+
+### 2026-12-02 — Marginales de la clase de Panjer (exp19, exp20)
+
+Pregunta: con conteos heterogéneos Poisson(λ), Bin(m,q) y BN(r,p) (incluida r < 1, que no es log-cóncava), ¿existe la suma mínima en orden convexo? Nadie lo trató según el relevamiento.
+- Truncado adaptativo (cola < 1e-5, renormalizada; la ley truncada sigue log-cóncava, o decreciente si BN r<1). Con colas de 1e-12 el LP se enferma y da gaps espurios de ~1e-7: por eso el truncado.
+- **exp19, n = 3:** 200 casos al azar, **gap t* = 0 en todos** (el mínimo existe).
+- **exp20, n = 3:** el mínimo coincide con alguna ley explícita G del Lema (colas excluyentes + cuerpo en dos enteros, una o dos colas) en 78 de 120 casos; **en 42 no**. Igual que en C3: el mínimo existe pero no siempre tiene la forma "colas + dos puntos".
+- Consecuencia: un teorema para Panjer no puede ser "el mínimo es G"; hace falta describir la estructura del mínimo en los casos restantes (próximo paso: mirar el acoplamiento óptimo en esos 42 casos).
+- **exp19, n = 4:** 120 casos al azar, gap = 0 en todos. El mínimo existe también con cuatro riesgos.
+- **exp21:** en los casos donde el mínimo no es G, los umbrales k con m_k > ψ(k) (cota del Lema) forman un bloque de enteros consecutivos alrededor de ⌊μ⌋, de largo variable (1 a 5 en 150 casos). **No hay una forma fija "colas + tres puntos"**: el cuerpo del mínimo puede ocupar varios valores. (Ojo: con Poisson/BN la cola inferior del Lema depende del truncado; conviene usar sólo la cota superior y (μ−k)₊.)
+- Conclusión provisoria: para la clase de Panjer la evidencia de existencia es fuerte (n = 3 y 4, 320 casos, incluida BN r < 1), pero el mínimo no tiene una fórmula cerrada simple. Lo demostrable a corto plazo es la existencia, no la forma; eso es un caso de C1/C3, todavía abierto en general.
