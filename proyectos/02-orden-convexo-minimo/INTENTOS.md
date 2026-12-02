@@ -24,3 +24,6 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
      m ≤ Σ_{i∈P} E min(X_i, k_i) + Σ_{j∈Q} E (X_j − k_j)_+ ≤ M,
      con m, M el mínimo y máximo de esa misma suma evaluada en los patrones x con Σx ∈ {c, c+1}. El "sólo si" es inmediato (cada desigualdad es necesaria). Contiene a (i)–(iv) (P o Q vacíos con k iguales) y al contraejemplo del intento 7.
    - Plan de prueba en dos partes: (H) las desigualdades de conteo describen el poliedro para cualquier marginal; (R) con τ_{i,t} = P(X_i ≥ t) convexa y decreciente en t, las de prefijo/sufijo implican todas las demás.
+9. **(02/12) Conjetura H con marginales arbitrarias** (exp30): para soportes {0..L_i} con L_i ≤ 3, n = 2, 3: factibilidad ⇔ todas las desigualdades de conteo (subconjuntos arbitrarios de niveles) en **300/300** casos. H es la pieza general: daría un criterio exacto para cualquier marginal, y serviría también para C1.
+   - Con n = 2, H se reduce al criterio de banda c − X_2 ≤_st X_1 ≤_st c + 1 − X_2 (desigualdades con un nivel por riesgo), que ya está demostrado. **H vale para n = 2.**
+   - Observación para (R) con n = 2: con τ_i convexas, h(t) = τ_1(t) + τ_2(c+2−t) es convexa, así que "h ≤ 1" se chequea en los extremos; pero "g(t) = τ_1(t) + τ_2(c+1−t) ≥ 1" es una cota inferior de una convexa y NO se reduce a extremos ni a promedios de ventanas. Ahí está la dificultad.
