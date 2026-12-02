@@ -57,17 +57,17 @@ La existencia de los $\rho$ es un problema de flujo bipartito:
 - demandas en $[P(b)(K_b-1)_+,\,P(b)K_b]$ en los estados $b$;
 - capacidad $P(b)$ en el arco $i\to b$ si $i\notin b$.
 
-Se agregan una fuente $s$ y un sumidero $t$:
-- $s\to i$ con cotas $[p_i,p_i]$;
+Se agregan una fuente $\sigma$ y un sumidero $\tau$:
+- $\sigma\to i$ con cotas $[p_i,p_i]$;
 - $i\to b$ con cotas $[0,P(b)]$ si $i\notin b$;
-- $b\to t$ con cotas $[P(b)(K_b-1)_+,\,P(b)K_b]$;
-- $t\to s$ con cotas $[0,\infty)$.
+- $b\to \tau$ con cotas $[P(b)(K_b-1)_+,\,P(b)K_b]$;
+- $\tau\to \sigma$ con cotas $[0,\infty)$.
 
 Por el teorema de Hoffman, hay circulación factible si y sólo si para todo conjunto de nodos $X$ la cota inferior de lo que entra a $X$ no supera la cota superior de lo que sale. Sean $J$ los elementos y $B$ los estados que están en $X$. Hay cuatro casos:
-1. Si $t\in X$ y $s\notin X$, sale el arco $t\to s$, de capacidad $\infty$: la condición es trivial.
-2. Si $s\in X$ y $t\notin X$, todo lo que entra tiene cota inferior 0: la condición es trivial.
-3. Si $s,t\notin X$, la condición es $p(J)\le u(B)+\mathrm{cap}(J,B^c)$. Minimizando en $B$, estado por estado, sale (U).
-4. Si $s,t\in X$, la condición es $l(B^c)\le p(J^c)+\mathrm{cap}(J,B^c)$. Con el cambio $J\leftrightarrow J^c$ y maximizando en $B^c$ sale (L).
+1. Si $\tau\in X$ y $\sigma\notin X$, sale el arco $\tau\to \sigma$, de capacidad $\infty$: la condición es trivial.
+2. Si $\sigma\in X$ y $\tau\notin X$, todo lo que entra tiene cota inferior 0: la condición es trivial.
+3. Si $\sigma,\tau\notin X$, la condición es $p(J)\le u(B)+\mathrm{cap}(J,B^c)$. Minimizando en $B$, estado por estado, sale (U).
+4. Si $\sigma,\tau\in X$, la condición es $l(B^c)\le p(J^c)+\mathrm{cap}(J,B^c)$. Con el cambio $J\leftrightarrow J^c$ y maximizando en $B^c$ sale (L).
 
 Por lo tanto es factible si y sólo si para todo $J\subseteq\{1..n\}$:
 $$\textbf{(U)}\quad P_J\le E\min\big(|J\setminus\beta|,\,K_\beta\big),\qquad \textbf{(L)}\quad P_J\ge E\big(K_\beta-1-|J^c\setminus\beta|\big)_+ ,$$
