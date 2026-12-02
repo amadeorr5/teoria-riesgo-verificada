@@ -188,6 +188,30 @@ Como las $e_k$ son Schur-cóncavas, el Teorema 6 es una **consecuencia demostrad
   2. Las constantes explícitas del $O(\varepsilon^4)$.
   3. El chequeo finito hasta el $N$ en que esas constantes alcanzan.
 
+### 5.2 El núcleo $(4,1,1,1)\le_{st}(2,2,2,1)$ y lo que falta para cerrar la cola
+
+**Lema 8 (convolución) [D, estándar].** Si $U\le_{st}V$ y $Z$ es independiente de los dos, entonces $U+Z\le_{st}V+Z$ (Shaked–Shanthikumar, *Stochastic Orders*, Thm. 1.A.3(b); por acoplamiento). Por eso, si vale el núcleo $4X_1+X_2+X_3+X_4\le_{st}2Y_1+2Y_2+2Y_3+Y_4$, sumando un $X$ independiente y dividiendo por 8 sale $A\le_{st}B$, y con eso la refutación de la Conjetura 5.
+
+**Estado del núcleo.**
+- [N] Dominancia exacta en todos los umbrales enteros $u\le2^{16}$ (`exp13`).
+- [D] $\Delta e_2=3$ y $\Delta e_3=e_3(2,2,2,1)-e_3(4,1,1,1)=20-13=7$, ambos $>0$. Por la Proposición 7, la cola es positiva en toda fase sin bandera para $N$ grande.
+
+**Mezclas de bandera.** En el Lema 5, los términos con $q_k$ agrupan, a orden dominante, como $(2\varepsilon)^kq_k(v-c)\,G_k(u_0)$, con $G_k(t)=\sum_{|T|=k}w^T f_{M\setminus T}(t)\big|_B-\big|_A$ y $f_M(t)=P(S_M\ge t)$. Para el núcleo:
+$$G_1=6f_{221}+f_{222}-4f_{111}-3f_{411},\qquad G_2=12f_{21}+6f_{22}-12f_{11}-3f_{41},\qquad G_3=12f_2-4f_1-f_4 .$$
+- [D] $G_3\ge0$, por forma cerrada: vale 7, 9, 4 y 2 en $t\le2$, $(2,4]$, $(4,8]$ y $(8,16]$, y $32/2^{\lceil\log_2t\rceil}$ para $t>16$.
+- [N] $G_1\ge0$, con $t\,G_1(t)\ge6{,}18$ para $64\le t\le2^{16}$. $G_2>0$ en todo $t\le2^{16}$, con mínimo $6{,}4\cdot10^{-4}$ en $t=49153$, es decir, $t\,G_2\approx31{,}5$.
+- Los primeros órdenes de $G_1$ y $G_2$ son $2\Delta e_2=6$ y $21$, positivos.
+
+**Lo que falta (no hecho) [C].** Hay que demostrar $G_1\ge c_1/t$ y $G_2\ge c_2/t$ para todo $t$, con la misma técnica de niveles un nivel más abajo:
+- $G_1$ es de 3 términos; sus banderas llevan a mezclas de 2 términos, y de ahí a 1 término, en forma cerrada.
+- $G_2$ es de 2 términos.
+
+Hay que hacer explícitas las constantes de los restos $O(\varepsilon^{k+1})$ en cada nivel, y elegir el corte $m$ según la zona:
+- cerca de $x=2^N+r$ con $r\ll2^N$, un corte alto, donde la bandera de orden 1 da $\approx2\varepsilon p\,G_1(r)>0$;
+- en las fases sin bandera, un corte con $L$ fijo.
+
+Después se chequea en forma exacta hasta el $N$ que pidan las constantes. Es mecánico, pero largo, y no lo terminé. Por ahora, **la refutación de la Conjetura 5 sigue siendo numérica** (exacta hasta $2^{17}$, con la cola demostrada sólo en las fases sin bandera).
+
 **Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización, y tampoco en 420 pares más ($k\le5$, largo $\le7$, umbrales $\le2^9$; `exp08_conj6_salida.txt`). En ese rango hay 50 pares con dominancia sin refinamiento. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan. El Teorema 6 (§5.1) prueba la parte de segundo y tercer orden de esta conjetura.
 
 ## 6. Qué sigue

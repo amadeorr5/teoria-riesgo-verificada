@@ -72,3 +72,12 @@
   
   No lo terminé en esta sesión.
 - **Observación.** (4,1,1,1) ≤_st (2,2,2,1) también parece valer (hasta 2^{10}). Es un núcleo más chico, de 4 términos, que conviene atacar primero.
+
+## Intento 11 (2026-12-02): Teorema 6 por computadora, y el núcleo (4,1,1,1) ≤ (2,2,2,1)
+- **Teorema 6 re-derivado por computadora (`exp12`) [N].** En 8 pares diádicos al azar, con los umbrales de la prueba y m = 6, 8, 10, D/ε² exacto converge a 4Δe₂·g(v+1), con g calculada por enumeración y no por la fórmula cerrada. Coincide en 3–4 cifras. Cuando Δe₂ < 0 el D exacto es negativo, así que esos casos son testigos exactos de no dominancia.
+- **Núcleo (`exp13`).**
+  - Dominancia exacta en todo u ≤ 2^16 [N].
+  - G₃ ≥ 0 en forma cerrada [D].
+  - G₁ ≥ 0 con t·G₁ ≥ 6,18, y G₂ > 0, en t ≤ 2^16 [N].
+  - El Lema 8 (convolución, estándar) lleva el núcleo al par A/B.
+- **Qué falta.** La recursión de banderas con constantes explícitas para G₁, G₂ y el núcleo, y el chequeo final. Está escrito como plan en TEOREMA §5.2. No está hecho: la refutación de la Conjetura 5 sigue siendo numérica.

@@ -1,0 +1,4 @@
+nucleo: umbrales u <= 65536 donde falla la dominancia: 0
+G1 min = 0.0 en u = 1 ; min u^1*G (u>=64) = (6.185805342960521, 33313)
+G2 min = 0.000640869140625 en u = 49153 ; min u^2*G (u>=64) = (2123.2734375, 73)
+G3 min = 0.00048828125 en u = 32769 ; min u^1*G (u>=64) = (16.00048828125, 32769)
