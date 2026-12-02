@@ -7,8 +7,8 @@ Una carpeta por proyecto, numerada en orden de inicio. Para arrancar uno nuevo, 
 | 01 | `01-sundt-jewell` | Las únicas distribuciones de la clase (a, b, 0) son la Poisson, la binomial y la binomial negativa | Completo (sin `sorry`); nota enviada al EAJ (EUAJ-D-26-00211) |
 | 02 | `02-orden-convexo-minimo` | ¿Existe un mínimo en orden convexo para sumas de conteos de Panjer con dependencia libre? (problema abierto, Wang 2015 OP11) | Fases 1–4 (02/12): contraejemplos unimodales (el más chico en {0..5}) y existencia binomial, en Lean; nota de 5 p. en borrador; conjeturas C1–C3; falta el punto de control de Amadeo |
 | 03 | `03-determinantes-ruina-discreta` | Conjetura de Grigutis–Jankauskas sobre los determinantes D_n (modelo de riesgo discreto, prima 2); radar R14 | Completo (sin `sorry`) el 02/12: D_N = (−1)^N/Πβ_j, prueba en papel y en Lean |
-| 04 | `04-credibilidad-panjer` | Orden de credibilidad del modelo colectivo con frecuencia (a,b,0) / (a,b,1) y efecto aleatorio común (radar R9; Park–Kim–Bae–Ahn 2026, §7) | Chequeo de novedad (02/12) |
-| 05 | `05-pesos-san-petersburgo` | Pesos θ para los que X ≤_st Σθ_i X_i con loterías de San Petersburgo i.i.d. (radar R2; Vincent, arXiv:2507.16265, Obs. 6.2) | Chequeo de novedad (02/12) |
+| 04 | `04-credibilidad-panjer` | Orden de credibilidad del modelo colectivo con frecuencia (a,b,0) / (a,b,1) y efecto aleatorio común (radar R9; Park–Kim–Bae–Ahn 2026, §7) | Demostrado en papel (02/12): caracterización exacta; BN falla siempre; contraejemplo y piezas algebraicas en Lean; en revisión |
+| 05 | `05-pesos-san-petersburgo` | Pesos θ para los que X ≤_st Σθ_i X_i con loterías de San Petersburgo i.i.d. (radar R2; Vincent, arXiv:2507.16265, Obs. 6.2) | Demostrado en papel (02/12): Θ_n = pesos diádicos; X̄_k ≤_st X̄_ℓ ⇔ ℓ/k potencia de 2; casos en Lean; falta revisión |
 | 02 | `02-recursion-panjer` (a crear) | Recursión de Panjer para la distribución del agregado | Planeado |
 | 03 | `03-stop-loss-ruina` (a crear) | Prima stop-loss y probabilidad de ruina a partir de Panjer | Planeado |
 
