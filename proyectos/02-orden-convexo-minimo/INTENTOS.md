@@ -118,3 +118,9 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
 42. **(02/12) Vía perturbación para el caso S_min = 2** (exp64). **Descartada.**
     - **Idea.** Si una perturbación decreciente f_ε → f hiciera infactible S ≥ 2, entonces π*_ε tendría un punto con S = 1. El Lema 6 daría S ≤ 3, y en el límite (compacidad, más la continuidad de m_2) saldría K3 sin la Afirmación Z.
     - **Resultado.** S ≥ 2 suele ser factible con holgura: sólo en 34 de 898 casos se rompe al mezclar con δ_0, sea en una coordenada o en todas. En los demás, f está en el interior de la región factible, así que ninguna perturbación chica sirve.
+43. **(02/12) Qué ciclos matan las soluciones de la relajación por pares** (exp63, búsqueda exhaustiva de reordenamientos de 3 y 4 puntos). En los cuatro casos, Σ S² baja y E f_2 no cambia.
+    - **C5 y C6:** alcanza con ciclos de 3 puntos, en los dos casos de suma 2+3+4 a 3+3+3. Ejemplos:
+      - C5: {e_m+e_l+e_i, 2e_m, 2e_m+2e_l} → {e_m+2e_l, 2e_m+e_l, 2e_m+e_i};
+      - C6: {e_i+2e_j, e_m+3e_l, 2e_m} → {3e_l, 2e_m+e_i, e_m+2e_j}.
+    - **C1 y C3:** hacen falta ciclos de 4 puntos, con sumas {2,3,4,4} → {3,3,3,4}. Por ejemplo, en C3: {2e_l+e_j, e_m+2e_j, e_m+e_l, 3e_m+e_l} → {3e_m, e_l+2e_j, e_m+2e_l, e_m+e_l+e_j}.
+    - Una prueba a mano de Z tiene que incorporar ciclos de 3 y 4 puntos. Es un análisis finito pero largo; queda pendiente.
