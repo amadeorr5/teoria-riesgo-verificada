@@ -1,7 +1,7 @@
 # Lema: acoplamientos Σ-contramonótonos óptimos y la cota S ≥ 1
 
 **Autor:** Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas, hacer experimentos numéricos y redactar.
-**Fecha:** 2026-12-02. **Estado:** demostrado en papel; es corto y no depende de cálculos. Sin Lean.
+**Fecha:** 2026-12-02. **Estado:** Lemas 1–4 y 6 demostrados en papel. El Lema 5 está demostrado por enumeración exhaustiva finita (exp55). La Afirmación Z es conjetura. Sin Lean.
 **Para qué sirve:** reduce la conjetura K3 (C3 con $L\le3$ y $\mu<3$) a probar que $S\le3$ en un acoplamiento óptimo bien elegido. Ver INTENTOS 30–35.
 
 ## Notación
@@ -55,3 +55,47 @@ Sean marginales no crecientes en $\{0,..,3\}$, con $T>1$ y $\mu<3$. Si el soport
 - para $k\le0$ todos los acoplamientos dan lo mismo.
 
 Entonces $\pi^*$ es la suma mínima en orden convexo (`cx_de_stoploss`). **Falta probar $S\le3$ en el soporte de $\pi^*$.**
+
+## Lema 5 (catálogo de pares; demostrado, enumeración exhaustiva en exp55)
+Sean $x,y$ con valores en $\{0,..,3\}$, $S(x)\le2<4\le S(y)$, que cumplen la condición Σ-CM. Entonces toda coordenada con $\delta_j=y_j-x_j>0$ tiene $\delta_j\ge S(y)-S(x)$. Módulo permutación hay **9 clases**, escritas como pares $(x_j,y_j)$ sobre las coordenadas no nulas:
+- $S(x)=1$: $y=x+3e_i$, es decir $\{(1,1),(0,3)\}$;
+- $S(x)=2$, $S(y)=4$: $\{(1,1),(1,0),(0,3)\}$, $\{(1,1),(1,1),(0,2)\}$, $\{(1,3),(1,1)\}$, $\{(2,0),(0,2),(0,2)\}$, $\{(2,1),(0,3)\}$, $\{(2,2),(0,2)\}$;
+- $S(x)=2$, $S(y)=5$: $\{(1,1),(1,1),(0,3)\}$, $\{(2,2),(0,3)\}$.
+
+Además $S(x)=0$ es imposible: forzaría $y$ con una sola coordenada no nula, de valor $\ge4$.
+
+Las clases se pueden derivar a mano. Las coordenadas con $\delta_j\le0$ están en el soporte de $x$, y las que tienen $\delta_j>0$ tienen $y_j\ge2$. Por eso a lo sumo hay 4 coordenadas vivas, y la enumeración con $n\le5$ es exhaustiva.
+
+## Lema 6 (caso $S_{\min}\le1$; DEMOSTRADO)
+Sean pmf no crecientes en $\{0,..,3\}$ y $\pi^*$ un minimizante lexicográfico ($E f_2$, y luego $E S^2$). Si $\pi^*$ tiene un punto $x$ con $S(x)\le1$, entonces $S\le3$ en todo el soporte de $\pi^*$.
+
+*Prueba.* Supongamos que existe $y$ con $S(y)\ge4$.
+- $S(x)=0$ es imposible (Lema 5), así que $S(x)=1$, $x=e_m$, y por el Lema 5 todo punto con $S\ge4$ es de la forma $e_m+3e_i$.
+- **Intercambio neutro.** Si $\pi$ es lexicográficamente óptimo y un intercambio de bloque **permuta** las dos sumas, el $\pi'$ resultante también es óptimo: tiene las mismas $E f_2$ y $E S^2$. Conserva los demás puntos del soporte, y por el Lema 2 es Σ-CM.
+
+(a) **$\{X_m=0\}\subseteq\{3e_j:\ j\ne m\}$.** Sea $w$ en el soporte con $w_m=0$ y $s=S(w)$. Se intercambia la coordenada $m$ entre $y=3e_i+e_m$ y $w$: las sumas $\{4,s\}$ pasan a $\{3,s+1\}$.
+- Si $s=1$, $E f_2$ baja ($2\to1$).
+- Si $s=2$, $E f_2$ queda igual y $\sum S^2$ baja ($20\to18$).
+- Si $s=3$, el intercambio es neutro. Aparece entonces el punto $w+e_m$, con suma 4, junto a $x=e_m$; por el Lema 5, $w+e_m=e_m+3e_j$, o sea $w=3e_j$.
+- Si $s\ge4$, el Lema 5 frente a $x$ exige $w_m=1$, absurdo.
+
+(b) Sea $j\ne m$ con $\pi(3e_j)>0$. Entonces:
+- **$\{X_j=1\}=\{e_j+e_m\}$.** Si $z_j=1$ y $S(z)\ge3$, el intercambio de la coordenada $j$ entre $x$ y $z$ tiene $d=1$ y está prohibido (Lema 4). Así que $S(z)\le2$. Además $z\ne3e_k$, de modo que $z_m\ge1$ por (a), y entonces $z=e_j+e_m$.
+- **$\{X_j=2\}=\{2e_j+e_m\}$.** Si $z_j=2$, por (a) $z_m\ge1$, así que $S(z)\ge3$. La Σ-CM frente a $x$ con $I=\{j\}$ exige $2\ge S(z)-1$, luego $S(z)=3$ y $z=2e_j+e_m$.
+
+(c) **Conteo.** Sea $a=\sum_{j\ne m}\pi(3e_j)\ge P(X_m=0)$ por (a). Los puntos $x$, $y$, $e_j+e_m$ y $2e_j+e_m$ son distintos y todos tienen $X_m=1$. Por monotonía de cada $X_j$, $P(X_j=1)\ge P(X_j=3)\ge\pi(3e_j)$ y $P(X_j=2)\ge\pi(3e_j)$. Entonces
+$$P(X_m=1)\ \ge\ \pi(x)+\pi(y)+\sum_j\big(P(X_j=1)+P(X_j=2)\big)\ \ge\ \pi(x)+\pi(y)+2a\ >\ a\ \ge\ P(X_m=0),$$
+lo que contradice $P(X_m=0)\ge P(X_m=1)$. $\square$
+
+La prueba sólo usa tres desigualdades de monotonía: $p_m(0)\ge p_m(1)$, $p_j(1)\ge p_j(3)$ y $p_j(2)\ge p_j(3)$.
+
+## Reducción de K3 (estado)
+Con $T>1$ y $\mu<3$, $\pi^*$ tiene $S\ge1$ (Lema 3) y algún punto con $S\le2$ (porque $\mu<3$).
+- Si algún punto tiene $S=1$, el Lema 6 da $S\le3$ y K3 queda probado.
+- Si no, $S\ge2$ c.s., y entonces $E f_2=\mu-2=m_2$ para **todo** acoplamiento con $S\ge2$. En ese caso $\pi^*$ minimiza $E S^2$ entre los acoplamientos con $S\ge2$.
+
+Como entre leyes enteras $\ge2$ con media $\mu\le3$ el mínimo de $E S^2$ se alcanza **sólo** con soporte en $\{2,3\}$, **K3 se sigue del Lema 6 y de la siguiente afirmación.** Aplicada a $\pi^*$, que tiene $S\ge2$, la afirmación da un acoplamiento con $S\in\{2,3\}$. Ese acoplamiento tiene el menor $E S^2$ posible, así que $\pi^*$ también tiene que estar soportado en $\{2,3\}$.
+
+**Afirmación Z (CONJETURA).** Sean pmf no crecientes en $\{0,..,3\}$ con $\mu\le3$. Si existe un acoplamiento con $S\ge2$ c.s., existe uno con $S\in\{2,3\}$.
+- Evidencia: exp58 da 1221/1221 casos, incluida la versión general con soporte $\{0..L\}$ y $c\ge L-1$.
+- MILP sobre marginales libres (exp56 y exp57): ningún $\pi^*$ con puntos $S\le2$ y $S\ge4$ a la vez, para $n\le4$.

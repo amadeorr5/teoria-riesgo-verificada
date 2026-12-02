@@ -90,3 +90,18 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     Regla general (demostrada): toda coordenada con δ_i = y_i − x_i > 0 tiene δ_i ≥ S(y) − S(x). La regla d = 1 del Lema 4 ya está implicada por la Σ-CM, así que no agrega nada.
 
     **La Σ-CM sola NO alcanza para K3** (exp55, parte b; MILP con marginales libres decrecientes). Con n = 3 hay una ley Σ-CM con P(S = 4) ≈ 1/3: marginales ≈ uniformes en {0,1,2}, μ = 3 − ε y S ∈ {2,3,4}. Con n = 2 no hay ninguna. Esa ley alcanza m_2 (S ≥ 2 c.s.), pero no es π*: le gana S ≡ 3. Hace falta usar la optimalidad de E S².
+37. **(02/12) π* con S ≥ 4: MILP sobre marginales libres** (exp56). Se pregunta si existen pmf decrecientes en {0..3} con T > 1 y μ < 3, y un minimizante lexicográfico π* (E f_2, luego E S²) con P(S ≥ 4) > 0. La optimalidad se codifica con la holgura complementaria de las dos etapas (big-M).
+    - Resultado: **infactible para n = 2, 3, 4**, también con cotas duales grandes (B = 500) y ε = 1e-5.
+    - Controles positivos: sin μ < 3, o sin monotonía, el MILP encuentra ejemplos, y el LP directo los valida.
+    - Debilitando la monotonía (sólo p0 ≥ p1, sólo moda en 0, p0 ≥ p1 ≥ p2, etc.) aparecen ejemplos, siempre con soportes con huecos ({0,2}) o con p3 > p2. **Hace falta la cadena completa.** T > 1 NO hace falta.
+38. **(02/12) Propiedad del hueco (GAP) y Lema 6.** Sea π* el minimizante lexicográfico (f_k, luego S²).
+    - **GAP(L, k):** π* nunca tiene a la vez puntos con S ≤ k y con S ≥ k+2. El MILP (exp57, sin pedir μ ni T) da infactible para (L,k) = (3,2), (3,3), (3,4), (2,1) y (2,2) con n = 3, y encuentra ejemplos para (3,1), (4,2), (4,1), (5,2) y (5,3). Patrón conjeturado: GAP vale si k ≥ L − 1.
+    - **Lema 6 (DEMOSTRADO; `lema_sigma_cm.md`):** con L ≤ 3, pmf decrecientes, si π* tiene un punto con S ≤ 1, entonces S ≤ 3 en todo su soporte.
+      - Ingrediente nuevo: los intercambios **neutros** (que permutan las sumas) mantienen la optimalidad, así que los puntos nuevos también tienen que cumplir el catálogo del Lema 5.
+      - Así sale {X_m = 0} ⊆ {3e_j}, {X_j = 1} = {e_j+e_m} y {X_j = 2} = {2e_j+e_m}.
+      - El conteo da P(X_m = 1) ≥ π(x)+π(y)+2a > a ≥ P(X_m = 0), contradicción.
+    - **K3 queda reducida a la Afirmación Z:** con pmf decrecientes en {0..3} y μ ≤ 3, si hay un acoplamiento con S ≥ 2, hay uno con S ∈ {2,3}. La razón: si π* no tiene puntos con S = 1, entonces S ≥ 2 c.s. y π* minimiza E S² entre los acoplamientos con S ≥ 2.
+39. **(02/12) Evidencia para Z y GAP.**
+    - exp58: Z vale en 1221/1221 casos, incluida la versión general con soporte {0..L}, c ≥ L − 1 y μ ≤ c + 1. Con c < L − 1, Z falla (por ejemplo c = 1 con L = 3).
+    - exp59: GAP(3,2) vale en 250/250 instancias al azar con n entre 3 y 6. Se usa que el conjunto de los π* es convexo, así que GAP equivale a que no valgan a la vez max P(S ≤ 2) > 0 y max P(S ≥ 4) > 0.
+    - Intento de prueba local del caso S_min = 2 con x = e_m + e_l e y = x + 2e_i: se obtiene {X_m = 0} ⊆ {3e_j, e_l+2e_j, e_l+3e_j}, con su simétrico en l, pero el conteo no cierra por los átomos 3e_m y 3e_l. Esos átomos no se eliminan con ciclos de 3 puntos, porque {2,3,4} no se puede reordenar a {3,3,3}. Queda abierto.
