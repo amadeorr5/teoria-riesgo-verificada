@@ -54,3 +54,8 @@
   - Nota: en el abstract, "upward jumps ≤ κ"; la cita de AG completa (CSTM 52(17), 6161–6178, 2023); Coffman 2021, según la página de VU; el corolario bi-estacional queda marcado como esbozo; y una mención de las dos erratas de AG p. 6 (α_{n−3} en la recurrencia de ᾱ_n y 1/s₀ en la de δ̄_n), ninguna de las cuales afecta a D̄_n (exp04 usa la recurrencia corregida).
   - Novedad: leí Grigutis, AIMS Math. 2023 (arXiv:2208.04091) y no prueba la conjetura. Queda anotado en el README.
 - **Resultado.** Todas las observaciones de la revisión quedaron resueltas. Sigue abierta la marca \VER sobre la versión publicada de AG (no tengo acceso).
+
+## Intento 10 (2026-12-02): R3, cuenta de raíces sin citar [6]
+- **Idea.** La inyectividad da ρ ≥ κ, donde ρ son las filas: los ceros de P en el disco cerrado, contados con multiplicidad. Para ρ ≤ κ: P_λ = s^κ(G_{S_N} − λ) con λ > 1 tiene κ ceros en el disco (Rouché). Cuando λ ↓ 1, cada cero interior de P atrae los suyos (Hurwitz). Cada cero del borde ω (simple) atrae uno estrictamente dentro del disco, cerca de ω(1 + t/E S_N); ahí se usa E S_N < 0 y Rouché en un disquito de radio εt.
+- **Resultado.** ρ = κ, así que el sistema (2.7) es cuadrado sin necesidad de citar [6, Lema 4]. Está en R3_PRUEBA.md §5. Coincide con exp05: siempre κ − 1 raíces ≠ 1.
+- **Decisión.** La prueba de R3 está completa en papel. Pendiente: revisión independiente.

@@ -2,7 +2,7 @@
 
 **Autor:** Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas, buscar literatura y hacer los chequeos numéricos.
 
-**Estado:** prueba en papel completa (abajo), bajo las hipótesis del propio paper, más m_j ≤ 0, que hace falta para que la matriz (2.7) esté definida y sea cuadrada. Los pasos están chequeados numéricamente en `experimentos/exp05`, `exp06`. Falta: revisión independiente; no está en Lean. Hay una parte analítica (álgebra de Wiener) que en Lean sería costosa.
+**Estado:** prueba en papel completa (abajo), bajo las hipótesis del propio paper más m_j ≤ 0, que hace falta para que la matriz (2.7) esté definida y sea cuadrada. Incluye la cuenta de raíces (Paso 4), que el paper toma de su ref. [6]. Los pasos están chequeados numéricamente en `experimentos/exp05`, `exp06`. Falta: revisión independiente; no está en Lean. Hay una parte analítica (álgebra de Wiener) que en Lean sería costosa.
 
 ---
 
@@ -68,6 +68,14 @@ El Teorema G (PRUEBA.md §9.1) vale con la misma prueba cuando el estado $0$ apa
 $$|g_N(u)|\le\max_{0\le r<\kappa}|g_N(n+r)|\xrightarrow[n\to\infty]{}0 .$$
 
 Luego $g_N\equiv0$. Entonces $g_{N-1}=[G_{X_{N-1}}\widehat G_N]_{\ge0}\equiv0$, y así sucesivamente, $g_j\equiv0$ para todo $j$. Por la biyección del Paso 0, $\pi=0$. $\blacksquare$
+
+## 5. Paso 4: el sistema es cuadrado (cuenta de raíces sin citar [6])
+
+Sea $\rho$ el número de filas: los ceros de $P$ en $\overline{\mathbb D}$ contados con multiplicidad, incluido $s=1$. Los pasos 0–3 prueban que la aplicación lineal $\mathbb R^\kappa\to\mathbb C^\rho$ de las filas es inyectiva, luego $\rho\ge\kappa$. Para la otra desigualdad, sea $\lambda>1$ y $P_\lambda(s)=s^\kappa(G_{S_N}(s)-\lambda)$, una serie de potencias. En $|s|=1$ vale $|s^\kappa G_{S_N}(s)|\le1<\lambda=|\lambda s^\kappa|$, así que por Rouché $P_\lambda$ tiene exactamente $\kappa$ ceros en $\mathbb D$. Cuando $\lambda\downarrow1$:
+- cada cero interior $\alpha$ de $P$, de multiplicidad $\mu$, atrae $\mu$ ceros de $P_\lambda$ (Hurwitz, en un disco chico alrededor de $\alpha$);
+- cada cero del borde $\omega$ (simple, con $f=G_{S_N}-1$ y $f'(\omega)=\omega^{-1}\mathbb ES_N$) atrae un cero de $P_\lambda$ **dentro** de $\mathbb D$. Con $t=\lambda-1$ y $s_t=\omega(1+t/\mathbb ES_N)$, que cumple $|s_t|=1-t/|\mathbb ES_N|<1$, en la circunferencia $|s-s_t|=\varepsilon t$ (contenida en $\mathbb D$ si $\varepsilon<1/|\mathbb ES_N|$) vale $f(s)-t=f'(\omega)(s-s_t)+o(t)$ por ser $f$ de clase $C^1$ en $\overline{\mathbb D}$, y $|f'(\omega)(s-s_t)|=|\mathbb ES_N|\varepsilon t$ domina a $o(t)$. Rouché da un cero de $f-t$, y por lo tanto de $P_\lambda$, en ese disquito.
+
+Los entornos son disjuntos, así que $\kappa\ge\rho$. Por lo tanto $\rho=\kappa$: la matriz (2.7) es cuadrada, y por los pasos 0–3 es no singular. Esto reprueba de paso la cuenta "$-D-1$ raíces en $|s|\le1$, $s\ne0,1$" que el paper toma de [6, Lema 4]. $\blacksquare$
 
 **Comentarios.**
 1. La prueba muestra algo más fuerte: el sistema de las raíces es equivalente a pedir que la solución armónica generada por $\pi$ tenga límite (cero en el caso homogéneo). Las filas de (2.7) eliminan exactamente los modos que no decaen.
