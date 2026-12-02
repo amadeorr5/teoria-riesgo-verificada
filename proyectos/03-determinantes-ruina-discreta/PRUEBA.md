@@ -198,3 +198,29 @@ con $\alpha_j+\beta_j\le1$. Entonces $c_{i,j+1},d_{i,j+1}\ge0$ y $c_{i,j+1}+d_{i
 **Conclusión** (Lean: `D_succ`, `grigutis_jankauskas`). $D_{j+1}=-D_j\,r_j$ con $r_j=(1-\sigma_j)/h_0\ge1$, porque $\sigma_j\le\sum_{k\ge2}h_k\le1-h_0$. Por lo tanto $D_{j+2}=D_j\,r_jr_{j+1}$, y de $D_0=1$ salen $1\le D_{2n}\le D_{2n+2}$ y $D_{2n+3}\le D_{2n+1}\le-1$. $\blacksquare$
 
 **Enunciado en Lean** (`grigutis_jankauskas'`): para todo `h : ℕ → ℝ` con `∀ k, 0 ≤ h k`, `0 < h 0` y `∀ n, ∑ k ∈ range n, h k ≤ 1`, y para `x = xGJ h`, `y = yGJ h` (las sucesiones (5)–(6), definidas por recursión), vale `1 ≤ D (2n) ∧ D (2n) ≤ D (2n+2) ∧ D (2n+3) ≤ D (2n+1) ∧ D (2n+1) ≤ -1` para todo `n`. La versión `grigutis_jankauskas` vale para cualquier par `x, y` que cumpla la recurrencia y los valores iniciales.
+
+## 8. Prima $\kappa\ge1$ general (Conjetura 2 de la tesis de Coffman)
+
+**Enunciado.** Sea $\kappa\in\mathbb N$, con $h_k\ge0$, $h_0>0$ y $\sum h_k\le1$. Para $r=0,\dots,\kappa-1$, la sucesión $x^{(r)}$ cumple $x^{(r)}_n=\mathbf 1\{n=r\}$ si $n<\kappa$, y
+
+$$h_0\,x^{(r)}_{n}=x^{(r)}_{n-\kappa}-\sum_{i=1}^{n-1}h_{n-i}\,x^{(r)}_i\qquad (n\ge\kappa).$$
+
+Sea $v_n=(x^{(0)}_n,\dots,x^{(\kappa-1)}_n)\in\mathbb R^\kappa$ y sea $W_n=\det[v_n;v_{n+1};\dots;v_{n+\kappa-1}]$ (filas). **Teorema.** $W_n\ne0$ y
+
+$$W_{n+1}=(-1)^{\kappa-1}\,\rho_n\,W_n,\qquad \rho_n=\frac{1-\sigma_n}{h_0}\ge1,$$
+
+así que $W_n=\big((-1)^{\kappa-1}\big)^n\prod_{j<n}\rho_j$. Para $\kappa$ impar: $1\le W_n\le W_{n+1}$. Para $\kappa$ par: $1\le W_{2n}\le W_{2n+2}$ y $W_{2n+3}\le W_{2n+1}\le-1$. Eso es lo que pide la Conjetura 2 de Coffman (no singularidad, más (6)–(8)), con las cotas $|W_n|\ge1$ como extra.
+
+**Prueba.** Es la de §7 con bases de $\kappa$ vectores. Invariante: $W_j\neq0$ y, para $0\le i\le j$, las coordenadas $c^{(0)}_{i,j},\dots,c^{(\kappa-1)}_{i,j}$ de $v_i$ en la base $\{v_j,\dots,v_{j+\kappa-1}\}$ son $\ge0$ y suman $\le1$. Base: $W_0=\det I=1$ y $v_0=e_0$.
+
+Paso: la recurrencia con $n=j+\kappa$ dice que $h_0v_{j+\kappa}=v_j-\sum_{i=1}^{j+\kappa-1}h_{j+\kappa-i}v_i$. Los $v_i$ con $j+1\le i\le j+\kappa-1$ son vectores de la base. Los $v_i$ con $1\le i\le j$ se reemplazan por sus coordenadas. Con $\sigma_j=\sum_{i=1}^{j}h_{j+\kappa-i}c^{(0)}_{i,j}$ y $\tau^{(r)}_j=\sum_{i=1}^{j}h_{j+\kappa-i}c^{(r)}_{i,j}$ queda
+
+$$(1-\sigma_j)\,v_j=h_0\,v_{j+\kappa}+\sum_{r=1}^{\kappa-1}\big(h_{\kappa-r}+\tau^{(r)}_j\big)\,v_{j+r}.$$
+
+Como $\sum_r c^{(r)}_{i,j}\le1$, vale $\sigma_j+\sum_{r\ge1}\tau^{(r)}_j\le\sum_{k=\kappa}^{j+\kappa-1}h_k\le1-\sum_{k<\kappa}h_k$. Entonces $1-\sigma_j\ge\sum_{k<\kappa}h_k+\sum_{r\ge1}\tau^{(r)}_j\ge h_0>0$, y las coordenadas de $v_j$ en la nueva base $\{v_{j+1},\dots,v_{j+\kappa}\}$,
+
+$$p_r=\frac{h_{\kappa-r}+\tau^{(r)}_j}{1-\sigma_j}\ (1\le r\le\kappa-1),\qquad p_\kappa=\frac{h_0}{1-\sigma_j},$$
+
+son $\ge0$ y suman $\le1$. Para $i\le j$, reemplazando $v_j$ en $v_i=\sum_rc^{(r)}_{i,j}v_{j+r}$ se ve que las nuevas coordenadas son $\ge0$ y suman $\le c^{(0)}_{i,j}+\sum_{r\ge1}c^{(r)}_{i,j}\le1$. Para $i=j+1$ son un vector unitario. Además $W_{j+1}=\det[v_{j+1};\dots;v_{j+\kappa}]$. Sustituyendo $v_{j+\kappa}=h_0^{-1}\big((1-\sigma_j)v_j-\sum_{r\ge1}(\cdots)v_{j+r}\big)$ y llevando $v_j$ de la última fila a la primera ($\kappa-1$ transposiciones), queda $W_{j+1}=(-1)^{\kappa-1}\frac{1-\sigma_j}{h_0}W_j\ne0$. $\square$
+
+*Verificación:* `exp02b` ($\kappa=3,4$; 40 leyes cada uno, $n\le9$, racionales exactos). Para $\kappa=2$ es el Teorema de §1, con $\beta_j=1/\rho_j$.
