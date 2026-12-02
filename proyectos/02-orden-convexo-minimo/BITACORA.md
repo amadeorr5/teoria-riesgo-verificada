@@ -245,3 +245,14 @@ En consecuencia, **C3 vale con $L_i\le2$, para todo $n$**. Antes estaba probado 
 ### Conjeturas vigentes
 - **DJM3** (reemplaza a DJM2): con pmf decrecientes, $S\in\{c,c+1\}$ es alcanzable si y sólo si valen todas las desigualdades de **intervalos de niveles**. Probada para $n=2$ (vía la banda); 200/200 con $n=3$ y $L\le5$ (exp39).
 - **Estructura con $L\le3$** (exp41): cuando la ley de dos puntos no es alcanzable y $T>1$, la mínima vive en tres enteros consecutivos, $\{c,c+1,c+2\}$ (39 casos) o $\{c-1,c,c+1\}$ (8 casos). En los segundos, el dual óptimo usa potenciales de "conteo", como $(x_1-1)_+ + \max(x_2-2,-1) + \min(x_3,1) \le (\Sigma x-2)_+$.
+
+### L = 3 (intentos 22–34): estado
+- **Estructura conjeturada (C3 con L ≤ 3), para T > 1:**
+  - si μ ≥ 3, dos puntos {c, c+1} (exp49: 198/198);
+  - si μ < 3, la mínima existe con S ∈ {1,2,3} y minimiza P(S=3) (conjetura K3, exp51: 213/213). Ahí entran los casos de dos puntos, la ley explícita G_3 y un tercer régimen no explícito (exp50).
+- **Demostrado:** si π es Σ-contramonótono y T > 1, entonces S ≥ 1 c.s., para cualquier marginal. Además, el acoplamiento π* que minimiza E S² entre los que alcanzan m_2 es Σ-CM. Con esto K3 se reduce a probar S ≤ 3 para π*.
+- **Descartado:**
+  - la capa del medio arbitraria (exp44);
+  - la reducción al Teorema A por estados, que falla por el déficit en 0 (exp46);
+  - "Σ-CM ⇒ mínimo" (exp53) y "Σ-CM ⇒ dos puntos" (exp54).
+- **Revisión independiente del Teorema A:** "correcto, con huecos de redacción". Los 6 huecos se cerraron (intento 33).

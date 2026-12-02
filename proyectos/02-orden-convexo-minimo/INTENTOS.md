@@ -71,3 +71,6 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
    4. se saca el comentario vacuo "m < G" y se justifica que t = G es alcanzable en (La);
    5. se dice explícitamente que los casos sueltos y los de G chico se verifican por enumeración exacta finita (`verifica_lema_P.py`);
    6. el LP de 755 casos queda como control, no como parte de la prueba.
+34. **(02/12) ¿Σ-CM sola alcanza para la forma de la mínima?** (exp54). Con L ≤ 3 y μ ≥ 3, los 14 acoplamientos Σ-CM generados son de dos puntos. Pero con L ≤ 2 aparece uno Σ-CM que NO es de dos puntos: X ∝ (12,9,3), (9,9,6), (13,11), con S = 3 > c+1. **La Σ-CM sola no basta**, ni siquiera en el caso del Teorema A: hay que combinarla con la optimalidad para un k, como en π* (mínimo de E S² entre los acoplamientos que alcanzan m_2).
+    - Para S ≤ 3 en K3, las configuraciones locales que deja la Σ-CM (con el punto de suma mínima) son pocas: por ejemplo y = 3e_i + e_m frente a x = e_m, o y = 2e_i + 2e_j frente a x = 2e_m. La contradicción tiene que venir de las marginales decrecientes, no de pares aislados.
+    - Queda abierto. Es el próximo paso concreto.
