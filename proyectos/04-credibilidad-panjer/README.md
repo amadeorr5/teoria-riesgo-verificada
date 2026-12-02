@@ -20,21 +20,20 @@ Modelo colectivo con efecto aleatorio común R > 0 (comonótono, como en el Thm 
   y Γ_g(c) = sup_x g(cx)/g(x).
 - **Corolario 2:** si log g(e^v) es cóncava (Gamma, Weibull, Lomax), entonces Γ_g(c) = c^{ν−1}, con
   ν = 1 + lim_{x→0} x g'(x)/g(x) (Gamma(κ): ν = κ), y la condición es: **a(r)/r^ν y (a(r)+b(r))/r^ν
-  no decrecientes** (soporte infinito), y **odds(r)/r^ν no decreciente** (binomial). Lognormal y Gamma inversa: ν = ∞, el orden falla para toda frecuencia.
-- **Corolario 3 (no-go):** si el soporte de R no es acotado, la única (a,b,0) de soporte infinito
-  que funciona es la Poisson. La **binomial negativa falla para todo vínculo y toda forma κ > 0**. Vale lo mismo para la clase (a,b,1) con a > 0
-  (BN cero-modificada, ETNB, logarítmica).
+  no decrecientes** (soporte infinito), y **odds(r)/r^ν no decreciente** (binomial). Lognormal y Gamma inversa: ν = ∞, el orden falla para toda frecuencia con P(N=0) estrictamente decreciente.
+- **Corolario 3 (no-go):** con log g(e^v) cóncava (B cóncava, ν < ∞) y la hipótesis de separación (P), si el soporte de R no es acotado, la única (a,b,0) de soporte infinito que funciona es la Poisson.
+  La **binomial negativa falla para todo vínculo que cumpla (P) y toda forma κ > 0**. (P) vale con P(N=0) estrictamente decreciente o, por el Lema 3 (x ↓ 0), con P(N=0) constante en r y p₁(r)r^{−ν} estrictamente decreciente. Lo mismo vale en la clase (a,b,1) con a > 0: BN cero-modificada, y también las truncadas ETNB, logarítmica y BN truncada, que se corrigieron tras la revisión (G5) y quedaron demostradas con el Lema 3.
 - **Proposición 4:** si q_n(r)/r^ν es estrictamente decreciente (BN de media λr con κ ≥ 1; Poisson λr con κ > 1),
   el orden falla para **toda** previa no degenerada: alcanza con agregar un siniestro suficientemente chico.
 - **Contraejemplo exacto** (Ejemplo 1): geométrica de media R, exponencial de media R, previa en {1, 2}:
   P(S₂>0|h') = 77/138 < 17/30 = P(S₂>0|h) y E[S₂|h'] = 47/23 < 11/5 = E[S₂|h]. **Certificado en Lean**
   (`lean/Contraejemplo.lean`, sin `sorry`, axiomas estándar).
-- **Teorema 5 (demostrado, 02/12):** BN de media λR y Gamma(κ < 1): el orden vale para toda previa con soporte en (0, r*], con r* = (1−κ)ρ/(κλ), y falla para toda previa con densidad continua y positiva en algún punto > r*. Se usa una historia de T períodos idénticos, que concentra la posterior más allá del pico, y un siniestro chico. Junto con la Proposición 4 (κ ≥ 1), **con previa Gamma la BN falla para todo κ > 0**: la conjetura del radar R9 queda demostrada. Verificado en exp06.
+- **Teorema 5 (demostrado, 02/12):** BN de media λR y Gamma(κ < 1), con r* = (1−κ)ρ/(κλ). El orden vale para toda previa con soporte en (0, r*]. Falla para toda previa que, cerca de algún punto r₀ > r*, sea absolutamente continua con densidad continua y positiva en r₀. **No es una dicotomía:** la previa {0,4; 3} con ρ = 2, λ = 1, κ = 0,5 (r* = 2) pone masa más allá de r* y cumple el orden. Se usa una historia de T períodos idénticos, que concentra la posterior más allá del pico, y un siniestro chico. Junto con la Proposición 4 (κ ≥ 1), **con previa Gamma o lognormal (o cualquier previa con densidad positiva y continua más allá de r*) la BN falla para todo κ > 0**: la conjetura del radar R9 queda demostrada. Verificado en exp06.
 
 ## Novedad / estado del arte
 - Park, Kim, Bae & Ahn, arXiv:2607.25623 (28/07/2026), §7: "the frequency-side results … are currently limited to the
   Poisson and CMP settings … Extending the framework to richer frequency models … remains a promising direction". Sus
-  teoremas son sólo condiciones suficientes. Nuestro Teorema 1 da las recíprocas: su Thm 1 (κ ≤ 1) y su Thm 2 (b ≥ a) son exactos.
+  teoremas son sólo condiciones suficientes. Nuestro Teorema 1 da las recíprocas: su Thm 1 (κ ≤ 1) y su Thm 2 (en nuestra notación, β ≥ κ, con λ(r) = r^β) son exactos. También lo son sus Thms 3–4 cuando el soporte de R es un intervalo.
 - Lee, Kim, So & Ahn, arXiv:2602.02398 (feb. 2026): orden de credibilidad sólo para conteos (sin severidad), con hurdle,
   cero-inflados y BN (Apéndice B.1, la BN vale). En el modelo colectivo la BN falla, y es la severidad la que la rompe.
 - Chequeo del 02/12/2026: Semantic Scholar, 0 citas de 2607.25623 (la única cita de 2602.02398 es el propio 2607.25623);

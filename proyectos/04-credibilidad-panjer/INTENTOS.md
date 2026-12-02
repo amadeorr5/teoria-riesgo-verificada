@@ -47,3 +47,18 @@
 - **Qué se testeó.** `lean/Teorema.lean` con `lake env lean`; `#print axioms` de los cuatro teoremas.
 - **Resultado.** Compila sin `sorry`, con axiomas estándar. `cheb_finito` usa productos cruzados (sin dividir) y una doble suma con términos ≥ 0, sin hipótesis de positividad de L ni de L'. `no_go` usa `Real.rpow`, con ν > 0 real.
 - **Decisión.** El modelo completo con historias queda para después: hace falta definir historias, el orden ≤_H y la factorización en movimientos elementales.
+
+## Intento 9 (2026-12-02): correcciones de la revisión independiente (revision.md, G1–G7)
+- **Idea.** Atender cada observación. La de fondo es G5: las leyes truncadas tienen P(N=0) ≡ 0, y la prueba de necesidad en x = 0 no dice nada sobre ellas.
+- **Qué se hizo.**
+  - G2: medibilidad de r ↦ p_{t,n}(r) en §1.
+  - Necesidad (G4, G5): (P0) se reemplazó por la hipótesis de separación (P), "existe x con F_{r₂}(x) < F_{r₁}(x)". Tiene dos condiciones suficientes: (P0) (x = 0) y (P0\*) (p₀ igual en r₁ y r₂, con p₁ r^{−ν} estrictamente decreciente). Para la segunda se agregó el **Lema 3** (versión con x ↓ 0 del Paso 5, usando p₁(r)r^{−ν} en lugar de p₀) y se reescribió el Paso 5. Así quedan **demostrados** el Corolario 3 para vínculos con p₀ constante y el Corolario 4 para ETNB, logarítmica y BN truncada.
+  - G3: interior no vacío en la observación sobre la concavidad de B.
+  - G1: se cita la Proposición 4 para previas con densidad, y se agregó el **Lema 4**, que aproxima una previa de dos puntos por densidades usando la continuidad de p_n.
+  - Además: los Thms 3–4 del paper son exactos cuando el soporte es un intervalo.
+  - G6: en el Teorema 5, la hipótesis de densidad ahora es local (Π restringida a J₀).
+  - G7: el "cuadro completo" ya no se presenta como dicotomía, con el ejemplo {0,4; 3}.
+  - README: "β ≥ κ", "B cóncava" y la hipótesis (P) en el Corolario 3.
+- **Qué se testeó.** `exp07`: logarítmica, BN cero-truncada y BN con p₀ ≡ 1/2 constante (el ejemplo de la revisión), con κ ∈ {0,5; 1}. (F₁ − F₂)/x^ν converge al valor del Lema 3, y el testigo de dos puntos con un siniestro chico viola el orden en x = 10⁻³ en los 6 casos.
+- **Resultado.** Las siete observaciones están resueltas. G5 se resolvió con una prueba (Lema 3), no bajando el resultado a conjetura.
+- **Decisión.** Volver a R2.

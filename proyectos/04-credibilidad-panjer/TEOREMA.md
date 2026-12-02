@@ -9,7 +9,7 @@ Fecha: 2026-12-02. Estado de cada resultado: **[D]** demostrado en papel, **[N]*
 
 Sea $\mathcal R\subset(0,\infty)$ un conjunto de Borel con al menos dos puntos. Una *previa admisible* es una probabilidad de Borel $\Pi$ con $\Pi(\mathcal R)=1$. Condicional a $R=r\in\mathcal R$:
 
-- **Frecuencia.** Los $N_t$, $t\ge1$, son independientes, con $P(N_t=n\mid r)=p_{t,n}(r)$. El soporte $\mathcal N_t=\{n:p_{t,n}(r)>0\}$ no depende de $r$: es $\{0,\dots,m_t\}$ o $\mathbb N_0$. Además $1\in\mathcal N_t$. Escribimos
+- **Frecuencia.** Los $N_t$, $t\ge1$, son independientes, con $P(N_t=n\mid r)=p_{t,n}(r)$. Cada $r\mapsto p_{t,n}(r)$ es Borel-medible en $\mathcal R$ (G2). El soporte $\mathcal N_t=\{n:p_{t,n}(r)>0\}$ no depende de $r$: es un intervalo de enteros $\{n_0,\dots,m_t\}$ o $\{n_0,n_0+1,\dots\}$ con $n_0\in\{0,1\}$. El caso $n_0=1$ son las leyes truncadas en cero (ETNB, logarítmica, BN truncada). Además $1\in\mathcal N_t$. Escribimos
 $$q_{t,n}(r):=\frac{p_{t,n+1}(r)}{p_{t,n}(r)},\qquad n,\,n+1\in\mathcal N_t .$$
 En la clase $(a,b,0)$, $q_{t,n}=a_t(r)+b_t(r)/(n+1)$ para todo $n\ge0$. En la $(a,b,1)$, lo mismo vale para $n\ge1$ y $q_{t,0}$ es libre.
 - **Severidad.** Los $Y_{t,k}$ son i.i.d. con densidad $\frac{1}{\mu_t r}\,g\!\big(\frac{y}{\mu_t r}\big)$, independientes de los conteos, con $\mu_t>0$ y $g$ una densidad continua y estrictamente positiva en $(0,\infty)$.
@@ -29,9 +29,21 @@ $$\Gamma_g(c):=\sup_{x>0}\frac{g(cx)}{g(x)}\in(0,\infty].$$
 
 ## 2. Teorema principal
 
-**Hipótesis (P0).** Para todo período $s$, la función $r\mapsto p_{s,0}(r)$ es estrictamente decreciente en $\mathcal R$. (Sólo se usa para la necesidad; dice que la frecuencia depende de verdad del efecto.)
+**Hipótesis (P) (separación).** Para todo período $s$ y todos $r_1<r_2$ en $\mathcal R$, existe $x\ge0$ con $F_{r_2}(x)<F_{r_1}(x)$, donde $F_r(x)=P(S_s\le x\mid r)$. Dos condiciones suficientes y fáciles de verificar:
+- **(P0)** $r\mapsto p_{s,0}(r)$ es estrictamente decreciente en $\mathcal R$. Alcanza con $x=0$, porque $S_s>0\iff N_s\ge1$.
+- **(P0\*)** $p_{s,0}(r_1)=p_{s,0}(r_2)$ (por ejemplo $p_{s,0}\equiv0$, o $p_{s,0}$ constante); $g(x)\sim C x^{\nu-1}$ cuando $x\to0$, con $0<C,\nu<\infty$; y $\psi_s(r):=p_{s,1}(r)\,r^{-\nu}$ es estrictamente decreciente. Esto vale, por ejemplo, si $p_{s,1}$ es no creciente: el factor $r^{-\nu}$ ya es estricto. Ver el Lema 3.
 
-**Teorema 1 [D].** Bajo (P0), son equivalentes:
+(P) sólo se usa para la necesidad: dice que la frecuencia depende de verdad del efecto. La medibilidad, que la suficiencia también necesita, está pedida aparte en §1 (G2).
+
+**Lema 3 (separación cerca de 0) [D].** Bajo (P0\*), $\dfrac{F_{r_1}(x)-F_{r_2}(x)}{x^\nu}\to\dfrac{C}{\nu\,\mu_s^{\nu}}\big(\psi_s(r_1)-\psi_s(r_2)\big)>0$ cuando $x\downarrow0$, así que (P) vale con $x$ chico.
+
+*Prueba.* Sea $G(z)=\int_0^zg\sim Cz^\nu/\nu$. Entonces
+$$F_r(x)=p_0(r)+p_1(r)\,G\big(x/(\mu_sr)\big)+R_r(x),\qquad 0\le R_r(x)\le G\big(x/(\mu_sr)\big)^2,$$
+porque $\{N\ge2,\ S\le x\}\subset\{Y_1\le x,\ Y_2\le x\}$. Los términos $p_0$ se cancelan, el resto es $O(x^{2\nu})$, y $p_1(r)G(x/(\mu_sr))=\frac{C}{\nu}\mu_s^{-\nu}x^\nu\psi_s(r)(1+o(1))$. $\square$
+
+(Verificado en `exp07`: logarítmica, BN cero-truncada y BN con $p_0\equiv\tfrac12$, con $\kappa\in\{0{,}5;\,1\}$. El cociente converge al valor predicho, y el testigo de dos puntos viola el orden en $x=10^{-3}$.)
+
+**Teorema 1 [D].** Bajo (P), son equivalentes:
 
 1. el orden de credibilidad completo vale para toda previa admisible;
 2. vale para toda previa concentrada en dos puntos de $\mathcal R$;
@@ -65,18 +77,18 @@ La covarianza es $\tfrac12\,E[(f(X)-f(X'))(\ell(X)-\ell(X'))]$, con $X,X'$ i.i.d
 
 **Paso 4: (1) ⇒ (2).** Es trivial.
 
-**Paso 5: (2) ⇒ (3).** Tomamos $r_1<r_2$ en $\mathcal R$ y la previa $\Pi=\tfrac12(\delta_{r_1}+\delta_{r_2})$. Para cualquier historia $h$, la predictiva en $x=0$ es
-$$P(S_{t+1}>0\mid h)=1-p_{t+1,0}(r_1)+w(h)\,\big[p_{t+1,0}(r_1)-p_{t+1,0}(r_2)\big],\qquad w(h)=\frac{L(h\mid r_2)}{L(h\mid r_1)+L(h\mid r_2)},$$
-porque $S>0\iff N\ge1$ (las severidades son positivas). Por (P0), el corchete es $>0$. Por lo tanto el orden en $x=0$ obliga a $w(h')\ge w(h)$, es decir, $\ell(r_2)\ge\ell(r_1)$.
+**Paso 5: (2) ⇒ (3).** Tomamos $r_1<r_2$ en $\mathcal R$ y la previa $\Pi=\tfrac12(\delta_{r_1}+\delta_{r_2})$. Para cualquier historia $h$ y todo $x$,
+$$P(S_{t+1}\le x\mid h)=F_{r_1}(x)-w(h)\,\big[F_{r_1}(x)-F_{r_2}(x)\big],\qquad w(h)=\frac{L(h\mid r_2)}{L(h\mid r_1)+L(h\mid r_2)}.$$
+Por (P) hay un $x$ con el corchete $>0$. El orden en ese $x$ obliga a $w(h')\ge w(h)$, es decir, $\ell(r_2)\ge\ell(r_1)$. Con (P0) sirve $x=0$, porque $F_r(0)=p_{t+1,0}(r)$ ya que $S>0\iff N\ge1$. Con (P0\*) sirve un $x$ chico, por el Lema 3.
 
 Para (C2), sean $t$ y $n$ con $n+1\in\mathcal N_t$. Tomamos $h$ con $n$ siniestros en el período $t$ (con montos cualesquiera) y $h'=h$ más un siniestro de monto $y$ en el período $t$. Entonces $h\le_H h'$ y $\ell=T_{t,n,y}$, así que $T(r_2)\ge T(r_1)$ para todo $y>0$, que es (C2) por el Paso 2.
 
 Para (C1), tomamos $h$ con un siniestro de monto $y$ en el período 1 (posible porque $1\in\mathcal N_1$) y $h'$ con ese monto subido a $y'$. $\square$
 
 **Observaciones.**
-- La necesidad usa sólo $x=0$: cuando falla el orden, **falla ya en la probabilidad de tener algún siniestro**.
+- Con (P0), la necesidad usa sólo $x=0$: cuando falla el orden, **falla ya en la probabilidad de tener algún siniestro**. Con (P0\*) (leyes truncadas en cero, o $p_0$ constante en $r$), falla en algún $x>0$ chico.
 - Si $\Gamma_g(c)=\infty$, (C2) no se cumple, y el orden falla para **toda** frecuencia.
-- Si $\mathcal R$ es un intervalo y $g$ es continua, (C1) equivale a que $B(v):=\log g(e^v)$ sea cóncava. Una dirección es inmediata. Para la otra, (C1) en un intervalo da que $B(v+d)-B(v)$ no crece al trasladar $v$ en cualquier $\delta$ chico, y por lo tanto en cualquier $\delta$. Eso es concavidad en el punto medio, y con continuidad, concavidad.
+- Si $\mathcal R$ es un intervalo no degenerado (o, en general, tiene interior no vacío; G3) y $g$ es continua, (C1) equivale a que $B(v):=\log g(e^v)$ sea cóncava. Una dirección es inmediata. Para la otra, (C1) en un intervalo da que $B(v+d)-B(v)$ no crece al trasladar $v$ en cualquier $\delta$ chico, y por lo tanto en cualquier $\delta$. Eso es concavidad en el punto medio, y con continuidad, concavidad. Si $\mathcal R$ es finito o numerable sin interior, (C1) puede valer sin que $B$ sea cóncava: sólo controla traslaciones por los $\log(r_2/r_1)$ disponibles.
 
 ---
 
@@ -100,9 +112,9 @@ Ejemplos (verificados en `exp05`):
 | Lognormal | $-1-\log x/\sigma^2$ | $\infty$ |
 | Gamma inversa$(\alpha)$ | $-\alpha-1+1/x$ | $\infty$ |
 
-**Corolario 1 [D].** Si $B$ es cóncava, el orden vale para toda previa admisible si y sólo si, para todo período $t$ y todo $n$ con $n+1\in\mathcal N_t$,
+**Corolario 1 [D].** Bajo (P), si $B$ es cóncava, el orden vale para toda previa admisible si y sólo si, para todo período $t$ y todo $n$ con $n+1\in\mathcal N_t$,
 $$r\longmapsto \frac{q_{t,n}(r)}{r^{\nu}}\quad\text{es no decreciente en }\mathcal R.$$
-Con severidad lognormal o Gamma inversa ($\nu=\infty$) falla para toda frecuencia.
+Con severidad lognormal o Gamma inversa ($\nu=\infty$) falla para toda frecuencia que cumpla (P0). Ahí (P0\*) no aplica, porque pide $\nu<\infty$.
 
 ---
 
@@ -126,7 +138,15 @@ Casos concretos (Gamma$(\kappa)$, $\nu=\kappa$):
 
 Así, los Thms 1 y 2 de Park–Kim–Bae–Ahn son **exactos**: sus condiciones suficientes también son necesarias si se pide el orden para toda previa.
 
-**Corolario 3 (no-go) [D].** Si $\sup\mathcal R=\infty$ y en algún período $t$ la frecuencia es $(a,b,0)$ con soporte infinito, el orden para toda previa admisible obliga a $a_t\equiv0$ en $\mathcal R$, es decir, Poisson en ese período. En particular, **con binomial negativa (con cualquier vínculo $r\mapsto(a(r),b(r))$, incluso con $\rho$ dependiente de $r$) y cualquier severidad de escala con $B$ cóncava, el orden falla para alguna previa.**
+**Clase de previas (G1).** El Modelo 1 del paper trabaja con previas con densidad, y la necesidad del Teorema 1 usa previas de dos puntos. Para las dos filas de Poisson el salto no hace falta: si $\beta<\kappa$, la función $\varphi=q_n r^{-\kappa}\propto r^{\beta-\kappa}$ es estrictamente decreciente, y la **Proposición 4** da la falla para **toda** previa no degenerada, con densidad o sin ella. Por eso los Thms 1 y 2 del paper también son exactos dentro de su clase de previas. Para un vínculo arbitrario sirve el siguiente lema.
+
+**Lema 4 (aproximación por densidades) [D].** Supongamos que cada $r\mapsto p_{s,n}(r)$ es continua, que $g$ es continua, y que $r_1,r_2$ son puntos interiores de $\mathcal R$. Si la previa $\tfrac12(\delta_{r_1}+\delta_{r_2})$ viola el orden (con $P(S_{t+1}>x\mid h')<P(S_{t+1}>x\mid h)$ para ciertos $h\le_Hh'$ y $x$), entonces también lo viola $\Pi_\delta=\tfrac12(U[r_1\pm\delta]+U[r_2\pm\delta])$ para todo $\delta$ chico, que tiene densidad continua por tramos.
+
+*Prueba.* $L(h\mid\cdot)$ y $L(h'\mid\cdot)$ son continuas y positivas. Por el lema de Scheffé, $p_{s,\cdot}(r')\to p_{s,\cdot}(r)$ en variación total cuando $r'\to r$, y la severidad de escala también es continua en $r$ en variación total; entonces $r\mapsto\bar F_r(x)$ es continua. Las predictivas bajo $\Pi_\delta$ son cocientes de integrales de funciones continuas, y tienden a las de la previa de dos puntos cuando $\delta\to0$. La desigualdad estricta se conserva. $\square$
+
+**Agregado: los Thms 3 y 4 del paper también son exactos.** Si $\mathcal R$ es un intervalo, para Poisson$(\lambda r)$ (o CMP$(\lambda r,\nu_{\rm CMP})$, que da $q_n=\lambda r/(n+1)^{\nu_{\rm CMP}}$ y por lo tanto la misma razón $c$) la condición (C2) se reduce a $c\,\Gamma_g(c)\le c$, es decir, $\Gamma_g\le1$: $g$ no creciente. Y (C1) se reduce a que $B$ sea cóncava. Juntas son exactamente A1 del paper ($-xg'/g\ge0$ y no decreciente), o $a\le1$ con Gamma, como en su Thm 4.
+
+**Corolario 3 (no-go) [D].** Bajo (P), con $B$ cóncava y $\nu<\infty$: si $\sup\mathcal R=\infty$ y en algún período $t$ la frecuencia es $(a,b,0)$ con soporte infinito, el orden para toda previa admisible obliga a $a_t\equiv0$ en $\mathcal R$, es decir, Poisson en ese período. En particular, **con binomial negativa (con cualquier vínculo $r\mapsto(a(r),b(r))$ que cumpla (P), incluso con $\rho$ dependiente de $r$) el orden falla para alguna previa.** (P) se cumple con (P0), por ejemplo con $\rho$ fijo y $a$ creciente, o con (P0\*), por ejemplo con $p_0$ constante y $p_1$ no creciente: es el vínculo con $p_0\equiv\tfrac12$ de la revisión, verificado en `exp07`. La previa que falla es de dos puntos. Si $p_{t,n}$ es continua en $r$ y $\mathcal R$ tiene interior, el Lema 4 da también una previa con densidad.
 
 *Prueba.* Como $0\le a_t<1$, si $a_t(r_0)>0$ entonces $a_t(r)\ge a_t(r_0)(r/r_0)^\nu\to\infty$ (porque $\nu>0$ por el Lema 2), absurdo. $\square$
 
@@ -134,12 +154,16 @@ Así, los Thms 1 y 2 de Park–Kim–Bae–Ahn son **exactos**: sus condiciones 
 
 ## 5. La clase (a,b,1)
 
-**Corolario 4 [D].** Si $p_{t,k}=(a_t+b_t/k)\,p_{t,k-1}$ para $k\ge2$, con $p_{t,0}$ libre, la condición del Corolario 1 equivale a:
-- $q_{t,0}(r)/r^\nu$ no decreciente, con $q_{t,0}=p_{t,1}/p_{t,0}$;
+**Corolario 4 [D].** Bajo (P), con $B$ cóncava y $\nu<\infty$: si $p_{t,k}=(a_t+b_t/k)\,p_{t,k-1}$ para $k\ge2$, con $p_{t,0}$ libre (puede ser $\equiv0$: leyes truncadas), la condición del Corolario 1 equivale a:
+- si $p_{t,0}>0$: $q_{t,0}(r)/r^\nu$ no decreciente, con $q_{t,0}=p_{t,1}/p_{t,0}$. Si $p_{t,0}\equiv0$, esta condición no aparece, porque $n=0\notin\mathcal N_t$;
 - **soporte infinito:** $a_t/r^\nu$ y $(a_t+b_t/2)/r^\nu$ no decrecientes, porque $a+\tfrac b{n+1}=\big(1-\tfrac2{n+1}\big)a+\tfrac2{n+1}\big(a+\tfrac b2\big)$ para $n\ge1$;
 - **soporte finito** (binomial cero-modificada): la chance $/r^\nu$ no decreciente.
 
-Si $\sup\mathcal R=\infty$ y el soporte es infinito, de nuevo $a_t\equiv0$ (en la $(a,b,1)$, $0\le a\le1$). Entonces la Poisson cero-modificada (con $q_0/r^\nu$ creciente) es la única posibilidad, y quedan **excluidas la BN cero-modificada o truncada, la ETNB y la logarítmica**. El modelo hurdle-Poisson comonótono de Lee et al. es un caso de la Poisson cero-modificada.
+Si $\sup\mathcal R=\infty$ y el soporte es infinito, de nuevo $a_t\equiv0$ (en la $(a,b,1)$, $0\le a\le1$; la Sibuya tiene $a=1$ y el argumento sigue valiendo). Entonces la Poisson cero-modificada o cero-truncada (con $q_0/r^\nu$ creciente cuando $p_0>0$) es la única posibilidad. Quedan **excluidas la BN cero-modificada o truncada, la ETNB y la logarítmica**, siempre que cumplan (P).
+- Para las **truncadas** ($p_0\equiv0$), (P) es (P0\*): basta que $p_{s,1}$ sea no creciente en $r$. Por ejemplo, la logarítmica con $a(r)$ no decreciente: $p_1=a/(-\log(1-a))$ es decreciente en $a$. O cualquier truncada con $N\mid r$ creciente en razón de verosimilitudes, porque entonces $p_1=1/\sum_{k\ge1}\prod q$ decrece.
+- Esta parte se corrigió el 02/12 (revisión G5). Antes se afirmaba sin la versión con $x\downarrow0$ del Paso 5 (Lema 3), y la prueba con $x=0$ no cubría las truncadas.
+
+El modelo hurdle-Poisson comonótono de Lee et al. es un caso de la Poisson cero-modificada.
 
 ---
 
@@ -169,7 +193,7 @@ La violación en $x=0$ ocurre exactamente cuando $y<2\log(3/2)$. Verificado en r
 
 ## 8. BN de media $\lambda R$ con $\kappa<1$: falla para toda previa con densidad más allá del pico
 
-**Teorema 5 [D].** Sean $N\mid r\sim$ BN$(\rho)$ de media $\lambda r$ en todos los períodos, $Y\mid r\sim$ Gamma$(\kappa,\text{escala }r)$ con $0<\kappa<1$, y $r^*=\frac{(1-\kappa)\rho}{\kappa\lambda}$, el máximo de $\varphi(r)=a(r)\,r^{-\kappa}$. Si la previa $\Pi$ tiene una densidad $\pi$ continua y positiva en algún punto $r_0>r^*$, entonces existen $T$ e historias $h\le_H h'$ con
+**Teorema 5 [D].** Sean $N\mid r\sim$ BN$(\rho)$ de media $\lambda r$ en todos los períodos, $Y\mid r\sim$ Gamma$(\kappa,\text{escala }r)$ con $0<\kappa<1$, y $r^*=\frac{(1-\kappa)\rho}{\kappa\lambda}$, el máximo de $\varphi(r)=a(r)\,r^{-\kappa}$. Si existen $r_0>r^*$ y un entorno $J_0\ni r_0$ tales que $\Pi|_{J_0}$ es absolutamente continua, con densidad $\pi$ continua en $r_0$ y $\pi(r_0)>0$ (fuera de $J_0$, $\Pi$ es arbitraria, con átomos o sin ellos; G6), entonces existen $T$ e historias $h\le_H h'$ con
 $$P(S_{T+1}>0\mid h')<P(S_{T+1}>0\mid h).$$
 Recíprocamente, para toda previa con soporte en $(0,r^*]$ el orden vale (Corolario 2).
 
@@ -181,7 +205,7 @@ Es $s>0$ porque $r_0>r^*$ da $\lambda r_0>(1-\kappa)(\rho+\lambda r_0)$. Salvo c
 $$\ell(r)=\log p_1(r)-\kappa\log r-\frac sr,\qquad \ell'(r)=\frac{1-\kappa}{r}-\frac{(\rho+1)\lambda}{\rho+\lambda r}+\frac{s}{r^2}.$$
 Sea $F(r)=r^2\ell'(r)=(1-\kappa)r-\frac{(\rho+1)\lambda r^2}{\rho+\lambda r}+s$. Entonces $F'(r)=(1-\kappa)-(\rho+1)\big(1-\frac{\rho^2}{(\rho+\lambda r)^2}\big)$ es estrictamente decreciente, así que $F$ es estrictamente cóncava. Además $F(0^+)=s>0$ y $F(r)\to-\infty$, porque $(\rho+1)>(1-\kappa)$. Por lo tanto $F$ tiene una única raíz positiva, que es $r_0$ (por la elección de $s$), y $F'(r_0)<0$: si fuera $F'(r_0)=0$, $r_0$ sería el máximo de $F$, con $F(r_0)=0<F(0^+)$. Entonces $r_0$ es el único máximo global de $\ell$ y $\ell''(r_0)=F'(r_0)/r_0^2<0$. Además $\ell\to-\infty$ en $0$ (por $-s/r$) y en $\infty$ (por $-\rho\log r$ y $-\kappa\log r$).
 
-**(B) Concentración.** Sea $h_T$ la historia con $T$ períodos así. Entonces $\Pi_T(dr)\propto e^{T(\ell(r)-\ell(r_0))}\pi(r)\,dr$. Las funciones $\varphi$ y $p_0(r)=(\rho/(\rho+\lambda r))^\rho$ son acotadas y $C^1$, con $\varphi'(r_0)<0$ y $p_0'<0$. Tomamos $\delta\in(0,r_0-r^*)$ tal que en $J=[r_0-\delta,r_0+\delta]$ valgan:
+**(B) Concentración.** Sea $h_T$ la historia con $T$ períodos así. Entonces $\Pi_T(dr)\propto e^{T(\ell(r)-\ell(r_0))}\pi(r)\,dr$. Las funciones $\varphi$ y $p_0(r)=(\rho/(\rho+\lambda r))^\rho$ son acotadas y $C^1$, con $\varphi'(r_0)<0$ y $p_0'<0$. Tomamos $\delta\in(0,r_0-r^*)$ tal que $J=[r_0-\delta,r_0+\delta]\subset J_0$ y que en $J$ valgan:
 - $\varphi',p_0'\le-m<0$;
 - $0<c_1\le\pi\le c_2$;
 - $\ell(r_0)-K(r-r_0)^2\le\ell(r)\le\ell(r_0)-k(r-r_0)^2$, con $0<k\le K$ (por Taylor).
@@ -199,7 +223,12 @@ $$\operatorname{Cov}_{\Pi_T}(\varphi,p_0)\ \ge\ \frac{c^2m^2}{T}-4\|\varphi\|_\i
 
 **Cuadro completo, BN de media $\lambda R$ con Gamma$(\kappa)$:**
 - con $\kappa\ge1$, falla para toda previa no degenerada (Proposición 4);
-- con $\kappa<1$, vale para toda previa con soporte en $(0,r^*]$ y falla para toda previa con densidad continua y positiva en algún punto $>r^*$ (Teorema 5). En particular, **falla para toda previa Gamma, lognormal, etc., con cualquier $\kappa>0$**: la conjetura del radar R9 queda demostrada.
+- con $\kappa<1$:
+  - vale para toda previa con soporte en $(0,r^*]$ (Corolario 2);
+  - falla para toda previa con densidad continua y positiva en algún punto $>r^*$ (Teorema 5), y para toda previa no degenerada con soporte en $[r^*,\infty)$ (Proposición 4, porque ahí $\varphi$ es estrictamente decreciente);
+  - **no es una dicotomía (G7).** Entre los dos casos hay previas que cumplen el orden aunque pongan masa más allá de $r^*$. Por ejemplo, con $\rho=2$, $\lambda=1$, $\kappa=\tfrac12$ ($r^*=2$), la previa de dos puntos $\{0{,}4;\ 3\}$ cumple el orden: $\varphi(3)\approx0{,}346\ge\varphi(0{,}4)\approx0{,}264$, así que (C2) vale en $\mathcal R=\{0{,}4;3\}$ y se aplica el Teorema 1.
+
+  Lo correcto es: **falla para toda previa con densidad continua y positiva en algún punto más allá de $r^*$, en particular para toda previa Gamma, lognormal, etc., con cualquier $\kappa>0$.** La conjetura del radar R9, formulada para esas previas, queda demostrada.
 
 ## 9. Lo que queda
 

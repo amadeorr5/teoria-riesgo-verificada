@@ -1,0 +1,6 @@
+logaritmica        kappa=0.5: p0=(0.000,0.000) psi1>psi2: True; (F1-F2)/x^nu = [np.float64(0.47069), np.float64(0.46486), np.float64(0.46261)] pred 0.46150; w(h)=0.4575 w(h')=0.4221; P(S<=1e-3|h')-P(S<=1e-3|h) = 5.205e-04 VIOLA
+logaritmica        kappa=1.0: p0=(0.000,0.000) psi1>psi2: True; (F1-F2)/x^nu = [np.float64(0.5385), np.float64(0.54076), np.float64(0.54099)] pred 0.54101; w(h)=0.3275 w(h')=0.1958; P(S<=1e-3|h')-P(S<=1e-3|h) = 7.120e-05 VIOLA
+BN cero-truncada   kappa=0.5: p0=(0.000,0.000) psi1>psi2: True; (F1-F2)/x^nu = [np.float64(0.33206), np.float64(0.31769), np.float64(0.3131)] pred 0.31098; w(h)=0.2523 w(h')=0.2261; P(S<=1e-3|h')-P(S<=1e-3|h) = 2.626e-04 VIOLA
+BN cero-truncada   kappa=1.0: p0=(0.000,0.000) psi1>psi2: True; (F1-F2)/x^nu = [np.float64(0.29958), np.float64(0.29996), np.float64(0.3)] pred 0.30000; w(h)=0.1630 w(h')=0.0887; P(S<=1e-3|h')-P(S<=1e-3|h) = 2.228e-05 VIOLA
+BN p0=1/2 const    kappa=0.5: p0=(0.500,0.500) psi1>psi2: True; (F1-F2)/x^nu = [np.float64(0.16846), np.float64(0.16274), np.float64(0.16084)] pred 0.15994; w(h)=0.4575 w(h')=0.3539; P(S<=1e-3|h')-P(S<=1e-3|h) = 5.331e-04 VIOLA
+BN p0=1/2 const    kappa=1.0: p0=(0.500,0.500) psi1>psi2: True; (F1-F2)/x^nu = [np.float64(0.18692), np.float64(0.18744), np.float64(0.18749)] pred 0.18750; w(h)=0.3275 w(h')=0.1544; P(S<=1e-3|h')-P(S<=1e-3|h) = 3.244e-05 VIOLA
