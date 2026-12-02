@@ -1,6 +1,6 @@
 # 03 — Determinantes D_n en el modelo de riesgo discreto con prima 2 (conjetura de Grigutis–Jankauskas)
 
-**Estado:** Demostrado en papel (prueba elemental en `PRUEBA.md`, cada paso verificado en racionales exactos); falta Lean
+**Estado:** Completo (sin `sorry`): prueba en `PRUEBA.md` y formalización en `lean/DeterminantesRuina.lean`
 **Inicio:** 2026-12-02
 
 ## Enunciado
@@ -18,7 +18,8 @@ W(n) = u + 2n − Σ_{i≤n} Z_i, con Z_i i.i.d. en ℕ₀, h_k = P(Z = k) y h�
 3. Versión algebraica sin probabilidad (Lemas 1 y 2 de PRUEBA.md), pensada para Lean.
 
 ## Estado de la formalización
-- Pendiente. Plan: `Main.lean` con α, β por recursión fuerte, Lema 1 por inducción y Lema 2 como identidad de vectores en ℚ o ℝ.
+- Archivo: `lean/DeterminantesRuina.lean`. Teorema final: `grigutis_jankauskas'`. Sin `sorry`; los únicos axiomas son propext, Classical.choice y Quot.sound.
+- Compilar: `lake env lean proyectos/03-determinantes-ruina-discreta/lean/DeterminantesRuina.lean` (desde la raíz del repo).
 
 ## Decisiones
 - 2026-12-02: se numera 03 (las entradas "02-recursion-panjer" y "03-stop-loss-ruina" del índice eran planes viejos y no tenían carpeta).

@@ -2,7 +2,7 @@
 
 **Autor:** Amadeo Rodríguez Ribas (Facultad de Ciencias Económicas, Universidad de Buenos Aires; ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas, buscar literatura y verificar las cuentas.
 
-**Estado:** demostrado (prueba elemental, escrita abajo). Cada paso está chequeado con aritmética exacta (`experimentos/exp01`, `exp02`). La formalización en Lean todavía no está.
+**Estado:** demostrado. Hay dos pruebas elementales: la de §2–§5 y la directa de §7. Cada paso está chequeado con aritmética exacta (`experimentos/exp01`–`exp03`). **La prueba de §7 está formalizada en Lean 4 + Mathlib** (`lean/DeterminantesRuina.lean`): compila sin `sorry` y `#print axioms` da sólo `propext`, `Classical.choice` y `Quot.sound`.
 
 ---
 
@@ -144,3 +144,57 @@ $D^{(\kappa)}_N=\big((-1)^{\kappa-1}\big)^N/\prod_{j<N}p_{j,\kappa}$. Eso prueba
 
 - `exp01_formula_producto.py`: $D_N\prod_{j<N}\beta_j=(-1)^N$ y la Conjetura 1 para 700 leyes (soporte hasta 7, $h_0$ chico, mucha masa en impares, $\mathbb EZ$ a ambos lados de 2), $N\le23$, en racionales exactos. Aquí $\beta_j$ se calcula independientemente, resolviendo el sistema lineal de primer paso de la cadena matada. Resultado: 0 fallas.
 - `exp02_simbolico_y_kappa.py`: (a) la identidad es exacta como identidad de funciones racionales en $h_0,\dots,h_3$ simbólicos, $N\le5$; (b) caso $\kappa=3,4$; (c) límite $\beta_j\to\theta$.
+
+## 7. Prueba directa (la formalizada en Lean)
+
+Esta segunda prueba evita la construcción recursiva de $\alpha_j,\beta_j$: los números $c_{i,j},d_{i,j}$ se definen por fórmulas cerradas en términos de $x,y$, y se demuestra por inducción que son "probabilidades".
+
+**Definiciones.** Para $i,j\ge0$:
+
+$$
+c_{i,j}=\frac{x_iy_{j+1}-y_ix_{j+1}}{D_j},\qquad d_{i,j}=\frac{y_ix_j-x_iy_j}{D_j},\qquad
+\sigma_j=\sum_{i=1}^{j}h_{j+2-i}c_{i,j},\qquad\tau_j=\sum_{i=1}^{j}h_{j+2-i}d_{i,j}.
+$$
+
+Si $D_j\ne0$, por Cramer, $c_{i,j},d_{i,j}$ son las coordenadas de $(x_i,y_i)$ en la base $\{(x_j,y_j),(x_{j+1},y_{j+1})\}$. Además $c_{j,j}=1$, $d_{j,j}=0$, $c_{j+1,j}=0$ y $d_{j+1,j}=1$.
+
+**Dos identidades** (sólo usan la recurrencia en $n=j$; Lean: `h0_D_succ`, `h0_cc_succ`):
+
+$$
+h_0D_{j+1}=-D_j+\sum_{i=1}^{j}h_{j+2-i}\,(x_iy_{j+1}-y_ix_{j+1}),\tag{I1}
+$$
+$$
+h_0\,(x_jy_{j+2}-y_jx_{j+2})=-\Big(h_1D_j+\sum_{i=1}^{j}h_{j+2-i}\,(y_ix_j-x_iy_j)\Big).\tag{I2}
+$$
+
+*Prueba de (I1).* Se reemplazan $h_0x_{j+2}$ y $h_0y_{j+2}$ por la recurrencia en $h_0D_{j+1}=x_{j+1}(h_0y_{j+2})-y_{j+1}(h_0x_{j+2})$. El término $i=j+1$ de la suma se cancela. (I2) sale igual.
+
+**Invariante** (Lean: `Inv`, `inv_all`). Para todo $j$: $D_j\ne0$ y, para $0\le i\le j$, $c_{i,j}\ge0$, $d_{i,j}\ge0$ y $c_{i,j}+d_{i,j}\le1$.
+
+*Base.* $D_0=1$, $c_{0,0}=1$, $d_{0,0}=0$.
+
+*Paso $j\to j+1$.* Por el invariante, $\sigma_j,\tau_j\ge0$ y $\sigma_j+\tau_j\le\sum_{k=2}^{j+1}h_k\le1-h_0-h_1$. Así $1-\sigma_j\ge h_0+h_1+\tau_j>0$. Escribiendo (I1) e (I2) con $c,d$:
+
+$$
+h_0D_{j+1}=-D_j(1-\sigma_j),\qquad h_0(x_jy_{j+2}-y_jx_{j+2})=-D_j(h_1+\tau_j).
+$$
+
+Luego $D_{j+1}\ne0$. Para $i\le j$, las identidades polinomiales (Cramer)
+
+$$
+D_j(x_iy_{j+2}-y_ix_{j+2})=(x_iy_{j+1}-y_ix_{j+1})(x_jy_{j+2}-y_jx_{j+2})+(y_ix_j-x_iy_j)D_{j+1},
+\qquad y_ix_{j+1}-x_iy_{j+1}=-(x_iy_{j+1}-y_ix_{j+1})
+$$
+
+dan
+
+$$
+c_{i,j+1}=c_{i,j}\,\alpha_j+d_{i,j},\qquad d_{i,j+1}=c_{i,j}\,\beta_j,\qquad
+\alpha_j=\frac{h_1+\tau_j}{1-\sigma_j}\ge0,\quad \beta_j=\frac{h_0}{1-\sigma_j}>0,
+$$
+
+con $\alpha_j+\beta_j\le1$. Entonces $c_{i,j+1},d_{i,j+1}\ge0$ y $c_{i,j+1}+d_{i,j+1}=c_{i,j}(\alpha_j+\beta_j)+d_{i,j}\le c_{i,j}+d_{i,j}\le1$. Para $i=j+1$: $c=1$, $d=0$. $\square$
+
+**Conclusión** (Lean: `D_succ`, `grigutis_jankauskas`). $D_{j+1}=-D_j\,r_j$ con $r_j=(1-\sigma_j)/h_0\ge1$, porque $\sigma_j\le\sum_{k\ge2}h_k\le1-h_0$. Por lo tanto $D_{j+2}=D_j\,r_jr_{j+1}$, y de $D_0=1$ salen $1\le D_{2n}\le D_{2n+2}$ y $D_{2n+3}\le D_{2n+1}\le-1$. $\blacksquare$
+
+**Enunciado en Lean** (`grigutis_jankauskas'`): para todo `h : ℕ → ℝ` con `∀ k, 0 ≤ h k`, `0 < h 0` y `∀ n, ∑ k ∈ range n, h k ≤ 1`, y para `x = xGJ h`, `y = yGJ h` (las sucesiones (5)–(6), definidas por recursión), vale `1 ≤ D (2n) ∧ D (2n) ≤ D (2n+2) ∧ D (2n+3) ≤ D (2n+1) ∧ D (2n+1) ≤ -1` para todo `n`. La versión `grigutis_jankauskas` vale para cualquier par `x, y` que cumpla la recurrencia y los valores iniciales.
