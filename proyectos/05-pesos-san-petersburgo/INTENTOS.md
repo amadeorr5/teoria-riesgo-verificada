@@ -47,3 +47,14 @@
 - l.78: en el Teorema 2(b) se descarta primero a ≤ m, con S ≤ 3·2^{m−2} + ε2^{m−1} < 2^{m+1}.
 - l.135: la revisión muestra que el término x^{−2} se anula debajo de las potencias de 2, así que decide el tercer orden.
 - README: el Teorema 4 da sólo ⊆ del Teorema 1 y el caso ℓ > k del Teorema 3, y se agrega a lo nuevo. Se agrega la nota sobre Müller (2609.26398, Thm 2.1), cuyo caso (1−ε, ε) sale del Teorema 2(a).
+
+## Intento 9 (2026-12-02): cola del par A=(1/2,1/8⁴), B=(1/4³,1/8²), y Conjetura 6
+- **Idea.** Medir el perfil de D(x) = P(S_B ≥ x) − P(S_A ≥ x) por fase, para ver qué orden decide y si hay logaritmos.
+- **Qué se testeó.**
+  - `exp09_perfil_cola.py`, exacto, con N = 10, 12, 14.
+  - Conjetura 6: `exp07_mayorizacion.py 5 7 512`, con salida en `exp08_conj6_salida.txt`: 21 vectores, 420 pares.
+- **Resultado [N].**
+  - En las fases u/2^N ∈ [7/4, 2] (u = 8x), el orden 2 se anula y decide el orden 3. El mínimo de D·u³ es 570, 513 y 473, con diferencias que decrecen. Eso sugiere un límite positivo sin logaritmos, y concuerda con la revisión (D·x³ ≈ 0,85–0,9).
+  - Conjetura 6: tampoco hay contraejemplos en 420 pares. Hay 50 pares con dominancia sin refinamiento y 8 pares con mayorización sin dominancia.
+- **Por qué la cola no se cierra todavía.** Probar la cola exige el desarrollo a tercer orden, uniforme en la fase y con constantes explícitas. Hay que condicionar en hasta tres términos grandes, y los coeficientes dependen de colas de subsumas a escala r ~ 2^N, que a su vez tienen su propio desarrollo. Queda escrito el plan en TEOREMA.md. **La refutación de la Conjetura 5 sigue siendo numérica, no demostrada.**
+- **Observación útil para la Conjetura 6.** En el evento "algún término ≥ 2^{N+1}", B pierde −(e₂(B) − e₂(A))2^{−2N} = −3·2^{−2N} (e₂ es la simétrica elemental, Schur-cóncava). La ganancia de B viene de "un término = 2^N y el resto ≥ r". Un enfoque posible para la Conjetura 6 es encontrar una fase donde c₂ sea proporcional a una función Schur-convexa de las sumas parciales ordenadas.

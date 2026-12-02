@@ -132,9 +132,22 @@ Por el Lema 2, $P(\theta X\ge2^s)=2^{1-s}\theta\,g(s+L(\theta))$.
 
 **Actualización (02/12, `exp06`–`exp07`): la Conjetura 5 es probablemente FALSA [N].** Probé todos los vectores de Kraft con $k\le4$ y largo $\le6$ (12 vectores, 132 pares ordenados), con dominancia exacta en todos los umbrales $\le2^{10}$. Hay 9 pares que dominan **sin** que $\varphi$ refine a $\theta$. El más chico es
 $$\theta=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)\ \le_{st}\ \varphi=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)\quad(\text{verificado hasta }y\le2^{13}).$$
-No es una prueba: falta controlar la cola $y>2^{13}$, donde los términos de primer orden coinciden. Corrección de la revisión: justo debajo de las potencias de 2 **el término de orden $x^{-2}$ también se anula**, y el que decide es el de **tercer orden**, $(F_A-F_B)\,x^3\approx0{,}85$. La revisión verificó la dominancia exacta en todos los átomos $<2^{17}$. Tampoco sale por bloques: reduciendo a $(\tfrac23,\tfrac16,\tfrac16)$ contra $(\tfrac13,\tfrac13,\tfrac13)$, ninguno de los dos domina (`exp04`).
+No es una prueba: falta controlar la cola $y>2^{13}$, donde los términos de primer orden coinciden. Corrección de la revisión: justo debajo de las potencias de 2 **el término de orden $x^{-2}$ también se anula**, y el que decide es el de **tercer orden**, $(F_A-F_B)\,x^3\approx0{,}85$. La revisión verificó la dominancia exacta en todos los átomos $<2^{17}$.
 
-**Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan.
+*Perfil de la cola [N] (`exp09`, en la red $u=8x$, con $N=10,12,14$).* Sea $D=P(S_B\ge x)-P(S_A\ge x)$.
+- Para fases $u/2^N\in[\tfrac74,2]$, $D\,u^2$ se divide por 4 cada dos pasos de $N$. Ahí el coeficiente de orden 2 es nulo y $D\asymp u^{-3}$.
+- Para fases menores, $D\,u^2$ se estabiliza en un valor positivo (orden 2), o crece (orden 1, cerca de $u/2^N=1^+$).
+- El mínimo de $D\,u^3$ sobre la fase vale 570, 513 y 473 para $N=10,12,14$ (diferencias 57 y 40, que decrecen). Está en la fase 1,89, 1,82 y 1,78, que se acerca a $\tfrac74$ desde arriba. En $x$, eso es $D\,x^3=D\,u^3/512\approx0{,}9$, compatible con el 0,85 de la revisión.
+- Sugiere un límite positivo, sin términos logarítmicos.
+
+**Plan de prueba de la cola (no hecho).** Hay que desarrollar $P(S\ge2^N\varphi)$ hasta orden $2^{-3N}$, uniformemente en $\varphi$. Se condiciona en los términos de tamaño $2^N$ y $2^{N-1}$ (a lo sumo tres "grandes"), con cotas explícitas para el resto. Después hay que probar:
+- $c_2\equiv0$ en $[\tfrac74,2]$ y $c_2\ge\delta>0$ en el resto;
+- $c_3>0$ en $[\tfrac74,2]$;
+- que el resto es $\le K2^{-4N}$ con $K$ explícito.
+
+Junto con el chequeo finito hasta $2^{17}$, eso refuta la Conjetura 5. Tampoco sale por bloques: reduciendo a $(\tfrac23,\tfrac16,\tfrac16)$ contra $(\tfrac13,\tfrac13,\tfrac13)$, ninguno de los dos domina (`exp04`).
+
+**Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización, y tampoco en 420 pares más ($k\le5$, largo $\le7$, umbrales $\le2^9$; `exp08_conj6_salida.txt`). En ese rango hay 50 pares con dominancia sin refinamiento. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan.
 
 ## 6. Qué sigue
 
