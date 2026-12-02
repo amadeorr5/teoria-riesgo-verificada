@@ -41,12 +41,13 @@ def prueba(ms, orden):
         Aub.append([-x for x in fila]); bub.append(-(b - a) * kk)
     r = optimize.linprog(np.zeros(len(var)), A_ub=Aub, b_ub=bub, A_eq=Aeq, b_eq=beq, bounds=list(zip([0] * len(var), ub)), method="highs")
     return r.status == 0
-tab = {}
-for it in range(int(sys.argv[2]) if len(sys.argv) > 2 else 200):
-    n = rng.randint(2, 5); ms = [dec() for _ in range(n)]
-    if sum(1 - m[0] for m in ms) <= 1: continue
-    q = [m[2] for m in ms]; al = [1 - m[0] for m in ms]
-    res = (prueba(ms, sorted(range(n), key=lambda i: -q[i])), prueba(ms, sorted(range(n), key=lambda i: q[i])),
-           prueba(ms, sorted(range(n), key=lambda i: -al[i])), any(prueba(ms, list(o)) for o in itertools.permutations(range(n))))
-    tab[res] = tab.get(res, 0) + 1
-print("(q desc, q asc, alpha desc, algún orden):", tab)
+if __name__ == "__main__":
+    tab = {}
+    for it in range(int(sys.argv[2]) if len(sys.argv) > 2 else 200):
+        n = rng.randint(2, 5); ms = [dec() for _ in range(n)]
+        if sum(1 - m[0] for m in ms) <= 1: continue
+        q = [m[2] for m in ms]; al = [1 - m[0] for m in ms]
+        res = (prueba(ms, sorted(range(n), key=lambda i: -q[i])), prueba(ms, sorted(range(n), key=lambda i: q[i])),
+               prueba(ms, sorted(range(n), key=lambda i: -al[i])), any(prueba(ms, list(o)) for o in itertools.permutations(range(n))))
+        tab[res] = tab.get(res, 0) + 1
+    print("(q desc, q asc, alpha desc, algún orden):", tab)
