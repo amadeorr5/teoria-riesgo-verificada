@@ -131,8 +131,8 @@ Por el Lema 2, $P(\theta X\ge2^s)=2^{1-s}\theta\,g(s+L(\theta))$.
 - Evidencia: `exp04`, exacto hasta $y\le2^9$. En los 4 pares de refinamiento domina en la dirección predicha y no al revés. En los 3 pares con masas iguales pero refinamientos cruzados, ninguno domina.
 
 **Actualización (02/12, `exp06`–`exp07`): la Conjetura 5 es probablemente FALSA [N].** Probé todos los vectores de Kraft con $k\le4$ y largo $\le6$ (12 vectores, 132 pares ordenados), con dominancia exacta en todos los umbrales $\le2^{10}$. Hay 9 pares que dominan **sin** que $\varphi$ refine a $\theta$. El más chico es
-$$\theta=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)\ \le_{st}\ \varphi=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)\quad(\text{verificado hasta }y\le2048).$$
-No es una prueba: falta controlar la cola $y>2^{11}$, donde los términos de primer orden coinciden y decide el segundo orden. Tampoco sale por bloques: reduciendo a $(\tfrac23,\tfrac16,\tfrac16)$ contra $(\tfrac13,\tfrac13,\tfrac13)$, ninguno de los dos domina (`exp04`).
+$$\theta=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)\ \le_{st}\ \varphi=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)\quad(\text{verificado hasta }y\le2^{13}).$$
+No es una prueba: falta controlar la cola $y>2^{13}$, donde los términos de primer orden coinciden y decide el segundo orden. Tampoco sale por bloques: reduciendo a $(\tfrac23,\tfrac16,\tfrac16)$ contra $(\tfrac13,\tfrac13,\tfrac13)$, ninguno de los dos domina (`exp04`).
 
 **Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan.
 
