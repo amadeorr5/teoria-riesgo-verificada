@@ -213,4 +213,4 @@ Amadeo confirmó los enunciados del punto de control.
 - El número real del manuscrito es **EUAJ-D-26-00211**; el EUAJ-S-26-00253 anotado arriba no es el que usa la revista.
 - El 01/12 la oficina editorial devolvió el envío porque faltaba el mail del autor de correspondencia.
 - Se agregó la línea "Corresponding author" debajo del ORCID. Sigue en 5 páginas y ya incluye la corrección de `tsum`.
-- Falta que Amadeo reemplace el PDF en Editorial Manager y lo apruebe.
+- 02/12: PDF reemplazado y aprobado en Editorial Manager. El PDF que armó EM se revisó y está bien (5 páginas más la portada, con el mail y sin referencias rotas).
