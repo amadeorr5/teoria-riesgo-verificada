@@ -100,3 +100,32 @@ Dadas marginales $F_1,\dots,F_n$ en $\mathbb N_0$, sea $D_n = \{X_1+\dots+X_n : 
   Cada uno prueba que son pmf, que son unimodales (en `Estricta`, estrictamente), que hay acoplamientos (o sea, que el enunciado no es vacío) y `no_existe_minimo`.
 - Técnica: `decide` sobre `ℚ` se traba (no reduce `Rat.add`), así que todo se escala a `ℤ` y se verifica con `decide +kernel`, sin `native_decide`. `lake build` completo da OK y `#print axioms` muestra sólo propext, Classical.choice y Quot.sound.
 - **PUNTO DE CONTROL PENDIENTE (Amadeo):** confirmar que los enunciados Lean dicen lo que dice el LaTeX. Están en la bitácora diaria del 02/12. Amadeo pidió seguir sin parar, así que se demostró igual, pero no se publica nada hasta que lo confirme.
+
+## 2026-12-02 (cont.) — Fase 3: novedad, caso homogéneo y certificados de existencia en Lean
+
+### Chequeo de novedad (fuentes leídas el 02/12/2026)
+- **Bernard, Jiang & Wang (2014), IME** (PDF leído). El Ejemplo 3.1 tiene marginales uniformes en {0,3,8}, {0,6,16} y {0,7,13}: en la grilla entera tienen huecos, así que **no son unimodales**. Los teoremas 3.1–3.3 tratan el caso **homogéneo** (F₁ = … = Fₙ) con densidades decrecientes. En §7 los autores esperan que la cota sea alcanzable "para todas las densidades unimodales" bajo condiciones de suavidad, y dicen que el caso heterogéneo está abierto incluso con densidades decrecientes.
+- **Mohammed (2026), arXiv:2604.17490, "Joint Exclusivity"** (resumen e introducción). Trabaja con agregados de frecuencia y severidad, no con marginales enteras arbitrarias. La introducción dice que con severidades heterogéneas los extremos pueden no existir. Sin verificar todavía: el Apéndice B tendría un contraejemplo con tres líneas heterogéneas. **Pendiente: leer el Apéndice B** y ver si sus marginales son unimodales.
+- **Veredicto provisorio:** no encontré publicado un contraejemplo **unimodal** (y menos estrictamente unimodal) de existencia del mínimo convexo. El nuestro es heterogéneo y discreto, así que no contradice la expectativa de BJW, que es homogénea y continua, pero sí marca el límite en el caso heterogéneo.
+
+### Hallazgo 7: caso homogéneo (`exp07_homogeneo.py`)
+- n copias de una misma pmf unimodal (picos, mesetas, geométricas, log-cóncavas y picos asimétricos), con n = 3 y L = 3..8, y con n = 4 y L = 3..5: **0 candidatos en 2.700 casos**. Es compatible con la expectativa de BJW en el caso discreto. Los contraejemplos unimodales necesitan **heterogeneidad** (modas en lugares distintos).
+- Nueva conjetura **C2**: con marginales iguales y unimodales en ℤ, el mínimo convexo existe.
+
+### Lean: el otro lado, certificados de existencia
+- `taylor_discreto` y `taylor_stoploss`: para φ en los enteros, φ(s) = φ(0) + s·Δφ(0) + Σⱼ Δ²φ(j)(s−j−1)₊.
+- `dif2_nonneg`: si φ es convexa, Δ²φ ≥ 0.
+- **`cx_de_stoploss`**: si dos acoplamientos de las mismas marginales cumplen E(S−k)₊ ≤ E(S'−k)₊ para todo k ∈ ℕ, entonces E φ(S) ≤ E φ(S') para toda φ convexa. La igualdad de medias sale de `suma_potenciales`.
+- **`es_minimo_de_certificados`** / **`es_minimo_de_enteros`**: alcanza con un acoplamiento y, para cada k, potenciales duales factibles cuyo valor iguale E_{π*}(S−k)₊ para concluir `EsMinimoConvexo`. Todas las hipótesis son cuentas finitas en ℤ.
+- Ejemplo `Binomiales`: Bin(2,3/10), Bin(3,1/2) y Bin(4,1/5). **`existe_minimo`** queda probado. La ley de la suma mínima es P(S=2) = 127/1250, P(S=3) = 1121/1250 y P(S=4) = 1/625.
+- `lake build` completo da OK. `#print axioms` (de `existe_minimo`, `cx_de_stoploss` y `es_minimo_de_certificados`) muestra sólo propext, Classical.choice y Quot.sound.
+- Scripts: `certificado_existencia.py` (acoplamiento exacto y potenciales exactos por holgura complementaria) y `exportar_existencia.py`.
+
+### Enunciado para el punto de control (agregado)
+- **LaTeX.** Para X₁ ~ Bin(2,0.3), X₂ ~ Bin(3,0.5) y X₃ ~ Bin(4,0.2) existe un acoplamiento π* tal que S* ≤cx S para toda suma S con esas marginales.
+- **Lean.** `EsMinimoConvexo f1 f2 f3 (fun a b c => P a b c / 5000)`.
+
+### Pendientes
+- [ ] Mohammed (2026), Apéndice B: ¿sus marginales son unimodales?
+- [ ] Teoría para C1 (log-cóncavas) y C2 (homogéneas unimodales): condiciones para que G_c sea alcanzable.
+- [ ] Nota en LaTeX (inglés) con los dos lados certificados.

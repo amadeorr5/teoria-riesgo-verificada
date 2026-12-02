@@ -216,6 +216,92 @@ theorem f_estrictamenteUnimodal :
 
 end Estricta
 
+/-! ## Contraste: un caso donde el mínimo SÍ existe -/
+
+/-! ### Binomiales
+
+Marginales `Bin(2, 3/10)`, `Bin(3, 1/2)` y `Bin(4, 1/5)` (todas log-cóncavas).
+
+La suma mínima tiene ley P(S=2) = 127/1250, P(S=3) = 1121/1250, P(S=4) = 1/625. -/
+namespace Binomiales
+
+def F1 : Fin 3 → ℤ := ![2450, 2100, 450]
+def F2 : Fin 4 → ℤ := ![625, 1875, 1875, 625]
+def F3 : Fin 5 → ℤ := ![2048, 2048, 768, 128, 8]
+noncomputable def f1 : Fin 3 → ℝ := fun v => (F1 v : ℝ) / 5000
+noncomputable def f2 : Fin 4 → ℝ := fun v => (F2 v : ℝ) / 5000
+noncomputable def f3 : Fin 5 → ℝ := fun v => (F3 v : ℝ) / 5000
+
+/-- Acoplamiento minimal (escalado por 5000). -/
+def P : Fin 3 → Fin 4 → Fin 5 → ℤ :=
+  ![![![0, 0, 0, 128, 8], ![0, 0, 729, 0, 0], ![0, 960, 0, 0, 0], ![625, 0, 0, 0, 0]],
+    ![![0, 0, 39, 0, 0], ![508, 638, 0, 0, 0], ![915, 0, 0, 0, 0], ![0, 0, 0, 0, 0]],
+    ![![0, 450, 0, 0, 0], ![0, 0, 0, 0, 0], ![0, 0, 0, 0, 0], ![0, 0, 0, 0, 0]]]
+
+/-- Potenciales de Kantorovich, uno por cada `k < 12` (escalados por 1). -/
+def U1 : Fin 12 → Fin 3 → ℤ :=
+  ![![-2, -1, 0],
+    ![-2, -1, 0],
+    ![-2, -1, 0],
+    ![0, 0, 0],
+    ![0, 0, 0],
+    ![0, 0, 0],
+    ![0, 0, 0],
+    ![0, 0, 0],
+    ![0, 0, 0],
+    ![0, 0, 0],
+    ![0, 0, 0],
+    ![0, 0, 0]]
+
+def U2 : Fin 12 → Fin 4 → ℤ :=
+  ![![-3, -2, -1, 0],
+    ![-3, -2, -1, 0],
+    ![-3, -2, -1, 0],
+    ![0, 0, 0, 0],
+    ![0, 0, 0, 0],
+    ![0, 0, 0, 0],
+    ![0, 0, 0, 0],
+    ![0, 0, 0, 0],
+    ![0, 0, 0, 0],
+    ![0, 0, 0, 0],
+    ![0, 0, 0, 0],
+    ![0, 0, 0, 0]]
+
+def U3 : Fin 12 → Fin 5 → ℤ :=
+  ![![5, 6, 7, 8, 9],
+    ![4, 5, 6, 7, 8],
+    ![3, 4, 5, 6, 7],
+    ![0, 0, 0, 0, 1],
+    ![0, 0, 0, 0, 0],
+    ![0, 0, 0, 0, 0],
+    ![0, 0, 0, 0, 0],
+    ![0, 0, 0, 0, 0],
+    ![0, 0, 0, 0, 0],
+    ![0, 0, 0, 0, 0],
+    ![0, 0, 0, 0, 0],
+    ![0, 0, 0, 0, 0]]
+
+theorem f_eq : f1 = (fun v => (F1 v : ℝ) / ((5000 : ℤ) : ℝ)) ∧
+    f2 = (fun v => (F2 v : ℝ) / ((5000 : ℤ) : ℝ)) ∧ f3 = (fun v => (F3 v : ℝ) / ((5000 : ℤ) : ℝ)) := by
+  refine ⟨?_, ?_, ?_⟩ <;> funext v <;> simp [f1, f2, f3]
+
+/-- Las marginales suman uno. -/
+theorem f_masa : ∑ v, F1 v = 5000 ∧ ∑ v, F2 v = 5000 ∧ ∑ v, F3 v = 5000 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- **Existe la suma mínima en orden convexo**, y la da el acoplamiento `P / 5000`. -/
+theorem existe_minimo :
+    EsMinimoConvexo f1 f2 f3 (fun a b c => (P a b c : ℝ) / ((5000 : ℤ) : ℝ)) := by
+  obtain ⟨e1, e2, e3⟩ := f_eq
+  rw [e1, e2, e3]
+  exact es_minimo_de_enteros F1 F2 F3 5000 P 5000 U1 U2 U3 1
+    (by norm_num) (by norm_num) (by norm_num)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)
+
+end Binomiales
+
+
 /-! ### Chequeo de axiomas -/
 
 #print axioms PicoMeseta.no_existe_minimo
@@ -224,5 +310,8 @@ end Estricta
 #print axioms Estricta.no_existe_minimo
 #print axioms Estricta.f_unimodal
 #print axioms Estricta.f_estrictamenteUnimodal
+#print axioms Binomiales.existe_minimo
+#print axioms cx_de_stoploss
+#print axioms es_minimo_de_certificados
 
 end OrdenConvexo

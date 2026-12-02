@@ -14,6 +14,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Intervals
 
 /-!
 # Suma mínima en orden convexo con marginales enteras (Proyecto 02)
@@ -166,6 +167,178 @@ theorem no_existe_minimo_de_certificado {f₁ : Fin n₁ → ℝ} {f₂ : Fin n�
   rw [lin] at hd
   nlinarith [mul_le_mul_of_nonneg_left c₁ hw₁, mul_le_mul_of_nonneg_left c₂ hw₂]
 
+/-! ### De las stop-loss a todas las funciones convexas
+
+Para sumas con valores enteros alcanza con comparar `E(S - k)₊` en cada `k ∈ ℕ`: toda `φ` convexa
+coincide en los enteros con `φ 0 + s (φ 1 - φ 0) + ∑ⱼ Δ²φ(j) (s - j - 1)₊`, con `Δ²φ(j) ≥ 0`. -/
+
+/-- Segunda diferencia de `φ` en `j`. -/
+def dif2 (φ : ℝ → ℝ) (j : ℕ) : ℝ := φ ((j : ℝ) + 2) - 2 * φ ((j : ℝ) + 1) + φ j
+
+/-- Fórmula de Taylor discreta. -/
+theorem taylor_discreto (φ : ℝ → ℝ) (s : ℕ) :
+    φ s = φ 0 + s * (φ 1 - φ 0) + ∑ j ∈ range s, dif2 φ j * ((s : ℝ) - 1 - j) := by
+  induction s with
+  | zero => simp
+  | succ s ih =>
+    have tel : ∑ j ∈ range s, dif2 φ j = (φ ((s : ℝ) + 1) - φ s) - (φ 1 - φ 0) := by
+      have h := Finset.sum_range_sub (fun j : ℕ => φ ((j : ℝ) + 1) - φ j) s
+      simp only [Nat.cast_add, Nat.cast_one, Nat.cast_zero, zero_add] at h
+      rw [← h]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      simp only [dif2]
+      ring_nf
+    have hs : ∑ j ∈ range s, dif2 φ j * (((s + 1 : ℕ) : ℝ) - 1 - j) =
+        ∑ j ∈ range s, dif2 φ j * ((s : ℝ) - 1 - j) + ∑ j ∈ range s, dif2 φ j := by
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      push_cast; ring
+    rw [Finset.sum_range_succ, hs]
+    push_cast
+    linarith
+
+/-- La misma fórmula con stop-loss, para `s ≤ N`. -/
+theorem taylor_stoploss (φ : ℝ → ℝ) {s N : ℕ} (hs : s ≤ N) :
+    φ s = φ 0 + s * (φ 1 - φ 0) +
+      ∑ j ∈ range N, dif2 φ j * max ((s : ℝ) - ((j : ℝ) + 1)) 0 := by
+  rw [taylor_discreto φ s, ← Finset.sum_range_add_sum_Ico _ hs]
+  have h0 : ∑ j ∈ Finset.Ico s N, dif2 φ j * max ((s : ℝ) - ((j : ℝ) + 1)) 0 = 0 := by
+    refine Finset.sum_eq_zero fun j hj => ?_
+    have : (s : ℝ) ≤ j := by exact_mod_cast (Finset.mem_Ico.mp hj).1
+    rw [max_eq_right (by linarith), mul_zero]
+  rw [h0, add_zero]
+  congr 1
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have : (j : ℝ) + 1 ≤ s := by exact_mod_cast Finset.mem_range.mp hj
+  rw [max_eq_left (by linarith)]
+  ring_nf
+
+theorem dif2_nonneg {φ : ℝ → ℝ} (hφ : ConvexOn ℝ Set.univ φ) (j : ℕ) : 0 ≤ dif2 φ j := by
+  have h := hφ.2 (Set.mem_univ (j : ℝ)) (Set.mem_univ ((j : ℝ) + 2))
+    (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+  simp only [smul_eq_mul] at h
+  have e : 1 / 2 * (j : ℝ) + 1 / 2 * ((j : ℝ) + 2) = (j : ℝ) + 1 := by ring
+  rw [e] at h
+  simp only [dif2]
+  linarith
+
+/-- Si `π` es acoplamiento, `∑ π (u₁ + u₂ + u₃) = ∑ f₁ u₁ + ∑ f₂ u₂ + ∑ f₃ u₃`. -/
+theorem suma_potenciales {f₁ : Fin n₁ → ℝ} {f₂ : Fin n₂ → ℝ} {f₃ : Fin n₃ → ℝ}
+    {π : Fin n₁ → Fin n₂ → Fin n₃ → ℝ} (h : EsAcople f₁ f₂ f₃ π)
+    (u₁ : Fin n₁ → ℝ) (u₂ : Fin n₂ → ℝ) (u₃ : Fin n₃ → ℝ) :
+    ∑ a, ∑ b, ∑ c, π a b c * (u₁ a + u₂ b + u₃ c) =
+      ∑ a, f₁ a * u₁ a + ∑ b, f₂ b * u₂ b + ∑ c, f₃ c * u₃ c := by
+  obtain ⟨_, h1, h2, h3⟩ := h
+  have e1 : ∑ a, f₁ a * u₁ a = ∑ a, ∑ b, ∑ c, π a b c * u₁ a := by
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [← h1 a, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun b _ => Finset.sum_mul _ _ _
+  have e2 : ∑ b, f₂ b * u₂ b = ∑ a, ∑ b, ∑ c, π a b c * u₂ b := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    rw [← h2 b, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun a _ => Finset.sum_mul _ _ _
+  have e3 : ∑ c, f₃ c * u₃ c = ∑ a, ∑ b, ∑ c, π a b c * u₃ c := by
+    calc ∑ c, f₃ c * u₃ c = ∑ c, ∑ a, ∑ b, π a b c * u₃ c := by
+          refine Finset.sum_congr rfl fun c _ => ?_
+          rw [← h3 c, Finset.sum_mul]
+          exact Finset.sum_congr rfl fun a _ => Finset.sum_mul _ _ _
+      _ = ∑ a, ∑ c, ∑ b, π a b c * u₃ c := Finset.sum_comm
+      _ = ∑ a, ∑ b, ∑ c, π a b c * u₃ c :=
+          Finset.sum_congr rfl fun a _ => Finset.sum_comm
+  rw [e1, e2, e3, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  ring
+
+theorem suma_le (a : Fin n₁) (b : Fin n₂) (c : Fin n₃) : suma a b c ≤ n₁ + n₂ + n₃ := by
+  have := a.isLt; have := b.isLt; have := c.isLt
+  simp only [suma]; omega
+
+/-- Desarrollo de `E_π φ(S)` con la fórmula de Taylor discreta. -/
+theorem esp_taylor (π : Fin n₁ → Fin n₂ → Fin n₃ → ℝ) (φ : ℝ → ℝ) :
+    esp π φ = φ 0 * (∑ a, ∑ b, ∑ c, π a b c) + (φ 1 - φ 0) * esp π (fun x => x) +
+      ∑ j ∈ range (n₁ + n₂ + n₃),
+        dif2 φ j * esp π (fun x => max (x - ((j : ℝ) + 1)) 0) := by
+  have hφ : ∀ a b c, φ ((suma a b c : ℕ) : ℝ) = φ 0 + (suma a b c : ℝ) * (φ 1 - φ 0) +
+      ∑ j ∈ range (n₁ + n₂ + n₃), dif2 φ j * max ((suma a b c : ℝ) - ((j : ℝ) + 1)) 0 :=
+    fun a b c => taylor_stoploss φ (suma_le a b c)
+  simp only [esp, hφ, Finset.mul_sum, mul_add, Finset.sum_add_distrib]
+  congr 1
+  · congr 1
+    · refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
+        Finset.sum_congr rfl fun c _ => ?_
+      ring
+    · refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
+        Finset.sum_congr rfl fun c _ => ?_
+      ring
+  · set N := n₁ + n₂ + n₃
+    calc ∑ a, ∑ b, ∑ c, ∑ j ∈ range N,
+            π a b c * (dif2 φ j * max ((suma a b c : ℝ) - ((j : ℝ) + 1)) 0)
+        = ∑ a, ∑ b, ∑ j ∈ range N, ∑ c,
+            π a b c * (dif2 φ j * max ((suma a b c : ℝ) - ((j : ℝ) + 1)) 0) :=
+          Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => Finset.sum_comm
+      _ = ∑ a, ∑ j ∈ range N, ∑ b, ∑ c,
+            π a b c * (dif2 φ j * max ((suma a b c : ℝ) - ((j : ℝ) + 1)) 0) :=
+          Finset.sum_congr rfl fun a _ => Finset.sum_comm
+      _ = ∑ j ∈ range N, ∑ a, ∑ b, ∑ c,
+            π a b c * (dif2 φ j * max ((suma a b c : ℝ) - ((j : ℝ) + 1)) 0) := Finset.sum_comm
+      _ = _ := by
+          refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun a _ =>
+            Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun c _ => ?_
+          ring
+
+/-- **Stop-loss ⇒ orden convexo** para sumas enteras de acoplamientos de las mismas marginales. -/
+theorem cx_de_stoploss {f₁ : Fin n₁ → ℝ} {f₂ : Fin n₂ → ℝ} {f₃ : Fin n₃ → ℝ}
+    {π π' : Fin n₁ → Fin n₂ → Fin n₃ → ℝ} (h : EsAcople f₁ f₂ f₃ π) (h' : EsAcople f₁ f₂ f₃ π')
+    (hsl : ∀ k : ℕ, esp π (fun x => max (x - k) 0) ≤ esp π' (fun x => max (x - k) 0))
+    (φ : ℝ → ℝ) (hφ : ConvexOn ℝ Set.univ φ) : esp π φ ≤ esp π' φ := by
+  have masa : ∀ {ρ : Fin n₁ → Fin n₂ → Fin n₃ → ℝ}, EsAcople f₁ f₂ f₃ ρ → ∑ a, ∑ b, ∑ c, ρ a b c = ∑ a, f₁ a := by
+    intro ρ hρ
+    exact Finset.sum_congr rfl fun a _ => hρ.2.1 a
+  have media : ∀ {ρ : Fin n₁ → Fin n₂ → Fin n₃ → ℝ}, EsAcople f₁ f₂ f₃ ρ → esp ρ (fun x => x) =
+      ∑ a, f₁ a * (a : ℕ) + ∑ b, f₂ b * (b : ℕ) + ∑ c, f₃ c * (c : ℕ) := by
+    intro ρ hρ
+    rw [← suma_potenciales hρ]
+    simp only [esp, suma]
+    push_cast
+    rfl
+  rw [esp_taylor π φ, esp_taylor π' φ, masa h, masa h', media h, media h']
+  have hsum : ∑ j ∈ range (n₁ + n₂ + n₃), dif2 φ j * esp π (fun x => max (x - ((j : ℝ) + 1)) 0)
+      ≤ ∑ j ∈ range (n₁ + n₂ + n₃), dif2 φ j * esp π' (fun x => max (x - ((j : ℝ) + 1)) 0) := by
+    refine Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left ?_ (dif2_nonneg hφ j)
+    have := hsl (j + 1)
+    push_cast at this
+    exact this
+  linarith
+
+/-- **Certificado de existencia.** Si para cada `k` hay potenciales que prueban que nadie baja
+de `E_{π*}(S - k)₊`, entonces `π*` da la suma mínima en orden convexo. -/
+theorem es_minimo_de_certificados {f₁ : Fin n₁ → ℝ} {f₂ : Fin n₂ → ℝ} {f₃ : Fin n₃ → ℝ}
+    {π : Fin n₁ → Fin n₂ → Fin n₃ → ℝ} (h : EsAcople f₁ f₂ f₃ π)
+    (cert : ∀ k : ℕ, k < n₁ + n₂ + n₃ → ∃ (u₁ : Fin n₁ → ℝ) (u₂ : Fin n₂ → ℝ) (u₃ : Fin n₃ → ℝ),
+      (∀ a b c, u₁ a + u₂ b + u₃ c ≤ max ((suma a b c : ℝ) - k) 0) ∧
+      esp π (fun x => max (x - k) 0) ≤ ∑ a, f₁ a * u₁ a + ∑ b, f₂ b * u₂ b + ∑ c, f₃ c * u₃ c) :
+    EsMinimoConvexo f₁ f₂ f₃ π := by
+  refine ⟨h, fun π' h' => cx_de_stoploss h h' fun k => ?_⟩
+  by_cases hk : k < n₁ + n₂ + n₃
+  · obtain ⟨u₁, u₂, u₃, hu, hv⟩ := cert k hk
+    exact hv.trans (cota_dual h' u₁ u₂ u₃ _ hu)
+  · -- para k grande la stop-loss de π vale 0 y la de π' es ≥ 0
+    have h0 : esp π (fun x => max (x - k) 0) = 0 := by
+      refine Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ =>
+        Finset.sum_eq_zero fun c _ => ?_
+      have : (suma a b c : ℝ) ≤ k := by
+        have := suma_le a b c; exact_mod_cast this.trans (not_lt.mp hk)
+      dsimp only
+      rw [max_eq_right (by linarith), mul_zero]
+    rw [h0]
+    exact Finset.sum_nonneg fun a _ => Finset.sum_nonneg fun b _ => Finset.sum_nonneg
+      fun c _ => mul_nonneg (h'.1 a b c) (le_max_right _ _)
+
 /-! ### Versión con datos enteros
 
 Para que el núcleo de Lean pueda verificar las cuentas, el certificado se escribe con enteros
@@ -275,6 +448,62 @@ theorem no_existe_minimo_de_enteros
       field_simp
     have hneg : (D * E * (W₁ * A₁ + W₂ * A₂) - H * Dπ * (B₁ + B₂ + B₃) : ℝ) /
         (H * Dπ * (D * E)) < 0 := div_neg_of_neg_of_pos (by linarith) (by positivity)
+    linarith
+
+/-- **Certificado entero de existencia.** `π* = P / Dπ` da la suma mínima en orden convexo si, para
+cada `k < n₁ + n₂ + n₃`, los potenciales `Uᵢ k / E` quedan bajo `(s - k)₊` y su valor dual iguala
+(o supera) a `E_{π*}(S - k)₊`. Todas las hipótesis son cuentas finitas en `ℤ`. -/
+theorem es_minimo_de_enteros
+    (F₁ : Fin n₁ → ℤ) (F₂ : Fin n₂ → ℤ) (F₃ : Fin n₃ → ℤ) (D : ℤ)
+    (P : Fin n₁ → Fin n₂ → Fin n₃ → ℤ) (Dπ : ℤ)
+    (U₁ : Fin (n₁ + n₂ + n₃) → Fin n₁ → ℤ) (U₂ : Fin (n₁ + n₂ + n₃) → Fin n₂ → ℤ)
+    (U₃ : Fin (n₁ + n₂ + n₃) → Fin n₃ → ℤ) (E : ℤ)
+    (hD : 0 < D) (hDπ : 0 < Dπ) (hE : 0 < E)
+    (hP0 : ∀ a b c, 0 ≤ P a b c)
+    (hP1 : ∀ a, D * ∑ b, ∑ c, P a b c = Dπ * F₁ a)
+    (hP2 : ∀ b, D * ∑ a, ∑ c, P a b c = Dπ * F₂ b)
+    (hP3 : ∀ c, D * ∑ a, ∑ b, P a b c = Dπ * F₃ c)
+    (hu : ∀ k : Fin (n₁ + n₂ + n₃), ∀ a b c,
+      U₁ k a + U₂ k b + U₃ k c ≤ E * pp (suma a b c) (k : ℕ))
+    (hopt : ∀ k : Fin (n₁ + n₂ + n₃),
+      D * E * (∑ a, ∑ b, ∑ c, P a b c * pp (suma a b c) (k : ℕ)) ≤
+        Dπ * (∑ a, F₁ a * U₁ k a + ∑ b, F₂ b * U₂ k b + ∑ c, F₃ c * U₃ k c)) :
+    EsMinimoConvexo (fun a => (F₁ a : ℝ) / D) (fun b => (F₂ b : ℝ) / D) (fun c => (F₃ c : ℝ) / D)
+      (fun a b c => (P a b c : ℝ) / Dπ) := by
+  have hD' : (0 : ℝ) < D := by exact_mod_cast hD
+  have hDπ' : (0 : ℝ) < Dπ := by exact_mod_cast hDπ
+  have hE' : (0 : ℝ) < E := by exact_mod_cast hE
+  refine es_minimo_de_certificados (esAcople_de_enteros F₁ F₂ F₃ D P Dπ hD hDπ hP0 hP1 hP2 hP3)
+    fun k hk => ?_
+  set kk : Fin (n₁ + n₂ + n₃) := ⟨k, hk⟩
+  refine ⟨fun a => (U₁ kk a : ℝ) / E, fun b => (U₂ kk b : ℝ) / E, fun c => (U₃ kk c : ℝ) / E,
+    fun a b c => ?_, ?_⟩
+  · have h := hu kk a b c
+    have h' : ((U₁ kk a + U₂ kk b + U₃ kk c : ℤ) : ℝ) ≤ E * max ((suma a b c : ℝ) - k) 0 := by
+      have := cast_pp (suma a b c) (k : ℤ)
+      push_cast at this
+      rw [← this]; exact_mod_cast h
+    push_cast at h'
+    rw [show (U₁ kk a : ℝ) / E + U₂ kk b / E + U₃ kk c / E = (U₁ kk a + U₂ kk b + U₃ kk c) / E by
+      ring, div_le_iff₀ hE']
+    linarith
+  · have e := esp_de_enteros P Dπ (k : ℤ)
+    push_cast at e
+    rw [e, suma_fu_de_enteros, suma_fu_de_enteros, suma_fu_de_enteros]
+    set A : ℤ := ∑ a, ∑ b, ∑ c, P a b c * pp (suma a b c) (k : ℤ)
+    set B₁ : ℤ := ∑ a, F₁ a * U₁ kk a
+    set B₂ : ℤ := ∑ b, F₂ b * U₂ kk b
+    set B₃ : ℤ := ∑ c, F₃ c * U₃ kk c
+    have h : (D : ℝ) * E * A ≤ Dπ * (B₁ + B₂ + B₃) := by exact_mod_cast hopt kk
+    have key : (A : ℝ) / Dπ - ((B₁ : ℝ) / (D * E) + B₂ / (D * E) + B₃ / (D * E)) =
+        (D * E * A - Dπ * (B₁ + B₂ + B₃)) / (Dπ * (D * E)) := by
+      field_simp
+    have hnp : (D * E * A - Dπ * (B₁ + B₂ + B₃) : ℝ) / (Dπ * (D * E)) ≤ 0 :=
+      div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)
+    have hA : ((A : ℤ) : ℝ) =
+        ∑ a, ∑ b, ∑ c, (P a b c : ℝ) * ((pp (suma a b c) (k : ℤ) : ℤ) : ℝ) := by
+      simp only [A, Int.cast_sum, Int.cast_mul]
+    rw [← hA]
     linarith
 
 end OrdenConvexo
