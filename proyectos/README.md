@@ -6,6 +6,7 @@ Una carpeta por proyecto, numerada en orden de inicio. Para arrancar uno nuevo, 
 |---|---|---|---|
 | 01 | `01-sundt-jewell` | Las únicas distribuciones de la clase (a, b, 0) son la Poisson, la binomial y la binomial negativa | Completo (sin `sorry`); nota enviada al EAJ (EUAJ-D-26-00211) |
 | 02 | `02-orden-convexo-minimo` | ¿Existe un mínimo en orden convexo para sumas de conteos de Panjer con dependencia libre? (problema abierto, Wang 2015 OP11) | Fases 1–4 (02/12): contraejemplos unimodales (el más chico en {0..5}) y existencia binomial, en Lean; nota de 5 p. en borrador; conjeturas C1–C3; falta el punto de control de Amadeo |
+| 03 | `03-determinantes-ruina-discreta` | Conjetura de Grigutis–Jankauskas sobre los determinantes D_n (modelo de riesgo discreto, prima 2); radar R14 | Demostrada en papel el 02/12 (D_N = (−1)^N/Πβ_j); falta Lean |
 | 02 | `02-recursion-panjer` (a crear) | Recursión de Panjer para la distribución del agregado | Planeado |
 | 03 | `03-stop-loss-ruina` (a crear) | Prima stop-loss y probabilidad de ruina a partir de Panjer | Planeado |
 

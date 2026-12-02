@@ -1,0 +1,1 @@
+exp03: 300 leyes (algunas defectivas), N<=18: Lema 1, Lema 2(d), M_N A_N = I y D_N = (-1)^N/prod beta OK

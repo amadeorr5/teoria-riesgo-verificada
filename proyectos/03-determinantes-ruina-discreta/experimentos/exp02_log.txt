@@ -1,0 +1,9 @@
+(a) N=0: D_N*prod beta - (-1)^N = 0
+(a) N=1: D_N*prod beta - (-1)^N = 0
+(a) N=2: D_N*prod beta - (-1)^N = 0
+(a) N=3: D_N*prod beta - (-1)^N = 0
+(a) N=4: D_N*prod beta - (-1)^N = 0
+(a) N=5: D_N*prod beta - (-1)^N = 0
+(b) kappa=3: 40 leyes, N<=9, fallas=0
+(b) kappa=4: 40 leyes, N<=9, fallas=0
+(c) E Z = 1.0  raiz negativa: [-0.5311288741492748]  beta_j (j=0,5,..,25): [0.4, 0.5311158798, 0.5311288736, 0.5311288741, 0.5311288741, 0.5311288741]
