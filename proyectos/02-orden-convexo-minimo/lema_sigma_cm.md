@@ -141,4 +141,8 @@ Entonces $P(X_m=1)+P(X_l=1)\ge 2\pi(x)+P(X_m=0)+P(X_l=0)>P(X_m=0)+P(X_l=0)$, lo 
 $$P(X_m=1)+P(X_l=1)\ge2\pi(x)+2\pi(y)+P(X_m=0)+P(X_l=0),$$
 lo que es absurdo. $\square$
 
-**Falta** (para cerrar la Afirmación Z por esta vía): las clases C1, C3 (con $x=e_m+e_l$) y C4, C5, C6, C8 (con $x=2e_m$). En C3 el conteo con $X_l$ no cierra por los puntos $e_m+2e_j$; hace falta otra idea.
+**Falta** (para cerrar la Afirmación Z por esta vía): las clases C1, C3 (con $x=e_m+e_l$) y C4, C5, C6, C8 (con $x=2e_m$).
+- Con $n=4$, C4 y C8 se cierran con conteo sobre el soporte posible (exp62), aunque para justificar ese soporte hacen falta ciclos de 3 puntos.
+- C1, C3, C5 y C6 no se cierran sólo con pares (exp63): hacen falta ciclos de 3 o más puntos.
+
+Para $n\le4$ la propiedad GAP(3,2), y con ella K3, está verificada por MILP sobre marginales libres (exp56, exp57), en aritmética de punto flotante.
