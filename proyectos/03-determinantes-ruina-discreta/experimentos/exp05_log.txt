@@ -1,0 +1,1 @@
+150 casos (N=2,3, m_j en -3..0): problemas=0; min sv_rel=1.693e-04
