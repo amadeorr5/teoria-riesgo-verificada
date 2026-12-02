@@ -217,3 +217,31 @@ Idea: JHW 2016 prueban el caso continuo de C3 con colas excluyentes + un cuerpo 
 - **Hace falta que sean decrecientes:** con pmf arbitrarias la equivalencia falla (62/300); con log-cóncavas falla en 3/300 (casos que mezclan una ley creciente). Igual que en Wang–Wang, donde hace falta monotonía.
 - **Plan de demostración:** (1) toda pmf decreciente es mezcla de uniformes discretas U{0..m}, con pesos (m+1)(f(m) − f(m+1)); (2) probar DJM para uniformes (los "ladrillos"); (3) acoplar los índices de mezcla para que cada combinación cumpla (i)–(iv) con el mismo c (un problema de transporte). (4) Con DJM y el argumento de colas de JHW, atacar C3 completa.
 - **exp24 (paso 3 del plan, negativo):** acoplar los índices de mezcla de uniformes para que cada combinación sea mezclable con el mismo c **no siempre se puede** (falla en 48 de 135 casos donde DJM vale). La descomposición en uniformes es demasiado rígida: el acoplamiento bueno no respeta esa descomposición. Hay que buscar otra ruta para el "si" (candidatas: inducción en max L_i generalizando el plegado del caso {0,1,2}; o la descripción poliedral de exp14 extendida a soportes {0..L}).
+
+## 2026-12-02 (noche) — Prover: Teorema A, H y DJM2 refutadas (intentos 10–19)
+
+### Teorema A (DEMOSTRADO en papel; prueba en `teorema_L2.md`)
+**Enunciado.** Sean $X_1,\dots,X_n$ con valores en $\{0,1,2\}$ y pmf no crecientes ($r_i\ge p_i\ge q_i$), y sea $T=\sum_i P(X_i\ge1)$.
+- Si $T\le 1$, la suma mínima en orden convexo es la del acoplamiento excluyente.
+- Si $T>1$, existe un acoplamiento con $S\in\{\lfloor\mu\rfloor,\lceil\mu\rceil\}$, que es la suma mínima.
+
+En consecuencia, **C3 vale con $L_i\le2$, para todo $n$**. Antes estaba probado sólo $\mu\le2$.
+
+**Idea de la prueba.**
+- Los "2" se ponen como cualquier conjunto de Bernoulli $\beta$ con $|\beta|\in\{G,G+1\}$, $G=\lfloor Q\rfloor$.
+- Los "1" se reparten por flujo fuera de $\beta$, con $|\pi|\in\{c-2|\beta|,\,c+1-2|\beta|\}$.
+- Por Hoffman, el flujo existe si y sólo si valen dos familias de cortes (U) y (L), indexadas por $J\subseteq[n]$.
+- Cada corte se cierra con un **certificado puntual**: una combinación convexa de "átomos" que vienen de $r\ge p$, $r\ge 1/3$, $p\ge q$, $c\le\mu<c+1$ y $T>1$.
+
+**Verificación.**
+- 9 familias paramétricas, verificadas simbólicamente para todo $G$ (`verifica_lema_P_simbolico.py`).
+- Casos sueltos y control general, en exacto para $G\le40$ (`verifica_lema_P.py`).
+- LP directo: 755 + 373 casos (`exp33`, `exp36`).
+
+### Refutaciones
+- **Conjetura H** (las desigualdades de conteo describen el politopo de patrones): **falsa** con $L=(5,4,3)$, $c=5$. Hay facetas con coeficiente 2, y un contraejemplo exacto en `exp35`. Vale con $L\le4$ en todo lo probado (exp31). Coincide con R6 del radar.
+- **DJM2** (prefijo/sufijo alcanza para decrecientes): **falsa** con $n=2$. $X_1\propto(17,11,11,8)$ y $X_2\propto(2,2,1,1)$, $c=2$: falla la banda $P(X_1\ge1)+P(X_2\ge2)\ge1$, que mezcla un nivel intermedio (exp38).
+
+### Conjeturas vigentes
+- **DJM3** (reemplaza a DJM2): con pmf decrecientes, $S\in\{c,c+1\}$ es alcanzable si y sólo si valen todas las desigualdades de **intervalos de niveles**. Probada para $n=2$ (vía la banda); 200/200 con $n=3$ y $L\le5$ (exp39).
+- **Estructura con $L\le3$** (exp41): cuando la ley de dos puntos no es alcanzable y $T>1$, la mínima vive en tres enteros consecutivos, $\{c,c+1,c+2\}$ (39 casos) o $\{c-1,c,c+1\}$ (8 casos). En los segundos, el dual óptimo usa potenciales de "conteo", como $(x_1-1)_+ + \max(x_2-2,-1) + \min(x_3,1) \le (\Sigma x-2)_+$.
