@@ -59,3 +59,15 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
    - Estructura conjeturada para L ≤ 3, T > 1:
      - si μ ≥ 3, dos puntos;
      - si μ < 3, la mínima es un acoplamiento con S ∈ {1,2,3} que minimiza P(S = 3).
+30. **(02/12) Conjetura K3** (exp51): con pmf decrecientes, L ≤ 3, T > 1 y μ < 3, hay un acoplamiento con S ∈ {1,2,3} que minimiza E(S−2)_+ entre TODOS los acoplamientos: 213/213. Equivale a que el mínimo exista con soporte en {1,2,3}. Cubre los regímenes "dos puntos", "G_3" y el tercero, no explícito. Ojo: (Q) del intento 29 no siempre vale (con n = 3, perturbando un caso de n = 2, G_3 no es alcanzable), pero K3 sí.
+31. **(02/12) Vía Σ-contramonotonía** (exp52). Sea π* el acoplamiento que minimiza E S² entre los que alcanzan m_2. Es Σ-contramonótono, porque cualquier intercambio que reduzca la dispersión baja E S² sin subir E(S−2)_+.
+   - **DEMOSTRADO:** si π es Σ-CM y T > 1, entonces S ≥ 1 c.s., para cualquier marginal en ℕ. Si el vector 0 estuviera en el soporte, la condición de Σ-CM entre 0 e y obliga a que y tenga una sola coordenada no nula, para todo y del soporte; eso es exclusividad, y daría T ≤ 1.
+   - Numérico: todo acoplamiento Σ-CM generado por descenso de intercambios, con pmf decrecientes, L ≤ 3, T > 1 y μ < 3, tiene S ≤ 3 (114/114). Si se prueba S ≤ 3 para Σ-CM, sale K3, y con eso C3 para L ≤ 3 cuando μ < 3.
+32. **(02/12) "Σ-CM ⇒ mínimo" es falso aun con pmf decrecientes** (exp53): 4 de 60 acoplamientos Σ-CM no son el mínimo, uno de ellos con L = 4. La Σ-CM sólo sirve combinada con la optimalidad para un k (como en π*).
+33. **(02/12) Correcciones del Teorema A según la revisión independiente** (`revision_teorema_A.md`: correcto, con 6 huecos de redacción). Cambios en `teorema_L2.md`:
+   1. los cuatro casos de corte de la red de Hoffman, con fuente σ y sumidero τ;
+   2. (F0) μ ≤ n;
+   3. la ley conjunta P(β=b)·w_b(π), con el politopo restringido a b^c;
+   4. se saca el comentario vacuo "m < G" y se justifica que t = G es alcanzable en (La);
+   5. se dice explícitamente que los casos sueltos y los de G chico se verifican por enumeración exacta finita (`verifica_lema_P.py`);
+   6. el LP de 755 casos queda como control, no como parte de la prueba.

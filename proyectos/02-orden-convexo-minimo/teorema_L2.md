@@ -1,7 +1,7 @@
 # Teorema: suma mínima en orden convexo para pmf decrecientes en {0,1,2}
 
 **Autor:** Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar y probar ideas numéricamente y para chequear los certificados.
-**Fecha:** 2026-12-02. **Estado:** demostrado en papel. Las 9 familias paramétricas de certificados se verificaron **simbólicamente para todo G**, como polinomios en G (`experimentos/verifica_lema_P_simbolico.py`). Todos los certificados, casos sueltos incluidos, se verificaron además en aritmética exacta para G ≤ 40 (`experimentos/verifica_lema_P.py`, unos 4,8 millones de desigualdades). La construcción completa se verificó con LP en 755 casos al azar (`exp33`). **Sin Lean todavía.**
+**Fecha:** 2026-12-02. **Estado:** demostrado en papel. Las 9 familias paramétricas de certificados se verificaron **simbólicamente para todo G**, como polinomios en G (`experimentos/verifica_lema_P_simbolico.py`). Todos los certificados, casos sueltos incluidos, se verificaron además en aritmética exacta para G ≤ 40 (`experimentos/verifica_lema_P.py`, unos 4,8 millones de desigualdades). Como **control** (no forma parte de la prueba), la construcción se probó por LP en 755 casos al azar (`exp33`, `exp36`). Hubo una revisión independiente (`revision_teorema_A.md`) que la encontró correcta, con huecos de redacción; esos huecos se cerraron en esta versión (intento 33). **Sin Lean todavía.**
 
 Es el caso $L_i \le 2$ de la conjetura C3 (versión discreta de Jakobsons–Han–Wang 2016) y cierra el "μ > 2" que estaba pendiente desde el intento 1.
 
@@ -27,6 +27,7 @@ El punto 2 es el contenido nuevo: el **Teorema T** de la bitácora, que antes es
 Desde acá: $T>1$, $\mu\notin\mathbb Z$, $c:=\lfloor\mu\rfloor$, $G:=\lfloor Q\rfloor$, $\varphi:=Q-G\in[0,1)$.
 
 **Hechos elementales** (de $r_i\ge p_i\ge q_i$):
+- (F0) $\mu\le n$, porque $p_i+2q_i\le p_i+q_i+r_i=1$ (usa $q_i\le r_i$);
 - (F1) $p_i\le (1-q_i)/2$, porque $p_i\le r_i=1-p_i-q_i$;
 - (F1') $p_i\le 2/3-q_i$, porque $r_i\ge 1/3$ (es la mayor de tres masas que suman 1);
 - (F2) $q_i\le p_i$, de donde $P\ge Q$;
@@ -47,16 +48,30 @@ Con eso, $X_i=1$ en $\{i\in\pi\}$ y $X_i=0$ en el resto. Las marginales son las 
 ### 1.1 Reducción a dos familias de desigualdades
 Se condiciona en $\beta=b$. Basta elegir probabilidades condicionales $\rho_i(b)\in[0,1]$, con $\rho_i(b)=0$ si $i\in b$, tales que
 $$\textstyle\sum_i\rho_i(b)\in[K_b-1,K_b]\quad\text{y}\quad E\,\rho_i(\beta)=p_i .$$
-En efecto, el politopo $\{x\in[0,1]^N: k\le\sum x\le k+1\}$ tiene vértices enteros (la matriz es de intervalos, totalmente unimodular). Entonces cada $\rho(b)$ es una mezcla de conjuntos de tamaño $K_b-1$ o $K_b$, y sorteando esa mezcla se obtiene $\pi$.
+En efecto, para cada estado $b$ se trabaja en las coordenadas de $b^c$, o sea con $x_i=0$ para $i\in b$. El politopo $\{x\in[0,1]^{b^c}: (K_b-1)_+\le\sum x\le K_b\}$ tiene vértices enteros, porque la matriz es de intervalos y por lo tanto totalmente unimodular. Si $K_b=0$, el politopo es $\{0\}$. Entonces $\rho(b)=\sum_{\pi_0} w_b(\pi_0)\,\mathbf 1_{\pi_0}$ es una mezcla de conjuntos $\pi_0\subseteq b^c$ de tamaño $K_b-1$ o $K_b$, con pesos $w_b(\pi_0)\ge0$ que suman 1. La ley conjunta es
+$$P(\beta=b,\ \pi=\pi_0)=P(\beta=b)\,w_b(\pi_0).$$
+Con esa ley, $\pi\cap\beta=\emptyset$ y $P(i\in\pi)=\sum_bP(b)\rho_i(b)=E\rho_i(\beta)=p_i$. La capa de los 1 se construye condicional a $\beta$, así que no hay problema de compatibilidad entre capas.
 
 La existencia de los $\rho$ es un problema de flujo bipartito:
 - ofertas exactas $p_i$ en los elementos;
 - demandas en $[P(b)(K_b-1)_+,\,P(b)K_b]$ en los estados $b$;
 - capacidad $P(b)$ en el arco $i\to b$ si $i\notin b$.
 
-Por el teorema de circulación de Hoffman (todos los cortes se reducen a dos tipos), es factible si y sólo si para todo $J\subseteq\{1..n\}$:
+Se agregan una fuente $s$ y un sumidero $t$:
+- $s\to i$ con cotas $[p_i,p_i]$;
+- $i\to b$ con cotas $[0,P(b)]$ si $i\notin b$;
+- $b\to t$ con cotas $[P(b)(K_b-1)_+,\,P(b)K_b]$;
+- $t\to s$ con cotas $[0,\infty)$.
+
+Por el teorema de Hoffman, hay circulación factible si y sólo si para todo conjunto de nodos $X$ la cota inferior de lo que entra a $X$ no supera la cota superior de lo que sale. Sean $J$ los elementos y $B$ los estados que están en $X$. Hay cuatro casos:
+1. Si $t\in X$ y $s\notin X$, sale el arco $t\to s$, de capacidad $\infty$: la condición es trivial.
+2. Si $s\in X$ y $t\notin X$, todo lo que entra tiene cota inferior 0: la condición es trivial.
+3. Si $s,t\notin X$, la condición es $p(J)\le u(B)+\mathrm{cap}(J,B^c)$. Minimizando en $B$, estado por estado, sale (U).
+4. Si $s,t\in X$, la condición es $l(B^c)\le p(J^c)+\mathrm{cap}(J,B^c)$. Con el cambio $J\leftrightarrow J^c$ y maximizando en $B^c$ sale (L).
+
+Por lo tanto es factible si y sólo si para todo $J\subseteq\{1..n\}$:
 $$\textbf{(U)}\quad P_J\le E\min\big(|J\setminus\beta|,\,K_\beta\big),\qquad \textbf{(L)}\quad P_J\ge E\big(K_\beta-1-|J^c\setminus\beta|\big)_+ ,$$
-con $P_J=\sum_{i\in J}p_i$. El caso $J=\emptyset$ de (L) es la condición por estado $K_b-1\le n-|b|$, que vale porque $c<\mu\le n$.
+con $P_J=\sum_{i\in J}p_i$. El caso $J=\emptyset$ de (L) es la condición por estado $K_b-1\le n-|b|$, que vale porque $c<\mu\le n$ (F0).
 
 ### 1.2 Método de prueba: certificados puntuales
 Se fija $J$, con $m=|J|$ y $m'=n-m$. Las variables $b=|\beta|$, $s=|\beta\cap J|$, $t=|\beta\cap J^c|$ y $h=b-G\in\{0,1\}$ son funciones del estado.
@@ -84,18 +99,21 @@ Los estados se acotan por un superconjunto:
 ### 1.3 Prueba de (U)
 Escribimos $K=c+1-2b$, que vale $\kappa+1$ si $h=0$ y $\kappa-1$ si $h=1$.
 - **(U1) $m\le 2c-4G-2$: sólo $A$.** Hace falta $m-s\le 2K$ en todo estado. El peor caso es $b=G+1$, $s=0$: $m+4G+2\le 2c$.
-- **(U2) $m\ge c+1-G$: sólo $B$.** Hace falta $m-s\ge K-t$, o sea $m+s+3t\ge c+1$. El peor caso es $b=G$, $s=\min(m,G)$, y da $m+G\ge c+1$. Si $m<G$, vale (U1), porque $c\ge3G$.
+- **(U2) $m\ge c+1-G$: sólo $B$.** Hace falta $m-s\ge K-t$, o sea $m+s+3t\ge c+1$. El peor caso es $b=G$, $s=\min(m,G)$, y da $m+G\ge c+1$. Nótese que, como $c\ge3G$, $m\ge c+1-G$ implica $m\ge2G+1>G$, así que $s=G$ es alcanzable.
 - Si $c\ge 3G+2$, (U1) y (U2) cubren todos los $m$. Quedan:
   - **$c=3G+1$, $m=2G+1$**: $\lambda_A=\frac{2G+2}{2G+3}$, $\lambda_B=\frac1{2G+3}$. Se chequea en los extremos y quiebres de $s$; la igualdad se da en $b=G+1$, $s=0$.
   - **$c=3G$, $m=2G$**: $\lambda_A=\frac{G+1}{G+2}$, $\lambda_B=\frac1{G+2}$.
   - **$c=3G$, $m=2G-1$, $G\ge3$**: $\lambda_A=\frac{2G+2}{2G+3}$, $\lambda_B=\frac1{2G+3}$.
   - **$(G,c,m)=(1,3,1)$**: $A_2+\mathrm{Ph}$. **$(2,6,3)$**: $A_2+3\,\mathrm{Ph}$.
 
-  En cada caso la desigualdad es lineal en $s$ contra una función cóncava a trozos, así que basta mirar los extremos y el quiebre. Las cuentas están en la bitácora del 02/12 y en `verifica_lema_P.py`.
+  En (U) el lado derecho menos la cota es cóncavo en $s$, así que basta mirar los extremos $s\in\{0,\min(m,b)\}$. Así se verificó cada caso:
+  - las tres familias en $G$, **simbólicamente para todo $G\ge G_0$** con `verifica_lema_P_simbolico.py`: son polinomios en $G$ con coeficientes $\ge0$ tras el corrimiento $G=G_0+y$;
+  - los $G<G_0$ y los casos sueltos, **en aritmética exacta por enumeración finita de estados** con `verifica_lema_P.py`;
+  - las familias generales (U1) y (U2), a mano, como arriba.
 
 ### 1.4 Prueba de (L)
 $W$ es convexa en $t$ y los átomos son afines en $t$, así que basta chequear los extremos de $t$.
-- **(La) $m'\ge c-G$: sólo $L_1$.** Hace falta $c-3b-m'+2t\le0$; el peor caso es $b=G$, $t=G$.
+- **(La) $m'\ge c-G$: sólo $L_1$.** Hace falta $c-3b-m'+2t\le0$; el peor caso es $b=G$, $t=G$. Este estado es alcanzable porque $m'\ge c-G\ge2G\ge G$. Con $b=G+1$ la condición es más débil.
 - **(Lb) $m'\le 2c-4G-4$: sólo $L_2$.** Hace falta $c-2b-(m'-t)/2\ge0$; el peor caso es $b=G+1$, $t=0$.
 - Si $c\ge 3G+3$, (La) y (Lb) cubren todo. Quedan:
   - **$c=3G+2$, $m'=2G+1$**: $\lambda_{L_1}=\frac{G+1}{G+3}$, $\lambda_{L_2}=\frac2{G+3}$.
@@ -115,6 +133,11 @@ $W$ es convexa en $t$ y los átomos son afines en $t$, así que basta chequear l
     - $(3,9,3)$: $L_3-\tfrac32\mathrm{Ph}$.
 
 Ejemplo de verificación ($c=3G$, $m'=2G-2$, $G\ge3$). En ese caso $L_2-\tfrac32\mathrm{Ph}=\tfrac12+\tfrac t2$ si $h=0$, y $=\tfrac t2$ si $h=1$. Por su parte, $W=(2-G+t)_+$ si $h=0$, y $W=(t-G)_+$ si $h=1$. Como $t\le G$, alcanza con $G\ge3$ para $h=0$; para $h=1$ vale siempre.
+
+**Cómo se verificó (L).**
+- Las seis familias en $G$: simbólicamente para todo $G\ge G_0$, con `verifica_lema_P_simbolico.py`.
+- Los casos sueltos y los $G<G_0$: en aritmética exacta, por enumeración finita de estados, con `verifica_lema_P.py`. Ese script además lanza una excepción si algún $(G,c,m)$ o $(G,c,m')$ queda sin regla, así que también chequea que la partición en casos sea exhaustiva.
+- (La) y (Lb): a mano, como arriba.
 
 Con esto quedan probados el Lema P y el Teorema A. $\blacksquare$
 
