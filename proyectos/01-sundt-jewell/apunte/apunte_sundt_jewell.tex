@@ -15,6 +15,22 @@
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{listings}
 \usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{patterns}
+% paleta (Okabe-Ito), una por familia
+\definecolor{cpoi}{HTML}{0072B2}  % Poisson
+\definecolor{cnb}{HTML}{D55E00}   % binomial negativa
+\definecolor{cbin}{HTML}{009E73}  % binomial
+\definecolor{cdeg}{HTML}{CC79A7}  % degenerada
+\definecolor{cimp}{HTML}{9E9E9E}  % imposible
+\definecolor{cneg}{HTML}{B00020}  % ``probabilidades'' negativas
+\definecolor{ctxt}{HTML}{333333}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
 \captionsetup{font=small,labelfont=bf}
 \setlength{\emergencystretch}{2em}
 
@@ -53,8 +69,82 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\BN}{\mathrm{BN}}
 
-% números generados por figuras.py
-\input{tablas/valores.tex}
+% números del texto (calculados en Python con numpy/scipy y con los resultados
+% guardados del análisis de datos)
+\newcommand{\vaPoisson}{0.0000}
+\newcommand{\vbPoisson}{2.0000}
+\newcommand{\vaBinomial}{-0.4286}
+\newcommand{\vbBinomial}{2.5714}
+\newcommand{\vaBinNeg}{0.5000}
+\newcommand{\vbBinNeg}{0.5000}
+\newcommand{\verrMaxRecursion}{0.0e+00}
+\newcommand{\vfactorBina}{2.1429}
+\newcommand{\vfactorBinb}{0.8571}
+\newcommand{\vfactorBinc}{0.4286}
+\newcommand{\vfactorBind}{0.2143}
+\newcommand{\vfactorBine}{0.0857}
+\newcommand{\vfactorBinf}{0.0000}
+\newcommand{\vpBinTres}{0.0000}
+\newcommand{\vcNegTres}{-0.1500}
+\newcommand{\vpNegCuatro}{-0.0336}
+\newcommand{\vsumaParcialUnoCien}{11.33}
+\newcommand{\vsumaParcialUnoDiezmil}{112.84}
+\newcommand{\vsumaParcialCeroNueveCien}{2.78}
+\newcommand{\vsumaParcialCeroNueveDiezmil}{2.78}
+\newcommand{\vsumaParcialCeroCincoCien}{1.41}
+\newcommand{\vsumaParcialCeroCincoDiezmil}{1.41}
+\newcommand{\vrazonAsintotica}{1.0000}
+\newcommand{\vpanjerErr}{0.0e+00}
+\newcommand{\vpanjerEX}{1.7}
+\newcommand{\vpanjerES}{3.4}
+\newcommand{\vpanjerESnum}{3.3998}
+\newcommand{\vpanjerVarS}{7.0}
+\newcommand{\vpanjerMasa}{0.999990}
+\newcommand{\vpanjerColaDiez}{0.0144}
+\newcommand{\vpanjerCeroPct}{13.53}
+\newcommand{\vdatosN}{170\,179}
+\newcommand{\vdatosMedia}{0.0550}
+\newcommand{\vdatosVar}{0.0572}
+\newcommand{\vdatosRatio}{1.040}
+\newcommand{\vdatosAmom}{0.038}
+\newcommand{\vdiagA}{0.038}
+\newcommand{\vdiagB}{0.015}
+\newcommand{\vdiagAlo}{0.028}
+\newcommand{\vdiagAhi}{0.046}
+\newcommand{\vnbA}{0.038}
+\newcommand{\vnbB}{0.015}
+\newcommand{\vnbR}{1.38}
+\newcommand{\vnbBeta}{0.0398}
+\newcommand{\vnbRatio}{1.040}
+\newcommand{\vpoiLambda}{0.055}
+\newcommand{\vlrStat}{107.4}
+\newcommand{\vaicPoi}{73621.1}
+\newcommand{\vaicNB}{73515.7}
+\newcommand{\vdiagRUno}{0.0529}
+\newcommand{\vdiagRDos}{0.0939}
+\newcommand{\vdiagRTres}{0.0825}
+\newcommand{\vcredZ}{0.0383}
+\newcommand{\vcredK}{25.1}
+\newcommand{\vbmCero}{0.962}
+\newcommand{\vbmUno}{1.658}
+\newcommand{\vbmDos}{2.354}
+\newcommand{\vtodasN}{677\,991}
+\newcommand{\vtodasNbA}{0.077}
+\newcommand{\vtodasNbR}{0.47}
+\newcommand{\vtodasDiagA}{0.072}
+\newcommand{\vtodasRatio}{1.100}
+\newcommand{\vmezclaErr}{8.3e-08}
+\newcommand{\vejDosA}{0.3333}
+\newcommand{\vejDosB}{0.6667}
+\newcommand{\vejDosPCero}{0.2963}
+\newcommand{\vejDosPUno}{0.2963}
+\newcommand{\vejDosPDos}{0.1975}
+\newcommand{\vejDosPTres}{0.1097}
+\newcommand{\vejCincoGCero}{0.3679}
+\newcommand{\vejCincoGUno}{0.2207}
+\newcommand{\vejCincoGDos}{0.2134}
+\newcommand{\vejCincoGTres}{0.1015}
+\newcommand{\vejUnoBetaNB}{0.3333}
 
 \title{El teorema de Sundt--Jewell\\[3pt]
 \large Por qué la recursión de Panjer funciona solo con cuatro distribuciones\\
@@ -71,7 +161,7 @@
 \begin{minipage}{0.88\textwidth}
 \small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
 material de aprendizaje. Expone resultados clásicos de la teoría del riesgo; no contiene
-investigación nueva. Todos los números salen del script \texttt{figuras.py} o de los resultados
+investigación nueva. Todos los números se calcularon en Python (numpy y scipy) o salen de los resultados
 guardados del análisis de datos. Uso punto decimal, igual que en el código.
 \end{minipage}
 \end{center}
@@ -146,7 +236,23 @@ redondeo de la máquina (diferencia máxima $\verrMaxRecursion$).
 \caption{Recursión \eqref{eq:ab0} frente a la fórmula cerrada. Poisson: $a=\vaPoisson$,
 $b=\vbPoisson$. Binomial: $a=-q/(1-q)=\vaBinomial$, $b=(m+1)q/(1-q)=\vbBinomial$. Binomial
 negativa: $a=\beta/(1+\beta)=\vaBinNeg$, $b=(r-1)a=\vbBinNeg$.}\label{tab:recursion}
-\resizebox{\textwidth}{!}{\input{tablas/tabla_recursion.tex}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}r ccc ccc ccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Poisson$(\lambda=2)$} & \multicolumn{3}{c}{Binomial$(m=5,\,q=0.3)$} & \multicolumn{3}{c}{BN$(r=2,\,\beta=1)$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+$n$ & $a+b/n$ & recursión & fórmula & $a+b/n$ & recursión & fórmula & $a+b/n$ & recursión & fórmula\\
+\midrule
+0 & --- & 0.1353 & 0.1353 & --- & 0.1681 & 0.1681 & --- & 0.2500 & 0.2500\\
+1 & 2.0000 & 0.2707 & 0.2707 & 2.1429 & 0.3601 & 0.3601 & 1.0000 & 0.2500 & 0.2500\\
+2 & 1.0000 & 0.2707 & 0.2707 & 0.8571 & 0.3087 & 0.3087 & 0.7500 & 0.1875 & 0.1875\\
+3 & 0.6667 & 0.1804 & 0.1804 & 0.4286 & 0.1323 & 0.1323 & 0.6667 & 0.1250 & 0.1250\\
+4 & 0.5000 & 0.0902 & 0.0902 & 0.2143 & 0.0283 & 0.0283 & 0.6250 & 0.0781 & 0.0781\\
+5 & 0.4000 & 0.0361 & 0.0361 & 0.0857 & 0.0024 & 0.0024 & 0.6000 & 0.0469 & 0.0469\\
+6 & 0.3333 & 0.0120 & 0.0120 & -0.0000 & -0.0000 & 0.0000 & 0.5833 & 0.0273 & 0.0273\\
+\bottomrule
+\end{tabular}%
+}
 \end{table}
 
 Mirá la columna de la binomial. Los factores $a+b/n$ bajan: $\vfactorBina$, $\vfactorBinb$,
@@ -202,7 +308,22 @@ media, la Poisson un poco menos, y la binomial negativa pone más masa en el $0$
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{figuras/tres_familias.pdf}
+% figura dibujada con pgfplots
+\begin{tikzpicture}
+\begin{groupplot}[apunte, group style={group size=3 by 1, horizontal sep=0.45cm, y descriptions at=edge left},
+  width=0.375\textwidth, height=4.9cm, ymin=0, ymax=0.4, xmin=-0.7, xmax=10.7, xtick={0,2,...,10},
+  xlabel={$n$ (cantidad de siniestros)}, title style={font=\footnotesize, align=center}]
+\nextgroupplot[title={Binomial$(m=4,\ q=0.5)$\\$a=-1.00$,\ \ $b=5.00$,\ \ Var$=1$}, ylabel={$p_n$}]
+\addplot[ybar, area legend, bar width=0.75, fill=cbin, draw=none] coordinates {(0,0.0625) (1,0.25) (2,0.375) (3,0.25) (4,0.0625) (5,0) (6,0) (7,0) (8,0) (9,0) (10,0)};
+\draw[black, dotted, thick] (axis cs:2,0) -- (axis cs:2,0.4);
+\nextgroupplot[title={Poisson$(\lambda=2)$\\$a=0.00$,\ \ $b=2.00$,\ \ Var$=2$}]
+\addplot[ybar, area legend, bar width=0.75, fill=cpoi, draw=none] coordinates {(0,0.13534) (1,0.27067) (2,0.27067) (3,0.18045) (4,0.090224) (5,0.036089) (6,0.01203) (7,0.0034371) (8,0.00085927) (9,0.00019095) (10,3.819e-05)};
+\draw[black, dotted, thick] (axis cs:2,0) -- (axis cs:2,0.4);
+\nextgroupplot[title={BN$(r=2,\ \beta=1)$\\$a=0.50$,\ \ $b=0.50$,\ \ Var$=4$}]
+\addplot[ybar, area legend, bar width=0.75, fill=cnb, draw=none] coordinates {(0,0.25) (1,0.25) (2,0.1875) (3,0.125) (4,0.078125) (5,0.046875) (6,0.027344) (7,0.015625) (8,0.0087891) (9,0.0048828) (10,0.0026855)};
+\draw[black, dotted, thick] (axis cs:2,0) -- (axis cs:2,0.4);
+\end{groupplot}
+\end{tikzpicture}
 \caption{Tres distribuciones $(a,b,0)$ con la misma media $\E N=2$ (línea punteada). La varianza
 crece con $a$: $\Var N = 2/(1-a)$ da $1$, $2$ y $4$.}\label{fig:tres}
 \end{figure}
@@ -231,7 +352,61 @@ semirrecta, una franja y una cantidad numerable de semirrectas.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.74\textwidth]{figuras/plano_ab.pdf}
+% figura dibujada con pgfplots
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.74\textwidth, height=0.62\textwidth, xmin=-1.6, xmax=1.5, ymin=-1.6, ymax=4.2,
+  xlabel={$a$}, ylabel={$b$}, clip=false, axis on top=false,
+  legend columns=2, legend style={at={(0.5,-0.15)}, anchor=north, font=\scriptsize,
+    /tikz/every even column/.append style={column sep=1.2em}, cells={anchor=west}}]
+% regiones imposibles
+\fill[cimp, opacity=0.30] (axis cs:-1.6,-1.6) -- (axis cs:-1.6,1.6) -- (axis cs:1.5,-1.5) -- (axis cs:1.5,-1.6) -- cycle;
+\fill[cimp, opacity=0.30] (axis cs:1,-1) -- (axis cs:1.5,-1.5) -- (axis cs:1.5,4.2) -- (axis cs:1,4.2) -- cycle;
+\fill[pattern=north east lines, pattern color=white] (axis cs:1,-1) -- (axis cs:1.5,-1.5) -- (axis cs:1.5,4.2) -- (axis cs:1,4.2) -- cycle;
+\fill[cimp, opacity=0.12] (axis cs:-1.6,1.6) -- (axis cs:0,0) -- (axis cs:0,4.2) -- (axis cs:-1.6,4.2) -- cycle;
+% franja binomial negativa
+\fill[cnb, opacity=0.22] (axis cs:0,0) -- (axis cs:1,-1) -- (axis cs:1,4.2) -- (axis cs:0,4.2) -- cycle;
+% ejes de referencia
+\draw[black, line width=0.5pt] (axis cs:-1.6,0) -- (axis cs:1.5,0);
+\draw[black, line width=0.5pt, dotted] (axis cs:0,-1.6) -- (axis cs:0,4.2);
+\draw[black, line width=0.6pt, dashed] (axis cs:1,-1.6) -- (axis cs:1,4.2);
+% semirrectas binomiales b = -a(m+1)
+\draw[cbin, line width=1pt] (axis cs:-1.6,3.2) -- (axis cs:0,0);
+\draw[cbin, line width=1pt] (axis cs:-1.4,4.2) -- (axis cs:0,0);
+\draw[cbin, line width=1pt] (axis cs:-1.05,4.2) -- (axis cs:0,0);
+\draw[cbin, line width=1pt] (axis cs:-0.84,4.2) -- (axis cs:0,0);
+\draw[cbin, line width=1pt] (axis cs:-0.7,4.2) -- (axis cs:0,0);
+\draw[cbin, line width=1pt] (axis cs:-0.6,4.2) -- (axis cs:0,0);
+\draw[cbin, line width=1pt] (axis cs:-0.525,4.2) -- (axis cs:0,0);
+\draw[cbin, line width=1pt] (axis cs:-0.466667,4.2) -- (axis cs:0,0);
+\node[cbin, font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:-1.4,4.22) {$2$};
+\node[cbin, font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:-1.05,4.22) {$3$};
+\node[cbin, font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:-0.84,4.22) {$4$};
+\node[cbin, font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:-0.7,4.22) {$5$};
+\node[cbin, font=\scriptsize, anchor=south east, inner sep=1pt] at (axis cs:-1.52,4.22) {$m=$};
+\node[cbin, font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:-0.45,4.22) {$\ldots$};
+\node[cbin, font=\scriptsize, anchor=south west, inner sep=1pt] at (axis cs:-1.57,3.32) {$m=1$};
+% degenerada y Poisson
+\draw[cdeg, line width=1.6pt] (axis cs:-1.6,1.6) -- (axis cs:1.5,-1.5);
+\draw[cpoi, line width=2.2pt] (axis cs:0,0) -- (axis cs:0,4.2);
+% ejemplos
+\filldraw[fill=cpoi, draw=black] (axis cs:0,2) circle (2.6pt);
+\filldraw[fill=cbin, draw=black] (axis cs:-0.4286,2.5714) circle (2.6pt);
+\filldraw[fill=cnb, draw=black] (axis cs:0.5,0.5) circle (2.6pt);
+\node[font=\scriptsize, text=ctxt, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt, anchor=south west] at (axis cs:0.08,1.93) {Poisson(2)};
+\node[font=\scriptsize, text=ctxt, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt, anchor=south west] at (axis cs:-1.05,2.62) {Bin(5; 0.3)};
+\node[font=\scriptsize, text=ctxt, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt, anchor=south west] at (axis cs:0.56,0.55) {BN(2; 1)};
+% rótulos
+\node[font=\scriptsize, text=ctxt] at (axis cs:0.45,-1.3) {$a+b<0$: imposible ($p_1<0$)};
+\node[font=\scriptsize, text=ctxt, fill=white, fill opacity=0.8, text opacity=1, align=center, inner sep=1.5pt] at (axis cs:1.25,2.8) {$a\geq1$:\\imposible\\(no suma 1)};
+\node[font=\scriptsize, text=ctxt, fill=white, fill opacity=0.8, text opacity=1, align=center, inner sep=1.5pt] at (axis cs:-1.2,1.9) {$a<0$ fuera de las\\semirrectas: imposible};
+% leyenda
+\addlegendimage{cdeg, line width=1.6pt}\addlegendentry{degenerada en 0 ($a+b=0$)}
+\addlegendimage{area legend, fill=cnb, fill opacity=0.5, draw=none}\addlegendentry{binomial negativa ($0<a<1,\ a+b>0$)}
+\addlegendimage{cpoi, line width=2.2pt}\addlegendentry{Poisson ($a=0,\ b>0$)}
+\addlegendimage{area legend, fill=cimp, fill opacity=0.5, draw=none}\addlegendentry{no existe ninguna distribución}
+\addlegendimage{cbin, line width=1pt}\addlegendentry{binomial ($b=-a(m+1)$, $m\geq1$)}
+\end{axis}
+\end{tikzpicture}
 \caption{El plano $(a,b)$. Debajo de la recta $a+b=0$ no hay nada ($p_1<0$). Sobre la recta, la
 degenerada. Sobre el eje $a=0$ con $b>0$, la Poisson. En la franja $0<a<1$, la binomial negativa. Con
 $a<0$ solo sirven las semirrectas $b=-a(m+1)$, una por cada entero $m\ge1$ (binomial con $m$
@@ -288,7 +463,31 @@ $b$ la suma ya está estable en $\vsumaParcialCeroNueveDiezmil$.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.9\textwidth]{figuras/a_uno.pdf}
+% figura dibujada con pgfplots
+\begin{tikzpicture}
+\begin{groupplot}[apunte, group style={group size=2 by 1, horizontal sep=1.7cm},
+  width=0.465\textwidth, height=6cm]
+\nextgroupplot[xmode=log, ymode=log, xmin=0.7, xmax=14000, ymin=1e-8, ymax=3,
+  xlabel={$n$}, ylabel={$p_n/p_0$}, ytick={1e-8,1e-7,1e-6,1e-5,1e-4,1e-3,1e-2,1e-1,1},
+  yminorticks=false, legend pos=south west, legend style={fill=white, fill opacity=0.85, text opacity=1}]
+\addplot[cimp, line width=1.4pt] coordinates {(1,5.0000e-01) (2,3.7500e-01) (3,3.1250e-01) (4,2.7344e-01) (5,2.4609e-01) (6,2.2559e-01) (7,2.0947e-01) (8,1.9638e-01) (9,1.8547e-01) (10,1.7620e-01) (12,1.6118e-01) (14,1.4945e-01) (17,1.3583e-01) (19,1.2859e-01) (23,1.1700e-01) (27,1.0808e-01) (31,1.0092e-01) (36,9.3706e-02) (42,8.6798e-02) (50,7.9589e-02) (58,7.3922e-02) (68,6.8292e-02) (79,6.3376e-02) (92,5.8741e-02) (108,5.4226e-02) (126,5.0212e-02) (148,4.6337e-02) (173,4.2864e-02) (202,3.9672e-02) (236,3.6706e-02) (276,3.3945e-02) (322,3.1429e-02) (377,2.9048e-02) (441,2.6859e-02) (515,2.4855e-02) (602,2.2990e-02) (704,2.1260e-02) (823,1.9663e-02) (962,1.8188e-02) (1124,1.6826e-02) (1314,1.5563e-02) (1536,1.4394e-02) (1796,1.3312e-02) (2099,1.2314e-02) (2454,1.1388e-02) (2868,1.0535e-02) (3353,9.7430e-03) (3919,9.0120e-03) (4582,8.3346e-03) (5356,7.7089e-03) (6261,7.1301e-03) (7318,6.5951e-03) (8555,6.0997e-03) (10000,5.6418e-03)};
+\addlegendentry{$a=1,\ b=-0.5$}
+\addplot[cnb, line width=1.4pt] coordinates {(1,4.0000e-01) (2,2.6000e-01) (3,1.9067e-01) (4,1.4777e-01) (5,1.1821e-01) (6,9.6541e-02) (7,7.9991e-02) (8,6.6992e-02) (9,5.6571e-02) (10,4.8086e-02) (12,3.5270e-02) (14,2.6263e-02) (17,1.7215e-02) (19,1.3118e-02) (23,7.7490e-03) (27,4.6545e-03) (31,2.8299e-03) (36,1.5387e-03) (42,7.5096e-04) (50,2.9356e-04) (58,1.1641e-04) (68,3.7167e-05) (79,1.0734e-05) (92,2.5076e-06) (108,4.2514e-07) (126,5.8583e-08) (148,5.2765e-09)};
+\addlegendentry{$a=0.9,\ b=-0.5$ (BN)}
+\addplot[cpoi, line width=1.4pt] coordinates {(1,2.5000e-01) (2,9.3750e-02) (3,3.9062e-02) (4,1.7090e-02) (5,7.6904e-03) (6,3.5248e-03) (7,1.6365e-03) (8,7.6711e-04) (9,3.6225e-04) (10,1.7207e-04) (12,3.9351e-05) (14,9.1215e-06) (17,1.0363e-06) (19,2.4526e-07) (23,1.3948e-08)};
+\addlegendentry{$a=0.5,\ b=-0.25$ (BN)}
+\addplot[black, dashed, domain=1:10000, samples=2] {0.5/x};
+\addlegendentry{cota $(a+b)/n$}
+\nextgroupplot[xmode=log, xmin=0.7, xmax=14000, ymin=-5, ymax=118,
+  xlabel={$N$}, ylabel={$\sum_{n\leq N} p_n/p_0$}, legend pos=north west]
+\addplot[cimp, line width=1.4pt] coordinates {(1,1.5000) (2,1.8750) (3,2.1875) (4,2.4609) (5,2.7070) (6,2.9326) (7,3.1421) (8,3.3385) (9,3.5239) (10,3.7001) (12,4.0295) (14,4.3339) (17,4.7542) (19,5.0148) (23,5.4992) (27,5.9442) (31,6.3582) (36,6.8405) (42,7.3778) (50,8.0385) (58,8.6489) (68,9.3561) (79,10.0768) (92,10.8671) (108,11.7671) (126,12.7037) (148,13.7621) (173,14.8737) (202,16.0670) (236,17.3620) (276,18.7715) (322,20.2716) (377,21.9309) (441,23.7161) (515,25.6256) (602,27.7028) (704,29.9552) (823,32.3857) (962,35.0116) (1124,37.8428) (1314,40.9144) (1536,44.2340) (1796,47.8298) (2099,51.7058) (2454,55.9060) (2868,60.4368) (3353,65.3462) (3919,70.6455) (4582,76.3868) (5356,82.5859) (6261,89.2900) (7318,96.5325) (8555,104.3720) (10000,112.8421)};
+\addlegendentry{$a=1,\ b=-0.5$}
+\addplot[cnb, line width=1.4pt] coordinates {(1,1.4000) (2,1.6600) (3,1.8507) (4,1.9984) (5,2.1166) (6,2.2132) (7,2.2932) (8,2.3602) (9,2.4167) (10,2.4648) (12,2.5412) (14,2.5978) (17,2.6576) (19,2.6857) (23,2.7238) (27,2.7466) (31,2.7603) (36,2.7703) (42,2.7765) (50,2.7801) (58,2.7816) (68,2.7822) (79,2.7825) (92,2.7825) (108,2.7826) (126,2.7826) (148,2.7826) (173,2.7826) (202,2.7826) (236,2.7826) (276,2.7826) (322,2.7826) (377,2.7826) (441,2.7826) (515,2.7826) (602,2.7826) (704,2.7826) (823,2.7826) (962,2.7826) (1124,2.7826) (1314,2.7826) (1536,2.7826) (1796,2.7826) (2099,2.7826) (2454,2.7826) (2868,2.7826) (3353,2.7826) (3919,2.7826) (4582,2.7826) (5356,2.7826) (6261,2.7826) (7318,2.7826) (8555,2.7826) (10000,2.7826)};
+\addlegendentry{$a=0.9,\ b=-0.5$ (BN)}
+\addplot[cpoi, line width=1.4pt] coordinates {(1,1.2500) (2,1.3438) (3,1.3828) (4,1.3999) (5,1.4076) (6,1.4111) (7,1.4128) (8,1.4135) (9,1.4139) (10,1.4141) (12,1.4142) (14,1.4142) (17,1.4142) (19,1.4142) (23,1.4142) (27,1.4142) (31,1.4142) (36,1.4142) (42,1.4142) (50,1.4142) (58,1.4142) (68,1.4142) (79,1.4142) (92,1.4142) (108,1.4142) (126,1.4142) (148,1.4142) (173,1.4142) (202,1.4142) (236,1.4142) (276,1.4142) (322,1.4142) (377,1.4142) (441,1.4142) (515,1.4142) (602,1.4142) (704,1.4142) (823,1.4142) (962,1.4142) (1124,1.4142) (1314,1.4142) (1536,1.4142) (1796,1.4142) (2099,1.4142) (2454,1.4142) (2868,1.4142) (3353,1.4142) (3919,1.4142) (4582,1.4142) (5356,1.4142) (6261,1.4142) (7318,1.4142) (8555,1.4142) (10000,1.4142)};
+\addlegendentry{$a=0.5,\ b=-0.25$ (BN)}
+\end{groupplot}
+\end{tikzpicture}
 \caption{Izquierda: $p_n/p_0=\prod_{k<n}c_k$ en escala log-log. Con $a=1$ (gris) los términos decaen
 como $n^{-1/2}$, por encima de la cota $(a+b)/n$ del Paso~3. Con $a<1$ (binomial negativa) el decaimiento
 es geométrico. Derecha: las sumas parciales con $a=1$ crecen sin límite; con $a<1$ se estabilizan.}
@@ -335,7 +534,28 @@ $c_3=\vcNegTres$ es negativo y queda $p_4/p_0=\vpNegCuatro<0$: no es una distrib
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.9\textwidth]{figuras/a_negativo.pdf}
+% figura dibujada con pgfplots
+\begin{tikzpicture}
+\begin{groupplot}[apunte, group style={group size=2 by 1, horizontal sep=1.9cm},
+  width=0.465\textwidth, height=6cm]
+\nextgroupplot[xmin=-0.35, xmax=7.35, ymin=-1.18, ymax=2.55, xtick={0,...,7},
+  xlabel={$k$}, ylabel={$c_k=a+b/(k+1)$}, legend pos=north east]
+\draw[black, line width=0.5pt] (axis cs:-0.35,0) -- (axis cs:7.35,0);
+\draw[black, line width=0.5pt, dashed] (axis cs:-0.35,-1) -- (axis cs:7.35,-1);
+\node[font=\scriptsize, anchor=south east] at (axis cs:7,-1) {límite $a=-1$};
+\addplot[cbin, line width=1pt, mark=*, mark size=1.6pt] coordinates {(0,2) (1,0.5) (2,0) (3,-0.25) (4,-0.4) (5,-0.5) (6,-0.57143) (7,-0.625)};
+\addlegendentry{$b=3$ (sobre la semirrecta $m=2$)}
+\addplot[cneg, line width=1pt, mark=*, mark size=1.6pt] coordinates {(0,2.4) (1,0.7) (2,0.13333) (3,-0.15) (4,-0.32) (5,-0.43333) (6,-0.51429) (7,-0.575)};
+\addlegendentry{$b=3.4$ (fuera de las semirrectas)}
+\nextgroupplot[xmin=-0.6, xmax=8.6, ymin=-1.8, ymax=3.6, xtick={0,2,4,6,8},
+  ytick={-1,0,1,2,3}, yticklabels={$-10^{-2}$,$0$,$10^{-2}$,$10^{-1}$,$10^{0}$},
+  minor ytick={-1.30103,-1.47712,-1.60206,-1.69897,1.30103,1.47712,1.60206,1.69897,1.77815,1.84510,1.90309,1.95424,2.30103,2.47712,2.60206,2.69897,2.77815,2.84510,2.90309,2.95424,3.30103,3.47712},
+  xlabel={$n$}, ylabel={$p_n/p_0=\prod_{k<n}c_k$ (escala symlog)}]
+\draw[black, line width=0.5pt] (axis cs:-0.6,0) -- (axis cs:8.6,0);
+\addplot[ybar, area legend, bar width=0.24, bar shift=-0.12, fill=cbin, draw=none] coordinates {(0,3) (1,3.301) (2,3) (3,0) (4,-0) (5,0) (6,-0) (7,0) (8,-0)};
+\addplot[ybar, area legend, bar width=0.24, bar shift=0.12, fill=cneg, draw=none] coordinates {(0,3) (1,3.3802) (2,3.2253) (3,2.3502) (4,-1.5263) (5,1.0315) (6,-0.46592) (7,0.23962) (8,-0.13778)};
+\end{groupplot}
+\end{tikzpicture}
 \caption{El caso $a<0$. Izquierda: los factores $c_k$ bajan hacia $a=-1$. Derecha: los productos
 $p_n/p_0$. Si $c_k$ pega justo en $0$ (verde), la sucesión se corta y es binomial. Si cruza el cero
 sin tocarlo (rojo), aparecen ``probabilidades'' negativas, con signo alternado.}\label{fig:aneg}
@@ -379,7 +599,24 @@ $(a,b,0)$.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.9\textwidth]{figuras/mezcla_gamma.pdf}
+% figura dibujada con pgfplots
+\begin{tikzpicture}
+\begin{groupplot}[apunte, group style={group size=2 by 1, horizontal sep=1.7cm},
+  width=0.465\textwidth, height=5.3cm]
+\nextgroupplot[xmin=-0.4, xmax=8.4, ymin=0, ymax=0.39,
+  xlabel={$\Lambda$ (frecuencia propia de cada asegurado)}, ylabel={densidad Gamma$(r=2,\ \beta=1)$}]
+\addplot[cnb, line width=1.4pt, fill=cnb, fill opacity=0.2, domain=0:8, samples=161, smooth] {x*exp(-x)} \closedcycle;
+\addplot[cnb, line width=1.4pt, domain=0:8, samples=161, smooth] {x*exp(-x)};
+\nextgroupplot[xmin=-0.7, xmax=12.7, ymin=0, ymax=0.4, xtick={0,2,...,12},
+  xlabel={$n$}, ylabel={$P(N=n)$}, legend pos=north east, legend style={fill=none, at={(0.99,0.99)}, anchor=north east}]
+\addplot[ybar, area legend, bar width=0.38, bar shift=-0.19, fill=cpoi, draw=none] coordinates {(0,0.13534) (1,0.27067) (2,0.27067) (3,0.18045) (4,0.090224) (5,0.036089) (6,0.01203) (7,0.0034371) (8,0.00085927) (9,0.00019095) (10,3.819e-05) (11,6.9436e-06) (12,1.1573e-06)};
+\addlegendentry{Poisson$(2)$ (cartera homogénea)}
+\addplot[ybar, area legend, bar width=0.38, bar shift=0.19, fill=cnb, draw=none] coordinates {(0,0.25) (1,0.25) (2,0.1875) (3,0.125) (4,0.078125) (5,0.046875) (6,0.027344) (7,0.015625) (8,0.0087891) (9,0.0048828) (10,0.0026855) (11,0.0014648) (12,0.00079346)};
+\addlegendentry{mezcla Poisson--Gamma}
+\addplot[only marks, mark=*, mark size=1.1pt, black] coordinates {(0,0.25) (1,0.25) (2,0.1875) (3,0.125) (4,0.078125) (5,0.046875) (6,0.027344) (7,0.015625) (8,0.0087891) (9,0.0048828) (10,0.0026855) (11,0.0014648) (12,0.00079346)};
+\addlegendentry{BN$(2,1)$ exacta}
+\end{groupplot}
+\end{tikzpicture}
 \caption{Izquierda: frecuencias individuales $\Lambda\sim$ Gamma$(2,1)$. Derecha: con la misma media
 $2$, la cartera homogénea es Poisson$(2)$; la heterogénea es la mezcla, que coincide con la BN$(2,1)$
 (puntos).}\label{fig:mezcla}
@@ -458,12 +695,36 @@ probabilidad de no tener ningún siniestro es $\vpanjerCeroPct\%$, y $P(S>10)=\v
 \begin{table}[ht]
 \centering
 \caption{Recursión de Panjer paso a paso, Poisson$(2)$ con $f=(0,\,0.5,\,0.3,\,0.2)$.}\label{tab:panjer}
-\small\input{tablas/tabla_panjer.tex}
+\small\begin{tabular}{@{}r l r@{}}
+\toprule
+$s$ & cuenta de Panjer ($a=0$, $b=\lambda=2$) & $g_s$\\
+\midrule
+0 & $e^{-2}$ & 0.1353\\
+1 & $\tfrac{2\cdot1}{1}\,f_1\,g_{0}$ & 0.1353\\
+2 & $\tfrac{2\cdot1}{2}\,f_1\,g_{1} + \tfrac{2\cdot2}{2}\,f_2\,g_{0}$ & 0.1489\\
+3 & $\tfrac{2\cdot1}{3}\,f_1\,g_{2} + \tfrac{2\cdot2}{3}\,f_2\,g_{1} + \tfrac{2\cdot3}{3}\,f_3\,g_{0}$ & 0.1579\\
+4 & $\tfrac{2\cdot1}{4}\,f_1\,g_{3} + \tfrac{2\cdot2}{4}\,f_2\,g_{2} + \tfrac{2\cdot3}{4}\,f_3\,g_{1}$ & 0.1247\\
+5 & $\tfrac{2\cdot1}{5}\,f_1\,g_{4} + \tfrac{2\cdot2}{5}\,f_2\,g_{3} + \tfrac{2\cdot3}{5}\,f_3\,g_{2}$ & 0.0986\\
+6 & $\tfrac{2\cdot1}{6}\,f_1\,g_{5} + \tfrac{2\cdot2}{6}\,f_2\,g_{4} + \tfrac{2\cdot3}{6}\,f_3\,g_{3}$ & 0.0730\\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.66\textwidth]{figuras/panjer.pdf}
+% figura dibujada con pgfplots
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.66\textwidth, height=5.2cm, xmin=-0.8, xmax=20.8, ymin=0, ymax=0.166,
+  xtick={0,2,...,20}, xlabel={$s$ (monto total, en unidades)}, ylabel={$g_s=P(S=s)$}, ytick={0,0.05,0.1,0.15}, yticklabels={0,0.05,0.10,0.15},
+  legend pos=north east, legend style={fill=white, fill opacity=0.8, text opacity=1}]
+\addplot[ybar, area legend, bar width=0.7, fill=cpoi, draw=none] coordinates {(0,0.13534) (1,0.13534) (2,0.14887) (3,0.15789) (4,0.12473) (5,0.098569) (6,0.072953) (7,0.048702) (8,0.031816) (9,0.019756) (10,0.011638) (11,0.006684) (12,0.0036964) (13,0.0019756) (14,0.0010309) (15,0.00052248) (16,0.00025814) (17,0.00012483) (18,5.8976e-05) (19,2.7292e-05) (20,1.2393e-05)};
+\addlegendentry{recursión de Panjer}
+\addplot[only marks, mark=o, mark size=2.2pt, black] coordinates {(0,0.13534) (1,0.13534) (2,0.14887) (3,0.15789) (4,0.12473) (5,0.098569) (6,0.072953) (7,0.048702) (8,0.031816) (9,0.019756) (10,0.011638) (11,0.006684) (12,0.0036964) (13,0.0019756) (14,0.0010309) (15,0.00052248) (16,0.00025814) (17,0.00012483) (18,5.8976e-05) (19,2.7292e-05) (20,1.2393e-05)};
+\addlegendentry{suma de convoluciones}
+\draw[black, dotted, thick] (axis cs:3.4,0) -- (axis cs:3.4,0.166);
+\node[font=\scriptsize, anchor=west] at (axis cs:3.5,0.150) {$E[S]=3.4$};
+\end{axis}
+\end{tikzpicture}
 \caption{Distribución del monto total $S$ con la recursión de Panjer (barras) y con la suma de
 convoluciones (círculos).}\label{fig:panjer}
 \end{figure}
@@ -514,7 +775,24 @@ $0,1,\dots,5$ siniestros son $161\,245$; $8\,522$; $400$; $11$; $0$ y $1$.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.62\textwidth]{figuras/diagnostico_datos.pdf}
+% figura dibujada con pgfplots
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.62\textwidth, height=6.6cm, xmin=0.5, xmax=3.5, ymin=0, ymax=0.14,
+  xtick={1,2,3}, ytick={0,0.02,...,0.14}, xlabel={$k$}, ylabel={$k\,\hat p_k/\hat p_{k-1}$},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2},
+  legend pos=north west, legend style={font=\tiny}]
+\addplot[cpoi, line width=1.4pt, domain=0.6:3.4, samples=2] {0.0550009};
+\addlegendentry{Poisson: $a=0$, $b=\hat\lambda=\vpoiLambda$}
+\addplot[cnb, line width=1.4pt, domain=0.6:3.4, samples=2] {0.0382909*x+0.0146040};
+\addlegendentry{BN (máx.\ verosímil): $a=\vnbA$, $b=\vnbB$}
+\addplot[black, dashed, domain=0.6:3.4, samples=2] {0.0376800*x+0.0151960};
+\addlegendentry{recta MCP del diagnóstico: $a=\vdiagA$, $b=\vdiagB$}
+\addplot[black, only marks, mark=*, mark size=2pt,
+  error bars/.cd, y dir=both, y explicit, error bar style={line width=0.9pt}, error mark options={rotate=90, mark size=3pt, line width=0.9pt}]
+  coordinates {(1,0.0528513) +- (0,0.0011514) (2,0.0938747) +- (0,0.0094131) (3,0.0825000) +- (0,0.0494202)};
+\addlegendentry{empírico $k\,\hat p_k/\hat p_{k-1}$ (IC 95\,\%)}
+\end{axis}
+\end{tikzpicture}
 \caption{Diagnóstico $(a,b,0)$ en \texttt{freMTPL2freq} (pólizas de un año). El punto de $k=3$
 tiene un intervalo enorme porque se basa en solo $11$ pólizas con $3$ siniestros.}\label{fig:datos}
 \end{figure}
@@ -523,7 +801,19 @@ tiene un intervalo enorme porque se basa en solo $11$ pólizas con $3$ siniestro
 \centering
 \caption{Frecuencias observadas y esperadas (pólizas de un año, $3$ o más siniestros agrupados).}
 \label{tab:datos}
-\small\input{tablas/tabla_datos.tex}
+\small\begin{tabular}{@{}l r r r@{}}
+\toprule
+siniestros & observadas & esperadas Poisson & esperadas BN\\
+\midrule
+0 & 161\,245 & 161\,071.8 & 161\,243.7\\
+1 & 8\,522 & 8\,859.1 & 8\,529.0\\
+2 & 400 & 243.6 & 388.9\\
+$\geq 3$ & 12 & 4.5 & 17.5\\
+\midrule
+$\chi^2$ de Pearson & & 125.7 (2 g.l.) & 2.06 (1 g.l.)\\
+valor $p$ & & $5\times10^{-28}$ & 0.15\\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \paragraph{Cómo leerlo.} Los datos están en la franja de la binomial negativa de la
@@ -669,8 +959,104 @@ coeficiente es negativo. Como $P(s)$ es proporcional a $(1-as)^\gamma$ y sus coe
 $p_n$, algún $p_n$ sería negativo. Es la versión ``generatriz'' del Paso~5.
 
 {\small
-\bibliographystyle{plainnat}
-\bibliography{referencias}
+\begin{thebibliography}{14}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[B{\"u}hlmann and Gisler(2005)]{BuhlmannGisler2005}
+Hans B{\"u}hlmann and Alois Gisler.
+\newblock \emph{A Course in Credibility Theory and its Applications}.
+\newblock Universitext. Springer, Berlin, Heidelberg, 2005.
+\newblock \doi{10.1007/3-540-29273-X}.
+
+\bibitem[Dickson(2016)]{Dickson2016}
+David C.~M. Dickson.
+\newblock \emph{Insurance Risk and Ruin}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 2016.
+\newblock ISBN 978-1-107-15460-5.
+
+\bibitem[Dutang and Charpentier(2026)]{CASdatasets}
+Christophe Dutang and Arthur Charpentier.
+\newblock {CASdatasets}: Insurance datasets, 2026.
+\newblock R package version 1.2-1, GPL ($\geq 2$).
+  \url{https://github.com/dutangc/CASdatasets}, commit 227fb56b.
+
+\bibitem[Fackler(2023)]{Fackler2023}
+Michael Fackler.
+\newblock Panjer class revisited: One formula for the distributions of the
+  {P}anjer $(a,b,n)$ class.
+\newblock \emph{Annals of Actuarial Science}, 17\penalty0 (1):\penalty0
+  145--169, 2023.
+\newblock \doi{10.1017/S1748499522000148}.
+
+\bibitem[Hess et~al.(2002)Hess, Liewald, and Schmidt]{HessLiewaldSchmidt2002}
+Klaus~Th. Hess, Anett Liewald, and Klaus~D. Schmidt.
+\newblock An extension of {P}anjer's recursion.
+\newblock \emph{ASTIN Bulletin}, 32\penalty0 (2):\penalty0 283--297, 2002.
+\newblock \doi{10.2143/AST.32.2.1030}.
+
+\bibitem[Johnson et~al.(2005)Johnson, Kemp, and Kotz]{JohnsonKempKotz2005}
+Norman~L. Johnson, Adrienne~W. Kemp, and Samuel Kotz.
+\newblock \emph{Univariate Discrete Distributions}.
+\newblock Wiley Series in Probability and Statistics. John Wiley \& Sons,
+  Hoboken, NJ, 3rd edition, 2005.
+\newblock ISBN 978-0-471-27246-5.
+
+\bibitem[Kaas et~al.(2008)Kaas, Goovaerts, Dhaene, and Denuit]{Kaas2008}
+Rob Kaas, Marc Goovaerts, Jan Dhaene, and Michel Denuit.
+\newblock \emph{Modern Actuarial Risk Theory: Using {R}}.
+\newblock Springer, Berlin, Heidelberg, 2nd edition, 2008.
+\newblock \doi{10.1007/978-3-540-70998-5}.
+
+\bibitem[Katz(1965)]{Katz1965}
+Leo Katz.
+\newblock Unified treatment of a broad class of discrete probability
+  distributions.
+\newblock In G.~P. Patil, editor, \emph{Classical and Contagious Discrete
+  Distributions}, pages 175--182. Statistical Publishing Society, Calcutta, and
+  Pergamon Press, Oxford, 1965.
+
+\bibitem[Klugman et~al.(2019)Klugman, Panjer, and
+  Willmot]{KlugmanPanjerWillmot2019}
+Stuart~A. Klugman, Harry~H. Panjer, and Gordon~E. Willmot.
+\newblock \emph{Loss Models: From Data to Decisions}.
+\newblock John Wiley \& Sons, Hoboken, NJ, 5th edition, 2019.
+\newblock ISBN 978-1-119-52378-9.
+
+\bibitem[Panjer(1981)]{Panjer1981}
+Harry~H. Panjer.
+\newblock Recursive evaluation of a family of compound distributions.
+\newblock \emph{ASTIN Bulletin}, 12\penalty0 (1):\penalty0 22--26, 1981.
+\newblock \doi{10.1017/S0515036100006796}.
+
+\bibitem[Rodr{\'i}guez~Ribas(2026)]{ThisRepo}
+Amadeo Rodr{\'i}guez~Ribas.
+\newblock teoria-riesgo-verificada: Verified risk theory in {L}ean 4, 2026.
+\newblock \url{https://github.com/amadeorr5/teoria-riesgo-verificada}.
+
+\bibitem[Sundt and Jewell(1981)]{SundtJewell1981}
+Bj{\o}rn Sundt and William~S. Jewell.
+\newblock Further results on recursive evaluation of compound distributions.
+\newblock \emph{ASTIN Bulletin}, 12\penalty0 (1):\penalty0 27--39, 1981.
+\newblock \doi{10.1017/S0515036100006802}.
+
+\bibitem[{The mathlib Community}(2020)]{Mathlib2020}
+{The mathlib Community}.
+\newblock The {L}ean mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+\newblock \doi{10.1145/3372885.3373824}.
+
+\bibitem[Willmot(1988)]{Willmot1988}
+Gordon~E. Willmot.
+\newblock Sundt and {J}ewell's family of discrete distributions.
+\newblock \emph{ASTIN Bulletin}, 18\penalty0 (1):\penalty0 17--29, 1988.
+\newblock \doi{10.2143/AST.18.1.2014957}.
+
+\end{thebibliography}
 }
 
 \end{document}
