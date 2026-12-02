@@ -1,0 +1,27 @@
+# 05 — Pesos para los que una combinación de loterías de San Petersburgo domina a una sola
+
+**Estado:** Demostrado en papel; casos concretos certificados en Lean (02/12/2026). Falta la revisión de Amadeo y una revisión independiente.
+**Inicio:** 2026-12-02 (radar R2)
+
+## Enunciado
+X es una lotería de San Petersburgo (P(X = 2^j) = 2^{-j}, j ≥ 1) y X_i son copias i.i.d. Se busca caracterizar
+Θ_n = {θ ∈ Δ_n : X ≤_st Σ θ_i X_i} y decidir para qué (k, ℓ) vale X̄_k ≤_st X̄_ℓ. Ambas preguntas son de Vincent, arXiv:2507.16265, Obs. 6.2.
+
+## Resultado (ver `TEOREMA.md`)
+- **Teorema 1 [demostrado]:** Θ_n = {θ : todo θ_i no nulo es una potencia 2^{-k}}, o sea, los pesos de las hojas de un árbol binario completo (igualdad de Kraft). La inclusión ⊇ es la unión de hojas hermanas (Chen–Hu–Wang–Zou). La ⊆ es nueva. Si θ no es diádico, P(S ≥ 2^{m+1}) ≤ 2^{-m}(1−D) + 2^{-2m}/(2η²), donde D = 1 − Σ 2^{-⌈log₂(1/θ_i)⌉} > 0 es el déficit diádico y η es un margen de red. Eso da un umbral testigo explícito m₀. Corolario: X ≤_st X̄_n ⇔ n es potencia de 2 (la conjetura del radar).
+- **Teorema 2 [demostrado]:** con n = 2 y θ = (1/2+ε, 1/2−ε), 0 < ε < 1/4, hay una fórmula exacta: P(S ≥ 2^{m+1}) = 2^{-m} − 2^{-m-2} P(X < ε2^{m+3}/(1+2ε)). El primer umbral que falla es m*(ε) = min{m : 2^{m+2} > 2 + 1/ε}. Con t ≤ 1/4 falla en m = 1.
+- **Teorema 3 [demostrado]:** X̄_k ≤_st X̄_ℓ ⇔ ℓ/k ∈ {1, 2, 4, …}. Responde la primera pregunta de la Obs. 6.2.
+- **Lean:** `lean/Contraejemplos.lean` modela la ley producto en ℕ×ℕ con `tsum` y certifica que (3/4, 1/4) y (17/32, 15/32) no dominan. El segundo cae en el umbral exacto m* = 4. Compila sin `sorry` y con axiomas estándar.
+- **Abierto [C]:** ¿cuándo S_θ ≤_st S_φ para dos vectores de pesos? Hay una condición necesaria de primer orden, pero falta escribirla con cuidado en los saltos de G (TEOREMA.md §5).
+
+## Novedad / estado del arte (chequeo del 02/12/2026)
+- Vincent, arXiv:2507.16265 v3, Obs. 6.2: "A complete characterization … remains an open problem". Su teorema de una canasta (Thm 4.2) es sólo suficiente: no cubre, por ejemplo, (1/2, 1/4, 1/4).
+- Chen–Hu–Wang–Zou (arXiv:2404.18467, Prop. 3 y Ej. 1): el caso ℓ/k = 2^a y el contraejemplo X̄_3.
+- Citas de 2507.16265 en Semantic Scholar: Müller arXiv:2609.26398 (ninguna ley discreta domina para *todos* los pesos, no para pesos dados), Chen–Lin–Wang arXiv:2606.22884 (UVS/WUVS; el ejemplo (0,1; 0,9)), Lando et al. arXiv:2603.07842 (tests), Zeng et al. arXiv:2511.00764 (sin San Petersburgo). Ninguno caracteriza Θ_n. La búsqueda web tampoco encontró nada; no encontré resultados pertinentes en Zenodo.
+- Veredicto: estaba **abierto**. Lo nuevo acá es la inclusión ⊆, el Teorema 2 y el Teorema 3.
+
+## Decisiones
+- 2026-12-02: se prueba ⊆ de manera directa, con asintótica de cola (déficit diádico), en lugar de inducir sobre el árbol: es más corto y da un umbral explícito.
+
+## Fuentes
+- arXiv:2507.16265 v3; arXiv:2404.18467; arXiv:2609.26398; arXiv:2606.22884.

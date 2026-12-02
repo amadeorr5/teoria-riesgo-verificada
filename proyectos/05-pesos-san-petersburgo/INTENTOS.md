@@ -1,0 +1,29 @@
+# Intentos — Proyecto 05 (pesos de San Petersburgo, radar R2)
+
+## Intento 1 (2026-12-02): enunciado y novedad
+- **Idea.** Releer la Obs. 6.2 y revisar quién cita a Vincent.
+- **Qué se hizo.** Leí la §6 de arXiv:2507.16265 (Lema 6.3, Prop. 6.1, Obs. 6.2 y Thm 4.2). Bajé y revisé los citantes de Semantic Scholar: 2609.26398, 2606.22884, 2603.07842 y 2511.00764 (más 2505.01739 y 2609.25452, que citan a Chen et al.). También el Ej. 1 y la Prop. 3 de 2404.18467.
+- **Resultado.** Abierto: nadie caracteriza Θ_n ni el caso (k, ℓ). Nota: el Thm 4.2 de Vincent pide que θ_K sea diádico para todos los subconjuntos, y eso deja afuera a (1/2, 1/4, 1/4), aunque domina.
+- **Decisión.** Atacar ⊆.
+
+## Intento 2 (2026-12-02): ⊆ por déficit diádico — DEMOSTRADO (Teorema 1)
+- **Idea.** En el umbral 2^{m+1}, un sumando θX "llega" con probabilidad 2^{-m} d(θ), con d(θ) = 2^{-⌈log₂ 1/θ⌉} ≤ θ, y la igualdad vale sólo si θ es diádico. Sin un sumando grande, hacen falta dos sumandos de orden 2^m, lo que es O(4^{-m}), porque el mayor valor de red por debajo del umbral es ρ·2^{m+1} con ρ < 1 fijo. Entonces P(S ≥ 2^{m+1}) ≤ 2^{-m}(1−D) + O(4^{-m}) < 2^{-m}.
+- **Qué se testeó.** `exp01` (fracciones exactas, 79 θ con n = 2, 3, 4): la cota (*) vale en todos los m probados; en el umbral m₀ siempre hay violación; los θ de Kraft no fallan. 0 errores.
+- **Resultado.** Teorema 1 (TEOREMA.md §2), con umbral testigo explícito m₀(θ). Corolario: X ≤_st X̄_n ⇔ n es potencia de 2.
+- **Decisión.** Afinar n = 2 y atacar la pregunta (k, ℓ).
+
+## Intento 3 (2026-12-02): n = 2 con umbral exacto (Teorema 2)
+- **Idea.** Perturbar alrededor de (1/2, 1/2), donde P(S₀ ≥ 2^{m+1}) = 2^{-m} exacto, y contar las ganancias y pérdidas de masa.
+- **Qué se testeó.** `exp02`: el primer m que falla para t = 1/2 − ε (ε = c·2^{-k}); la fórmula exacta en 5520 pares (ε, m), con 0 discrepancias; el umbral m*(ε) = min{m : 2^{m+2} > 2 + 1/ε}, con 0 discrepancias; t ≤ 1/4 falla en m = 1 (67 casos).
+- **Resultado.** Teorema 2. Explica los datos del radar (ε = 2^{-10} → 9; 2^{-12}/3 → 12; 2^{-16} → 15) y la "excepción" ε = 5/32 → m = 2.
+- **Decisión.** Certificar en Lean dos instancias.
+
+## Intento 4 (2026-12-02): promedios X̄_k contra X̄_ℓ (Teorema 3)
+- **Idea.** Es el mismo primer orden. En y = 2^N/k, el promedio de k "llega" con 2^{1-N}k, y el de ℓ con 2^{1-N}k·2^{-δ}, donde δ ∈ (0,1) es la fase de log₂(ℓ/k). Si la razón es 2^{-a}, se usa que el orden es estricto (P(X̄_m = 2) = 2^{-m}).
+- **Qué se testeó.** `exp03` (exacto, con DP en enteros): para k ≤ 5, ℓ ≤ 6, hay violación para todo N ≥ 3–7 en los 20 pares no diádicos, y nunca en los diádicos.
+- **Resultado.** X̄_k ≤_st X̄_ℓ ⇔ ℓ/k ∈ {2^a : a ≥ 0}. Responde la primera pregunta de la Obs. 6.2.
+
+## Intento 5 (2026-12-02): Lean
+- **Qué se hizo.** `lean/Contraejemplos.lean`. La probabilidad es una serie (`tsum`) sobre ℕ×ℕ con los pesos producto, y se reduce a una suma finita con `tsum_eq_sum` (lemas de truncación generales). Se certifica P(S<4) = 9/16 > 1/2 = P(X<4) para (3/4, 1/4), y P(S<32) = 121/128 > 15/16 para (17/32, 15/32).
+- **Resultado.** Compila sin `sorry`, con axiomas propext, Classical.choice y Quot.sound.
+- **Decisión.** El Teorema 1 general en Lean (cota de la unión sobre la ley producto) queda pendiente.
