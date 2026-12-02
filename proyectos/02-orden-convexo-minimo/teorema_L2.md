@@ -1,7 +1,7 @@
 # Teorema: suma mínima en orden convexo para pmf decrecientes en {0,1,2}
 
 **Autor:** Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar y probar ideas numéricamente y para chequear los certificados.
-**Fecha:** 2026-12-02. **Estado:** demostrado en papel. Los certificados puntuales del Lema P se verificaron en aritmética exacta (`experimentos/verifica_lema_P.py`, G ≤ 40, unos 4,8 millones de desigualdades). La construcción completa se verificó con LP en 755 casos al azar (`exp33`). **Sin Lean todavía.**
+**Fecha:** 2026-12-02. **Estado:** demostrado en papel. Las 9 familias paramétricas de certificados se verificaron **simbólicamente para todo G**, como polinomios en G (`experimentos/verifica_lema_P_simbolico.py`). Todos los certificados, casos sueltos incluidos, se verificaron además en aritmética exacta para G ≤ 40 (`experimentos/verifica_lema_P.py`, unos 4,8 millones de desigualdades). La construcción completa se verificó con LP en 755 casos al azar (`exp33`). **Sin Lean todavía.**
 
 Es el caso $L_i \le 2$ de la conjetura C3 (versión discreta de Jakobsons–Han–Wang 2016) y cierra el "μ > 2" que estaba pendiente desde el intento 1.
 
