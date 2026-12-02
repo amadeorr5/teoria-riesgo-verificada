@@ -224,3 +224,61 @@ $$p_r=\frac{h_{\kappa-r}+\tau^{(r)}_j}{1-\sigma_j}\ (1\le r\le\kappa-1),\qquad p
 son $\ge0$ y suman $\le1$. Para $i\le j$, reemplazando $v_j$ en $v_i=\sum_rc^{(r)}_{i,j}v_{j+r}$ se ve que las nuevas coordenadas son $\ge0$ y suman $\le c^{(0)}_{i,j}+\sum_{r\ge1}c^{(r)}_{i,j}\le1$. Para $i=j+1$ son un vector unitario. Además $W_{j+1}=\det[v_{j+1};\dots;v_{j+\kappa}]$. Sustituyendo $v_{j+\kappa}=h_0^{-1}\big((1-\sigma_j)v_j-\sum_{r\ge1}(\cdots)v_{j+r}\big)$ y llevando $v_j$ de la última fila a la primera ($\kappa-1$ transposiciones), queda $W_{j+1}=(-1)^{\kappa-1}\frac{1-\sigma_j}{h_0}W_j\ne0$. $\square$
 
 *Verificación:* `exp02b` ($\kappa=3,4$; 40 leyes cada uno, $n\le9$, racionales exactos). Para $\kappa=2$ es el Teorema de §1, con $\beta_j=1/\rho_j$.
+
+## 9. Teorema general (núcleos con saltos hacia arriba $\le\kappa$) y las conjeturas bi-estacionales
+
+### 9.1 Teorema G
+
+Sean $\kappa\ge1$ y números $P(u,k)\ge0$, para $u\ge0$ y $1\le k\le u+\kappa$, tales que $P(u,u+\kappa)>0$ y $\sum_{k=1}^{u+\kappa}P(u,k)\le1$. Es el núcleo de una cadena matada que sube a lo sumo $\kappa$ por paso; el núcleo puede depender de $u$. La ecuación armónica es
+
+$$f(u)=\sum_{k=1}^{u+\kappa}P(u,k)f(k)\qquad(u\ge0).$$
+
+Como $P(u,u+\kappa)\ne0$, cada solución queda determinada por $f(0),\dots,f(\kappa-1)$. Sea $e^{(r)}$ la solución con $e^{(r)}(m)=\mathbf 1\{m=r\}$ para $m<\kappa$, sea $v_n=(e^{(0)}(n),\dots,e^{(\kappa-1)}(n))$ y sea $W_n=\det[v_n;\dots;v_{n+\kappa-1}]$.
+
+**Teorema G.** Para todo $j\ge0$: (i) $W_j\ne0$; (ii) para $i\le j$, las coordenadas $c^{(r)}_{i,j}$ de $v_i$ en la base $\{v_j,\dots,v_{j+\kappa-1}\}$ son $\ge0$ y suman $\le1$; (iii) las coordenadas $q_{j,1},\dots,q_{j,\kappa}$ de $v_j$ en la base $\{v_{j+1},\dots,v_{j+\kappa}\}$ son $\ge0$ y suman $Q_j\le1$; (iv) con $\pi_j:=q_{j,\kappa}=P(j,j+\kappa)/(1-\sigma_j)\in[P(j,j+\kappa),1]$, donde $\sigma_j=\sum_{i=1}^{j}P(j,i)c^{(0)}_{i,j}$,
+
+$$W_{j+1}=(-1)^{\kappa-1}\,W_j/\pi_j,\qquad W_n=\big((-1)^{\kappa-1}\big)^n\prod_{j<n}\pi_j^{-1}.$$
+
+*Prueba.* Es palabra por palabra la de §8, con $h_{j+\kappa-i}$ reemplazado por $P(j,i)$. La ecuación en $u=j$ da
+
+$$(1-\sigma_j)v_j=P(j,j+\kappa)v_{j+\kappa}+\sum_{r=1}^{\kappa-1}\big(P(j,j+r)+\tau^{(r)}_j\big)v_{j+r},\qquad \tau^{(r)}_j=\sum_{i=1}^{j}P(j,i)c^{(r)}_{i,j},$$
+
+y además $\sigma_j+\sum_{r\ge1}\tau^{(r)}_j\le\sum_{i=1}^{j}P(j,i)\le1-\sum_{r=1}^{\kappa}P(j,j+r)$. El resto sigue igual. $\square$
+
+(Lectura probabilística: $c^{(r)}_{i,j}=\mathbb P_i(\text{primera entrada a }[j,\infty)\text{ en }j+r)$ y $\pi_j=\mathbb P_j(\text{primera entrada a }[j+1,\infty)\text{ en }j+\kappa)$.)
+
+### 9.2 Bi-estacional, $s_0>0$: la Conjetura 1 de Alencenovič–Grigutis está mal de signo, y su versión corregida vale
+
+En el modelo bi-estacional (arXiv:2104.14771, $Z_{2i-1}\sim X$, $Z_{2i}\sim Y$, prima 2), mirado en tiempos pares, la ecuación (2) del paper es la ecuación armónica de §9.1 con $\kappa=4$ y núcleo
+
+$$P(u,k)=s_{u+4-k}-\mathbf 1\{k=1\}(x_{u+3}y_0+x_{u+2}y_1)-\mathbf 1\{k=2\}x_{u+2}y_0 .$$
+
+Este núcleo es $\ge0$: por ejemplo, $P(u,1)=\sum_{i\le u+1}x_iy_{u+3-i}$. Las filas suman $\le1$ (es la probabilidad de no arruinarse en los dos pasos) y $P(u,u+4)=s_0>0$. Las sucesiones del Teorema 2 del paper son soluciones con
+
+$$\alpha=e^{(0)}-\tfrac1{s_0}e^{(3)},\quad\beta=e^{(1)}-\tfrac a{s_0}e^{(3)},\quad\gamma=e^{(2)}-\tfrac b{s_0}e^{(3)},$$
+
+donde $a=S(2)+\overline X(2)y_0+\overline X(1)y_1$, $b=S(1)+\overline X(1)y_0$, $S$ es la función de distribución de $X+Y$ y $\overline X=1-X(\cdot)$. Sea $L(f)=f_0+af_1+bf_2+s_0f_3$, la forma lineal de su (7), con coeficientes $\ge0$.
+
+Restando la primera fila, $D_n=\det[\,1,\alpha_m,\beta_m,\gamma_m\,]_{m=n}^{n+3}$. Si $M_n=[v_n;\dots;v_{n+3}]$, las columnas $\mathbb 1,\alpha,\beta,\gamma$ evaluadas en $m=n..n+3$ son $M_n\,[\rho_n\,|\,t_\alpha\,|\,t_\beta\,|\,t_\gamma]$, donde $\rho_n=M_n^{-1}\mathbb 1$. Como $t_\delta=(0,0,0,1/s_0)^T$ completa la base y $L(t_\alpha)=L(t_\beta)=L(t_\gamma)=0$, $L(t_\delta)=1$, resulta
+
+$$D_n=W_n\cdot\det[\rho_n,t_\alpha,t_\beta,t_\gamma]=W_n\cdot L(\rho_n)\det[t_\delta,t_\alpha,t_\beta,t_\gamma]=-\frac{W_n\,L(\rho_n)}{s_0}.$$
+
+La fila $u$ de $M_n^{-1}$ son las coordenadas de $v_u=e_u$ en la base de nivel $n$, así que $\rho_n(u)=\sum_rc^{(r)}_{u,n}\in[0,1]$ (si $u>n$, $\rho_n(u)=1$). Probabilísticamente, $\rho_n(u)$ es la probabilidad de llegar a $[n,\infty)$ sin ruina. Al pasar de $n$ a $n+1$ se reemplaza $v_n$ por $\sum_rq_{n,r}v_{n+r}$, y queda $\rho_{n+1}(u)=\rho_n(u)-c^{(0)}_{u,n}(1-Q_n)$. Como $\pi_n\le Q_n\le 1$, $0\le c^{(0)}_{u,n}\le\rho_n(u)$ y $L\ge0$,
+
+$$L(\rho_{n+1})-\pi_nL(\rho_n)=(1-\pi_n)L(\rho_n)-(1-Q_n)L(c^{(0)}_{\cdot,n})\ge(1-Q_n)\big(L(\rho_n)-L(c^{(0)}_{\cdot,n})\big)\ge0 .$$
+
+Con $|W_{n+1}|=|W_n|/\pi_n$ y $W_n$ de signo $(-1)^n$ ($\kappa-1=3$), se obtiene:
+
+**Teorema B1.** Si $s_0>0$, $D_n=(-1)^{n+1}\,\dfrac{L(\rho_n)}{s_0\prod_{j<n}\pi_j}\ne0$ y
+$$\frac{1+a+b+s_0}{s_0}=|D_0|\le|D_1|\le|D_2|\le\cdots .$$
+O sea, $-1>D_0\ge D_2\ge D_4\ge\cdots$ y $1<D_1\le D_3\le\cdots$.
+
+**Comentario importante.** La Conjetura 1 de arXiv:2104.14771v1 dice $1\le D_{2n}\le D_{2n+2}$ y $-1\ge D_{2n+1}\ge D_{2n+3}$. Eso es falso ya en $n=0$, para cualquier ley: con la tabla de la p. 5 del paper, $D_0=\det\begin{pmatrix}-1&1&0\\-1&0&1\\-1-\frac1{s_0}&-\frac a{s_0}&-\frac b{s_0}\end{pmatrix}=-\frac{1+a+b+s_0}{s_0}<-1$. Lo que vale es la versión con los signos invertidos (Teorema B1): la no singularidad, que era el objetivo de los autores, y la monotonía de $|D_n|$. **Falta chequear** si la versión publicada (Comm. Statist. Theory Methods, doi:10.1080/03610926.2022.2026962) corrigió el signo o definió $D_n$ de otra manera. No pude acceder a ella.
+
+### 9.3 Bi-estacional, $s_0=0<s_1$: la Conjetura 2 de Alencenovič–Grigutis es verdadera
+
+Ahora $P(u,u+4)=s_0=0$ y $P(u,u+3)=s_1>0$, o sea, $\kappa=3$. Las sucesiones del Teorema 3 son $\bar\alpha=e^{(0)}-\frac1ce^{(2)}$ y $\bar\beta=e^{(1)}-\frac ace^{(2)}$, con $c=s_1+\overline X(1)y_0>0$ y $L'(f)=f_0+af_1+cf_2$. El mismo cálculo da $\det[t_{\bar\delta},t_{\bar\alpha},t_{\bar\beta}]=+1/c$ (dos transposiciones) y $W_n>0$, así que
+
+**Teorema B2.** Si $s_0=0<s_1$, $\overline D_n=\dfrac{L'(\rho_n)}{c\prod_{j<n}\pi_j}$ y $1<\frac{1+a+c}{c}=\overline D_0\le\overline D_1\le\cdots$. Es exactamente la Conjetura 2. $\square$
+
+*Verificación:* `exp04_biestacional.py` calcula $D_n$ y $\overline D_n$ con las recurrencias del paper, tal cual, y por separado $\rho_n(u)$ y $\pi_j$, resolviendo los sistemas lineales de absorción de la cadena matada. Con 30 pares $(X,Y)$ de cada caso, $n\le10$ y racionales exactos, la fórmula coincide siempre (0 fallas). La desigualdad impresa "$1\le D_{2n}$" falla en 30 de 30 casos. La Conjetura 2 vale en 30 de 30.

@@ -1,0 +1,4 @@
+caso A, D_0..D_5: ['-454/15', '3784/15', '-11253/5'] ['-30.27', '252.3', '-2251', '1.997e+04', '-1.672e+05', '1.427e+06']
+40 pares (X,Y), n <= 12:
+  caso A: fallas de la fórmula = 0;  leyes donde falla '1 <= D_(2n)' (Conj. 1 impresa) = 40
+  caso B: fallas de la fórmula = 0;  fallas de la Conjetura 2 = 0

@@ -23,3 +23,15 @@
 - **Qué se hizo.** `lean/DeterminantesRuina.lean`, con Lean 4.36 y Mathlib v4.36. Lemas: `h0_D_succ`, `h0_cc_succ`, `suma_masas`, `inv_all`, `D_succ`, `grigutis_jankauskas` (para cualquier par x, y que cumpla la recurrencia) y `grigutis_jankauskas'` (con x, y definidas por recursión, `sol`, `sol_esSol`). Se compila con `lake env lean proyectos/03-determinantes-ruina-discreta/lean/DeterminantesRuina.lean`.
 - **Resultado.** Compila sin `sorry` ni advertencias. `#print axioms grigutis_jankauskas'` da [propext, Classical.choice, Quot.sound]. Auditoría del enunciado: la recurrencia `EsSol` con n+2 coincide con (5)–(6). La hipótesis sobre h es más débil que pedir una pmf (alcanzan sumas parciales ≤ 1).
 - **Decisión.** El resultado está verificado por máquina. Siguientes pasos: el caso κ general en Lean (con determinantes κ×κ, más pesado), la nota corta y el contacto con Grigutis.
+
+## Intento 5 (2026-12-02): prima κ general (Conjetura 2 de la tesis de Coffman) — DEMOSTRADA (papel)
+- **Idea.** Es la prueba de §7 con bases de κ vectores: W_{j+1} = (−1)^{κ−1} ((1−σ_j)/h₀) W_j.
+- **Qué se hizo.** Escribí PRUEBA.md §8. `exp02b` la verifica (κ = 3, 4).
+- **Resultado.** Queda probada la conjetura κ×κ de la tesis (no singularidad y monotonía con el patrón de signos según la paridad de κ).
+- **Decisión.** No la paso a Lean por ahora (determinantes κ×κ; bastante más trabajo).
+
+## Intento 6 (2026-12-02): conjeturas bi-estacionales (Alencenovič–Grigutis, arXiv:2104.14771) — B2 DEMOSTRADA, B1 MAL ENUNCIADA Y CORREGIDA
+- **Idea.** Generalizar a cualquier núcleo matado que suba a lo sumo κ por paso (Teorema G, §9.1). La cadena bi-estacional en tiempos pares es de ese tipo, con κ = 4 si s₀ > 0 y κ = 3 si s₀ = 0 < s₁. Sus D_n son det[1, α, β, γ] = −W_n L(ρ_n)/s₀, donde L es la forma de su (7) y ρ_n(u) = P_u(llegar a [n, ∞)). Una cuenta con coordenadas da L(ρ_{n+1}) ≥ π_n L(ρ_n), y eso implica la monotonía de |D_n|.
+- **Qué se testeó.** `exp04_biestacional.py` calcula D_n con las recurrencias del paper y, por separado, ρ_n y π_j con sistemas de absorción. Fueron 40 pares por caso, n ≤ 12, en racionales exactos. La fórmula da 0 fallas en ambos casos.
+- **Resultado.** (a) **Conjetura 2 (s₀ = 0 < s₁) demostrada:** 1 < D̄₀ ≤ D̄₁ ≤ ⋯. (b) **La Conjetura 1 (s₀ > 0) tal como está impresa en arXiv v1 es falsa para toda ley:** D₀ = −(1+a+b+s₀)/s₀ < −1 (cuenta a mano con la tabla de la p. 5, confirmada en 40 de 40 casos). Lo que vale es la versión con los signos invertidos, que ya queda demostrada: −1 > D₀ ≥ D₂ ≥ ⋯ y 1 < D₁ ≤ D₃ ≤ ⋯, con lo que la no singularidad, que era lo que buscaban, sigue en pie.
+- **Decisión.** Hay que conseguir la versión publicada (Comm. Statist. Theory Methods 2022) para ver si corrigieron el signo, y en la nota hablar de un "error de signo en el enunciado", no de un "contraejemplo".
