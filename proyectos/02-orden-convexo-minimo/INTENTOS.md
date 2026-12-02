@@ -74,3 +74,19 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
 34. **(02/12) ¿Σ-CM sola alcanza para la forma de la mínima?** (exp54). Con L ≤ 3 y μ ≥ 3, los 14 acoplamientos Σ-CM generados son de dos puntos. Pero con L ≤ 2 aparece uno Σ-CM que NO es de dos puntos: X ∝ (12,9,3), (9,9,6), (13,11), con S = 3 > c+1. **La Σ-CM sola no basta**, ni siquiera en el caso del Teorema A: hay que combinarla con la optimalidad para un k, como en π* (mínimo de E S² entre los acoplamientos que alcanzan m_2).
     - Para S ≤ 3 en K3, las configuraciones locales que deja la Σ-CM (con el punto de suma mínima) son pocas: por ejemplo y = 3e_i + e_m frente a x = e_m, o y = 2e_i + 2e_j frente a x = 2e_m. La contradicción tiene que venir de las marginales decrecientes, no de pares aislados.
     - Queda abierto. Es el próximo paso concreto.
+35. **(02/12) Archivo de prueba `lema_sigma_cm.md`.** Contiene:
+    - Lema 1, el intercambio por bloques: preserva las marginales, y E φ(S) no sube si φ es convexa;
+    - Lema 2: π* (mínimo de E S² en Π_2) existe y es Σ-CM;
+    - Lema 3: Σ-CM y T > 1 implican S ≥ 1, para marginales arbitrarias;
+    - Lema 4: con S(x) = 1 y S(y) ≥ 3 no hay intercambio con d = 1;
+    - la reducción "K3 ⇐ (S ≤ 3 en el soporte de π*)".
+
+    **DEMOSTRADO** (en papel, sin cálculos).
+36. **(02/12) Configuraciones de pares (x, y) con S(y) ≥ 4 y S(x) ≤ 2 que sobreviven a la Σ-CM** (exp55, parte a). La enumeración en {0..3}^n con n ≤ 5 es exhaustiva, porque un par sin coordenadas muertas usa a lo sumo 4 coordenadas. Hay **9 clases** módulo permutación, listadas como pares (x_i, y_i) por coordenada:
+    - S(x)=1: {(1,1),(0,3)}, es decir y = x + 3e_i;
+    - S(x)=2, S(y)=4: {(1,1),(1,0),(0,3)}, {(1,1),(1,1),(0,2)}, {(1,3),(1,1)}, {(2,0),(0,2),(0,2)}, {(2,1),(0,3)}, {(2,2),(0,2)};
+    - S(x)=2, S(y)=5: {(1,1),(1,1),(0,3)}, {(2,2),(0,3)}.
+
+    Regla general (demostrada): toda coordenada con δ_i = y_i − x_i > 0 tiene δ_i ≥ S(y) − S(x). La regla d = 1 del Lema 4 ya está implicada por la Σ-CM, así que no agrega nada.
+
+    **La Σ-CM sola NO alcanza para K3** (exp55, parte b; MILP con marginales libres decrecientes). Con n = 3 hay una ley Σ-CM con P(S = 4) ≈ 1/3: marginales ≈ uniformes en {0,1,2}, μ = 3 − ε y S ∈ {2,3,4}. Con n = 2 no hay ninguna. Esa ley alcanza m_2 (S ≥ 2 c.s.), pero no es π*: le gana S ≡ 3. Hace falta usar la optimalidad de E S².
