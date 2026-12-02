@@ -128,15 +128,15 @@ Según un hilo del Zulip de 2024, se sugirió agregarla siguiendo el archivo de 
 
 ## Etapa 3: Recursión de Panjer
 
-- [ ] Revisar actlib, formal-mathfin y Mathlib: series de potencias formales (`PowerSeries`), composición y derivada formal.
-- [ ] Demostración en papel vía funciones generadoras:
+- [x] Revisar actlib, formal-mathfin y Mathlib: series de potencias formales (`PowerSeries`), composición y derivada formal.
+- [x] Demostración en papel vía funciones generadoras:
   1. La condición $(a,b,0)$ equivale a $(1 - az)\,P_N'(z) = (a+b)\,P_N(z)$.
   2. $G(z) = P_N(F(z))$.
   3. $(1 - aF(z))\,G'(z) = (a+b)\,F'(z)\,G(z)$.
   4. Igualar coeficientes y despejar.
-- [ ] Caso $f_0 = 0$: esqueleto, **PUNTO DE CONTROL**, demostración.
+- [x] Caso $f_0 = 0$: esqueleto, **PUNTO DE CONTROL**, demostración.
 - [ ] Caso general $f_0 \ge 0$, con la hipótesis $a f_0 \ne 1$.
-- [ ] Definir `panjer` como función computable y demostrar que coincide con la distribución del agregado.
+- [x] Definir `panjer` como función computable y demostrar que coincide con la distribución del agregado.
 - [ ] Prueba de cordura numérica: comparar con el paquete `actuar` de R en un caso concreto.
 
 ---

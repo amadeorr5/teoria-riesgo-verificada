@@ -76,3 +76,4 @@ Hito: contraejemplos unimodales certificados en Lean, certificados de existencia
 - **Profesora (FCE-UBA):** no se encontró respuesta (la casilla conectada es la de Tap4r; revisar la personal).
 - **LinkedIn:** en pausa por decisión de Amadeo.
 - **GitHub propio:** push pedido por Amadeo; se le mostró qué se sube.
+- **formal-mathfin #86** ("Add Panjer's recursion…", abierto, help wanted, difficulty:hard, sin comentarios): la Etapa 3 (`RiesgoVerificado/Panjer.lean`) lo resuelve para f₀ = 0 y, con una hipótesis sobre Q, para f₀ general. Candidato a PR cuando responda #665; antes, mostrarle a Amadeo el comentario.

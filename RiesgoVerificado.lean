@@ -2,3 +2,5 @@ import RiesgoVerificado.Prueba
 import RiesgoVerificado.SundtJewell
 import RiesgoVerificado.OrdenConvexoMinimo
 import RiesgoVerificado.OrdenConvexoMinimoEjemplos
+import RiesgoVerificado.BinomialNegativa
+import RiesgoVerificado.Panjer
