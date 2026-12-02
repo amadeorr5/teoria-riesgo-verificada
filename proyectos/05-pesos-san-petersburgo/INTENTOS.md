@@ -81,3 +81,15 @@
   - G₁ ≥ 0 con t·G₁ ≥ 6,18, y G₂ > 0, en t ≤ 2^16 [N].
   - El Lema 8 (convolución, estándar) lleva el núcleo al par A/B.
 - **Qué falta.** La recursión de banderas con constantes explícitas para G₁, G₂ y el núcleo, y el chequeo final. Está escrito como plan en TEOREMA §5.2. No está hecho: la refutación de la Conjetura 5 sigue siendo numérica.
+
+## Intento 12 (2026-12-02): recursión de banderas para el núcleo; identidad de redondeo y obstáculo
+- **Idea.** Seguir el plan de §5.2: probar G_k ≥ c_k/t por separado, explicitar las constantes y hacer el chequeo finito.
+- **Lema 9 [D, verificado en forma exacta en `exp15`].** G(u) es G en el punto redondo (v+1)2^{m+1} más las banderas: Σ_k q_k(v)(2ε)^k[G_k(u₀) − G_k(2^{m+1})] más los términos con acarreo. Los puntos redondos son racionales exactos en ε.
+- **Obstáculo [N, `exp14`].** Las banderas de distinto k se acoplan. En u = 2^N + r con r ≤ 6:
+  - G₁(r) = 0, así que la bandera k=1 deja un déficit −24pε²;
+  - la bandera k=2 (G₂(1) = 3, q₂ = 4p²) lo compensa con +48p²ε², junto con el punto redondo;
+  - el total es de tercer orden (4^N·G(2^N+1) = 0,43; 0,109; 0,027).
+
+  Por eso no alcanza con cotas separadas sobre cada G_k. Hace falta una recursión sobre la mezcla combinada H = Σ_k q_k(2ε)^k G_k, con coeficientes que dependen de ε y p, y en cada nivel aparece un parámetro de escala más. Es finita (profundidad ≤ 4), pero multivariada.
+- **Observación [N].** G, G₁ y G₂ alcanzan su mínimo de bloque en el extremo derecho 2^j (j ≤ 16). Si se demuestra para G, todo se reduce a G(2^j) ≥ 0, que es racional y explícito. No encontré la prueba: el mismo acoplamiento aparece en la diferencia de bloque.
+- **Estado.** El núcleo no está demostrado. La refutación de la Conjetura 5 sigue siendo numérica (exacta hasta 2^17).

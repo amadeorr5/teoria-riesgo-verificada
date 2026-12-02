@@ -212,6 +212,30 @@ Hay que hacer explícitas las constantes de los restos $O(\varepsilon^{k+1})$ en
 
 Después se chequea en forma exacta hasta el $N$ que pidan las constantes. Es mecánico, pero largo, y no lo terminé. Por ahora, **la refutación de la Conjetura 5 sigue siendo numérica** (exacta hasta $2^{17}$, con la cola demostrada sólo en las fases sin bandera).
 
+### 5.3 Identidad de redondeo y el obstáculo del acoplamiento (intento 12)
+
+**Lema 9 (redondeo) [D].** Sea $G=\sum_j\beta_jf_{M_j}$ una mezcla con signo. Tomamos un corte $m$ con $2^{m+1}\ge2\max w$, $u=v2^{m+1}+u_0$, $0<u_0<2^{m+1}$ y $v\ge2^{L-1}>n$. Entonces
+$$G(u)=G\big((v+1)2^{m+1}\big)+\sum_{k\ge1}q_k(v)\,(2\varepsilon)^k\big[G_k(u_0)-G_k(2^{m+1})\big]+\sum_{k\ge1}q_k(v-1)\,F_{k,1}(u_0),$$
+donde $G_k=\sum_j\beta_j\sum_{|T|=k}w^Tf_{M_j\setminus T}$ y
+$$F_{k,1}(u_0)=\sum_j\beta_j\sum_{|T|=k}\Big(\prod_{T}a\Big)\,P\big(\text{todos los }R\le2^m,\ S_R\ge2^{m+1}+u_0\big),\qquad R=M_j\setminus T .$$
+*Prueba.* Restamos las dos versiones del Lema 5. Los términos con $Q$ coinciden, porque $Q_k(v-c+1)$ es lo mismo en $u$ y en el punto redondo con bandera verdadera. Para la bandera con $c=0$:
+$$P(\text{todos los }R\le2^m,\ u_0\le S_R<2^{m+1})=f_R(u_0)-f_R(2^{m+1}),$$
+porque si algún sumando es $\ge2^{m+1}$, los dos eventos $\{S_R\ge u_0\}$ y $\{S_R\ge2^{m+1}\}$ ocurren. El término con $k=0$ se anula porque $v>c$. $\square$ (Verificado en forma exacta, con diferencia 0, en 40 casos al azar del núcleo: `exp15`.)
+
+Los valores en puntos redondos $G(v'2^{m+1})$ son **funciones racionales exactas de $\varepsilon$** para cada $v'$ fijo. Así, la cola se reduce a las banderas.
+
+**Obstáculo encontrado [N, `exp14`].** El plan de §5.2, que pedía probar por separado $G_k\ge c_k/t$, **no alcanza**.
+- En $v=2^{L-1}$ y $u_0$ chico (por ejemplo $u=2^N+1$):
+  - el punto redondo aporta $+24p\varepsilon^2-48p^2\varepsilon^2$;
+  - la bandera $k=1$ aporta $2\varepsilon p\,[G_1(u_0)-12\varepsilon]$, y $G_1(t)=0$ para $t\le6$, así que deja un déficit $-24p\varepsilon^2$;
+  - lo compensa la bandera $k=2$: $q_2(2^{L-1})=4p^2$ y $G_2(1)=3$, que suman $+48p^2\varepsilon^2$.
+- El resultado es de **tercer orden**: $4^N G(2^N+1)$ vale 0,43, 0,109 y 0,027 para $N=10,12,14$.
+- Por lo tanto las banderas de distinto $k$ se **acoplan**. Hay que probar la positividad de la mezcla combinada $H(t)=\sum_kq_k(v)(2\varepsilon)^kG_k(t)$, con coeficientes que dependen de $\varepsilon$ y $p$, a su vez por niveles. Eso da una recursión con varios parámetros de escala ($\varepsilon,\varepsilon'',\dots$, con $\varepsilon''\ge\varepsilon$), de profundidad $\le4$.
+
+Es finita, pero no es la verificación univariada que suponía el plan.
+
+**Observación que podría simplificar todo [N].** En $j\le16$, $G$, $G_1$ y $G_2$ alcanzan su mínimo de cada bloque $(2^{j-1},2^j]$ exactamente en el extremo derecho $2^j$. Si eso se demuestra para $G$ ("mínimo en el borde del bloque"), la dominancia del núcleo se reduce a $G(2^j)\ge0$, que es una función racional explícita de $2^{-j}$ más un chequeo finito. No encontré una prueba: el primer orden de la diferencia de bloque es $\varepsilon[G_1(r)-G_1(2^N)]$, y es negativo para $r$ chico, con el mismo acoplamiento.
+
 **Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización, y tampoco en 420 pares más ($k\le5$, largo $\le7$, umbrales $\le2^9$; `exp08_conj6_salida.txt`). En ese rango hay 50 pares con dominancia sin refinamiento. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan. El Teorema 6 (§5.1) prueba la parte de segundo y tercer orden de esta conjetura.
 
 ## 6. Qué sigue

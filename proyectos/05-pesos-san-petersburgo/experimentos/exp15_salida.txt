@@ -1,0 +1,1 @@
+Lema 9: identidad exacta verificada en 40 casos al azar (diferencia exacta 0).
