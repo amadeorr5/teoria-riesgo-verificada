@@ -207,3 +207,10 @@ Amadeo confirmó los enunciados del punto de control.
 - **Problema en el envío:** al subir el `.tex`, el sistema compiló su propia versión, sin BibTeX, con referencias rotas ("??"). Esa versión quedó asociada al PDF aunque después se borró el `.tex`. La solución fue subir el PDF con otro nombre y sin fuentes. **Lección para próximos envíos a Editorial Manager:** en la primera ronda subir solo el PDF.
 - **Corrección posterior al envío** (se incorpora en la revisión): la observación sobre `tsum` en la Remark 2 era imprecisa. En Mathlib, `∑' p = 1` implica que la serie es sumable, porque una serie no sumable vale 0. Así que es equivalente a `HasSum p 1`, pero solo por esa convención. El repo ya tiene la versión corregida.
 - **Apunte de estudio** en `apunte/apunte_sundt_jewell.pdf`: 12 páginas, 7 figuras y 5 libros verificados.
+
+## 2026-12-02 — Manuscrito devuelto por la EAJ
+
+- El número real del manuscrito es **EUAJ-D-26-00211**; el EUAJ-S-26-00253 anotado arriba no es el que usa la revista.
+- El 01/12 la oficina editorial devolvió el envío porque faltaba el mail del autor de correspondencia.
+- Se agregó la línea "Corresponding author" debajo del ORCID. Sigue en 5 páginas y ya incluye la corrección de `tsum`.
+- Falta que Amadeo reemplace el PDF en Editorial Manager y lo apruebe.
