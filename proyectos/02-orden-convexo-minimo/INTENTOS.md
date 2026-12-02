@@ -105,3 +105,7 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     - exp58: Z vale en 1221/1221 casos, incluida la versión general con soporte {0..L}, c ≥ L − 1 y μ ≤ c + 1. Con c < L − 1, Z falla (por ejemplo c = 1 con L = 3).
     - exp59: GAP(3,2) vale en 250/250 instancias al azar con n entre 3 y 6. Se usa que el conjunto de los π* es convexo, así que GAP equivale a que no valgan a la vez max P(S ≤ 2) > 0 y max P(S ≥ 4) > 0.
     - Intento de prueba local del caso S_min = 2 con x = e_m + e_l e y = x + 2e_i: se obtiene {X_m = 0} ⊆ {3e_j, e_l+2e_j, e_l+3e_j}, con su simétrico en l, pero el conteo no cierra por los átomos 3e_m y 3e_l. Esos átomos no se eliminan con ciclos de 3 puntos, porque {2,3,4} no se puede reordenar a {3,3,3}. Queda abierto.
+40. **(02/12) Lema 7: caso S_min = 2, sub-casos C2 y C7 (DEMOSTRADO; `lema_sigma_cm.md`).** Con x = e_m + e_l e y = x + 2e_i (C2) o y = x + 3e_i (C7) a la vez en el soporte de π*, se llega a contradicción.
+    - Método: el mismo del Lema 6, con intercambios estrictos y neutros en las coordenadas m y l, más el conteo P(X_m=1)+P(X_l=1) > P(X_m=0)+P(X_l=0).
+    - Verificación independiente (exp61): cada inclusión usada en los Lemas 6 y 7 se chequeó por MILP con n = 4, marginales libres, sin monotonía y con x, y forzados. La masa máxima que viola cada inclusión es 0 en los 10 casos.
+    - Para cerrar la Afirmación Z faltan C1, C3, C4, C5, C6 y C8.

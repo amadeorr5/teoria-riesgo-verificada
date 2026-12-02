@@ -11,13 +11,13 @@ import numpy as np
 from scipy.optimize import milp, LinearConstraint, Bounds, linprog
 from scipy.sparse import lil_matrix
 
-def resolver(n, L=3, k=2, eps=1e-3, B=60.0, LAM=20.0, M=None, tlim=900, mu_max=None, decrec=True, usarT=True, bajo=None):
+def resolver(n, L=3, k=2, eps=1e-3, B=60.0, LAM=20.0, M=None, tlim=900, mu_max=None, decrec=True, usarT=True, bajo=None, forzar=(), objetivo=None, alto=True, smin=None):
     P = list(itertools.product(range(L + 1), repeat=n)); N = len(P); V = L + 1
     S = np.array([sum(p) for p in P]); f2 = np.maximum(S - k, 0).astype(float); s2 = (S ** 2).astype(float)
     if M is None: M = 2 * n * B + LAM * f2.max() + s2.max() + 10
     # variables: pi(N) z(N) u(4n) w(4n) lam(1)
     iu = 2 * N; iw = iu + V * n; il = iw + V * n; nv = il + 1
-    nfil = 5 * N + 8 + 2 * V * V * n
+    nfil = 5 * N + 8 + 2 * V * V * n + len(forzar) + 1
     A = lil_matrix((nfil, nv)); lo = []; hi = []; r = 0
     def fila(): nonlocal r; r += 1; return r - 1
     for a in range(N):
@@ -40,6 +40,13 @@ def resolver(n, L=3, k=2, eps=1e-3, B=60.0, LAM=20.0, M=None, tlim=900, mu_max=N
     q = fila()
     for a in range(N): A[q, a] = S[a]
     lo.append(-np.inf); hi.append(3 - eps if mu_max is None else mu_max)
+    for p in forzar:  # puntos obligados en el soporte, con masa >= eps
+        q = fila(); A[q, P.index(tuple(p))] = 1; lo.append(eps); hi.append(np.inf)
+    if smin is not None:  # P(S < smin) = 0
+        q = fila()
+        for a in range(N):
+            if S[a] < smin: A[q, a] = 1
+        lo.append(-np.inf); hi.append(0)
     if bajo is not None:  # exige P(S <= bajo) >= eps (en lugar de, o además de, mu < 3)
         q = fila()
         for a in range(N):
@@ -51,7 +58,7 @@ def resolver(n, L=3, k=2, eps=1e-3, B=60.0, LAM=20.0, M=None, tlim=900, mu_max=N
     q = fila()
     for a in range(N):
         if S[a] >= k + 2: A[q, a] = 1
-    lo.append(eps); hi.append(np.inf)
+    lo.append(eps if alto else -np.inf); hi.append(np.inf)
     pares = [(v, v + 1) for v in range(L)] if decrec is True else ([] if decrec is False else decrec)  # decrec puede ser lista de (v, w): p(v) >= p(w)
     for i in range(n):
         for v, w in pares:
@@ -61,7 +68,7 @@ def resolver(n, L=3, k=2, eps=1e-3, B=60.0, LAM=20.0, M=None, tlim=900, mu_max=N
                 if P[a][i] == w: A[q, a] -= 1
             lo.append(0); hi.append(np.inf)
     A = A[:r].tocsr()
-    c = np.zeros(nv); c[:N] = -(S >= k + 2).astype(float)
+    c = np.zeros(nv); c[:N] = -(S >= k + 2).astype(float) if objetivo is None else -np.array([1.0 if objetivo(p) else 0.0 for p in P])
     integ = np.zeros(nv); integ[N:2 * N] = 1
     lb = np.r_[np.zeros(2 * N), -B * np.ones(2 * V * n), 0.0]; ub = np.r_[np.ones(2 * N), B * np.ones(2 * V * n), LAM]
     res = milp(c, constraints=LinearConstraint(A, lo, hi), integrality=integ, bounds=Bounds(lb, ub),

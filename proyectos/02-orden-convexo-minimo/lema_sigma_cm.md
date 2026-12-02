@@ -99,3 +99,46 @@ Como entre leyes enteras $\ge2$ con media $\mu\le3$ el mínimo de $E S^2$ se alc
 **Afirmación Z (CONJETURA).** Sean pmf no crecientes en $\{0,..,3\}$ con $\mu\le3$. Si existe un acoplamiento con $S\ge2$ c.s., existe uno con $S\in\{2,3\}$.
 - Evidencia: exp58 da 1221/1221 casos, incluida la versión general con soporte $\{0..L\}$ y $c\ge L-1$.
 - MILP sobre marginales libres (exp56 y exp57): ningún $\pi^*$ con puntos $S\le2$ y $S\ge4$ a la vez, para $n\le4$.
+
+## Lema 7 (caso $S_{\min}=2$, sub-casos C2 y C7; DEMOSTRADO)
+Hipótesis: pmf no crecientes en $\{0,..,3\}$; $\pi^*$ lexicográfico con $S\ge2$ c.s.; $x=e_m+e_l$ en el soporte; y en el soporte un $y=x+2e_i$ (clase C2) o un $y=x+3e_i$ (clase C7). Esa situación es imposible.
+
+**Herramienta.** Sea $y$ con $y_m\ge1$ y $w$ con $w_m=0$. El intercambio de la coordenada $m$ lleva las sumas $\{S(y),s\}$ a $\{S(y)-y_m,\ s+y_m\}$. Es una mejora estricta si las sumas nuevas caen estrictamente adentro, y es neutro si las permuta. En el caso neutro, el punto nuevo $w+y_me_m$ tiene que cumplir el catálogo del Lema 5 frente a $x$.
+
+*Prueba del caso C2* ($y=e_m+e_l+2e_i$). En los conjuntos que siguen, $j$ recorre las coordenadas fuera de $\{m,l\}$.
+- (α) $\{X_m=0\}\subseteq\{3e_k\ (k\ne m),\ e_l+2e_j,\ e_l+3e_j\}$.
+  - $s=2$ es una mejora: $\{4,2\}\to\{3,3\}$.
+  - $s=3$ es neutro, y el punto $w+e_m$, de suma 4, tiene que estar en el catálogo frente a $x$. Las opciones son $e_m+3e_j$, $x+2e_j$ y $e_m+3e_l$, que dan $w=3e_j$, $e_l+2e_j$ o $3e_l$.
+  - $s\ge4$ con $w_m=0$: el catálogo frente a $x$ sólo deja $e_l+3e_j$.
+- (α′) Lo mismo con $m$ y $l$ intercambiados.
+- (β) $\{X_m=2\}=\{2e_m+e_l\}$.
+  - Si $z_m=2$, la Σ-CM frente a $x$ prohíbe $S(z)\ge4$, porque $\delta_m=1<S(z)-2$.
+  - Por (α′), $z_l\ge1$.
+- (γ) $\{X_m=3\}\subseteq\{3e_m,\ 3e_m+e_l\}$, por la Σ-CM frente a $x$.
+- (δ) $\{X_j=1\}=\{e_j+e_m+e_l\}$.
+  - Frente a $x$, $S(z)\le3$.
+  - Por (α) y (α′), $z_m,z_l\ge1$.
+
+*Conteo.* Notación:
+- $a_k=\pi(3e_k)$;
+- $b_j=\pi(e_l+2e_j)$, $b'_j=\pi(e_m+2e_j)$;
+- $c_j=\pi(e_l+3e_j)$, $c'_j=\pi(e_m+3e_j)$;
+- $u_j=\pi(e_j+e_m+e_l)=P(X_j=1)$.
+
+Por (α) y (α′),
+$$P(X_m=0)+P(X_l=0)\le a_m+a_l+\textstyle\sum_j(2a_j+b_j+b'_j+c_j+c'_j).$$
+
+Contando los puntos con un 1 en $m$ o en $l$ (estos son: $x$, que cuenta dos veces; $2e_l+e_m$; $2e_m+e_l$; los $e_m+2e_j$ y $e_m+3e_j$; los $e_l+2e_j$ y $e_l+3e_j$; y los $e_j+e_m+e_l$, que cuentan dos veces):
+$$P(X_m=1)+P(X_l=1)\ge2\pi(x)+\pi(2e_m+e_l)+\pi(2e_l+e_m)+\textstyle\sum_j(b_j+b'_j+c_j+c'_j+2u_j).$$
+
+Por monotonía y (β), (γ):
+- $\pi(2e_m+e_l)=P(X_m=2)\ge P(X_m=3)\ge a_m$, y lo simétrico para $l$;
+- $u_j=P(X_j=1)\ge P(X_j=3)\ge a_j$.
+
+Entonces $P(X_m=1)+P(X_l=1)\ge 2\pi(x)+P(X_m=0)+P(X_l=0)>P(X_m=0)+P(X_l=0)$, lo que contradice $p_m(0)\ge p_m(1)$ y $p_l(0)\ge p_l(1)$. $\square$
+
+*Prueba del caso C7* ($y=x+3e_i$, suma 5). Con la coordenada $m$: si $s\le3$ hay mejora estricta ($\{5,s\}\to\{4,s+1\}$), y si $s=4$ el intercambio es neutro y $w+e_m$, de suma 5, tiene que ser $x+3e_j$. Además, el catálogo prohíbe puntos de suma 5 con $w_m=0$. Así que $\{X_m=0\}\subseteq\{e_l+3e_j\}$, y por simetría $\{X_l=0\}\subseteq\{e_m+3e_j\}$. Cada uno de esos puntos tiene un 1 en la otra coordenada, de modo que
+$$P(X_m=1)+P(X_l=1)\ge2\pi(x)+2\pi(y)+P(X_m=0)+P(X_l=0),$$
+lo que es absurdo. $\square$
+
+**Falta** (para cerrar la Afirmación Z por esta vía): las clases C1, C3 (con $x=e_m+e_l$) y C4, C5, C6, C8 (con $x=2e_m$). En C3 el conteo con $X_l$ no cierra por los puntos $e_m+2e_j$; hace falta otra idea.
