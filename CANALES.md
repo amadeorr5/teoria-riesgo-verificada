@@ -19,7 +19,7 @@ Regla general: **nada sale sin el OK de Amadeo.** Claude prepara borradores; Ama
 | Canal | Qué va | Estado |
 |---|---|---|
 | **Zulip de Lean**: https://leanprover.zulipchat.com | Consultas de diseño antes de los PRs a Mathlib; anuncio de resultados terminados | Sin usar. **Mostrarle cada mensaje a Amadeo antes de mandarlo.** |
-| **LinkedIn** (cuenta de Amadeo) | Un post por hito, con borradores en `linkedin/` | Post de la Etapa 1 publicado el 30/11/2026 (une los dos borradores). Borrador del Proyecto 02 (unimodal sin mínimo convexo) en `linkedin/2026-12-02_orden-convexo-unimodal.md`, **para después de que Amadeo confirme los enunciados Lean**. |
+| **LinkedIn** (cuenta de Amadeo) | Un post por hito, con borradores en `linkedin/` | Post de la Etapa 1 publicado el 30/11/2026 (une los dos borradores). Borrador del Proyecto 02 (unimodal sin mínimo convexo) en `linkedin/2026-12-02_orden-convexo-unimodal.md`, **En pausa por decisión de Amadeo (02/12/2026).** |
 
 ## 3. Personas (privado: los textos van en `correspondencia/`, fuera de git)
 
@@ -68,3 +68,11 @@ Hito: contraejemplos unimodales certificados en Lean, certificados de existencia
 - **Revistas:** la nota tiene 5 páginas. Candidatas: *Dependence Modeling*, *Insurance: Mathematics and Economics* (versión larga, con la teoría C1–C3) o EAJ *Letters* (ya hay un manuscrito en curso ahí: no mandar dos juntos). Decide Amadeo.
 - **Preprints:** arXiv (math.PR / q-fin.RM) cuando haya avalador.
 - **Cátedra / congresos:** sin cambios.
+
+## Actualización 02/12/2026 (tarde)
+- **Punto de control cumplido:** Amadeo leyó y aprobó los enunciados Lean (PicoMeseta, Estricta, Chico, Binomiales), la nota y los apuntes.
+- **EAJ:** Amadeo confirma que el reenvío de EUAJ-D-26-00211 está subido. Esperar la decisión del editor.
+- **formal-mathfin #665:** sin respuesta al 02/12 (0 comentarios desde el 30/11).
+- **Profesora (FCE-UBA):** no se encontró respuesta (la casilla conectada es la de Tap4r; revisar la personal).
+- **LinkedIn:** en pausa por decisión de Amadeo.
+- **GitHub propio:** push pedido por Amadeo; se le mostró qué se sube.
