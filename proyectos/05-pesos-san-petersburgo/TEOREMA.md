@@ -134,20 +134,61 @@ Por el Lema 2, $P(\theta X\ge2^s)=2^{1-s}\theta\,g(s+L(\theta))$.
 $$\theta=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)\ \le_{st}\ \varphi=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)\quad(\text{verificado hasta }y\le2^{13}).$$
 No es una prueba: falta controlar la cola $y>2^{13}$, donde los términos de primer orden coinciden. Corrección de la revisión: justo debajo de las potencias de 2 **el término de orden $x^{-2}$ también se anula**, y el que decide es el de **tercer orden**, $(F_A-F_B)\,x^3\approx0{,}85$. La revisión verificó la dominancia exacta en todos los átomos $<2^{17}$.
 
-*Perfil de la cola [N] (`exp09`, en la red $u=8x$, con $N=10,12,14$).* Sea $D=P(S_B\ge x)-P(S_A\ge x)$.
-- Para fases $u/2^N\in[\tfrac74,2]$, $D\,u^2$ se divide por 4 cada dos pasos de $N$. Ahí el coeficiente de orden 2 es nulo y $D\asymp u^{-3}$.
-- Para fases menores, $D\,u^2$ se estabiliza en un valor positivo (orden 2), o crece (orden 1, cerca de $u/2^N=1^+$).
-- El mínimo de $D\,u^3$ sobre la fase vale 570, 513 y 473 para $N=10,12,14$ (diferencias 57 y 40, que decrecen). Está en la fase 1,89, 1,82 y 1,78, que se acerca a $\tfrac74$ desde arriba. En $x$, eso es $D\,x^3=D\,u^3/512\approx0{,}9$, compatible con el 0,85 de la revisión.
-- Sugiere un límite positivo, sin términos logarítmicos.
+*Perfil de la cola [N] (`exp09`, en la red $u=8x$).* Sea $D=P(S_B\ge x)-P(S_A\ge x)$. El mínimo de $D\,u^3$ en $(2^N,2^{N+1}]$ es 570, 513 y 473 para $N=10,12,14$, y se acerca a la fase $\tfrac74$ desde arriba. La Proposición 7 de abajo explica el perfil completo: el orden 2 se anula en las fases $(\tfrac32,2]$ (no sólo en $[\tfrac74,2]$), y en ese tramo el orden 3 tiene ínfimo $\tfrac5{32}(\tfrac74)^3\approx0{,}837$, que se alcanza cuando la fase tiende a $\tfrac74^+$.
 
-**Plan de prueba de la cola (no hecho).** Hay que desarrollar $P(S\ge2^N\varphi)$ hasta orden $2^{-3N}$, uniformemente en $\varphi$. Se condiciona en los términos de tamaño $2^N$ y $2^{N-1}$ (a lo sumo tres "grandes"), con cotas explícitas para el resto. Después hay que probar:
-- $c_2\equiv0$ en $[\tfrac74,2]$ y $c_2\ge\delta>0$ en el resto;
-- $c_3>0$ en $[\tfrac74,2]$;
-- que el resto es $\le K2^{-4N}$ con $K$ explícito.
+Tampoco sale por bloques: reduciendo a $(\tfrac23,\tfrac16,\tfrac16)$ contra $(\tfrac13,\tfrac13,\tfrac13)$, ninguno de los dos domina (`exp04`). Sí hay un par más chico: $(4,1,1,1)\le_{st}(2,2,2,1)$ (pesos sin normalizar, verificado hasta $2^{10}$). Agregando un $X$ común, de ese par sale el de arriba.
 
-Junto con el chequeo finito hasta $2^{17}$, eso refuta la Conjetura 5. Tampoco sale por bloques: reduciendo a $(\tfrac23,\tfrac16,\tfrac16)$ contra $(\tfrac13,\tfrac13,\tfrac13)$, ninguno de los dos domina (`exp04`).
+### 5.1 Desarrollo de la cola por niveles
 
-**Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización, y tampoco en 420 pares más ($k\le5$, largo $\le7$, umbrales $\le2^9$; `exp08_conj6_salida.txt`). En ese rango hay 50 pares con dominancia sin refinamiento. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan.
+Sea $\theta$ diádico (todo $\theta_i=2^{-k_i}$, $\sum\theta_i=1$). Cada sumando $T_i=\theta_iX_i$ es una potencia de 2, con $P(T_i\ge2^j)=2\theta_i2^{-j}$ si $2^j\ge2\theta_i$.
+
+**Lema 5 (descomposición por niveles) [D].** Sean $m\ge0$, $\varepsilon=2^{-(m+1)}$ y el conjunto vivo $\mathcal A=\{i:T_i\ge2^{m+1}\}$. Entonces:
+- los eventos $\{i\in\mathcal A\}$ son independientes, con $a_i:=P(i\in\mathcal A)=2\theta_i\varepsilon$;
+- condicional a $\mathcal A$, los cocientes $T_i/2^{m+1}$, $i\in\mathcal A$, son i.i.d. con la ley de $Y=2^G$, $P(Y=2^g)=2^{-(g+1)}$, $g\ge0$, por falta de memoria. Además son independientes de los sumandos colocados, $T_i$ con $i\notin\mathcal A$.
+
+Escribimos la suma colocada como $P=c\,2^{m+1}+p_0$, con $0\le p_0<2^{m+1}$, y el umbral como $u=v\,2^{m+1}+u_0$, con $0\le u_0<2^{m+1}$. Con $Q_k(t)=P(Y_1+\dots+Y_k\ge t)$ y $q_k(t)=P(Y_1+\dots+Y_k=t)$ vale, **exactamente**,
+$$P(S_\theta\ge u)=\sum_{A',c}P(\mathcal A=A',\,c)\,Q_{|A'|}(v-c+1)+\sum_{A',c}P(\mathcal A=A',\,c,\,p_0\ge u_0)\,q_{|A'|}(v-c).$$
+*Prueba.* $S\ge u$ si y sólo si $H'+c>v$, o $H'+c=v$ y $p_0\ge u_0$, donde $H'=\sum_{i\in\mathcal A}T_i/2^{m+1}$. $\square$
+
+Los términos con $q$ se llaman de **bandera**. Se anulan si $v-c$ no es suma de $|A'|$ potencias de 2 (con $2^0=1$ permitido).
+
+**Proposición 7 (desarrollo a tercer orden) [D].** Fijemos $L\ge3$, $v\in[2^{L-1},2^L)$ y hagamos $m\to\infty$, con $u=v2^{m+1}+u_0$ y $u_0$ arbitrario. Supongamos además que, para $0\le c\le n$, $v-c$ no es una potencia de 2 ni una suma de dos o de tres. Entonces
+$$P(S_\theta\ge u)=(e_1-2e_2+3e_3)(a)\,Q_1(v+1)+(e_2-3e_3)(a)\,Q_2(v+1)+e_3(a)\,Q_3(v+1)+O(\varepsilon^4),$$
+con $e_k$ las simétricas elementales y la constante de $O$ dependiente sólo de $n$.
+
+*Prueba.* Separamos los términos del Lema 5 por $k=|A'|$:
+- $k\ge4$: $P(|\mathcal A|\ge4)\le\sum_{k\ge4}e_k(a)=O(\varepsilon^4)$.
+- $k=1,2,3$: $P(|\mathcal A|=k)=\sum_{j\ge k}(-1)^{j-k}\binom jk e_j(a)$, truncado en $e_3$ con error $O(\varepsilon^4)$.
+- Acarreo $c\ge1$: necesita dos sumandos colocados iguales a $2^m$, o uno igual a $2^m$ y dos a $2^{m-1}$. Su probabilidad es $O(\varepsilon^2)$ condicional a $\mathcal A$. Si $k\ge2$, el término es $O(\varepsilon^4)$. Si $k=1$ y $c=1$, el término vale $3e_3(a)\,[Q_1(v)-Q_1(v+1)]+O(\varepsilon^4)$, y el corchete es 0 porque $v$ no es potencia de 2.
+- Banderas con $k\le3$: no hay, por hipótesis. $\square$
+
+Si $\theta$ y $\varphi$ son diádicos, $e_1(a)=2\varepsilon$ en los dos. Con $g:=Q_2-2Q_1$ y $h_3:=3Q_1-3Q_2+Q_3$, evaluadas en $t=v+1$,
+$$D:=P(S_\varphi\ge u)-P(S_\theta\ge u)=4\varepsilon^2\,\Delta e_2\;g(t)+8\varepsilon^3\,\Delta e_3\;h_3(t)+O(\varepsilon^4),\qquad\Delta e_k=e_k(\varphi)-e_k(\theta).$$
+
+**Cálculo de $g$ y $h_3$ [D].** Sea $t\in(2^{L-1},2^L]$ con fase $f=t/2^{L-1}\in(1,2]$, y sea $p=P(Y\ge t)=2^{-L}$.
+- $g(t)=P(Y_1,Y_2<t,\ Y_1+Y_2\ge t)-p^2=p^2\gamma(f)$, con $\gamma(f)=2^{J+2}-4$ y $J=\lfloor\log_2\frac1{f-1}\rfloor$. Las parejas que cuentan son $(2^{L-1},2^{L-1-j})$, con $1+2^{-j}\ge f$. Por eso $\gamma\ge0$, $\gamma=0$ en $(\tfrac32,2]$ y $\gamma\ge4$ en $(1,\tfrac32]$.
+- En $f\in(\tfrac32,2]$, con $\eta=f-\tfrac32$: $h_3(t)=p^3\big(24\cdot2^{-\lceil\log_2\eta\rceil}-40\big)\ge8p^3>0$. La cuenta es por inclusión–exclusión: las ternas de sumandos todos $<t$ con suma $\ge t$ son $(2^{L-1},2^{L-1},\cdot)$, $(2^{L-1},2^{L-2},2^{L-2})$ y $(2^{L-1},2^{L-2},2^j)$ con $2^j\ge t-3\cdot2^{L-2}$.
+
+En términos de $x=f\,2^N$ (fase genérica, sin bandera), esto da
+$$D\,x^2\to\Delta e_2\,f^2\gamma(f),\qquad\text{y en }f\in(\tfrac32,2]:\quad D\,x^3\to\Delta e_3\,f^3\big(24\cdot2^{-\lceil\log_2(f-3/2)\rceil}-40\big).$$
+**Verificado [N]** (`exp10`, `exp11`) contra el cómputo exacto para $A,B$ con $N+3=15,17,18$. Por ejemplo, en la fase 1,45 el exacto da 0,3949 y la predicción 0,3948. En la fase 1,9 el exacto da 1,0730 y la predicción 1,0719.
+
+**Teorema 6 (condición necesaria de segundo y tercer orden) [D].** Sean $\theta,\varphi$ diádicos. Si $S_\theta\le_{st}S_\varphi$, entonces $e_2(\theta)\le e_2(\varphi)$, es decir, $\sum\theta_i^2\ge\sum\varphi_i^2$. Si además $e_2(\theta)=e_2(\varphi)$, entonces $e_3(\theta)\le e_3(\varphi)$.
+
+*Prueba.* Sea $s$ con $2^s>n$.
+- **Orden 2.** Tomamos $L=s+6$ y $v=2^{L-1}+2^{L-3}+2^{L-4}+2^s$. Restarle $c\le n<2^s$ no toca los bits $L-1$, $L-3$ y $L-4$, así que $v-c$ tiene al menos 3 unos y la Proposición 7 aplica. Además, $t=v+1\le2^{L-1}+2^{L-2}$, así que $g(t)\ge4p^2$. Si $\Delta e_2<0$, entonces $D\le-16|\Delta e_2|p^2\varepsilon^2+O(\varepsilon^3)<0$ para $m$ grande, y eso contradice la dominancia.
+- **Orden 3.** Tomamos $v=2^{L-1}+2^{L-2}+2^{L-3}+2^{L-4}+2^s$: fase en $(\tfrac32,2]$ y al menos 4 unos altos. Entonces $g(t)=0$ y $h_3(t)\ge8p^3$. Si $\Delta e_3<0$, $D<0$ para $m$ grande. $\square$
+
+Como las $e_k$ son Schur-cóncavas, el Teorema 6 es una **consecuencia demostrada de la Conjetura 6**: si $\theta\succ\varphi$, entonces $e_k(\theta)\le e_k(\varphi)$. `exp10`: en los 168 pares que dominan ($k\le5$, largo $\le7$), la condición $e_2$ se cumple siempre. No es suficiente: $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ frente a $(\tfrac14)^4$ cumple $\Delta e_k\ge0$ para todo $k$ y falla en un umbral finito.
+
+**Estado de la cola de $A\le_{st}B$.**
+- **Demostrado:** $\Delta e_2=\tfrac3{64}$, $\Delta e_3=\tfrac5{256}$, $\Delta e_4=\tfrac{11}{4096}$ y $\Delta e_5=\tfrac1{8192}$, todos $>0$. Por la Proposición 7, $D>0$ para $N$ grande en toda fase sin bandera: con margen de orden 2 en $(1,\tfrac32]$, y de orden 3 en $(\tfrac32,2]$ con $D\,x^3\ge0{,}837$.
+- **Falta, para cerrar la refutación de la Conjetura 5:**
+  1. Las fases **con bandera**: umbrales $x$ que, a la escala del corte, están a distancia $O(2^m)$ de una suma de a lo sumo 3 potencias de 2 (por ejemplo $x\approx2^N$, $\tfrac32\,2^N$, $\tfrac74\,2^N$). Ahí los términos con $q_k$ dependen de $u_0$ a través de colas de sumas más chicas, como $\sum_i\theta_iP(S_{-i}\ge u_0)$. Hay que mostrar que esas comparaciones ponderadas también son $\ge0$ (sus primeros órdenes son $2\Delta e_2$, $3\Delta e_3$ y $4\Delta e_4$, todos $>0$). Es la misma técnica, aplicada recursivamente, con profundidad acotada por $n$.
+  2. Las constantes explícitas del $O(\varepsilon^4)$.
+  3. El chequeo finito hasta el $N$ en que esas constantes alcanzan.
+
+**Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización, y tampoco en 420 pares más ($k\le5$, largo $\le7$, umbrales $\le2^9$; `exp08_conj6_salida.txt`). En ese rango hay 50 pares con dominancia sin refinamiento. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan. El Teorema 6 (§5.1) prueba la parte de segundo y tercer orden de esta conjetura.
 
 ## 6. Qué sigue
 

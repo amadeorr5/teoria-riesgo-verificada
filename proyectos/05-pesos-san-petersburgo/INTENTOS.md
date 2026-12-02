@@ -58,3 +58,17 @@
   - Conjetura 6: tampoco hay contraejemplos en 420 pares. Hay 50 pares con dominancia sin refinamiento y 8 pares con mayorización sin dominancia.
 - **Por qué la cola no se cierra todavía.** Probar la cola exige el desarrollo a tercer orden, uniforme en la fase y con constantes explícitas. Hay que condicionar en hasta tres términos grandes, y los coeficientes dependen de colas de subsumas a escala r ~ 2^N, que a su vez tienen su propio desarrollo. Queda escrito el plan en TEOREMA.md. **La refutación de la Conjetura 5 sigue siendo numérica, no demostrada.**
 - **Observación útil para la Conjetura 6.** En el evento "algún término ≥ 2^{N+1}", B pierde −(e₂(B) − e₂(A))2^{−2N} = −3·2^{−2N} (e₂ es la simétrica elemental, Schur-cóncava). La ganancia de B viene de "un término = 2^N y el resto ≥ r". Un enfoque posible para la Conjetura 6 es encontrar una fase donde c₂ sea proporcional a una función Schur-convexa de las sumas parciales ordenadas.
+
+## Intento 10 (2026-12-02): desarrollo de la cola por niveles (Lema 5, Proposición 7, Teorema 6)
+- **Idea.** Cortar en el nivel 2^{m+1}. Los sumandos "vivos" (≥ 2^{m+1}) son independientes, con probabilidad 2θᵢε, y por falta de memoria valen 2^{m+1}·2^G. El resto se "coloca" y aporta un acarreo. Con eso P(S ≥ u) queda como una identidad exacta (Lema 5), y el desarrollo en ε sólo depende de las simétricas e_k(2θε), salvo acarreos y "banderas".
+- **Resultado [D].**
+  - Fórmulas cerradas de c₂ y c₃: γ(f) = 2^{J+2} − 4 y h₃ = p³(24·2^{−⌈log₂ η⌉} − 40). c₂ se anula en las fases (3/2, 2], no sólo en [7/4, 2], y c₃ tiene ínfimo (5/32)(7/4)³ ≈ 0,837 para el par A/B, que coincide con el 0,85 de la revisión.
+  - Teorema 6: dominancia ⇒ e₂(θ) ≤ e₂(φ), y con igualdad e₃(θ) ≤ e₃(φ).
+- **Verificación [N].** `exp10` y `exp11` comparan las fórmulas con el cómputo exacto (N+3 = 15, 17, 18) y convergen. La condición e₂ se cumple en los 168 pares que dominan.
+- **Lo que falta para refutar la Conjetura 5 con rigor.**
+  1. Las fases con bandera (x cerca de sumas de ≤ 3 potencias de 2), donde aparecen comparaciones ponderadas de sumas más chicas en u₀. Sus primeros órdenes son 2Δe₂, 3Δe₃ y 4Δe₄, todos > 0 para A/B. Hay que probarlas recursivamente, con profundidad ≤ n.
+  2. Las constantes explícitas del O(ε⁴).
+  3. El chequeo finito hasta el N que esas constantes exijan.
+  
+  No lo terminé en esta sesión.
+- **Observación.** (4,1,1,1) ≤_st (2,2,2,1) también parece valer (hasta 2^{10}). Es un núcleo más chico, de 4 términos, que conviene atacar primero.
