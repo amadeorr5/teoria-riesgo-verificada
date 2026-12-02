@@ -113,13 +113,13 @@ Ninguna otra combinación de $(a,b)$ da una distribución válida.
 
 Según un hilo del Zulip de 2024, se sugirió agregarla siguiendo el archivo de la distribución geométrica y después expresar la geométrica como caso particular. *[Reverificar el hilo.]*
 
-- [ ] Verificar que todavía no exista en Mathlib y que nadie tenga un PR abierto (al 30/11/2026 no está en `master`; falta revisar los PRs abiertos). Si existe, saltar esta etapa.
+- [x] (02/12/2026: no existe ni hay PR) Verificar que todavía no exista en Mathlib y que nadie tenga un PR abierto (al 30/11/2026 no está en `master`; falta revisar los PRs abiertos). Si existe, saltar esta etapa.
 - [ ] Preguntar en el Zulip de Lean (canal de Mathlib) si interesa y con qué parametrización. **Mostrarle a Amadeo el mensaje antes de mandarlo.**
 - [ ] Definición siguiendo las convenciones del archivo de la geométrica, con $r > 0$ real. Usar `Ring.choose` y `one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero`.
-- [ ] Demostrar que suma 1.
-- [ ] Media y varianza.
-- [ ] La geométrica como caso $r = 1$.
-- [ ] Conectar con la Etapa 1: la binomial negativa cumple la recursión $(a,b,0)$.
+- [x] Demostrar que suma 1.
+- [x] Media y varianza.
+- [x] La geométrica como caso $r = 1$.
+- [x] Conectar con la Etapa 1: la binomial negativa cumple la recursión $(a,b,0)$.
 - [ ] Preparar el PR según la guía de contribución vigente de Mathlib. **PUNTO DE CONTROL antes de abrirlo.**
 
 **Entregable:** primer PR de Amadeo a Mathlib.
