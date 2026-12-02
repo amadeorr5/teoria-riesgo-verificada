@@ -59,3 +59,22 @@
 - **Idea.** La inyectividad da ρ ≥ κ, donde ρ son las filas: los ceros de P en el disco cerrado, contados con multiplicidad. Para ρ ≤ κ: P_λ = s^κ(G_{S_N} − λ) con λ > 1 tiene κ ceros en el disco (Rouché). Cuando λ ↓ 1, cada cero interior de P atrae los suyos (Hurwitz). Cada cero del borde ω (simple) atrae uno estrictamente dentro del disco, cerca de ω(1 + t/E S_N); ahí se usa E S_N < 0 y Rouché en un disquito de radio εt.
 - **Resultado.** ρ = κ, así que el sistema (2.7) es cuadrado sin necesidad de citar [6, Lema 4]. Está en R3_PRUEBA.md §5. Coincide con exp05: siempre κ − 1 raíces ≠ 1.
 - **Decisión.** La prueba de R3 está completa en papel. Pendiente: revisión independiente.
+
+## Intento 11 (2026-12-02): R3, correcciones de la revisión independiente (revision_R3.md)
+- **Qué se hizo.**
+  - Todo el teorema pasa a enunciarse sobre ℂ^κ: núcleo complejo en el enunciado y en el Paso 4, porque una inyección ℝ^κ → ℂ^ρ sólo daba κ ≤ 2ρ.
+  - En el Paso 2 se agregó que U(ω) = P′(ω)/B′(ω) ≠ 0 en los ceros del borde.
+  - En el Paso 0 la inducción bien fundada quedó escrita: nivel y, y dentro del nivel la cadena de m = 0, de largo < N.
+  - Se corrigieron las l. 5 y 83, que dejaban afuera m_j > 0 cuando el paper sí lo usa (Ejemplo 1).
+  - Se precisó la errata de (2.5): la prueba del Lema 1, la matriz y el Ej. 3 usan la convención correcta.
+  - Se renumeró el "## 5." duplicado.
+- **Resultado.** Los Pasos 0–4 quedan correctos según la revisión, con estas correcciones.
+
+## Intento 12 (2026-12-02): R3, caso m_j > 0 por fusión de pasos — PRUEBA EN PAPEL (sin revisar)
+- **Idea** (sugerida por el revisor y verificada acá).
+  - El sistema reducido tiene κ incógnitas.
+  - El núcleo no depende del punto base, porque R_{ℓ−1} = G_{X_{ℓ−1}}R_ℓ − T_{ℓ−1}(G_S − 1) y G_{X}(α) ≠ 0 en las raíces.
+  - Si m_j > 0, se fusionan X_{j−1} y X_j. Con base en j − 1, T_Z^{fus} = T_{j−1}∘Φ, donde Φ: c_j = p^{(j)} * c_{j+1} es triangular con diagonal p_{m_j} > 0 entre los rangos [L_{j+1}, −m_{j−1}−m_j) y [L_j, −m_{j−1}), porque L_j = m_j + L_{j+1}. Los demás bloques y prefijos coinciden y T_j = 0.
+  - Inducción en N hasta que todos los m sean ≤ 0.
+- **Numérica.** `exp07_caso_m_positivo.py`: 60 casos con algún m_j > 0 (N = 2..4). Todos los sistemas reducidos son κ×κ y su solución coincide con la cdf verdadera; lo mismo vale después de fusionar. El valor singular relativo mínimo es 1.8e−3, con 0 problemas.
+- **Resultado.** R3_PRUEBA.md §6: **la Conjetura 1 completa, en papel.** Falta una revisión independiente de §6.
