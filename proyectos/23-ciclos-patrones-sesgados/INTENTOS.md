@@ -77,3 +77,4 @@
 - **Heurística sobre los ciclos.** Bradley–Terry es transitivo, así que un ciclo necesita la parte no exponencial de las leyes, de tamaño relativo ∼ L 2^{−L}. Eso sugiere ciclos de longitud L a distancia ∼ 2^{−L}·poly(L) de 1/2. La fila 6 del censo (ε ≈ 0,47·2^{−6}) encaja. Conjetura: ℓ(p) ≍ log₂(1/|p − 1/2|).
 - **Cota inferior explícita para ℓ(p).** Haría falta acotar ∂²Win cerca de 1/2 y los huecos de orden 0 (∼ 0,45·2^{−L} numéricamente). No sale barato; queda abierta.
 - **Paquete.** `nota/main.tex` (DRAFT en inglés) y `apunte/apunte_ciclos_patrones.tex`.
+- **Ventanas cerca de 1/2** (`exp12`, paso 3·10⁻⁶) [N]. Con longitudes ≤ 6 en (1/2; 0,515] hay una sola ventana, la fila 6 del censo, en [0,507392; 0,507398]. Con longitudes ≤ 7 en (1/2; 0,5076] no aparece ninguna otra. La ventana más cercana no se acerca a 1/2 al pasar de L = 6 a L = 7, así que la acumulación no está confirmada. Podría haber ventanas de ancho < 3·10⁻⁶ que la grilla no ve.

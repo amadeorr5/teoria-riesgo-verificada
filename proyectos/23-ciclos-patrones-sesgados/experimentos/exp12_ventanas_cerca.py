@@ -8,6 +8,7 @@ from carrera import Familia, todos
 L = int(sys.argv[1]); T0 = int(sys.argv[2]); pmax = float(sys.argv[3]); dp = float(sys.argv[4])
 pats = todos(L)
 F = Familia(pats)
+print(f"L<={L}: ventanas con ciclo en (0.5, {pmax}], paso {dp}", flush=True)
 lens = np.array([len(s) for s in pats])
 s = lambda t: "".join(map(str, t))
 ventanas = []; actual = None
@@ -32,9 +33,11 @@ for p in np.arange(0.5 + dp, pmax, dp):
             actual[1] = p; actual[2] = max(actual[2], n)
             if mejor[0] < actual[3][0]: actual[3] = mejor
     elif actual is not None:
-        ventanas.append(actual); actual = None
+        ventanas.append(actual)
+        a_, b_, n_, (m_, ej_) = actual
+        print(f"  p in [{a_:.6f}, {b_:.6f}]  eps_min = {a_ - 0.5:.2e}  ciclos<= {n_}  long. max min = {m_}  ej: {ej_}", flush=True)
+        actual = None
 if actual is not None:
     ventanas.append(actual)
+    print(f"  (ventana abierta al final) p desde {actual[0]:.6f}", flush=True)
 print(f"L<={L}, p in (0.5, {pmax}], paso {dp}: {len(ventanas)} ventanas")
-for a, b, n, (m, ej) in ventanas:
-    print(f"  p in [{a:.6f}, {b:.6f}]  eps_min = {a - 0.5:.2e}  ciclos<= {n}  long. max min = {m}  ej: {ej}")
