@@ -1499,11 +1499,41 @@ Es decir, la Conjetura~\ref{conj:dec} vale para soporte $\{0,1,2,3\}$.
 \emph{Estructura de la prueba:} caso excluyente, K3, niveles $c=3,\dots,7$ y el lema de pegado
 (\texttt{teorema\_L3.md}). Todas las piezas tienen revisión independiente.
 
+\subsection{Una segunda prueba para \texorpdfstring{$\mu\ge L$}{mu >= L}: vértices y pares}
+
+Para $\mu\ge L$ hay un camino mucho más corto, que vale para cualquier soporte $\{0,\dots,L\}$.
+
+\begin{teorema}[Teorema $\mathcal D_L$]\nuevo\ \asistido\label{thm:DL}
+Sean $p_1,\dots,p_n$ leyes no crecientes en $\{0,\dots,L\}$, con $\mu\ge L$. Entonces hay un
+acoplamiento con $S\in\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$, y esa suma es la mínima en orden
+convexo. Está probado para $L=2,3,4,5$, con revisión independiente (chequeo asistido por IA). Para
+$L=6,7$ la verificación finita está hecha, sin revisión independiente.
+\end{teorema}
+
+\emph{Idea de la prueba} (\texttt{DL.md}):
+\begin{enumerate}
+  \item \textbf{Convexidad.} Si dos familias tienen acoplamientos con $S\in\{c,c+1\}$, su mezcla
+  con pesos comunes también lo tiene: se mezclan los acoplamientos.
+  \item \textbf{Vértices.} Las leyes no crecientes forman un símplex con vértices $U_k$, la uniforme
+  en $\{0,\dots,k\}$. Los vértices de $\{c\le\mu\le c+1\}$ dentro del producto de símplices son
+  tuplas de uniformes, con a lo sumo una componente en una arista.
+  \item \textbf{Pares.} Dos componentes $U_v,U_v$ contramonótonas suman $v$; si sacarlas deja la
+  media $\ge L$, se sacan, por inducción en $n$.
+  \item \textbf{Verificación finita.} Quedan finitas familias irreducibles, cada una con un
+  acoplamiento exacto en $\mathbb Q$. Para $L=3$ son 60.
+\end{enumerate}
+Para $L=3$ es una segunda prueba de la parte $\mu\ge3$ del Teorema~\ref{thm:L3}, independiente de la
+primera: no usa $\bar\pi$, ni tipos, ni árboles de Farkas. El umbral $L$ es justo: $U_2+U_4$ tiene
+$\mu=3$ y no admite suma en $\{3,4\}$, porque con probabilidad $1/5$ vale $X_1=0$ y entonces
+$S\le2$.
+
 \begin{idea}[Qué queda abierto]
 \begin{itemize}
-  \item \textbf{C3 con $L\ge4$.} Con soporte $\{0,\dots,4\}$ la arquitectura podría repetirse: un
-  teorema tipo K3 para $\mu$ chico, finitos niveles y un lema de reducción. Pero el umbral de
-  partición sube (cada $\E X_i\le2$) y los catálogos crecen.
+  \item \textbf{C3 con $L=4,5$.} Por el Teorema~\ref{thm:DL}, para $\mu\ge L$ ya está. Falta el
+  caso $T>1$, $\mu<L$ (conjeturas K4 y K5). Con los datos, para K4 el mínimo tendría soporte en
+  $\{1,\dots,4\}$.
+  \item \textbf{$\mathcal D_L$ para todo $L$.} Falta una prueba a mano de las familias irreducibles:
+  mezclabilidad conjunta de uniformes discretas bajo la desigualdad del polígono.
   \item \textbf{C1} (log-cóncavas) y \textbf{C2} (unimodales iguales) siguen como conjeturas.
 \end{itemize}
 \end{idea}

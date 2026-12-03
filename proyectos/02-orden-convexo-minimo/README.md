@@ -35,3 +35,12 @@ Ver `BITACORA.md`. Problema general abierto. El caso de conteos de Panjer no apa
   - si T > 1 y μ < 3, S* tiene soporte en {1,2,3};
   - si μ ≥ 3, S* toma los valores ⌊μ⌋ y ⌊μ⌋+1.
 - Siguen abiertos: C3 con L ≥ 4, C1 y C2.
+
+**Actualización (03/12/2026, D_L):**
+- **Teorema D_L** (`DL.md`): para pmf no crecientes en {0..L} con μ ≥ L, existe un acoplamiento con S ∈ {⌊μ⌋, ⌊μ⌋+1}, que es la suma mínima en orden convexo.
+  - Reducción en papel: convexidad del conjunto de familias acoplables, vértices (tuplas de uniformes U_k, a lo sumo una componente en una arista) y quitar pares U_v, U_v por inducción en n.
+  - Queda una lista finita de familias irreducibles, cada una con un acoplamiento exacto en Q (`experimentos/exp88_DL_vertices.py`).
+- **L = 2, 3, 4, 5: demostrado y revisado** (`revision_DL.md`, chequeo independiente asistido por IA). **L = 6, 7:** verificación finita exacta, 0 fallas, sin revisión independiente.
+- **Segunda prueba de la parte μ ≥ 3 del Teorema L3:** D_3, con 60 acoplamientos exactos, sin π̄, sin tipos y sin árboles de Farkas.
+- **L = 4, 5:** con μ ≥ L la suma mínima existe y es de dos puntos. Para C3 falta sólo K4 / K5 (T > 1, μ < L); K4 queda como conjetura con su evidencia en `DL.md`.
+- Abierto: D_L para todo L (prueba a mano de las familias irreducibles).

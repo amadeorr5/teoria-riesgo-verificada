@@ -10,6 +10,7 @@
 | Teorema R (reducción a $c=3..7$) | en papel, revisado (`reduccion_niveles.md`, `revision_niveles.md`) |
 | Niveles $c=4,5$ | asistidos por computadora, revisados (`teorema_niveles.md`, `revision_niveles_4_5.md`) |
 | Niveles $c=6,7$ | asistidos por computadora, revisados (`teorema_niveles.md`, `revision_niveles_6_7.md`) |
+| **Segunda prueba de $\mu\ge3$:** $\mathcal D_3$ | reducción en papel más 60 acoplamientos exactos, revisada (`DL.md`, `revision_DL.md`, chequeo independiente asistido por IA) |
 
 Autor: Amadeo Rodríguez Ribas (Facultad de Ciencias Económicas, Universidad de Buenos Aires; ORCID 0009-0006-9363-9605). La IA se usó para explorar y probar ideas, para escribir y correr la verificación por computadora y para los chequeos independientes.
 
@@ -49,8 +50,17 @@ Es la conjetura C3 del proyecto con soporte $\{0,..,3\}$ ($L=3$), en la versión
     Registros, con nodos internos: `experimentos/exp77_c<c>_registro_exp83.txt.gz` (los .gz son la referencia). Sus sha256 están en `experimentos/exp83_registros_sha256.txt`.
 
     El catálogo depende de $c$ a través de los rangos de sumas, pero el filtro de pares no depende de $f$. Las reglas sólo usan la convexidad de $f_c$ y la optimalidad lexicográfica de $\bar\pi$ (ver `teorema_niveles.md`).
+  - **Segunda prueba, independiente: $\mathcal D_3$** (`DL.md`, revisada en `revision_DL.md`, chequeo independiente asistido por IA). No usa $\bar\pi$, ni tipos, ni árboles de Farkas, ni el Teorema R.
+    - Para $c\ge3$, el conjunto de familias con un acoplamiento con $S\in\{c,c+1\}$ es convexo.
+    - Los vértices de $\mathcal C^n\cap\{c\le\mu\le c+1\}$ son tuplas de uniformes $U_k$ con a lo sumo una componente en una arista.
+    - Los pares $U_v,U_v$ se quitan por inducción en $n$.
+    - Quedan 24 + 36 = 60 familias irreducibles, cada una con un acoplamiento exacto en $\mathbb Q$.
+
+    Así, la parte $\mu\ge3$ del Teorema L3 tiene dos pruebas.
   - **Minimalidad.** Toda variable entera con media $\mu$ domina en orden convexo a la ley entera de dos puntos consecutivos con esa media.
 
 ## Qué falta
 - La nota, y Lean para las partes en papel (Teorema R y caso $T\le1$), si es viable.
-- Siguen abiertos: C3 con $L\ge4$, C1 (log-cóncavas) y C2 (homogéneas unimodales).
+- **$L=4,5$** (`DL.md`, revisado para $L\le5$, chequeo independiente asistido por IA): con $\mu\ge L$ la suma mínima existe y es de dos puntos consecutivos ($\mathcal D_4$, $\mathcal D_5$). El caso $T\le1$ vale para todo $L$. Para C3 con $L=4,5$ falta sólo la conjetura K4 o K5: $T>1$ y $\mu<L$.
+- $L=6,7$: $\mathcal D_6$ y $\mathcal D_7$ tienen la verificación finita exacta hecha, sin revisión independiente.
+- Siguen abiertos: $\mathcal D_L$ para todo $L$ (falta una prueba a mano de las familias irreducibles), K$_L$ para $L\ge4$, C1 (log-cóncavas) y C2 (homogéneas unimodales).

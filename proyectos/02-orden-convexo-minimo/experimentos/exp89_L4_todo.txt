@@ -1,0 +1,2 @@
+L=4 familias 500; phi_k = cota por particiones: {1: [500, 500], 2: [500, 500], 3: [500, 500]}
+[]

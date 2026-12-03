@@ -2,9 +2,9 @@
 
 Estado:
 - **Reducción: DEMOSTRADA en papel.** Para cada $L$, $\mathcal D_L$ se reduce a una verificación finita.
-- **Verificación finita: hecha y exacta** para $L=2,3,4$, y en curso para $L\ge5$ (`experimentos/exp88_DL_vertices.py`).
-- **Revisión independiente: PENDIENTE.**
-- Para todo $L$ a la vez, $\mathcal D_L$ sigue siendo **conjetura**.
+- **$L=2,3,4,5$: DEMOSTRADO y revisado.** Verificación finita exacta, con chequeo independiente asistido por IA (`revision_DL.md`, commit 2af197a). El revisor confirmó el lema de vértices por enumeración exacta (390 vértices, todos de tipo (A1)/(A2)), obtuvo listas de irreducibles idénticas y re-verificó los 1384 acoplamientos exactos con código propio.
+- **$L=6,7$: verificación finita exacta hecha, 0 fallas, sin revisión independiente.**
+- Para todo $L$ a la vez, $\mathcal D_L$ sigue siendo **conjetura**: falta una prueba a mano de las familias irreducibles (ver "Hacia todo $L$").
 
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas, para escribir y correr la verificación y para buscar la reducción.
 
@@ -35,9 +35,24 @@ Por los Lemas 1 y 2, alcanza con probar que cada vértice está en $D(c)$, o sea
 - **(A1)** una tupla de uniformes con $m=\sum k_i/2\ge L$ admite $S\in\{\lfloor m\rfloor,\lceil m\rceil\}$, que es $\{c,c+1\}$ si $m=c+\tfrac12$ y $S\equiv m$ si $m$ es entero;
 - **(A2)** una tupla de uniformes más una componente $\lambda U_a+(1-\lambda)U_b$, con media total entera $M\ge L$, admite $S\equiv M$.
 
-**Lema 3 (quitar pares iguales).** Las componentes $U_0\equiv0$ no cuentan. Dos componentes iguales $U_v,U_v$ se acoplan de forma contramonótona, $X'=v-X$, con suma constante $v$. Supongamos que una familia de tipo (A1) o (A2) con media $m$ (o $M$) tiene un valor $v$ repetido entre sus uniformes, con $m-v\ge L$. Entonces la familia sin ese par es del mismo tipo y tiene media $m-v\ge L$. Si para ella vale (A1) o (A2), acoplando el par aparte (independiente) la familia original también cumple: $S=S'+v$. $\square$
+**Lema 3 (quitar pares iguales).** Fijemos $L$. Una familia **admisible** es de uno de estos dos tipos:
+- **(A1)** una tupla de uniformes $(U_{k_1},..,U_{k_n})$, $k_i\in\{0..L\}$, con $m=\sum k_i/2\ge L$;
+- **(A2)** una tupla de uniformes $(U_{k_1},..,U_{k_n})$ más una componente $\lambda U_a+(1-\lambda)U_b$, con $0\le a<b\le L$, $\lambda\in(0,1)$ y media total $M$ entera, $M\ge L$.
 
-Por inducción en el número de componentes, alcanza con verificar las familias **irreducibles**, las que cumplen $m-v<L$ para todo valor $v$ repetido entre sus uniformes. Son finitas para cada $L$:
+Una familia admisible **cumple** si tiene un acoplamiento con $S\in\{\lfloor m\rfloor,\lceil m\rceil\}$ en (A1), o con $S\equiv M$ en (A2).
+
+El enunciado de la inducción es:
+
+> **$Q(n)$:** toda familia admisible con $n$ componentes uniformes cumple.
+
+*Paso inductivo.* Sea $\mathcal F$ admisible con $n$ uniformes.
+1. Si alguna es $U_0\equiv0$, al sacarla queda una familia admisible con $n-1$ uniformes y la misma media. Cumple por $Q(n-1)$, y agregando la componente nula $\mathcal F$ también cumple.
+2. Si hay un valor $v\ge1$ repetido tal que la media menos $v$ es $\ge L$, sacamos el par $U_v,U_v$. Queda una familia del mismo tipo, con $n-2$ uniformes y media $m-v$ (o $M-v$), que sigue siendo $\ge L$ y es entera (o semientera) junto con la original. Por $Q(n-2)$ tiene un acoplamiento con $S'\in\{\lfloor m-v\rfloor,\lceil m-v\rceil\}$ (o $S'\equiv M-v$). El par, acoplado de forma contramonótona ($X'=v-X$) e independiente del resto, suma $v$. Entonces $S=S'+v$, y $\mathcal F$ cumple.
+3. Si no pasa ninguna de las dos cosas, $\mathcal F$ es **irreducible**: no tiene $U_0$, y $m-v<L$ (o $M-v<L$) para todo valor $v$ repetido. Ese caso se verifica directamente.
+
+La base es $n=0$: (A1) vacía tiene $m=0<L$ y no es admisible; (A2) con sólo la componente mezcla es irreducible y entra en la verificación. $\square$
+
+Las familias irreducibles son finitas para cada $L$:
 - si hay algún repetido $v$, entonces $m<L+v\le2L$, y la suma de los $k_i$ es menor que $4L$ (en (A2), $m$ de las uniformes es menor que $M<2L$);
 - si no hay repetidos, la suma de los $k_i$ es a lo sumo $L(L+1)/2$.
 
@@ -50,13 +65,15 @@ Se enumeran todos los multiconjuntos de $\{1..L\}$ con suma $\le\max(4L-1,\,L(L+
 | 3 | 24 | 36 | 0 | `exp88_L3.txt` |
 | 4 | 64 | 207 | 0 | `exp88_L4.txt` |
 | 5 | 148 | 894 | 0 | `exp88_L5.txt` |
-| 6 | L6A1 | L6A2 | L6F | `exp88_L6.txt` |
+| 6 | 317 | 3153 | 0 | `exp88_L6.txt` (sin revisión independiente) |
+| 7 | 639 | 9696 | 0 | `exp88_L7.txt` (sin revisión independiente) |
 
 **Control negativo.** Con umbral $L-1=3$ para $L=4$ (`exp88_L4_control_umbral3.txt`) hay 31 fallas, entre ellas (A1) $(4,2)$, que es $U_2+U_4$, y (A1) $(4,1,1)$. La verificación detecta cuando el enunciado es falso.
 
 ## Consecuencias
 - **$L=3$.** $\mathcal D_3$ da $\mathcal N_c$ para todo $c\ge3$ de una vez, sin el Teorema R ni las búsquedas por niveles. Es una segunda prueba, independiente y mucho más corta, de la parte $\mu\ge3$ del Teorema L3 (`teorema_L3.md`).
 - **$L=4$.** $\mathcal D_4$ prueba que, con $\mu\ge4$, la suma mínima existe y es de dos puntos. Para C3 con $L=4$ falta sólo la parte $\mu<4$ con $T>1$, es decir la conjetura K4 (abajo); el caso $T\le1$ ya está.
+- **$L=5$.** $\mathcal D_5$: con $\mu\ge5$ la suma mínima existe y es de dos puntos. Para C3 con $L=5$ falta K5 ($T>1$, $\mu<5$).
 - **Todo $L$.** La reducción vale para todo $L$. Lo que falta es probar a mano las familias irreducibles (A1) y (A2) para todo $L$.
   - (A1) con $m$ entero es mezclabilidad completa de uniformes discretas centradas bajo la "desigualdad del polígono" $\max k_i\le\sum_{j\ne i}k_j$, que es lo que da $m\ge L\ge\max k_i$.
   - Es el análogo discreto del caso continuo de Wang–Wang (densidades monótonas, condición de media).

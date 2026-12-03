@@ -302,3 +302,9 @@ En consecuencia, **C3 vale con $L_i\le2$, para todo $n$**. Antes estaba probado 
 - **Actualización (intento 56).** Con la elección del incompatible por peso primal (`exp83_peso.py`) cierran las clases que faltaban y los niveles c = 3..7 enteros, con un solo método: 26, 47, 75, 116 y 172 clases, todas las hojas Farkas exacto. Re-verificado con la `hay_mejora` original (`exp84`). C3 para L = 3 queda **verificada por computadora** (`teorema_L3.md`, `teorema_niveles.md`); los niveles 4–7 **todavía sin revisión independiente**. Desde ahora no corro más búsquedas: la CPU queda para los revisores.
 - **Revisión de c = 4, 5** (`revision_niveles_4_5.md`, ee1d768): **aceptados como demostrados, asistidos por computadora**. Las observaciones de redacción están aplicadas en `teorema_niveles.md` y `teorema_L3.md` (426ea7c). c = 6, 7 siguen en revisión.
 - **Revisión de c = 6, 7** (`revision_niveles_6_7.md`, 89af55f): aceptados. **Teorema L3 (C3 con soporte {0..3}) demostrado**, asistido por computadora: K3, los niveles 3–7 y el Teorema R tienen revisión independiente (chequeos con asistencia de IA). Siguen abiertos L ≥ 4, C1 y C2.
+
+## D_L y K_L (intentos 60–62; 2026-12-03)
+- **D_L** (`DL.md`): μ ≥ L ⇒ suma de dos puntos. Reducción a vértices y pares más una verificación finita exacta. **Revisado para L = 2..5** (`revision_DL.md`, chequeo independiente asistido por IA). L = 6, 7 verificados, sin revisión independiente. Es una segunda prueba de la parte μ ≥ 3 del Teorema L3. Para C3 con L = 4, 5 faltan K4 y K5.
+- A mano (`hacia_DL_y_KL.md`): fusión de Pólya, partición en grupos de igual suma y reducción de (A1) al lema del triángulo, todo probado. Siguen abiertos el triángulo y (A2).
+- K_L: formulación convexa por celdas y conjetura Φ (fórmula de particiones para φ_k), sin fallas para pmf no crecientes y con fallas para pmf cualesquiera.
+- Teorema L3, README y apunte actualizados con D_3 como segunda prueba; el apunte compila.

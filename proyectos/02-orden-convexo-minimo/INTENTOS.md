@@ -272,3 +272,24 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
       - con nodos de 3 a 10 veces más caros y árboles de 2 a 5 veces más grandes, el total da **30 a 300 horas de CPU**, más generalizar el motor (valores 0..4: tipos, filas de Farkas, R5, exp80, exp83) y una revisión nueva.
       - Calibración recomendada antes de comprometerse: generalizar el motor y correr sólo L = 4, c = 4 (114 clases).
     - **Alternativa más valiosa:** probar a mano la conjetura D_L (μ ≥ L ⇒ dos puntos) para todo L. Junto con el pegado, eso daría todos los niveles de una vez y para todo L. Los datos con L = 3, 4, 5 la apoyan; no tengo prueba.
+60. **(03/12) D_L por vértices y pares: probado para L = 2..5, verificado para L = 6, 7** (`DL.md`, `exp88_DL_vertices.py`).
+    - Reducción en papel:
+      - D(c) es convexo;
+      - los vértices de P_c son tuplas de uniformes, (A1), o tuplas con una componente en una arista, (A2);
+      - los pares U_v, U_v se quitan por inducción Q(n).
+    - Familias irreducibles con acoplamiento exacto en Q: L = 2: 8+3; L = 3: 24+36; L = 4: 64+207; L = 5: 148+894; L = 6: 317+3153; L = 7: 639+9696. **0 fallas.** Control con umbral L−1 = 3 para L = 4: 31 fallas.
+    - **Revisión** (`revision_DL.md`, 2af197a; chequeo independiente asistido por IA): **aceptado para L = 2..5**. Vértices por enumeración exacta (390); listas de irreducibles idénticas; 1384 acoplamientos re-verificados. L = 6, 7 sin revisión independiente.
+    - Consecuencias:
+      - segunda prueba, independiente, de la parte μ ≥ 3 del Teorema L3;
+      - con L = 4, 5 y μ ≥ L, la suma mínima existe y es de dos puntos;
+      - para C3 con L = 4, 5 faltan K4 y K5.
+61. **(03/12) D_L a mano para todo L: avances parciales** (`hacia_DL_y_KL.md` §1).
+    - **Probado:** lema de fusión de Pólya, U_a ⊕ U_b → U_{a+b} (beta-binomial con P ∼ U[0,1]); construcción por partición en grupos de igual suma (éxitos y fracasos de los mismos ensayos); reducción de todo (A1) al **lema del triángulo**, fusionando los dos menores (se conserva la desigualdad del polígono) y agregando U_1 cuando la suma es impar.
+    - **Abierto:** el triángulo con C < A+B (LP sin fallas para C ≤ 9) y el caso (A2), que es la versión discreta del Teorema 3.2 de Wang–Wang. Lo leí: su prueba continua del triángulo usa 6 piezas explícitas, y la de densidades decrecientes, una reducción por funciones escalón.
+    - Lo que falló: partir en (x,y), (x,z), (y,z) da un ciclo impar de restricciones; el paso (A−1,B−1,C) → (A,B,C) con β y 1−β falla en 451/672 vértices; el redondeo de un latente continuo pide pesos que dependen de k.
+62. **(03/12) K_L: formulación convexa y fórmula de particiones Φ** (`hacia_DL_y_KL.md` §2, `exp89_cotas_phi.py`).
+    - La existencia de la mínima no es una condición convexa: φ_k es convexa y la mezcla de óptimos da ≥.
+    - Con una cota inferior ψ_k afín por celdas, "∃π con S ∈ {1..L} y E(S−k)_+ ≤ ψ_k" es convexo en cada celda, y alcanzan los vértices. Es lo que hace D_L.
+    - **Conjetura Φ:** para pmf no crecientes, φ_k = max sobre particiones de Σ g_k(B), con: singletons E(X_i−k)_+; pares, el valor contramonótono; bloques ≥ 3, μ_B − k. La cota es válida siempre, por superaditividad.
+    - Evidencia: igualdad en todos los k en 200 familias por L = 3..6 (T > 1, μ < L, n = 2..5, consola), 300/300 con L = 5 y 500/500 con L = 4 sin filtro (n = 3..5).
+    - **Control:** con pmf no monótonas falla (2/400).

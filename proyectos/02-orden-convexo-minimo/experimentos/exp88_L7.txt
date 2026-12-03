@@ -1,0 +1,1 @@
+L=7 umbral=7: (A1) 639 familias irreducibles, (A2) 9696; fallas: 0 []
