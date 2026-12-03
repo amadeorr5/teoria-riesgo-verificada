@@ -685,3 +685,32 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   4. Lean: el contraejemplo (a) y (b) para δ chico.
 - **Prioridad.** Alta: refutación inmediata con un certificado elemental, y una versión corregida concreta y calculable. Sin competencia visible (paper de 2026, sin citas).
 - 2026-12-03: **R8 (Proyecto 28), segunda tanda y paquete.** Revisión aplicada: Q1 atribuida a Guéant y Zenodo, Corolario 2′ con covarianzas definidas positivas (δ < 4693/651100), cota π/√3 justa para el primer acoplamiento. Umbral exacto [D, sin revisión]: en la familia, orden convexo ⇔ λ ≥ √3 ⇔ (1.7), por proyección radial al hexágono y un lema de orden convexo en una dimensión. Certificado de Farkas λ = 19/10 en Lean (0 sorry). Q2 ((1.6) en el ejemplo) abierta; con índice independiente de X hace falta λ ≥ 2. Nota en inglés (DRAFT) y apunte.
+
+### R32. Estables positivas y "super Cauchy" (Müller, ASTIN 2025): la conjetura falla para α cerca de 1 (2026-12-03)
+- **Enunciado.** F ≤_skew G (orden de transformación convexa de van Zwet) si G^{−1}∘F es convexa. X es *super Cauchy* si Cauchy ≤_skew X; en ese caso X ∈ D⁻, es decir, X₁ ≤_st Σ θ_i X_i para toda combinación convexa de copias iid: diversificar empeora.
+  - Müller pregunta si toda estable de D⁻ es super Cauchy. Las estables de D⁻ son S(α, 1) con α < 1 y S(1, β) con β ≥ 0.
+  - Pregunta afín, también suya: con α = 1, ¿S(1, β) crece en ≤_skew con β?
+  - Criterio (6) del paper: Cauchy ≤_skew G si y sólo si r(x) = sin²(π G(x)) / (π g(x)) es no decreciente en el soporte.
+- **Fuente.** A. Müller, "Some remarks on the effect of risk sharing and diversification for infinite mean risks", *ASTIN Bulletin* (2025), doi:10.1017/asb.2025.10054; arXiv:2411.10139, Sección 4. Ahí dice que hay experimentos numéricos que apoyan la conjetura para α < 1, β = 1.
+  - Su otro problema abierto de esa sección (si hay una discreta con valores finitos en D⁻) lo resolvió él mismo por la negativa en arXiv:2609.26398.
+  - Los 12 citantes en OpenAlex no tratan la pregunta de las estables; el tema vecino (dominancia estocástica con media infinita) está muy poblado.
+- **Estado.** **Falsa para α cercano a 1 [C: numérico de alta precisión con dos métodos independientes, sin certificado riguroso todavía] (03/12/2026).** Se usa la estable positiva con E e^{−tS} = e^{−t^α}; es S(α, 1) salvo escala, y ≤_skew es invariante por afines crecientes.
+  - G y g se calcularon con la representación integral de Zolotarev–Kanter, P(S ≤ x) = (1/π)∫₀^π exp(−x^{−α/(1−α)} A(u)) du, con mpmath a 40 dígitos.
+    - Con α = 1/2 coincide con la Lévy cerrada, erfc(1/(2√x)), en 40 dígitos, y g coincide con dF/dx.
+    - scipy `levy_stable` (S1, reescalada) da los mismos r con 14 dígitos en el cuerpo de la distribución; en la cola da violaciones falsas, no usarla ahí.
+  - Con α = 0,96: r(1,25) = 0,138799 > r(1,4) = 0,138586 > r(1,55) = 0,138434 (u ≈ 0,88 → 0,93). r baja en un tramo, así que G^{−1}∘F_Cauchy no es convexa.
+  - Con α = 0,97: r(1,2) = 0,102872 > r(1,5) = 0,101723 > r(2,0) = 0,101588.
+  - Barrido en α (u ∈ [0,02; 0,995]):
+    - Sin violaciones para α ≤ 0,954, ni con mpmath en x ∈ [10^{−2}, 10^{6}] para α ∈ {0,1; 0,3; 0,5; 0,7; 0,9}.
+    - Hay violaciones desde α ≈ 0,955 (entre 0,954 y 0,956). El tramo decreciente se ensancha con α: u ∈ [0,85; 0,96] con α = 0,97 y [0,82; 0,99] con α = 0,99.
+  - Con α = 1, β = 1, scipy también muestra un tramo decreciente; con β < 1 sus números no son confiables. No verificado.
+- **Por qué nos sirve.**
+  - Es una conjetura explícita en ASTIN sobre la trampa de no diversificación (órdenes estocásticos, media infinita), y el contraejemplo es calculable.
+  - Queda una versión corregida natural: ¿vale para α ≤ α*, con α* ≈ 0,955? ¿Vale para α ≤ 1/2, donde la Lévy tiene forma cerrada?
+  - Conecta con R2 (San Petersburgo) y con la línea Chen–Embrechts–Wang.
+- **Primer ataque.**
+  1. Certificado riguroso del contraejemplo con α = 0,97 (o 24/25), cambiando r por la no convexidad de φ = G^{−1}∘F_C en tres puntos: φ(c₂) > interpolación lineal de φ(c₁) y φ(c₃). Basta acotar G en pocos puntos con aritmética de intervalos (python-flint/arb) sobre la integral de Zolotarev.
+  2. Ubicar α* con precisión.
+  3. Probar la versión α = 1/2 a mano (Lévy = 1/(2Z²)) y ver si el argumento se extiende a α ≤ 1/2.
+  4. Revisar el caso α = 1 con una fórmula integral propia, sin scipy.
+- **Prioridad.** Alta: refuta una conjetura publicada en 2025 en ASTIN, con un cálculo reproducible; falta sólo el certificado riguroso. Scripts: `muller_q2.py`, `muller_q2c.py`, `muller_chk.py`, `muller_chk2.py`, `muller_scan.py` y `muller_scan1.py` en `proyectos/relevamientos/radar/`.
