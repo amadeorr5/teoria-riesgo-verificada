@@ -73,7 +73,7 @@ y la constante se fija con $2\varphi(-1)+\varphi(1)=1$. Aquí $b(x)=Q(1-F(x)/2)$
 - Sea $g(x,y,z)=\varphi(x)+\varphi(y)+\varphi(z)-xyz$. Si $g\ge0$ en $[-1,1]^3$, entonces $E[X_1X_2X_3]\le3E\varphi(X)$ para todo acoplamiento.
 
 **Prueba de que $g\ge0$.**
-1. **Los mínimos son críticos.** $g$ es $C^1$ y alcanza su mínimo en el cubo. Si un minimizador tiene $x=1$, entonces $\partial_xg=1-yz\le0$, así que $yz=1$ y vale $\varphi'(x)=yz$. Lo mismo con $x=-1$, donde $\partial_x g=-1-yz\ge0$. Por lo tanto, todo minimizador cumple $\varphi'(x)=yz$, $\varphi'(y)=xz$ y $\varphi'(z)=xy$.
+1. **Los mínimos son críticos.** $g$ es $C^1$ y alcanza su mínimo en el cubo. Si un minimizador tiene $x=1$, entonces $\partial_xg=1-yz\le0$, así que $yz=1$ y vale $\varphi'(x)=yz$. Lo mismo con $x=-1$, donde $\partial_x g=-1-yz\ge0$. Por lo tanto, todo minimizador cumple $\varphi'(x)=yz$, $\varphi'(y)=xz$ y $\varphi'(z)=xy$. En particular, como $\varphi'(\pm1)=\pm1$ ($\varphi'(-1)=-b(-1)=-Q(1)=-1$, $\varphi'(1)=a(1)^2=Q(0)^2=1$), un minimizador con alguna coordenada en $\pm1$ tiene las otras dos en $\pm1$: sólo quedan las esquinas con paridad par, $(1,1,1)$ y las permutaciones de $(-1,-1,1)$. Estas últimas son extremos de patas, con $g=0$; $(1,1,1)$ se trata en el paso 4.
 2. **Coordenadas nulas.** Dos coordenadas nulas son imposibles: si $x=y=0$, entonces $\varphi'(x)=yz=0$, pero $\varphi'(0)=x_0^2\neq0$. Si sólo $x=0$, entonces $\varphi'(y)=xz=0$ y $\varphi'(z)=0$, así que $y=z=x_0$, el único cero de $\varphi'$. Se verifica $\varphi'(0)=a(0)^2=x_0^2=yz$. El punto $(0,x_0,x_0)$ está en la pata con $u=\tfrac12<s^*$, porque $Q(\tfrac12)=x_0$ y $Q(\tfrac34)=0$.
 3. **Ninguna coordenada nula.** Con $\psi(x)=x\varphi'(x)$, el sistema equivale a $\psi(x)=\psi(y)=\psi(z)=xyz=:P$. La forma de $\psi$:
    - es estrictamente decreciente de $1$ a $-\kappa$ en $[-1,\alpha]$ (en $[-1,x_0]$ es producto de $x^2$ y $b\ge0$, ambos decrecientes; en $[x_0,\alpha]$, por intervalos);
@@ -123,15 +123,16 @@ Por qué es [D, N]: la parte lógica es una demostración, pero los signos en do
 
 **Notación.** $F_\theta(x)=\tfrac{x+1}2+\tfrac\theta4(x^2-1)$ y $Q_\theta(u)=\bigl(-1+\sqrt{1-\theta(2-\theta-4u)}\bigr)/\theta$. Las patas son $(Q(U),Q(U),Q(1-U/2))$ más sus permutaciones, con $K$ uniforme como en el Teorema 2. Además $E|X|^3=\tfrac14$ para todo θ, porque el término impar se cancela. Por la simetría $X\mapsto-X$ se tiene $m_3(\theta)=-M_3(-\theta)$.
 
-**(C) Si $\theta\ge-\tfrac13$, entonces $M_3=\tfrac14$ [D].**
+**(C) Si $\theta\ge-\tfrac13$, entonces $M_3=\tfrac14$ [D].** (Ya está en Blier-Wong y Chen, Ejemplo 1, ec. (24); ver el Corolario 4.)
 - *Cota superior.* Por Hölder con exponentes $(3,3,3)$, $E[XYZ]\le E|X_1X_2X_3|\le\prod_i(E|X_i|^3)^{1/3}=\tfrac14$.
 - *Se alcanza.* Se toman los módulos comonótonos, $|X_i|=W$, y en cada nivel $w$ los signos con paridad par. Por el Teorema 1, la paridad par es posible si y sólo si $q(w)=P(X<0\mid|X|=w)=\tfrac{1-\theta w}2\le\tfrac23$. Eso vale para todo $w\in[0,1]$ si y sólo si $\theta\ge-\tfrac13$.
-- *Uniformes.* Con $\theta=0$ es el caso simétrico. La cota $E|X|^3$ para marginales simétricas parece estar en la literatura de "coskewness under dependence uncertainty" (arXiv:2303.17266) **[a verificar]**.
+- *Uniformes.* Con $\theta=0$ es el caso simétrico. La cota $E|X|^3$ con marginales simétricas está en Bernard, Chen, Rüschendorf y Vanduffel, *Coskewness under dependence uncertainty* (arXiv:2303.17266), Teorema 3.1 y Corolario 3.1.
 
 **(B) [D] Si $-\tfrac23\le\theta\le-\tfrac13$, entonces $M_3=\tfrac32\int_0^{s}Q(u)^2Q(1-u/2)\,du+\tfrac{\beta^4}4$, con $\beta=\tfrac2{3|\theta|}-1$ y $s=F(-\beta)$ [D, N].**
 - *Plan.* Patas para $u\in[0,s]$. El resto es el bloque simétrico $[-\beta,\beta]$. En él los módulos son comonótonos y la paridad es par nivel a nivel, posible porque $q(w)\le\tfrac{1+|\theta|\beta}2\le\tfrac23$. El bloque aporta $\int_{-\beta}^\beta|x|^3f=\beta^4/4$.
 - *De dónde sale β.* Es la raíz $\ne1$ de $3\theta r^2+2r-(2+3\theta)=0$, que equivale a $2F(r)+F(-r)=2$. Es la condición para que la pata termine en $(-\beta,-\beta,\beta)$.
 - *Dual.* $\varphi'=x\,b(x)$ en $[-1,-\beta]$, $x|x|$ en $[-\beta,\beta]$ y $a(x)^2$ en $[\beta,1]$. Es continua, porque $b(-\beta)=\beta$ y $a(\beta)=-\beta$.
+- *Borde del cubo.* Como en el Teorema 2, paso 1: $\varphi'(\pm1)=\pm1$ también acá, así que un mínimo en el borde sólo puede estar en las esquinas pares, $(1,1,1)$ o permutaciones de $(-1,-1,1)$ (extremos de patas, $g=0$). Lo mismo vale en (A).
 - *Clasificación de puntos críticos, como en el Teorema 2, todo cualitativo.*
   - $\psi=x\varphi'\ge0$ es decreciente en $[-1,0]$ y creciente en $[0,1]$. Por lo tanto $P=xyz\ge0$.
   - Para cada $P>0$ hay un único $l<0$ y un único $r>0$. Los tipos posibles son $(l,l,r)$, que dan las patas o los puntos $(-w,-w,w)$ del bloque, y $(r,r,r)$, que da $(w,w,w)$ del bloque o, en el tramo $R$, $a(r)=-r$. Esto último lleva a la misma cuadrática, con raíces $1$ y $\beta$.
@@ -140,7 +141,7 @@ Por qué es [D, N]: la parte lógica es una demostración, pero los signos en do
 - *El punto $(1,1,1)$, sin cuentas.* Sobre la diagonal, $\tfrac{d}{dt}g(t,t,t)=3(\varphi'(t)-t^2)=3(a(t)^2-t^2)$ para $t\in[\beta,1]$. Como $a<0$, el signo es el de $-(a(t)+t)$. Además $a(t)+t<0\iff F(-t)>2-2F(t)\iff 3\theta t^2+2t-(2+3\theta)>0$, que vale estrictamente entre las raíces $\beta$ y $1$ porque $\theta<0$. Entonces $g(1,1,1)>g(\beta,\beta,\beta)=0$.
 - **Por lo tanto, (B) no usa nada numérico: es [D].** Las comparaciones con el LP de abajo son sólo un control.
 
-**(A) Si $-1\le\theta\le\theta_c=-0{,}66686$, vale la forma del Teorema 2 [D, N].** Son las patas hasta $s^*(\theta)$, más el bloque negativo log-mezclable con producto $-\kappa$, donde $E_\theta(s^*)=0$.
+**(A) Si $-1\le\theta<-\tfrac23$, vale la forma del Teorema 2 [D, N].** Son las patas hasta $s^*(\theta)$, más el bloque negativo log-mezclable con producto $-\kappa$, donde $E_\theta(s^*)=0$.
 - *Uniformidad en θ.* `exp07_uniforme_theta.py` certifica por intervalos, en cajas de θ:
   - el corchete de $s^*$ con $\beta<0$;
   - los signos de $\varphi''$ y $\psi_L'$ en $[x_0,\alpha]$ y de $\psi_R'$ en $[\beta,0]$.
@@ -148,14 +149,24 @@ Por qué es [D, N]: la parte lógica es una demostración, pero los signos en do
   - $(l,l,l)$ es imposible, porque $b(l)\ge\beta>\alpha\ge l$;
   - $(r,r,r)$ lleva a la cuadrática $3\theta r^2+2r-(2+3\theta)=0$, cuya otra raíz es negativa con $\theta<-\tfrac23$ y no sirve porque $a<0$;
   - $x_0=Q(1+\theta/2)$ y $a(0)=x_0$;
-  - la densidad de $\log|X|$ en el bloque es creciente para $\theta<0$.
+  - la densidad de $\log|X|$ en el bloque es creciente para $\theta<0$, y la condición de media de Wang–Wang (Cor. 2.9) vale con igualdad, $\mu=b-\tfrac{b-a}3$, justamente porque $E_\theta(s^*)=0$. (El bloque negativo de producto constante es también el caso de igualdad de la Prop. 3.2 de Bernard, Chen, Rüschendorf y Vanduffel, arXiv:2303.17266.)
   - $g(1,1,1)>0$ sale del mismo argumento de la diagonal. Se parte del punto $(c',c',c')\in S$ con $c'=-\kappa^{1/3}\in[\alpha,\beta]$, donde $g=0$:
     - en $[c',\beta]$, $\tfrac{d}{dt}g(t,t,t)=-3(\kappa+t^3)/t>0$;
     - en $[\beta,0]$, $|a|\ge|\alpha|>|t|$;
     - en $(0,1)$, $a(t)+t<0$ por la misma cuadrática.
 
     Este argumento también reemplaza la suma inferior (c) de `exp05` en el Teorema 2.
-- *Hasta dónde llega.* El bloque negativo existe sólo si $1+\theta/2<s<\tfrac23$, es decir, si $\theta<\theta_0=-\tfrac23$. Cerca de $\theta_0$ el bloque se achica a $\{0\}$ y los corchetes por intervalos se vuelven finos. `exp07` certifica hasta $\theta_c=-0{,}66686$ (222 cajas, salida en `exp07_salida.txt`). En $(\theta_c,-\tfrac23)$, un intervalo de ancho $2\cdot10^{-4}$, la forma (A) queda [N]: el chequeo de $\psi_R'$ cerca de $x=0$ deja de cerrar cuando $\beta\to0$.
+- *Hasta dónde llega.* El bloque negativo existe sólo si $1+\theta/2<s<\tfrac23$, es decir, si $\theta<\theta_0=-\tfrac23$. `exp07` certifica por intervalos $[-1,\theta_c]$ con $\theta_c=-0{,}66687$ (corrección de la revisión 2: la corrida llega a $-0{,}6668652$, no a $-0{,}66686$). El tramo $[-0{,}67,-\tfrac23)$ se cierra con el lema siguiente, así que **no queda franja [N]**.
+- **Lema de la franja [D, N].** Sea $\lambda=\alpha/\beta$ (con $\alpha<\beta<0$).
+  1. *Los signos se siguen de $\lambda>4(1+|\beta|)$*, para cualquier $\theta\in[-1,0)$:
+     - En $[x_0,\alpha]$ vale $b\in[\beta,0]$, $|x|\ge|\alpha|$ y $|b'|=f(x)/(2f(b))\ge1/(2(1+|\beta|))$, porque $f(x)\ge\tfrac12$ para $x<0$. Entonces $b+xb'\ge-|\beta|+|\alpha|/(2(1+|\beta|))>0$ y $2xb+x^2b'\le|x|\bigl(2|\beta|-|\alpha|/(2(1+|\beta|))\bigr)<0$.
+     - En $[\beta,0]$ vale $a\le\alpha<0$, $|x|\le|\beta|$ y $|a'|=2f(x)/f(a)\le2(1+|\beta|)$. Entonces $a+2xa'\le-|\alpha|+4(1+|\beta|)|\beta|<0$, y $\psi_R'=a(a+2xa')>0$.
+  2. *Raíz con $\lambda>5$.* Sea $W=|X|/|\beta|\in[1,\lambda]$ en el bloque. Su densidad es $\propto1+cw$ con $c=|\theta||\beta|$, y $E=3E[\log W]-2\log\lambda$. Frente a la uniforme, $E[\log W]-E_u[\log W]=c\,\mathrm{Cov}_u(\log W,W)/E_u(1+cW)\le c(\lambda-1)\log\lambda/4$. Entonces $E\le E_0(\lambda)+3|\alpha|(\lambda-1)\log\lambda/(4\lambda)$, con $E_0(\lambda)=3\frac{\lambda\log\lambda-\lambda+1}{\lambda-1}-2\log\lambda$, y además $E\to+\infty$ cuando $\beta\to0^-$.
+     - En el $s$ con $\lambda=5$ (existe por continuidad, porque $\lambda$ recorre $(1,\infty)$), $E\le E_0(5)+0{,}966\,|x_0(\theta)|$, ya que $|\alpha|<|x_0|$.
+     - Se tiene $E_0(5)=-0{,}1835$, y $|x_0(\theta)|\le0{,}005$ en $[-0{,}67,-\tfrac23)$.
+     - Por lo tanto $E<0$ ahí, y hay una raíz $s^*$ con $\lambda>5>4(1+|\beta|)$.
+     - Verificación por intervalos en `exp11_franja.py` (salida en `exp11_salida.txt`): la cota es $\le-0{,}1787$ en todo el tramo.
+  3. Cuando $\theta\to-\tfrac23$, el cociente $\lambda$ tiende a $\approx8{,}5774$, la raíz de $E_0$ (límite de densidad uniforme). Coincide con el $\alpha/\beta\approx8{,}577$ que reporta la revisión.
 
 **Continuidad entre regímenes.**
 - En $\theta=-\tfrac23$, (A) y (B) dan el mismo plan: las tres patas puras, con unión en $c=0$.
@@ -175,14 +186,16 @@ El chequeo numérico del dual en B (θ = −0,4, −0,5, −0,6) da gaps $\ge-4\
 **Por simetría**, $m_3(\theta)=-\tfrac14$ si $\theta\le\tfrac13$, y para $\theta\ge\tfrac23$ (respectivamente $\in[\tfrac13,\tfrac23]$) $m_3$ es menos el valor de A (respectivamente B) en $-\theta$.
 
 ## Corolario 4 (cuándo $M_3=\tfrac14$, marginales lineales distintas) [D]
+**Crédito.** Este corolario y el régimen (C) del Teorema 3 están esencialmente en Blier-Wong y Chen (arXiv:2604.22667), Teorema 1 y Ejemplo 1: su ec. (24) es la condición de dos lados. Acá se reescriben con la notación del Teorema 1 de este proyecto y se agrega la prueba por niveles. **Lo nuevo de este proyecto es el Teorema 2, el régimen (A) con $\theta\ne-1$ y el régimen (B).**
+
 **Enunciado.** Sean $X_i$ con densidades $(1+\theta_ix)/2$ en $[-1,1]$, $|\theta_i|\le1$. Entonces $M_3\le\tfrac14$ siempre, y
 $$M_3=\tfrac14\iff \theta_1+\theta_2+\theta_3\ge-1\ \text{ y }\ \theta_j+\theta_k-\theta_i\le1\ \text{ para todo } i\text{ (con }\{i,j,k\}=\{1,2,3\}).$$
 Por simetría ($X\mapsto-X$), $m_3=-\tfrac14$ si y sólo si $\theta_1+\theta_2+\theta_3\le1$ y $\theta_i-\theta_j-\theta_k\le1$ para todo $i$.
 
 *Prueba.*
 1. **Los módulos son uniformes.** $|X_i|$ tiene densidad $f_i(w)+f_i(-w)=1$ en $[0,1]$, cualquiera sea $\theta_i$. Por Hölder con exponentes $(3,3,3)$, $E[X_1X_2X_3]\le E[W_1W_2W_3]\le\prod_i(EW_i^3)^{1/3}=\tfrac14$.
-2. **Cuándo hay igualdad.** La igualdad en Hölder exige que los $W_i^3$ sean proporcionales. Como tienen la misma ley, $W_1=W_2=W_3=W$ casi seguro. Además hace falta $X_1X_2X_3\ge0$ casi seguro, es decir, paridad par de los signos.
-3. **Reducción al Teorema 1.** Dado $|X_i|=w$, el signo de $X_i$ es negativo con probabilidad $q_i(w)=f_i(-w)=(1-\theta_iw)/2$, y eso lo fija la marginal. Por lo tanto $M_3=\tfrac14$ si y sólo si, para casi todo $w$, existe una ley de signos con marginales $q(w)$ y paridad par. Por el Teorema 1 eso ocurre si y sólo si $1-g_{q(w)}(S)\le0$ para todo $|S|$ impar. La ley del Teorema 1 se puede elegir medible en $q$, así que el acoplamiento nivel a nivel está bien definido.
+2. **Cuándo hay igualdad.** El supremo se alcanza: el conjunto de acoplamientos con marginales dadas es compacto (débilmente) y $xyz$ es continua y acotada en $[-1,1]^3$. La igualdad en Hölder exige que los $W_i^3$ sean proporcionales. Como tienen la misma ley, $W_1=W_2=W_3=W$ casi seguro. Además hace falta $X_1X_2X_3\ge0$ casi seguro, es decir, paridad par de los signos.
+3. **Reducción al Teorema 1.** Dado $|X_i|=w$, el signo de $X_i$ es negativo con probabilidad $q_i(w)=f_i(-w)=(1-\theta_iw)/2$, y eso lo fija la marginal. Por lo tanto $M_3=\tfrac14$ si y sólo si, para casi todo $w$ (y, como las condiciones $1-g_{q(w)}(S)\le0$ son continuas en $w$, para todo $w\in[0,1]$), existe una ley de signos con marginales $q(w)$ y paridad par. Por el Teorema 1 eso ocurre si y sólo si $1-g_{q(w)}(S)\le0$ para todo $|S|$ impar. La ley del Teorema 1 se puede elegir medible en $q$, así que el acoplamiento nivel a nivel está bien definido.
 4. **Basta mirar $w=1$.** $g_{q(w)}(S)$ es afín en $w$. En $w=0$ vale $\tfrac32\ge1$ para todo $|S|$ impar, así que la condición vale en $[0,1]$ si y sólo si vale en $w=1$, donde $q_i=(1-\theta_i)/2$:
    - $S=\{1,2,3\}$: $\sum_i(1+\theta_i)/2\ge1$, o sea $\sum\theta_i\ge-1$;
    - $S=\{i\}$: $(1+\theta_i)/2+\sum_{j\ne i}(1-\theta_j)/2\ge1$, o sea $\theta_j+\theta_k-\theta_i\le1$. $\square$
