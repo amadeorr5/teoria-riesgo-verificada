@@ -70,3 +70,10 @@
   - Moviendo el contorno de |z| = 1 a |z| = 1/R: P(V = v) = K ζ_0^{v+1} + E_v, con |E_v| ≤ 264 L⁵ 4^{−L} K para L ≥ 19.
 - **Resultado [D].** Para L ≥ 19, max/min de P(V = v) en [0, L] es < 1,01. Para L ≤ 18 vale por el cálculo exacto (exp08). Con el Lema C, el teorema de `PRUEBA.md` vale para todo L, y ℓ(p) → ∞ cuando p → 1/2.
 - **Validación [N] (`exp10`).** La descomposición coincide con los valores exactos hasta 2·10⁻⁷ (L = 12).
+
+## Intento 5 (2026-12-03): η_L y dónde aparecen los ciclos [N, heurística]
+- **η_L numérico** (`exp11`): el primer cambio del torneo con longitudes ≤ L está en ε ≈ 1,22·10⁻², 4,49·10⁻³, 1,79·10⁻³, 7,43·10⁻⁴ (L = 4…7). Es decir, 2^L ε ≈ 0,195, 0,144, 0,115, 0,095.
+- **Quién cruza primero.** Siempre 0^{L−1}1 contra 101^{L−2}: dos clases distintas cuyas medias en 1/2 difieren en 2. Bradley–Terry, con ∂_p log μ ≈ −2 d_L, predice ε ≈ 2^{−L}/(2(L−2)), que concuerda. Ese primer cambio es una inversión de medias, no un ciclo.
+- **Heurística sobre los ciclos.** Bradley–Terry es transitivo, así que un ciclo necesita la parte no exponencial de las leyes, de tamaño relativo ∼ L 2^{−L}. Eso sugiere ciclos de longitud L a distancia ∼ 2^{−L}·poly(L) de 1/2. La fila 6 del censo (ε ≈ 0,47·2^{−6}) encaja. Conjetura: ℓ(p) ≍ log₂(1/|p − 1/2|).
+- **Cota inferior explícita para ℓ(p).** Haría falta acotar ∂²Win cerca de 1/2 y los huecos de orden 0 (∼ 0,45·2^{−L} numéricamente). No sale barato; queda abierta.
+- **Paquete.** `nota/main.tex` (DRAFT en inglés) y `apunte/apunte_ciclos_patrones.tex`.

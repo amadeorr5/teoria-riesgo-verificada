@@ -1,6 +1,6 @@
 # 23 — Ciclos no transitivos de patrones con moneda sesgada (carreras independientes)
 
-**Estado:** En exploración (03/12/2026). Resultado parcial: sin ciclos cerca de 1/2 para longitudes ≤ 20 [D] (`PRUEBA.md`); para todo L [D] con el Lema Q débil probado en `LEMA_Q.md` (en revisión): la longitud mínima de un ciclo tiende a ∞ cuando p → 1/2. La familia (C, 1ⁿ, 1^a01^b) no cubre un intervalo hacia 1 [N].
+**Estado:** Resultado probado y revisado (03/12/2026): nota DRAFT y apunte listos, pendientes de la lectura de Amadeo. Resultado parcial: sin ciclos cerca de 1/2 para longitudes ≤ 20 [D] (`PRUEBA.md`); para todo L [D] con el Lema Q débil probado en `LEMA_Q.md` (revisado): la longitud mínima de un ciclo tiende a ∞ cuando p → 1/2. La familia (C, 1ⁿ, 1^a01^b) no cubre un intervalo hacia 1 [N].
 **Inicio:** 2026-12-03 (radar R17)
 
 ## Enunciado
