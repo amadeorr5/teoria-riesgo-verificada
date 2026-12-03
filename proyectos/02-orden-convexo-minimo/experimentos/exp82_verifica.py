@@ -4,7 +4,8 @@ conjuntos incompatibles de R5 (que dependen sólo del conjunto y de los presente
 certificados de Farkas exactos sobre vivos(T, excl), que no usan hay_mejora.  Se chequea:
   (a) T y presentes con la versión original = los de la versión acelerada;
   (b) cada conjunto incompatible distinto del registro es incompatible con la versión original.
-Uso: exp82_verifica.py c "x;y" registro.txt.gz"""
+Vale igual para registros de exp83 (misma estructura: sólo cambia el orden de ramificación).
+Uso: exp82_verifica.py c "x;y" registro(.txt|.txt.gz)"""
 import sys, gzip, ast, time
 import exp65_prueba_ciclos as M, exp67_mu_mayor_3 as E
 import exp76_r5_perezoso as P
@@ -25,7 +26,8 @@ est2, T2 = raiz()
 exp80_rapido.M.hay_mejora = exp80_rapido.ORIGINAL   # se vuelve a la original para (b)
 print("(a) presentes iguales:", est.presentes == est2.presentes, "| T igual:", T == T2, "| |T| =", len(T), "[%ds]" % (time.time() - t0), flush=True)
 S = set()
-for line in gzip.open(sys.argv[3], "rt", encoding="utf-8"):
+abrir = gzip.open if sys.argv[3].endswith(".gz") else open
+for line in abrir(sys.argv[3], "rt", encoding="utf-8"):
     if "'nodo interno'" in line:
         S.add(tuple(ast.literal_eval(line.strip())[3]))
 malos = 0

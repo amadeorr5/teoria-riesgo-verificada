@@ -1,0 +1,2 @@
+(a) presentes iguales: True | T igual: True | |T| = 116 [1s]
+(b) conjuntos incompatibles distintos: 66, confirmados con la versión original: 66, fallas: 0 [84s]
