@@ -674,6 +674,8 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
     - El mínimo de σ·f(EX) que aparece es 1/√12 (la uniforme).
     - Para δ = 0,5 aparece P(0 < X < δ) ≈ 0,1344, menor que la uniforme (0,1443) y que la exponencial (0,1447). El minimizador es una exponencial truncada (pendiente ≈ −2,1 en [0, 1], ya estandarizada), así que ninguno de los dos extremos es óptimo cerca de δ*.
   - Novedad: 0 citas en OpenAlex y una sola versión en arXiv. Falta confirmar en la literatura de log-concavidad si la cota (a) ya es conocida.
+  - **Actualización (03/12/2026, proyecto 29): ya hay antecedentes.** Z. He (Zenodo, 01/12/2026, doi:10.5281/zenodo.24701515) refuta la Conjetura 1.3 para todo δ > 0 y responde (a): f_X(0) ≥ 1/√12 es de Fradelizi (1999, Thm. 8), con igualdad en la uniforme. Lo que queda abierto es (b), el valor exacto de I(δ).
+  - Pinelis (arXiv:2610.10289) reduce (b) a densidades de dos trozos exponenciales. Numéricamente el mínimo está en las exponenciales truncadas decrecientes. Detalle en `proyectos/29-pinelis-ventana-logconcava/README.md`.
 - **Por qué nos sirve.**
   - Es una conjetura sí/no publicada en 2026, refutada con un certificado de dos líneas que se formaliza fácil en Lean (densidad uniforme, integrales elementales).
   - La versión corregida es un problema de optimización con estructura calculable.

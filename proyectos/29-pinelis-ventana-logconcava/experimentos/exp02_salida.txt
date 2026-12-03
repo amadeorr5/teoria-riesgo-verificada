@@ -1,0 +1,7 @@
+P(c,delta) hasta c^3:
+c**3*(delta**4/3456 - delta**2/2880) + c**2*(sqrt(3)*delta**3/432 + sqrt(3)*delta/360) + c*delta**2/24 + sqrt(3)*delta/6
+P0 = sqrt(3)*delta/6
+P1 = delta**2/24
+P2 = sqrt(3)*delta*(5*delta**2 + 6)/2160
+c* ~ -5*sqrt(3)*delta/2 + O(delta**3)
+I_1(delta) ~ sqrt(3)*delta/6 - 5*sqrt(3)*delta**3/96 + O(delta**5)
