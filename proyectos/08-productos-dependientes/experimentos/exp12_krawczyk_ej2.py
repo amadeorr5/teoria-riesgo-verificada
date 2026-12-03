@@ -64,6 +64,28 @@ while r > rmin:
         w /= 2; assert w > 1e-9, ("no cierra en ρ =", r); continue
     cajas.append((r2, r, res)); r, l_prev = r2, l2; w = min(w * 1.5, 2e-3)
 print("(a,b) camino certificado en ρ ∈ [%.6f, 1] con %d cajas: solución única, l_i ↓ en ρ, r_i ↑, P ↑" % (r, len(cajas)), flush=True)
+# (a') pegado: en cada ρ compartido por dos cajas consecutivas, Krawczyk en la envolvente (inflada) de las dos cajas L.
+#      Unicidad ahí => las soluciones de las dos cajas coinciden en ese ρ => el camino es continuo.
+def krawczyk_punto(rho, L):
+    R = iv.mpf(rho); m = [float(mp.mpf(x.mid)) for x in L]
+    Jm = np.array([[float(1 + THf[i] * m[i]) / 2 if i == j else -rho * (1 - THf[j] * rho * m[j]) / 2 for j in range(3)] for i in range(3)])
+    Y = np.linalg.inv(Jm); mi = [iv.mpf(x) for x in m]; Gm = G(mi, R); JL = J(L, R)
+    for i in range(3):
+        v = mi[i] - sum(iv.mpf(Y[i][k]) * Gm[k] for k in range(3))
+        for j in range(3):
+            v += ((1 if i == j else 0) - sum(iv.mpf(Y[i][k]) * JL[k][j] for k in range(3))) * (L[j] - mi[j])
+        if not sub(v, L[i]): return False
+    return True
+peg = 0
+for (ra1, rb1, (L1, _, _)), (ra2, rb2, (L2, _, _)) in zip(cajas, cajas[1:]):
+    assert ra1 == rb2
+    H = []
+    for i in range(3):
+        lo_, hi_ = min(L1[i].a, L2[i].a), max(L1[i].b, L2[i].b); e = (hi_ - lo_) * iv.mpf('1e-3') + iv.mpf('1e-25')
+        H.append(iv.mpf([lo_ - e.b, hi_ + e.b]))
+    assert krawczyk_punto(ra1, H), ("pegado falla en ρ =", ra1)
+    peg += 1
+print("(a') pegado: %d/%d uniones con solución única en la envolvente de las dos cajas => camino continuo" % (peg, len(cajas) - 1), flush=True)
 # (c) corchete de ρ_T con las cajas que lo rodean
 def Ip(i, v):  # primitiva en v = -x de log(v) f_i(-v) = log v (1 - θ v)/2
     return (v * iv.log(v) - v) / 2 - TH[i] * (v * v * iv.log(v) / 2 - v * v / 4) / 2
@@ -87,13 +109,14 @@ print("    => ρ_T ∈ [%.6f, %.6f] ⊂ (-1, 0)" % (hi, lo))
 # (d) g(1,1,1) = I_1 + I_2, porque g(-1,-1,1) = 0 (normalización). I_i = ∫_{-1}^{1} φ_i'. Partes:
 #     tramo bajo con ρ ∈ [0,1] (x = l_i(ρ), P > 0, φ' < 0):  ∫_0^1 (P/l_i)(-dl_i/dρ) dρ  (negativo);
 #     tramo alto con ρ ∈ [0,1] (x = r_i(ρ) ∈ [0,1], φ' > 0): ∫_0^1 (P/r_i)(dr_i/dρ) dρ   (positivo);
+#     (la caja que cruza ρ = 0 entra con su parte ρ ∈ [0, ρ_b]; revisión 3, T.4)
 #     el resto (bajo con ρ < 0, bloque, alto con ρ < 0) tiene φ' > 0 y se descarta (cota inferior).
 cota = 0
 for i in (0, 1):
     tot = iv.mpf(0)
     for (ra, rb, (L, dl, dP)) in cajas:
-        if ra >= 0:
-            R = iv.mpf([ra, rb]); Pb = -R * L[0] * L[1] * L[2]; ri = -R * L[i]; dri = -L[i] - R * dl[i]
+        if rb > 0:  # incluye la caja que cruza ρ = 0, restringida a [0, rb] (L y dl la encierran)
+            ra = max(ra, 0.0); R = iv.mpf([ra, rb]); Pb = -R * L[0] * L[1] * L[2]; ri = -R * L[i]; dri = -L[i] - R * dl[i]
             tot += Pb / L[i] * (-dl[i]) * (rb - ra)
             # P/r_i = l_j l_k (evita dividir por r_i cerca de 0)
             j, k = [t for t in range(3) if t != i]

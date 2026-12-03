@@ -55,3 +55,9 @@
 - No hizo falta el argumento de intercambio ni el dual C¹ del pedido (b): con la estructura bien puesta no hay cola.
 - Mapa de fases (pedido (c)): sólo un comienzo [C]. En la familia (t, −t, 0) el cruce da β = (1 − t)/t, y β < 1 si y sólo si t > 1/2, que es justo el borde del Corolario 4. Conjetura de tres fases en TEOREMA.md.
 - Tropiezos: la caja [0, 10⁻³] era demasiado ancha para el signo de r' (Q₁' ≈ 200 cerca de −1), así que pasé a bisección. La cota de g(−1,1,−1) por intervalos es floja (0,194 contra 0,430 por cuadratura), pero alcanza.
+
+## Intento 9 (2026-12-02): correcciones de la revisión 3 (franja y 5.1)
+- Franja: λ(s) estrictamente decreciente, así que s₅ es único; E ≥ E₀(λ) da E → +∞ directo.
+- 5.1: caso ρ = 0 bien rotulado (el punto de pata sale de p = 0 con exactamente un cero; (l_i,0,0) no es crítico).
+- `exp12`: chequeo de pegado (Krawczyk en la envolvente de cajas vecinas, 576/576) y la caja que cruza ρ = 0 incluida en (d): g(1,1,1) ≥ 1,0413.
+- Valor: M₃ = 0,1845335 (primal = dual en 14 dígitos según la revisión); el dual 0,184542 de `exp09` era error de interpolación.

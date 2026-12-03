@@ -1,6 +1,6 @@
 # 08 — Cotas exactas de E[X₁⋯X_d] cuando falla la paridad, y marginales discretas
 
-**Estado:** En curso (02/12/2026). Teorema 1 (signos) [D, N]. Teorema 2: valor exacto de M₃ con θ = −1 [D, N], revisado. Teorema 3: tres regímenes con θ idénticas: (C) θ ≥ −1/3, M₃ = 1/4; (B) −2/3 ≤ θ ≤ −1/3, [D]; (A) θ < −2/3, [D, N] (con el lema de la franja). Corolario 4 [D]: condición exacta para M₃ = 1/4 con θ distintas. Teorema 5: los dos ejemplos del paper fuera de esa condición, [D, N]: 5.1, (−0,99; −0,98; −0,97), M₃ ≈ 0,18454; 5.2, (0,99; −0,99; 0), M₃ ≈ 0,2398548, patas más bloque de paridad con β = 1/99. Falta: el mapa de fases general [C].
+**Estado:** En curso (02/12/2026). Teorema 1 (signos) [D, N]. Teorema 2: valor exacto de M₃ con θ = −1 [D, N], revisado. Teorema 3: tres regímenes con θ idénticas: (C) θ ≥ −1/3, M₃ = 1/4; (B) −2/3 ≤ θ ≤ −1/3, [D]; (A) θ < −2/3, [D, N] (con el lema de la franja). Corolario 4 [D]: condición exacta para M₃ = 1/4 con θ distintas. Teorema 5: los dos ejemplos del paper fuera de esa condición, [D, N]: 5.1, (−0,99; −0,98; −0,97), M₃ = 0,1845335…; 5.2, (0,99; −0,99; 0), M₃ ≈ 0,2398548, patas más bloque de paridad con β = 1/99. Falta: el mapa de fases general [C].
 **Inicio:** 2026-12-02 (radar R16)
 
 ## Enunciado

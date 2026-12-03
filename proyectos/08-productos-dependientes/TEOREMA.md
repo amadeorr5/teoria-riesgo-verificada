@@ -161,8 +161,8 @@ Por qué es [D, N]: la parte lógica es una demostración, pero los signos en do
   1. *Los signos se siguen de $\lambda>4(1+|\beta|)$*, para cualquier $\theta\in[-1,0)$:
      - En $[x_0,\alpha]$ vale $b\in[\beta,0]$, $|x|\ge|\alpha|$ y $|b'|=f(x)/(2f(b))\ge1/(2(1+|\beta|))$, porque $f(x)\ge\tfrac12$ para $x<0$. Entonces $b+xb'\ge-|\beta|+|\alpha|/(2(1+|\beta|))>0$ y $2xb+x^2b'\le|x|\bigl(2|\beta|-|\alpha|/(2(1+|\beta|))\bigr)<0$.
      - En $[\beta,0]$ vale $a\le\alpha<0$, $|x|\le|\beta|$ y $|a'|=2f(x)/f(a)\le2(1+|\beta|)$. Entonces $a+2xa'\le-|\alpha|+4(1+|\beta|)|\beta|<0$, y $\psi_R'=a(a+2xa')>0$.
-  2. *Raíz con $\lambda>5$.* Sea $W=|X|/|\beta|\in[1,\lambda]$ en el bloque. Su densidad es $\propto1+cw$ con $c=|\theta||\beta|$, y $E=3E[\log W]-2\log\lambda$. Frente a la uniforme, $E[\log W]-E_u[\log W]=c\,\mathrm{Cov}_u(\log W,W)/E_u(1+cW)\le c(\lambda-1)\log\lambda/4$. Entonces $E\le E_0(\lambda)+3|\alpha|(\lambda-1)\log\lambda/(4\lambda)$, con $E_0(\lambda)=3\frac{\lambda\log\lambda-\lambda+1}{\lambda-1}-2\log\lambda$, y además $E\to+\infty$ cuando $\beta\to0^-$.
-     - En el $s$ con $\lambda=5$ (existe por continuidad, porque $\lambda$ recorre $(1,\infty)$), $E\le E_0(5)+0{,}966\,|x_0(\theta)|$, ya que $|\alpha|<|x_0|$.
+  2. *Raíz con $\lambda>5$.* Sea $W=|X|/|\beta|\in[1,\lambda]$ en el bloque. Su densidad es $\propto1+cw$ con $c=|\theta||\beta|$, y $E=3E[\log W]-2\log\lambda$. Frente a la uniforme, $E[\log W]-E_u[\log W]=c\,\mathrm{Cov}_u(\log W,W)/E_u(1+cW)\le c(\lambda-1)\log\lambda/4$. Entonces $E\le E_0(\lambda)+3|\alpha|(\lambda-1)\log\lambda/(4\lambda)$, con $E_0(\lambda)=3\frac{\lambda\log\lambda-\lambda+1}{\lambda-1}-2\log\lambda$, y además $E\ge E_0(\lambda)$, porque $\mathrm{Cov}_u(\log W,W)\ge0$ (las dos funciones crecen). Como $E_0(\lambda)\sim\log\lambda-3$, eso da directamente $E\to+\infty$ cuando $\beta\to0^-$.
+     - $\lambda(s)=|\alpha|/|\beta|$ es **estrictamente decreciente** en $s$, porque $\alpha=Q(s)$ crece y $|\beta|=|Q(1-s/2)|$ crece; recorre $(1,\infty)$. Entonces hay un único $s_5$ con $\lambda(s_5)=5$, y $\lambda>5$ en todo el tramo entre el extremo del bloque y $s_5$, que es donde queda la raíz. En $s_5$, $E\le E_0(5)+0{,}966\,|x_0(\theta)|$, ya que $|\alpha|<|x_0|$.
      - Se tiene $E_0(5)=-0{,}1835$, y $|x_0(\theta)|\le0{,}005$ en $[-0{,}67,-\tfrac23)$.
      - Por lo tanto $E<0$ ahí, y hay una raíz $s^*$ con $\lambda>5>4(1+|\beta|)$.
      - Verificación por intervalos en `exp11_franja.py` (salida en `exp11_salida.txt`): la cota es $\le-0{,}1787$ en todo el tramo.
@@ -231,26 +231,27 @@ Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$
 - **Puntos críticos de $g$**, con $\varphi_i'(\pm1)=\pm1$ (en $\rho=1$, $P=1$):
   - $(l,l,r)$ son las patas;
   - $(l,l,l)$ exige $\rho=-1$;
-  - $(l,r,r)$ exige $\rho\in\{0,-1\}$, y $\rho=0$ da el punto $(0,l_j,l_k)$, que está en una pata;
-  - $(r,r,r)$ exige $\rho=\pm1$, es decir, la esquina $(1,1,1)$;
+  - $(l,r,r)$ exige $\rho^2=-\rho$, o sea $\rho\in\{0,-1\}$; $(r,r,r)$ exige $\rho^3=\rho$, y $\rho=1$ es la esquina $(1,1,1)$;
+  - el nivel $p=0$ ($\rho=0$) va aparte, porque en una coordenada nula la ecuación $\psi_i=p$ no dice nada: hay que usar $\varphi_i'(0)=l_j(0)l_k(0)=x_jx_k$. Eso fuerza exactamente un cero y las otras dos coordenadas en $l$, que es el punto de pata $(0,l_j,l_k)$. En particular $(l,r,r)$ y $(r,r,r)$ con $\rho=0$, es decir $(l_i,0,0)$ y $(0,0,0)$, no son críticos, porque $\varphi_j'(0)=l_il_k\ne0$. (Corrección de la revisión 3, T.3; la conclusión no cambia.)
   - $P=-\kappa$ es la superficie del bloque.
 
   Basta entonces con: $P$ estrictamente monótono; $l_i$ estrictamente crecientes y $M_i$ estrictamente crecientes, que dan $\psi_i$ monótona en cada tramo; $\rho_T>-1$; y $g(1,1,1)>0$.
 - **Ejemplo del paper.** `exp09_patas_generales.py`, salida en `exp09_salida_ej2.txt`:
   - $\rho_T=-0{,}14910$, $\kappa=0{,}0049471$, masa del bloque $0{,}16145$;
   - todas las monotonías valen en la grilla;
-  - $g(1,1,1)=1{,}084$;
+  - $g(1,1,1)=1{,}084$ (revisión 3: $I_i=0{,}5420947$ en las tres coordenadas, $g(1,1,1)=1{,}084189$; `exp09` da $I_i\approx0{,}54206$ por interpolación);
   - $\min g\approx-8\cdot10^{-7}$, que es error de interpolación;
-  - valor primal $\approx0{,}184534$, dual $\approx0{,}184542$, LP extrapolado $0{,}18456$.
+  - valor primal $\approx0{,}184534$, dual $\approx0{,}184542$, LP extrapolado $0{,}18456$. El dual de `exp09` tiene un error de interpolación de $\approx9\cdot10^{-6}$: con cuadratura fina (revisión 3, Newton en dps 30) primal y dual coinciden en 14 dígitos, $0{,}18453348324721$.
   
-  **$M_3\approx0{,}18454$.** El BRA del paper da ≈ 0,18.
+  **$M_3=0{,}1845335\ldots$** (redondeado, $0{,}18453$). El BRA del paper da ≈ 0,18.
 - **Certificado por intervalos (`exp12_krawczyk_ej2.py`, salida en `exp12_salida.txt`) → [D, N].** En 577 cajas de $\rho$ que cubren $[-0{,}1511,\,1]$:
   - Krawczyk con forma centrada en $\rho$: existe una única solución $l(\rho)$ en cada caja;
+  - pegado: en cada $\rho$ compartido por dos cajas consecutivas, Krawczyk en la envolvente de las dos cajas $L$ da solución única (576/576 uniones). Por lo tanto las soluciones de cajas vecinas coinciden y el camino es continuo (laguna señalada en la revisión 3, T.5);
   - por la función implícita (Cramer por intervalos): $dl_i/d\rho<0$, $dr_i/d\rho>0$ y $dP/d\rho>0$, que son todas las monotonías que usa la clasificación;
   - $E(-0{,}148101)>0>E(-0{,}150101)$, así que $\rho_T\in[-0{,}1501,-0{,}1481]\subset(-1,0)$;
-  - $g(1,1,1)=I_1+I_2\ge1{,}041$, sumando por cajas los tramos con $\rho\in[0,1]$ y descartando los tramos donde $\varphi_i'>0$.
+  - $g(1,1,1)=I_1+I_2\ge1{,}0413$, sumando por cajas los tramos con $\rho\in[0,1]$, incluida la parte $\rho\in[0,\rho_b]$ de la caja que cruza $0$ (antes quedaba afuera; revisión 3, T.4), y descartando los tramos donde $\varphi_i'>0$. El valor preciso es $1{,}084189$.
 
-  Con esto, $M_3$ para este ejemplo es **el valor de la estructura 5.1 [D, N]**. El número $0{,}18454$ es numérico (cuadratura); la estructura y la optimalidad están certificadas.
+  Con esto, $M_3$ para este ejemplo es **el valor de la estructura 5.1 [D, N]**. El número $0{,}1845335$ es numérico (cuadratura); la estructura y la optimalidad están certificadas.
 
 ### 5.2 Régimen de paridad con módulos desiguales, ej. θ = (0,99; −0,99; 0)
 - **Estructura.** Tres patrones de signo pares, $(+,-,-)$, $(-,-,+)$ y $(+,+,+)$, con masas acumuladas $A$, $B$, $C$ desde los extremos.
