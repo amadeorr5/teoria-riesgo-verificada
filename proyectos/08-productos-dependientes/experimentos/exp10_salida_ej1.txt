@@ -1,0 +1,12 @@
+θ = [ 0.99 -0.99  0.  ]
+residuo máx: 6.265516772892977e-06
+masas A, B, C no decrecientes: [ True  True  True]  min: [2.42568033e-04 3.71598333e-06 3.71598333e-06]
+P decreciente: False
+masas finales A, B, C: [0.4975  0.25    0.25225]
+M_3 (estructura) ≈ 0.23985475364183773
+n2 llega a 0 en s ≈ 0.99750, con P ≈ 5.0e-34: desde ahí hace falta otro patrón (cola final, aporte ≤ 1.2e-36)
+|n1|/p1 en [-10.0224, 11174133848500.2500] (=1 sólo arriba)
+∫φ_i': [np.float64(-0.21505290577473155), np.float64(0.21505291218127534), np.float64(-0.21505270910058652)]
+g en (1,-1,-1), (-1,-1,1), (1,1,1), (-1,1,-1): [np.float64(-2.0308068882091135e-07), np.float64(-6.406543739956305e-09), np.float64(0.0), np.float64(0.4301056148753182)]
+min g grilla = -1.15e-06 ; min g local = 1.48e-07
+dual Σ E φ_i = 0.23985497208820952

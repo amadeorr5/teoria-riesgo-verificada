@@ -30,3 +30,12 @@
 - **Corolario 4 [D].** Los módulos son U[0,1] para todo θ, así que M₃ ≤ 1/4. Vale M₃ = 1/4 si y sólo si Σθ ≥ −1 y θj + θk − θi ≤ 1. Los dos ejemplos del paper quedan fuera.
 - El LP no distingue los casos que violan la condición por poco (déficit de orden 10⁻⁵).
 - Errores propios: (i) una versión de `exp07` quedó corriendo en segundo plano y pisó la salida, así que corté esos procesos; (ii) la cota de g(1,1,1) por suma inferior fallaba cerca de θ = −1/3 (donde g(1,1,1) → 0), y la reemplacé por el argumento analítico de la diagonal.
+
+## Intento 6 (2026-12-02): revisión 2, franja y ejemplos del paper
+- Revisión 2: KKT de borde (sólo quedan esquinas pares), igualdad en la condición de media, alcance por compacidad, continuidad en w, BCRV citado (Thm 3.1, Cor 3.1, Prop 3.2). Crédito a Blier-Wong y Chen (Teorema 1, Ej. 1, ec. (24)) por el Corolario 4 y (C). θ_c corregido a −0,66687.
+- **Lema de la franja.** Los signos del régimen A se siguen de α/β > 4(1+|β|). Con E ≤ E₀(5) + 0,966|x₀| < 0 en [−0,67, −2/3) hay raíz con α/β > 5 (`exp11`). La franja (θ_c, −2/3) queda cerrada; el límite de α/β es la raíz 8,5774 de E₀.
+- **Ejemplos del paper (Teorema 5, [N]).**
+  - (−0,99; −0,98; −0,97): patas generales con r_i = −ρ l_i más un bloque log-mezclable, M₃ ≈ 0,18454 (`exp09`).
+  - (0,99; −0,99; 0): tres patrones de paridad con módulos desiguales, M₃ ≈ 0,239855 (`exp10`). Queda una cola final sin describir (aporte < 10⁻⁸).
+  - Primal y dual coinciden con el LP en los dos casos.
+- Error propio: `exp09` en su primera versión rehacía la continuación en cada llamada y no terminaba (timeout). La reescribí con el camino calculado una sola vez.

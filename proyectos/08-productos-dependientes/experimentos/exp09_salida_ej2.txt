@@ -1,0 +1,7 @@
+θ = [-0.99 -0.98 -0.97]  ρ_T = -0.14910059717849095  l(ρ_T) = [-0.32089871 -0.32133323 -0.32176996]  r(ρ_T) = [-0.04784619 -0.04791098 -0.04797609]  κ = 0.00494707506430418  masa del bloque = 0.16144622692899369  masas de patas = [0.27698969 0.27951788 0.28204621]
+M_3 (estructura) ≈ 0.18453354739312675
+chequeos: ρ_T en (-1,0): True ; P estrictamente monótona: True ; masas estrictamente crecientes: True ; l_i estrictamente crecientes: True
+∫φ_i' (deben coincidir): [np.float64(0.542055702125464), np.float64(0.5420557053451864), np.float64(0.5420556912574497)]
+g en esquinas (-1,-1,1), (-1,1,-1), (1,-1,-1), (1,1,1): [0.0, 1.4087736754930802e-08, 1.0868014266307569e-08, 1.0841114074706502]
+min g grilla = -5.42e-07 ; min g local = -8.19e-07
+dual Σ E φ_i = 0.18454196499795048

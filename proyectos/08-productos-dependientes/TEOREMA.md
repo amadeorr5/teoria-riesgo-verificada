@@ -217,3 +217,49 @@ Por simetría ($X\mapsto-X$), $m_3=-\tfrac14$ si y sólo si $\theta_1+\theta_2+\
 | (−0,99; −0,98; −0,97) | no | 0,18456 |
 
   Los dos casos que fallan "por poco" no se distinguen de $\tfrac14$ con este LP: el déficit es chico cuando la violación es chica. Con θ idénticas, el régimen (B) lo cuantifica: con θ = −0,4 (suma −1,2) el déficit es $2{,}3\cdot10^{-5}$. No contradicen el corolario, pero tampoco lo confirman: el corolario es [D] por la prueba, no por el LP.
+
+## Teorema 5 (marginales lineales distintas fuera de la región 1/4: dos estructuras) [D condicional, N]
+Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$, donde $P(x)$ es el nivel del punto $x$ en el plan; $\psi_i=x\varphi_i'$ tiene a $P$ como valor común. Las condiciones de cada estructura (monotonía de los caminos, masas no negativas) se verifican numéricamente en cada ejemplo. Por eso los valores son [N] aunque el esquema de la prueba sea el de los Teoremas 2 y 3.
+
+### 5.1 Patas generales más bloque log-mezclable (tipo A), ej. θ = (−0,99; −0,98; −0,97)
+- **Estructura.** Un parámetro $\rho$ baja de $1$ a $\rho_T\in(-1,0)$.
+  - Cada coordenada tiene un punto bajo $l_i(\rho)<0$ y uno alto $r_i=-\rho\,l_i$. Las tres razones alto/bajo son iguales porque el producto $P$ tiene que ser común a las tres patas.
+  - Las $l_i$ resuelven $F_i(l_i)+F_j(-\rho l_j)+F_k(-\rho l_k)=2$.
+  - La pata de tipo $i$ es $(r_i$ en la coordenada $i$, $l$ en las otras$)$, con masa acumulada $M_i=1-F_i(r_i)$, y $P=-\rho\,l_1l_2l_3$.
+  - Al final hay un bloque $X_i\in[l_i(\rho_T),r_i(\rho_T)]$, todo negativo, con $\sum\log|X_i|=\log\kappa$ y $\kappa=-P(\rho_T)$. Su masa es la misma en las tres coordenadas, $1-\sum M_i$, automáticamente.
+- **Mezclabilidad del bloque.** Los rangos de $\log|X_i|$ tienen todos largo $-\log|\rho_T|$. La condición de media $\sum_iE[\log|X_i|]=\log\kappa$ es el borde de la condición de mezclabilidad conjunta para densidades monótonas de Wang y Wang (2016, *Math. Oper. Res.*, "Joint mixability"), **[a verificar el enunciado exacto]**. Con eso se fija $\rho_T$.
+- **Puntos críticos de $g$**, con $\varphi_i'(\pm1)=\pm1$ (en $\rho=1$, $P=1$):
+  - $(l,l,r)$ son las patas;
+  - $(l,l,l)$ exige $\rho=-1$;
+  - $(l,r,r)$ exige $\rho\in\{0,-1\}$, y $\rho=0$ da el punto $(0,l_j,l_k)$, que está en una pata;
+  - $(r,r,r)$ exige $\rho=\pm1$, es decir, la esquina $(1,1,1)$;
+  - $P=-\kappa$ es la superficie del bloque.
+
+  Basta entonces con: $P$ estrictamente monótono; $l_i$ estrictamente crecientes y $M_i$ estrictamente crecientes, que dan $\psi_i$ monótona en cada tramo; $\rho_T>-1$; y $g(1,1,1)>0$.
+- **Ejemplo del paper.** `exp09_patas_generales.py`, salida en `exp09_salida_ej2.txt`:
+  - $\rho_T=-0{,}14910$, $\kappa=0{,}0049471$, masa del bloque $0{,}16145$;
+  - todas las monotonías valen en la grilla;
+  - $g(1,1,1)=1{,}084$;
+  - $\min g\approx-8\cdot10^{-7}$, que es error de interpolación;
+  - valor primal $\approx0{,}184534$, dual $\approx0{,}184542$, LP extrapolado $0{,}18456$.
+  
+  **$M_3\approx0{,}18454$ [N].** El BRA del paper da ≈ 0,18.
+
+### 5.2 Régimen de paridad con módulos desiguales, ej. θ = (0,99; −0,99; 0)
+- **Estructura.** Tres patrones de signo pares, $(+,-,-)$, $(-,-,+)$ y $(+,+,+)$, con masas acumuladas $A$, $B$, $C$ desde los extremos.
+  - Los módulos se leen de las colas: $n_1=Q_1(B)$, $p_1=Q_1(1-A-C)$, $n_2=Q_2(A+B)$, $p_2=Q_2(1-C)$, $n_3=Q_3(A)$, $p_3=Q_3(1-B-C)$.
+  - El producto es común: $p_1|n_2||n_3|=|n_1||n_2|p_3=p_1p_2p_3=P$. Son dos ecuaciones para dos incógnitas en cada $s=A+B+C$.
+  - Por la simetría $(x_1,x_2,x_3)\mapsto(-x_2,-x_1,x_3)$ se tiene $B=C$.
+- **Puntos críticos de $g$.** Ahora $\psi_i\ge0$, así que sólo hay críticos con paridad par.
+  - El cuarto patrón $(-,+,-)$ tiene producto $(|n_1|/p_1)^2P$, que es igual a $P$ sólo si $|n_1|=p_1$. Numéricamente $|n_1|/p_1\in[0{,}573;\,0{,}9995]$ para $s<0{,}99$, con $=1$ sólo en la esquina $(-1,1,-1)$, donde $g=0{,}43>0$.
+- **Valor.** `exp10_paridad_desigual.py`, salida en `exp10_salida_ej1.txt`:
+  - primal $0{,}2398548$, dual $0{,}2398550$, LP extrapolado $0{,}23984$;
+  - $\min g\ge-1{,}2\cdot10^{-6}$ en la grilla, que es error de interpolación, y $>0$ en búsqueda local.
+
+  **$M_3\approx0{,}239855$ [N].** El BRA del paper da ≈ 0,24.
+- **Pendiente.** Cerca de $0$ ($|x|\lesssim0{,}005$, $s>0{,}9975$), $n_2$ llega a $0$ antes que $n_1$ y $n_3$, y el sistema deja de tener solución. Hace falta otro patrón, probablemente $(-,+,-)$ y $(+,+,+)$, en una cola final. Su aporte al valor es despreciable ($P<10^{-8}$), pero la descripción exacta del óptimo queda **[C]**.
+
+**Qué falta para pasar a [D]:**
+- verificar por intervalos las monotonías de los caminos (son soluciones de sistemas implícitos; habría que usar Newton por intervalos);
+- describir la cola final de 5.2;
+- cotejar Wang–Wang (2016) para 5.1.
