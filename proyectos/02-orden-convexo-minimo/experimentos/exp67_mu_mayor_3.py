@@ -7,7 +7,12 @@ Con (G) y (B), para mu en [c, c+1) el soporte de pi*_c está en {c, c+1}: es la 
 Raíces: catálogo de pares (x, y) módulo permutación, que cumplen Σ-CM y no admiten mejora de par (se calcula acá).
 Rango de sumas de todo punto: [S(y) - 3, S(x) + 3] (Σ-CM frente a x y frente a y), además S <= c+1 en (B).
 Opción "extremos": se elige x de suma MÍNIMA e y de suma MÁXIMA en el soporte (sigue siendo un par del catálogo,
-porque min <= c y max >= c+2), y entonces todo el soporte tiene S en [S(x), S(y)]."""
+porque min <= c y max >= c+2), y entonces todo el soporte tiene S en [S(x), S(y)].
+Semántica (revisión de K3, revision_K3.md): todas las hipótesis de la búsqueda (presentes, exclusiones de rama,
+'extremos': x de suma mínima e y de suma máxima del soporte) se refieren a un acoplamiento pi-barra en el
+interior relativo de la cara lexicográficamente óptima; su soporte contiene al de todo óptimo, así que R3/R4
+pueden usar exclusiones de rama y las conclusiones pasan a todo pi* por inclusión de soportes.
+"""
 import itertools, sys
 import exp65_prueba_ciclos as M
 

@@ -13,7 +13,7 @@
 $$\big(S_I(y)-S_I(x)\big)\big(S_{I^c}(y)-S_{I^c}(x)\big)\le 0 .$$
 
 ## Lema 1 (intercambio)
-Sean $x\neq y$ en el soporte de $\pi$ e $I\subseteq[n]$. Se definen $x'=(y_I,x_{I^c})$ e $y'=(x_I,y_{I^c})$, y $\varepsilon=\min(\pi(x),\pi(y))>0$. Entonces
+Sean $x\neq y$ en el soporte de $\pi$ e $I\subseteq[n]$. Se definen $x'=(y_I,x_{I^c})$ e $y'=(x_I,y_{I^c})$, y $0<\varepsilon\le\min(\pi(x),\pi(y))$. Entonces
 $$\pi'=\pi-\varepsilon(\delta_x+\delta_y)+\varepsilon(\delta_{x'}+\delta_{y'})$$
 es un acoplamiento con las mismas marginales. Además $S(x')+S(y')=S(x)+S(y)$, y para toda $\phi$ convexa
 $$E_{\pi'}\phi(S)-E_\pi\phi(S)=\varepsilon\,[\phi(S(x'))+\phi(S(y'))-\phi(S(x))-\phi(S(y))].$$
@@ -71,17 +71,17 @@ Sean pmf no crecientes en $\{0,..,3\}$ y $\pi^*$ un minimizante lexicográfico (
 
 *Prueba.* Supongamos que existe $y$ con $S(y)\ge4$.
 - $S(x)=0$ es imposible (Lema 5), así que $S(x)=1$, $x=e_m$, y por el Lema 5 todo punto con $S\ge4$ es de la forma $e_m+3e_i$.
-- **Intercambio neutro.** Si $\pi$ es lexicográficamente óptimo y un intercambio de bloque **permuta** las dos sumas, el $\pi'$ resultante también es óptimo: tiene las mismas $E f_2$ y $E S^2$. Conserva los demás puntos del soporte, y por el Lema 2 es Σ-CM.
+- **Intercambio neutro.** Si $\pi$ es lexicográficamente óptimo y un intercambio de bloque **permuta** las dos sumas, el $\pi'$ resultante también es óptimo: tiene las mismas $E f_2$ y $E S^2$. Se toma $0<\varepsilon<\min(\pi(x),\pi(y))$ (desigualdad estricta), de modo que $\pi'$ conserva **todos** los puntos del soporte de $\pi$, incluidos $x$ e $y$, y agrega $x'$, $y'$; por el Lema 2 es Σ-CM.
 
 (a) **$\{X_m=0\}\subseteq\{3e_j:\ j\ne m\}$.** Sea $w$ en el soporte con $w_m=0$ y $s=S(w)$. Se intercambia la coordenada $m$ entre $y=3e_i+e_m$ y $w$: las sumas $\{4,s\}$ pasan a $\{3,s+1\}$.
-- Si $s=1$, $E f_2$ baja ($2\to1$).
+- Si $s\in\{0,1\}$, $E f_2$ baja ($2\to1$). (El caso $s=0$ da la misma mejora; por eso el Lema 6 no necesita $T>1$.)
 - Si $s=2$, $E f_2$ queda igual y $\sum S^2$ baja ($20\to18$).
 - Si $s=3$, el intercambio es neutro. Aparece entonces el punto $w+e_m$, con suma 4, junto a $x=e_m$; por el Lema 5, $w+e_m=e_m+3e_j$, o sea $w=3e_j$.
 - Si $s\ge4$, el Lema 5 frente a $x$ exige $w_m=1$, absurdo.
 
 (b) Sea $j\ne m$ con $\pi(3e_j)>0$. Entonces:
 - **$\{X_j=1\}=\{e_j+e_m\}$.** Si $z_j=1$ y $S(z)\ge3$, el intercambio de la coordenada $j$ entre $x$ y $z$ tiene $d=1$ y está prohibido (Lema 4). Así que $S(z)\le2$. Además $z\ne3e_k$, de modo que $z_m\ge1$ por (a), y entonces $z=e_j+e_m$.
-- **$\{X_j=2\}=\{2e_j+e_m\}$.** Si $z_j=2$, por (a) $z_m\ge1$, así que $S(z)\ge3$. La Σ-CM frente a $x$ con $I=\{j\}$ exige $2\ge S(z)-1$, luego $S(z)=3$ y $z=2e_j+e_m$.
+- **$\{X_j=2\}=\{2e_j+e_m\}$.** Si $z_j=2$, por (a) $z_m\ge1$, así que $S(z)\ge3$. La Σ-CM frente a $x$ con $I=\{j\}$ exige $(2-0)\,\big((S(z)-2)-1\big)=2\,(S(z)-3)\le0$, luego $S(z)=3$ y $z=2e_j+e_m$.
 
 (c) **Conteo.** Sea $a=\sum_{j\ne m}\pi(3e_j)\ge P(X_m=0)$ por (a). Los puntos $x$, $y$, $e_j+e_m$ y $2e_j+e_m$ son distintos y todos tienen $X_m=1$. Por monotonía de cada $X_j$, $P(X_j=1)\ge P(X_j=3)\ge\pi(3e_j)$ y $P(X_j=2)\ge\pi(3e_j)$. Entonces
 $$P(X_m=1)\ \ge\ \pi(x)+\pi(y)+\sum_j\big(P(X_j=1)+P(X_j=2)\big)\ \ge\ \pi(x)+\pi(y)+2a\ >\ a\ \ge\ P(X_m=0),$$
@@ -158,11 +158,14 @@ Para $n\le4$ la propiedad GAP(3,2), y con ella K3, está verificada por MILP sob
 - Un **tipo** es un par (valores en las especiales, multiconjunto de valores no nulos en genéricas distintas). Como $S\le5$, hay finitos tipos.
 - Llamamos **presentes** a los puntos concretos que se suponen en el soporte.
 
-*Reglas.* Todas valen para cualquier acoplamiento lexicográficamente óptimo cuyo soporte contenga a los presentes.
+*Elección de $\bar\pi$ (corrección de la revisión, `revision_K3.md`).* El conjunto de acoplamientos lexicográficamente óptimos es una cara $F$ del politopo de acoplamientos (se minimiza un objetivo lineal, $E f_2$, y luego otro, $E S^2$, sobre la cara anterior). Se fija $\bar\pi$ en el **interior relativo** de $F$. Su soporte es la unión de los soportes de todos los óptimos: $\mathrm{supp}(\pi')\subseteq\mathrm{supp}(\bar\pi)$ para todo $\pi'\in F$. Todas las hipótesis de la búsqueda («$x$ es presente», «ningún punto es de tipo $t$») se refieren a **$\bar\pi$**. Como $\mathrm{supp}(\pi^*)\subseteq\mathrm{supp}(\bar\pi)$ para cualquier $\pi^*$ óptimo, si $\pi^*$ tiene a $x$ e $y$ en su soporte, también los tiene $\bar\pi$; y la conclusión del Lema 8 para $\bar\pi$ (no hay a la vez $S=2$ y $S\ge4$) pasa a todo $\pi^*$ por inclusión de soportes.
+
+*Reglas.* Todas se aplican a $\bar\pi$.
+- Por qué esto basta para R3 y R4: un intercambio neutro con $0<\varepsilon<\min$ lleva de $\bar\pi$ a otro óptimo $\pi'\in F$; los puntos nuevos de $\pi'$ están entonces en $\mathrm{supp}(\bar\pi)$, de modo que deben respetar **todas** las exclusiones, también las de rama, que son hipótesis sobre $\bar\pi$. Sin esta elección, las exclusiones de rama no se trasladan a $\pi'$ y 10 de las 29 hojas quedarían sin justificar (variante D′ de la revisión).
 - **R1.** Un tipo que, con algún presente, admite un intercambio de bloque que mejora $(E f_2, E S^2)$ queda excluido (Lema 1).
 - **R2.** Lo mismo con reordenamientos de un tipo y dos presentes (ciclos de 3 puntos).
-- **R3.** Si un intercambio entre $t$ y un presente es neutro, el $\pi'$ resultante es óptimo y contiene a los presentes, a $t$ y a los dos puntos nuevos. Si alguno de los puntos nuevos está excluido, $t$ también.
-- **R4.** Los presentes se cierran por intercambios neutros entre ellos. Una mejora entre presentes (pares, ciclos de 3 o de 4) cierra la rama.
+- **R3.** Si un intercambio entre $t$ y un presente es neutro (con $0<\varepsilon<\min$), el $\pi'$ resultante es óptimo, así que sus dos puntos nuevos están en $\mathrm{supp}(\bar\pi)$. Si alguno de ellos está excluido (por R1–R3 o por una hipótesis de rama), $t$ también.
+- **R4.** Los presentes se cierran por intercambios neutros entre ellos (con $0<\varepsilon<\min$; los puntos nuevos están en $\mathrm{supp}(\bar\pi)$). Una mejora entre presentes (pares, ciclos de 3 o de 4) cierra la rama.
 
 *Hoja: certificado de Farkas.* Se buscan multiplicadores $\lambda\ge0$ para dos familias de desigualdades:
 - en cada coordenada especial $c$: $p_c(v)\ge p_c(v+1)$, con $v=0,1,2$;
@@ -172,9 +175,9 @@ La suma ponderada de esas desigualdades es $\sum_t\pi_t\,\mathrm{col}(t)\ge0$, d
 
 *Ramificación.* Si no hay certificado, se elige un tipo $t$ y se separa en dos ramas, que cubren todos los casos:
 - (a) ningún punto del soporte es de tipo $t$;
-- (b) un punto de tipo $t$ está presente, y sus coordenadas genéricas pasan a ser especiales nuevas, lo que se puede hacer sin perder generalidad por simetría.
+- (b) un punto de tipo $t$ está presente, y sus coordenadas genéricas pasan a ser especiales nuevas: basta con nombrarlas, porque cada coordenada tiene una pmf arbitraria no creciente y las reglas no distinguen coordenadas.
 
-**Verificación** (`experimentos/exp65_prueba_ciclos.py`; registro de hojas en `exp65_registro.txt`). Las 8 clases cierran, con 50 nodos y 29 hojas en total, todas por certificado exacto.
+**Verificación** (`experimentos/exp65_prueba_ciclos.py`; registro de hojas en `exp65_registro.txt`). Las 8 clases cierran, con 50 nodos y 29 hojas en total, todas por certificado exacto. El registro se regeneró el 2026-12-02 con la versión actual del motor (mismos 50 nodos y 29 hojas; cada $\lambda$ trae ahora $3K+4$ entradas: las dos últimas son los multiplicadores de media, nulos en K3). Las hojas usan exclusiones de rama dentro de R3, lo que es válido por la elección de $\bar\pi$.
 
 | Clase | Nodos | Hojas |
 |---|---|---|
@@ -191,9 +194,9 @@ La suma ponderada de esas desigualdades es $\sum_t\pi_t\,\mathrm{col}(t)\ge0$, d
 ## Teorema K3 (DEMOSTRADO; prueba asistida por computadora en el Lema 8)
 Sean pmf no crecientes en $\{0,1,2,3\}$ con $T>1$ y $\mu<3$. Entonces existe el mínimo en orden convexo de $S=\sum X_i$ entre todos los acoplamientos, y está soportado en $\{1,2,3\}$.
 
-*Prueba.* Sea $\pi^*$ lexicográfico. Por el Lema 3, $S\ge1$.
-- Si hay un punto con $S=1$, el Lema 6 da $S\le3$.
-- Si no, $S\ge2$ c.s. Como $\mu<3$, hay un punto con $S=2$, y el Lema 8 da $S\le3$.
+*Prueba.* Sea $\bar\pi$ en el interior relativo de la cara de acoplamientos lexicográficamente óptimos (ver Lema 8). Probamos que $\mathrm{supp}(\bar\pi)\subseteq\{S\in\{1,2,3\}\}$; como todo $\pi^*$ óptimo cumple $\mathrm{supp}(\pi^*)\subseteq\mathrm{supp}(\bar\pi)$, lo mismo vale para todo $\pi^*$. Por el Lema 3 aplicado a $\bar\pi$, $S\ge1$.
+- Si $\bar\pi$ tiene un punto con $S=1$, el Lema 6 aplicado a $\bar\pi$ da $S\le3$.
+- Si no, $S\ge2$ $\bar\pi$-c.s. Como $\mu<3$, hay un punto con $S=2$, y el Lema 8 (enunciado y probado para $\bar\pi$) da $S\le3$.
 
 En los dos casos el soporte está en $\{1,2,3\}$, y por la sección "Uso", $\pi^*$ alcanza todos los $m_k$ a la vez. $\square$
 
@@ -206,7 +209,7 @@ Sea $c=\lfloor\mu\rfloor\ge3$ y $\pi^*_c$ el lexicográfico $(E f_c,\ E S^2)$. N
 
 Con (G) y (B), el soporte está en $\{c,c+1\}$, y una ley entera de dos puntos consecutivos es la mínima convexa entre las de esa media.
 
-Se usa el mismo motor que en el Lema 8, con las raíces tomadas del catálogo de pares para el nivel $c$. Con la opción "extremos" se toma $x$ de suma mínima e $y$ de suma máxima.
+Se usa el mismo motor que en el Lema 8, con las raíces tomadas del catálogo de pares para el nivel $c$. Todas las hipótesis (presentes, exclusiones de rama, extremos) se refieren, como en el Lema 8, a $\bar\pi_c$ en el interior relativo de la cara lexicográficamente óptima para $(E f_c, E S^2)$. Con la opción "extremos" se toma $x$ de suma mínima e $y$ de suma máxima.
 
 **Estado para $c=3$** (es decir, $\mu\in[3,4)$):
 - (B): las 7 clases cierran.
