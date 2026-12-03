@@ -82,3 +82,14 @@ El paper pregunta además si ≤_sm, ≤_sm^† y ≤_sm^◇ (equivalente a la c
 - **Lo nuestro:** cerrar la pregunta explícita de Côté–Wang (d = 2, ≤_sm y ≤_sm^†), con costos no acotados inferiormente y esperanzas sólo bien definidas; y el corolario X^ct ≤_sm X en toda dimensión.
 - **Pendiente para Amadeo (antes de cualquier afirmación pública):** revisar Cambanis–Simons–Stout (1976, Z. Wahrsch. verw. Gebiete 36), que trata desigualdades de este tipo para funciones supermodulares y podría contener el resultado. Está detrás de un muro de pago.
 - Citas del paper en OpenAlex (02/12/2026): 9; ninguna trata la cota supermodular en d = 2.
+
+## 7. Cambanis–Simons–Stout (1976), por fuentes abiertas (2026-12-03)
+
+- No se leyó el original (acceso pago). Su teorema principal aparece reformulado en Kołodziejek, *On perpetuities with light tails*, Adv. Appl. Probab. 50(4) (2018), Teo. 2.2 de la versión arXiv:1711.08912:
+  - f continua y supermodular en ℝ²;
+  - (X, Y) y (X′, Y′) con las mismas marginales y P(X ≤ x, Y ≤ y) ≤ P(X′ ≤ x, Y′ ≤ y);
+  - **si E f(X, y₀) y E f(x₀, Y) son finitas para algún x₀, y₀**, entonces E f(X, Y) ≤ E f(X′, Y′), siempre que las esperanzas existan, aunque sean infinitas.
+- Consecuencia: con esa condición de integrabilidad de las secciones, la cota comonótona y la contramonótona en d = 2 ya están en CSS (para f continua).
+- Nuestro teorema elimina la condición sobre las secciones (y pide φ Borel en vez de continua), sólo en la comparación con los extremos. Ejemplo [D]: la ley p_n = 1/(n(n+1)), el acoplamiento de renovación y φ = x − y + 1{x ≥ 2, y ≥ 2} dan E φ = 1/3 ≤ 1/2, ambas finitas, con E φ(X, y₀) = ∞ para todo y₀.
+- El reporte técnico de Cambanis–Simons (Mimeo Series 1263, NCSU) describe el teorema 1 de CSS como válido para "quasi-monotone functions ... for which the expectations ... are defined and which satisfy certain minor regularity conditions". No da las condiciones exactas.
+- **Sigue pendiente para Amadeo:** leer el original. Puede haber variantes del teorema con otras condiciones.

@@ -1,0 +1,152 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sm}{\le_{\mathrm{sm}}}
+\newcommand{\co}{\mathrm{co}}
+\newcommand{\ct}{\mathrm{ct}}
+
+\title[The comonotone bound in supermodular order without moments]{DRAFT --- The comonotone and counter-monotone bounds in bivariate supermodular order without moment or integrability conditions}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For random variables $X,Y$ without any moment assumptions and a Borel supermodular function $\varphi:\R^2\to\R$, we show that $\E\varphi(X^{\ct},Y^{\ct})\le\E\varphi(X,Y)\le\E\varphi(X^{\co},Y^{\co})$ whenever the expectations involved are well defined, possibly infinite. This answers a question of C\^ot\'e and Wang, who proved the corresponding statement for bounded right-continuous $\varphi$, showed that it fails in dimension $d\ge3$, and asked whether it holds in dimension two. As a consequence, a counter-monotonic random vector is a lower bound in supermodular order in every dimension, without the restriction to at least three non-degenerate components. The comparison under a marginal integrability condition goes back to Cambanis, Simons and Stout (1976); the point here is to remove that condition. The method is not new: Borel potentials from a cyclical-monotonicity argument, followed by the truncation argument of Schachermayer--Teichmann and Beiglb\"ock et al., which here takes the form of Simons' theorem on sums with fixed marginals. The construction of the potentials is verified in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} This is a working draft. The proof passed one internal review round (the potentials were rebuilt by hand and checked in exact arithmetic, and the Lean file was rebuilt); this is not a substitute for external refereeing. \textbf{The original paper of Cambanis, Simons and Stout \cite{CSS1976} has not been read}: its main theorem is quoted from the restatement in \cite[Theorem~2.2 of the arXiv version]{Kolodziejek2018}, and the original may contain variants that are not visible there. This must be checked against the original before any submission (Section~\ref{sec:lit}). Statement numbers of \cite{CoteWang2026} refer to the arXiv source dated 27 February 2026. Bibliographic data were exported from DOI metadata and from arXiv on 3 December 2026.}}
+\end{center}
+
+\section{Introduction}\label{sec:intro}
+
+A function $\varphi:\R^d\to\R$ is supermodular if $\varphi(x)+\varphi(y)\le\varphi(x\wedge y)+\varphi(x\vee y)$. For a random vector $\mathbf X$, write $\mathbf X^{\co}$ for a comonotonic and $\mathbf X^{\ct}$ for a counter-monotonic random vector with the same marginals (the latter need not exist when $d\ge3$). C\^ot\'e and Wang \cite{CoteWang2026} study convex and supermodular orders on $L^0$, without finite means, and distinguish three versions of the supermodular order \cite[Definition~3]{CoteWang2026}: $\mathbf X\sm\mathbf Y$ if $\E\varphi(\mathbf X)\le\E\varphi(\mathbf Y)$ for every supermodular $\varphi$ for which both expectations are well defined; $\le_{\mathrm{sm}}^\dagger$ if both are required to be finite; and $\le_{\mathrm{sm}}^\diamond$ for bounded right-continuous $\varphi$. They show that $\mathbf X\sm\mathbf X^{\co}$ fails for $d\ge3$, even for bounded $\mathbf X$ \cite[Example~1]{CoteWang2026}, prove $(X^{\ct},Y^{\ct})\le_{\mathrm{sm}}^\diamond(X,Y)\le_{\mathrm{sm}}^\diamond(X^{\co},Y^{\co})$ \cite[Proposition~5]{CoteWang2026}, and write that ``many questions remain open, including whether [$\E\varphi(\mathbf X)\le\E\varphi(\mathbf X^{\co})$ for supermodular $\varphi$ with finite expectations] holds when $d=2$'' and that ``it is unclear to us whether [Proposition~5] also holds for $\le_{\mathrm{sm}}$ or $\le_{\mathrm{sm}}^\dagger$''.
+
+\begin{theorem}\label{thm:main}
+Let $X,Y$ be real random variables and $\varphi:\R^2\to\R$ supermodular and Borel. If $\E\varphi(X,Y)$ and $\E\varphi(X^{\co},Y^{\co})$ are well defined, then $\E\varphi(X,Y)\le\E\varphi(X^{\co},Y^{\co})$. If $\E\varphi(X^{\ct},Y^{\ct})$ and $\E\varphi(X,Y)$ are well defined, then $\E\varphi(X^{\ct},Y^{\ct})\le\E\varphi(X,Y)$. Hence $(X^{\ct},Y^{\ct})\sm(X,Y)\sm(X^{\co},Y^{\co})$ on $(L^0)^2$, and the same holds for $\le_{\mathrm{sm}}^\dagger$.
+\end{theorem}
+
+Here ``well defined'' means that the positive and negative parts are not both of infinite expectation. The function $\varphi$ is required to be Borel; \cite[Definition~3]{CoteWang2026} speaks of all supermodular functions, but measurability is needed for $\varphi(X,Y)$ to be a random variable for every coupling (Remark~\ref{rem:borel}).
+
+\begin{corollary}\label{cor:ct}
+For every $d\ge1$ and $\mathbf X\in(L^0)^d$ that admits a counter-monotonic version, $\mathbf X^{\ct}\sm\mathbf X$ (for Borel supermodular functions).
+\end{corollary}
+
+This removes the assumption of at least three non-degenerate components in \cite[Theorem~7]{CoteWang2026}, which the authors left open after that theorem.
+
+\subsection{Relation to the literature}\label{sec:lit}
+\begin{itemize}[leftmargin=*]
+\item \emph{Cambanis, Simons and Stout \cite{CSS1976}.} As restated in \cite[Theorem~2.2 of the arXiv version]{Kolodziejek2018}, their theorem reads: let $f$ be continuous and supermodular on $\R^2$, let $(X,Y)$ and $(X',Y')$ have the same marginals with $\Prob(X\le x,Y\le y)\le\Prob(X'\le x,Y'\le y)$ for all $x,y$; if $\E f(X,y_0)$ and $\E f(x_0,Y)$ are finite for some $x_0,y_0$, then $\E f(X,Y)\le\E f(X',Y')$, provided both expectations exist, possibly infinite. Under that marginal integrability condition, the comonotone and counter-monotone bounds of Theorem~\ref{thm:main} therefore follow from \cite{CSS1976} (for continuous $f$). Theorem~\ref{thm:main} has no condition on the sections $f(\cdot,y_0)$, $f(x_0,\cdot)$, and Example~\ref{ex:renewal} is a case with both expectations finite in which that condition fails. What Theorem~\ref{thm:main} adds is the removal of the marginal integrability condition, in the extremal comparison only; for two arbitrary concordance-ordered pairs we have nothing beyond \cite{CSS1976}. We have not been able to read \cite{CSS1976} itself, and it may contain variants of its main theorem with other conditions.
+\item \emph{Tchen \cite{Tchen1980}.} C\^ot\'e and Wang note that many textbook statements of the comonotone bound rely on \cite[Theorem~5]{Tchen1980}, whose integrability requirements are stricter than those of $\le_{\mathrm{sm}}^\dagger$ \cite[Section~1]{CoteWang2026}.
+\item \emph{Optimal transport.} Step~1 of the proof is Rockafellar's construction of potentials \cite{Rockafellar1966} for the diagonal, whose cyclical monotonicity for a supermodular cost is the classical rearrangement argument. Step~2 is, in substance, the truncation argument by which Schachermayer and Teichmann \cite[Proposition~2.1]{SchachermayerTeichmann2009} and Beiglb\"ock, Goldstern, Maresch and Schachermayer \cite[Proposition~1.5]{BGMS2009} show that a plan supported on a set admitting Borel potentials is optimal even when the potentials are not integrable. There the cost is non-negative; here $-\varphi$ is not bounded below and the expectations are only well defined, and the step is carried out with Simons' theorem \cite{Simons1977} in the form proved by C\^ot\'e and Wang \cite[Corollary~1]{CoteWang2026}. As \cite{CoteWang2026} notes, \cite[Theorem~5.10]{Villani} covers lower semicontinuous costs bounded by a separable integrable function, which is the condition removed here.
+\end{itemize}
+Thus the contribution is the answer to the question of \cite{CoteWang2026} and Corollary~\ref{cor:ct}; the ingredients are known.
+
+\section{The proof}\label{sec:proof}
+
+\begin{lemma}[Simons; {\cite[Corollary~1]{CoteWang2026}}]\label{lem:simons}
+Let $A,B,A',B'\in L^0$ with $A\overset{d}{=}A'$ and $B\overset{d}{=}B'$. If $\E[A+B]$ and $\E[A'+B']$ are both well defined, then they are equal.
+\end{lemma}
+
+\begin{lemma}[Potentials]\label{lem:pot}
+Let $\psi:\R^2\to\R$ be supermodular and Borel. There are Borel functions $a,b:\R\to\R$ with $\psi(u,v)\le a(u)+b(v)$ for all $u,v$ and $\psi(u,u)=a(u)+b(u)$ for all $u$.
+\end{lemma}
+
+\begin{proof}
+Let $K(u,v)=\psi(u,v)-\psi(v,v)$ and, for a finite list $y_0,\dots,y_k$, $\Sigma(y_0,\dots,y_k)=\sum_{i<k}K(y_{i+1},y_i)$.
+
+\emph{Cycles are non-positive.} For a cycle $y_0,\dots,y_k=y_0$, let $m$ be a largest point, with predecessor $p$ and successor $q$. Supermodularity at $(m,p)$ and $(q,m)$, whose meet is $(q,p)$ and join $(m,m)$, gives $\psi(m,p)+\psi(q,m)\le\psi(q,p)+\psi(m,m)$, that is $K(m,p)+K(q,m)\le K(q,p)$. Removing $m$ does not decrease the sum, and by induction on the length every cycle has $\Sigma\le0$.
+
+\emph{Potentials.} Let $a(u)=\sup\Sigma(0,y_1,\dots,y_{k-1},u)$ over all finite chains from $0$ to $u$. Closing a chain with the edge from $u$ to $0$ gives a cycle, so $a(u)\le-K(0,u)<\infty$, and $a(u)\ge K(u,0)>-\infty$. Appending $u$ to a chain ending at $v$ gives $a(u)\ge a(v)+K(u,v)$. With $b(v)=\psi(v,v)-a(v)$, this is $\psi(u,v)\le a(u)+b(v)$, with equality for $u=v$.
+
+\emph{Measurability.} For $0\le u\le u'$, $a(u')\ge a(u)+K(u',u)$ and supermodularity on $[u,u']\times[0,u]$ give $a(u')-\psi(u',0)\ge a(u)-\psi(u,0)$; symmetrically, $a-\psi(\cdot,0)$ is non-increasing on $(-\infty,0]$. A function that is monotone on each half-line is Borel, so $a$ and $b$ are Borel.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Step 0 (reduction to one chain).} Let $F,G$ be the distribution functions of $X,Y$, $F^{-1},G^{-1}$ their left-continuous quantile functions, and $\sigma(s)=1/(1+e^{-s})$. The function $\psi(s,t)=\varphi\big(F^{-1}(\sigma(s)),G^{-1}(\sigma(t))\big)$ is supermodular and Borel, since composing with non-decreasing maps in each coordinate preserves meets and joins. By the distributional transform \cite{Ruschendorf2009}, on an extension of the probability space there are uniform $U,V$ with $X=F^{-1}(U)$ and $Y=G^{-1}(V)$ almost surely; put $S=\sigma^{-1}(U)$, $T=\sigma^{-1}(V)$ and, for a uniform $W$, $R=\sigma^{-1}(W)$, so that $(F^{-1}(W),G^{-1}(W))$ is a comonotonic version. Then $\E\varphi(X,Y)=\E\psi(S,T)$ and $\E\varphi(X^{\co},Y^{\co})=\E\psi(R,R)$, and $S,T,R$ have the same (logistic) law.
+
+\emph{Step 1.} Take $a,b$ from Lemma~\ref{lem:pot} for $\psi$.
+
+\emph{Step 2.} If $\E\psi(S,T)=-\infty$ or $\E\psi(R,R)=+\infty$ there is nothing to prove. Otherwise $\E\psi(S,T)^-<\infty$, and since $a(S)+b(T)\ge\psi(S,T)$, also $\E[(a(S)+b(T))^-]<\infty$, so $\E[a(S)+b(T)]$ is well defined and at least $\E\psi(S,T)$. On the other hand $a(R)+b(R)=\psi(R,R)$ has a well-defined expectation by assumption. Since $a(S)\overset{d}{=}a(R)$ and $b(T)\overset{d}{=}b(R)$, Lemma~\ref{lem:simons} gives $\E[a(S)+b(T)]=\E[a(R)+b(R)]$. Hence
+\[
+\E\varphi(X,Y)=\E\psi(S,T)\le\E[a(S)+b(T)]=\E\psi(R,R)=\E\varphi(X^{\co},Y^{\co}).
+\]
+No integrability of $a(S)$ or $b(T)$ is used, and in general there is none (Example~\ref{ex:renewal}).
+
+\emph{Lower bound.} $\chi(u,v)=-\psi(u,-v)$ is supermodular and Borel. Applying the upper bound to $\chi$ and the pair $(S,-T)$, whose comonotonic version in these coordinates is $(R,-R)$ because $\sigma^{-1}(1-w)=-\sigma^{-1}(w)$, gives $\E\varphi(X^{\ct},Y^{\ct})\le\E\varphi(X,Y)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ct}]
+With at least three non-degenerate components this is \cite[Theorem~7]{CoteWang2026}. With exactly two, fix the degenerate coordinates at their constant values; the restriction of $\varphi$ is supermodular and Borel in the two remaining variables, which form a counter-monotonic pair, and Theorem~\ref{thm:main} applies. With at most one, the law of $\mathbf X$ does not depend on the coupling.
+\end{proof}
+
+\section{An example outside the marginal integrability condition}\label{sec:example}
+
+\begin{example}\label{ex:renewal}
+Let $X$ and $Y$ take values in $\{1,2,\dots\}$ with $\Prob(X=n)=\Prob(Y=n)=p_n=\frac1{n(n+1)}$, so that $\E X=\infty$. Couple them by the ``renewal'' law $\pi(n,n+1)=p_{n+1}$ and $\pi(n,1)=p_n-p_{n+1}=\frac{2}{n(n+1)(n+2)}$; both marginals are $(p_n)$. Let
+\[
+\varphi(x,y)=x-y+\mathbf 1\{x\ge2,\ y\ge2\},
+\]
+which is supermodular (a modular part plus the indicator of an upper orthant). Under $\pi$, $\varphi(X,Y)=n-1$ on $(n,1)$, $\varphi=-1$ on $(1,2)$ and $\varphi=0$ on $(n,n+1)$ for $n\ge2$; hence $\varphi(X,Y)\ge-1$ and
+\[
+\E\varphi(X,Y)=\sum_{n\ge1}\frac{2(n-1)}{n(n+1)(n+2)}-\frac16=\frac12-\frac16=\frac13,
+\]
+using $\frac{n-1}{n(n+1)(n+2)}=-\frac{1/2}{n}+\frac{2}{n+1}-\frac{3/2}{n+2}$. For the comonotonic version $X=Y$, $\varphi=\mathbf 1\{X\ge2\}$ and $\E\varphi(X^{\co},Y^{\co})=\frac12$. Both expectations are finite and $\frac13\le\frac12$, as Theorem~\ref{thm:main} asserts. On the other hand $\E\varphi(X,y_0)=+\infty$ for every $y_0$, so the condition in the restatement of \cite{CSS1976} quoted in Section~\ref{sec:lit} fails. In this example the separable part $x-y$ has expectation $0$ under every coupling for which it is well defined, by Lemma~\ref{lem:simons}; this is the mechanism of Step~2.
+\end{example}
+
+In dimension three the analogous mechanism breaks down: \cite[Example~1]{CoteWang2026} uses a separable function of three variables whose expectation is finite under two couplings with the same marginals but takes different values, so the analogue of Simons' theorem fails for three summands. The potentials of Lemma~\ref{lem:pot} extend to $d$ variables; what fails is Step~2. This is an observation, not a theorem.
+
+\section{Remarks and open points}\label{sec:open}
+
+\begin{remark}[Measurability]\label{rem:borel}
+Lemma~\ref{lem:pot} produces Borel potentials only from a Borel $\psi$. There are non-Borel supermodular functions with $\varphi(X,Y)$ measurable for particular couplings, for example $\varphi(x,y)=g(x)-g(y)$ with $g$ non-measurable and $Y=X$; we did not find a counterexample of this type, and we state the theorem for Borel $\varphi$, as is standard.
+\end{remark}
+
+\begin{itemize}[leftmargin=*]
+\item C\^ot\'e and Wang also ask whether $\sm$, $\le_{\mathrm{sm}}^\dagger$ and $\le_{\mathrm{sm}}^\diamond$ define the same order on $(L^0)^2$. Theorem~\ref{thm:main} settles this only for the comparison with the extremal elements of a Fr\'echet class; for two arbitrary pairs there is no support on a chain and the argument does not apply.
+\item The status of Theorem~\ref{thm:main} relative to \cite{CSS1976} has to be confirmed on the original paper.
+\end{itemize}
+
+\section{Methods and formal verification}\label{sec:methods}
+
+\subsection*{What is proved and what is assumed}
+Theorem~\ref{thm:main}, Corollary~\ref{cor:ct}, Lemma~\ref{lem:pot} and Example~\ref{ex:renewal} are proved in this note. Simons' theorem (Lemma~\ref{lem:simons}) is used in the form stated and proved in \cite[Corollary~1]{CoteWang2026}, and the distributional transform is taken from \cite{Ruschendorf2009}; neither is re-proved.
+
+\subsection*{Lean}
+Lemma~\ref{lem:pot} is formalised in Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revision \texttt{fc4f59e}), file \texttt{Potenciales.lean}, without \texttt{sorry} and with the standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The theorem \texttt{SupermodD2.existen\_potenciales} states: for $\psi:\R\to\R\to\R$ satisfying the rectangle inequality and Borel as a function on $\R^2$, there are measurable $a,b$ with $\psi(u,v)\le a(u)+b(v)$ and $\psi(u,u)=a(u)+b(u)$; \texttt{cyc\_nonpos} is the non-positivity of cycles. Steps~0 and~2, Simons' theorem, the lower bound and Corollary~\ref{cor:ct} are outside Lean; extended-valued expectations of the kind needed in Step~2 are not available in Mathlib in the required form. The file and the scripts are in the project repository at commit \texttt{a45c17b}, which is not yet public. [TO DECIDE: public repository and archive DOI.]
+
+\subsection*{Methods}
+All proofs were written on paper. Lemma~\ref{lem:pot} was also tested on random supermodular grids with Cauchy-tailed separable parts; floating-point versions of these tests produce spurious positive cycles, and the reported checks use exact integer arithmetic. The series in Example~\ref{ex:renewal} were summed exactly. The search for the restatement of \cite{CSS1976} used open sources only.
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate counterexamples, to search the literature, to run the computations described in Section~\ref{sec:methods}, and to write the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

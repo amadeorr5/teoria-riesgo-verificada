@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sm}{\le_{\mathrm{sm}}}
+\newcommand{\co}{\mathrm{co}}
+\newcommand{\ct}{\mathrm{ct}}
+
+\title{La cota comonótona en orden supermodular, sin momentos\\[3pt]
+\large Funciones supermodulares, el teorema de Simons, potenciales y transporte óptimo\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene un resultado de investigación propio (proyecto 12): el
+Teorema~\ref{thm:main}, que responde una pregunta de Côté y Wang~\cite{CoteWang2026}, y el
+Ejemplo~\ref{ej:renovacion}. Pasó una ronda de revisión interna, no externa. Las ideas de la prueba
+son conocidas (potenciales de Rockafellar, el argumento de truncación de Schachermayer--Teichmann y
+el teorema de Simons) y se citan. La comparación con Cambanis, Simons y Stout (1976) está hecha sobre
+una reformulación de su teorema en otro paper: el original no se leyó. El lema de los potenciales
+está verificado en Lean~4 con Mathlib. Uso punto decimal, igual que en el código.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{El problema}\label{sec:problema}
+% =====================================================================
+
+\begin{idea}
+Conocés la ley de cada riesgo, pero no cómo dependen. La dependencia ``más peligrosa'' para muchas
+medidas de riesgo es la \emph{comonótona}: todos grandes a la vez. Las funciones que premian ese tipo
+de dependencia son las \emph{supermodulares}. El resultado clásico dice que la comonotonía maximiza
+$\E\varphi(X,Y)$ para toda $\varphi$ supermodular. La pregunta es qué pasa cuando las esperanzas
+pueden ser infinitas o las marginales no tienen media.
+\end{idea}
+
+\begin{definicion}
+$\varphi:\R^2\to\R$ es \emph{supermodular} si para $x\le x'$ e $y\le y'$,
+\[
+\varphi(x',y')+\varphi(x,y)\ \ge\ \varphi(x',y)+\varphi(x,y').
+\]
+\end{definicion}
+
+Si $\varphi$ es $C^2$, esto equivale a $\partial^2\varphi/\partial x\partial y\ge0$. Ejemplos: $xy$,
+$\min(x,y)$, $g(x+y)$ con $g$ convexa, $\mathbf 1\{x>s,\ y>t\}$, y toda función \emph{separable}
+$a(x)+b(y)$ (para ellas vale con igualdad: son \emph{modulares}).
+
+\begin{definicion}
+Dados $X\sim F$ e $Y\sim G$, la \emph{versión comonótona} es $(X^\co,Y^\co)=(F^{-1}(W),G^{-1}(W))$ y
+la \emph{contramonótona} es $(X^\ct,Y^\ct)=(F^{-1}(W),G^{-1}(1-W))$, con $W$ uniforme en $(0,1)$.
+\end{definicion}
+
+Côté y Wang~\cite{CoteWang2026} definen tres órdenes: $(X,Y)\sm(X',Y')$ si
+$\E\varphi(X,Y)\le\E\varphi(X',Y')$ para toda $\varphi$ supermodular con las dos esperanzas
+\emph{bien definidas} (pueden ser $\pm\infty$); $\le_{\mathrm{sm}}^\dagger$ si se piden
+\emph{finitas}; $\le_{\mathrm{sm}}^\diamond$ si $\varphi$ es acotada y continua a derecha. Probaron la
+cadena $(X^\ct,Y^\ct)\le^\diamond_{\mathrm{sm}}(X,Y)\le^\diamond_{\mathrm{sm}}(X^\co,Y^\co)$ y
+preguntaron si vale con $\sm$ y $\le^\dagger_{\mathrm{sm}}$.
+
+% =====================================================================
+\section{Por qué las esperanzas infinitas complican}\label{sec:infinito}
+% =====================================================================
+
+Para $\varphi$ acotada y continua a derecha la cota clásica sale de una fórmula tipo Hoeffding:
+$\varphi$ es (casi) una mezcla positiva de indicadoras $\mathbf 1\{x>s,y>t\}$ más una parte separable,
+y $\Prob(X>s,Y>t)\le\min(\bar F(s),\bar G(t))=\Prob(X^\co>s,Y^\co>t)$ (cota de Fréchet). La parte
+separable tiene la misma esperanza en cualquier acoplamiento \dots\ \emph{si es integrable}.
+
+\begin{conexion}[Conexión: el contraejemplo en dimensión 3]
+Côté y Wang muestran que en $d=3$ la cota comonótona \emph{falla} con $\sm$, aun con variables
+acotadas (su Ejemplo~1). Usan $\varphi(x,y,z)=\frac1x+\frac1y-\frac2z$ en $(0,1)^3$: separable, o sea
+supermodular, pero cada sumando tiene esperanza infinita. En un acoplamiento ingenioso la suma tiene
+esperanza $2\log2>0$; en el comónotono vale $0$. Con sumandos no integrables, ``la esperanza de la
+suma'' depende del acoplamiento.
+\end{conexion}
+
+¿Pasa lo mismo con dos sumandos? No, y ése es el teorema de Simons.
+
+\begin{teorema}[Simons~\cite{Simons1977}; Corolario~1 de \cite{CoteWang2026}]\label{thm:simons}
+Si $A\overset d=A'$, $B\overset d=B'$ y $\E[A+B]$, $\E[A'+B']$ están bien definidas, entonces
+$\E[A+B]=\E[A'+B']$.
+\end{teorema}
+
+\begin{idea}[: lo inesperado]
+$A$ y $B$ pueden no ser integrables, y $A+B$ puede tener partes positiva y negativa finitas por
+cancelación. Aun así, el valor de $\E[A+B]$ está determinado por las marginales. Con tres sumandos ya
+no: el ejemplo de arriba.
+\end{idea}
+
+\begin{ejemplo}[Simons en acción]\label{ej:renovacion0}
+Sea $p_n=\frac1{n(n+1)}$, $n\ge1$ (sin media: $\sum np_n=\infty$). Acoplamiento de ``renovación'':
+de $n$ se pasa a $n+1$ con masa $p_{n+1}$ y se vuelve a $1$ con masa $p_n-p_{n+1}$. Las dos
+marginales son $(p_n)$. Con $A=X$, $B=-Y$: en $(n,n+1)$ vale $-1$ y en $(n,1)$ vale $n-1$, y
+\[
+\E[X-Y]=-\sum_{n\ge1}p_{n+1}+\sum_{n\ge1}\frac{2(n-1)}{n(n+1)(n+2)}=-\frac12+\frac12=0,
+\]
+igual que en el acoplamiento comónotono ($X=Y$). Las dos partes son finitas aunque $\E X=\infty$.
+\end{ejemplo}
+
+% =====================================================================
+\section{Potenciales}\label{sec:potenciales}
+% =====================================================================
+
+La idea de la prueba es \emph{dominar} $\varphi$ por una función separable que la toca justo donde vive
+el acoplamiento comónotono (la diagonal, después de pasar a cuantiles), y aplicar Simons a la parte
+separable.
+
+\begin{lema}[Potenciales]\label{lem:pot}
+Si $\psi:\R^2\to\R$ es supermodular y Borel, hay $a,b:\R\to\R$ Borel con
+\[
+\psi(u,v)\le a(u)+b(v)\quad\text{para todo }(u,v),\qquad \psi(u,u)=a(u)+b(u)\quad\text{para todo }u.
+\]
+\end{lema}
+
+\begin{ejemplo}
+Con $\psi(u,v)=uv$: $a(u)=u^2/2$, $b(v)=v^2/2$, porque $uv\le\frac{u^2+v^2}2$ con igualdad si $u=v$. La
+Figura~\ref{fig:pot} lo muestra para $v=1$.
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.62\textwidth, height=5.2cm, xmin=-2, xmax=3, ymin=-2.5, ymax=5,
+  xlabel={$u$}, legend pos=north west]
+\addplot[cuno, very thick, domain=-2:3] {x};
+\addlegendentry{$\psi(u,1)=u$}
+\addplot[ctres, very thick, dashed, domain=-2:3, samples=100] {x^2/2+0.5};
+\addlegendentry{$a(u)+b(1)=u^2/2+1/2$}
+\addplot[only marks, mark=*, mark size=2pt, black] coordinates {(1,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{La parte separable domina a $\psi(u,v)=uv$ y la toca en la diagonal ($u=v=1$).}
+\label{fig:pot}
+\end{figure}
+
+\begin{proof}[Construcción]
+Sea $K(u,v)=\psi(u,v)-\psi(v,v)$: lo que se gana al ``mover'' el punto diagonal $(v,v)$ a $(u,v)$. Se
+define $a(u)$ como el supremo de $K(y_1,y_0)+K(y_2,y_1)+\dots+K(u,y_{k-1})$ sobre todas las cadenas
+finitas $0=y_0,y_1,\dots,y_{k-1},u$, y $b(v)=\psi(v,v)-a(v)$.
+
+\emph{Paso clave: todo ciclo suma $\le0$.} En un ciclo, sea $m$ el punto más grande, con vecinos $p$
+(antes) y $q$ (después). La supermodularidad en $(m,p)$ y $(q,m)$ da $K(m,p)+K(q,m)\le K(q,p)$: sacar
+$m$ no baja la suma. Por inducción, la suma es $\le$ la de un ciclo de un punto, que es $0$.
+
+Por eso $a$ es finita (cerrar una cadena con la arista de vuelta da un ciclo), y agregando un paso
+$a(u)\ge a(v)+K(u,v)$, que es $\psi(u,v)\le a(u)+b(v)$. La medibilidad sale porque $a-\psi(\cdot,0)$
+es monótona en cada semirrecta (Ejercicio~\ref{ej:monotona}).
+\end{proof}
+
+\begin{conexion}[Conexión: transporte óptimo]
+Es la construcción de Rockafellar~\cite{Rockafellar1966} para conjuntos cíclicamente monótonos. En
+lenguaje de transporte (con costo $-\psi$): la diagonal es un soporte \emph{cíclicamente monótono}, y
+los potenciales $a,b$ son un par dual. El ``todo ciclo suma $\le0$'' es el viejo argumento de
+reordenamiento (\cite{Villani}, cap.~5).
+\end{conexion}
+
+% =====================================================================
+\section{El teorema}\label{sec:teorema}
+% =====================================================================
+
+\begin{teorema}\label{thm:main}
+Sean $X,Y$ variables cualesquiera (sin momentos) y $\varphi$ supermodular y Borel. Si
+$\E\varphi(X,Y)$ y $\E\varphi(X^\co,Y^\co)$ están bien definidas, entonces
+$\E\varphi(X,Y)\le\E\varphi(X^\co,Y^\co)$. Análogamente
+$\E\varphi(X^\ct,Y^\ct)\le\E\varphi(X,Y)$. O sea, $(X^\ct,Y^\ct)\sm(X,Y)\sm(X^\co,Y^\co)$.
+\end{teorema}
+
+\begin{proof}[Demostración, en tres pasos]
+\emph{Paso 0.} Se pasa a cuantiles: $X=F^{-1}(U)$, $Y=G^{-1}(V)$ con $U,V$ uniformes (transformada
+distribucional~\cite{Ruschendorf2009}), y para trabajar en todo $\R$ se usa $S=\sigma^{-1}(U)$,
+$T=\sigma^{-1}(V)$ con $\sigma$ la logística. La función $\psi(s,t)=\varphi(F^{-1}(\sigma(s)),G^{-1}(\sigma(t)))$
+sigue siendo supermodular, y el acoplamiento comónotono pasa a ser $(R,R)$, la diagonal.
+
+\emph{Paso 1.} Lema~\ref{lem:pot}: $\psi\le a\oplus b$ con igualdad en la diagonal.
+
+\emph{Paso 2.} Si $\E\psi(S,T)=-\infty$ o $\E\psi(R,R)=+\infty$ no hay nada que probar. Si no, como
+$a(S)+b(T)\ge\psi(S,T)$, la parte negativa de $a(S)+b(T)$ es integrable y
+$\E[a(S)+b(T)]\ge\E\psi(S,T)$. Por Simons, $\E[a(S)+b(T)]=\E[a(R)+b(R)]=\E\psi(R,R)$. Listo.
+
+La cota inferior sale aplicando lo mismo a $-\psi(u,-v)$.
+\end{proof}
+
+\begin{idea}[: dónde se usó que $d=2$]
+Los potenciales existen en cualquier dimensión. Lo que falla en $d=3$ es el Paso~2: Simons es falso
+para tres sumandos. La frontera $d=2$/$d=3$ de Côté y Wang es exactamente la frontera de Simons.
+\end{idea}
+
+\begin{corolario}
+En toda dimensión, si existe una versión contramonótona $\mathbf X^\ct$, entonces $\mathbf X^\ct\sm\mathbf X$.
+(Con $\ge3$ componentes no degeneradas es el Teorema~7 de \cite{CoteWang2026}; con dos, es el
+Teorema~\ref{thm:main}; con una o ninguna, no hay nada que acoplar.)
+\end{corolario}
+
+\begin{ejemplo}\label{ej:renovacion}
+En el acoplamiento de renovación del Ejemplo~\ref{ej:renovacion0}, sea
+$\varphi(x,y)=x-y+\mathbf 1\{x\ge2,y\ge2\}$. Entonces $\E\varphi(X,Y)=0+\Prob(X\ge2,Y\ge2)=\sum_{m\ge3}p_m=\tfrac13$,
+y en el comónotono $\E\varphi=\Prob(X\ge2)=\tfrac12$. Las dos son finitas y $\tfrac13\le\tfrac12$.
+\end{ejemplo}
+
+\begin{conexion}[Conexión: Cambanis, Simons y Stout (1976)]
+El teorema clásico de Cambanis, Simons y Stout~\cite{CSS1976}, tal como lo reformula
+Kołodziejek~\cite{Kolodziejek2018}, pide $\varphi$ continua y que $\E\varphi(X,y_0)$ y
+$\E\varphi(x_0,Y)$ sean finitas para algún $x_0,y_0$; con eso, compara cualesquiera dos pares
+ordenados por concordancia, con esperanzas posiblemente infinitas. En el Ejemplo~\ref{ej:renovacion}
+$\E\varphi(X,y_0)=\infty$ para todo $y_0$, así que esa condición falla y el Teorema~\ref{thm:main} igual
+se aplica. Lo nuevo es sacar la condición sobre las secciones, sólo para la comparación con los
+extremos. \emph{El paper original no se leyó}: hay que revisarlo antes de afirmar más.
+\end{conexion}
+
+\begin{conexion}[Conexión: el argumento de truncación]
+El Paso~2 es, en esencia, el argumento con el que Schachermayer y Teichmann~\cite{SchachermayerTeichmann2009}
+y Beiglböck, Goldstern, Maresch y Schachermayer~\cite{BGMS2009} prueban que un plan con potenciales
+Borel es óptimo aunque los potenciales no sean integrables. Acá aparece en la forma del teorema de
+Simons.
+\end{conexion}
+
+% =====================================================================
+\section{Para seguir estudiando}\label{sec:libros}
+% =====================================================================
+
+\begin{itemize}
+\item Shaked y Shanthikumar~\cite{Shaked2007}, cap.~9 (\emph{Positive Dependence Orders}): el orden
+supermodular y la cota comonótona clásica (con las hipótesis de integrabilidad habituales).
+\item Rüschendorf~\cite{Ruschendorf2013}, cap.~3 (\emph{Convex Order, Excess of Loss, and
+Comonotonicity}): comonotonía, clases de Fréchet y transformada distribucional.
+\item Villani~\cite{Villani}, cap.~5 (\emph{Cyclical monotonicity and Kantorovich duality}): monotonía
+cíclica, potenciales y dualidad, incluido su Teorema~5.10.
+\item Denuit, Dhaene, Goovaerts y Kaas~\cite{Denuit2005}: órdenes de dependencia en contexto actuarial.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}\label{sec:ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:c2}
+Mostrá que si $\varphi\in C^2$ y $\partial_{xy}\varphi\ge0$, entonces $\varphi$ es supermodular.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:ciclo}
+Con $\psi(u,v)=\min(u,v)$ calculá $K$ y verificá que el ciclo $0\to2\to1\to0$ suma $\le0$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:monotona}
+Sea $g(u)=a(u)-\psi(u,0)$. Mostrá que $g$ es no decreciente en $[0,\infty)$ usando
+$a(u')\ge a(u)+K(u',u)$ y la supermodularidad en el rectángulo $[u,u']\times[0,u]$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:simons2}
+En el acoplamiento de renovación, calculá $\Prob(X\ge2,Y\ge2)$ y comprobá que es $\le\Prob(X\ge2)$,
+como manda la cota de Fréchet.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:ct}
+Comprobá que $\sigma^{-1}(1-w)=-\sigma^{-1}(w)$ para la logística $\sigma(s)=1/(1+e^{-s})$, y explicá por qué
+eso hace que el par contramonótono sea $(R,-R)$.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:c2}.} $\varphi(x',y')-\varphi(x,y')-\varphi(x',y)+\varphi(x,y)=\int_x^{x'}\!\!\int_y^{y'}\partial_{xy}\varphi\ge0$.
+
+\textbf{\ref{ej:ciclo}.} $K(u,v)=\min(u,v)-v$. Ciclo $0\to2\to1\to0$: $K(2,0)+K(1,2)+K(0,1)=(0-0)+(1-2)+(0-1)=-2\le0$.
+
+\textbf{\ref{ej:monotona}.} Para $0\le u\le u'$: $g(u')-g(u)\ge K(u',u)-\psi(u',0)+\psi(u,0)
+=\psi(u',u)-\psi(u,u)-\psi(u',0)+\psi(u,0)\ge0$ por supermodularidad con $x=u\le x'=u'$, $y=0\le y'=u$.
+
+\textbf{\ref{ej:simons2}.} Sólo cuentan los pares $(n,n+1)$ con $n\ge2$: $\sum_{n\ge2}p_{n+1}=\sum_{m\ge3}\frac1{m(m+1)}=\frac13\le\frac12=\Prob(X\ge2)$.
+
+\textbf{\ref{ej:ct}.} $\sigma^{-1}(w)=\log\frac w{1-w}$, así que $\sigma^{-1}(1-w)=\log\frac{1-w}w=-\sigma^{-1}(w)$.
+El par contramonótono usa $W$ y $1-W$, que en coordenadas logísticas son $R$ y $-R$.
+
+{\small
+\begin{thebibliography}{12}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Beiglb{\"o}ck et~al.(2009)]{BGMS2009}
+Mathias Beiglb{\"o}ck, Martin Goldstern, Gabriel Maresch, and Walter Schachermayer.
+\newblock Optimal and better transport plans.
+\newblock \emph{Journal of Functional Analysis}, 256(6):1907--1927, 2009.
+\newblock \doi{10.1016/j.jfa.2009.01.013}.
+
+\bibitem[Cambanis et~al.(1976)]{CSS1976}
+Stamatis Cambanis, Gordon Simons, and William Stout.
+\newblock Inequalities for $E\,k(X,Y)$ when the marginals are fixed.
+\newblock \emph{Zeitschrift f{\"u}r Wahrscheinlichkeitstheorie und Verwandte Gebiete}, 36(4):285--294, 1976.
+\newblock \doi{10.1007/bf00532695}.
+
+\bibitem[C{\^o}t{\'e} and Wang(2026)]{CoteWang2026}
+Benjamin C{\^o}t{\'e} and Ruodu Wang.
+\newblock On convex order and supermodular order without finite mean.
+\newblock \emph{Insurance: Mathematics and Economics}, 128:103234, 2026.
+\newblock \doi{10.1016/j.insmatheco.2026.103234}. Preprint arXiv:2502.17803 (numeración de la fuente del 27/02/2026).
+
+\bibitem[Denuit et~al.(2005)]{Denuit2005}
+M.~Denuit, J.~Dhaene, M.~Goovaerts, and R.~Kaas.
+\newblock \emph{Actuarial Theory for Dependent Risks: Measures, Orders and Models}.
+\newblock Wiley, 2005.
+\newblock \doi{10.1002/0470016450}.
+
+\bibitem[Ko{\l}odziejek(2018)]{Kolodziejek2018}
+Bartosz Ko{\l}odziejek.
+\newblock On perpetuities with light tails.
+\newblock \emph{Advances in Applied Probability}, 50(4):1119--1154, 2018.
+\newblock \doi{10.1017/apr.2018.53}. Teorema~2.2 de la versión arXiv:1711.08912.
+
+\bibitem[Rockafellar(1966)]{Rockafellar1966}
+Ralph Rockafellar.
+\newblock Characterization of the subdifferentials of convex functions.
+\newblock \emph{Pacific Journal of Mathematics}, 17(3):497--510, 1966.
+\newblock \doi{10.2140/pjm.1966.17.497}.
+
+\bibitem[R{\"u}schendorf(2009)]{Ruschendorf2009}
+Ludger R{\"u}schendorf.
+\newblock On the distributional transform, {S}klar's theorem, and the empirical copula process.
+\newblock \emph{Journal of Statistical Planning and Inference}, 139(11):3921--3927, 2009.
+\newblock \doi{10.1016/j.jspi.2009.05.030}.
+
+\bibitem[R{\"u}schendorf(2013)]{Ruschendorf2013}
+Ludger R{\"u}schendorf.
+\newblock \emph{Mathematical Risk Analysis}.
+\newblock Springer, Berlin, Heidelberg, 2013.
+\newblock \doi{10.1007/978-3-642-33590-7}.
+
+\bibitem[Schachermayer and Teichmann(2009)]{SchachermayerTeichmann2009}
+Walter Schachermayer and Josef Teichmann.
+\newblock Characterization of optimal transport plans for the {M}onge--{K}antorovich problem.
+\newblock \emph{Proceedings of the American Mathematical Society}, 137(2):519--529, 2008.
+\newblock \doi{10.1090/s0002-9939-08-09419-7}.
+
+\bibitem[Shaked and Shanthikumar(2007)]{Shaked2007}
+Moshe Shaked and J.~George Shanthikumar.
+\newblock \emph{Stochastic Orders}.
+\newblock Springer, New York, 2007.
+\newblock \doi{10.1007/978-0-387-34675-5}.
+
+\bibitem[Simons(1977)]{Simons1977}
+Gordon Simons.
+\newblock An unexpected expectation.
+\newblock \emph{The Annals of Probability}, 5(1):157--158, 1977.
+\newblock \doi{10.1214/aop/1176995902}.
+
+\bibitem[Villani(2009)]{Villani}
+C{\'e}dric Villani.
+\newblock \emph{Optimal Transport}.
+\newblock Grundlehren der mathematischen Wissenschaften. Springer, Berlin, Heidelberg, 2009.
+\newblock \doi{10.1007/978-3-540-71050-9}.
+
+\end{thebibliography}
+}
+
+\end{document}

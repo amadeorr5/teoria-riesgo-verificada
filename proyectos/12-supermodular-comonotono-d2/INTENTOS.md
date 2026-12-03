@@ -23,3 +23,7 @@
 
 ## Intento 7 (2026-12-02): correcciones de la revisión (`revision.md`, c8b5d93)
 - φ Borel explícita; novedad rebajada (Schachermayer–Teichmann 2009, BGMS 2009); Cambanis–Simons–Stout 1976 pendiente para Amadeo; aviso de falsos positivos numéricos.
+
+## Intento 8 (2026-12-03): Cambanis–Simons–Stout por fuentes abiertas, y empaquetado
+- La reformulación de Kołodziejek (2018, Teo. 2.2 de arXiv:1711.08912) pide E f(X, y₀) y E f(x₀, Y) finitas. Nuestro teorema saca esa condición en el caso extremo. Ver TEOREMA §7.
+- Nota en inglés `nota/main.tex` (DRAFT) y apunte `apunte/apunte_cota_comonotona.tex`. La contribución se reformula como "sacar la condición de integrabilidad de las secciones de CSS (según la reformulación), sólo para los extremos".

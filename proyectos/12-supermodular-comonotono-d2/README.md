@@ -1,6 +1,6 @@
 # 12 — Cota comonótona en orden supermodular, d = 2, sin media finita (Côté–Wang)
 
-**Estado:** Pregunta abierta respondida afirmativamente: en papel, con el núcleo en Lean sin `sorry`. Falta revisión independiente.
+**Estado:** Pregunta abierta respondida afirmativamente: en papel, con el núcleo en Lean sin `sorry`. Revisada (c8b5d93); correcciones aplicadas.
 **Inicio:** 2026-12-02
 
 ## Enunciado
@@ -13,6 +13,8 @@ C. Côté, R. Wang, *On convex order and supermodular order without finite mean*
   - el corolario de Simons (1977), que el paper demuestra en L⁰.
 - **Corolario [D].** X^ct ≤_sm X en toda dimensión cuando existe la versión contramonótona; el paper sólo lo tenía con ≥ 3 componentes no degeneradas.
 - Novedad rebajada: el paso de Simons es el argumento de truncación de Schachermayer–Teichmann (2009) y BGMS (2009). **Pendiente para Amadeo:** revisar Cambanis–Simons–Stout (1976) antes de afirmar nada.
+- 2026-12-03: según la reformulación de Kołodziejek (2018, Teo. 2.2), CSS (1976) ya da la cota si E φ(X, y₀) y E φ(x₀, Y) son finitas. Lo nuestro es sacar esa condición, sólo para los extremos (TEOREMA §7). El original sigue sin leerse.
+- 2026-12-03: borrador de nota en inglés (`nota/`, DRAFT) y apunte de estudio (`apunte/`).
 - Sigue abierto [C] si ≤_sm = ≤_sm^◇ en (L⁰)² para pares no extremos.
 
 ## Formalización
