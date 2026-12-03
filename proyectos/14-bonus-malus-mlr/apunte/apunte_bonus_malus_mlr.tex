@@ -64,9 +64,13 @@
 \begin{minipage}{0.88\textwidth}
 \small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
 material de aprendizaje. Contiene resultados del proyecto 14: el Teorema~\ref{thm:A}, el
-contraejemplo del Teorema~\ref{thm:contra} (ambos verificados en Lean~4 con Mathlib) y la reducción
-del caso uniforme, que queda como problema abierto. Pasaron una ronda de revisión interna, no
-externa. El marco y la pregunta son de Ágoston y Papp~\cite{AgostonPapp2025}. Los números se
+contraejemplo del Teorema~\ref{thm:contra} (en Lean~4 con Mathlib están la recursión central del
+primero y el certificado del segundo; el paso de la cadena a la recursión está en papel) y la
+reducción del caso uniforme, que queda como problema abierto. Los dos teoremas pasaron una ronda de
+revisión interna, no externa; la reducción del caso uniforme es posterior y no tuvo revisión
+independiente. La ronda de revisión interna fue un chequeo independiente asistido por IA (una
+instancia de IA separada que rehizo las pruebas y las cuentas con su propio código), no un arbitraje
+humano. El marco y la pregunta son de Ágoston y Papp~\cite{AgostonPapp2025}. Los números se
 calcularon con mpmath y sympy. Uso punto decimal.
 \end{minipage}
 \end{center}
@@ -213,7 +217,9 @@ la clase 3, con saltos simples, de probabilidad $\approx\lambda$. Al crecer $\la
 
 \begin{obs}
 Con la ley $N\sim$ Bin$(2,q)$ del Ejemplo~6 del paper (también MLR), la misma regla viola la MLR en
-8 de 98 pares consecutivos de $q$ (numérico). La responsable es la regla, no la ley.
+8 de 98 pares consecutivos de $q$ (numérico). Esto sugiere que la responsable es la regla y no la
+ley, pero no lo prueba: el Ejemplo~6 tiene cuatro clases y esta regla cinco, así que la comparación
+cambia también el número de clases.
 \end{obs}
 
 % =====================================================================
@@ -224,7 +230,8 @@ Con la ley $N\sim$ Bin$(2,q)$ del Ejemplo~6 del paper (también MLR), la misma r
 Regla uniforme $T(j,n)=\min(j+nh,K)$ con $N$ Poisson: ¿vale la MLR?
 \end{problema}
 
-En 20\,000 casos al azar no aparece ninguna falla. Para $h=1$ hay una reformulación:
+En 20\,000 casos al azar no aparece ninguna falla (búsqueda en doble precisión: evidencia
+numérica más débil que los chequeos con 50--60 dígitos). Para $h=1$ hay una reformulación:
 $w_j=\sum\prod_kf(s_k)$ sobre composiciones $(s_1,\dots,s_r)$ de $j$, con pesos $f(s)=e^\lambda\Prob(N\ge s)$,
 y $\partial_\lambda\log w_j$ es el valor esperado de $\sum_k\varrho(s_k)$ con $\varrho(s)=f(s-1)/f(s)$
 creciente. Alcanzaría con probar que el número esperado de partes $\ge t$ crece con $j$, para todo $t$.

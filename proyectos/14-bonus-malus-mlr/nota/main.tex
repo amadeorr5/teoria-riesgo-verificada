@@ -30,14 +30,14 @@
 \begin{document}
 
 \begin{abstract}
-\'Agoston and Papp proved that the stationary distribution of a bonus-malus system with uniform penalties and at most one claim per period has the monotone likelihood ratio (MLR) property in the claim frequency, and left open non-uniform rules and several claims per period. We show that with one effective claim per period (the transition after a claim does not depend on the number of claims) the MLR property holds for every monotone transition rule and every claim-number family whose probability of no claim is non-increasing. With several claims per period it can fail: in a five-class system in which one claim moves up one class and two or more claims move to the top class, the MLR property fails for Poisson claim numbers, for every pair of frequencies $0<\lambda<\lambda'\le0.15$ (numerically) and in particular, rigorously, for $\lambda=1/20$, $\lambda'=1/10$. Both results are verified in Lean~4. For the uniform rule with several claims the question remains open; for unit jumps we reduce it to a monotonicity property of random compositions weighted by Poisson tails and record numerical evidence.
+\'Agoston and Papp proved that the stationary distribution of a bonus-malus system with uniform penalties and at most one claim per period has the monotone likelihood ratio (MLR) property in the claim frequency, and left open non-uniform rules and several claims per period. We show that with one effective claim per period (the transition after a claim does not depend on the number of claims) the MLR property holds for every monotone transition rule $T$ with $T(j)>j$ for $j<K$ and every claim-number family whose probability of no claim is non-increasing. With several claims per period it can fail: in a five-class system in which one claim moves up one class and two or more claims move to the top class, the MLR property fails for Poisson claim numbers, for every pair of frequencies $0<\lambda<\lambda'\le0.15$ (numerically) and in particular, rigorously, for $\lambda=1/20$, $\lambda'=1/10$. The core recursion of the first result and the certificate of the second are verified in Lean~4; the passage from the chain to the recursion is on paper. For the uniform rule with several claims the question remains open; for unit jumps we reduce it to a monotonicity property of random compositions weighted by Poisson tails and record numerical evidence.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The results passed one internal review round (the stationary laws were recomputed from the full transition matrices with independent code, and the Lean files were rebuilt). Statement numbers of \cite{AgostonPapp2025} refer to the open-access version in the repository of Corvinus University, read on 2 December 2026. Bibliographic data were exported from DOI metadata on 3 December 2026. The novelty statement is based on a non-exhaustive search.}}
+\textbf{DRAFT pending the author's reading.} Lemma~\ref{lem:cut} and Theorems~\ref{thm:A} and~\ref{thm:counter} passed one internal review round, an independent AI-assisted check in which a separate AI instance recomputed the stationary laws from the full transition matrices with its own code and rebuilt the Lean files. Proposition~\ref{prop:red} and the combinatorial description of $b_{j,n}$ in Section~\ref{sec:open} were written after that round and have \emph{not} been independently reviewed. Statement numbers of \cite{AgostonPapp2025} refer to the open-access version in the repository of Corvinus University, read on 2 December 2026. Bibliographic data were exported from DOI metadata on 3 December 2026. The novelty statement is based on a non-exhaustive search.}}
 \end{center}
 
 \section{Introduction}
@@ -48,7 +48,7 @@ We work in the reflected convention: classes $0,\dots,K$ with the premium increa
 
 \subsection*{Results}
 \begin{itemize}[leftmargin=*]
-\item Theorem~\ref{thm:A}: if $T(j,n)=T(j)$ does not depend on $n\ge1$ (one effective claim), MLR holds for every monotone $T$ and every family with $P_\lambda(N=0)$ non-increasing in $\lambda$.
+\item Theorem~\ref{thm:A}: if $T(j,n)=T(j)$ does not depend on $n\ge1$ (one effective claim), MLR holds for every monotone $T$ with $T(j)>j$ for $j<K$ and every family with $P_\lambda(N=0)$ non-increasing in $\lambda$.
 \item Theorem~\ref{thm:counter}: with $K=4$, $T(j,1)=\min(j+1,4)$ and $T(j,n)=4$ for $n\ge2$, MLR fails for Poisson claim numbers. Unlike \cite[Example~7]{AgostonPapp2025}, the claim-number family is MLR in $\lambda$, so the failure comes from the rule.
 \item Section~\ref{sec:open}: the uniform rule $T(j,n)=\min(j+nh,K)$ with Poisson claims is open; for $h=1$ we give a reduction and evidence.
 \end{itemize}
@@ -102,7 +102,7 @@ The weights follow from Lemma~\ref{lem:cut} and are confirmed by the five balanc
 \end{proof}
 
 \begin{remark}
-Numerically (mpmath, grid of step $0.001$), $\frac{d}{d\lambda}\big(w_4/w_3\big)<0$ on $(0,0.15]$, so MLR fails for every pair $0<\lambda<\lambda'\le0.15$. The mechanism: the top class is fed mainly by double jumps from low classes, whose relative probability grows like $\lambda^2$, while class $3$ is fed by single jumps, which grow like $\lambda$. With the claim-number law of \cite[Example~6]{AgostonPapp2025}, $N\sim\mathrm{Bin}(2,q)$, which is also MLR in its parameter, the same rule violates MLR at 8 of 98 consecutive pairs of $q$ on a grid starting at $q=0.01$ (numerical). So MLR in \cite[Example~6]{AgostonPapp2025} is due to the uniform rule rather than to the claim law.
+Numerically (mpmath, grid of step $0.001$), $\frac{d}{d\lambda}\big(w_4/w_3\big)<0$ on $(0,0.15]$, so MLR fails for every pair $0<\lambda<\lambda'\le0.15$. The mechanism: the top class is fed mainly by double jumps from low classes, whose relative probability grows like $\lambda^2$, while class $3$ is fed by single jumps, which grow like $\lambda$. With the claim-number law of \cite[Example~6]{AgostonPapp2025}, $N\sim\mathrm{Bin}(2,q)$, which is also MLR in its parameter, the same rule violates MLR at 8 of 98 consecutive pairs of $q$ on a grid starting at $q=0.01$ (numerical). Since \cite[Example~6]{AgostonPapp2025} has four classes and this rule has five, the comparison changes both the rule and the number of classes; it suggests, but does not show, that MLR in \cite[Example~6]{AgostonPapp2025} is due to the uniform rule rather than to the claim law. (With four classes our search found no violation, so the comparison cannot be repeated with the same number of classes.)
 \end{remark}
 
 No violations were found for $K=2,3$ among rules with three columns (numerical search).
@@ -130,7 +130,7 @@ Numerically (60 digits, $\lambda\in[0.001,20]$, $j\le45$, all $t$) $m_t$ is non-
 \section{Methods and formal verification}\label{sec:methods}
 
 \subsection*{What is proved and what is assumed}
-Lemma~\ref{lem:cut}, Theorems~\ref{thm:A} and~\ref{thm:counter} and Proposition~\ref{prop:red} are proved here. The derivation of the stationary distribution from the cut equations uses only the definition of stationarity. The remark after Theorem~\ref{thm:counter}, the searches and the statements on Problem~\ref{prob} are numerical evidence and are labelled as such.
+Lemma~\ref{lem:cut}, Theorems~\ref{thm:A} and~\ref{thm:counter} and Proposition~\ref{prop:red} are proved here; Proposition~\ref{prop:red} and the description of $b_{j,n}$ have not been independently reviewed. The derivation of the stationary distribution from the cut equations uses only the definition of stationarity. The remark after Theorem~\ref{thm:counter}, the searches and the statements on Problem~\ref{prob} are numerical evidence and are labelled as such.
 
 \subsection*{Lean}
 In Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revision \texttt{fc4f59e}), without \texttt{sorry} and with the standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}):
@@ -141,10 +141,12 @@ In Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revi
 The series expansion, the remark and Section~\ref{sec:open} are not formalised. The files and scripts are in the project repository at commit \texttt{c48842b}, not yet public. [TO DECIDE: public repository and archive DOI.]
 
 \subsection*{Methods}
-Stationary distributions were computed by linear algebra at 50--60 digits (mpmath) and, for Theorem~\ref{thm:counter}, symbolically (SymPy) from the full transition matrix. In double precision the higher classes have probabilities of order $10^{-20}$ and produce spurious violations, so all reported checks use high precision or exact arithmetic.
+For the checks of Theorem~\ref{thm:A} and the remark after Theorem~\ref{thm:counter}, stationary distributions were computed by linear algebra at 50--60 digits (mpmath), and for Theorem~\ref{thm:counter} also symbolically (SymPy) from the full transition matrix; the monotonicity of $m_t$ in Section~\ref{sec:open} was checked at 60 digits and the TP$_2$ property of $b_{j,n}$ in exact arithmetic. The search over rules with $K=2,3$ and the 20\,000 random cases of Section~\ref{sec:open} were run in double precision, with the cut recursion, Poisson tails summed directly (no cancellation) and a tolerance of $10^{-9}$. In double precision the higher classes can have probabilities of order $10^{-20}$; these searches found no violation, but they are weaker numerical evidence and were not repeated in high precision.
+
+\paragraph{Internal review.} The internal review round mentioned in this note was an independent check carried out by an AI agent: a separate AI instance that re-derived the arguments and re-computed the results with its own code, at the author's request. It was not a human referee and is no substitute for external refereeing.
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate counterexamples, to search the literature, to run the computations described in Section~\ref{sec:methods}, and to write the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate counterexamples, to search the literature, to run the computations described in Section~\ref{sec:methods}, and to write the Lean formalisation. Separate AI instances were also used for the internal review round, as an independent AI-assisted check (Section~\ref{sec:methods}); it is not peer review. The author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
