@@ -49,7 +49,7 @@
 - **n = 10 [D, L]:** 2 certificados con N = 13, en 54 pares. El índice 0 está en `lean/ContraejemploN10.lean`; sin subir `maxHeartbeats` daba timeouts.
 
 ## Intento 7 (2026-12-02): familia para todo n par y dualidad para n impar
-- **Toque con un solo átomo.** Con Y en una grilla fina (paso 1/4), las configuraciones de toque con un solo átomo de X por debajo **sí existen** para n par: 60/60 con n = 4, 35/40 con n = 6, 25/40 con n = 8. Para n impar, ninguna: 0/60 con n = 5 y 0/40 con n = 7. Antes no aparecían porque la grilla entera era demasiado gruesa.
+- **Toque con un solo átomo.** La búsqueda con D ≥ 0 sólo en una grilla de t daba "configuraciones" para n par. **Después vi que eran artefactos de la grilla** (Intento 8). Igual me llevó a la construcción exacta, que es independiente de esa búsqueda.
 - **Teorema 6 [D]: la Conj. 5.1 es falsa para todo n par ≥ 4.** La construcción:
   - X tiene un átomo p en 0, e Y un átomo q = 2^{d−1}p en 1/2;
   - P(t) = p[1/2 + 2^{d−1}(t − 1/2)^d − t^d] cumple P(1) = P'(1) = 0 y es creciente en (1, ∞);
@@ -58,3 +58,9 @@
 
   La versión discreta usa nodos 2..d+2 y la positividad se verifica caso por caso (`exp11`, exacta para n = 4–12). El miembro con n = 4, escalado, tiene un certificado de Farkas y está en Lean (`FamiliaN4.lean`).
 - **n impar.** Lema 7 (dualidad en [−M, b], por Hahn–Banach, compacto contra cerrado) [D]. Falta acotar los λ_k uniformemente en M, o usar el enfoque de Kemperman con pesos. Obstáculo identificado: hay que excluir el toque con P_X|(−∞,t0] en la frontera del espacio de momentos.
+
+## Intento 8 (2026-12-02): n impar, toques en la frontera
+- **Lema 5' [D].** Toques con 2r + e ≤ d − 1 (donde r es el número de átomos por debajo de t0 y e indica si hay uno en t0) impiden que exista Z. La prueba usa Q = (t0 − z)^e Π(z − x)² ≥ 0 y Vandermonde.
+- **Búsqueda.** Con D ≥ 0 impuesto sólo en la grilla de t, aparecían "toques" para todo n. En grilla fina D se hace negativa: **eran artefactos**. Corregí TEOREMA §7 y el Intento 7.
+- **Búsqueda exacta (`exp14`, Bernstein en celdas, n = 5, r = 1, e = 1).** El LP de Y es infactible en 40 de 40 casos. No es concluyente, porque Bernstein es sólo suficiente.
+- **Conclusión.** El caso n impar ≥ 5 queda como **problema abierto**, escrito en TEOREMA §9 con todo lo que sabemos: Teorema 4, Lema 7, Lema 5' y la evidencia numérica.

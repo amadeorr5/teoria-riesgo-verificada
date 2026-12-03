@@ -240,7 +240,8 @@ Este miembro de la familia, escalado por 2 (soporte $\{0,4,8,12\}$ y $\{1,6,10,1
 
 **Comentarios.**
 - La obstrucción para $n$ par es de "toque": $D$ se anula en $t_0=1$, donde $X$ tiene un solo átomo por debajo. El Lema 5 fuerza entonces $Z=X$ por encima de $t_0$, y una sola masa por debajo no deja lugar para subir el momento $d$.
-- Con $n$ impar la misma receta falla en el punto 4: con $d$ par, $D=\Delta-L_Y+L_X$, y la cuenta cambia de signo. Además, la búsqueda [N] de configuraciones de toque con un solo átomo dio **0 de 100** para $n=5,7$ y **120 de 140** para $n=4,6,8$ (`exp10_toque.py`, y `toque2` en el scratchpad, con $Y$ en una grilla de paso $\tfrac14$).
+- Con $n$ impar la misma receta falla en el punto 4: con $d$ par, $D=\Delta-L_Y+L_X$, y la cuenta cambia de signo.
+- **Corrección (02/12/2026).** Una versión anterior citaba conteos de una búsqueda de "toques" en la que $D\ge0$ se imponía sólo en una grilla de $t$ (paso $\tfrac14$). Esos conteos eran **artefactos**: en grilla fina, $D$ se hacía negativa entre puntos de la grilla, en $n=4,5,6$ por igual, con mínimos relativos de hasta $-3\%$. No sostienen nada. El Teorema 6 no depende de ellos: su construcción es exacta (puntos 1–5, y `exp11` para la versión discreta).
 
 ## 8. $n$ impar: hacia la prueba (02/12/2026) [parcial]
 
@@ -260,3 +261,26 @@ Este miembro de la familia, escalado por 2 (soporte $\{0,4,8,12\}$ y $\{1,6,10,1
 - Probando con la medida $(1-\varepsilon)P_X+\varepsilon\delta_{-M}$, con $\varepsilon M^d=\Delta$, se obtiene $\mathrm{val}\le O(\sum_k|\lambda_k|/M)$. Haría falta acotar los $\lambda_k$ uniformemente en $M$ (normalizando $\alpha(K)+\nu(K)=1$).
 - Una ruta alternativa, la que sugiere el coordinador, es la compactificación por un punto, con el peso $1+|z|^d$ (Kemperman trata dominios no acotados con pesos).
 - **Obstáculo concreto:** el Lema 5 generalizado. Si $D(t_0)=0$ y $P_X|_{(-\infty,t_0]}$ tiene "índice" menor que $d/2$ (está en la frontera del espacio de momentos de orden $d-1$), entonces no existe $Z$. Por lo tanto, cualquier prueba para $n$ impar tiene que mostrar, en particular, que esas configuraciones de toque **no pueden darse** con $d$ par. Numéricamente no se dan [N], pero no lo probé.
+
+## 9. $n$ impar $\ge5$: problema abierto (estado al 02/12/2026)
+
+**Problema.** Sea $n\ge5$ impar y sea $d=n-1$, que es par. Si $X\le_{n\text{-wcx}}Y$, ¿existe $Z$ con $X\le_{(n-1)\text{-cx}}Z\le_{n\text{-cx}}Y$? Para $n=3$ la respuesta es sí (Su et al., Thm. 4.1). Para $n$ par $\ge4$ es no (Teorema 6).
+
+**Lo que sabemos.**
+1. **Teorema 4 [D].** Ningún certificado de Farkas en $\mathbb R$ prueba que $Z$ no existe, porque con $d$ par se tiene $\lambda_d\le0$.
+2. **Lema 7 [D].** En $[-M,b]$ vale la dualidad sin salto: $Z$ con valores en $[-M,b]$ existe si y sólo si no hay certificado en $[-M,b]$.
+3. **Lema 5' (toque en la frontera) [D], para cualquier $n\ge4$.** Supongamos $D(t_0)=0$ y que $P_X|_{(-\infty,t_0]}$ tiene $r$ átomos en $(-\infty,t_0)$ más, quizá, uno en $t_0$ ($e\in\{0,1\}$), con $2r+e\le d-1$. Entonces no existe $Z$.
+   *Prueba.*
+   - Por el Lema 5, $\rho=P_Z|_{(-\infty,t_0]}$ y $\kappa=P_X|_{(-\infty,t_0]}$ tienen los mismos momentos $0,\dots,d-1$, y el momento $d$ de $\rho$ es mayor en $\Delta$. (Por encima de $t_0$, $P_Z=P_X$; en $t_0$ mismo puede diferir, y por eso se trabaja en $(-\infty,t_0]$.)
+   - Sea $Q(z)=(t_0-z)^e\prod_{x\in\operatorname{supp}\kappa,\,x<t_0}(z-x)^2$. Es $\ge0$ en $(-\infty,t_0]$, tiene grado $2r+e\le d-1$ y se anula en $\operatorname{supp}\kappa$.
+   - Entonces $\int Q\,d\rho=\int Q\,d\kappa=0$, así que $\rho$ vive en $\operatorname{supp}\kappa$, que tiene $r+e\le d$ puntos.
+   - Los momentos $0,\dots,d-1$ determinan los pesos (Vandermonde), así que $\rho=\kappa$. Entonces $\Delta=0$, lo que es una contradicción. $\square$
+4. **Consecuencia.** Para probar el caso impar hay que mostrar, en particular, que con $d$ par **no existen** toques $D(t_0)=0$ con $2r+e\le d-1$. Con $d$ impar sí existen: el Teorema 6 usa $r=1$, $e=0$.
+5. **Evidencia [N].**
+   - La búsqueda exacta no encontró contraejemplos con $n=5,7$ (unos 2650 pares).
+   - Toques con $r=1$, $e=0$ y $n=5$: el LP de $Y$ es infactible incluso imponiendo $D\ge0$ sólo en una grilla (que es una relajación) (`exp10`, `toque2`).
+   - Toques con $r=1$, $e=1$ y $n=5$: la relajación por grilla es factible, pero con $D\ge0$ impuesto por Bernstein en celdas de ancho $\tfrac14$ resultó infactible en 40 de 40 casos (`exp14`). La condición de Bernstein es sólo suficiente, así que esto no es concluyente.
+6. **Rutas posibles.**
+   - (a) Acotar los multiplicadores de los certificados en $[-M,b]$ uniformemente en $M$, usando el momento par $d$ fijo, y pasar al límite.
+   - (b) Usar la dualidad de Kemperman en la compactificación por un punto, con el peso $1+|z|^d$.
+   - (c) Generalizar la construcción de Su et al. para $n=3$ (§4 del paper, que corta $F^{[2]}$ con una cuerda). Para $d\ge4$ la dificultad es que la función $F^{[d]}$ de una ley debe tener derivadas alternadas hasta el orden $d-1$, y el máximo de dos de esas funciones no es de esa clase.
