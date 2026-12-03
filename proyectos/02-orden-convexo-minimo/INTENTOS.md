@@ -221,3 +221,8 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     - **Catálogo.** `exp77` arma el catálogo con el filtro `par_valido` bajo f_2 (todavía no fijó f_c). Comprobé que con f_c el catálogo es idéntico para c = 3..7. La completitud para todo n está escrita en `teorema_niveles.md`.
     - Consecuencia: con el Teorema R, K3, c = 3 y el caso T ≤ 1, **C3 para L = 3 queda verificada por computadora** (`teorema_L3.md`). **Los niveles 4–7 no tienen revisión independiente todavía**; hasta entonces no se informa como demostrada.
     - Descartado: un híbrido (rama "t presente" del motor de exp65 + R5), probado antes de acelerar `hay_mejora`, que no avanzó.
+57. **(03/12) Revisiones de los niveles 4–5 y 6–7: aceptados.**
+    - `revision_niveles_4_5.md` (ee1d768) y `revision_niveles_6_7.md` (89af55f) aceptan los cuatro niveles como demostrados, asistidos por computadora. Las dos revisiones reconstruyeron el catálogo por su cuenta y salió idéntico; verificaron todas las hojas y todos los nodos internos con código exacto propio, con 0 fallas, y coinciden los sha256.
+    - Observaciones de redacción aplicadas en `teorema_niveles.md` y `teorema_L3.md`: el filtro de pares no depende de f, pero el catálogo depende de c por los rangos de sumas; a qué corrida corresponde cada conteo; las reglas sólo usan la convexidad de f_c; los .gz son la referencia de los registros.
+    - El control de `exp80_rapido.py` ahora vacía la caché en cada caso (la clave no incluye c). El motor no cambió. Sigue con 0 discrepancias en 3000 casos.
+    - **Teorema L3 (C3 con L = 3): demostrado, asistido por computadora, con todas las piezas revisadas** (`teorema_L3.md`).

@@ -27,3 +27,11 @@ Ver `BITACORA.md`. Problema general abierto. El caso de conteos de Panjer no apa
 - **Teorema R** (`reduccion_niveles.md`, revisado en `revision_niveles.md`): para μ ≥ 3 alcanza con los niveles c = 3..7.
 - **Niveles c = 4, 5, 6 y 7: verificación por computadora completa** (`teorema_niveles.md`): 47, 75, 116 y 172 clases, con todas las hojas Farkas exacto. Registros con nodos internos y sha256 en `experimentos/exp83_registros_sha256.txt`.
 - Consecuencia: **C3 para L = 3** (pmf no crecientes en {0..3}, todo n y todo μ) queda **verificada por computadora** (`teorema_L3.md`). **Los niveles 4–7 todavía no tienen revisión independiente**; hasta entonces no se informa como demostrada.
+
+**Actualización (03/12/2026, cierre):**
+- **Teorema L3 (C3 con soporte {0..3}) DEMOSTRADO** (`teorema_L3.md`). La prueba es asistida por computadora. K3, los niveles 3–7 y el Teorema R tienen revisión independiente, hecha con asistencia de IA (`revision_K3`, `revision_c3`, `revision_niveles`, `revision_niveles_4_5`, `revision_niveles_6_7`).
+- **Enunciado.** Sean p_1, …, p_n leyes no crecientes en {0,1,2,3}, con n cualquiera. Entonces existe un acoplamiento cuya suma S* cumple S* ≤_cx S para todo acoplamiento. Más precisamente:
+  - si T ≤ 1, el mínimo es el acoplamiento excluyente;
+  - si T > 1 y μ < 3, S* tiene soporte en {1,2,3};
+  - si μ ≥ 3, S* toma los valores ⌊μ⌋ y ⌊μ⌋+1.
+- Siguen abiertos: C3 con L ≥ 4, C1 y C2.
