@@ -1,7 +1,7 @@
 # 06 — Resultados probados sobre N(z) (apuesta reactiva, arXiv:2512.10754 §5)
 
 **Autor:** Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas, buscar literatura y hacer los cálculos numéricos.
-**Estado:** pruebas en papel cortas, sin revisión independiente. La Conjetura A está marcada como tal.
+**Estado:** pruebas en papel cortas. §§1, 3, 5–7 (incluido el certificado p* < 0,4993) pasaron una ronda de revisión independiente (`revision.md`, 2026-12-03); §§2, 4, 8–10 siguen sin revisión independiente. La Conjetura A está marcada como tal.
 
 Notación: t = p(1−p) ∈ (0, 1/4]. V(x) = Σ v_a x^a, con V = 1 + t x V(x²) V(x) (equivalente a V = 1/(1 − t x V(x²))). Así v_a ≥ 0, v_0 = 1, v_1 = t, y cada v_a es un polinomio en t con coeficientes enteros ≥ 0. P(x) = Π_j V(x^{2^j}) = Σ N(z)xᶻ, y vale P(x) = V(x)P(x²).
 

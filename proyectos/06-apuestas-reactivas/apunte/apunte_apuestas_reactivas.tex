@@ -68,8 +68,10 @@
 material de aprendizaje. Las Secciones~\ref{sec:juego}--\ref{sec:dicot} exponen el trabajo de Guha
 Roy, Peres, Qin y Zuo y lo citan. Las Secciones~\ref{sec:estructura}--\ref{sec:conj} contienen
 resultados propios del proyecto 06 (la estructura del umbral, la serie $g$ y el certificado entero
-$p^*<0.4993$, revisado internamente en una ronda adversarial) y conjeturas marcadas como tales.
-Uso punto decimal.
+$p^*<0.4993$, revisado internamente en una ronda adversarial; la estructura del umbral, la cota
+inferior $0.0436$ y los hechos de la Sección~\ref{sec:conj} no pasaron esa revisión) y conjeturas
+marcadas como tales.
+Las rondas de revisión interna fueron chequeos independientes asistidos por IA (instancias de IA separadas que rehicieron las pruebas y las cuentas con su propio código), no arbitrajes humanos. Uso punto decimal.
 \end{minipage}
 \end{center}
 
@@ -185,7 +187,9 @@ En $p=0.4993$, $N(2^{10301})\ge1.001590407964>1$. Por lo tanto $p^*<0.4993$.
 \end{teorema}
 
 Se usó $F=1280$ ($264{,}984$ estados, $6.09\cdot10^7$ entradas) y $10300$ iteraciones. Un verificador
-independiente reconstruye la matriz, compara el hash, rehace los once tramos entre puntos de
+independiente en el código (no importa nada del generador, pero codifica la misma definición de la
+matriz; que la matriz represente $N$ se verificó aparte, contra valores exactos de $N(2^{r+1})$
+para $r$ chico) reconstruye la matriz, compara el hash, rehace los once tramos entre puntos de
 control y recalcula la cota con racionales exactos. La cota del paper ($0.49998$) pierde mucho
 porque calcula en $p=1/2$ y baja a $p<1/2$ con una cota de grado; acá se itera directamente en el
 $p$ buscado.
