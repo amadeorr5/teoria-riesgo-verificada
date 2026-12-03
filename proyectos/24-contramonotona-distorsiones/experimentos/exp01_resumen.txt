@@ -1,0 +1,2 @@
+n=2: 30 casos, max |fuerza bruta - capas| = 0.00e+00, max |formas - capas| = 0.00e+00, capas > rho_min en 11
+n=3: 30 casos, max |fuerza bruta - capas| = 0.00e+00, capas > rho_min en 12
