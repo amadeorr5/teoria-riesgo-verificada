@@ -1,0 +1,1 @@
+{'TP2 b (j,n)': 0, 'TP2 g (j,e)': 0, 'logconc g en e': 0, 'logconc g en j': 142, 'logconc b en j': 0, 'logconc b en n': 0}
