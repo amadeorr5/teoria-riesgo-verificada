@@ -1,0 +1,4 @@
+menores principales líderes de Y - (1/9) J(x)I: [0.064558326, 0.31561848, 1.1020051, 0.020140549, 0.033735421, 0.00021748706]
+todos > 0 (exacto): True
+autovalor mínimo ~ 0.0032517744861647693
+sum tr(Y_i Sigma_i) = 22421*delta/1444 + 761/400   tr(Sigma_delta) = 2*delta + 2   certificado estricto para delta < [4693/651100] ~ [0.00720780]

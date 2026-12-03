@@ -40,7 +40,17 @@ Numérica: `experimentos/exp05` [N]. min_k (H − L) = 0, alcanzado sólo en k =
 
 ## 2. Q2: ¿vale (1.6) en el ejemplo?
 
-(Pendiente: ver §2 abajo, que se completa con `exp06`.)
+**Estado: abierta.** Sólo hay evidencia parcial.
+
+- **Exploración numérica [N, débil]** (`exp06`). LP de acoplamiento de martingala general para X̂ = E[X | celda polar], con X̂ ≤_cx X, contra Y con corrimientos x_i = t·d_i al azar, Σ d_i = 0. Si el LP fuera infactible, refutaría (1.6). Que sea factible no prueba nada, porque X̂ es más gruesa que X y la grilla de k es una relajación.
+  - Con λ = 1,9 (celdas 10×36, 29 valores de k): sin corrimiento y con 9 corrimientos (t entre 0,05 y 2), todos factibles. La corrida se cortó por tiempo.
+  - Con λ = √3, el caso justo (celdas 8×30, 21 valores de k): sin corrimiento factible; t = 0,05 factible; t = 0,15 terminó con "dificultades numéricas" de HiGHS (status 4), que no es una infactibilidad. Se interrumpió para no cargar la máquina.
+- **Lo que no alcanza [D].** Con un índice independiente de X, que es la única manera de que los corrimientos se cancelen solos (como en el argumento (1.5) ⇒ (1.6) de JP), hace falta λ ≥ 2.
+  - Si P(I=i|X) = 1/3 y h_i(X) = E[g | X, I=i], la martingala exige (λ/3) Σ u_i h_i(X) = X.
+  - Escribimos h = (2/λ)Uᵀ X + τ(X) n, con n = (1,−1,1)/√3 en el núcleo de U.
+  - Entonces Σ_i Var h_i = 12/λ² + E τ², y con Var h_i ≤ 1 queda λ ≥ 2.
+  - Un acoplamiento para (1.6) con λ < 2 tiene que usar la dependencia entre I y X y además absorber Σ π_i(X) x_i.
+- **Corrimientos grandes.** Heurísticamente son fáciles: los pesos π_i(X) = 1/3 + O(1/t) pueden absorber X a través de Σ ρ_i d_i. Lo difícil son los corrimientos moderados cerca de λ = √3.
 
 ## 3. Certificado de Farkas en Lean [D]
 

@@ -12,9 +12,10 @@ Jourdain–Pagès (JMVA 209 (2025) 105448, arXiv:2410.07958, Teorema 1.1) compar
 
 Lo que se sabía:
 
-- Escriben: "we have not been able to exhibit an example where the necessary condition is satisfied but the sufficient condition is not, we believe that the latter is stronger".
-- Guéant (arXiv:2610.07404) prueba que con n = 2 todo es equivalente, y en particular (1.5) es necesaria. Deja n ≥ 3 abierto.
-- El registro de Zenodo (doi:10.5281/zenodo.23284190) prueba que (1.7) no implica el orden centrado con n = 3. Dice explícitamente que no decide si el orden convexo puede valer sin (1.5).
+- Jourdain–Pagès comparan su condición necesaria (1.7) con la suficiente (1.5): "we have not been able to exhibit an example where the necessary condition is satisfied but the sufficient condition is not, we believe that the latter is stronger". Esa comparación ya la resolvió el registro de Zenodo (ver abajo). La pregunta Q1 de este proyecto no la formulan literalmente.
+- Guéant (arXiv:2610.07404) prueba que con n = 2 todo es equivalente: el orden convexo centrado coincide con (1.7), y "the sufficient condition of Jourdain and Pagès is also necessary". Dice que "the case of mixtures with n ≥ 3 centred Gaussian components remains open".
+- El registro de Zenodo (doi:10.5281/zenodo.23284190) prueba que (1.7) no implica el orden centrado con n = 3. Dice explícitamente que no decide si el orden convexo puede valer sin (1.5): "Our example does not decide whether full convex order can hold without that sufficient Gaussian-block certificate".
+- Por lo tanto Q1 es la pregunta que dejan abierta Guéant (necesidad de (1.5) para n ≥ 3) y el registro de Zenodo.
 
 **Pregunta Q1:** el orden convexo centrado, N(0,Σ) ≤_cx Σ p_i N(0,Σ_i), ¿implica (1.5)?
 
@@ -76,7 +77,19 @@ En consecuencia, para λ ∈ [π/√3, 2), por ejemplo λ = 19/10, vale el orden
 
 Para λ = 19/10 la hipótesis es 3λ² = 10,83 ≥ π² ≈ 9,87.
 
-*Por qué no es gaussiano.* El acoplamiento elige la recta según la dirección de X. En (1.5), en cambio, el índice es independiente y las medias condicionales son lineales. Con P(I = i | X) constante, la mejor elección es la gaussiana y exige λ ≥ 2.
+*Por qué no es gaussiano.* El acoplamiento elige la recta según la dirección de X. En (1.5), en cambio, el índice es independiente y las medias condicionales son lineales.
+
+*Heurística, sin prueba:* con P(I = i | X) constante, la mejor elección sería la gaussiana, que exige λ ≥ 2. (Un argumento de varianza lo confirma en un caso: si P(I = i | X) = 1/3 y E[g | X, I = i] = h_i(X), la identidad (λ/3) Σ u_i h_i(X) = X y Var h_i ≤ 1 obligan a 12/λ² ≤ 3. Ver `PRUEBA_2.md`.)
+
+*La cota π/√3 es justa para esta construcción.* α + β alcanza su máximo 2/(√3 aλ) = π/(√3 λ) en φ = π/6, y eso es ≤ 1 si y sólo si λ ≥ π/√3. Por ejemplo, con λ = 1,8 el máximo es ≈ 1,0077 > 1. Para bajar hasta √3 hace falta otra construcción (`PRUEBA_2.md` §1).
+
+**Corolario 2′ (covarianzas definidas positivas) [D].** Sea λ = 19/10 y 0 ≤ δ < 4693/651100 ≈ 0,0072. Para Σ = (1+δ)I y Σ_i = λ² u_i u_iᵀ + δI vale el orden convexo centrado y (1.5) falla. El ejemplo no es un artefacto de las componentes de rango uno.
+- **Orden convexo.** Se suma N(0, δI) independiente a X y a Y_λ en el Teorema 2. Sumar ruido independiente preserva ≤_cx.
+- **(1.5) falla.** Certificado de Farkas con bloques completos: Λ = I e Y = diag(Y₁, Y₂, Y₃), con Y_i = (y/λ²) u_i u_iᵀ + 5 v_i v_iᵀ, v_i ⊥ u_i unitario, y = λ²/6 + η y η = (2 − λ²/2)/6.
+  - Y − (1/9)(J ⊗ I₂) es definida positiva: los seis menores principales líderes son > 0, verificados exactamente en ℚ(√3), y el autovalor mínimo es ≈ 3,25·10⁻³.
+  - Σ_i tr(Y_i Σ_i) = 761/400 + (22421/1444)δ < 2 + 2δ = tr Σ si y sólo si δ < 4693/651100.
+  - Para todo Γ factible: tr(Λ(PΓPᵀ − Σ)) ≥ 0 y tr((Y − PᵀΛP)Γ) ≥ 0, y juntas dan Σ tr(Y_iΣ_i) ≥ tr Σ, que es una contradicción.
+  - Verificación en `experimentos/exp07`.
 
 ## 3. Numérica
 
@@ -86,13 +99,14 @@ Para λ = 19/10 la hipótesis es 3λ² = 10,83 ≥ π² ≈ 9,87.
   - g | I tiene media ≈ 0 y varianza ≈ 1, con p-valores KS de 0,68, 0,85 y 0,45.
   - E[Y − X | celda]: el máximo es 2,2 errores estándar en 36 celdas.
 - [D] `exp04`: certificado de Farkas exacto para λ = 19/10.
+- [D] `exp07`: certificado con bloques completos para Σ_i + δI, δ < 4693/651100 (Corolario 2′).
 
 ## 4. Qué queda abierto
 
-- **¿Orden convexo ⇔ (1.7) en esta familia** (λ ∈ [√3, π/√3))? El LP dice que sí [C].
+- **¿Orden convexo ⇔ (1.7) en esta familia** (λ ∈ [√3, π/√3))? El LP dice que sí. Respondido afirmativamente en `PRUEBA_2.md` §1 [D, sin revisión].
 - **(Q2)** ¿(1.6) (orden para todos los corrimientos de medias) vale en el ejemplo, o (1.6) ⇔ (1.5)? Si (1.6) fallara aquí, la pregunta "¿(1.6) ⇒ (1.5)?" seguiría abierta.
 - ¿Hay una caracterización general del orden convexo con n ≥ 3 (un SDP o un LP sobre acoplamientos angulares)?
 
 ## 5. Estado
 
-[D] La Proposición 1 y el Teorema 2 tienen pruebas cortas y el certificado está verificado en aritmética exacta. **Sin revisión independiente.** No está formalizado en Lean.
+[D] La Proposición 1, el Teorema 2 y el Corolario 2′ tienen pruebas cortas y los certificados están verificados en aritmética exacta. Revisados (`revision.md`, 03/12/2026), con las correcciones aplicadas. El certificado de Farkas para λ = 19/10 está en Lean (`lean/CertificadoFarkas.lean`). El umbral exacto (√3) y Q2 están en `PRUEBA_2.md`.

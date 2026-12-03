@@ -1,6 +1,6 @@
 # 28 — Orden convexo: gaussiana contra mezcla de n ≥ 3 gaussianas centradas (radar R8)
 
-**Estado:** Q1 respondida **negativamente** [D, sin revisión] (03/12): con n = 3 y d = 2 hay un ejemplo con orden convexo centrado y sin el acoplamiento gaussiano (1.5) de Jourdain–Pagès (`PRUEBA.md`, Teorema 2; λ ∈ [π/√3, 2), p. ej. λ = 19/10 en coordenadas racionales). La parte "proyecciones ⇒ cx" ya estaba refutada por Zenodo, y la verificamos [D].
+**Estado:** Q1 respondida **negativamente** [D], revisada (`revision.md`): con n = 3 y d = 2 vale el orden convexo centrado sin el acoplamiento gaussiano (1.5); también con covarianzas definidas positivas (Corolario 2′). Umbral exacto √3 en la familia: orden convexo ⇔ (1.7) [D, sin revisión, `PRUEBA_2.md`]. Certificado de Farkas en Lean. Q2 ((1.6) en el ejemplo) abierta.
 **Inicio:** 2026-12-03
 
 ## Enunciado

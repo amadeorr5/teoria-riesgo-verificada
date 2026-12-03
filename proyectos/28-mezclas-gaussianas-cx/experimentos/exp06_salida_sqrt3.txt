@@ -1,0 +1,4 @@
+lam = 1.7320508075688772  celdas 270
+sin desplazamiento: 0
+it  0 t=0.05 status=0
+it  1 t=0.15 status=4
