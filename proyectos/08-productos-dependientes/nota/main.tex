@@ -37,7 +37,7 @@ Blier-Wong and Chen characterised when the universal bound $\pm\E\prod_i G_i^{-1
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} This is a working draft. Lemma~\ref{lem:C} and Theorem~\ref{thm:phase3}, together with their interval certificates, passed an internal review round (the certificates were reproduced with independent code); this is not a substitute for external refereeing. Bibliographic data were exported from the publishers' DOI metadata and from arXiv (3 December 2026). Theorem numbers cited inside those works were checked against preprint versions, not against the journal versions. The novelty statements in Section~\ref{sec:intro} are based on a non-exhaustive search and must be re-checked before any submission.}}
+\textbf{DRAFT pending the author's reading.} This is a working draft. Lemma~\ref{lem:C} and Theorem~\ref{thm:phase3}, together with their interval certificates, passed an internal review round, an independent AI-assisted check in which a separate AI instance reproduced the certificates with its own code; this is not a substitute for external refereeing. Bibliographic data were exported from the publishers' DOI metadata and from arXiv (3 December 2026). Theorem numbers cited inside those works were checked against preprint versions, not against the journal versions. The novelty statements in Section~\ref{sec:intro} are based on a non-exhaustive search and must be re-checked before any submission.}}
 \end{center}
 
 \section{Introduction}\label{sec:intro}
@@ -52,7 +52,7 @@ This note addresses (a) for $d=3$ and the linear densities
 \[
 f_i(x)=\frac{1+\theta_i x}{2},\qquad F_i(x)=\frac{x+1}{2}+\frac{\theta_i}{4}(x^2-1),\qquad x\in[-1,1],\ |\theta_i|\le1,
 \]
-which is the family of their Example~1. Their numerical examples, obtained with the block rearrangement algorithm (BRA), are $\theta=(-0.99,\allowbreak-0.98,\allowbreak-0.97)$ with $M_3\approx0.18$ and $\theta=(0.99,\allowbreak-0.99,\allowbreak0)$ with $M_3\approx0.24$. We obtain the exact optimal couplings, and the values $0.1845335\ldots$ and $0.2398547335\ldots$, respectively (Section~\ref{sec:examples}).
+which is the family of their Example~1. Their numerical examples, obtained with the block rearrangement algorithm (BRA), are $\theta=(-0.99,\allowbreak-0.98,\allowbreak-0.97)$ with $M_3\approx0.18$ and $\theta=(0.99,\allowbreak-0.99,\allowbreak0)$ with $M_3\approx0.24$. We obtain the optimal couplings, with their structure and optimality proved, and the values $0.1845335\ldots$ and $0.2398547335\ldots$, respectively (Section~\ref{sec:examples}). The second value has a closed form (Theorem~\ref{thm:t}). The first is a numerical evaluation (by quadrature, 14 digits) of the exact value formula of Theorem~\ref{thm:main}(c); no closed form is known.
 
 \subsection*{Main result in one paragraph}
 Flipping the signs of two coordinates does not change $X_1X_2X_3$ and replaces $(\theta_j,\theta_k)$ by $(-\theta_j,-\theta_k)$. Let
@@ -67,7 +67,7 @@ Theorem~\ref{thm:main} says that the optimal structure is determined by $\sigma$
 \item The symmetric (uniform) case $\theta=0$ is covered by Bernard, Chen, R\"uschendorf and Vanduffel \cite{BCRV}, Theorem~3.1 and Corollary~3.1; their Proposition~3.2 is the equality case of the constant-product negative block that appears in phase~3.
 \item The mixability results we use are Wang and Wang \cite{WW2011}, Corollary~2.9 (complete mixability of monotone densities), and Wang and Wang \cite{WW2016}, Theorem~3.2 with the remark after it, and Theorem~2.1(a) (joint mixability of monotone densities on bounded supports, and the necessity of the mean condition).
 \item The description of the even-parity polytope $\operatorname{conv}\{\mathbf 1_T:|T|\text{ even}\}$ by the odd-set inequalities is due to Jeroslow \cite{Jeroslow}. Proposition~\ref{prop:signs} is a direct consequence and its novelty is modest.
-\item To our knowledge, phases 2 and 3 (Theorem~\ref{thm:main}(b),(c)), the closed form of Section~\ref{sec:closed}, and the exact values for the two examples of \cite{BWC} have not been described before. This is based on a non-exhaustive search and is to be confirmed.
+\item To our knowledge, phases 2 and 3 (Theorem~\ref{thm:main}(b),(c)), the closed form of Section~\ref{sec:closed}, and the optimal couplings and values for the two examples of \cite{BWC} (in closed form for the second; numerically evaluated from an exact formula for the first) have not been described before. This is based on a non-exhaustive search and is to be confirmed.
 \end{itemize}
 
 \subsection*{Organisation}
@@ -157,7 +157,7 @@ Let $\sigma=\theta_1+\theta_2+\theta_3$.
 \[
 M_3=\int_0^{1-\beta}P\,dS+\frac{\beta^4}{4},
 \]
-attained by the leg plan on $[0,1-\beta]$ followed by the \emph{parity block}: on $[-\beta,\beta]^3$ (mass $\beta$ in each coordinate) the moduli are comonotone and the signs have even parity at every level. A dual certificate is $\varphi_i'(x)=P/x$ at the leg points $x\in\{l_i(S),r_i(S)\}$ and $\varphi_i'(x)=x|x|$ on $[-\beta,\beta]$.
+attained by the leg plan on $[0,1-\beta]$ followed by the \emph{parity block}: on $[-\beta,\beta]^3$ (mass $\beta$ in each coordinate) the moduli are comonotone and the signs have even parity at every level. A dual certificate is $\varphi_i'(l_i(S))=P(S)/l_i(S)$ at the left leg points, $\varphi_i'(r_i(S))=a_j(S)a_k(S)$ at the right leg points (this equals $P/r_i$ and is regular at $\rho=0$), and $\varphi_i'(x)=x|x|$ on $[-\beta,\beta]$.
 \item \textbf{Phase 3}, $\sigma<-2$. Then all $\theta_i<0$. The solution curve of \eqref{eq:legs} from $((1,1,1),1)$ reaches $\rho=0$ with $a_i>0$, crosses it, and continues with $\rho$ decreasing, $0<m_i<1$ and $|P|$ increasing, at least down to $\rho=-\tfrac15$. Let
 \[
 E(\rho)=\sum_{l=1}^3\E\bigl[\log|X_l|\ \big|\ X_l\in[l_l,r_l]\bigr]-\log\bigl(|\rho|\,a_1a_2a_3\bigr),\qquad\rho<0,
@@ -166,7 +166,7 @@ and let $\rho_T$ be its root closest to $0$. Then $\rho_T\in(-\tfrac15,-0.1165)$
 \[
 M_3=\int_0^{S_T}P\,dS-\kappa_b\,(1-S_T),
 \]
-attained by the leg plan on $[0,S_T]$ followed by a \emph{negative block}: on $\prod_l[l_l(\rho_T),r_l(\rho_T)]\subset[-1,0)^3$ the variables $\log|X_l|$ are jointly mixable, so $X_1X_2X_3=-\kappa_b$ there. A dual certificate is $\varphi_i'(x)=P/x$ at the leg points and $\varphi_i'(x)=-\kappa_b/x$ on the block.
+attained by the leg plan on $[0,S_T]$ followed by a \emph{negative block}: on $\prod_l[l_l(\rho_T),r_l(\rho_T)]\subset[-1,0)^3$ the variables $\log|X_l|$ are jointly mixable, so $X_1X_2X_3=-\kappa_b$ there. A dual certificate is $\varphi_i'(l_i)=P/l_i$ at the left leg points, $\varphi_i'(r_i)=a_ja_k$ at the right leg points (equal to $P/r_i$ for $\rho\ne0$ and regular at $\rho=0$, where $r_i=0$), and $\varphi_i'(x)=-\kappa_b/x$ on the block.
 \end{enumerate}
 In each case the dual certificate $\varphi=(\varphi_1,\varphi_2,\varphi_3)$ is $C^1$ and satisfies $\varphi_1(x_1)+\varphi_2(x_2)+\varphi_3(x_3)\ge x_1x_2x_3$ on $[-1,1]^3$, with equality on the support of the plan.
 
@@ -174,11 +174,11 @@ In each case the dual certificate $\varphi=(\varphi_1,\varphi_2,\varphi_3)$ is $
 \end{theorem}
 
 \begin{remark}
-The value $\beta=2/|\sigma|-1$ depends on $\theta$ only through $\sigma$. At the end of the legs $a=(\beta,\beta,\beta)$, $\rho=1$, and \eqref{eq:legs} becomes $F_i(-\beta)+F_j(\beta)+F_k(\beta)=\tfrac32+\tfrac\beta2-\tfrac{(1-\beta^2)\sigma}4=2$, which is symmetric in $i$ and factors as $(1-\beta)(1+(1+\beta)\sigma/2)=0$. So $\beta$ runs from $1$ at $\sigma=-1$ (all block) to $0$ at $\sigma=-2$ (empty block). Inside the block the rescaled slopes are $\beta\theta_i$, with $\beta\sigma=|\sigma|-2\ge-1$, so the block always satisfies Corollary~\ref{cor:quarter}.
+The value $\beta=2/|\sigma|-1$ depends on $\theta$ only through $\sigma$. At the end of the legs $a=(\beta,\beta,\beta)$, $\rho=1$, and \eqref{eq:legs} becomes $F_i(-\beta)+F_j(\beta)+F_k(\beta)=\tfrac32+\tfrac\beta2-\tfrac{(1-\beta^2)\sigma}4=2$, which is symmetric in $i$ and factors as $(1-\beta)(1+(1+\beta)\sigma/2)=0$. So $\beta$ runs from $1$ at $\sigma=-1$ (all block) to $0$ at $\sigma=-2$ (empty block). Inside the block the rescaled slopes are $\beta\theta_i$, with $\beta\sigma=|\sigma|-2\ge-1$; in the normalised frame the other three rescaled sums are $\beta(\varepsilon\cdot\theta)\ge-\beta\ge-1$. So the block always satisfies Corollary~\ref{cor:quarter}.
 \end{remark}
 
 \subsection{Outline of the proof of phase 2}
-\emph{Existence of the curve.} The ODE of Lemma~\ref{lem:B} is smooth while $a_i>0$ and $\rho\in(0,1]$, and the linear system stays invertible there. Since $m_i<1$, the $a_i$ decrease, and $\rho$ starts decreasing because $\sigma<-1$. A maximal solution can only leave the domain in three ways: $\rho\to0$, which Lemma~\ref{lem:A} rules out because it would force $K=-\tfrac12-\tfrac\sigma4<0$; $a_i\to0$, which forces all $a_j\to0$ and $\sum_iM_i\to\tfrac32+\tfrac\sigma4\ne1$; or $\rho\to1$, where Lemma~\ref{lem:A} gives $a_i=K$ for all $i$ and the end equation of the remark gives $K=\beta$. So the curve ends at the crossing $a=(\beta,\beta,\beta)$.
+\emph{Existence of the curve.} The ODE of Lemma~\ref{lem:B} is smooth while $a_i>0$ and $\rho\in(0,1]$, and the linear system stays invertible there. Since $m_i<1$, the $a_i$ decrease, and $\rho$ starts decreasing because $\sigma<-1$. A maximal solution can only leave the domain in three ways: $\rho\to0$, which is impossible: at $\rho=0$ Lemma~\ref{lem:A} gives $K=\tfrac{a_i}2(1-\tfrac{\theta_ia_i}2)>0$, while the mass count $\sum_iM_i=\tfrac32+\tfrac\sigma4$ gives $K=-\tfrac12-\tfrac\sigma4<0$ for $\sigma>-2$; $a_i\to0$, which forces all $a_j\to0$ and $\sum_iM_i\to\tfrac32+\tfrac\sigma4\ne1$; or $\rho\to1$, where Lemma~\ref{lem:A} gives $a_i=K$ for all $i$ and the end equation of the remark gives $K=\beta$. So the curve ends at the crossing $a=(\beta,\beta,\beta)$.
 
 \emph{Condition C.} It remains to see $m_j>0$ along the curve. If all $\theta_i\le0$ or two $\theta_i$ coincide this is a short direct inequality. In general it is the following lemma.
 
@@ -308,24 +308,26 @@ Script & What it certifies & Used in\\
 \texttt{exp05} & $\theta=-1$: bracket of $s^*$; signs of $\varphi''$, $\psi'$ on two short intervals & Section~\ref{sec:identical}, $\theta=-1$\\
 \texttt{exp07} & regime (A) uniformly in $\theta\in[-1,-0.66687]$: bracket of $s^*$ and sign checks & Section~\ref{sec:identical} (first proof)\\
 \texttt{exp11} & strip $[-0.67,-\tfrac23)$: $E(s_5)\le-0.1787<0$ & Section~\ref{sec:identical} (first proof)\\
-\texttt{exp12} & example 5.1: Krawczyk on 577 boxes, gluing 576/576, $\rho_T$ bracket, $g(1,1,1)\ge1.0413$ & independent check of Section~\ref{sec:examples}\\
-\texttt{exp14} & example 5.2: Newton on 128 boxes, $h_B\ge0.0318$, exact crossing in rationals, $g(-1,1,-1)\ge0.194$ & superseded by Thm.~\ref{thm:t}\\
+\texttt{exp12} & first example of Section~\ref{sec:examples}: Krawczyk on 577 boxes, gluing 576/576, $\rho_T$ bracket, $g(1,1,1)\ge1.0413$ & independent check of Section~\ref{sec:examples}\\
+\texttt{exp14} & second example of Section~\ref{sec:examples}: Newton on 128 boxes, $h_B\ge0.0318$, exact crossing in rationals, $g(-1,1,-1)\ge0.194$ & superseded by Thm.~\ref{thm:t}\\
 \bottomrule
 \end{tabular}
 \end{center}
 Theorem~\ref{thm:main} depends only on \texttt{exp19} and \texttt{exp20}; Theorem~\ref{thm:t} and regime~(B) depend on none. The script \texttt{exp15b} is a symbolic (not interval) verification of the closed form.
 
+\paragraph{Internal review.} The internal review rounds mentioned in this note were independent checks carried out by AI agents: separate AI instances that re-derived the arguments and re-computed the results with their own code, at the author's request. They were not human referees, and they are no substitute for external refereeing.
+
 \section{Open points}\label{sec:open}
 \begin{enumerate}[leftmargin=*]
 \item \textbf{The boundary $\sigma=-2$.} The block is empty there ($\beta=0$) and the legs should reach the origin. This is proved for $(-1,-1,0)$, i.e.\ Theorem~\ref{thm:t} with $t=1$. In general $M_3$ is continuous in $\theta$, because the marginals vary weakly continuously and $x_1x_2x_3$ is bounded and continuous, so the value at $\sigma=-2$ is the common limit of the phase 2 and phase 3 values. That the optimal structure is ``legs down to the origin'' is a conjecture outside $(-1,-1,0)$.
-\item \textbf{The edges $|\theta_i|=1$.} Theorem~\ref{thm:main} assumes $|\theta_i|<1$, because some densities vanish at an endpoint and the ODE of Lemma~\ref{lem:B} degenerates at $S=0$. The value extends by continuity, but the structure is proved only for $\theta=(-1,-1,-1)$ (Section~\ref{sec:identical}) and $\theta=(1,-1,0)$ (Theorem~\ref{thm:t}).
+\item \textbf{The edges $|\theta_i|=1$.} Theorem~\ref{thm:main} assumes $|\theta_i|<1$, because some densities vanish at an endpoint and the ODE of Lemma~\ref{lem:B} degenerates at $S=0$. In phase~1 the edges are covered: Corollary~\ref{cor:quarter} holds for $|\theta_i|\le1$. In phases 2 and 3 the value extends by continuity, but on the edges the structure is proved only for $\theta=(-1,-1,-1)$ (Section~\ref{sec:identical}) and $\theta=(1,-1,0)$ (Theorem~\ref{thm:t}).
 \item \textbf{Uniqueness of $\rho_T$} in phase 3. It is not needed for the theorem and holds in all 60 random cases tried, with $\rho_T\in[-0.1442,-0.1169]$.
 \item \textbf{Beyond this family:} general densities, $d\ge4$, and the discrete case of \cite{BWC}, of which Proposition~\ref{prop:signs} is only the sign-only special case.
 \item \textbf{Formal verification.} Nothing has been formalised in Lean yet. The interval certificates are natural first targets.
 \end{enumerate}
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate structures, to search the literature, and to carry out computations and checks: symbolic manipulations, linear programmes, and the interval-arithmetic scripts listed in Section~\ref{sec:methods}. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate structures, to search the literature, and to carry out computations and checks: symbolic manipulations, linear programmes, and the interval-arithmetic scripts listed in Section~\ref{sec:methods}. Separate AI instances were also used for the internal review rounds, as independent AI-assisted checks of the proofs and computations (Section~\ref{sec:methods}); they are not peer review. The author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

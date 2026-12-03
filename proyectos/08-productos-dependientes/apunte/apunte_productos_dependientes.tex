@@ -70,11 +70,12 @@
 \begin{minipage}{0.88\textwidth}
 \small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
 material de aprendizaje. A diferencia de otros apuntes, este \emph{sí} contiene resultados de
-investigación propios (proyecto 08): los Teoremas~\ref{thm:fases} y \ref{thm:t} y los valores
-exactos de la Sección~\ref{sec:ejemplos}. Las dos piezas que usan certificados por intervalos (el Lema C y la
+investigación propios (proyecto 08): los Teoremas~\ref{thm:fases} y \ref{thm:t} y los acoplamientos
+óptimos de la Sección~\ref{sec:ejemplos} (el valor del segundo ejemplo tiene forma cerrada; el del
+primero es una evaluación numérica de una fórmula exacta). Las dos piezas que usan certificados por intervalos (el Lema C y la
 fase 3 general) pasaron una revisión interna, que reprodujo los certificados con código independiente; no es una revisión externa. Las herramientas de las
 Secciones~\ref{sec:frechet}--\ref{sec:mezcla} son conocidas y se citan. Los números se calcularon en
-Python (mpmath y sympy). Uso punto decimal, igual que en el código.
+Python (mpmath y sympy). Las rondas de revisión interna fueron chequeos independientes asistidos por IA (instancias de IA separadas que rehicieron las pruebas y las cuentas con su propio código), no arbitrajes humanos. Uso punto decimal, igual que en el código.
 \end{minipage}
 \end{center}
 
@@ -553,7 +554,8 @@ Sea $\sigma=\theta_1+\theta_2+\theta_3$.
       M_3=\int_0^{1-\beta}P\,dS+\frac{\beta^4}{4}.
       \]
       Plan: patas y después el bloque de paridad $[-\beta,\beta]^3$ (módulos iguales, signos pares).
-      Dual: $\varphi_i'(x)=P/x$ en las patas y $\varphi_i'(x)=x|x|$ en el bloque.
+      Dual: $\varphi_i'(l_i)=P/l_i$ en las patas izquierdas, $\varphi_i'(r_i)=a_ja_k$ en las
+      derechas (es $P/r_i$, pero escrito así es regular en $\rho=0$) y $\varphi_i'(x)=x|x|$ en el bloque.
       \estado{demostrado; usa un certificado por intervalos para la condición C; revisado internamente}
 \item \textbf{Fase 3} ($\sigma<-2$): todas las $\theta_i<0$. La curva pasa por $\rho=0$ y sigue con
       $\rho<0$ hasta un $\rho_T\in(-\tfrac15,-0.1165)$, la primera raíz de la condición de medias de
@@ -563,7 +565,8 @@ Sea $\sigma=\theta_1+\theta_2+\theta_3$.
       \]
       Plan: patas (con $\rho<0$ las tres coordenadas de la pata son negativas) y después un bloque
       negativo donde los $\log|X_i|$ son conjuntamente mezclables, de modo que $X_1X_2X_3=-\kappa_b$.
-      Dual: $\varphi_i'=P/x$ en las patas y $-\kappa_b/x$ en el bloque.
+      Dual: $\varphi_i'(l_i)=P/l_i$ en las patas izquierdas, $\varphi_i'(r_i)=a_ja_k$ en las derechas
+      (regular en $\rho=0$, donde $r_i=0$) y $-\kappa_b/x$ en el bloque.
       \estado{demostrado; usa otro certificado por intervalos; revisado internamente}
 \end{enumerate}
 \end{teorema}
@@ -572,7 +575,8 @@ Sea $\sigma=\theta_1+\theta_2+\theta_3$.
 \begin{enumerate}
 \item \textbf{La curva existe y llega al cruce.} Mientras $a_i>0$ y $\rho\in(0,1]$ la ecuación
       diferencial es suave. La curva sólo podría salir del dominio de tres maneras. $\rho\to0$ es
-      imposible, porque el Lema~\ref{lem:A} daría $K=-\tfrac12-\tfrac\sigma4<0$. $a_i\to0$ también,
+      imposible: en $\rho=0$ el Lema~\ref{lem:A} da $K=\tfrac{a_i}2(1-\tfrac{\theta_ia_i}2)>0$, pero
+      el conteo de masas $\sum M_i=\tfrac32+\tfrac\sigma4$ da $K=-\tfrac12-\tfrac\sigma4<0$. $a_i\to0$ también,
       porque las masas no cerrarían. Queda $\rho\to1$, y ahí el Lema~\ref{lem:A} da $a_i=K=\beta$.
 \item \textbf{Condición C.} Se reduce a una desigualdad en dos variables, $\Phi(w,t)<1$, en una
       región acotada usando la masa recorrida. Se certifica con aritmética de intervalos.
@@ -678,7 +682,7 @@ Por simetría ($X_1\mapsto-X_1$), $m_3(\theta)=-M_3(-\theta)$.
 ellos; da una cota inferior numérica.}\label{tab:ejemplos}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-$\theta$ & normalizado & $\sigma$ & fase & $M_3$ exacto & BRA del paper\\
+$\theta$ & normalizado & $\sigma$ & fase & $M_3$ & BRA del paper\\
 \midrule
 $(-0.99,-0.98,-0.97)$ & igual & $-2.94$ & 3 & $0.1845335\ldots$ & $\approx0.18$\\
 $(0.99,-0.99,0)$ & $(-0.99,-0.99,0)$ & $-1.98$ & 2 & $0.2398547335\ldots$ & $\approx0.24$\\
@@ -686,7 +690,9 @@ $(0.99,-0.99,0)$ & $(-0.99,-0.99,0)$ & $-1.98$ & 2 & $0.2398547335\ldots$ & $\ap
 \end{tabular}
 \end{table}
 
-En el primero, $\rho_T=-0.1491$, el bloque negativo tiene masa $0.161$ y producto constante
+En los dos ejemplos la estructura y la optimalidad están demostradas. El valor del segundo tiene
+forma cerrada (Teorema~\ref{thm:t}); el del primero no: es la fórmula exacta de la fase 3 evaluada
+numéricamente (cuadratura, 14 dígitos). En el primero, $\rho_T=-0.1491$, el bloque negativo tiene masa $0.161$ y producto constante
 $-\kappa_b=-0.00495$. En el segundo, el bloque de paridad tiene tamaño $\tfrac1{99}$
 (Ejemplo~\ref{ej:cruce}). En los dos, dejar los módulos comonótonos y optimizar sólo los signos con
 la Proposición~\ref{prop:signos} da mucho menos ($-0.089$ y $0.101$): el óptimo \emph{necesita}
@@ -702,8 +708,8 @@ romper la comonotonía.
       cajas) y el tramo $\rho<0$ de la fase 3 (unas $7\,500$ cajas). Es riguroso en la medida en que
       lo sean la librería y los scripts; no está formalizado en Lean.
 \item \textbf{Lo abierto.} La estructura exacta en $\sigma=-2$ fuera de $(-1,-1,0)$ (el valor sale por
-      continuidad); los bordes $|\theta_i|=1$ (también por continuidad, salvo $\theta=-1$ idéntico y
-      $(1,-1,0)$, que están probados aparte); la unicidad de $\rho_T$ (no hace falta); densidades no
+      continuidad); los bordes $|\theta_i|=1$ en las fases 2 y 3 (también por continuidad, salvo $\theta=-1$ idéntico y
+      $(1,-1,0)$, que están probados aparte; en la fase 1 los bordes están cubiertos); la unicidad de $\rho_T$ (no hace falta); densidades no
       lineales; $d\ge4$.
 \end{itemize}
 
