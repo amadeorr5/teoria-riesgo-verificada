@@ -113,7 +113,8 @@ Como $g$ es entera, $g(u_2)\le\max(g(u_1),g(u_3))+1$.
 
 **Chequeo exacto** (`exp95_psi_n2.py`, todo en $\mathbb Q$, todas las pmf $\sum_k(w_k/Q)U_k$ y todos los pares no ordenados):
 - $L=3$, $Q=4$: 0 brechas en 630 pares; $L=3$, $Q=6$: 0 en 3570 pares; $L=3$, $Q=8$: 0 en 13695 pares; $L=4$, $Q=4$: 0 en 2485 pares.
-- En todos, 0 niveles con patrón estricto (<k, >k, <k).
+- En $L=3$, $Q=6$ y en $L=4$, $Q=4$ (salidas `exp95_L3_Q6.txt`, `exp95_L4_Q4.txt`), 0 niveles con patrón estricto (<k, >k, <k).
+- La corrida $L=3$, $Q=8$ se hizo con la primera versión del test (empates no tratados como comodines). Su cuenta de brechas, 0, vale porque $\psi$ y $\varphi$ no dependían del test; la salida no se guardó.
 - La primera versión del test contaba los tramos con $g=k$ como "abajo". Así daba "no en U" en miles de niveles, aunque nunca hubo brecha. Con los empates como comodines da 0, como dice el Paso 4.
 
 **$n=3$: abierto.** Con tres componentes no hay un acoplamiento explícito que juegue el papel del contramonótono.
