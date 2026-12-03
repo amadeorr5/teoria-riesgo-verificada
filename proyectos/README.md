@@ -28,6 +28,7 @@ Una carpeta por proyecto, numerada en orden de inicio. Para arrancar uno nuevo, 
 | 22 | `22-meyer-cara` | ¿Existen medidas de riesgo v-Meyer que no sean λ-SD-consistentes para ningún λ? (radar R11; Laudage–Liebrich, arXiv:2509.24747, §5) | Resuelto (03/12) [D, N], sin revisión: no existen. Todo v-Meyer es b*(v)-SD-consistente (b* = sup R_v si R_v es continua); v-Meyer ⇔ (sup R_v)-Meyer para toda v (adenda `PRUEBA_SUP.md`, también para R_v discontinua); extiende el Thm unbounded |
 | 23 | `23-ciclos-patrones-sesgados` | ¿Para todo p ≠ 1/2 hay un ciclo no transitivo de tres patrones en carreras independientes? (radar R17; Riis–Paterson, arXiv:2601.16580, Pregunta 44) | En exploración (03/12): calculadora validada contra el censo del paper |
 | 24 | `24-contramonotona-distorsiones` | Inf-convolución contramonótona de medidas de distorsión heterogéneas con h_i cóncavas (radar R18; Ghossoub–Ren–Wang, arXiv:2412.00655, Conclusión) | Reclamado (03/12): fuente leída; riesgo de novedad por la tesis de Q. Ren (2026), a leer; idea de reducción a asignaciones de capas [C] |
+| 25 | `25-rvar-dfr` | Peor caso de RVaR con media (y varianza) dadas bajo DFR u otras nociones de envejecimiento (radar R20; Su–Hu–Zou, arXiv:2506.23073, Conclusión) | Reclamado (03/12) |
 | 02 | `02-recursion-panjer` (a crear) | Recursión de Panjer para la distribución del agregado | Planeado |
 | 03 | `03-stop-loss-ruina` (a crear) | Prima stop-loss y probabilidad de ruina a partir de Panjer | Planeado |
 
