@@ -47,3 +47,14 @@
   - Busqué esa configuración con `exp10_toque.py` (n = 4, 5, 6) y no apareció: el LP de Y fue siempre infactible.
 - **Familia para n par con Y determinada** (Z forzada a ser Y): no sirve. El LP no encuentra X ≤_{n-wcx} Y que viole el orden (n−1)-cx (n = 4 y 6). No hay familia explícita todavía.
 - **n = 10 [D, L]:** 2 certificados con N = 13, en 54 pares. El índice 0 está en `lean/ContraejemploN10.lean`; sin subir `maxHeartbeats` daba timeouts.
+
+## Intento 7 (2026-12-02): familia para todo n par y dualidad para n impar
+- **Toque con un solo átomo.** Con Y en una grilla fina (paso 1/4), las configuraciones de toque con un solo átomo de X por debajo **sí existen** para n par: 60/60 con n = 4, 35/40 con n = 6, 25/40 con n = 8. Para n impar, ninguna: 0/60 con n = 5 y 0/40 con n = 7. Antes no aparecían porque la grilla entera era demasiado gruesa.
+- **Teorema 6 [D]: la Conj. 5.1 es falsa para todo n par ≥ 4.** La construcción:
+  - X tiene un átomo p en 0, e Y un átomo q = 2^{d−1}p en 1/2;
+  - P(t) = p[1/2 + 2^{d−1}(t − 1/2)^d − t^d] cumple P(1) = P'(1) = 0 y es creciente en (1, ∞);
+  - un corte C^{d−1} da S = Pφ ≥ 0, y ω = ±dS^{(d)}/d! es la diferencia Y⁺ − X⁺;
+  - por el Lema 5, no existe Z.
+
+  La versión discreta usa nodos 2..d+2 y la positividad se verifica caso por caso (`exp11`, exacta para n = 4–12). El miembro con n = 4, escalado, tiene un certificado de Farkas y está en Lean (`FamiliaN4.lean`).
+- **n impar.** Lema 7 (dualidad en [−M, b], por Hahn–Banach, compacto contra cerrado) [D]. Falta acotar los λ_k uniformemente en M, o usar el enfoque de Kemperman con pesos. Obstáculo identificado: hay que excluir el toque con P_X|(−∞,t0] en la frontera del espacio de momentos.

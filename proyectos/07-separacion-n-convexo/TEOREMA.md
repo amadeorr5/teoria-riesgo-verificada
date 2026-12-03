@@ -202,3 +202,61 @@ Todos son $>0$. Para que $\lambda_d>0$ sea compatible con $\Psi\le0$ hace falta 
 ### 6.3 Familia explícita para todo $n$ par: **no lograda** [pendiente]
 - **Lo que no funciona** [N]. Con $Y$ "determinada" en $[\min Y,\max Y]$ (en la frontera del espacio de momentos, como dos átomos en los extremos con $n=4$, o tres átomos con $n=6$), $Z$ queda forzada a ser $Y$. Pero entonces el LP no encontró ningún $X\le_{n\text{-wcx}}Y$ que viole $X\le_{(n-1)\text{-cx}}Y$: la violación máxima fue $\approx10^{-13}$.
 - **Lo que hay.** Contraejemplos certificados con $n=4,6,8$ (Lean), y con $n=10$ (`exp09_cert_n10_libre_s1.json`, índice 0; Lean `lean/ContraejemploN10.lean`, sin `sorry`, con `maxHeartbeats` en 4000000; unos 2 min). Todos salen de la misma tubería.
+
+## 7. La Conjetura 5.1 es falsa para **todo** $n$ par $\ge4$ (02/12/2026, **sin revisión independiente**)
+
+**Teorema 6 [D].** Para cada $n\ge4$ par hay $X,Y$ acotadas, con $X\le_{n\text{-wcx}}Y$, para las que no existe ninguna $Z$ con $X\le_{(n-1)\text{-cx}}Z\le_{n\text{-cx}}Y$.
+
+*Construcción.* Sea $d=n-1$, que es impar y $\ge3$. Fijemos $p>0$ (se elige chico más abajo) y
+$$q=2^{d-1}p,\qquad P(t)=p\Big[\tfrac12+2^{d-1}\big(t-\tfrac12\big)^d-t^d\Big].$$
+
+1. **Propiedades de $P$.**
+   - $P(1)=p[\tfrac12+\tfrac12-1]=0$.
+   - $P'(t)=pd\,t^{d-1}\big[\big(\tfrac{t-1/2}{t/2}\big)^{d-1}-1\big]$, así que $P'(1)=0$, y $P'(t)>0$ para $t>1$ porque $\tfrac{t-1/2}{t/2}=2-\tfrac1t>1$. Por lo tanto $P>0$ en $(1,\infty)$.
+2. **Corte suave.** Sea $\varphi\in C^{d-1}(\mathbb R)$ polinomial a trozos y no creciente, con $\varphi=1$ en $(-\infty,2]$ y $\varphi=0$ en $[3,\infty)$. Por ejemplo, $\varphi(t)=1-I(t-2)$ en $[2,3]$, con $I$ el polinomio de grado $2d-1$ que vale $0$ en $0$, $1$ en $1$ y tiene derivadas $1,\dots,d-1$ nulas en ambos extremos.
+   - Sea $S=P\varphi$ en $[1,\infty)$. Entonces $S\ge0$, $S=P$ en $[1,2]$, $S=0$ en $[3,\infty)$, $S\in C^{d-1}$, y $S^{(d)}$ es de variación acotada.
+   - Sea $\omega=\tfrac{(-1)^{d+1}}{d!}\,dS^{(d)}$, una medida con signo soportada en $[2,3]$. Integrando por partes $d+1$ veces, $S(t)=\int(z-t)_+^d\,d\omega(z)$ para $t\ge1$.
+   - Para $t\le2$, $\int(z-t)^d\,d\omega$ es un polinomio de grado $d$ que coincide con $P$ en $[1,2]$, así que coincide con $P$ en todo $\mathbb R$.
+   - Como $\omega$ escala con $p$, para $p$ chico vale $\omega^\pm(\mathbb R)\le\tfrac12$ y $q\le\tfrac12$.
+   - Ponemos
+   $$X=p\,\delta_0+\omega^-+c_X\,\delta_4,\qquad Y=q\,\delta_{1/2}+\omega^++c_Y\,\delta_4,$$
+   con $c_X=1-p-\omega^-(\mathbb R)\ge0$ y $c_Y=1-q-\omega^+(\mathbb R)\ge0$.
+3. **Momentos.** Comparando los coeficientes de $(-t)^{d-k}$ en $\int(z-t)^d\,d\omega=P(t)$, y usando que $d$ es impar, sale
+$$m_k(\omega)=p\,0^k-q\,2^{-k}\quad(k=0,\dots,d-1),\qquad m_d(\omega)=\tfrac p2-q\,2^{-d}.$$
+   Entonces $EY^k-EX^k=q2^{-k}-p0^k+m_k(\omega)=0$ para $k\le d-1$, y la masa total da 1. Además $\Delta=EY^d-EX^d=\tfrac p2>0$.
+4. **$D\ge0$ y $D(1)=0$.** Con $d$ impar, $(w-t)_+^d=(w-t)^d+(t-w)_+^d$, así que $D(t)=\Delta+L_Y(t)-L_X(t)$, con $L_W(t)=E(t-W)_+^d$.
+   - Para $t\le1$ sólo cuentan los átomos $0$ y $\tfrac12$: $D(t)=\tfrac p2+q(t-\tfrac12)_+^d-p\,t_+^d$.
+   - Si $t\le0$, $D=\tfrac p2>0$.
+   - Si $0\le t\le\tfrac12$, $D=p(\tfrac12-t^d)>0$.
+   - Si $\tfrac12\le t\le1$, $D=P(t)$. Ahí $P'(t)\le0$ (la misma cuenta del punto 1 con $2-\tfrac1t\le1$) y $P(1)=0$, así que $D\ge0$.
+   - Para $t\ge1$, $D(t)=\int(z-t)_+^d\,d(\omega^+-\omega^-)=S(t)\ge0$ (la masa común en 4 se cancela).
+   - Por lo tanto $X\le_{n\text{-wcx}}Y$ y $D(1)=0$.
+5. **No existe $Z$.** $P_X$ restringida a $(-\infty,1]$ es el átomo $p\,\delta_0$, porque $\omega^-$ vive en $[2,3]$. Por el Lema 5 (con $t_0=1$, $\Delta>0$ y $n\ge4$), no existe $Z$. $\square$
+
+**Versión discreta con racionales [D, verificada en forma exacta, `exp11_familia_par.py`].** En lugar de $\varphi$ se usan nodos $k_j=2+j$, $j=0,\dots,d$. Se toma $S=P-\sum_jc_j(t-k_j)_+^d$, con los $c_j$ que hacen $S\equiv0$ para $t\ge k_d$, y $\omega=\sum_j(-c_j)\,\delta_{k_j}$. La positividad de $S$ ya no es automática, así que la verifiqué en forma exacta (mínimo de $D$ por tramos, con raíces reales) para $n=4,6,8,10,12$, y en todos los casos se cumplen todas las hipótesis del Lema 5. Para $n=4$:
+$$X=\{0:\tfrac1{256},\ 2:\tfrac{49}{768},\ 4:\tfrac{19}{256},\ 6:\tfrac{659}{768}\},\qquad Y=\{\tfrac12:\tfrac1{64},\ 3:\tfrac{55}{512},\ 5:\tfrac{29}{1536},\ 6:\tfrac{659}{768}\}.$$
+
+Este miembro de la familia, escalado por 2 (soporte $\{0,4,8,12\}$ y $\{1,6,10,12\}$), también está certificado en Lean, independientemente del Lema 5, con un certificado de Farkas global: `exp12_cert_familia.py` y `lean/FamiliaN4.lean` (sin `sorry`, axiomas estándar, $\mathrm{val}pprox6\cdot10^{-4}$).
+
+**Comentarios.**
+- La obstrucción para $n$ par es de "toque": $D$ se anula en $t_0=1$, donde $X$ tiene un solo átomo por debajo. El Lema 5 fuerza entonces $Z=X$ por encima de $t_0$, y una sola masa por debajo no deja lugar para subir el momento $d$.
+- Con $n$ impar la misma receta falla en el punto 4: con $d$ par, $D=\Delta-L_Y+L_X$, y la cuenta cambia de signo. Además, la búsqueda [N] de configuraciones de toque con un solo átomo dio **0 de 100** para $n=5,7$ y **120 de 140** para $n=4,6,8$ (`exp10_toque.py`, y `toque2` en el scratchpad, con $Y$ en una grilla de paso $\tfrac14$).
+
+## 8. $n$ impar: hacia la prueba (02/12/2026) [parcial]
+
+**Lema 7 (dualidad en un compacto) [D].** Fijemos $M$ con $[-M,b]\supset\operatorname{supp}X\cup\operatorname{supp}Y$, donde $b=\max Y$. Con $n$ impar, $Z\le_{n\text{-cx}}Y$ implica $Z\le b$. No existe $Z$ con valores en $K=[-M,b]$ si y sólo si hay $\lambda\in\mathbb R^{d+1}$ y medidas $\alpha,\nu\ge0$ en $K$ con $\Psi\le0$ en $K$ y $\mathrm{val}>0$ (las sumas se reemplazan por integrales).
+
+*Prueba.*
+1. El conjunto $\mathcal C=\{((\int z^k d\mu)_k,\ \int(z-\cdot)_+^{d-1}d\mu,\ \int(z-\cdot)_+^{d}d\mu):\mu\in\mathcal P(K)\}$ es convexo y compacto en $\mathbb R^d\times C(K)^2$. Es la imagen continua de $\mathcal P(K)$, que es compacto débil-*, y los núcleos son conjuntamente continuos en $K\times K$.
+2. Las restricciones con $t<-M$ son redundantes, por los momentos.
+3. El conjunto objetivo $\{m\}\times\{f\ge A\}\times\{f\le B\}$ es convexo y cerrado.
+4. Si $\mathcal C$ y el objetivo son disjuntos, Hahn–Banach los separa estrictamente con un funcional $(\lambda,\alpha,-\nu)$. La separación es finita sólo si $\alpha,\nu\ge0$, y el supremo sobre $\mathcal P(K)$ se alcanza en átomos. $\square$
+
+(Es el teorema de Kemperman (1968) en este caso particular. No hace falta un punto de Slater, porque la separación es entre un compacto y un cerrado.)
+
+**Qué falta [C].**
+- Hay que mostrar que, para $M$ grande, ningún certificado en $[-M,b]$ tiene $\mathrm{val}>0$.
+- La identidad $\mathrm{val}=E\Psi(X)+\lambda_d\Delta-\int D\,d\nu$ sigue valiendo. Pero ahora $\Psi\le0$ sólo en $[-M,b]$, así que $\lambda_d>0$ ya no está excluido.
+- Probando con la medida $(1-\varepsilon)P_X+\varepsilon\delta_{-M}$, con $\varepsilon M^d=\Delta$, se obtiene $\mathrm{val}\le O(\sum_k|\lambda_k|/M)$. Haría falta acotar los $\lambda_k$ uniformemente en $M$ (normalizando $\alpha(K)+\nu(K)=1$).
+- Una ruta alternativa, la que sugiere el coordinador, es la compactificación por un punto, con el peso $1+|z|^d$ (Kemperman trata dominios no acotados con pesos).
+- **Obstáculo concreto:** el Lema 5 generalizado. Si $D(t_0)=0$ y $P_X|_{(-\infty,t_0]}$ tiene "índice" menor que $d/2$ (está en la frontera del espacio de momentos de orden $d-1$), entonces no existe $Z$. Por lo tanto, cualquier prueba para $n$ impar tiene que mostrar, en particular, que esas configuraciones de toque **no pueden darse** con $d$ par. Numéricamente no se dan [N], pero no lo probé.

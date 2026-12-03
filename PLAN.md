@@ -467,3 +467,6 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - la Conj. 5.2 cae en (4,2), (4,1), (4,3,2) y (4,3,1);
   - la corrección "supp X ⊂ [min Y, max Y]" es falsa (Lean `Casco.lean`);
   - con n = 5 y n = 7 no aparece ningún contraejemplo. Conjetura: vale si n es impar y falla si n es par; probar n = 5 es el paso siguiente.
+- **(Prover R13, cont. 3, 02/12/2026) Proyecto 07:**
+  - la Conj. 5.1 es falsa para **todo n par ≥ 4** (Teorema 6: familia explícita vía el lema del toque; el miembro n = 4 en Lean);
+  - para n impar sólo se afirma que no se encontraron contraejemplos con n = 5 y 7; el Teorema 4 (no hay certificado) y la dualidad en compactos están listos, y falta una cota uniforme.

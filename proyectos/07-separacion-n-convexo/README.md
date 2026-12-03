@@ -40,6 +40,8 @@ Con n = 2 es la separación clásica, y con n = 3 la prueban ellos. Para n ≥ 4
 - **n = 6 [D, L]:** también es contraejemplo (`lean/ContraejemploN6.lean`).
 - **n = 8 [D, L]:** 3 certificados exactos (`exp09_cert_n8_libre_s1.json`); uno en `lean/ContraejemploN8.lean`.
 - **n = 10 [D, L]:** `lean/ContraejemploN10.lean`.
+- **Todo n par ≥ 4 [D] (Teorema 6, TEOREMA §7, sin revisar):** hay una familia explícita de contraejemplos. Usa el "lema del toque": D(1) = 0, y X tiene un solo átomo en (−∞, 1]. La versión discreta con racionales está verificada en forma exacta para n = 4–12 (`exp11`). El miembro con n = 4 está en Lean (`lean/FamiliaN4.lean`).
+- **n impar [parcial]:** dualidad de Farkas en compactos (Lema 7, al estilo Kemperman). Falta acotar los coeficientes uniformemente en M.
 - **n impar, Teorema 4 [D] (TEOREMA §6, sin revisar):** ningún certificado de Farkas sirve si n es impar. La existencia de Z sigue sin probarse.
 - **supp X ⊂ [min Y, max Y] no alcanza [D, L]:** hay un contraejemplo con n = 4 (`lean/Casco.lean`). El de n = 6 también cumple esa condición.
 - **n impar [N, C]:** con n = 5 y n = 7 no se encontraron contraejemplos (unos 2650 pares). Públicamente sólo se afirma eso. Con n impar, Z puede poner masa a la izquierda del soporte, y si se le prohíbe aparecen pares infactibles. Conjetura: 5.1 vale si n es impar y falla si n es par ≥ 4.
@@ -56,7 +58,6 @@ Con n = 2 es la separación clásica, y con n = 3 la prueban ellos. Para n ≥ 4
 - 2026-12-02: certificado global en ℝ, con un término −κ(51/50 − z)₊³ sacado del Lema 2. Así Lean no necesita un lema de soporte.
 
 ## Qué sigue
-- Una construcción explícita para todo n par.
 - Probar (o refutar) que vale para n impar, empezando por n = 5.
 - Una caracterización correcta para n par: la condición de soporte no alcanza.
 
