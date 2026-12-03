@@ -15,6 +15,7 @@ Una carpeta por proyecto, numerada en orden de inicio. Para arrancar uno nuevo, 
 | 09 | `09-afpo-orden-convexo` | Estática comparativa en orden convexo de las reglas AFPO (radar R21; Niakh, EAJ 2025, Conj. 5.3) | Conj. 5.3 refutada (02/12): contraejemplo exacto en Lean, falla para los dos participantes; obstrucción general y caracterización n = 2 (CRRA con igual σ) en papel; revisada, correcciones aplicadas |
 | 10 | `10-ruina-condicionada-simetria` | Simetría en p y q de la ley de la duración condicionada en la ruina del jugador con q(i)/p(i) constante (radar R24; Lorek–Markowski, MCAP 2025, Conj. 2.9) | Conj. 2.9 demostrada (02/12), en papel y en Lean sin `sorry`, revisada; el método es de Beyer–Waterman (1977); lo nuevo es el cierre, el Lean y la recíproca (N = 3, contraejemplo con N = 4) |
 | 11 | `11-bienestar-reaseguradores` | Monotonía del bienestar de los reaseguradores en el grado de competencia (radar R25; Liang–Xia–Zou, IME 119, 2024) | Afirmación demostrada (02/12), en papel y en Lean sin `sorry`; error en la fórmula (4.1) del paper; forma cerrada de f_i*; falta revisión |
+| 12 | `12-supermodular-comonotono-d2` | Cota comonótona en orden supermodular en d = 2 sin media finita (radar R22; Côté–Wang, IME 128, 2026) | Pregunta abierta respondida: sí, vale (02/12); núcleo en Lean sin `sorry`; falta revisión |
 | 02 | `02-recursion-panjer` (a crear) | Recursión de Panjer para la distribución del agregado | Planeado |
 | 03 | `03-stop-loss-ruina` (a crear) | Prima stop-loss y probabilidad de ruina a partir de Panjer | Planeado |
 
