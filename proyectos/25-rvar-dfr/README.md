@@ -1,13 +1,21 @@
 # 25 — Peor caso de RVaR bajo DFR (radar R20)
 
-**Estado:** En exploración (03/12/2026). Caso de la media resuelto en forma cerrada [D, N], sin revisión: sup RVaR = κ o e^{κ−1}, con κ = RVaR(Exp(1)); inf = 0 si β < 1. Media y varianza: conjetura de un quiebre interior [C].
+**Estado:** En exploración (03/12/2026).
+- **Sólo media:** resuelto en forma cerrada y revisado (`revision.md`, bf19c57: correcto). sup RVaR = κ o e^{κ−1}, con κ = RVaR(Exp(1)); inf = 0 si β < 1. Es la parte de **media** del primer ítem de §6 de la fuente, no el ítem entero.
+- **Convención.** En la convención de Barlow–Proschan (átomo en 0 permitido) el sup es un **máximo**, alcanzado por (1−p)δ₀ + p·Exp(media 1/p). En la lectura literal de la Def. 2.1 de la fuente (con densidad) no se alcanza.
+- **Media y varianza:** Teorema 2 (PRUEBA §3) [D, N], **sin revisión**; cuenta como [C] hasta que se revise.
+  - Estructura: el extremo tiene a lo sumo un quiebre, en c ∈ [κ−2, κ−1], más una pendiente en 0.
+  - Hay tres regímenes, dos de ellos en forma cerrada: V = (m₂/2)(κ − ln(m₂/2)) si 2e^{κ−2} ≤ m₂ ≤ 2e^{κ−1}.
+  - El régimen mixto queda en una ecuación escalar explícita. La unicidad de su raíz es [N].
 **Inicio:** 2026-12-03
 
 ## Enunciado
-Su, Hu & Zou, *Extreme-case Range Value-at-Risk under increasing failure rate*, arXiv:2506.23073, Conclusión: "How to find the extreme-case RVaR under the mean/variance ambiguity sets of distributions with DFR property or other ageing notions?" Dadas la media (y la varianza) de X ≥ 0 con ley DFR, hallar sup e inf de RVaR_{α,β}(X) y las leyes extremas. A verificar en la fuente.
+Su, Hu & Zou, *Extreme-case Range Value-at-Risk under increasing failure rate*, arXiv:2506.23073, Conclusión: "How to find the extreme-case RVaR under the mean/variance ambiguity sets of distributions with DFR property or other ageing notions?" Dadas la media (y la varianza) de X ≥ 0 con ley DFR, hallar sup e inf de RVaR_{α,β}(X) y las leyes extremas. Verificado en la fuente TeX (v1, única versión).
 
 ## Novedad / estado del arte
-Pendiente: leer la fuente TeX y buscar trabajos posteriores (los autores dicen que es "ongoing research").
+- **Clásico:** Barlow–Marshall (1964) para VaR, el caso TVaR (trivial), el inf coherente (orden convexo) y la representación por la tasa acumulada.
+- **Nuevo:** la forma cerrada del sup de RVaR_{α,β} con 0 < α < β < 1 y su vínculo con la pregunta de Su–Hu–Zou. No es una técnica nueva.
+- No hay trabajos posteriores sobre DFR (arXiv, OpenAlex, Crossref y la revisión; búsqueda del 2026-12-03).
 
 ## Plan
 1. Leer la fuente y fijar convenciones (RVaR, DFR, conjuntos de ambigüedad).
@@ -16,6 +24,9 @@ Pendiente: leer la fuente TeX y buscar trabajos posteriores (los autores dicen q
 
 ## Decisiones
 - 2026-12-03: se elige R20 entre los ítems sin atacar. R6 tiene dos grupos activos y es combinatoria pura; R8 probablemente está refutado (Zenodo); R12 ya está resuelto; R15 es reformalización; R29 ya tiene prueba en el radar y sólo falta empaquetarla. R20 es investigación abierta y actuarial.
+
+- 2026-12-03: se aplicaron las precisiones de la revisión: alcance, las dos convenciones, encuadre de la novedad, finitud en el Corolario, DFRA como esbozo, y la observación sobre 𝓕* y el Thm 3.4.
+- 2026-12-03: para media y varianza se eligió KKT (separación en ℝ³ más análisis de convexidad de ψ por tramos) en lugar de intercambio. Da la estructura por necesidad, y el régimen u = 1 por un certificado de suficiencia autocontenido.
 
 ## Fuentes
 - arXiv:2506.23073.

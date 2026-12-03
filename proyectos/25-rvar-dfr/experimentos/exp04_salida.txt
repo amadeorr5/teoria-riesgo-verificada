@@ -1,0 +1,64 @@
+== RVaR(0.5,0.9); kappa=1.2908; umbrales m2: 2e^(k-2)=0.9841, 2e^(k-1)=2.6750
+   m2= 2.05: formula=1.297747 [u=1]  1-D=1.297747  dif=+4.8e-13  max psi=-8.9e-13  Psi(0)=-2.3e-04  eta=0.133
+   m2= 2.30: formula=1.323680 [u=1]  1-D=1.323680  dif=+6.5e-11  max psi=-6.1e-13  Psi(0)=-8.7e-03  eta=0.076
+   m2= 2.50: formula=1.334555 [u=1]  1-D=1.334555  dif=+1.9e-10  max psi=-3.6e-13  Psi(0)=-2.5e-02  eta=0.034
+   m2= 3.00: formula=1.337481 [solo media]  1-D=1.337481  dif=-2.2e-16
+   m2= 4.00: formula=1.337481 [solo media]  1-D=1.337481  dif=-2.2e-16
+   m2= 5.00: formula=1.337481 [solo media]  1-D=1.337481  dif=-2.2e-16
+   m2= 8.00: formula=1.337481 [solo media]  1-D=1.337481  dif=-2.2e-16
+   m2=10.00: formula=1.337481 [solo media]  1-D=1.337481  dif=-2.2e-16
+   m2=20.00: formula=1.337481 [solo media]  1-D=1.337481  dif=-2.2e-16
+== RVaR(0.8,0.95); kappa=2.1473; umbrales m2: 2e^(k-2)=2.3175, 2e^(k-1)=6.2996
+   m2= 2.05: formula=2.175857 [mixto c=0.2042 u=0.1209]  1-D=2.175857  dif=+2.8e-14  max psi=+2.6e-09  Psi(0)=+2.6e-09  eta=0.563
+   m2= 2.30: formula=2.308718 [mixto c=0.1505 u=0.9282]  1-D=2.308718  dif=+8.4e-14  max psi=-2.6e-12  Psi(0)=-3.8e-10  eta=0.503
+   m2= 2.50: formula=2.405245 [u=1]  1-D=2.405245  dif=+2.8e-11  max psi=-3.4e-12  Psi(0)=-2.0e-03  eta=0.462
+   m2= 3.00: formula=2.612812 [u=1]  1-D=2.612812  dif=+2.0e-10  max psi=-3.3e-12  Psi(0)=-2.4e-02  eta=0.371
+   m2= 4.00: formula=2.908385 [u=1]  1-D=2.908385  dif=+6.2e-10  max psi=-2.8e-12  Psi(0)=-1.7e-01  eta=0.227
+   m2= 5.00: formula=3.077623 [u=1]  1-D=3.077623  dif=+2.5e-09  max psi=-1.9e-12  Psi(0)=-4.5e-01  eta=0.116
+   m2= 8.00: formula=3.149803 [solo media]  1-D=3.149803  dif=-4.4e-16
+   m2=10.00: formula=3.149803 [solo media]  1-D=3.149803  dif=-4.4e-16
+   m2=20.00: formula=3.149803 [solo media]  1-D=3.149803  dif=-4.4e-16
+   rama mixta: c en (0.1473, c0=0.2171); M monotona decreciente: True; M(k-2)=2.3175, M(c0-)=2.0002
+== RVaR(0.9,0.99); kappa=3.0467; umbrales m2: 2e^(k-2)=5.6967, 2e^(k-1)=15.4853
+   m2= 2.05: formula=3.110270 [mixto c=1.3993 u=0.0175]  1-D=3.110270  dif=+4.2e-14  max psi=+4.3e-08  Psi(0)=+4.3e-08  eta=1.245
+   m2= 2.30: formula=3.396464 [mixto c=1.3234 u=0.1021]  1-D=3.396464  dif=-8.9e-16  max psi=-2.2e-12  Psi(0)=-1.3e-07  eta=1.060
+   m2= 2.50: formula=3.598187 [mixto c=1.2805 u=0.1667]  1-D=3.598187  dif=-3.7e-13  max psi=-8.0e-12  Psi(0)=-5.4e-08  eta=0.962
+   m2= 3.00: formula=4.035932 [mixto c=1.2069 u=0.3187]  1-D=4.035932  dif=+8.9e-16  max psi=-2.7e-16  Psi(0)=-2.0e-08  eta=0.804
+   m2= 4.00: formula=4.746368 [mixto c=1.1224 u=0.5932]  1-D=4.746368  dif=-6.1e-14  max psi=+1.4e-08  Psi(0)=+1.4e-08  eta=0.637
+   m2= 5.00: formula=5.333485 [mixto c=1.0721 u=0.8400]  1-D=5.333485  dif=-3.8e-13  max psi=+3.0e-10  Psi(0)=+3.0e-10  eta=0.545
+   m2= 8.00: formula=6.641792 [u=1]  1-D=6.641792  dif=+1.4e-08  max psi=-5.3e-12  Psi(0)=-5.5e-01  eta=0.330
+   m2=10.00: formula=7.186522 [u=1]  1-D=7.186522  dif=+6.8e-09  max psi=-6.5e-12  Psi(0)=-1.3e+00  eta=0.219
+   m2=20.00: formula=7.742637 [solo media]  1-D=7.742637  dif=+1.8e-15
+   rama mixta: c en (1.0467, c0=1.4194); M monotona decreciente: True; M(k-2)=5.6967, M(c0-)=2.0003
+== RVaR(0.95,0.995); kappa=3.7399; umbrales m2: 2e^(k-2)=11.3934, 2e^(k-1)=30.9705
+   m2= 2.05: formula=3.852057 [mixto c=2.2272 u=0.0109]  1-D=3.852057  dif=+0.0e+00  max psi=-1.4e-11  Psi(0)=-6.7e-07  eta=2.181
+   m2= 2.30: formula=4.339555 [mixto c=2.1295 u=0.0612]  1-D=4.339555  dif=-8.9e-16  max psi=-1.5e-11  Psi(0)=-4.8e-07  eta=1.766
+   m2= 2.50: formula=4.671902 [mixto c=2.0792 u=0.0977]  1-D=4.671902  dif=+8.9e-16  max psi=-1.5e-11  Psi(0)=-2.0e-07  eta=1.569
+   m2= 3.00: formula=5.375196 [mixto c=1.9981 u=0.1796]  1-D=5.375196  dif=+0.0e+00  max psi=+2.7e-09  Psi(0)=+2.7e-09  eta=1.275
+   m2= 4.00: formula=6.488154 [mixto c=1.9111 u=0.3187]  1-D=6.488154  dif=+4.4e-15  max psi=+2.8e-09  Psi(0)=+2.8e-09  eta=0.988
+   m2= 5.00: formula=7.393811 [mixto c=1.8614 u=0.4379]  1-D=7.393811  dif=-1.6e-14  max psi=-3.7e-12  Psi(0)=-1.0e-07  eta=0.836
+   m2= 8.00: formula=9.520930 [mixto c=1.7837 u=0.7315]  1-D=9.520930  dif=+1.0e-11  max psi=-1.6e-11  Psi(0)=-7.8e-08  eta=0.616
+   m2=10.00: formula=10.670525 [mixto c=1.7549 u=0.8955]  1-D=10.670525  dif=-1.3e-11  max psi=-5.0e-12  Psi(0)=-7.0e-08  eta=0.539
+   m2=20.00: formula=14.373044 [u=1]  1-D=14.373044  dif=+7.8e-09  max psi=-1.3e-11  Psi(0)=-3.8e+00  eta=0.219
+   rama mixta: c en (1.7399, c0=2.2556); M monotona decreciente: True; M(k-2)=11.3933, M(c0-)=2.0000
+== RVaR(0.99,0.999); kappa=5.3493; umbrales m2: 2e^(k-2)=56.9671, 2e^(k-1)=154.8527
+   m2= 2.05: formula=5.747575 [mixto c=3.9864 u=0.0059]  1-D=5.747575  dif=+1.8e-15  max psi=+7.6e-06  Psi(0)=+7.6e-06  eta=7.465
+   m2= 2.30: formula=7.267736 [mixto c=3.8250 u=0.0297]  1-D=7.267736  dif=-2.7e-15  max psi=+1.2e-07  Psi(0)=+1.2e-07  eta=5.150
+   m2= 2.50: formula=8.210509 [mixto c=3.7608 u=0.0455]  1-D=8.210509  dif=+7.8e-12  max psi=+9.0e-08  Psi(0)=+9.0e-08  eta=4.348
+   m2= 3.00: formula=10.095902 [mixto c=3.6713 u=0.0783]  1-D=10.095902  dif=-7.1e-15  max psi=+6.4e-08  Psi(0)=+6.4e-08  eta=3.331
+   m2= 4.00: formula=12.933775 [mixto c=3.5869 u=0.1301]  1-D=12.933775  dif=+1.2e-14  max psi=+5.8e-08  Psi(0)=+5.8e-08  eta=2.473
+   m2= 5.00: formula=15.179230 [mixto c=3.5425 u=0.1722]  1-D=15.179230  dif=-1.8e-14  max psi=+3.2e-08  Psi(0)=+3.2e-08  eta=2.056
+   m2= 8.00: formula=20.349493 [mixto c=3.4769 u=0.2715]  1-D=20.349493  dif=-2.8e-14  max psi=+3.9e-08  Psi(0)=+3.9e-08  eta=1.483
+   m2=10.00: formula=23.111189 [mixto c=3.4537 u=0.3254]  1-D=23.111189  dif=-7.8e-14  max psi=+2.1e-08  Psi(0)=+2.1e-08  eta=1.292
+   m2=20.00: formula=33.501040 [mixto c=3.3998 u=0.5306]  1-D=33.501040  dif=+5.0e-14  max psi=+1.3e-06  Psi(0)=+1.3e-06  eta=0.869
+   rama mixta: c en (3.3493, c0=4.0522); M monotona decreciente: True; M(k-2)=56.9656, M(c0-)=2.0001
+== RVaR(0.7,0.75); kappa=1.2924; umbrales m2: 2e^(k-2)=0.9856, 2e^(k-1)=2.6792
+   m2= 2.05: formula=1.299364 [u=1]  1-D=1.299364  dif=+1.2e-12  max psi=-8.9e-13  Psi(0)=-2.3e-04  eta=0.134
+   m2= 2.30: formula=1.325494 [u=1]  1-D=1.325494  dif=+2.1e-12  max psi=-6.1e-13  Psi(0)=-8.7e-03  eta=0.076
+   m2= 2.50: formula=1.336527 [u=1]  1-D=1.336527  dif=+1.0e-10  max psi=-3.7e-13  Psi(0)=-2.5e-02  eta=0.035
+   m2= 3.00: formula=1.339592 [solo media]  1-D=1.339592  dif=+2.2e-16
+   m2= 4.00: formula=1.339592 [solo media]  1-D=1.339592  dif=+2.2e-16
+   m2= 5.00: formula=1.339592 [solo media]  1-D=1.339592  dif=+2.2e-16
+   m2= 8.00: formula=1.339592 [solo media]  1-D=1.339592  dif=+2.2e-16
+   m2=10.00: formula=1.339592 [solo media]  1-D=1.339592  dif=+2.2e-16
+   m2=20.00: formula=1.339592 [solo media]  1-D=1.339592  dif=+2.2e-16
