@@ -5,14 +5,17 @@ Fecha: 2026-12-03. Marcas: **[D]** demostrado en papel, **[N]** chequeo numéric
 
 Este archivo resuelve la [C] que quedó en `PRUEBA.md` §3, Corolario 3.5: qué pasa si R_v es discontinua y b*(v) < sup R_v. No modifica `PRUEBA.md`, que está en revisión; todo lo que dice `PRUEBA.md` sigue siendo cierto. Lo que cambia es esto:
 - la caracterización correcta es con **sup R_v** (puntual), para **toda** v ∈ 𝒰(ℝ);
-- la versión con b*(v) **falla** cuando b*(v) < sup R_v.
+- cuando b*(v) < sup R_v **falla la recíproca** "b*(v)-Meyer ⇒ v-Meyer". El Teorema 3.3 de `PRUEBA.md` (v-Meyer ⇒ b*(v)-Meyer) sigue siendo cierto, pero no es óptimo. (Redacción precisada el 2026-12-03, según la revisión.)
+
+Todo el archivo supone, como la fuente (l. 261), que (Ω, 𝓕, ℙ) es **sin átomos**. Es esencial: ver `PRUEBA.md`, Observación 3.3a.
 
 ## 1. Lema 3.2' (paso puntual, sin intervalo) [D]
 
-**Enunciado.** Sean v ∈ 𝒰(ℝ) (sólo dos veces derivable), x₀ ∈ ℝ y γ < R_v(x₀). Sean a < b, p ∈ [0,1], A = (1−p)δ_a + pδ_b y z > CE_γ(A). Entonces, para toda v-Meyer ρ, toda H de soporte compacto y todo q ∈ (0,1]:
+**Enunciado.** Sea (Ω, 𝓕, ℙ) sin átomos. Sean v ∈ 𝒰(ℝ) (sólo dos veces derivable), x₀ ∈ ℝ y γ < R_v(x₀). Sean a < b, p ∈ [0,1], A = (1−p)δ_a + pδ_b y z > CE_γ(A). Entonces, para toda v-Meyer ρ, toda H de soporte compacto y todo q ∈ (0,1]:
 ρ((1−q)H + qA) ≥ ρ((1−q)H + qδ_z).
 
 *Prueba.*
+0. **Caso trivial.** Si z ≥ b, entonces A ≤_st δ_z y alcanza la antitonía. En lo que sigue, a ≤ CE_γ(A) < z < b. (Agregado el 2026-12-03, según la revisión.)
 1. **Paso elemental.** Para s > 0 sea π_s ∈ (0,1) definido por π_s v(x₀+s) + (1−π_s) v(x₀−s) = v(x₀). Sea S_s la ley de dos puntos {−s, +s} con probabilidades 1−π_s y π_s.
    - Entonces CE_v(x₀ + S_s) = x₀. Por el Lema `lem:certainty`(a) de la fuente, x₀ + S_s ≤_v δ_{x₀}.
    - Como en el Lema 3.1 de `PRUEBA.md`, sumar una parte común y trasladar por x₀ − y da ρ((1−q)H + q(y + S_s)) ≥ ρ((1−q)H + qδ_y) para todo y.
@@ -29,7 +32,7 @@ Este archivo resuelve la [C] que quedó en `PRUEBA.md` §3, Corolario 3.5: qué 
 
 ## 2. Teorema 3.3' [D]
 
-**Enunciado.** Sean v ∈ 𝒰(ℝ) y s̄ := sup_ℝ R_v ∈ (−∞, ∞].
+**Enunciado.** Sean (Ω, 𝓕, ℙ) sin átomos, v ∈ 𝒰(ℝ) y s̄ := sup_ℝ R_v ∈ (−∞, ∞].
 - (i) Si s̄ < ∞: ρ es v-Meyer ⇔ ρ es s̄-SD-consistente.
 - (ii) Si s̄ = ∞: las únicas v-Meyer son ρ(0) − ess inf X.
 
@@ -39,7 +42,9 @@ Este archivo resuelve la [C] que quedó en `PRUEBA.md` §3, Corolario 3.5: qué 
 
 Con esto ya no hacen falta b*(v) ni el argumento de Baire de `PRUEBA.md`.
 
-## 3. La versión con b*(v) falla si b*(v) < sup R_v [D]
+## 3. Si b*(v) < sup R_v, falla la recíproca b*(v)-Meyer ⇒ v-Meyer [D]
+
+El Teorema 3.3 de `PRUEBA.md` (v-Meyer ⇒ b*(v)-Meyer) sigue siendo cierto. Lo que muestra esta sección es que no es óptimo.
 
 **Proposición.** Si R_v(x₀) > β para algún x₀, la medida entrópica ρ_β(X) = (1/β) log E e^{−βX} (−E X si β = 0) es β-Meyer pero **no** es v-Meyer.
 
@@ -49,6 +54,8 @@ Con esto ya no hacen falta b*(v) ni el argumento de Baire de `PRUEBA.md`.
 3. Pero CE_β(x₀ + S_s) − x₀ = s²(R_v(x₀) − β)/2 + o(s²) > 0 para s chico. Entonces ρ_β(x₀ + S_s) < ρ_β(δ_{x₀}), y se viola la v-consistencia. □
 
 **Existencia de v con b*(v) < sup R_v.** Sea g una derivada de Pompeiu: g = F' para una F derivable, g ≥ 0, g = 0 en un conjunto denso y g ≢ 0 (Pompeiu 1907). Ponemos v' := e^{−F} y v(x) := ∫_0^x v'.
+- **Extensión a ℝ.** La construcción clásica vive en un intervalo compacto. Sea f(x) = Σ_n a_n (x − q_n)^{1/3}, con (q_n) una enumeración de ℚ ∩ [0,1] y a_n > 0 sumables. Sea P := f^{-1} : [f(0), f(1)] → [0,1]. P es derivable, con P' = 1/f'(P) ≥ 0, y P' = 0 en los puntos f(q_n), que son densos. Como 0 y 1 son racionales, P' = 0 en los dos extremos.
+- Trasladamos y reescalamos a [0, 1] y pegamos periódicamente: F(x) := k·P̃(1) + P̃(x − k) en [k, k+1]. En los enteros, las dos derivadas laterales valen 0, así que F es derivable en ℝ, con g := F' ≥ 0, ceros densos y g ≢ 0. (Agregado el 2026-12-03, según la revisión.)
 - v' es derivable, con v'' = −g v', así que v ∈ 𝒰(ℝ) y R_v = g.
 - {g ≥ c} no contiene intervalos para ningún c > 0, porque el cero de g es denso. Como g ≥ 0, b*(v) = 0 < sup g.
 - Por la Proposición con β = 0, −E es 0-Meyer (SSD-consistente) pero no v-Meyer.

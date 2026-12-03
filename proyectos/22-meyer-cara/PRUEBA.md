@@ -67,7 +67,7 @@ El bloqueo del Intento 1 era éste: una contracción entre dos puntos lejanos ne
 - Si ρ es v-Meyer, es invariante en ley: X =_d Y implica X ≤_v Y y Y ≤_v X. Escribimos ρ(F) para una ley F con soporte compacto. Como el espacio es sin átomos, toda ley así se realiza, y F ≤_st G implica ρ(F) ≥ ρ(G) (acoplamiento por cuantiles y antitonía).
 
 ### Lema 3.1 (paso local) [D]
-Sean γ ∈ ℝ y J = [c−ε, c+ε], con ε > 0 y R_v ≥ γ en J. Sean H una ley de soporte compacto, q ∈ (0,1], y y ∈ ℝ. Sea B una ley con soporte en [y−ε, y+ε] y CE_γ(B) ≤ y. Entonces ρ((1−q)H + qB) ≥ ρ((1−q)H + qδ_y).
+Sea (Ω, 𝓕, ℙ) **sin átomos** (como en la fuente, l. 261). Sean γ ∈ ℝ y J = [c−ε, c+ε], con ε > 0 y R_v ≥ γ en J. Sean H una ley de soporte compacto, q ∈ (0,1], y y ∈ ℝ. Sea B una ley con soporte en [y−ε, y+ε] y CE_γ(B) ≤ y. Entonces ρ((1−q)H + qB) ≥ ρ((1−q)H + qδ_y).
 
 *Prueba.*
 1. Sean X ~ (1−q)H + qB, Y ~ (1−q)H + qδ_y, y s := c − y.
@@ -75,10 +75,10 @@ Sean γ ∈ ℝ y J = [c−ε, c+ε], con ε > 0 y R_v ≥ γ en J. Sean H una l
 3. Sea ψ := w ∘ φ_γ^{-1} en φ_γ([y−ε, y+ε]). Es dos veces derivable, con ψ'' = (w'/φ_γ'²)·(R_{φ_γ} − R_w) ∘ φ_γ^{-1} ≤ 0, así que ψ es cóncava.
 4. Por Jensen, E w(B) = E ψ(φ_γ(B)) ≤ ψ(E φ_γ(B)) = ψ(φ_γ(CE_γ(B))) ≤ ψ(φ_γ(y)) = w(y).
 5. Entonces E u(X+s) − E u(Y+s) = q(E w(B) − w(y)) ≤ 0. Como u ∈ 𝒰_v es arbitraria, X+s ≤_v Y+s (las dos son acotadas, así que están en 𝓛¹_v).
-6. Por ser ρ v-Meyer y cash-aditiva, ρ(X) = ρ(X+s) − s ≥ ρ(Y+s) − s = ρ(Y). □
+6. Por ser ρ v-Meyer y cash-aditiva, ρ(X) = ρ(X+s) + s ≥ ρ(Y+s) + s = ρ(Y). □ (Signo corregido el 2026-12-03, según la revisión; antes decía "− s", lo que no cambiaba la conclusión.)
 
 ### Lema 3.2 (dos puntos, por ruina del jugador en finitos pasos) [D]
-Sean γ < b*(v), a < b, p ∈ [0,1], A := (1−p)δ_a + pδ_b y z > CE_γ(A). Entonces, para toda H de soporte compacto y todo q ∈ (0,1]:
+Sea el espacio **sin átomos**. Sean γ < b*(v), a < b, p ∈ [0,1], A := (1−p)δ_a + pδ_b y z > CE_γ(A). Entonces, para toda H de soporte compacto y todo q ∈ (0,1]:
 ρ((1−q)H + qA) ≥ ρ((1−q)H + qδ_z).
 
 *Prueba.*
@@ -95,7 +95,7 @@ Sean γ < b*(v), a < b, p ∈ [0,1], A := (1−p)δ_a + pδ_b y z > CE_γ(A). En
 No hace falta ninguna continuidad de ρ. La masa que en el paso n todavía no se absorbió (en el ejemplo numérico, el 24 %) queda tapada por la dominancia estocástica, gracias a la holgura z > CE_γ(A).
 
 ### Teorema 3.3 [D]
-Sean v ∈ 𝒰(ℝ) y ρ una medida de riesgo v-Meyer.
+Sean (Ω, 𝓕, ℙ) **sin átomos**, v ∈ 𝒰(ℝ) y ρ una medida de riesgo v-Meyer.
 - (i) Si b*(v) < ∞, ρ es b*(v)-SD-consistente y, por lo tanto, γ-SD-consistente para todo γ ≤ b*(v).
 - (ii) Si b*(v) = ∞, entonces ρ(X) = ρ(0) − ess inf X: es la medida del peor caso, salvo una constante.
 
@@ -105,11 +105,12 @@ Sean v ∈ 𝒰(ℝ) y ρ una medida de riesgo v-Meyer.
    Si ρ(X_n) ≥ ρ(Yⁿ), entonces ρ(X) ≥ ρ(X_n + 1/n) = ρ(X_n) − 1/n ≥ ρ(Yⁿ) − 1/n ≥ ρ(Y + 1/n) − 1/n = ρ(Y) − 2/n.
    Basta, entonces, el caso de soporte finito.
 2. **Strassen.** X ≤_β Y equivale a φ(X) ≤_SSD φ(Y), es decir al orden cóncavo creciente (ec. `complicated equiv` de la fuente con v = 𝔢_β).
-   La caracterización del orden cóncavo creciente por ≤_st y ≤_cx (Shaked y Shanthikumar 2007, §4.A, aplicada a −φ(Y) ≤_icx −φ(X)), junto con el acoplamiento martingala de Strassen para ≤_cx (§3.A), da lo siguiente: hay W con W ≤_st φ(Y), y un par (W, ξ) con ξ =_d φ(X) y E[ξ | W] = W.
+   La caracterización del orden convexo creciente por ≤_st y ≤_cx (Shaked y Shanthikumar 2007, Thm 4.A.6(1), aplicada a −φ(Y) ≤_icx −φ(X)), junto con el acoplamiento martingala de Strassen para ≤_cx (Thm 3.A.4), da lo siguiente. Los números de teorema se confirmaron por citas textuales en arXiv:2610.37025, arXiv:2402.13355 y arXiv:2502.17803, no en el libro: hay W con W ≤_st φ(Y), y un par (W, ξ) con ξ =_d φ(X) y E[ξ | W] = W.
 3. **Discretización de W.** Sea [α', β'] := φ([min X, max X]), que contiene a ξ y a W.
    - Partimos [α', β'] en celdas C de largo ≤ h y definimos W_h := E[W | celda] = E[ξ | celda] (propiedad de torre). Entonces W_h ≤ W + h y W_h toma finitos valores w_C.
    - Sea κ_C la ley condicional de ξ en la celda C. Tiene soporte finito y media w_C.
    - Sea V := φ^{-1}(W_h). Entonces V ≤_st Y + ℓ(h), con ℓ(h) := max_{y ∈ sop Y}(φ^{-1}(φ(y)+h) − y) → 0.
+   - Si β > 0, φ toma valores en (−∞, 0), y hay que tomar h < −φ(max Y) para que φ(Y) + h quede en el rango de φ. Si β ≤ 0, el rango de φ no está acotado arriba y no hay restricción. (Agregado el 2026-12-03, según la revisión.)
    - Además, ley(X) = Σ_C P(C)·φ^{-1}_#κ_C.
 4. **Particiones en dos puntos.** Cada κ_C (soporte ξ_1 < … < ξ_r, media w_C) se obtiene de δ_{w_C} con a lo sumo r−1 particiones en dos puntos que preservan la media: se separa ξ_1 de la media del resto, y se sigue.
    En la escala x, eso da una sucesión finita de N pasos que lleva de ley(V) a ley(X). Cada paso reemplaza una submasa en un punto y por una ley A de dos puntos con CE_β(A) = y.
@@ -125,6 +126,19 @@ Sean v ∈ 𝒰(ℝ) y ρ una medida de riesgo v-Meyer.
 2. Para X acotada vale X ≤_β δ_{CE_β(X)}: por el paso 4 del Lema 3.1, E u(X) ≤ u(CE_β(X)) para toda u ∈ 𝒰_{𝔢_β}.
 3. Entonces ρ(X) ≥ ρ(0) − CE_β(X), y CE_β(X) = −(1/β) log E e^{−βX} → ess inf X cuando β → ∞.
 4. La otra desigualdad sale de la antitonía. □
+
+### Observación 3.3a: la hipótesis sin átomos es esencial [D sobre dónde se usa; N sobre el ejemplo]
+**Dónde se usa.** Sólo en dos lugares:
+- (a) Para **realizar leyes**. La invariancia en ley de ρ deja trabajar con leyes, pero las mezclas (1−q)H + qB con q arbitrario y las leyes L_n de la cadena tienen que ser leyes de variables en 𝒳. Esto se usa en los Lemas 3.1, 3.2 y 3.2' y en los pasos 1 y 3–5 del Teorema 3.3.
+- (b) En el **acoplamiento por cuantiles**: F ≤_st G implica que hay X ~ F e Y ~ G con X ≤ Y casi seguramente, de donde ρ(F) ≥ ρ(G). Esto se usa en el paso 9 del Lema 3.2, en el paso 4 del Lema 3.2' y en los pasos 1, 3 y 5 del Teorema 3.3.
+
+**En un espacio de dos puntos la conclusión falla** (ejemplo de la revisión del 2026-12-03, `revision.md` §7):
+- Ω = {ω₁, ω₂} equiprobables y R_v = −√(1+x²), con sup R_v = −1.
+- ρ := −Φ, con Φ(x₁, x₂) = x₂ − C((x₂ − x₁)/2) para x₁ ≤ x₂, C(d) = ∫₀^d 2/(e^{2L(t)} + 1) dt y L = log v'.
+- ρ es monetaria, porque 0 ≤ C' ≤ 1.
+- ρ es v-Meyer **[N]**: se chequearon 300 pares en el borde de la relación, con la mejor traslación (`experimentos/revision.py` §5). No hay prueba analítica todavía [C].
+- ρ no es (−1)-SD-consistente: Φ(±4) = 3.3955 > CE_{−1}(±4) = 3.3072, y ±4 ≤_{−1} δ_{CE_{−1}(±4)}. De hecho viola la γ-SD-consistencia para todo γ > −1.1465.
+- Lectura: en un espacio finito no hay masas chicas para la cadena del Lema 3.2. La respuesta "none do" depende del marco sin átomos de la fuente.
 
 ### Corolario 3.4 (la pregunta abierta) [D]
 Para toda v ∈ 𝒰(ℝ), toda medida de riesgo v-Meyer es λ-SD-consistente para algún λ ∈ ℝ: sirve λ = b*(v) si es finito, y todo λ si b*(v) = ∞. **No existen v-Meyer que no sean λ-SD-consistentes para ningún λ.** La sugerencia de los autores ("none do") es cierta, sin hipótesis sobre v.
@@ -158,6 +172,12 @@ La fuente admite v ∈ 𝒰(I) con I intervalo abierto. Si I = (a, ∞), el mism
   - OpenAlex: la obra W4415337171 no tiene citas. Semantic Scholar: lista de citas vacía.
   - arXiv: "Meyer risk measures" sólo devuelve 2509.24747. Tampoco aparecen trabajos con "threshold utility" y "risk measure".
   - Trabajos posteriores de los autores: Liebrich, arXiv:2608.03466 y Bellini–Liebrich 2608.07122; Laudagé, 2606.26031 y 2610.32959. Bajé las fuentes TeX: ninguna cita ni trata 2509.24747 ni las medidas v-Meyer.
+- Pistas de la revisión, chequeadas el 2026-12-03:
+  - **Mu, Pomatto, Strack y Tamuz**, *Monotone additive statistics*, Econometrica 92 (2024) 995–1031, doi:10.3982/ECTA19967. Caracterizan los funcionales monótonos y aditivos sobre sumas independientes como mezclas de equivalentes ciertos CARA. Ahí la estructura CARA sale de la aditividad frente a riesgo de fondo independiente, no de la consistencia con ≤_v. No contiene la implicación "consistente con ≤_v ⇒ consistente con ≤_{sup R_v}".
+  - **"Global risk aversion" (UAB).** No pude abrir ddd.uab.cat/record/50602: el sitio bloquea clientes automáticos (Anubis). La única coincidencia es Caballé y Esteban, *Stochastic dominance and absolute risk aversion*, Soc. Choice Welf. 28 (2006) 89–110, doi:10.1007/s00355-006-0151-x, con versión de trabajo en Barcelona.
+    - Proponen inf R_u como medida de aversión global y prueban que, para cada par de distribuciones, hay un umbral de esa aversión a partir del cual todas las utilidades cóncavas crecientes las ordenan igual.
+    - Es un resultado sobre pares y utilidades, sin medidas cash-aditivas ni traslaciones. No cubre lo nuestro.
+    - Que wp 50602 sea este trabajo es una suposición que falta confirmar abriendo el registro a mano.
 - Hasta donde encontré, el Teorema 3.3 y los Corolarios 3.4–3.6 son nuevos. Sin revisión independiente todavía.
 
 ## Referencias
