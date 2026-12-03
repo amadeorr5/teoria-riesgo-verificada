@@ -35,7 +35,7 @@ For $Y\sim\mathrm{Poisson}(\lambda)$ and the tail indicator $h=\mathbf 1_{[k,\in
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The results were checked in three internal review rounds. Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. The statements of Liu and Xia and of Lu, Tan and Xia were checked against their arXiv versions (arXiv:1906.10016 and arXiv:1810.04300), not against the journal versions. The statement of Flajolet et al.\ (Theorem~2) was checked on 3 December 2026 against the authors' preprint \TeX{} source (file \texttt{ramanuja.tex} on H.~Prodinger's web page), not against the journal version. Open items for the author: (i) confirm that the survey by Novak (Probab.\ Surveys 23, 2026) does not already discuss the conjecture; (ii) decide whether to mention that commented-out drafts in the \LaTeX{} source of arXiv:1810.04300v2 already suspected the conjecture (they contain no counterexample and are unpublished material).}}
+\textbf{DRAFT pending the author's reading.} The results were checked in three internal review rounds carried out by independent AI agents (AI-assisted checks, not human refereeing; see Section~\ref{sec:methods}). The author has not yet read this draft. Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. The statements of Liu and Xia and of Lu, Tan and Xia were checked against their arXiv versions (arXiv:1906.10016 and arXiv:1810.04300), not against the journal versions. The statement of Flajolet et al.\ (Theorem~2) was checked on 3 December 2026 against the authors' preprint \TeX{} source (file \texttt{ramanuja.tex} on H.~Prodinger's web page), not against the journal version. Open items for the author: (i) confirm that the survey by Novak (Probab.\ Surveys 23, 2026) does not already discuss the conjecture; (ii) decide whether to mention that commented-out drafts in the \LaTeX{} source of arXiv:1810.04300v2 already suspected the conjecture (they contain no counterexample and are unpublished material).}}
 \end{center}
 
 \section{Introduction}
@@ -191,7 +191,7 @@ Uniqueness of the zero, $c_k<c_\infty$ and $c_k\ge c_2$ for $k>200$ are supporte
 \end{remark}
 
 \section{Methods and computer-assisted parts}\label{sec:methods}
-All proofs were written on paper; symbolic identities were cross-checked with finite differences at 38 digits. Interval certificates use \texttt{mpmath.iv} (mpmath~1.3.0, Python~3.12) with adaptive bisection. They are rigorous only up to the correctness of that library and of our scripts, and none is formalised in Lean.
+All proofs were written on paper; symbolic identities were cross-checked with finite differences at 38 digits. Interval certificates use \texttt{mpmath.iv} (mpmath~1.3.0, Python~3.12) with adaptive bisection. They are rigorous only up to the correctness of that library and of our scripts, and none is formalised in Lean. The internal review rounds mentioned in this note were carried out by independent AI agents, that is, separate AI instances that re-derived and re-computed the results with their own code; they are AI-assisted checks, not refereeing by human experts.
 \begin{center}
 \small
 \begin{tabular}{@{}p{0.12\textwidth}p{0.55\textwidth}p{0.25\textwidth}@{}}
@@ -223,7 +223,7 @@ Both files compile without \texttt{sorry}, and \texttt{\#print axioms} reports o
 \end{enumerate}
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out computations and checks: symbolic manipulations, numerical exploration, the interval-arithmetic scripts listed in Section~\ref{sec:methods}, and the Lean formalisation. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out computations and checks: symbolic manipulations, numerical exploration, the interval-arithmetic scripts listed in Section~\ref{sec:methods}, and the Lean formalisation. The internal review rounds mentioned in this note were carried out by independent AI agents, that is, separate AI instances that re-derived and re-computed the results with their own code; they are AI-assisted checks, not refereeing by human experts. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
