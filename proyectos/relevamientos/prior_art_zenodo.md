@@ -61,3 +61,42 @@ Los scripts y volcados quedaron en el scratchpad de la sesión. No se versionan 
 - Ninguna de las notas en borrador (03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 14, 15, 20, 22, 23, 24, 25, 26) tiene un antecedente en Zenodo encontrado con este método.
 - 21, 28 y 29 ya registran sus antecedentes.
 - Repetir el barrido de Zenodo inmediatamente antes de mandar cada nota, porque el volumen diario es alto.
+
+## Proyecto 30 (R32, Müller): comparación con Zenodo (2026-12-03)
+
+Leímos completos los PDF de los cuatro registros señalados. También buscamos en la API de Zenodo "super-Cauchy", "super Cauchy", "2411.10139", "nondiversification", "skew order", "convex transform order" e "infinite mean" AND stable, y repasamos los volcados de He, Shmalo, Anonymous y misc. Las afirmaciones del proyecto se tomaron de PRUEBA.md, PRUEBA_2.md, PRUEBA_3.md y PRUEBA_4.md.
+
+**Hallazgo principal: hay antecedente.** G. C. de M. Paiva publicó "Total L^p-Impossibility, the Banach–Mazur Price of Time Consistency, and Controlled Spectral Fractional HJB Equations", zenodo.24467497 (v2, 23/11/2026; concepto 24418230). La v1, zenodo.24418231 del 21/11/2026, no tiene esta parte. El paper es largo y de otro tema. Su Proposición 3.6 está escondida en la sección sobre medidas de riesgo, cita a Müller (ASTIN 55:747–756, Sec. 4) y dice:
+- **(a)** Da el criterio diferencial (equivalente a nuestro (6)) y prueba analíticamente que **Lévy S_{1/2}(1,1,0) es super Cauchy**. La prueba pasa a z = x^{−1/2} y estudia el signo de h′/h por tramos (0, z₀), [z₀, √3] y (√3, ∞).
+- **(b)** Para todo α ∈ (0,2) y todo −1 < β₁ < β₂ ≤ 1, **S(α,β₁,0) no es ≤_skew S(α,β₂,0)**. Con α = 1, β₁ = 0 y β₂ = β: **para todo β ∈ (0,1], S₁(1,β,0) ∈ D⁻ y no es super Cauchy.** La prueba es asintótica y usa sólo la cola derecha. Si φ = F₂⁻¹∘F₁ fuera convexa con pendiente asintótica L, entonces g = φ − Lx sería no creciente. Con α = 1, el término (β₂−β₁) y^{−2} log y de la cola hace que g ~ c·log x → +∞. Con α ≠ 1 se cumple g ~ K x^{1−α}, con el signo que contradice.
+- La prueba es de un solo autor, sin referato y sin código. No tiene declaración de uso de IA. La leímos pero no la verificamos línea por línea.
+
+**Tabla por registro y afirmación.** Abreviaturas: I = implica la nuestra, S = se superpone (mismo objeto, otro enunciado), D = disjunto.
+
+| Registro | Qué prueba | α = 24/25 (Teo. 1) | S(1,1) (Teo. 4) | Teo. 7 (todo β ∈ (0,1]) | Lévy (Prop. 2) | Teo. 6 / Teo. 8 (α ≤ 0,4867; ahora α ≤ 1/2) |
+|---|---|---|---|---|---|---|
+| **Paiva, zenodo.24467497 v2 (23/11/2026)** | Prop. 3.6 (a) y (b), arriba | **D**. (b) compara estables de igual α y distinto β. No compara la Cauchy con Z_α, α < 1. Nada sobre 24/25 ni un umbral α* | **I** (β = 1 en (b)) | **I** (enunciado idéntico; prueba distinta: cola derecha, término log y/y²; nuestra PRUEBA_3 usa la cola izquierda) | **I** (prueba analítica de la misma afirmación) | **D**. Sólo α = 1/2. Nada sobre α < 1/2 ni sobre el intervalo (0,4889; 1/2) |
+| He, zenodo.24666273 (30/11/2026) | Suavizado Cauchy: U + sZ, con U centrada, no simétrica y con momento exponencial, es estrictamente derecha o izquierda en el sentido de van Zwet (D_H(x) = H(m+x)+H(m−x)−1) para s grande. Responde una pregunta de 24547383. | D | D | D | D | D |
+| Anónimo, zenodo.24547383 v0.2.0 (26/11/2026) | Refuta la conjetura de Hunter (2026): la suma de log-cóncavas "right van Zwet" (asimetría respecto de la mediana, no el orden de transformación convexa) no lo es. Sólo una masa puntual preserva la asimetría. Caracterización de la simetría por suavizados uniformes. | D | D | D | D | D |
+| Anónimo, zenodo.24729341 v0.1.0-candidate (01/12/2026) | Refuta la conjetura de Chen–Hu–Shneer–Zou (JAP 2026): Σ a_i\|X_i\| ≥_st Σ b_i\|X_i\| si a ≺ b, con X_i ~ S(α,β,0), α < 1. Falla para 0 < \|β\| < 1 y α cerca de 1 (dos cruces, certificados por intervalos en α = 0,99 y 0,98). Vale si el ángulo es ≤ π/6 (inverted concavity) y para todo β si α ≤ α^† ∈ (0,688; 3/4) (Simon). No cita a Müller ni el orden ≤_skew. | D (otro orden: ≤_st entre portafolios, \|X\| y no X) | D | D | D | D |
+| Anónimo, zenodo.24530818 (25/11/2026) | Conjetura de Bernard–Müller–Oesting sobre cópulas L_p-esféricas y la diferencia media de Gini: falla para toda potencia ≠ 1. | D | D | D | D | D |
+| Wang–Guo, zenodo.22866335 (21/09/2026), con Lean | Si μ ∈ D⁻, entonces μ({a})·μ((−∞,a)) = 0. La única ley discreta en D⁻ es la Dirac. Es la pregunta discreta de Müller. | D (otra pregunta de Müller) | D | D | D | D |
+
+**24729341 frente al proyecto 05.** Son **disjuntos**. El proyecto 05 trata la San Petersburgo discreta y los pesos θ con X ≤_st Σθ_iX_i (Vincent, Obs. 6.2). 24729341 trata |estables| continuas, compara dos vectores de pesos por mayorización y usa otras herramientas: un salto grande e inverted concavity. Lo único en común es la familia D⁻ y la bibliografía de Chen–Hu–Wang–Zou.
+
+**Otros registros de los mismos autores.** Los volcados de He (1958 registros), Shmalo (361) y Anonymous 2026 (9025) no tienen ningún registro que cite 2411.10139 ni use "super-Cauchy", "skew order" o "nondiversification". La excepción es Shmalo, zenodo.24063846 (08/11/2026). Ese registro refuta la unimodalidad a tiempo grande de μ∗S_t para estables positivas (Hasebe–Ueda), que es otro tema. Paiva tiene 4 registros en Zenodo. Sólo 24467497 toca el tema.
+
+**Consecuencia para el proyecto 30.**
+- **Lo que ya no es nuevo** (prioridad de Paiva, 23/11/2026):
+  - S(1,β) no es super Cauchy para todo β ∈ (0,1], es decir, β* = 0. Incluye el caso S(1,1).
+  - La no monotonía de S(1,β) en ≤_skew.
+  - La prueba analítica de que Lévy es super Cauchy.
+  - Por lo tanto, la segunda pregunta de Müller y la mitad S(1,β) de la primera ya están refutadas allí.
+- **Lo que sigue sin antecedente encontrado:**
+  - El contraejemplo en la familia positiva α < 1: Z_{24/25} y Z_{97/100} no son super Cauchy, con certificado por intervalos, y el umbral numérico α* ≈ 0,95534.
+  - El resultado positivo para todo α ≤ 1/2 (Teoremas 6 y 8).
+  - El contraejemplo con α = 24/25 refuta la conjetura justo donde Müller citaba experimentos a favor (α < 1), y Paiva no lo cubre.
+- **Qué hacer:**
+  - Citar a Paiva en la nota.
+  - Presentar el Teorema 7 y la Proposición 2 como pruebas alternativas, de cola izquierda y por el criterio en y_m respectivamente.
+  - Centrar la novedad en α ∈ (0,1): el contraejemplo con α = 24/25, α* y el teorema para todo α ≤ 1/2.

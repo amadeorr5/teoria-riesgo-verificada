@@ -13,6 +13,18 @@
 ## Novedad / estado del arte
 (Ver INTENTOS.md, 2026-12-03.) OpenAlex da 18 citantes. Leímos las versiones de arXiv de los que podían tocar el tema: 2606.22884, 2609.25452, 2505.01739, 2511.00764, 2507.16265, 2603.07842, 2611.27485 y 2512.07787. Ninguno trata la pregunta de las estables. Müller, después, publicó sólo arXiv:2609.26398 (el caso discreto, otra pregunta).
 
+**Zenodo (2026-12-03): hay antecedente parcial.** Ver `proyectos/relevamientos/prior_art_zenodo.md`, sección "Proyecto 30".
+- **Paiva, zenodo.24467497 v2 (23/11/2026).** Prop. 3.6, escondida en un paper sobre consistencia temporal de medidas de riesgo, sin referato y no verificada por nosotros línea por línea.
+  - (a) Prueba analíticamente que **Lévy es super Cauchy**.
+  - (b) Prueba que **S(α,β₁) no es ≤_skew S(α,β₂)** para todo α ∈ (0,2) y todo −1 < β₁ < β₂ ≤ 1. En particular, **ninguna S(1,β) con β ∈ (0,1] es super Cauchy.** La prueba es asintótica y usa la cola derecha (término log y/y²).
+  - Esto **implica** nuestro Teorema 4 (S(1,1)), el Teorema 7 y la Proposición 2. **Ya no son nuevos**: quedan como pruebas alternativas y hay que citar a Paiva.
+- **Sin antecedente encontrado:**
+  - Z_{24/25} y Z_{97/100} no son super Cauchy (Teorema 1, familia positiva α < 1).
+  - El umbral α* ≈ 0,95534.
+  - Super Cauchy para todo α ≤ 1/2 (Teoremas 6 y 8).
+  - Paiva no compara la Cauchy con Z_α para α < 1.
+- **Disjuntos:** He 24666273 y Anónimo 24547383 (asimetría de van Zwet respecto de la mediana, no el orden ≤_skew), Anónimo 24729341 (|estables| y mayorización; también disjunto del proyecto 05), Anónimo 24530818 (cópulas L_p) y Wang–Guo 22866335 (leyes discretas en D⁻).
+
 ## Fuentes
 - A. Müller, "Some remarks on the effect of risk sharing and diversification for infinite mean risks", ASTIN Bulletin (2025), doi:10.1017/asb.2025.10054; arXiv:2411.10139v2.
 - Radar R32 (PLAN.md, commit 7e0c631).
