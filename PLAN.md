@@ -696,6 +696,8 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 - **Fuente.** A. Müller, "Some remarks on the effect of risk sharing and diversification for infinite mean risks", *ASTIN Bulletin* (2025), doi:10.1017/asb.2025.10054; arXiv:2411.10139, Sección 4. Ahí dice que hay experimentos numéricos que apoyan la conjetura para α < 1, β = 1.
   - Su otro problema abierto de esa sección (si hay una discreta con valores finitos en D⁻) lo resolvió él mismo por la negativa en arXiv:2609.26398.
   - Los 12 citantes en OpenAlex no tratan la pregunta de las estables; el tema vecino (dominancia estocástica con media infinita) está muy poblado.
+  - **Chequeo Zenodo (03/12/2026, API pública).** Búsquedas por título, autor, "super Cauchy", "nondiversification" y "skew order", y por las subidas de Z. He con cada palabra clave (Cauchy, stable, skew, Müller, diversification). Nada sobre las estables.
+    - Sólo apareció X. Wang y Y. Guo, "An atom obstruction to stochastic non-diversification" (Zenodo, 21/09/2026, doi:10.5281/zenodo.22866335, con Lean), que resuelve la *otra* pregunta de Müller: las únicas discretas en D⁻ son las Dirac. Coincide con Müller, arXiv:2609.26398.
 - **Estado.** **Falsa para α cercano a 1 [C: numérico de alta precisión con dos métodos independientes, sin certificado riguroso todavía] (03/12/2026).** Se usa la estable positiva con E e^{−tS} = e^{−t^α}; es S(α, 1) salvo escala, y ≤_skew es invariante por afines crecientes.
   - G y g se calcularon con la representación integral de Zolotarev–Kanter, P(S ≤ x) = (1/π)∫₀^π exp(−x^{−α/(1−α)} A(u)) du, con mpmath a 40 dígitos.
     - Con α = 1/2 coincide con la Lévy cerrada, erfc(1/(2√x)), en 40 dígitos, y g coincide con dF/dx.
@@ -716,3 +718,4 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   3. Probar la versión α = 1/2 a mano (Lévy = 1/(2Z²)) y ver si el argumento se extiende a α ≤ 1/2.
   4. Revisar el caso α = 1 con una fórmula integral propia, sin scipy.
 - **Prioridad.** Alta: refuta una conjetura publicada en 2025 en ASTIN, con un cálculo reproducible; falta sólo el certificado riguroso. Scripts: `muller_q2.py`, `muller_q2c.py`, `muller_chk.py`, `muller_chk2.py`, `muller_scan.py` y `muller_scan1.py` en `proyectos/relevamientos/radar/`.
+- 2026-12-03: **Chequeo Zenodo de R30 (Doumas).** API pública: título, autor, "coupon collector", "alternating binomial sums", "collecting processes", y subidas de Z. He con coupon, collector, Doumas o Stirling. No hay nada sobre la conjetura de Doumas: los 9 registros de He con esas palabras son de combinatoria de permutaciones y particiones. El único antecedente sigue siendo Giam, SPL 236 (2026) 110790, que no pudimos leer.
