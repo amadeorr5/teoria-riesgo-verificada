@@ -1,0 +1,4 @@
+c=4 x=(3, 1, 0, 0) y=(0, 0, 3, 3) maxpts=5 (exp78_r5_r3 + hay_mejora memoizada) -> CERRADA (hojas 23161, nodos internos 23714, |T|=112, presentes 6)
+hojas Farkas exacto: 23161
+85486825d40cdc2aa9f4d6105e0ca280b82a577e7ec80c43bfe78c21bb4199af *exp80_c4_G20.txt (sin comprimir)
+8627baa5888d912175882b56652d9470f2c46337cf0716745073cdae1f3f4378 *exp80_c4_G20.txt.gz

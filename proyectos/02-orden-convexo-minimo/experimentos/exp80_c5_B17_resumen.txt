@@ -1,0 +1,4 @@
+c=5 x=(3, 1, 0, 0) y=(0, 0, 3, 3) maxpts=5 (exp78_r5_r3 + hay_mejora memoizada) -> CERRADA (hojas 20179, nodos internos 20492, |T|=112, presentes 6)
+hojas Farkas exacto: 20179
+1b12f612f7de17ac58585cf3095d5f2d23f039b9f2bec0d3cd0d70348542d62a *exp80_c5_B17.txt (sin comprimir)
+11445e3d45cbfa118ee9563a821476f31edc07f5cb2ceb8d74bc86f5a6d6b02e *exp80_c5_B17.txt.gz
