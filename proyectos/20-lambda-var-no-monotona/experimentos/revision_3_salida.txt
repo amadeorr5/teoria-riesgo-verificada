@@ -1,0 +1,21 @@
+== P: Proposición 4 ==
+OK    E ⊆ F ⇒ r(E) <= r(F) lexicográfico (3000 pares de Borel aleatorios)
+OK    a(s) = tan(pi(1/2 - s)) estrictamente decreciente, +inf en 0+ y -inf en 1-
+OK    S es estrictamente decreciente en el rango lex: (s,0) ⊋ (s,1) ⊋ (s',0) para s < s' (⇒ los A_x son downsets)
+OK    E_s = (0,s] tiene rango (s,0) y F_s = [0,s) tiene rango (s,1)
+== R: regularizado y Lema B' ==
+OK    S ⊆ S*, (S*)* = S* en la grilla; 0 ∉ S*, 1 ∈ S* (punto aislado), 2 ∉ S*
+OK    Lema B': x ∈ S*_E ⟺ rho(x + k 1_E) = x para todo k (grilla)
+== T(a): cadena de tipo R, Λ tipo Thomae ==
+OK    x ∉ C_t ⇒ Λ(x) < φ₂(C_t) (5 cortes × 181 puntos)
+OK    x ∈ C_t ⇒ hay z ∈ Z ∩ (x, x+ε) con Λ(z) >= φ₂(C_t), ε = 1/10, 1/40 (Z truncado): x ∈ S'*_{C_t}
+OK    con Λ = λ fallaría (x ∈ S'_{C_{-x}} aunque x ∉ C_{-x}); la Λ tipo Thomae baja estrictamente en cada racional
+OK    Λ toma valores en (0,1)
+== T(b): cadena con un corte de tipo I ==
+OK    sin hueco: sup φ(D_n) = φ(C0) (en el límite), y ninguna Λ puede separar x = 0: hace falta el paso 2
+OK    φ₂ estrictamente decreciente en la inclusión, φ₂(R) = 0, φ₂(∅) = 1
+OK    hueco en C0: φ₂(C0) - sup φ₂(D_n) = 0.111 > 0
+OK    x = 0 deja de ser problemático con el hueco: λ(0) < φ₂(C0)
+OK    x ∉ C ⇒ Λ(x) < φ₂(C) en toda la grilla (C = R, D_1, D_2, D_5, D_37, D_150, C0, ∅)
+OK    x ∈ C ⇒ x ∈ S'_C, o x = 1 con puntos 1 + 1/m ↓ 1 en S'_{D_n}: S'*_C = C
+RESULTADO: TODO OK
