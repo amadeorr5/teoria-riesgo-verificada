@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+% paleta (Okabe-Ito)
+\definecolor{cizq}{HTML}{0072B2}
+\definecolor{cder}{HTML}{D55E00}
+\definecolor{cver}{HTML}{009E73}
+\definecolor{cros}{HTML}{CC79A7}
+\definecolor{cgris}{HTML}{9E9E9E}
+\definecolor{ctxt}{HTML}{333333}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\estado}[1]{\textsf{\small[#1]}}
+
+\title{Ruina en tiempo discreto, determinantes y raíces en el disco\\[3pt]
+\large Las conjeturas de Grigutis--Jankauskas y de Grigutis--Petkelis\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Las Secciones~\ref{sec:modelo}, \ref{sec:maximo}, \ref{sec:raices} y
+\ref{sec:wiener} exponen herramientas conocidas y las citan. Las Secciones~\ref{sec:gj} y
+\ref{sec:gp} contienen resultados propios del proyecto 03: la prueba de la conjetura de
+Grigutis--Jankauskas (formalizada en Lean) y la de la conjetura de Grigutis--Petkelis (en papel,
+revisada internamente en dos rondas). Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{El modelo de riesgo discreto con prima 2}\label{sec:modelo}
+% =====================================================================
+
+\begin{idea}
+Es el modelo de Cramér--Lundberg en versión de juguete, todo entero: cada período la compañía
+cobra $2$ de prima y paga un siniestro agregado $Z$. Lo interesante es que, con prima $2$, la
+probabilidad de supervivencia depende de \emph{dos} valores iniciales desconocidos, y todo el
+problema es cómo calcularlos.
+\end{idea}
+
+El excedente es $W(n)=u+2n-\sum_{i\le n}Z_i$, con $Z_i$ i.i.d.\ en $\{0,1,2,\dots\}$, $h_k=\PP(Z=k)$
+y $h_0>0$. Sea $\varphi(u)$ la probabilidad de no arruinarse nunca ($W(n)>0$ para todo $n\ge1$).
+Condicionando en el primer siniestro,
+\begin{equation}\label{eq:rec}
+\varphi(u)=\sum_{k=0}^{u+1}h_k\,\varphi(u+2-k),\qquad u\ge0 .
+\end{equation}
+Si $k\ge u+2$, hay ruina inmediata. Despejando $\varphi(u+2)$ (posible porque $h_0>0$), todos los
+valores salen de $\varphi(0)$ y $\varphi(1)$. Por linealidad,
+\[
+\varphi(n)=x_n\varphi(0)+y_n\varphi(1),
+\]
+con $(x_0,x_1)=(1,0)$, $(y_0,y_1)=(0,1)$ y la misma recursión
+$f_n=\bigl(f_{n-2}-\sum_{i=1}^{n-1}h_{n-i}f_i\bigr)/h_0$.
+
+\begin{conexion}[Conexión con lo que ya sabés: Panjer y Sundt--Jewell]
+Es una recursión lineal como la de Panjer, pero ``hacia arriba'': se despeja el término más alto.
+El problema es el mismo que en cualquier recursión de orden 2: hace falta saber dos valores
+iniciales, y la ecuación no los da.
+\end{conexion}
+
+Para encontrarlos, Grigutis y Šiaulys \cite{GS2020} usan que $\varphi(n)\to1$ si $\E Z<2$: con dos
+valores de $n$ consecutivos,
+\[
+\begin{pmatrix}x_n&y_n\\x_{n+1}&y_{n+1}\end{pmatrix}\begin{pmatrix}\varphi(0)\\\varphi(1)\end{pmatrix}
+=\begin{pmatrix}\varphi(n)\\\varphi(n+1)\end{pmatrix}\approx\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Para invertir esa matriz hace falta que su determinante $D_n=x_ny_{n+1}-x_{n+1}y_n$ no sea $0$.
+
+% =====================================================================
+\section{La conjetura de Grigutis--Jankauskas}\label{sec:gj}
+% =====================================================================
+
+\begin{conjetura}[Grigutis y Jankauskas \cite{GJ2022}, Conjetura 1]
+Para todo $n\ge0$: $1\le D_{2n}\le D_{2n+2}$ y $D_{2n+3}\le D_{2n+1}\le-1$.
+\end{conjetura}
+Los autores escriben que ya la no anulación ``seems to be a non-trivial problem''. Estaba probada si
+$Z$ no toma valores impares, si es Bernoulli o geométrica, y en forma asintótica.
+
+\begin{teorema}\label{thm:gj}
+Si $h_k\ge0$, $h_0>0$ y $\sum h_k\le1$, hay números $\beta_j\in[h_0,1]$ con
+\[
+D_N=\frac{(-1)^N}{\beta_0\beta_1\cdots\beta_{N-1}} .
+\]
+En particular, el signo de $D_N$ es $(-1)^N$ y $|D_N|$ es no decreciente: la conjetura vale, sin
+pedir $\E Z<2$. \estado{demostrado; formalizado en Lean}
+\end{teorema}
+
+\begin{idea}[: qué es $\beta_j$]
+$\beta_j$ es la probabilidad de que el excedente, empezando en $j$ y antes de arruinarse, supere por
+primera vez el nivel $j$ \emph{saltando a $j+2$} (y no a $j+1$). Con prima $2$, al subir sólo se
+puede caer en $j+1$ o en $j+2$: la ``primera entrada'' a $[j+1,\infty)$ tiene dos destinos posibles.
+El determinante mide exactamente eso, paso por paso.
+\end{idea}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.55cm]
+\draw[black!25] (0,0) -- (9,0);
+\foreach \y/\l in {3/j,4/j+1,5/j+2} {\draw[black!20, dashed] (0,\y) -- (9,\y); \node[font=\scriptsize, anchor=east] at (0,\y) {$\l$};}
+\node[font=\scriptsize, anchor=east] at (0,0) {$0$};
+\draw[cizq, very thick] (0,3) -- (1,3) (1,1) -- (2,1) (2,2) -- (3,2) (3,3) -- (4,3) (4,2) -- (5,2) (5,1) -- (6,1) (6,3) -- (7,3) (7,5) -- (8,5);
+\draw[cizq, dotted, thick] (1,3) -- (1,1) (2,1) -- (2,2) (3,2) -- (3,3) (4,3) -- (4,2) (5,2) -- (5,1) (6,1) -- (6,3) (7,3) -- (7,5);
+\fill[cder] (7,5) circle (2.5pt);
+\node[font=\scriptsize, cder, anchor=south west] at (7.05,5) {primera vez por encima de $j$: en $j+2$};
+\node[font=\scriptsize, ctxt, anchor=north] at (4.5,0.8) {sin tocar $0$ (sin ruina)};
+\end{tikzpicture}
+\caption{El evento de $\beta_j$: el excedente arranca en $j$, puede bajar y volver a $j$ varias
+veces, y la primera vez que pasa por encima de $j$ cae en $j+2$. Si cae en $j+1$, no cuenta.}\label{fig:camino}
+\end{figure}
+
+\textbf{Idea de la prueba.} Sea $S_j=\begin{pmatrix}\alpha_j&\beta_j\\1&0\end{pmatrix}$, donde
+$\alpha_j$ es la probabilidad de la primera entrada en $j+1$. Las matrices son no negativas y sus filas
+suman $\le1$. Sus productos $P_{i,N}=S_i\cdots S_{N-1}$ guardan las probabilidades de primera entrada
+a $[N,\infty)$ desde $i$. Se prueba que $P_{0,N}$ es la inversa de
+$M_N=\begin{pmatrix}x_N&y_N\\x_{N+1}&y_{N+1}\end{pmatrix}$, y entonces
+$D_N=1/\det P_{0,N}=1/\prod_j(-\beta_j)$. Todo es álgebra de matrices $2\times2$: no hace falta
+probabilidad, y por eso se formalizó en Lean sin cadenas de Markov.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, name=izq, width=0.47\textwidth, height=5cm, xmin=-0.5, xmax=11.5, ymin=0.28, ymax=0.46,
+  xlabel={$j$}, ylabel={$\beta_j$}, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}]
+\addplot[cizq, very thick, mark=*, mark size=1.5pt] coordinates {(0,0.3) (1,0.375) (2,0.41379) (3,0.43069) (4,0.43472) (5,0.43599) (6,0.43634) (7,0.43645) (8,0.43648) (9,0.43649) (10,0.43649) (11,0.43649)};
+\addplot[cder, thick, dashed, domain=-0.5:11.5] {0.43649};
+\node[font=\scriptsize, cder, anchor=north east] at (axis cs:11.3,0.43) {$\theta=0.43649$};
+\end{axis}
+\begin{axis}[apunte, at={(izq.east)}, anchor=west, xshift=1.6cm, width=0.47\textwidth, height=5cm, xmin=-0.5, xmax=15.5,
+  ymode=log, xlabel={$N$}, ylabel={$|D_N|$}]
+\addplot[cver, very thick, mark=*, mark size=1.5pt] coordinates {(0,1) (1,3.3333) (2,8.8889) (3,21.4815) (4,49.8765) (5,114.7325) (6,263.1550) (7,603.0910) (8,1381.8137) (9,3165.8182) (10,7252.9323) (11,16616.4679) (12,38068.2626) (13,87214.1961) (14,199807.2510) (15,457757.3107)};
+\end{axis}
+\end{tikzpicture}
+\caption{Con $h=(0.3,0.3,0.2,0.2)$ ($\E Z=1.3<2$). Izquierda: numéricamente, $\beta_j$ converge a $\theta$, el módulo
+de la raíz negativa de $H(s)=s^2$, con $H$ la generatriz de $Z$. Derecha: $|D_N|=1/\prod_{j<N}\beta_j$
+crece como $\theta^{-N}$ (escala logarítmica). Los signos alternan: $D_N$ tiene signo $(-1)^N$.}\label{fig:beta}
+\end{figure}
+
+\begin{conexion}[Conexión: prima $\kappa$ y el Teorema G]
+Con prima $\kappa$ entera, la misma prueba usa matrices compañeras $\kappa\times\kappa$ y da la
+Conjetura 2 de la tesis de Coffman. Más en general (Teorema G): para cualquier cadena matada que suba
+a lo sumo $\kappa$ por paso, las soluciones de la ecuación armónica en $u\le n$ son combinaciones
+\emph{convexas por defecto} (coeficientes $\ge0$ que suman $\le1$) de sus valores en
+$n,\dots,n+\kappa-1$. Esta última frase es la que se reutiliza en la Sección~\ref{sec:gp}.
+\end{conexion}
+
+% =====================================================================
+\section{Supervivencia y el máximo de un paseo aleatorio}\label{sec:maximo}
+% =====================================================================
+
+\begin{idea}
+Sobrevivir siempre es lo mismo que pedir que la pérdida acumulada neta nunca alcance el capital
+inicial. Así, la probabilidad de supervivencia es la función de distribución de un \emph{máximo}:
+el máximo del paseo aleatorio de las pérdidas netas.
+\end{idea}
+
+Con $X_i=Z_i-2$ y $S_n=X_1+\dots+X_n$: $W(n)>0$ para todo $n\ge1$ si y sólo si $S_n<u$ para todo
+$n\ge1$. Entonces $\varphi(u)=\PP(\sup_{n\ge1}S_n<u)$. Si $\E X<0$, el paseo tiende a $-\infty$ y el
+máximo es finito. La ecuación de Lindley, $\cM=\max(0,X+\cM')$ con $\cM'$ una copia independiente, es
+la versión ``máximo'' de la recursión \eqref{eq:rec}.
+
+Grigutis y Petkelis \cite{GP2026} estudian el caso \textbf{periódico}: $X_1,\dots,X_N$ independientes con
+leyes que se repiten con período $N$ (por ejemplo, un modelo con estaciones). Ahora hay $N$ máximos,
+$\cM_j=\max\{0,X_j,X_j+X_{j+1},\dots\}$, ligados por $\cM_j=\max(0,X_j+\cM_{j+1})$. Si $X_j\ge m_j$ y
+$\kappa=-\sum_jm_j>0$, hay exactamente $\kappa$ probabilidades iniciales desconocidas.
+
+% =====================================================================
+\section{Herramienta: raíces de \texorpdfstring{$G(s)=1$}{G(s)=1} en el disco}\label{sec:raices}
+% =====================================================================
+
+\begin{idea}
+Las probabilidades iniciales que faltan se encuentran con un truco clásico de colas: la generatriz
+del máximo es una función \emph{acotada} en el disco unidad. Si una identidad dice
+``generatriz $\times(G_{S_N}(s)-1)=$ algo conocido'', entonces ese ``algo'' tiene que anularse en cada
+raíz de $G_{S_N}(s)=1$ dentro del disco. Cada raíz da una ecuación.
+\end{idea}
+
+\begin{teorema}[Rouché]
+Si $f,g$ son analíticas en un entorno del disco cerrado $\overline\D$ y $|g|<|f|$ en $|s|=1$, entonces
+$f$ y $f+g$ tienen la misma cantidad de ceros en $\D$.
+\end{teorema}
+
+Con $f(s)=-\lambda s^\kappa$, $\lambda>1$, y $g(s)=s^\kappa G_{S_N}(s)$ (que en $|s|=1$ tiene módulo
+$\le1$), $s^\kappa(G_{S_N}(s)-\lambda)$ tiene exactamente $\kappa$ ceros en $\D$. Haciendo
+$\lambda\downarrow1$ se cuentan los ceros de $G_{S_N}(s)=1$ en el disco cerrado: hay exactamente
+$\kappa$, incluido $s=1$. Es la cuenta que el paper toma de Gervė y Grigutis \cite{GG2024}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.55\textwidth, height=0.55\textwidth, axis equal image, xmin=-3.8, xmax=2.6, ymin=-1.6, ymax=1.6,
+  xlabel={$\operatorname{Re}s$}, ylabel={$\operatorname{Im}s$}]
+\draw[black!60, thick] (axis cs:0,0) circle [radius=1];
+\addplot[only marks, mark=*, mark size=2.4pt, cizq] coordinates {(1,0) (-0.35041,0.44774) (-0.35041,-0.44774)};
+\addplot[only marks, mark=o, mark size=2.4pt, cder, thick] coordinates {(2.20623,0) (-3.50541,0)};
+\node[font=\scriptsize, cizq, anchor=west] at (axis cs:1.05,0.2) {$s=1$};
+\node[font=\scriptsize, text=ctxt, anchor=south] at (axis cs:0,1.05) {$|s|=1$};
+\end{axis}
+\end{tikzpicture}
+\caption{Raíces de $H(s)=s^3$ con $h=(0.25,0.25,0.15,0.15,0.1,0.1)$: es el caso $N=1$, $X=Z-3$, prima
+$\kappa=3$, $\E Z=1.9<3$. Hay exactamente $\kappa=3$ raíces en el disco cerrado (llenas): $s=1$ y un
+par conjugado de módulo $0.569$. Las otras dos (vacías) están afuera.}\label{fig:raices}
+\end{figure}
+
+Con esas $\kappa$ raíces se arma un sistema lineal $\kappa\times\kappa$: una fila por raíz
+$\alpha\ne1$ y una última fila por $s=1$, que usa la media. Ese es el sistema (2.7) de
+\cite{GP2026}.
+
+% =====================================================================
+\section{Herramienta: el lema de Wiener}\label{sec:wiener}
+% =====================================================================
+
+\begin{idea}
+Si $U(s)=\sum_na_ns^n$ tiene coeficientes absolutamente sumables y no se anula en ningún punto del
+disco cerrado, entonces $1/U$ \emph{también} tiene coeficientes absolutamente sumables. Parece
+obvio, pero no lo es: es un teorema de análisis armónico.
+\end{idea}
+
+\begin{teorema}[Wiener, versión para series de potencias]
+Sea $W^+=\{\sum_{n\ge0}a_ns^n:\sum|a_n|<\infty\}$. Si $U\in W^+$ y $U(s)\ne0$ para todo $|s|\le1$,
+entonces $1/U\in W^+$.
+\end{teorema}
+La prueba moderna usa la teoría de Gelfand: $W^+$ es un álgebra de Banach conmutativa cuyos
+``puntos'' (ideales maximales) son exactamente las evaluaciones en $|s|\le1$. Un elemento es
+invertible si y sólo si no se anula en ningún punto.
+
+Para qué sirve acá: si los coeficientes $g(x)$ de una generatriz $Q/P$ son sumables, entonces
+$g(x)\to0$. Para llegar a eso hay que dividir $P$ y $Q$ por sus ceros comunes en el disco, y
+después invertir lo que queda con Wiener.
+
+% =====================================================================
+\section{La conjetura de Grigutis--Petkelis}\label{sec:gp}
+% =====================================================================
+
+\begin{conjetura}[Grigutis y Petkelis \cite{GP2026}, Conjetura 1]
+La matriz del sistema (2.7) es no singular siempre que $\E S_N<0$.
+\end{conjetura}
+En el caso particular de Grigutis y Nakliuda \cite{GN2024} la matriz es de Vandermonde. En general,
+los autores dicen que una prueba ``remains elusive''.
+
+\begin{teorema}
+La conjetura es verdadera: la matriz es $\kappa\times\kappa$ y no singular (en su forma reducida si
+algún $m_j>0$). \estado{demostrado en papel; dos revisiones internas; no está en Lean}
+\end{teorema}
+
+\textbf{La prueba en cuatro pasos.} Tomemos un vector $\pi$ (complejo) que anula todas las filas.
+Hay que ver que $\pi=0$.
+\begin{enumerate}
+\item \emph{Paso 0.} Cada $\pi$ genera, por la recursión de Lindley, una familia de funciones
+      $g_j(x)$ (``cdf'' de los máximos, aunque $\pi$ no sea una probabilidad). La correspondencia es
+      biyectiva.
+\item \emph{Paso 1.} Las generatrices cumplen $\widehat G_N(s)(G_{S_N}(s)-1)=R(\pi;s)$, donde $R$ es
+      la forma lineal de las filas.
+\item \emph{Paso 2.} Si $\pi$ anula las filas, $R$ se anula en todas las raíces del disco. Por Wiener
+      (Sección~\ref{sec:wiener}), $\sum_x|g_N(x)|<\infty$, así que $g_N(x)\to0$.
+\item \emph{Paso 3.} $g_N$ resuelve una ecuación armónica de una cadena matada que sube a lo sumo
+      $\kappa$ por paso. Por el Teorema G, $|g_N(u)|\le\max_{r<\kappa}|g_N(n+r)|\to0$. Entonces
+      $g_N\equiv0$, y de ahí $\pi=0$.
+\end{enumerate}
+Además, el sistema es cuadrado por Rouché (Sección~\ref{sec:raices}). Si algún $m_j>0$, se
+\emph{fusionan} pasos consecutivos ($X_{j-1}+X_j$) hasta que todos los $m\le0$, y se comprueba que la
+fusión no cambia el núcleo.
+
+\begin{conexion}[Conexión: lo que une las dos conjeturas]
+En las dos, la clave es la misma: una solución de la ecuación armónica en un punto bajo es un
+promedio (por defecto) de sus valores arriba, con pesos que son probabilidades de primera entrada.
+En Grigutis--Jankauskas eso da el signo y la monotonía de $D_N$. En Grigutis--Petkelis da que una
+solución que se va a $0$ en el infinito es idénticamente $0$.
+\end{conexion}
+
+\begin{obs}[una errata en el paper]
+Tal como está impresa, la identidad (2.5) de \cite{GP2026} pone el prefijo vacío ``$=1$'' en el
+término $j=1$. La convención correcta, que es la que usan la matriz (2.7), la prueba y los ejemplos
+del paper, lo pone en $j=N$. Con la impresa, la identidad falla para las probabilidades verdaderas.
+\end{obs}
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+Los datos de cada obra se verificaron con su DOI o en arXiv.
+\begin{itemize}
+\item \textbf{Grigutis y Šiaulys} \cite{GS2020} y \textbf{Grigutis y Jankauskas} \cite{GJ2022}: el
+      modelo con prima 2, las sucesiones $x_n,y_n$ y los determinantes.
+\item \textbf{Grigutis y Nakliuda} \cite{GN2024} y \textbf{Grigutis y Petkelis} \cite{GP2026}: el
+      máximo de sumas parciales, el caso i.i.d.\ y el periódico.
+\item \textbf{Gervė y Grigutis} \cite{GG2024}: el paseo aleatorio con variables distintas y la cuenta
+      de raíces.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:d1}
+Calculá $x_2$, $y_2$ y $D_1$. Mostrá que $D_1=-1/h_0$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:d2}
+Mostrá que $D_2=(1-h_2)/h_0^2$. Verificalo con $h=(0.3,0.3,0.2,0.2)$ contra la Figura~\ref{fig:beta}.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:sub}
+Sean $A,B$ matrices $2\times2$ con entradas $\ge0$ y filas que suman $\le1$. Probá que $AB$ también
+lo cumple.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:beta0}
+Interpretá $\beta_0=h_0$: desde $u=0$, ¿cómo se supera el nivel $0$ por primera vez cayendo en $2$?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:raiz}
+Con $N=1$, $X=Z-2$ y $Z$ geométrica, $h_k=(1-q)q^k$: escribí la ecuación $G_X(s)=1$ como
+$(1-q)=s^2(1-qs)$ y mostrá que $s=1$ es raíz. ¿Cuándo es $\E X<0$?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:wiener}
+Sea $U(s)=1-s/2$. Calculá los coeficientes de $1/U$ y verificá que son sumables. ¿Qué pasa con
+$U(s)=1-s$?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:lindley}
+Probá que si $\cM'\ge0$ es independiente de $X$, entonces $\max(0,X+\cM')$ tiene la misma ley que
+$\max\{0,X,X+X',\dots\}$ cuando $\cM'=\max\{0,X',X'+X'',\dots\}$.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:d1}.} Con $n=2$: $x_2=(x_0-h_1x_1)/h_0=1/h_0$ y $y_2=(y_0-h_1y_1)/h_0=-h_1/h_0$.
+Entonces $D_1=x_1y_2-x_2y_1=0-1/h_0=-1/h_0$.
+
+\textbf{\ref{ej:d2}.} $x_3=(x_1-h_2x_1-h_1x_2)/h_0=-h_1/h_0^2$ y
+$y_3=(y_1-h_2y_1-h_1y_2)/h_0=(1-h_2+h_1^2/h_0)/h_0$. Entonces
+$D_2=x_2y_3-x_3y_2=\frac{1-h_2}{h_0^2}+\frac{h_1^2}{h_0^3}-\frac{h_1^2}{h_0^3}=\frac{1-h_2}{h_0^2}$.
+Con los datos: $0.8/0.09=8.889$, como en la figura.
+
+\textbf{\ref{ej:sub}.} $AB\ge0$ es claro. Con $\mathbf 1=(1,1)^\top$: $AB\mathbf 1\le A\mathbf 1\le\mathbf 1$,
+usando que $A\ge0$ y $B\mathbf 1\le\mathbf 1$.
+
+\textbf{\ref{ej:beta0}.} Desde $0$ no se puede bajar sin ruina: el primer paso ya decide. Con $Z=0$
+se va a $2$ (probabilidad $h_0$); con $Z=1$ se va a $1$; con $Z\ge2$ hay ruina. Así $\beta_0=h_0$ y
+$\alpha_0=h_1$.
+
+\textbf{\ref{ej:raiz}.} $G_X(s)=s^{-2}\frac{1-q}{1-qs}$, así que $G_X(s)=1\iff1-q=s^2(1-qs)$. En
+$s=1$: $1-q=1-q$. $\E X=\E Z-2=\frac q{1-q}-2<0\iff q<\tfrac23$.
+
+\textbf{\ref{ej:wiener}.} $1/(1-s/2)=\sum_n2^{-n}s^n$, con $\sum2^{-n}=2<\infty$. Con $U=1-s$, $U(1)=0$:
+$1/U=\sum s^n$, cuyos coeficientes no son sumables. Wiener no se aplica porque $U$ se anula en el
+disco cerrado.
+
+\textbf{\ref{ej:lindley}.} $X+\cM'=\max\{X,X+X',X+X'+X'',\dots\}$, y tomar $\max(0,\cdot)$ agrega
+el $0$.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Gervė and Grigutis(2024)]{GG2024}
+Simonas Gervė and Andrius Grigutis.
+\newblock Distribution of shifted discrete random walk generated by distinct random variables and
+  applications in ruin theory.
+\newblock \emph{Modern Stochastics: Theory and Applications}, 11(3):323--357, 2024.
+\newblock \doi{10.15559/24-vmsta249}.
+
+\bibitem[Grigutis and Jankauskas(2022)]{GJ2022}
+Andrius Grigutis and Jonas Jankauskas.
+\newblock On $2\times2$ determinants originating from survival probabilities in homogeneous discrete
+  time risk model.
+\newblock \emph{Results in Mathematics}, 77(5):204, 2022.
+\newblock \doi{10.1007/s00025-022-01736-y}.
+
+\bibitem[Grigutis and Nakliuda(2024)]{GN2024}
+Andrius Grigutis and Artur Nakliuda.
+\newblock The limit law of maximum of discrete partial-sums distribution.
+\newblock \emph{Lithuanian Mathematical Journal}, 64(4):481--490, 2024.
+\newblock \doi{10.1007/s10986-024-09650-2}.
+
+\bibitem[Grigutis and Petkelis(2026)]{GP2026}
+Andrius Grigutis and Juozas Petkelis.
+\newblock The limit law of the maximum of discrete partial-sums distribution {II}.
+\newblock Preprint, arXiv:2607.11275, 2026.
+\newblock \url{https://arxiv.org/abs/2607.11275}.
+
+\bibitem[Grigutis and Šiaulys(2020)]{GS2020}
+Andrius Grigutis and Jonas Šiaulys.
+\newblock Recurrent sequences play for survival probability of discrete time risk model.
+\newblock \emph{Symmetry}, 12(12):2111, 2020.
+\newblock \doi{10.3390/sym12122111}.
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,0 +1,138 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cM}{\mathcal{M}}
+
+\title[Non-singularity in the Grigutis--Petkelis system]{DRAFT --- The linear system for the maximum of a periodic discrete random walk is always non-singular: a proof of a conjecture of Grigutis and Petkelis}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $X_1,X_2,\dots$ be independent integer-valued random variables, periodic in distribution with period $N$, with $X_j\ge m_j$, $\PP(X_j=m_j)>0$, $D=m_1+\dots+m_N<0$ and $\E S_N<0$. Grigutis and Petkelis express the laws of the maxima $\cM_j=\max\{0,X_j,X_j+X_{j+1},\dots\}$ through a linear recurrence whose $-D$ initial values solve a linear system. The rows of that system are built from the roots of $G_{S_N}(s)=1$ in the closed unit disc. They conjectured that its matrix is always non-singular when $\E S_N<0$. We prove this conjecture. The proof identifies the kernel of the system with the solutions of a harmonic system that vanish at infinity, and shows that these vanish identically. The first step uses Wiener's lemma in $\ell^1(\mathbb N_0)$; the second uses a first-entrance argument for killed chains with bounded upward jumps. A Rouch\'e argument shows independently that the system is square. We also note an index inconsistency in one formula of the paper.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} The proof was checked in two internal review rounds. Bibliographic data were exported from DOI metadata and the arXiv API on 3 December 2026. Statements of \cite{GP2026} were checked against arXiv:2607.11275v1. This note is independent of the companion note on the Grigutis--Jankauskas determinants (same project folder); the two share the first-entrance argument (Theorem~\ref{thm:G} below). Not formalised in Lean.}}
+\end{center}
+
+\section{Setting and statement}
+
+Let $X_1,\dots,X_N$ be independent and integer-valued, extended periodically in distribution, so that $X_{k+N}\overset d=X_k$. Assume $X_j\ge m_j$ with $p^{(j)}_{m_j}:=\PP(X_j=m_j)>0$, $D:=\sum_jm_j<0$, $\kappa:=-D$, and $\E S_N<0$ with $S_N=X_1+\dots+X_N$. Let $G_W$ be the probability generating function of $W$ and $F_W$ its distribution function. Put
+\[
+\cM_j=\max\{0,X_j,X_j+X_{j+1},\dots\},\qquad \pi^{(j)}_i=\PP(\cM_j=i),
+\]
+with cyclic indices ($\pi^{(N+1)}=\pi^{(1)}$). By \cite[Theorem~1]{GP2026}, the laws of $\cM_1,\dots,\cM_N$ are determined by the $\kappa$ initial values $\pi^{(j+1)}_i$, $0\le i<-m_j$, when all $m_j\le0$. When some $m_j>0$ there is a reduced version, described in Section~\ref{sec:general}.
+
+For a vector $\pi=(\pi^{(j+1)}_i)$ let
+\begin{gather*}
+T_j(\pi;s)=s^{m_j}\sum_{i=0}^{-m_j-1}\pi^{(j+1)}_i\sum_{r=0}^{-m_j-1-i}s^{r+i}F_{X_j}(m_j+r),\\
+R(\pi;s)=T_N(\pi;s)+\sum_{j=1}^{N-1}G_{X_N+X_1+\dots+X_{j-1}}(s)\,T_j(\pi;s).
+\end{gather*}
+The system (2.7) of \cite{GP2026} has one row $\pi\mapsto(1-\alpha)R(\pi;\alpha)$ for each root $\alpha\neq1$ of $G_{S_N}(s)=1$ with $0<|\alpha|\le1$. Multiple roots also contribute rows with derivatives \cite[Note~1]{GP2026}. The last row is $\pi\mapsto R(\pi;1)$, with right-hand side $-\E S_N$ \cite[(2.6)]{GP2026}.
+
+\begin{conjecture}[{Grigutis and Petkelis \cite[Conjecture~1]{GP2026}}]
+The coefficient matrix in (2.7) is non-singular whenever $\E S_N<0$.
+\end{conjecture}
+
+In the special case treated in \cite{GN2024} the matrix is of Vandermonde type. The authors write that a general non-singularity proof ``remains elusive''.
+
+\begin{theorem}\label{thm:main}
+Under the assumptions above, the matrix of (2.7) is $\kappa\times\kappa$ and non-singular. When some $m_j>0$, this holds for the reduced form of the system used in \cite{GP2026}. Equivalently, if $\pi\in\C^\kappa$ annihilates all rows, then $\pi=0$.
+\end{theorem}
+
+Complex vectors are needed because the rows are complex. The count of rows is part of the statement. \cite{GP2026} takes it from \cite[Lemma~4]{GG2024}, and we reprove it in Step~4.
+
+\begin{remark}[an index convention in {\cite[Lemma~1]{GP2026}}]\label{rem:errata}
+As printed, identity (2.5) of \cite{GP2026} attaches the empty prefix $G_{X_N+X_1+\dots+X_0}:=1$ to the term $j=1$. With that convention, the left-hand side does not vanish at the roots for the true probabilities. The convention that does is the one used in the blocks of the matrix (2.7), in the proof of the lemma (the row vector (3.10)) and in Example~3: prefix $1$ for $j=N$ and $G_{X_N+X_1+\dots+X_{j-1}}$ for $j\le N-1$. That is the $R$ above. We checked this numerically. The matrix and the examples of \cite{GP2026} are consistent with the correct convention, so only the printed formula is affected.
+\end{remark}
+
+\section{Proof when all $m_j\le0$}\label{sec:proof}
+
+\subsection*{Step 0: the unknowns parametrise harmonic solutions}
+Given $\pi$, let $c_{j+1}(y)=\sum_{i\le y}\pi^{(j+1)}_i$ for $0\le y<-m_j$, and extend to $g_j:\mathbb N_0\to\C$ by $g_{j+1}(y)=c_{j+1}(y)$ for $y<-m_j$ and
+\[
+(\mathrm R_j)\qquad g_j(x)=\sum_{k=m_j}^{x}p^{(j)}_k\,g_{j+1}(x-k),\qquad x\ge0,\ g_{N+1}=g_1 .
+\]
+Since $p^{(j)}_{m_j}>0$, relation $(\mathrm R_j)$ at $x$ determines $g_{j+1}(x-m_j)$ from $g_j(x)$ and from values of $g_{j+1}$ at lower arguments. The recursion is well founded: argue by induction on the level, and within a level along chains of indices with $m=0$, which have length $<N$ because $D<0$. This gives a linear bijection between $\pi\in\C^\kappa$ and families $(g_j)$ satisfying all $(\mathrm R_j)$. For the true $\pi$, $g_j(x)=\PP(\cM_j\le x)$, because $\cM_j=\max(0,X_j+\cM_{j+1})$.
+
+\subsection*{Step 1: a generating-function identity}
+Let $\widehat G_j(s)=\sum_{x\ge0}g_j(x)s^x$. Relation $(\mathrm R_j)$ says that $\widehat G_j$ is the non-negative part of the Laurent series $G_{X_j}\widehat G_{j+1}$. Summation by parts shows that its negative part is $T_j(\pi;s)$. Hence $\widehat G_j=G_{X_j}\widehat G_{j+1}-T_j$. Going once around the cycle from $j=N$ gives
+\[
+\widehat G_N(s)\bigl(G_{S_N}(s)-1\bigr)=R(\pi;s)
+\]
+as formal Laurent series. Multiplied by $1-s$, this is (2.5) of \cite{GP2026} with the convention of Remark~\ref{rem:errata}.
+
+\subsection*{Step 2: kernel vectors give summable solutions}
+Let $P(s)=s^\kappa(G_{S_N}(s)-1)$ and $Q(s)=s^\kappa R(\pi;s)$. These are power series with $\sum n|P_n|,\sum n|Q_n|<\infty$ (all $\E X_j$ are finite), and $P(0)=\prod_jp^{(j)}_{m_j}>0$.
+\begin{enumerate}[leftmargin=*]
+\item On $|\omega|=1$, $P(\omega)=0$ forces $\omega^k=1$ on the support of $S_N$, and then $P'(\omega)=\omega^{\kappa-1}\E S_N\ne0$. So the boundary zeros are simple (they include $s=1$), and $P$ has finitely many zeros in $\overline\D$.
+\item If $\pi$ annihilates the rows, $Q$ vanishes at every zero of $P$ in $\overline\D$ with at least the same multiplicity. At $s=1$ this is the last row.
+\item Divide $P$ and $Q$ by $B(s)=\prod_\alpha(s-\alpha)^{\mu_\alpha}$, the product over all zeros of $P$ in $\overline\D$. A division by a boundary zero stays in $W^+=\ell^1(\mathbb N_0)$ thanks to the finite first moment, and partial fractions avoid chaining such divisions. The quotient $U=P/B\in W^+$ has no zero in $\overline\D$; at a boundary zero, $U(\omega)=P'(\omega)/B'(\omega)\ne0$. By Wiener's lemma for $W^+$ (the maximal ideal space of $\ell^1(\mathbb N_0)$ is $\overline\D$), $1/U\in W^+$.
+\item Hence $\widehat G_N=Q/P=(Q/B)(1/U)\in W^+$, so $\sum_x|g_N(x)|<\infty$ and $g_N(x)\to0$.
+\end{enumerate}
+
+\subsection*{Step 3: solutions vanishing at infinity are zero}
+Composing $(\mathrm R_N),(\mathrm R_1),\dots,(\mathrm R_{N-1})$ gives $g_N(x)=\sum_{y\ge0}K(x,y)g_N(y)$ for $x\ge0$. Here
+\[
+K(x,y)=\PP\bigl(x-X_N\ge0,\ x-X_N-X_1\ge0,\ \dots,\ x-S_N=y\bigr)
+\]
+is sub-stochastic, jumps up by at most $\kappa$, and has $K(x,x+\kappa)=\prod_jp^{(j)}_{m_j}>0$, because all $m_j\le0$.
+
+\begin{theorem}[first entrance for killed chains; companion note, Theorem~G]\label{thm:G}
+Let $K(u,k)\ge0$, $u\ge0$, $0\le k\le u+\kappa$, with $K(u,u+\kappa)>0$ and $\sum_kK(u,k)\le1$. Every solution of $f(u)=\sum_kK(u,k)f(k)$ satisfies, for $u\le n$, $f(u)=\sum_{r<\kappa}c^{(r)}_{u,n}f(n+r)$ with $c^{(r)}_{u,n}\ge0$ and $\sum_rc^{(r)}_{u,n}\le1$.
+\end{theorem}
+(Probabilistically, $c^{(r)}_{u,n}$ is the probability that the chain started at $u$ first enters $[n,\infty)$ at $n+r$.) Hence $|g_N(u)|\le\max_{r<\kappa}|g_N(n+r)|\to0$ as $n\to\infty$, so $g_N\equiv0$. Then $g_{N-1}=[G_{X_{N-1}}\widehat G_N]_{\ge0}\equiv0$, and so on: all $g_j\equiv0$, and $\pi=0$ by Step~0.
+
+\subsection*{Step 4: the system is square}
+Let $\rho$ be the number of rows, i.e.\ the number of zeros of $P$ in $\overline\D$ with multiplicity. Steps~0--3 show that the map $\C^\kappa\to\C^\rho$ given by the rows is injective, so $\rho\ge\kappa$. Conversely, for $\lambda>1$, Rouch\'e's theorem shows that $s^\kappa(G_{S_N}(s)-\lambda)$ has exactly $\kappa$ zeros in $\D$. As $\lambda\downarrow1$, Hurwitz's theorem sends $\mu$ of them to each interior zero of multiplicity $\mu$. Each simple boundary zero $\omega$ attracts one zero inside $\D$, near $\omega(1+(\lambda-1)/\E S_N)$, by a local Rouch\'e argument using that $G_{S_N}$ is $C^1$ on $\overline\D$. Hence $\kappa\ge\rho$, so $\rho=\kappa$. This recovers the count ``$-D-1$ roots in $|s|\le1$, $s\ne0,1$'' of \cite[Lemma~4]{GG2024}.
+
+\section{The general case: some $m_j>0$}\label{sec:general}
+Let $L_k=\max(0,m_k,m_k+m_{k+1},\dots)$, so that $\pi^{(k)}_i=0$ for $i<L_k$. The reduced system of \cite{GP2026} (their Example~1) has unknowns $\pi^{(k+1)}_i$ with $L_{k+1}\le i<-m_k$, and its rows are the same forms restricted to this subspace. Since $L_k=\max(0,m_k+L_{k+1})$, there are $\sum_k(L_k-L_{k+1}-m_k)=\kappa$ unknowns. By Step~4, which depends only on $P$, there are also $\kappa$ rows.
+
+\emph{Independence of the base point.} Let $R_\ell=T_\ell+\sum_{k\ne\ell}G_{X_\ell+\dots+X_{k-1}}T_k$, with cyclic prefixes, so that $R=R_N$. Then the algebraic identity $R_{\ell-1}=G_{X_{\ell-1}}R_\ell-T_{\ell-1}(G_{S_N}-1)$ holds. At every zero $\alpha$ of $P$ in $\overline\D$, $G_{X_{\ell-1}}(\alpha)\ne0$, because $\prod_kG_{X_k}(\alpha)=1$. So the kernel does not depend on $\ell$.
+
+\emph{Fusion.} If $m_j>0$, merge $X_{j-1}$ and $X_j$ into $Z=X_{j-1}+X_j$, which gives period $N-1$. This preserves $S_N$, $P$, the roots and the $L_k$ for $k\ne j$, and the block of $X_j$ is empty. The map
+\[
+\Phi:\ c_j(x)=\sum_{k\ge m_j}p^{(j)}_k\,c_{j+1}(x-k),\qquad L_j\le x<-m_{j-1},
+\]
+is triangular with diagonal $p^{(j)}_{m_j}>0$. Taking the base point at $j-1$, one checks that $R^{\mathrm{fus}}(c;s)=R_{j-1}(\widetilde\Phi c;s)$ identically, where $\widetilde\Phi$ is $\Phi$ on this block and the identity elsewhere. So the kernels correspond. Fusing while some $m>0$ ends, at worst at $N=1$, with all $m\le0$, where Section~\ref{sec:proof} applies. \qed
+
+\section{Remarks}
+\begin{enumerate}[leftmargin=*]
+\item The proof shows more: the row conditions say exactly that the harmonic solution generated by $\pi$ decays. The roots in $\overline\D$ remove the non-decaying modes.
+\item For claims with bounded support, Step~2 is elementary: $\widehat G_N=Q/P$ is rational with all poles outside $\overline\D$.
+\item \emph{Numerical checks.} We ran 150 random cases with $N\in\{2,3\}$ and $m_j\in\{-3,\dots,0\}$, and 60 cases with some $m_j>0$ ($N=2,\dots,4$, $m_j\in\{-3,\dots,2\}$). In all of them the number of roots is $\kappa-1$, the matrix is $\kappa\times\kappa$, and its solution agrees with $\PP(\cM_j\le y)$ computed independently by value iteration (error $<10^{-6}$). The smallest relative singular value observed was $1.7\cdot10^{-4}$. These checks are illustrations, not part of the proof.
+\end{enumerate}
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out the numerical checks. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs_gp}
+
+\end{document}
