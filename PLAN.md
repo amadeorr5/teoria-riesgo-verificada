@@ -728,3 +728,27 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - S(1,β) no es super Cauchy para β = 1/5 y 1/2 (certificados) [D]. Numéricamente falla para todo β ∈ [0,02; 0,9]: β* = 0 [C].
 - 2026-12-03: notas 26 y 28, auditoría 3 aplicada (f2cb0df).
 - 2026-12-03: Proyecto 30, PRUEBA_3: ninguna S(1,β) con 0 < β ≤ 1 es super Cauchy (β* = 0) [D, sin revisión].
+
+### R33. Mezclas conjuntas intercambiables y costo convexo con incertidumbre: la pregunta 4 de Koike–Lin–Wang tiene respuesta negativa (2026-12-03)
+- **Enunciado.** Marginales iguales F, n-completamente mezclable (n-CM), costo convexo f y conjunto de incertidumbre M de probabilidades sobre subconjuntos K ⊆ [n]. El problema (8) es minimizar sup_{μ∈M} Σ_K μ(K) E f(Σ_{i∈K} X_i) sujeto a X_i ~ F.
+  - Pregunta 4: ¿alguna mezcla conjunta (joint mix: suma constante) intercambiable resuelve (8) para todo f convexo?
+  - Ellos lo prueban para f cuadrática (Teorema 4, M simétrico) y saben que vale sin incertidumbre.
+- **Fuente.** T. Koike, L. Lin y R. Wang, "Joint mixability and notions of negative dependence", *Math. Oper. Res.* 49 (2024), doi:10.1287/moor.2022.0121; arXiv:2204.11438. Sección 6, pregunta 4.
+- **Estado.** **Respuesta negativa [C: LP exacto, certificados racionales] (03/12/2026).** Se toma M = todas las medidas sobre los K con |K| = k, así que el objetivo es max_{|K|=k} E f(S_K). Scripts `klw_q4*.py`.
+  - (i) **n = 3, F uniforme en {0, 1, 2}, k = 2, f(x) = (x − 2)₊.**
+    - En toda mezcla conjunta X_i + X_j = 3 − X_l, así que el valor es E(1 − X)₊ = 1/3.
+    - El acoplamiento intercambiable P(1,1,1) = 1/3, más 1/9 en cada permutación de (0,0,2) y de (0,2,2), da 2/9 en cada par. Además es óptimo en el LP.
+  - (ii) **Caso no degenerado, k ∉ {1, n−1, n} (donde su Teorema 5 da unicidad para el costo cuadrático): n = 4, F uniforme en {0, …, 3}, k = 2, f(x) = (x − 2)₊.**
+    - La mejor mezcla conjunta intercambiable da 10/9 y el LP sobre todos los acoplamientos da 13/12. El acoplamiento óptimo tiene 13 átomos con pesos en {1/24, 1/12, 1/8, 1/4}.
+    - También hay brecha con |x − 2| y |x − 4|.
+  - Con f(x) = x² la brecha es 0, como dice su teorema.
+  - **Chequeo Zenodo (03/12/2026):** "joint mix", "joint mixability", Koike, y las subidas de Z. He y de Y. Shmalo con esas palabras. Nada sobre esta pregunta.
+    - Shmalo sí viene resolviendo los problemas abiertos de R. Wang, "Current open questions in complete mixability" (Probab. Surveys 2015). Por ejemplo, Zenodo 24147256 responde el Open Problem 7, y 24432310 y 24237598 tratan las proyecciones y la condición de normas.
+    - OpenAlex: 4 citantes, ninguno sobre la pregunta 4.
+- **Por qué nos sirve.** Es agregación de riesgos con incertidumbre de dependencia, el núcleo de la línea de mezclabilidad de R. Wang, con estructura finita: un LP con certificado racional, verificable en Lean (marginales y valores en fracciones).
+  - Queda una versión corregida natural: ¿para qué clases de f (por ejemplo f con f′′′ ≥ 0, o costos de tipo varianza) o de M vale la optimalidad?
+- **Primer ataque.**
+  1. Escribir (i) y (ii) en racionales exactos. En (ii), probar que toda mezcla conjunta intercambiable da al menos 10/9 (cota dual).
+  2. Buscar la caracterización: ¿vale para f cuadrática más afín a trozos? ¿Para M con |K| = n/2?
+  3. Lean: verificar el acoplamiento de (i) (7 átomos) y su valor.
+- **Prioridad.** Media-alta: pregunta explícita de MOR, respuesta negativa con un certificado chico. El caso (i) es casi trivial; el interés está en (ii) y en la versión corregida.
