@@ -96,3 +96,9 @@
 - El Teorema 6 está agregado a la nota (7 páginas) y al apunte (6 páginas).
 - La declaración de IA de la nota sigue ahora la convención de borrador: "will be reviewed by the author".
 
+## Intento 9 (2026-12-03): NWU, el par (0,9; 0,99)
+- exp14: dos LP con cotas en los dos sentidos. (U) es una relajación válida con L_i = g(ih). (F) usa funciones escalonadas, que son superaditivas si y sólo si lo es G en la grilla; se extienden con la envolvente mínima, con la cola acotada. (0,9; 0,99): con N = 60, [9,2577; 9,635].
+- El óptimo de (F) tiene forma rampa–meseta. exp14b da la familia cerrada g(y) = max_j j·min(c + y/j − a, c + t), superaditiva por partición. Optimizada da 9,264640 > sup_DFRA = 9,225326. exp14c la controla con quad, superaditividad al azar y Monte Carlo.
+- Hallazgo más simple: la geométrica (g = ⌊y/a⌋) da α/(1−α) si b ≤ 2a, por encima de DFRA si y sólo si δ > (1−α)(1+y_α). Ejemplos: (0,8; 0,9), (0,9; 0,95), (0,95; 0,99), (0,99; 0,999).
+- **Conclusión: la conjetura sup_NWU = sup_DFRA es falsa [D].** El sup exacto queda abierto: conjeturas C1 (geométrica óptima si b ≤ 2a y δ ≥ (1−α)(1+y_α)) y C2 (máximo de la familia rampa–meseta).
+- Por qué exp13 no lo vio: g lineal a trozos con cola lineal no representa escalones.

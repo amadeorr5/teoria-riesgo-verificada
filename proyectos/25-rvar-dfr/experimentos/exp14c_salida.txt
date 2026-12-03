@@ -1,0 +1,3 @@
+quad: RVaR=1.72937366 media=0.18666388 cociente=9.26463995
+superaditividad en 2e5 pares al azar de [0,25]^2: min g(y1+y2)-g(y1)-g(y2) = -7.105e-15
+Monte Carlo (4e6): media=1.00271  RVaR empírico=9.27642

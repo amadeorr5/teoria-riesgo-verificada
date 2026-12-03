@@ -1,0 +1,12 @@
+(alpha,beta)=(0.9,0.99)  sup_DFRA=9.225326
+  N=10 h=0.2303 K=50:  cota inf (ley NWU concreta) = 9.226506   cota sup (relajación) = 11.724976
+  N=20 h=0.1151 K=100:  cota inf (ley NWU concreta) = 9.244292   cota sup (relajación) = 10.420868
+  N=40 h=0.0576 K=200:  cota inf (ley NWU concreta) = 9.254375   cota sup (relajación) = 9.825397
+  N=60 h=0.0384 K=300:  cota inf (ley NWU concreta) = 9.257742   cota sup (relajación) = 9.634791
+(alpha,beta)=(0.9,0.95)  sup_DFRA=7.901198
+  N=20 h=0.1151 K=100:  cota inf (ley NWU concreta) = 9.000000   cota sup (relajación) = 10.220829
+  N=40 h=0.0576 K=200:  cota inf (ley NWU concreta) = 9.000000   cota sup (relajación) = 9.593299
+  N=60 h=0.0384 K=300:  cota inf (ley NWU concreta) = 9.000000   cota sup (relajación) = 9.392029
+(alpha,beta)=(0.5,0.9)  sup_DFRA=1.524720
+  N=10 h=0.0693 K=120:  cota inf (ley NWU concreta) = 1.515028   cota sup (relajación) = 1.645096
+  N=20 h=0.0347 K=240:  cota inf (ley NWU concreta) = 1.519878   cota sup (relajación) = 1.584007

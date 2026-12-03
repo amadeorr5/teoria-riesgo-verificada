@@ -1,0 +1,55 @@
+(alpha,beta)=(0.5,0.9)  a=0.693147  b/a=3.3219  sup_DFRA=1.52472002
+  control rayo DFRA (c=a, t=inf): 1.52472002
+  optimo de la familia: c=0.69314718 t=0.69327048  (c/a=1.000000, t/a=1.000178, V=1.386418)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 1.52472002113052
+  exceso sobre sup_DFRA = 1.0391363e-11
+(alpha,beta)=(0.3,0.7)  a=0.356675  b/a=3.3755  sup_DFRA=0.75942136
+  control rayo DFRA (c=a, t=inf): 0.75942136
+  optimo de la familia: c=0.35667494 t=0.35680628  (c/a=1.000000, t/a=1.000368, V=0.713481)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 0.759421356805295
+  exceso sobre sup_DFRA = 2.1544707e-11
+(alpha,beta)=(0.5,0.75)  a=0.693147  b/a=2.0000  sup_DFRA=1.18123222
+  control rayo DFRA (c=a, t=inf): 1.18123222
+  optimo de la familia: c=0.69314718 t=0.69436995  (c/a=1.000000, t/a=1.001764, V=1.387517)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 1.18123221831096
+  exceso sobre sup_DFRA = 1.1679591e-11
+(alpha,beta)=(0.8,0.96)  a=1.609438  b/a=2.0000  sup_DFRA=4.22903037
+  control rayo DFRA (c=a, t=inf): 4.22903037
+  optimo de la familia: c=0.98252395 t=1.16336176  (c/a=0.610476, t/a=0.722837, V=2.145886)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 4.24434077250371
+  exceso sobre sup_DFRA = 0.015310406
+(alpha,beta)=(0.9,0.99)  a=2.302585  b/a=2.0000  sup_DFRA=9.22532567
+  control rayo DFRA (c=a, t=inf): 9.22532567
+  optimo de la familia: c=1.06177103 t=1.31986643  (c/a=0.461121, t/a=0.573211, V=2.381637)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 9.26463992908665
+  exceso sobre sup_DFRA = 0.039314255
+(alpha,beta)=(0.9,0.95)  a=2.302585  b/a=1.3010  sup_DFRA=7.90119812
+  control rayo DFRA (c=a, t=inf): 7.90119812
+  optimo de la familia: c=1.28625373 t=0.00000002  (c/a=0.558613, t/a=0.000000, V=1.286254)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 9.0
+  exceso sobre sup_DFRA = 1.0988019
+(alpha,beta)=(0.95,0.99)  a=2.995732  b/a=1.5372  sup_DFRA=17.98605387
+  control rayo DFRA (c=a, t=inf): 17.98605387
+  optimo de la familia: c=1.67132744 t=0.00000004  (c/a=0.557903, t/a=0.000000, V=1.671327)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 19.0
+  exceso sobre sup_DFRA = 1.0139461
+(alpha,beta)=(0.9,0.999)  a=2.302585  b/a=3.0000  sup_DFRA=9.85915012
+  control rayo DFRA (c=a, t=inf): 9.85915012
+  optimo de la familia: c=2.30258509 t=4.60950319  (c/a=1.000000, t/a=2.001882, V=6.912088)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 9.85915012254471
+  exceso sobre sup_DFRA = 6.4982758e-12
+(alpha,beta)=(0.99,0.999)  a=4.605170  b/a=1.5000  sup_DFRA=95.43559286
+  control rayo DFRA (c=a, t=inf): 95.43559286
+  optimo de la familia: c=2.56914287 t=0.00000003  (c/a=0.557882, t/a=0.000000, V=2.569143)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 98.9999999999999
+  exceso sobre sup_DFRA = 3.5644071
+(alpha,beta)=(0.7,0.9)  a=1.203973  b/a=1.9125  sup_DFRA=2.50255154
+  control rayo DFRA (c=a, t=inf): 2.50255154
+  optimo de la familia: c=0.79605419 t=0.84811018  (c/a=0.661190, t/a=0.704426, V=1.644164)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 2.51238473671328
+  exceso sobre sup_DFRA = 0.0098331977
+(alpha,beta)=(0.8,0.9)  a=1.609438  b/a=1.4307  sup_DFRA=3.67184581
+  control rayo DFRA (c=a, t=inf): 3.67184581
+  optimo de la familia: c=2.99341243 t=0.00000004  (c/a=1.859912, t/a=0.000000, V=2.993412)
+  RVaR/media (mpmath 30 dig, con cola acotada) = 4.0
+  exceso sobre sup_DFRA = 0.32815419

@@ -23,7 +23,8 @@
   - DMRL: sup = 1 + y_α, inf = min(1, κ).
   - Chequeos en exp13 y exp13b.
 - **NWU ⟺ g superaditiva [D]** (la recíproca, por la revisión 5). Con un LP (exp13), el sup coincide con el de DFRA en 3 de 4 pares; en (0,9; 0,99) queda 5·10⁻³ por encima, dentro de la relajación de la grilla. Conjetura [C].
-- **Abierto:** NWU (prueba), NWUE/IMRL/DMRL con segundo momento, e inf de NBUE. **En pausa desde el 2026-12-03, porque el prover pasó a R30.**
+- **NWU: la conjetura sup_NWU = sup_DFRA es falsa [D] (§3.10, 2026-12-03, sin revisión).** La ley geométrica (g = ⌊y/a⌋) es NWU y da RVaR = α/(1−α) si b ≤ 2a, por encima de DFRA cuando δ > (1−α)(1+y_α); por ejemplo, 9 > 7,901 en (0,9; 0,95). En (0,9; 0,99), una familia rampa–meseta da 9,2646 > 9,2253. El sup exacto sigue abierto [C]: está en [9,2646; 9,635] según los LP de exp14.
+- **Abierto:** sup exacto de NWU (conjeturas C1 y C2 de la §3.10), NWUE/IMRL/DMRL con segundo momento, e inf de NBUE. **En pausa desde el 2026-12-03, porque el prover pasó a R30.**
 - **Paquete:** nota en inglés (BORRADOR) y apunte en español en `nota/` y `apunte/`.
 **Inicio:** 2026-12-03
 
