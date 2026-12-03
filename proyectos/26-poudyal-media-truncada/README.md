@@ -1,6 +1,6 @@
 # 26 — Conjetura 1 de Poudyal: monotonía de la media truncada linealizada con datos agrupados
 
-**Estado:** Resuelta afirmativamente [D] (prueba en `PRUEBA.md`; núcleo en Lean sin `sorry`). Revisión independiente pendiente.
+**Estado:** Resuelta afirmativamente [D] (prueba en `PRUEBA.md`; para la exponencial, el enunciado completo está verificado en Lean, incluido el Lema 1). Revisión independiente en curso.
 **Inicio:** 2026-12-03 (radar R29)
 
 ## Enunciado
@@ -20,7 +20,7 @@ Resultado: vale siempre que [t,T] no esté contenida en un solo grupo (en ese ca
 
 ## Estado de la formalización
 - Archivo: `lean/ConjeturaPoudyal.lean` (`media_estricta`, `tp2_exp`, `conjetura_poudyal`). Compila con `lake env lean` desde la raíz (≈ 1 min); 0 `sorry`; axiomas estándar.
-- No formalizado: la identidad entre la fórmula del paper y la mezcla (Lema 1), verificada en papel y numéricamente.
+- `lean/ConjeturaCompleta.lean` (autocontenido, 03/12): define N*, H* y g_{tT} de la ec. (gTt1) literalmente (F = 1 − e^{−x/θ}, l = j+1, r = j+1+d), prueba el Lema 1 (`num_eq`, `den_eq`) y el teorema `conjetura_1`: con c estrictamente creciente, c_{l−1} < t ≤ c_l ≤ c_r < T ≤ c_{r+1} y (t < c_l o r > l), g_{tT}(θ) < g_{tT}(θ′) para 0 < θ < θ′. 0 `sorry`; axiomas `propext`, `Classical.choice`, `Quot.sound`. Con esto la Conjetura 1, en el caso del paper, queda verificada por máquina de punta a punta.
 
 ## Decisiones
 - 2026-12-03: se trabaja en θ, como el paper; g crece en θ = 1/α (decrece en el índice de cola).
