@@ -30,3 +30,6 @@ proyectos/*/envio_*/
 proyectos/relevamientos/radar/
 # Indices auxiliares de LaTeX
 *.toc
+
+# Registro sin comprimir (145 MB): se versiona el .gz
+proyectos/02-orden-convexo-minimo/experimentos/exp77_c5_registro.txt
