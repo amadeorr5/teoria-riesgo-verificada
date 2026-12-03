@@ -1,6 +1,6 @@
 # 28 — Orden convexo: gaussiana contra mezcla de n ≥ 3 gaussianas centradas (radar R8)
 
-**Estado:** Q1 respondida **negativamente** [D], revisada (`revision.md`): con n = 3 y d = 2 vale el orden convexo centrado sin el acoplamiento gaussiano (1.5); también con covarianzas definidas positivas (Corolario 2′). Umbral exacto √3 en la familia: orden convexo ⇔ (1.7) [D, sin revisión, `PRUEBA_2.md`]. Certificado de Farkas en Lean. Q2 ((1.6) en el ejemplo) abierta.
+**Estado:** Q1 respondida **negativamente** [D], revisada (`revision.md`): con n = 3 y d = 2 vale el orden convexo centrado sin el acoplamiento gaussiano (1.5); también con covarianzas definidas positivas (Corolario 2′). Umbral exacto √3 en la familia: orden convexo ⇔ (1.7) [D, sin revisión, `PRUEBA_2.md`]. Certificado de Farkas en Lean. Q2 ((1.6) en el ejemplo) abierta. Nota en inglés (DRAFT, `nota/`) y apunte (`apunte/`).
 **Inicio:** 2026-12-03
 
 ## Enunciado

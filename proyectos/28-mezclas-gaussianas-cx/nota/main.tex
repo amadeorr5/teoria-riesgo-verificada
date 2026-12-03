@@ -1,0 +1,170 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cx}{\le_{\mathrm{cx}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Convex order without a Gaussian coupling]{DRAFT --- The Gaussian-coupling condition of Jourdain and Pag\`es is not necessary for three components}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Jourdain and Pag\`es gave a sufficient condition for $N(0,\Sigma)\cx\sum_i p_iN(0,\Sigma_i)$: the existence of a Gaussian coupling of the components whose weighted sum has covariance at least $\Sigma$. Gu\'eant showed that for two components this condition is also necessary and left three or more components open. We show that it is not necessary for three components in dimension two. In an explicit family ($X\sim N(0,I_2)$ against an equal-weight mixture of three degenerate Gaussians along directions $60^\circ$ apart, scaled by $\lambda$) the Gaussian coupling exists if and only if $\lambda\ge2$, while the convex order holds for $\lambda\ge\pi/\sqrt3$, via an explicit martingale coupling in which the component is chosen according to the direction of $X$. The example persists with positive definite covariances. We also show that in this family the convex order holds exactly when the necessary projection condition does, namely for $\lambda\ge\sqrt3$. The infeasibility certificate at $\lambda=19/10$ is verified in exact arithmetic and in Lean~4 with Mathlib. Whether the version of the convex order with shifted means holds in the example is left open.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Status of each result: Proposition~\ref{prop:fam}, Theorem~\ref{thm:main} and Corollary~\ref{cor:pd} are proved and passed an internal review (3 December 2026) carried out by an independent AI agent, that is, a separate AI instance that re-derived and re-computed the results with its own code, not a human referee. Theorem~\ref{thm:sharp}, Lemma~\ref{lem:arcsine} and Proposition~\ref{prop:indep} are proved here but have \emph{not} yet been through that review. Remark~\ref{rem:homog} is a sketch. Section~\ref{sec:open} lists what is open; numerical evidence is labelled as such. Bibliographic data were exported from DOI, arXiv and Zenodo metadata on 3 December 2026.}}
+\end{center}
+
+\section{The question}
+
+Let $X\sim N(0,\Sigma)$ and $Y\sim\sum_{i=1}^np_iN(0,\Sigma_i)$ on $\R^d$, with $p_i>0$, $\sum p_i=1$. Jourdain and Pag\`es \cite[Theorem~1.1]{JP2025} prove the chain of implications $(1.5)\Rightarrow(1.6)\Rightarrow(1.7)$ between:
+\begin{itemize}
+\item[(1.5)] there is a positive semidefinite $\Gamma\in\R^{nd\times nd}$ with diagonal blocks $\Gamma_{ii}=\Sigma_i$ such that $\Sigma\preceq P\Gamma P^\top$, $P=(p_1I_d,\dots,p_nI_d)$; equivalently, a Gaussian coupling $(Z_1,\dots,Z_n)$ with $Z_i\sim N(0,\Sigma_i)$ and $\operatorname{Cov}(\sum_ip_iZ_i)\succeq\Sigma$;
+\item[(1.6)] $N(0,\Sigma)\cx\sum_ip_iN(x_i,\Sigma_i)$ for all $x_1,\dots,x_n\in\R^d$ with $\sum_ip_ix_i=0$;
+\item[(1.7)] $\sqrt{\xi^\top\Sigma\xi}\le\sum_ip_i\sqrt{\xi^\top\Sigma_i\xi}$ for all $\xi\in\R^d$.
+\end{itemize}
+Condition (1.7) is necessary for the centred convex order $X\cx Y$ (project on $\xi$), and (1.5) is sufficient. Jourdain and Pag\`es remark that they could not exhibit an example where the necessary condition holds and the sufficient one fails. A Zenodo record \cite{Zenodo2026} shows that (1.7) does not imply the centred convex order for $n=3$, and states explicitly that its example does not decide whether the convex order can hold without the Gaussian-block certificate (1.5). Gu\'eant \cite{Gueant2026} proves that for $n=2$ the centred convex order, (1.7) and (1.5) are all equivalent, and leaves the case $n\ge3$ open. This note addresses that question:
+
+\begin{question}\label{q:1}
+For $n\ge3$, does $N(0,\Sigma)\cx\sum_ip_iN(0,\Sigma_i)$ imply (1.5)?
+\end{question}
+
+The answer is no (Theorem~\ref{thm:main}).
+
+\section{The family}
+
+Let $u_i=(\cos\alpha_i,\sin\alpha_i)$ with $\alpha_i\in\{0,\pi/3,2\pi/3\}$, $U=[u_1\,u_2\,u_3]\in\R^{2\times3}$, $p_i=1/3$, $X\sim N(0,I_2)$ and, for $\lambda>0$,
+\[
+Y_\lambda\sim\tfrac13\sum_{i=1}^3N(0,\lambda^2u_iu_i^\top),\qquad\text{that is,}\quad Y_\lambda=\lambda u_Ig,
+\]
+with $I$ uniform on $\{1,2,3\}$ and $g\sim N(0,1)$ independent of $I$. The vectors $u_i$ form a tight frame: $UU^\top=\frac32I_2$, so $G=U^\top U$ satisfies $G^2=\frac32G$ and has eigenvalues $0,\frac32,\frac32$. All conditions are invariant under invertible linear maps; with $M=\operatorname{diag}(1,1/\sqrt3)$ the example becomes $\Sigma=\operatorname{diag}(1,\frac13)$ with component covariances $\lambda^2\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$, $\frac{\lambda^2}4\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$, $\frac{\lambda^2}4\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$, which are rational for rational $\lambda$.
+
+\begin{proposition}[proved; reviewed]\label{prop:fam}
+In the family, (a) (1.7) holds if and only if $\lambda\ge\sqrt3$; (b) (1.5) holds if and only if $\lambda\ge2$.
+\end{proposition}
+
+\begin{proof}
+(a) For a unit $\xi$ at angle $\theta$, $\frac\lambda3\sum_i|\cos(\theta-\alpha_i)|$ has minimum $\lambda/\sqrt3$, attained at $\theta=\pi/6$ modulo $\pi/3$.
+
+(b) The components have rank one, so in any Gaussian coupling $Z_i=\lambda u_ig_i$ with $(g_i)$ jointly Gaussian with correlation matrix $R$, and (1.5) reads: there is a correlation matrix $R$ with $\frac{\lambda^2}9URU^\top\succeq I_2$. If $\lambda<2$, take $\Lambda=I_2$ and $y=\frac{\lambda^2}6(1,1,1)$. Then $\operatorname{diag}(y)-\frac{\lambda^2}9G=\frac{\lambda^2}9(\frac32I_3-G)\succeq0$, so for every correlation matrix $R$,
+\[
+\operatorname{tr}\Bigl(\tfrac{\lambda^2}9URU^\top-I_2\Bigr)=\tfrac{\lambda^2}9\operatorname{tr}(GR)-2\le\textstyle\sum_iy_i-2=\tfrac{\lambda^2}2-2<0,
+\]
+and $\frac{\lambda^2}9URU^\top-I_2$ is not positive semidefinite. If $\lambda\ge2$, $R=G$ has unit diagonal, is positive semidefinite, and $UGU^\top=(UU^\top)^2=\frac94I_2$, so $\frac{\lambda^2}9UGU^\top=\frac{\lambda^2}4I_2\succeq I_2$.
+\end{proof}
+
+At $\lambda=19/10$, in rational coordinates, the certificate is $\Lambda'=\operatorname{diag}(1,3)$ with the same $y$. Writing $W$ for the $2\times3$ matrix with columns $\frac13\lambda Mu_i$, the matrix $\operatorname{diag}(y)-W^\top\Lambda'W=\frac{361}{1800}vv^\top$ with $v=(1,-1,1)$ has eigenvalues $\{\frac{361}{600},0,0\}$ and the gap is $\operatorname{tr}(\Lambda'\Sigma)-\sum_iy_i=\frac{39}{200}$.
+
+\section{Convex order without a Gaussian coupling}
+
+\begin{theorem}[proved; reviewed]\label{thm:main}
+If $\lambda\ge\pi/\sqrt3\approx1.8138$, then $X\cx Y_\lambda$. Consequently, for $\lambda\in[\pi/\sqrt3,2)$, for instance $\lambda=19/10$, the centred convex order holds and (1.5) fails: the answer to Question~\ref{q:1} is negative for $n=3$, $d=2$.
+\end{theorem}
+
+\begin{proof}
+Let $a=2/\pi=\E|\cos V|$ for $V$ uniform on $[0,2\pi)$. Write $X=Re(\Theta)$ with $e(\theta)=(\cos\theta,\sin\theta)$, $R$ Rayleigh and $\Theta$ uniform, independent. Let $w_k=e(k\pi/3)$, $k=0,\dots,5$, be the vertices of the regular hexagon $H$ inscribed in the unit circle; $w_k=s_ku_{i_k}$ with $i_k=k\bmod3$ and $s_k=+1$ for $k<3$, $-1$ otherwise. The inradius of $H$ is $\sqrt3/2$, and $a\lambda\ge2/\sqrt3$, so $e(\theta)/(a\lambda)\in H$. For $\theta\in[k\pi/3,(k+1)\pi/3]$ and $\varphi=\theta-k\pi/3$,
+\[
+\frac{e(\theta)}{a\lambda}=\alpha w_k+\beta w_{k+1},\qquad\alpha=\frac{2\sin(\pi/3-\varphi)}{\sqrt3a\lambda},\quad\beta=\frac{2\sin\varphi}{\sqrt3a\lambda},\quad\alpha+\beta=\frac{2\cos(\varphi-\pi/6)}{\sqrt3a\lambda}\le1.
+\]
+Given $X$, choose $(I,S)=(i_k,s_k)$ with probability $\alpha$, $(i_{k+1},s_{k+1})$ with probability $\beta$, and the third line with a fair random sign with probability $1-\alpha-\beta$. Then $\sum_{i,s}\Pr(I=i,S=s\mid X)\,su_i=e(\Theta)/(a\lambda)$. Let $V$ be uniform on $[0,2\pi)$, independent of everything, and set $g=SR|\cos V|$ and $Y=\lambda u_Ig$.
+
+\emph{Martingale.} $\E[g\mid X,I,S]=aSR$, so $\E[Y\mid X]=\lambda aR\sum_{i,s}\Pr(I=i,S=s\mid X)su_i=Re(\Theta)=X$.
+
+\emph{Law of $Y$.} The rule depends only on $\Theta$ and is equivariant under rotations by $\pi/3$, which permute the lines; since $\Theta$ is uniform, $\Pr(I=i)=\frac13$. The antipodal map $\theta\mapsto\theta+\pi$ flips $s_k$, so given $I=i$ the sign $S$ is a fair coin, independent of $R$ and $V$. Hence, given $I=i$, $g$ has the law of $R\cos V'$ with $V'$ uniform, which is $N(0,1)$, and $Y$ has the law of $Y_\lambda$. Conditional Jensen gives $X\cx Y_\lambda$.
+\end{proof}
+
+The coupling chooses the line according to the direction of $X$. In (1.5) the index is in effect independent of $X$ and the conditional means are linear; Proposition~\ref{prop:indep} below shows that independence of the index alone already forces $\lambda\ge2$. The bound $\pi/\sqrt3$ is tight for this particular construction: $\max_\varphi(\alpha+\beta)=\pi/(\sqrt3\lambda)$, which exceeds $1$ for $\lambda<\pi/\sqrt3$ (at $\lambda=1.8$ it is about $1.0077$). Theorem~\ref{thm:sharp} uses a different construction.
+
+\begin{corollary}[proved; reviewed]\label{cor:pd}
+Let $\lambda=19/10$ and $0\le\delta<4693/651100\approx0.0072$. For $\Sigma=(1+\delta)I_2$ and $\Sigma_i=\lambda^2u_iu_i^\top+\delta I_2$, $p_i=\frac13$, the centred convex order holds and (1.5) fails. In particular the answer to Question~\ref{q:1} is negative also with positive definite covariances.
+\end{corollary}
+
+\begin{proof}
+Adding an independent $N(0,\delta I_2)$ to $X$ and to $Y_\lambda$ in Theorem~\ref{thm:main} preserves $\cx$. For (1.5), use the dual certificate $\Lambda=I_2$, $\mathcal Y=\operatorname{diag}(Y_1,Y_2,Y_3)$ with $Y_i=(y/\lambda^2)u_iu_i^\top+5v_iv_i^\top$, where $v_i\perp u_i$ is a unit vector, $y=\lambda^2/6+\eta$ and $\eta=(2-\lambda^2/2)/6$. The $6\times6$ matrix $\mathcal Y-P^\top\Lambda P=\mathcal Y-\frac19(J_3\otimes I_2)$ is positive definite: its six leading principal minors are positive, checked in exact arithmetic in $\mathbb Q(\sqrt3)$ (smallest eigenvalue $\approx3.25\cdot10^{-3}$). Moreover $\sum_i\operatorname{tr}(Y_i\Sigma_i)=\frac{761}{400}+\frac{22421}{1444}\delta<2+2\delta=\operatorname{tr}(\Lambda\Sigma)$ exactly when $\delta<\frac{4693}{651100}$. If $\Gamma$ were feasible for (1.5), then $\operatorname{tr}(\Lambda\Sigma)\le\operatorname{tr}(P^\top\Lambda P\,\Gamma)\le\operatorname{tr}(\mathcal Y\Gamma)=\sum_i\operatorname{tr}(Y_i\Sigma_i)$, a contradiction.
+\end{proof}
+
+\section{The exact threshold in the family}
+
+Let $\|\cdot\|_H$ be the gauge of the hexagon $H=\operatorname{conv}\{\pm u_i\}$.
+
+\begin{lemma}[proved; not yet reviewed]\label{lem:arcsine}
+Let $\psi$ be uniform on $[0,\pi/6]$, $\varepsilon$ a fair sign independent of $\psi$, and $U$ uniform on $[0,2\pi)$. Then $\frac23\varepsilon\cos\psi\cx\cos U$.
+\end{lemma}
+
+\begin{proof}
+Both laws are symmetric with mean $0$, so it suffices to show $L(k):=\E(\frac23\cos\psi-k)_+\le K(k):=\E(|\cos U|-k)_+$ for $k\ge0$, where $K(k)=\frac2\pi(\sqrt{1-k^2}-k\arccos k)$ on $[0,1]$. The variable $\frac23\cos\psi$ takes values in $[1/\sqrt3,2/3]$. For $k\le1/\sqrt3$, $L(k)=\frac2\pi-k\le K(k)$ by Jensen. For $k\ge2/3$, $L(k)=0$. For $k\in[1/\sqrt3,2/3]$, a direct integration gives $\frac\pi2(K-L)(k)=D(k)$ with
+\[
+D(k)=\bigl[\sqrt{1-k^2}-k\arccos k\bigr]-\bigl[2\sqrt{1-9k^2/4}-3k\arccos(3k/2)\bigr].
+\]
+Then $D'(k)=3\arccos(3k/2)-\arccos k$ and $D''(k)=\frac1{\sqrt{1-k^2}}-\frac9{2\sqrt{1-9k^2/4}}<\frac3{\sqrt5}-\frac92<0$, so $D$ is concave and attains its minimum on $[1/\sqrt3,2/3]$ at an endpoint; $D(1/\sqrt3)\approx0.1718>0$ and $D(2/3)\approx0.1846>0$.
+\end{proof}
+
+\begin{theorem}[proved; not yet reviewed]\label{thm:sharp}
+In the family, $X\cx Y_\lambda$ if and only if $\lambda\ge\sqrt3$, that is, if and only if (1.7) holds. Hence every $\lambda\in[\sqrt3,2)$ gives a negative answer to Question~\ref{q:1}, including the boundary case $\lambda=\sqrt3$, where in rational coordinates $\Sigma=\operatorname{diag}(1,\frac13)$ and the component covariances are $3\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$, $\frac34\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$, $\frac34\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$.
+\end{theorem}
+
+\begin{proof}
+Necessity is Proposition~\ref{prop:fam}(a). For sufficiency take $\lambda=\sqrt3$ first. With $X=Re(\Theta)$ as before, let $q=e(\Theta)/\|e(\Theta)\|_H\in\partial H$. If $q$ lies on the edge $[w_k,w_{k+1}]$, write $q=\pi_kw_k+\pi_{k+1}w_{k+1}$ with barycentric weights, choose the vertex $w_K$ with probability $\pi_K$, and set $(I,S)=(i_K,s_K)$ and $m=S\|e(\Theta)\|_H/\lambda$. Then
+\[
+\lambda\,\E[u_Im\mid\Theta]=\|e(\Theta)\|_H\sum_K\pi_Kw_K=e(\Theta).
+\]
+With $\varphi=\Theta-k\pi/3\in[0,\pi/3]$ one has $\|e(\Theta)\|_H=\frac2{\sqrt3}\cos(\varphi-\pi/6)$ and $\pi_k(\varphi)=\sin(\pi/3-\varphi)/(\sin(\pi/3-\varphi)+\sin\varphi)$. The reflection $\varphi\mapsto\pi/3-\varphi$ through the axis of a vertex preserves the gauge, and $\pi_k(\varphi)+\pi_k(\pi/3-\varphi)=1$. Hence, given $I=i$, $|m|$ has the law of $\frac2{\sqrt3\lambda}\cos\psi$ with $\psi$ uniform on $[0,\pi/6]$; by the antipodal symmetry $S$ is a fair sign, independent of $|m|$ and of $R$; and $\Pr(I=i)=\frac13$ by rotation equivariance. At $\lambda=\sqrt3$, Lemma~\ref{lem:arcsine} and Strassen's theorem \cite{Strassen1965} in dimension one give a kernel $m\mapsto\zeta$ with $\E[\zeta\mid m]=m$ and $\zeta\sim\cos U$ given $I=i$; draw $\zeta$ with fresh randomness, so that $\zeta$ is independent of $R$ given $I$. Put $g=R\zeta$, which given $I=i$ is $N(0,1)$, and $Y=\lambda u_Ig$. Then $\E[Y\mid X]=\lambda R\,\E[u_I\zeta\mid\Theta]=\lambda R\,\E[u_Im\mid\Theta]=X$ and $Y\sim Y_\lambda$. For $\lambda>\sqrt3$ the same construction multiplies $m$ by $\sqrt3/\lambda<1$, and a symmetric variable shrunk towards $0$ is smaller in convex order, so Lemma~\ref{lem:arcsine} still applies.
+\end{proof}
+
+\begin{remark}[sketch]\label{rem:homog}
+Sublinear test functions cannot do better than (1.7) in this family. Write $X=Re(\Theta)$ and $Y=R\cdot\lambda(e(\Phi)\cdot u_I)u_I$ with the same Rayleigh $R$ and $\Phi$ uniform. For the support function $h_K$ of a centrally symmetric convex body $K$, the inequality $\E h_K(X)\le\E h_K(Y)$ reads $\operatorname{per}(K)/(2\pi)\le\frac{\lambda}{3\pi}\sum_i\operatorname{width}_K(u_i)$. In the plane every centrally symmetric convex body is a zonoid, and both sides are additive over Minkowski sums, so the inequality reduces to segments, that is, to (1.7). Any witness separating the two sides for $\lambda$ close to $\sqrt3$ would have to be non-homogeneous, as is the witness of \cite{Zenodo2026}. Theorem~\ref{thm:sharp} shows that in this family there is none.
+\end{remark}
+
+\section{Shifted means}
+
+\begin{proposition}[proved; not yet reviewed]\label{prop:indep}
+Let $x_1,x_2,x_3\in\R^2$ with $\sum_ix_i=0$. If $(X,Y)$ is a martingale coupling of $N(0,I_2)$ and $\frac13\sum_iN(x_i,\lambda^2u_iu_i^\top)$ in which the component index $I$ is independent of $X$, then $\lambda\ge2$.
+\end{proposition}
+
+\begin{proof}
+Write $Y=x_I+\lambda u_Ig$ with $g\sim N(0,1)$ given $I$, and $h_i(X)=\E[g\mid X,I=i]$. Since $I$ is independent of $X$ and uniform, $\E[Y\mid X]=\frac13\sum_ix_i+\frac\lambda3Uh(X)=\frac\lambda3Uh(X)$, so $Uh(X)=\frac3\lambda X$. Thus $h(X)=\frac2\lambda U^\top X+\tau(X)n$ with $n=(1,-1,1)/\sqrt3$ spanning $\ker U$, and $\sum_i\E h_i(X)^2=\frac4{\lambda^2}\operatorname{tr}G+\E\tau^2=\frac{12}{\lambda^2}+\E\tau^2$. By conditional Jensen and the independence of $I$ and $X$, $\E h_i(X)^2\le\E[g^2\mid I=i]=1$, so $12/\lambda^2\le3$.
+\end{proof}
+
+Couplings for (1.6) with $\lambda<2$ must therefore let the component depend on $X$, as in Theorems~\ref{thm:main} and~\ref{thm:sharp}, while also absorbing the shifts $x_I$. We do not know whether this is possible.
+
+\section{What remains open}\label{sec:open}
+
+\begin{enumerate}
+\item \textbf{(1.6) in the example (open).} Does $N(0,I_2)\cx\frac13\sum_iN(x_i,\lambda^2u_iu_i^\top)$ hold for all $x_i$ with $\sum_ix_i=0$, for some $\lambda\in[\sqrt3,2)$? A negative answer at some $\lambda<2$ would leave open whether (1.6) implies (1.5); a positive one would show that (1.6) does not imply (1.5). \emph{Numerical evidence (weak):} a linear program for martingale couplings of a discretisation $\hat X=\E[X\mid\text{polar cell}]$ (so $\hat X\cx X$) against the shifted mixture, with the convex-order constraints imposed on a grid of call strikes, was feasible at $\lambda=1.9$ without shift and for nine random shifts of sizes $0.05$ to $2$, and at $\lambda=\sqrt3$ without shift and for one shift of size $0.05$; a second shift at $\lambda=\sqrt3$ ended with a numerical-difficulty status of the solver, not with infeasibility. Feasibility of this relaxation proves nothing about $X$.
+\item \textbf{General characterisation (open).} Is there a tractable characterisation of $N(0,\Sigma)\cx\sum_ip_iN(0,\Sigma_i)$ for $n\ge3$? Theorem~\ref{thm:sharp} shows that in a symmetric family it coincides with (1.7), while \cite{Zenodo2026} shows that in general it does not.
+\end{enumerate}
+Before Theorem~\ref{thm:sharp} the threshold in $[\sqrt3,\pi/\sqrt3)$ was open; that theorem settles it, subject to the pending review noted at the start.
+
+\section{Methods}\label{sec:methods}
+The infeasibility of (1.5) at $\lambda=19/10$ (Proposition~\ref{prop:fam}(b) in rational coordinates) is formalised in Lean~4 with Mathlib without \texttt{sorry}: for every real $3\times3$ positive semidefinite $R$ with unit diagonal, $WRW^\top-\operatorname{diag}(1,\frac13)$ is not positive semidefinite. The proof uses only $v^\top Rv\ge0$ for $v=(1,-1,1)$ and the two diagonal entries, and depends only on the standard axioms. The reduction from (1.5) to this statement (rank-one components) is not formalised. The certificate of Corollary~\ref{cor:pd} was checked symbolically in $\mathbb Q(\sqrt3)$ with SymPy. The following checks were run in Python (\texttt{mpmath}, \texttt{numpy}, \texttt{scipy}): a linear program over couplings in which the line and the conditional mean depend only on the angle of $X$, whose feasibility threshold was $1.73208\approx\sqrt3$; a Monte Carlo test of the coupling of Theorem~\ref{thm:main} at $\lambda=1.9$ with $2\cdot10^6$ samples (component frequencies, Kolmogorov--Smirnov tests of $g$ given $I$, cell-wise martingale residuals within $2.2$ standard errors); high-precision evaluation of $K-L$ in Lemma~\ref{lem:arcsine} on a grid of $400$ strikes; and the linear programs of Section~\ref{sec:open}. Stochastic-order background is in \cite{SS2007}.
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the computations described in Section~\ref{sec:methods}, to write the Lean formalisation and to draft the text. The internal checks were also carried out with AI: independent AI agents re-derived and re-computed the results with their own code. No human referee has checked this work, and the author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

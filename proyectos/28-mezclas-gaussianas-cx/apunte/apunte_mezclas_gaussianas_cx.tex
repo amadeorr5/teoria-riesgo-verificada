@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\cx}{\le_{\mathrm{cx}}}
+
+\title{Orden convexo entre una gaussiana y una mezcla de gaussianas\\[3pt]
+\large El acoplamiento gaussiano de Jourdain--Pagès no es necesario con tres componentes\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene el resultado del proyecto 28. Jourdain y Pagès dan una condición
+suficiente para que una gaussiana sea menor en orden convexo que una mezcla de gaussianas centradas:
+que exista un acoplamiento gaussiano de las componentes. Guéant probó que con dos componentes también es
+necesaria y dejó abierto el caso de tres o más. Acá se muestra que con tres componentes en el plano
+no es necesaria. Estado de cada resultado: la Proposición~1, el Teorema~1 y el Corolario~1 pasaron una
+revisión interna hecha por agentes de IA independientes (instancias separadas, con código propio); el
+Lema~1, el Teorema~2 y la Proposición~2 están probados pero todavía no pasaron esa revisión. No hubo
+árbitros humanos, y el autor todavía no leyó este material. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+% =====================================================================
+\section{El problema}
+% =====================================================================
+
+Sean $X\sim N(0,\Sigma)$ e $Y\sim\sum_{i=1}^np_iN(0,\Sigma_i)$ en $\R^d$. Queremos saber cuándo
+$X\cx Y$, es decir, $\E\phi(X)\le\E\phi(Y)$ para toda $\phi$ convexa. Por el teorema de
+Strassen~\cite{Strassen1965} eso equivale a que exista una \emph{martingala de un paso}: un par $(X,Y)$
+con esas marginales y $\E[Y\mid X]=X$.
+
+Jourdain y Pagès~\cite{JP2025} prueban la cadena $(1.5)\Rightarrow(1.6)\Rightarrow(1.7)$:
+\begin{itemize}
+\item \textbf{(1.5)} hay un acoplamiento \emph{gaussiano} $(Z_1,\dots,Z_n)$, $Z_i\sim N(0,\Sigma_i)$, con
+$\operatorname{Cov}(\sum_ip_iZ_i)\succeq\Sigma$;
+\item \textbf{(1.6)} $N(0,\Sigma)\cx\sum_ip_iN(x_i,\Sigma_i)$ para todos los $x_i$ con $\sum_ip_ix_i=0$;
+\item \textbf{(1.7)} $\sqrt{\xi^\top\Sigma\xi}\le\sum_ip_i\sqrt{\xi^\top\Sigma_i\xi}$ para todo $\xi$.
+\end{itemize}
+(1.7) es necesaria para el orden convexo centrado (proyectar sobre $\xi$), y (1.5) es suficiente.
+
+\begin{idea}
+¿Por qué (1.5) alcanza? Si $(Z_i)$ es el acoplamiento gaussiano e $I$ es un índice independiente con
+$\Pr(I=i)=p_i$, entonces $Y=Z_I$ tiene la ley de la mezcla, y $\E[Y\mid Z]=\sum_ip_iZ_i=:S$. Como
+$\operatorname{Cov}(S)\succeq\Sigma$, la gaussiana $X$ es menor que $S$, y $S$ es menor que $Y$.
+\end{idea}
+
+Qué se sabía:
+\begin{itemize}
+\item Jourdain y Pagès comentan que no pudieron encontrar un ejemplo donde valga la condición necesaria
+y falle la suficiente.
+\item Un registro de Zenodo~\cite{Zenodo2026} muestra que (1.7) \emph{no} implica el orden convexo
+centrado con $n=3$. Aclara que no decide si el orden convexo puede valer sin (1.5).
+\item Guéant~\cite{Gueant2026} prueba que con $n=2$ son equivalentes el orden convexo centrado, (1.7) y
+(1.5). Deja abierto $n\ge3$.
+\end{itemize}
+
+\textbf{Pregunta.} Con $n\ge3$, ¿el orden convexo centrado implica (1.5)? \textbf{Respuesta: no.}
+
+% =====================================================================
+\section{La familia}
+% =====================================================================
+
+Tomamos tres direcciones a $60^\circ$: $u_i=(\cos\alpha_i,\sin\alpha_i)$, $\alpha_i\in\{0,\pi/3,2\pi/3\}$,
+pesos $\frac13$, $X\sim N(0,I_2)$ y
+\[
+Y_\lambda=\lambda u_Ig,\qquad I\sim\text{Unif}\{1,2,3\},\ g\sim N(0,1)\ \text{independientes}.
+\]
+Cada componente es una gaussiana degenerada sobre una recta. Las $u_i$ forman un \emph{marco ajustado}:
+$UU^\top=\frac32I_2$ con $U=[u_1\,u_2\,u_3]$, así que $G=U^\top U$ tiene autovalores $0,\frac32,\frac32$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[cgris,->] (-1.4,0)--(1.4,0); \draw[cgris,->] (0,-1.3)--(0,1.3);
+\draw[thick,cuno] (-1.2,0)--(1.2,0);
+\draw[thick,cdos] ({-1.2*cos(60)},{-1.2*sin(60)})--({1.2*cos(60)},{1.2*sin(60)});
+\draw[thick,ctres] ({-1.2*cos(120)},{-1.2*sin(120)})--({1.2*cos(120)},{1.2*sin(120)});
+\draw[dashed] (1,0)--(0.5,0.866)--(-0.5,0.866)--(-1,0)--(-0.5,-0.866)--(0.5,-0.866)--cycle;
+\draw (0,0) circle (0.866);
+\node[right] at (1.2,0.1) {\small $u_1$}; \node[above] at (0.6,1.04) {\small $u_2$}; \node[above] at (-0.6,1.04) {\small $u_3$};
+\end{tikzpicture}
+
+\small Las tres rectas, el hexágono $\operatorname{conv}\{\pm u_i\}$ y su círculo inscrito (radio $\sqrt3/2$).
+\end{center}
+
+\begin{proposicion}[probada; revisada]
+(a) (1.7) vale si y sólo si $\lambda\ge\sqrt3$. (b) (1.5) vale si y sólo si $\lambda\ge2$.
+\end{proposicion}
+
+\begin{proof}
+(a) Para $\xi$ unitario a ángulo $\theta$, $\frac\lambda3\sum_i|\cos(\theta-\alpha_i)|$ tiene mínimo
+$\lambda/\sqrt3$ en $\theta=\pi/6$.
+
+(b) Las componentes tienen rango uno, así que todo acoplamiento gaussiano es $Z_i=\lambda u_ig_i$ con
+$(g_i)$ gaussiano de correlación $R$, y (1.5) dice: existe $R$ de correlación con
+$\frac{\lambda^2}9URU^\top\succeq I_2$. Si $\lambda<2$, con $y=\frac{\lambda^2}6(1,1,1)$ vale
+$\operatorname{diag}(y)-\frac{\lambda^2}9G\succeq0$, y entonces para toda $R$
+\[
+\operatorname{tr}\Bigl(\tfrac{\lambda^2}9URU^\top-I_2\Bigr)=\tfrac{\lambda^2}9\operatorname{tr}(GR)-2
+\le\textstyle\sum_iy_i-2=\tfrac{\lambda^2}2-2<0:
+\]
+una matriz con traza negativa no es semidefinida positiva. Si $\lambda\ge2$, $R=G$ sirve:
+$UGU^\top=(UU^\top)^2=\frac94I_2$.
+\end{proof}
+
+\begin{conexion}[Conexión: dualidad de Farkas y Lean]
+El par $(\Lambda,y)=(I_2,y)$ es un \emph{certificado de Farkas}: una combinación de las restricciones que
+lleva a una contradicción. En coordenadas racionales ($M=\operatorname{diag}(1,1/\sqrt3)$) y con
+$\lambda=19/10$ se verificó en aritmética exacta y en Lean~4: para toda $R$ semidefinida positiva con
+diagonal $1$, $WRW^\top-\operatorname{diag}(1,\frac13)$ no es semidefinida positiva. Basta usar
+$v^\top Rv\ge0$ con $v=(1,-1,1)$; la brecha es $\frac{39}{200}$.
+\end{conexion}
+
+% =====================================================================
+\section{Orden convexo sin acoplamiento gaussiano}
+% =====================================================================
+
+\begin{teorema}[probado; revisado]
+Si $\lambda\ge\pi/\sqrt3\approx1.8138$, entonces $X\cx Y_\lambda$. Para $\lambda\in[\pi/\sqrt3,2)$, por
+ejemplo $\lambda=1.9$, vale el orden convexo y falla (1.5).
+\end{teorema}
+
+\begin{proof}[Idea de la prueba]
+Se construye la martingala a mano. Escribimos $X=R\,e(\Theta)$ en polares ($R$ de Rayleigh, $\Theta$
+uniforme). Con $a=2/\pi=\E|\cos V|$, el punto $e(\Theta)/(a\lambda)$ cae dentro del hexágono porque
+$a\lambda\ge2/\sqrt3$, y se escribe como combinación convexa $\alpha w_k+\beta w_{k+1}$ de los dos vértices
+del lado correspondiente (el resto de la masa, $1-\alpha-\beta$, va a la tercera recta con signo al
+azar). Dado $X$, elegimos recta y signo $(I,S)$ con esas probabilidades y ponemos
+\[
+g=S\,R\,|\cos V|,\qquad Y=\lambda u_Ig,
+\]
+con $V$ uniforme e independiente. Entonces $\E[g\mid X,I,S]=aSR$ y
+$\E[Y\mid X]=\lambda aR\,\E[Su_I\mid\Theta]=R\,e(\Theta)=X$. Por las simetrías (rotaciones de $60^\circ$ y
+antipodal), $I$ es uniforme y, dado $I$, $S$ es un signo justo independiente de $R$ y $V$; así que
+$g\sim R\cos V'\sim N(0,1)$ y $Y$ tiene la ley de la mezcla.
+\end{proof}
+
+\begin{idea}
+La clave es que la \emph{recta se elige mirando la dirección de $X$}. En el argumento de (1.5) el índice
+es independiente de $X$, y eso cuesta caro: la Proposición~2 muestra que con índice independiente hace
+falta $\lambda\ge2$.
+\end{idea}
+
+La cota $\pi/\sqrt3$ es justa para esta construcción: el máximo de $\alpha+\beta$ es $\pi/(\sqrt3\lambda)$,
+que pasa de $1$ si $\lambda<\pi/\sqrt3$ (con $\lambda=1.8$ da $\approx1.0077$).
+
+\begin{corolario}[probado; revisado]
+Con $\lambda=19/10$ y $0\le\delta<4693/651100\approx0.0072$, para $\Sigma=(1+\delta)I_2$ y
+$\Sigma_i=\lambda^2u_iu_i^\top+\delta I_2$ vale el orden convexo y falla (1.5). El ejemplo no depende de
+que las componentes sean degeneradas.
+\end{corolario}
+
+\begin{proof}[Idea de la prueba]
+Sumar $N(0,\delta I_2)$ independiente a los dos lados preserva $\cx$. Para (1.5) se usa un certificado
+de Farkas con bloques completos $Y_i=(y/\lambda^2)u_iu_i^\top+5v_iv_i^\top$ ($v_i\perp u_i$), que es
+estrictamente factible (seis menores principales positivos, verificados en $\mathbb Q(\sqrt3)$) y da
+$\sum_i\operatorname{tr}(Y_i\Sigma_i)=\frac{761}{400}+\frac{22421}{1444}\delta<2+2\delta$.
+\end{proof}
+
+% =====================================================================
+\section{El umbral exacto: $\sqrt3$}
+% =====================================================================
+
+\begin{lema}[probado; sin revisión]
+Si $\psi\sim U[0,\pi/6]$, $\varepsilon$ es un signo justo independiente y $U\sim U[0,2\pi)$, entonces
+$\frac23\varepsilon\cos\psi\cx\cos U$.
+\end{lema}
+
+\begin{proof}
+Son leyes simétricas, así que basta comparar $L(k)=\E(\frac23\cos\psi-k)_+$ con
+$K(k)=\E(|\cos U|-k)_+=\frac2\pi(\sqrt{1-k^2}-k\arccos k)$ para $k\ge0$. La variable $\frac23\cos\psi$
+vive en $[1/\sqrt3,2/3]$. Si $k\le1/\sqrt3$, $L=\frac2\pi-k\le K$ por Jensen. Si $k\ge\frac23$, $L=0$. En
+el medio, $\frac\pi2(K-L)=D(k)=[\sqrt{1-k^2}-k\arccos k]-[2\sqrt{1-9k^2/4}-3k\arccos(3k/2)]$, con
+$D''<\frac3{\sqrt5}-\frac92<0$: $D$ es cóncava, y en los extremos vale $\approx0.1718$ y $\approx0.1846$.
+\end{proof}
+
+\begin{teorema}[probado; sin revisión]
+En la familia, $X\cx Y_\lambda$ si y sólo si $\lambda\ge\sqrt3$, es decir, si y sólo si vale (1.7). Todo
+$\lambda\in[\sqrt3,2)$ da un ejemplo, incluido el borde $\lambda=\sqrt3$.
+\end{teorema}
+
+\begin{proof}[Idea de la prueba]
+Ahora se proyecta $e(\Theta)$ \emph{radialmente sobre el borde} del hexágono, $q=e(\Theta)/\|e(\Theta)\|_H$,
+y se elige uno de los dos vértices del lado con su peso baricéntrico. La media condicional del factor de
+la recta elegida es $m=\pm\|e(\Theta)\|_H/\lambda$. Una reflexión del lado muestra que, dada la recta,
+$|m|$ tiene la ley de $\frac2{\sqrt3\lambda}\cos\psi$ con $\psi\sim U[0,\pi/6]$. Con $\lambda=\sqrt3$ eso
+es $\frac23\cos\psi$, y por el Lema y Strassen en una dimensión hay un núcleo $m\mapsto\zeta$ con
+$\E[\zeta\mid m]=m$ y $\zeta\sim\cos U$. Con $g=R\zeta\sim N(0,1)$ e $Y=\lambda u_Ig$ queda la martingala.
+\end{proof}
+
+\begin{obs}
+Las funciones de prueba sublineales (funciones soporte) no separan más allá de (1.7) en esta familia: en
+el plano todo convexo simétrico es un zonoide, y la desigualdad se reduce a segmentos. El testigo de
+Zenodo, en cambio, no es homogéneo. (Esbozo, no una prueba completa.)
+\end{obs}
+
+% =====================================================================
+\section{Medias corridas y lo que queda abierto}
+% =====================================================================
+
+\begin{proposicion}[probada; sin revisión]
+Sean $x_1+x_2+x_3=0$. Si una martingala acopla $N(0,I_2)$ con $\frac13\sum_iN(x_i,\lambda^2u_iu_i^\top)$ y
+el índice $I$ es independiente de $X$, entonces $\lambda\ge2$.
+\end{proposicion}
+
+\begin{proof}
+Con $h_i(X)=\E[g\mid X,I=i]$, la martingala exige $\frac\lambda3Uh(X)=X$ (los corrimientos se cancelan
+porque $I$ es independiente). Entonces $h=\frac2\lambda U^\top X+\tau n$ con $n\in\ker U$, y
+$\sum_i\E h_i^2=\frac{12}{\lambda^2}+\E\tau^2\le3$.
+\end{proof}
+
+\textbf{Abierto.}
+\begin{itemize}
+\item \textbf{(1.6) en el ejemplo.} ¿Vale el orden convexo con medias corridas para algún
+$\lambda\in[\sqrt3,2)$? Si vale, (1.6) tampoco implica (1.5). \emph{Evidencia numérica débil:} un programa
+lineal sobre una discretización de $X$ fue factible con $\lambda=1.9$ para varios corrimientos al azar;
+con $\lambda=\sqrt3$ sólo se probó un corrimiento chico. Que el programa sea factible no prueba nada.
+\item \textbf{Caracterización general} del orden convexo con $n\ge3$.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}
+Probar que $UU^\top=\frac32I_2$ y deducir que los autovalores de $G=U^\top U$ son $0,\frac32,\frac32$.
+\end{ejercicio}
+\emph{Solución.} $\sum_i\cos^2\alpha_i=\sum_i\sin^2\alpha_i=\frac32$ y
+$\sum_i\cos\alpha_i\sin\alpha_i=0$. Como $G^2=U^\top(UU^\top)U=\frac32G$, los autovalores son $0$ o
+$\frac32$; la traza es $3$.
+
+\begin{ejercicio}
+Verificar que $\E|\cos V|=2/\pi$ y que si $R$ es Rayleigh y $V$ uniforme independientes, $R\cos V\sim N(0,1)$.
+\end{ejercicio}
+\emph{Solución.} $\frac1{2\pi}\int_0^{2\pi}|\cos v|\,dv=\frac4{2\pi}$. Para lo segundo, $(R\cos V,R\sin V)$
+es la representación polar de una gaussiana estándar en el plano.
+
+\begin{ejercicio}
+Mostrar que en el Teorema~1 el máximo de $\alpha+\beta$ es $\pi/(\sqrt3\lambda)$.
+\end{ejercicio}
+\emph{Solución.} $\alpha+\beta=\frac{2\cos(\varphi-\pi/6)}{\sqrt3a\lambda}$, máximo en $\varphi=\pi/6$, y
+$a=2/\pi$.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem{Gueant2026}
+Olivier Guéant.
+\newblock Convex order beyond dimension one: projection tests, counterexamples and Gaussian mixtures.
+\newblock arXiv:2610.07404, 2026.
+
+\bibitem{JP2025}
+Benjamin Jourdain y Gilles Pagès.
+\newblock Convex comparison of Gaussian mixtures.
+\newblock \emph{Journal of Multivariate Analysis}, 209:105448, 2025. \doi{10.1016/j.jmva.2025.105448}. (arXiv:2410.07958).
+
+\bibitem{Strassen1965}
+Volker Strassen.
+\newblock The existence of probability measures with given marginals.
+\newblock \emph{The Annals of Mathematical Statistics}, 36(2):423--439, 1965. \doi{10.1214/aoms/1177700153}.
+
+\bibitem{Zenodo2026}
+Anónimo.
+\newblock Projection tests fail for three centred Gaussian components.
+\newblock Registro de Zenodo, versión 1.1.0-candidate, 2026. \doi{10.5281/zenodo.23284190}.
+\end{thebibliography}
+}
+
+\end{document}

@@ -684,3 +684,4 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   3. Hacer el cálculo unidimensional en esa familia y comparar con la búsqueda numérica.
   4. Lean: el contraejemplo (a) y (b) para δ chico.
 - **Prioridad.** Alta: refutación inmediata con un certificado elemental, y una versión corregida concreta y calculable. Sin competencia visible (paper de 2026, sin citas).
+- 2026-12-03: **R8 (Proyecto 28), segunda tanda y paquete.** Revisión aplicada: Q1 atribuida a Guéant y Zenodo, Corolario 2′ con covarianzas definidas positivas (δ < 4693/651100), cota π/√3 justa para el primer acoplamiento. Umbral exacto [D, sin revisión]: en la familia, orden convexo ⇔ λ ≥ √3 ⇔ (1.7), por proyección radial al hexágono y un lema de orden convexo en una dimensión. Certificado de Farkas λ = 19/10 en Lean (0 sorry). Q2 ((1.6) en el ejemplo) abierta; con índice independiente de X hace falta λ ≥ 2. Nota en inglés (DRAFT) y apunte.
