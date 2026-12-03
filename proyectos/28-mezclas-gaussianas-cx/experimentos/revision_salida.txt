@@ -1,0 +1,52 @@
+S1. Prop. 1(a)
+  [OK] min sum |cos(theta-alpha_i)| = sqrt(3) en theta = pi/6 mod pi/3  (min 1.732050807569)
+  [OK] valor exacto en pi/6: sqrt(3)
+S2. Prop. 1(b)
+  [OK] U U^T = (3/2) I
+  [OK] G^2 = (3/2) G, autovalores {0, 3/2, 3/2}
+  [OK] diag(y) - (lam^2/9) G tiene autovalores {lam^2/6, 0, 0} (PSD)
+  [OK] sum y = lam^2/2 < 2 = tr(I) iff lam < 2
+  [OK] lam >= 2: R = G es correlación (diag 1, PSD) y (lam^2/9) U G U^T = (lam^2/4) I
+  max_R lambda_min((lam^2/9) U R U^T): ['lam=1.50: 0.56250000 (lam^2/4 = 0.56250000)', 'lam=1.90: 0.90250000 (lam^2/4 = 0.90250000)', 'lam=2.00: 1.00000000 (lam^2/4 = 1.00000000)', 'lam=2.30: 1.32250000 (lam^2/4 = 1.32250000)']
+  [OK] el óptimo sobre correlaciones es lam^2/4 (=> (1.5) <=> lam >= 2)
+  [OK] tr((1/9) U R U^T) <= 1/2 en 20000 correlaciones al azar  (máx 0.499726)
+  [OK] versión racional: W racional, autovalores {361/600, 0, 0}, brecha 39/200
+S3. Certificado estricto y versión no degenerada (Sigma_i + delta I)
+  Mperp=1: lambda_min(blockdiag(Y) - P^T P) = -2.342e-02, brecha (delta=0) = 0.0975
+  Mperp=10: lambda_min(blockdiag(Y) - P^T P) = 6.176e-03, brecha (delta=0) = 0.0975
+  Mperp=100: lambda_min(blockdiag(Y) - P^T P) = 8.725e-03, brecha (delta=0) = 0.0975
+  [OK] certificado estricto (eta = 0.0325, Mperp = 5) es PSD con margen  (lambda_min 3.252e-03, brecha 0.0975)
+  [OK] sigue certificando la infactibilidad de (1.5) con Sigma = (1+delta) I y Sigma_i = lam^2 u_i u_i^T + delta I, 0 <= delta < 0.0072
+S4. Teorema 2 sin Monte Carlo
+  [OK] lam=1.8138: alpha w_k + beta w_{k+1} = e(theta)/(a lam), probabilidades >= 0, E[Y|X] = X para todo theta  (min prob 0.0000)
+  [OK] lam=1.9000: alpha w_k + beta w_{k+1} = e(theta)/(a lam), probabilidades >= 0, E[Y|X] = X para todo theta  (min prob 0.0000)
+  [OK] lam=2.5000: alpha w_k + beta w_{k+1} = e(theta)/(a lam), probabilidades >= 0, E[Y|X] = X para todo theta  (min prob 0.0000)
+  [OK] lam = 1.8 < pi/sqrt(3): alpha + beta > 1 en theta = pi/6 (la cota es justa)  (1.00767)
+  [OK] lam=1.8138: P(I=i, S=s) = 1/6 para los 6 pares (integración exacta en theta)  (desvío máx 2.8e-17)
+  [OK] lam=1.9000: P(I=i, S=s) = 1/6 para los 6 pares (integración exacta en theta)  (desvío máx 2.8e-17)
+  [OK] R|cos V| tiene densidad 2 phi(t) en t > 0 (semi-normal); con signo simétrico independiente da N(0,1)  (error máx 3.6e-15)
+  [OK] E|cos V| = 2/pi
+S5. Monte Carlo del acoplamiento (lam = 1.9)
+  [OK] P(I=i) ~ 1/3  [0.3328 0.334  0.3332]
+  [OK] g | I=i ~ N(0,1) (KS, todas las muestras)  [0.14  0.988 0.04 ]
+  [OK] E[Y - X | celda] = 0 (60 celdas, máx |z|)  (3.28)
+  [OK] Cov(Y) ~ (lam^2/2) I  [[1.810e+00 1.000e-03]
+ [1.000e-03 1.812e+00]]
+S6. Funciones convexas de prueba (cuadratura)
+  [OK] cuadratura: E|X| = sqrt(pi/2) y E|Y| = lam sqrt(2/pi) (error por el pliegue en 0 de orden h^2)  (errores fina 1.1e-14, 6.9e-06; gruesa en Y 1.7e-04)
+   lam=1.9  norma euclídea                   E phi(Y) - E phi(X) = +0.262673
+   lam=1.9  (|x| - 1)_+                      E phi(Y) - E phi(X) = +0.323546
+   lam=1.9  (|x| - 2)_+                      E phi(Y) - E phi(X) = +0.229097
+   lam=1.9  |x|^2                            E phi(Y) - E phi(X) = +1.610000
+   lam=1.9  |x|^3                            E phi(Y) - E phi(X) = +7.185438
+   lam=1.9  gauge hexágono (vértices u_i)    E phi(Y) - E phi(X) = +0.134010
+   lam=1.9  gauge hexágono girado            E phi(Y) - E phi(X) = +0.368534
+   lam=1.9  max |x_1|, |x_2|                 E phi(Y) - E phi(X) = +0.252205
+   lam=1.9  (|x . e(pi/6)| - 1)_+            E phi(Y) - E phi(X) = +0.198795
+  [OK] lam = 1.9: todas las funciones de prueba fijas dan E phi(Y) >= E phi(X)
+   (informativo) lam = 1.75, entre sqrt(3) y pi/sqrt(3): mínimo adversarial -0.000000
+   mínimo adversarial (max de 6 afines, pendiente máx 1): lam=1.9 -> -0.000000 ; lam=1.6 -> -0.083681
+  [OK] lam = 1.9: la búsqueda adversarial no encuentra violación por encima del error de cuadratura (mín >= -1e-4; el ínfimo verdadero es 0, por las afines)
+  [OK] control lam = 1.6 < sqrt(3): la misma búsqueda sí encuentra violación
+
+RESULTADO: TODO OK (28 chequeos)
