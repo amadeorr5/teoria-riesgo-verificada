@@ -1,0 +1,17 @@
+a = -0.475: C_a (l, r) = (0.4, 0.275), O_a = (0.45, 0.25)
+  C_a: aceptable en a-1/800, a, a+1/800: True, True, False
+  C_a: rho(-0.5 + 0.025*1_E) = -0.5
+  C_a: rho(-0.475 + 0.025*1_E) = -0.475
+  O_a: aceptable en a-1/800, a, a+1/800: True, False, False
+  O_a: rho(-0.5 + 0.025*1_E) = -0.5
+  O_a: rho(-0.475 + 0.025*1_E) = -0.45
+  Omega aceptable en algun x de [-1, 0.1]: False
+a = -0.5: C_a (l, r) = (0.4, 0.3), O_a = (0.45, 0.275)
+  C_a: aceptable en a-1/800, a, a+1/800: True, True, False
+  C_a: rho(-0.525 + 0.025*1_E) = -0.525
+  C_a: rho(-0.5 + 0.025*1_E) = -0.5
+  O_a: aceptable en a-1/800, a, a+1/800: True, False, False
+  O_a: rho(-0.525 + 0.025*1_E) = -0.525
+  O_a: rho(-0.5 + 0.025*1_E) = -0.475
+  Omega aceptable en algun x de [-1, 0.1]: False
+control sin muesca, a = -0.475: O_a aceptable en a: True

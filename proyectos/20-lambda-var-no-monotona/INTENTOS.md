@@ -51,3 +51,5 @@
 - **Idea.** Una Λ₂ decreciente salvo una muesca en un punto y₀ hace que el supremo de L²_v deje de alcanzarse sólo en v₀ = −y₀, mientras el extremo −v sigue siendo estrictamente monótono. Con creencias heterogéneas, el reparto óptimo es único y permite intercambiar r (agente 1) por v (agente 2) con la misma suma. Así, en cada nivel a de un intervalo, un evento da (−∞, a] y otro (−∞, a).
 - **Resultado.** `INMERSION_INFCONV.md`, Teorema 6 [D]: la respuesta es no. Todos los S_E son semirrectas anidadas y aun así ρ no es ΛVaR^w.
 - La prueba es directa con los riesgos de prueba, sin pasar por el Teorema 5.
+
+- Chequeo numérico del Teorema 6 (`experimentos/exp02_teorema6.py`, enteros exactos, repartos enumerados sin usar la mochila) [N]: en a = −0,475 y a = −0,5, C_a es aceptable en a y O_a no; ninguno en a + 1/800; ρ(a + k·1_{O_a}) = a + k y ρ(a + k·1_{C_a}) = a; Ω nunca aceptable. Control sin la muesca: O_a sí es aceptable en a.
