@@ -7,6 +7,7 @@ Este archivo es nuevo y no modifica nada del proyecto. Retoma `DL.md` y `hacia_D
 ## Resumen
 
 - **(T) ya está en la literatura.** Además, la versión publicada cubre cualquier n, no sólo tres componentes: Perchet, Rigollet y Le Gouic, Prop. 15.
+  - *Situación precisa (2026-12-03, tras `revision_triangulo.md`).* El **enunciado** se cita a ellos. La **prueba de arXiv** (v3, y v2 que es igual) tiene un error reparable: en el caso 1 los pesos suman más que 1, los casos 2–3 tienen erratas y no se verifican las marginales. La versión publicada en OR no la pude leer. **Nuestra prueba completa está en `triangulo_prueba.md`** [D], con la construcción verificada de forma exacta para todo A ≤ B ≤ C ≤ 40.
   - Con esa cita, **(A1) queda cerrado para todo L** (ver §3).
   - Lo verifiqué con certificados exactos para todo A ≤ B ≤ C ≤ 12, en los casos par e impar.
   - [D por cita, más N/certificado propio.]
@@ -29,7 +30,7 @@ Este archivo es nuevo y no modifica nada del proyecto. Retoma `DL.md` y `hacia_D
   - B ≤ A+1+C.
 
   Por (T, par) hay un acoplamiento (X′, Y, Z) con X′ ~ U_{A+1} y suma m+½. Dado X′, la fusión de Pólya (§1.1) en sentido inverso (pegado condicional) da X ~ U_A y E ~ U_1 con X + E = X′. Entonces X + Y + Z = m + ½ − E ∈ {m−½, m+½}.
-- *Necesidad.* Con Z = C hace falta X+Y ≥ m−½−C = (A+B−C−1)/2 ≥ 0.
+- *Necesidad* (corregida 2026-12-03 según `revision_triangulo.md`). En {Z = C}, X+Y = S − C ≥ 0 para algún valor S ≤ m+½ de la suma. Entonces C ≤ m+½, es decir C ≤ A+B+1.
 
 **Verificación propia** (`experimentos/tri_01_triangulo.py 12`):
 - Recorre todas las 455 ternas 0 ≤ A ≤ B ≤ C ≤ 12.
@@ -52,7 +53,9 @@ N = 12: ternas 455, {'par_si': 140, 'par_no': 91, 'impar_si': 154, 'impar_no': 7
   - Por Wang–Wang (2016), Teorema 3.1, la condición continua es la desigualdad del polígono max k_i ≤ Σ_{j≠i} k_j.
   - La prueba está en el apéndice: reduce a n = 3 por inducción, como en el caso continuo, y para n = 3 hace una inducción en el máximo con descomposiciones explícitas en tres casos (A = B = C; A < B = C; B < C).
   - Leí el enunciado y la estructura de la prueba en la versión de arXiv (descargada al scratchpad, `p02tri_prl/`), pero **no la verifiqué línea por línea**. La versión publicada pasó referato.
-- **Lepsveridze, Sun y sucesores.** arXiv:2605.00816 ("On the largest sum-free subset of the lattice cube") cita exactamente esto como Lemma 2.1 ("[12, Proposition 15] … jointly mixable iff r+s+t is even and r,s,t satisfy the triangle inequality") y lo usa como base de una inducción. Es una confirmación independiente de que el enunciado se usa y se acepta.
+  - **Actualización 2026-12-03.** La revisión encontró que la prueba de arXiv v3 no está completa: en el caso 1 los pesos dan masa total > 1 (8/7 con ℓ = 6, 29/27 con ℓ = 8); los casos 2–3 tienen erratas; las marginales de las piezas nunca se verifican. Es reparable. arXiv v2 (NSF-PAR) tiene la misma prueba. La versión de OR y su apéndice no están accesibles (403 en INFORMS; HAL sólo tiene noticias sin archivo). Por eso escribí una prueba propia completa, en `triangulo_prueba.md`.
+  - La reducción de n > 3 a n = 3 necesita fusionar **las dos longitudes más chicas**: así el polígono se conserva, porque ℓ_1+ℓ_2 ≤ ℓ_3+ℓ_4. Fusionar otro par puede romperlo; por ejemplo, (1,1,1,3) → (4,1,1). Ver `triangulo_prueba.md` §5.
+- **Keevash y Lim**, arXiv:2605.00816 ("On the largest sum-free subset of the lattice cube"); corregido 2026-12-03, antes decía por error "Lepsveridze, Sun y sucesores", a quienes ellos citan por el método. Citan exactamente esto como Lemma 2.1 ("[12, Proposition 15] … jointly mixable iff r+s+t is even and r,s,t satisfy the triangle inequality") y lo usa como base de una inducción. Es una confirmación independiente de que el enunciado se usa y se acepta.
 - **Bellini, Karaşan y Pınar**, "Joint mixability of some integer matrices", *Discrete Optimization* 20 (2016) 90–104 (Zenodo 14466220). Tratan matrices cuyas columnas son permutaciones de {0,…,m}, es decir el caso de todas las k_i iguales (Lemas 3–4 y teorema para "complete consecutive integers matrices"), y el gap 0/1. No cubren k_i distintos.
 - **Wang–Wang**, MOR 41(3) (2016) 808–826. El Teorema 3.1 es el caso continuo de uniformes, con una construcción de 6 piezas. El Teorema 3.2 es el caso de densidades decrecientes. Su prueba es por aproximación (clases M_n(K,C) con error C → 0 y límites), así que no pasa directamente al retículo.
 - **Zenodo** (API, 2026-12-03). Busqué "joint mixability", "jointly mixable", "complete mixability", "completely mixable", "\"discrete uniform\" mixability", "mixability uniform integers", "\"joint mix\" uniform", "Blotto mixability" y "mixability".
@@ -64,7 +67,7 @@ N = 12: ternas 455, {'par_si': 140, 'par_no': 91, 'impar_si': 154, 'impar_no': 7
 
 - Una familia (A1) de `DL.md` es una tupla (U_{k_i}) con k_i ≤ L ≤ m = Σk_i/2.
   - Entonces max k_i ≤ L ≤ m, y por lo tanto max k_i ≤ Σ_{j≠i} k_j: vale el polígono.
-  - Si Σk_i es par, es JM por la Prop. 15 de Perchet–Rigollet–Le Gouic.
+  - Si Σk_i es par, es JM por la Prop. 15 de Perchet–Rigollet–Le Gouic. La prueba completa propia está en `triangulo_prueba.md` §4–§5.
   - Si es impar, se agrega U_1 como en §1. La familia aumentada cumple el polígono y tiene suma par, así que S ∈ {m−½, m+½}.
 - Esto sustituye la prueba en dos pasos de `hacia_DL_y_KL.md` §1.3: allí, la fusión más (T) con n = 3. Esa prueba también es correcta con (T) citado.
 
@@ -153,9 +156,9 @@ Las hay para todos los tamaños.
 
 | Afirmación | Estado |
 |---|---|
-| (T) par: JM ⇔ C ≤ A+B | **conocido** (Perchet–Rigollet–Le Gouic 2024, Prop. 15, para todo n); certificado propio para C ≤ 12 |
+| (T) par: JM ⇔ C ≤ A+B | enunciado **conocido** (Perchet–Rigollet–Le Gouic 2024, Prop. 15, para todo n), con la prueba de arXiv incompleta pero reparable; **[D] prueba propia en `triangulo_prueba.md`**, construcción verificada exacta para C ≤ 40 |
 | (T) impar: suma en dos enteros ⇔ C ≤ A+B+1 | [D] a partir del caso par; certificado para C ≤ 12 |
-| (A1) de D_L para todo L | [D] por la cita |
+| (A1) de D_L para todo L | [D] por la cita y por `triangulo_prueba.md` |
 | Movidas m1, m2 y Lema R (≥ 4 uniformes → 3) | [D]; chequeo combinatorio coincide |
 | (A2-3), (A2-4\*) | [C], con verificación exacta en los rangos de §5 |
 | D_L para todo L | [C], equivale a las dos bases |
@@ -167,4 +170,5 @@ Las hay para todos los tamaños.
 - `experimentos/tri_03_reduccion.py` y `tri_03_reduccion_lib.py`: movidas y Lema R.
 - `experimentos/tri_04_atascadas.py`: familias sin movida.
 - `experimentos/tri_05_base4.py`: (A2-4\*).
+- `experimentos/tri_06_prueba_T.py`: construcción explícita de (T) de `triangulo_prueba.md` (sin LP) y verificación exacta.
 - Las salidas están copiadas en este archivo. No dejo `.txt` sueltos para no agregar archivos fuera de los pedidos.
