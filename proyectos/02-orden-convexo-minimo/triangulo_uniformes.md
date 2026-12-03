@@ -160,8 +160,9 @@ Las hay para todos los tamaños.
 | (T) impar: suma en dos enteros ⇔ C ≤ A+B+1 | **[D]**, probado en `triangulo_prueba.md` §3 y §6 (revisado, de35131) |
 | (A1) de D_L para todo L | [D] por la cita y por `triangulo_prueba.md` |
 | Movidas m1, m2 y Lema R (≥ 4 uniformes → 3) | [D]; chequeo combinatorio coincide |
-| (A2-3), (A2-4\*) | [C], con verificación exacta en los rangos de §5 |
-| D_L para todo L | [C], equivale a las dos bases |
+| (A2-4\*) | **[D]** se reduce a (A2-3) por el Lema de absorción (`a2_bases.md` §7, 2026-12-03, pendiente de revisión) |
+| (A2-3) | [C], con verificación exacta en los rangos de §5 y cadenas explícitas (`a2_bases.md` §2) |
+| D_L para todo L | [C], equivale a (A2-3) sola (`a2_bases.md` §7) |
 
 ## Archivos
 - `experimentos/tri_comun.py`: LP más certificado exacto.
