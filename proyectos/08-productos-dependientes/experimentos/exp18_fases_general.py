@@ -107,7 +107,8 @@ while cnt < 60:
     Es = np.array([E_bloque(thv, z) for z in Z[neg][::3]])
     k = np.where(np.diff(np.sign(Es)) != 0)[0]
     if len(k) == 0: res.append((thv, None)); continue
-    zT = Z[neg][::3][k[0]]; rhoT = zT[3]; ST = Ss[neg][::3][k[0]]
+    Sa, Sb = Ss[neg][::3][k[0]], Ss[neg][::3][k[0] + 1]   # raíz refinada con brentq en S (antes: el punto de muestra)
+    ST = brentq(lambda S: E_bloque(thv, sol.sol(S)), Sa, Sb, xtol=1e-14); zT = sol.sol(ST); rhoT = zT[3]
     mm = np.array([sistema(thv, sol.sol(S))[1] for S in Ss[Ss <= ST]])
     dens_ok = all((1 - 2 * thv[i] * zT[i]) > 0 for i in range(3))   # (e^y f(-e^y))' > 0 en el bloque
     res.append((thv, (rhoT, mm.min(), mm.max(), dens_ok, len(k))))

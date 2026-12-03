@@ -6,4 +6,4 @@
     dos iguales   100 casos: min m_i = 0.0027, max m_i = 0.9875
     una positiva   80 casos: min m_i = 0.0029, max m_i = 0.9887
 (5) fase 3: 60 casos; con raíz de E en (-1, 0): 60
-    ρ_T ∈ [-0.1391, -0.0769]; m_i ∈ [0.0046, 0.9725] hasta ρ_T; densidad de log|X| creciente en el bloque: 60/60; raíces únicas: 60/60
+    ρ_T ∈ [-0.1442, -0.1169]; m_i ∈ [0.0046, 0.9725] hasta ρ_T; densidad de log|X| creciente en el bloque: 60/60; raíces únicas: 60/60

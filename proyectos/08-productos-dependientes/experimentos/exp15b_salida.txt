@@ -1,0 +1,7 @@
+1. primitiva leída de exp15b_primitiva.txt
+2. G'(m) - R(m) = 0
+3. G = Q(m) + C(t)·atan((2m-1)/√7), C = 4√7(t²-t+1)(7t²-7t+8)²/(2401t⁴)
+   parte racional: Q(m0) - Q(1) + β⁴/4 - [forma cerrada] = 0
+   tan(atan x - atan y) = -2*sqrt(7)*t/5 + sqrt(7)/5 ; 1 + xy = 20/(7*(t + 2))
+   => C·(atan x - atan y) = -C·atan(√7(2t-1)/5) (1 + xy = (6+2m0)/7 > 0, así que la resta está en (-π/2, π/2))
+   FORMA CERRADA VERIFICADA (primitiva comprobada derivando; evaluación en los extremos exacta)

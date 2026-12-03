@@ -87,3 +87,17 @@
   - El caso con una θ positiva y las otras dos distintas queda [D módulo C]: 80/80 numéricos con m_j > 0.
 - **Proposición 8:** en la fase 3, el tramo P > 0 llega a ρ = 0 [D]. El tramo ρ < 0 y el bloque quedan [N]: 60 casos, raíz única ρ_T ∈ [−0,139, −0,077], densidades crecientes.
 - Tropiezo: el primer barrido de la fase 3 muestreaba uniforme en S y perdía la raíz de E en dos casos con σ ≈ −2,01, donde el bloque tiene masa ~10⁻³. Lo arreglé con muestreo geométrico al final del camino.
+
+## Intento 12 (2026-12-03): revisión 4, Lema C y fase 3 completa
+- Revisión 4 (O1–O5 y el argumento global (i)–(iii)) aplicada en §7–8. Corrección propia en la Proposición 8: el rango de ρ_T salía del punto de muestra antes del cambio de signo; refinado, es [−0,1442, −0,1169].
+- **Lema C [D, intervalos].** La condición C se reduce a una desigualdad en dos variables Φ(w, t) < 1. Ingredientes:
+  - el cambio τ = θa, con 1 − f = ρ(τ−τ_v)(1+ρτ)/((1−τ_v)(1−wτ)(2−wτ));
+  - la restricción θ_i + θ_k < 0 escrita en las τ, que no depende de κ;
+  - una cota lineal de w por la masa: w(1+w)/2 ≤ S ≤ 1 − β ≤ 2(1−θ_i)/(2−θ_i).
+
+  Sin la cota de w la desigualdad puntual falla (sup ≈ 1,0066). Con una cota del orden de √(1−t) tampoco alcanza. `exp19` la certifica. **El Teorema 7 vale en toda la fase 2.**
+- **Teorema 9 [D, intervalos]: fase 3 completa.**
+  - En la fase 3 todas las θ son negativas, y a ≤ 1/2 desde ρ = 0, así que u ∈ [−1/4, 0].
+  - `exp20` certifica, en ρ ∈ [−1/5, 0]: m ∈ (0,1), ρ sigue bajando y |P| crece.
+  - E ≥ E₀ > 0 si |ρ| ≤ 0,1165, y E(−1/5) < 0, así que ρ_T ∈ (−1/5, −0,1165).
+  - La esquina (1,1,1) sale de I = ∫Π dρ + κ_b log(1/|ρ_T|) > 0, que reproduce el 0,5420947 de la revisión 3.

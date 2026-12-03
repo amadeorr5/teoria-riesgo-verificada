@@ -337,7 +337,7 @@ $$M_3(t)=\frac{(1-t)^4}{4t^4}+\frac{(2t-1)\,(287t^4-574t^3+4128t^2-3841t+1937)}{
 - En $t=\tfrac12$ da $\tfrac14$.
 - En $t=1$ da $\dfrac{1937}{5145}-\dfrac{256\sqrt7}{2401}\arctan\dfrac{\sqrt7}5=0{,}2391873538\ldots$.
 - Los dos arcotangentes que salen de la primitiva se suman en uno solo, porque $\tan(x+y)=\sqrt7(2t-1)/5$ y $1-\tan x\tan y>0$ en $[\tfrac12,1]$.
-- Rótulo: la fórmula es [D] módulo la integración simbólica, que no está reverificada a mano; la concordancia a 30 dígitos la respalda [N].
+- Rótulo: **[D]** (revisión 4). La primitiva $G(m)=Q(m)+C(t)rctanrac{2m-1}{\sqrt7}$ está guardada en `exp15b_primitiva.txt`; `exp15b_primitiva.py` comprueba simbólicamente $G'=R$ (identidad racional), evalúa exactamente $G(m_0)-G(1)+eta^4/4$ y combina los arcotangentes con $	an(x-y)=-\sqrt7(2t-1)/5$ y $1+xy=20/(7(t+2))>0$. Ya no depende de `integrate`. La concordancia a 30 dígitos queda como control.
 
 **Controles [N]** (`exp15`):
 - el LP multimarginal extrapolado da $0{,}249955$, $0{,}249000$ y $0{,}244734$ en $t=0{,}6$, $0{,}75$ y $0{,}9$, contra $0{,}249975$, $0{,}248992$ y $0{,}244743$;
@@ -357,15 +357,17 @@ $$\sigma(\theta)=\min_{\varepsilon}\ \varepsilon\cdot\theta,\qquad \varepsilon\i
 | fase | σ | estructura | estado |
 |---|---|---|---|
 | 1 | $\sigma\ge-1$ | un bloque, $M_3=\tfrac14$ | [D] (Corolario 4) |
-| 2 | $-2\le\sigma<-1$ | patas $(r_i,l_j,l_k)$ más bloque de paridad $[-\beta,\beta]^3$, con $\beta=\dfrac{2}{\lvert\sigma\rvert}-1$ | [D] en θ idénticas (régimen B), en $(-t,-t,0)$ (Teorema 6) y, por el Teorema 7, si todas las $\theta_i\le0$ o dos son iguales; [D módulo la condición C, N] en el resto |
+| 2 | $-2\le\sigma<-1$ (ver la nota sobre σ = −2) | patas $(r_i,l_j,l_k)$ más bloque de paridad $[-\beta,\beta]^3$, con $\beta=\dfrac{2}{\lvert\sigma\rvert}-1$ | [D] en θ idénticas (régimen B), en $(-t,-t,0)$ (Teorema 6) y, por el Teorema 7, si todas las $\theta_i\le0$ o dos son iguales; [D módulo la condición C, N] en el resto |
 | 3 | $\sigma<-2$ | patas más bloque negativo log-mezclable | [D, N] en θ idénticas (régimen A) y en el ejemplo 5.1; tramo $P>0$ [D] en las mismas subfamilias (Proposición 8); [C, N] el resto |
+
+**Nota sobre σ = −2 (revisión 4, O2).** Los Teoremas 7 y 9 piden σ > −2 y σ < −2. En σ = −2 el bloque es vacío (β = 0) y las patas llegan al origen. Está probado [D] en la familia $(-1,-1,0)$, que es el Teorema 6 con $t=1$. En general, $M_3$ es continuo en θ (las marginales varían débilmente y $x_1x_2x_3$ es continua y acotada), así que en σ = −2 es el límite de los valores de las fases 2 y 3; que la estructura sea la de patas hasta el origen es [C] fuera de $(-1,-1,0)$.
 
 **Lo que está probado sobre las fronteras [D].**
 1. **Frontera 1|2.** Es el Corolario 4.
 2. **Frontera 2|3: el producto negativo es inevitable si $\sigma<-2$.** Con $\sigma=\sum\theta_i$ se tiene $P(X_i<0)=F_i(0)=\tfrac12-\tfrac{\theta_i}4$. Por Bonferroni, en **cualquier** acoplamiento,
    $$P(X_1,X_2,X_3<0)\ \ge\ \sum_iF_i(0)-2=\frac{-\sigma-2}{4}>0 .$$
    Por lo tanto, ningún plan, el óptimo incluido, tiene producto $\ge0$ casi seguro.
-3. **Si $\sigma\ge-2$, hay planes con producto $\ge0$ casi seguro.** Por el Teorema 1 aplicado a los signos, con $q_i=F_i(0)$: la condición con $S=\{1,2,3\}$ es $\sum\theta_i\ge-2$, y la condición con $S=\{i\}$ es $\theta_j+\theta_k-\theta_i\le2$, que siempre vale. Se acopla primero los signos con paridad par y después cada $X_i$ con su signo, por cuantiles condicionales.
+3. **Si $\sigma\ge-2$, hay planes con producto $\ge0$ casi seguro.** Por el Teorema 1 aplicado a los signos, con $q_i=F_i(0)$: la condición con $S=\{1,2,3\}$ es $\sum\theta_i\ge-2$, y la condición con $S=\{i\}$ es $\theta_j+\theta_k-\theta_i\le2$, que vale en el marco normalizado, donde $\theta_j+\theta_k-\theta_i\le1$ (fuera de ese marco puede fallar: θ = (−1, 1, 1); revisión 4, O1). Se acopla primero los signos con paridad par y después cada $X_i$ con su signo, por cuantiles condicionales.
    - Entonces σ = −2 es exactamente el umbral en que la paridad par global deja de ser posible. Es el análogo, a nivel de signos, de lo que el Corolario 4 hace a nivel de módulos ($w=1$).
 4. **El β de la fase 2 sólo depende de σ.** El final del camino de patas en $l=(-\beta,-\beta,-\beta)$, $\rho=1$, exige $F_i(-\beta)+F_j(\beta)+F_k(\beta)=2$ para cada $i$. Pero
    $$F_i(-\beta)+F_j(\beta)+F_k(\beta)=\tfrac32+\tfrac\beta2-\tfrac{(1-\beta^2)\,\sigma}{4}\qquad(\text{con }\sigma=\textstyle\sum\theta_i)$$
@@ -391,9 +393,9 @@ $$\sigma(\theta)=\min_{\varepsilon}\ \varepsilon\cdot\theta,\qquad \varepsilon\i
 ## 8. Teorema 7 (fase 2 con θ distintas) y Proposición 8 (fase 3, tramo positivo)
 **Marco.** Después de cambiar dos signos, $\sigma=\sum\theta_i<-1$ y las otras tres sumas son $\ge-1$, con $|\theta_i|<1$ (el borde $|\theta_i|=1$ sale por continuidad de $M_3$ en las marginales). Sumando $\sigma<-1$ con $\theta_i+\theta_k-\theta_j\le1$ sale $\theta_i+\theta_k<0$ **para todo par**, así que a lo sumo una $\theta_i$ es positiva.
 
-Las patas son $(r_i,l_j,l_k)$ con $l_i=-a_i$, $r_i=\rho a_i$ y masa acumulada $M_i=1-F_i(r_i)$. Se parametrizan por la masa total $S=\sum M_i$, con las ecuaciones $u_i+M_i=S$, donde $u_i=F_i(l_i)$.
+Las patas son $(r_i,l_j,l_k)$ con $l_i=-a_i$, $r_i=\rho a_i$ y masa acumulada $M_i=1-F_i(r_i)$. Se parametrizan por la masa total $S=\sum M_i$, con las ecuaciones $L_i+M_i=S$, donde $L_i=F_i(l_i)$ es la masa de $X_i$ por debajo de $l_i$. (Antes se llamaba $u_i$; se renombró porque $u_i$ queda para $D_i/\kappa$; revisión 4, O4.)
 
-**Lema A (cantidad conservada) [D].** La masa que queda fuera de $[l_i,r_i]$ es la misma en las tres coordenadas, y
+**Lema A (cantidad conservada) [D].** La masa que queda dentro de $[l_i,r_i]$ es la misma en las tres coordenadas (la de afuera es $S$, repartida en $M_i$ arriba y $L_i=M_j+M_k$ abajo; revisión 4, O3), y
 $$K:=1-S=\tfrac{1+\rho}2\,a_i-\tfrac{\theta_i(1-\rho^2)}4\,a_i^2\qquad(i=1,2,3).$$
 Con $\kappa=K/(1+\rho)$ y $D_i=(1+\rho)\theta_ia_i^2/4$ valen
 $$\alpha_ia_i=\kappa-D_i,\qquad\gamma_ir_i=\rho(\kappa+D_i),$$
@@ -408,7 +410,7 @@ $$m_i:=M_i'=\frac{\mu+y_i}{x_i+y_i},\qquad\mu=\frac{\sum_ix_ih_i-2}{\sum_ih_i},\
   (la segunda forma es una cuenta directa, usando $Y_i=\kappa(1-u_i)$ y $X_i=\rho\kappa(1+u_i)$). En particular $f(u;v)\ge1$ si $u\le v$. Por lo tanto $C_j$ sólo puede fallar si $u_j$ es el **mínimo estricto**.
   - Si además $u_i\le0$, entonces $1-f(u_i;u_j)<\tfrac14$, porque $(u_i-u_j)/(1-u_j)<\tfrac12$ (ya que $u_j>-1$) y $\rho(1+u_i)/(1+\rho-(1-\rho)u_i)\le\rho/(1+\rho)\le\tfrac12$. (Numéricamente, $\min f\approx0{,}75$ en esa zona; `exp18` (3).)
 - **$\mu>0$ al salir:** en $S=0$, $\sum_ix_ih_i=\sum_i(1-\theta_i)/2=\tfrac32-\tfrac\sigma2>2$ si y sólo si $\sigma<-1$. Así que ρ empieza bajando exactamente fuera de la región 1/4.
-- $P=\rho\prod a_i$ decrece si $m_i\in(0,1)$.
+- $P$ decrece si $m_i\in(0,1)$, porque $r_i'=-m_i/\gamma_i<0$, $a_j',a_k'<0$ y $P=r_ia_ja_k$ es producto de tres factores positivos decrecientes. **No** se usa la monotonía de ρ, que es falsa: ρ vuelve a 1 (revisión 4, O5).
 
 **Teorema 7 (fase 2) [D] en dos subfamilias, [D módulo C] en general.** Sea $-2<\sigma<-1$ y supongamos que **todas las $\theta_i\le0$**, o que **dos $\theta_i$ son iguales**. Entonces
 $$M_3=\int_0^{1-\beta}P\,dS+\frac{\beta^4}4,\qquad\beta=\frac2{|\sigma|}-1,$$
@@ -423,7 +425,12 @@ con el plan de patas $(r_i,l_j,l_k)$ y el bloque $[-\beta,\beta]^3$ de paridad. 
    - **$a_i\to0$, imposible:** por el Lema A, $K\to0$ y todos los $a_j\to0$; entonces $\sum M_i\to\tfrac32+\tfrac\sigma4\ne1$.
    - **$\rho\to1$:** el Lema A con $\rho=1$ da $a_i=K$ para los tres $i$, y $\sum M_i=1-K$ es la ecuación final de §7, punto 4, con raíces $K\in\{1,\beta\}$. Como $S>0$, $K=\beta$: **es el cruce**, con masa restante β.
 
-   Como $S<1$ y un límite interior se podría prolongar por la función implícita, el camino llega al cruce. Toda la conservación de masa vale por construcción, y $m_i\in(0,1)$ da todas las monotonías.
+   Detalle del argumento global (revisión 4):
+   - (i) $K=(1+\rho)\kappa>0$ en todo el camino, porque $\kappa=\tfrac{a_i}2(1-\tfrac{\theta_iwa_i}2)>0$; por lo tanto $S<1$.
+   - (ii) Si la solución existe en $[0,S^*)$, los límites cuando $S\to S^*$ existen: los $a_i$ son monótonos y acotados, y ρ queda determinado por los $a_i$ y $K=1-S$ a través del Lema A.
+   - (iii) En cualquier punto con $a_i>0$ y $\rho\in(0,1]$, el sistema lineal del Lema B es invertible, porque $\sum_ih_i>0$ (todos los $x_i,y_i>0$). Por la función implícita, un límite interior se prolonga.
+
+   Juntando (i)–(iii) con los tres casos de salida, el camino llega al cruce. Toda la conservación de masa vale por construcción, y $m_i\in(0,1)$ da todas las monotonías.
 3. **Dual.** $\varphi_i'=P/x$ en las patas y $x|x|$ en el bloque.
    - Es continua, porque en el cruce $P=\beta^3$.
    - $\psi_i$ es monótona a cada lado.
@@ -442,8 +449,64 @@ con el plan de patas $(r_i,l_j,l_k)$ y el bloque $[-\beta,\beta]^3$ de paridad. 
   - Es el tramo de $P>0$ de la estructura 5.1.
 - [N] El tramo con $\rho<0$ y el bloque (`exp18` (5), 60 θ al azar con σ < −2, un tercio con dos iguales):
   - en todos, $m_i\in[0{,}005;\,0{,}97]$ hasta $\rho_T$;
-  - $E(\rho)$ tiene **una única** raíz $\rho_T\in[-0{,}139;\,-0{,}077]\subset(-1,0)$;
+  - $E(\rho)$ tiene **una única** raíz $\rho_T\in[-0{,}1442;\,-0{,}1169]\subset(-1,0)$ (corrección propia: el rango anterior, $[-0{,}139;\,-0{,}077]$, tomaba el punto de muestra antes del cambio de signo en vez de refinar la raíz; ahora se refina con brentq);
   - la densidad de $\log|X_i|$ es creciente en el bloque, que es lo que pide Wang–Wang;
   - con los casos ya probados (régimen A y el ejemplo 5.1), esto respalda que la fase 3 es siempre la estructura 5.1.
   - Ojo: cerca de σ = −2 el bloque tiene masa muy chica y la raíz se ve sólo con un muestreo fino al final del camino. Una primera versión del barrido la perdía en dos casos.
 - **Falta para [D]:** el signo de $m_i$ con $\rho<0$, donde $x_i<0$ y el Lema B ya no da $m_i<1$ gratis, y la unicidad y la ubicación de $\rho_T$. Para θ idénticas ya está, por el lema de la franja y `exp07`.
+
+## 9. Lema C: la condición C vale siempre en la fase 2 [D, con certificado por intervalos]
+**Enunciado.** En el marco normalizado con $-2<\sigma<-1$ y $|\theta_l|<1$, la condición $C$ ($m_j>0$ a lo largo del camino) vale para todo θ. Por lo tanto **el Teorema 7 vale para toda la fase 2**, sin las hipótesis de subfamilia.
+
+*Prueba.* Por el Teorema 7, sólo falta el caso en que una $\theta_i>0$ y $\theta_j$ es el mínimo estricto. Llamemos $k$ al índice restante; entonces $\theta_k<-\theta_i<0$. Hay que ver que $(1-f(u_i;u_j))+(1-f(u_k;u_j))<1$.
+1. **Cambio de variable.** Con $\tau_l=\theta_la_l$ vale $u_l=(2-w)\tau_l/(2-w\tau_l)$, con $w=1-\rho$, y
+   $$1-f(u;v)=\mathrm{def}(\tau;\tau_v):=\frac{\rho\,(\tau-\tau_v)(1+\rho\tau)}{(1-\tau_v)(1-w\tau)(2-w\tau)}$$
+   (sympy, `exp19` (C)). Para $\tau_v<\tau<1$, def es creciente en τ y creciente en $s=-\tau_v$ (porque $(\tau+s)/(1+s)$ crece si $\tau<1$).
+2. **La restricción de pares, en las τ.** De $4\kappa=a_l(2-w\tau_l)$ sale $\theta_l=\tau_l(2-w\tau_l)/(4\kappa)$, y $\tau\mapsto\tau(2-w\tau)$ es creciente para $\tau<1/w$. Entonces $\theta_i+\theta_k<0$ equivale a $\tau_k<-x^*$, con $2x^*+wx^{*2}=2t-wt^2$ y $t=\tau_i$. Esto no depende de κ.
+3. **Peor caso.** Como $\tau_j\ge-1$ (porque $a_j\le1$), se toma $s\le1$. Por monotonía,
+   $$\mathrm{def}_i+\mathrm{def}_k\le\Phi(w,t):=\mathrm{def}(t;-1)+\mathrm{def}(-x^*;-1).$$
+4. **Cota de w en el camino.** Por un lado, $S=\sum M_l\ge\sum(1-F_l(\rho))=w\bigl(\tfrac32+\tfrac{\sigma(2-w)}4\bigr)\ge\tfrac{w(1+w)}2$, porque $\rho a_l\le\rho$ y $\sigma\ge-2$. Por otro, $S\le1-\beta$, y $|\sigma|\le2-\theta_i$ (porque $\theta_j+\theta_k\ge-2$) da $1-\beta\le2(1-\theta_i)/(2-\theta_i)$. Juntando, y como $t\le\theta_i$,
+   $$w\le\frac{4(1-\theta_i)}{2-\theta_i}\le\frac{4(1-t)}{2-t}.$$
+5. **Certificado (`exp19_condicion_C.py`, salida en `exp19_salida.txt`).** $\Phi<1$ en $R=\{t\in[0,1),\ 0\le w\le\min(1,4(1-t)/(2-t))\}$:
+   - (A) $\Phi\le0{,}7$ en $[0,\tfrac12]\times[0,1]$ (478 cajas);
+   - (B) $\partial_w\Phi\le0{,}1$ en $t\in[\tfrac12,1]$ (29464 cajas). Como $\Phi(0,t)=(1+t^2)/2$, queda
+     $$1-\Phi\ge\tfrac{1-t^2}2-0{,}1\cdot\tfrac{4(1-t)}{2-t}\ge(1-t)\bigl(\tfrac34-0{,}4\bigr)>0 .\ \square$$
+
+**Por qué hizo falta la cota de w.** Sin la información del camino, la desigualdad puntual falla: el supremo de Φ en todo $[0,1)\times[0,1]$ es $\approx1{,}0066$, cerca de $t\to1$ con $w\approx0{,}46$. Pero cerca de $\theta=(1,-1,-1)$ el camino es corto ($\beta\to1$), y el paso 4 lo cuantifica linealmente. Una primera cota, $w\le2\sqrt{1-\beta}$ (sacada de $K\ge\beta$), no alcanzaba, porque es de orden $\sqrt{1-t}$.
+
+## 10. Teorema 9 (fase 3 completa) [D, con certificados por intervalos]
+**Enunciado.** Sea $\sigma<-2$ en el marco normalizado, con $|\theta_l|<1$. Entonces vale la estructura 5.1: patas $(r_i,l_j,l_k)$ desde $\rho=1$ hasta un $\rho_T\in(-\tfrac15,\,-0{,}1165)$, más el bloque negativo conjuntamente mezclable con producto $-\kappa_b$, donde $\kappa_b=|\rho_T|\prod a_l(\rho_T)$. Además,
+$$M_3=\int P\,dS-\kappa_b\,K_T,$$
+con $K_T$ la masa del bloque. Esto incluye el régimen (A) del Teorema 3 y el ejemplo 5.1, y da una segunda prueba de ambos.
+
+*Prueba.*
+1. **Todas las $\theta_l<0$:** $\theta_i=\sigma-\theta_j-\theta_k<-2+2$.
+2. **Tramo $\rho\in(0,1]$.** Es la Proposición 8, con todas las $\theta\le0$. En $\rho=0$, el Lema A da $K=\tfrac{a_l}2(1+\tfrac{|\theta_l|a_l}2)=\tfrac{|\sigma|-2}4$, así que $a_l\le(|\sigma|-2)/2\le\tfrac12$.
+3. **Tramo $\rho<0$.** Mientras $m_l<1$, los $a_l$ decrecen, así que $\tau_l\in[-\tfrac12,0]$ y $u_l=(1+\rho)\tau_l/(2-w\tau_l)\in[-\tfrac{1+\rho}4,0]\subset[-\tfrac14,0]$. Con κ = 1, el Lema B se escribe
+   $$m_i=\frac{(1+u_i)\bigl(\rho\textstyle\sum e+(1-u_i)(\sum p-2)\bigr)}{q_i\sum e},\qquad \kappa\rho\mu=\frac{\sum p-2}{\sum e},$$
+   con $q_l=1+\rho-(1-\rho)u_l$, $p_l=(1-u_l)/q_l$ y $e_l=(1-u_l^2)/q_l$. Es una identidad algebraica, válida también con $\rho\le0$ (contra el sistema 4×4: error $6\cdot10^{-14}$, `exp20` (b)), y es finita en $\rho=0$, así que el camino cruza $\rho=0$ sin problema. `exp20` (a) certifica en la caja $\rho\in[-\tfrac15,0]$, $u\in[-\tfrac14,0]^3$, en 7475 cajas:
+   - $0<m_i<1$, o sea $M_i$ crece y $l_i$ crece;
+   - $\sum p>2$, o sea ρ sigue bajando;
+   - $|P|$ crece, es decir, $m_i/(1+u_i)>|\rho|\bigl[(1-m_j)/(1-u_j)+(1-m_k)/(1-u_k)\bigr]$, que es $(\log|P|)'>0$ escrito con $P=r_ia_ja_k$.
+
+   La masa no se agota antes de $\rho=-\tfrac15$: $d\log K/d\rho=\sum e/\bigl((1+\rho)(\sum p-2)\bigr)$ está acotada en la caja, así que $K>0$, y por lo tanto $a_l>0$, hasta $\rho=-\tfrac15$.
+4. **Ubicación de $\rho_T$.** Con $\lambda_0=|\rho|$, en el bloque $W_l=|X_l|/a_l\in[\lambda_0,1]$ tiene densidad $\propto1+c_lw$, con $c_l=|\theta_l|a_l\le\tfrac12$, y $E=\sum_lE[\log W_l]-\log\lambda_0$. Sea $E_0$ el valor con las $W_l$ uniformes.
+   - La inclinación es creciente, así que $E\ge E_0$. Además, $E_0$ es decreciente en $(0;\,0{,}1165]$ y $E_0(0{,}1165)>0$, por intervalos. Por lo tanto $E>0$ si $|\rho|\le0{,}1165$.
+   - Por la identidad de inclinación del lema de la franja, $E\le E_0+3\cdot\tfrac12\,\mathrm{Cov}_u(\log W,W)$, y en $\lambda_0=\tfrac15$ eso da $-0{,}1835+0{,}1482<0$ (`exp20` (c)).
+   - Por lo tanto la primera raíz $\rho_T$ de $E$ (la más cercana a 0) está en $(-\tfrac15,-0{,}1165)$, dentro de la caja del paso 3. La unicidad no hace falta para la prueba; numéricamente la raíz es única en los 60 casos de `exp18` (5), con $\rho_T\in[-0{,}1442,\,-0{,}1169]$.
+5. **Bloque.** Las masas son iguales ($K_T$, Lema A). Los rangos de $\log|X_l|$ tienen todos largo $-\log|\rho_T|$, las densidades son crecientes ($\theta_l<0$), y la condición de media vale con igualdad porque $E(\rho_T)=0$. Por Wang–Wang 2016, Teorema 3.2 y el comentario que lo sigue, el bloque es conjuntamente mezclable, como en 5.1.
+6. **Dual y clasificación**, como en 5.1 (con el caso $\rho=0$ corregido en la revisión 3). Lo que la clasificación usa es $P$ estrictamente monótono, $l_i$ y $r_i$ monótonos (pasos 2 y 3), y $\rho_T>-1$.
+7. **Esquina $(1,1,1)$, sin cuentas.** $I_i=\int_{-1}^1\varphi_i'$ es igual para los tres $i$:
+   $$I=\int_{\rho_T}^1\prod_la_l\,d\rho+\kappa_b\log\frac1{|\rho_T|}>0,$$
+   donde la parte de las patas es la identidad $-\int\Pi\,d\rho$ del Teorema 7 y la del bloque es $\int\!-\kappa_b/x\,dx$. Entonces $g(1,1,1)=2I>0$. Control: en el ejemplo 5.1 da $0{,}5326798+0{,}0094149=0{,}5420947$, el valor de la revisión 3. $\square$
+
+**Resumen del mapa (marco normalizado, $|\theta_l|<1$):**
+
+| σ | estado |
+|---|---|
+| $\sigma\ge-1$ | $M_3=\tfrac14$ [D] (Corolario 4) |
+| $-2<\sigma<-1$ | Teorema 7 más el Lema C [D] |
+| $\sigma=-2$ | [D] en $(-1,-1,0)$ (Teorema 6, $t=1$); en general el valor sale por continuidad y la estructura es [C] |
+| $\sigma<-2$ | Teorema 9 [D] |
+
+Los certificados por intervalos son `exp19` (Lema C) y `exp20` (Teorema 9). Todo lo demás es analítico.
