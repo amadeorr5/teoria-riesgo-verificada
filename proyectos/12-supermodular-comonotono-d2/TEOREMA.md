@@ -81,10 +81,4 @@ El paper pregunta además si ≤_sm, ≤_sm^† y ≤_sm^◇ (equivalente a la c
 - **El paso de Simons no es una idea nueva.** Es en esencia el argumento de truncación de Schachermayer–Teichmann (2009, Prop. 2.1) y de Beiglböck–Goldstern–Maresch–Schachermayer (2009, Prop. 1.5, arXiv:0802.0646): un plan c-cíclicamente monótono es óptimo aunque los potenciales no sean integrables.
 - **Lo nuestro:** cerrar la pregunta explícita de Côté–Wang (d = 2, ≤_sm y ≤_sm^†), con costos no acotados inferiormente y esperanzas sólo bien definidas; y el corolario X^ct ≤_sm X en toda dimensión.
 - **Pendiente para Amadeo (antes de cualquier afirmación pública):** revisar Cambanis–Simons–Stout (1976, Z. Wahrsch. verw. Gebiete 36), que trata desigualdades de este tipo para funciones supermodulares y podría contener el resultado. Está detrás de un muro de pago.
-
-### Lo que se escribió antes de la revisión
-
-
-- OpenAlex (02/12/2026) da 9 trabajos que citan el paper.
-- Por título y resumen, ninguno trata la cota supermodular en d = 2. El más cercano, *Martingale representations without finite or well-defined mean* (arXiv:2611.10878), trata el teorema de Strassen.
-- El argumento es corto. Usa dualidad de Kantorovich con potenciales no integrables, combinada con Simons. Conviene presentarlo como nota.
+- Citas del paper en OpenAlex (02/12/2026): 9; ninguna trata la cota supermodular en d = 2.
