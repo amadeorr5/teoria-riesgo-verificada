@@ -1,0 +1,1 @@
+1500 casos (K <= 12, 60 dígitos): mínimo de la variación relativa del cociente = 0.0030093
