@@ -38,7 +38,7 @@
 \begin{document}
 
 \begin{abstract}
-M\"uller (ASTIN Bulletin 2025) introduced the class of super-Cauchy distributions, the laws $G$ with $C\sk G$ for the standard Cauchy law $C$ in van Zwet's convex transform order, as a sufficient condition for the nondiversification class $\mathcal D^-$, and asked whether every stable law in $\mathcal D^-$ is super-Cauchy, reporting numerical support for the positive stable laws of index $\alpha<1$. We show that inside this family the answer is negative: the positive stable law $Z_\alpha$ with $\E e^{-tZ_\alpha}=e^{-t^\alpha}$ is not super-Cauchy for $\alpha=24/25$ and $\alpha=97/100$. The proof is a three-point certificate in interval arithmetic based on the convergent series of the distribution function with an explicit tail bound. In the other direction, we prove that $Z_\alpha$ is super-Cauchy for every $\alpha\in(0,1/2]$; the only external input is Simon's theorem that $\log Z_\alpha$ has a log-concave density exactly when $\alpha\le1/2$. Numerically, $Z_\alpha$ is super-Cauchy if and only if $\alpha\le\alpha^*\approx0.9553$; the range $(1/2,\alpha^*)$ is open. For index one the question had already been answered by Paiva (Zenodo, November 2026), who proved that no $S(1,\beta)$ with $\beta\in(0,1]$ is super-Cauchy and that the L\'evy law is; we record an alternative proof of the first fact through the left tail.
+M\"uller (ASTIN Bulletin 2025) introduced the class of super-Cauchy distributions, the laws $G$ with $C\sk G$ for the standard Cauchy law $C$ in van Zwet's convex transform order, as a sufficient condition for the nondiversification class $\mathcal D^-$, and asked whether every stable law in $\mathcal D^-$ is super-Cauchy, reporting numerical support for the positive stable laws of index $\alpha<1$. We show that inside this family the answer is negative: the positive stable law $Z_\alpha$ with $\E e^{-tZ_\alpha}=e^{-t^\alpha}$ is not super-Cauchy for $\alpha=24/25$ and $\alpha=97/100$. The proof is a three-point certificate in interval arithmetic based on the convergent series of the distribution function with an explicit tail bound. In the other direction, we prove that $Z_\alpha$ is super-Cauchy for every $\alpha\in(0,1/2]$; the only non-classical input is Simon's theorem that $\log Z_\alpha$ has a log-concave density exactly when $\alpha\le1/2$. Numerically, $Z_\alpha$ is super-Cauchy if and only if $\alpha\le\alpha^*\approx0.9553$; the range $(1/2,\alpha^*)$ is open. For index one the question had already been answered by Paiva (Zenodo, November 2026), who proved that no $S(1,\beta)$ with $\beta\in(0,1]$ is super-Cauchy and that the L\'evy law is; we record an alternative proof of the first fact through the left tail.
 \end{abstract}
 
 \maketitle
@@ -47,7 +47,7 @@ M\"uller (ASTIN Bulletin 2025) introduced the class of super-Cauchy distribution
 \fbox{\parbox{0.92\textwidth}{\small
 \textbf{DRAFT pending the author's reading.} Labels: \lab{proved on paper}; \lab{computer-assisted, interval arithmetic}; \lab{numerical}; \lab{conjecture}; \lab{reviewed}.
 \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
-\item Every numbered result passed one round of internal independent review on 3 December 2026 (file \file{revision.md}). That review re-derived each proof and re-computed every certificate with its own code (Section~\ref{sec:methods}); it found no mathematical error.
+\item Every numbered result of ours (Lemmas, Theorems~\ref{thm:counter} and~\ref{thm:half}, Remarks~\ref{rem:alt} and~\ref{rem:cert1}) passed one round of internal independent review on 3 December 2026 (file \file{revision.md}). That review re-derived each of our proofs and re-computed every certificate with its own code (Section~\ref{sec:methods}); it found no mathematical error.
 \item The internal review was an independent check carried out by AI agents (separate AI instances that re-derived the arguments and re-computed the results with their own code), not by human referees. The author will review everything before any submission.
 \item \emph{Priority.} The L\'evy case and all statements about $S(1,\beta)$ in Section~\ref{sec:index1} are due to Paiva~\cite{Paiva2026}, an unrefereed Zenodo record; our versions are alternative proofs. What we believe to be new is Theorem~\ref{thm:counter}, Theorem~\ref{thm:half} and the numerical threshold of Section~\ref{sec:threshold}; no prior occurrence was found in a search of arXiv, the citing literature of~\cite{Muller2025} and Zenodo on 3 December 2026.
 \end{itemize}
@@ -126,7 +126,7 @@ By Lemma~\ref{lem:K} it suffices to certify~\eqref{eq:chord} for $K=-\cot(\pi G)
 \[
 \sum_{n>N}\frac{x^n}{\pi n}\le\frac{x^{N+1}}{\pi(N+1)(1-x)}<10^{-32}.
 \]
-(The code adds the larger interval $\pm x^{N+1}/((N+1)(1-x))$.) The $400$ terms are evaluated in interval arithmetic (\texttt{mpmath.iv}, 40 digits), the remainder interval is added, and $K$ and the left side of~\eqref{eq:chord} are evaluated in the same arithmetic. Table~\ref{tab:cert} lists the results; both enclosures are strictly positive, with widths below $10^{-30}$.
+(The code adds the interval $\pm x^{N+1}/((N+1)(1-x))$ to the sum before the common factor $1/\pi$ is applied, so the effective remainder interval is exactly $\pm x^{N+1}/(\pi(N+1)(1-x))$.) The $400$ terms are evaluated in interval arithmetic (\texttt{mpmath.iv}, 40 digits), the remainder interval is added, and $K$ and the left side of~\eqref{eq:chord} are evaluated in the same arithmetic. Table~\ref{tab:cert} lists the results; both enclosures are strictly positive, with widths below $10^{-30}$.
 \end{proof}
 
 \begin{table}[ht]
@@ -156,7 +156,7 @@ The internal review recomputed $G$ at the six points in two independent ways: by
 For every $\alpha\in(0,1/2]$, $Z_\alpha$ is super-Cauchy. Moreover the mode $y_m$ of $\log Z_\alpha$ satisfies $\tF(y_m)\le1-1/(\pi\sqrt{2(1-\alpha^2)})$.
 \end{theorem}
 
-The only external input is the following theorem.
+The only non-classical input is the following theorem; the other tools (Kanter's representation, the Tauberian theorem, log-concavity of tails) are classical.
 
 \begin{proposition}[Simon \cite{Simon2011}]\label{prop:simon}
 $\log Z_\alpha$ has a log-concave density if and only if $\alpha\le1/2$.
@@ -218,7 +218,7 @@ As $\tS(y)\in[0.22507,\frac12)$, $\alpha\psi(\tS)\le2\alpha\le1$, and~\eqref{eq:
 \end{proof}
 
 \begin{remark}\label{rem:half}
-(a) The margin $0.22507>0.21835$ was certified in interval arithmetic at 40 digits, and a box bound on $[1/(\pi\sqrt2),\frac12]$ gives $\sup\psi\le1.9457$ (\file{exp11}); the review re-certified both with its own code. (b) The proof uses Simon's theorem in three places: $\ell$ nonincreasing, $\ell\le\tf/\tF$, and $h$ nondecreasing. For $\alpha>1/2$ none of the three is available. (c) At $\alpha=1/2$ the theorem contains the L\'evy case, first proved by Paiva \cite[Proposition~3.6(a)]{Paiva2026}; a direct proof through the closed form $Z=1/N^2$ is in \file{PRUEBA.md}, Proposition~2. (d) The numerical value $\tS(y_m)\approx0.68$ at $\alpha=1/2$ shows that the bound on the mode is far from sharp; it is only what Case~4 needs.
+(a) The margin $0.22507>0.21835$ was certified in interval arithmetic at 30 digits, and a box bound on $[1/(\pi\sqrt2),\frac12]$ gives $\sup\psi\le1.9457$ (\file{exp11}); the review re-certified both with its own code, the margin at 40 digits and, with $20\,000$ boxes on the larger interval $[0.2184,\frac12]$, $\sup\psi\le1.9553$. (b) The proof uses Simon's theorem in three places: $\ell$ nonincreasing, $\ell\le\tf/\tF$, and $h$ nondecreasing. For $\alpha>1/2$ none of the three is available. (c) At $\alpha=1/2$ the theorem contains the L\'evy case, first proved by Paiva \cite[Proposition~3.6(a)]{Paiva2026}; a direct proof through the closed form $Z=1/N^2$ is in \file{PRUEBA.md}, Proposition~2. (d) The numerical value $\tS(y_m)\approx0.68$ at $\alpha=1/2$ shows that the bound on the mode is far from sharp; it is only what Case~4 needs.
 \end{remark}
 
 \section{The threshold}\label{sec:threshold}
@@ -275,9 +275,9 @@ For $\beta\in\{1,\frac12,\frac15\}$, $S(1,\beta)$ fails~\eqref{eq:chord} at expl
 \toprule
 $\beta$ & points & grid & enclosure of the left side of~\eqref{eq:chord}\\
 \midrule
-$1$ & $3,\ 8,\ 20$ & $n=20\,000$ & $[0.0706,\ 0.0769]$\\
-$1/2$ & $-4,\ -5/2,\ -1$ & $n=50\,000$ & $[0.1268,\ 0.1311]$\\
-$1/5$ & $-5,\ -3,\ -1$ & $n=200\,000$ & $[0.02252,\ 0.02312]$\\
+$1$ & $3,\ 8,\ 20$ & $n=20\,000$ & $[0.0706,\ 0.0770]$\\
+$1/2$ & $-4,\ -5/2,\ -1$ & $n=50\,000$ & $[0.1267,\ 0.1312]$\\
+$1/5$ & $-5,\ -3,\ -1$ & $n=200\,000$ & $[0.02251,\ 0.02313]$\\
 \bottomrule
 \end{tabular}
 \end{center}

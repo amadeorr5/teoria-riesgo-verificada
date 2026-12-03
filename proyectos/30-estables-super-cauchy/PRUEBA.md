@@ -112,7 +112,7 @@ Sea α ≤ 1/2, Y = log Z_α con densidad f̃, cdf F̃, ℓ = (log f̃)′ y mod
 
 **Casos.**
 1. F̃ ≤ 1/2 y ℓ ≤ 1: el lado izquierdo de (∗) es ≤ 0 ≤ el derecho.
-2. F̃ ≤ 1/2 y ℓ > 1: con ℓ ≤ f̃/F̃, alcanza f̃·w(F̃) ≤ 1, y vale porque w ≤ 2 y f̃ ≤ 0,45.
+2. F̃ ≤ 1/2 y ℓ > 1: con ℓ ≤ f̃/F̃, alcanza f̃·w(F̃) ≤ 1, y vale porque w ≤ 2 y ~~f̃ ≤ 0,45~~. **[Corrección 2026-12-03, tras la auditoría (auditoria_nota.md, A5):** la cota 0,45 venía de la cita no confirmada de (c); se usa el **Lema 5 de PRUEBA_2**: f̃ ≤ k/e ≤ 1/e, así que f̃·w ≤ 2/e < 1.**]**
 3. F̃ > 1/2 y ℓ ≤ 0: el lado izquierdo es ≤ −1. Como cot z ≤ 1/z, el derecho es ≥ −2f̃/(1 − F̃) = −2h ≥ −2α ≥ −1.
 4. F̃ > 1/2 y ℓ > 0, es decir y < y_m: por (M), F̃ < F̃(y_m) ≤ 1/2, así que este caso no ocurre. Con la versión 0,5136 se usa f̃·w(F̃) ≤ 1 como en el caso 2. ∎
 
