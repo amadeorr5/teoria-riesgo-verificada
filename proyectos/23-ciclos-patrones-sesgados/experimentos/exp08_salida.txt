@@ -1,0 +1,18 @@
+  (no libre de cuadrados) (2,)
+2 2 P(V=v) creciente en [0,L]: True  max P/min P: 1.6  max q_b/q_m (b<m): 0.7857142857142857
+3 3 P(V=v) creciente en [0,L]: True  max P/min P: 1.6974660865113897  max q_b/q_m (b<m): 0.9237175216522319
+4 4 P(V=v) creciente en [0,L]: True  max P/min P: 1.370906161398518  max q_b/q_m (b<m): 0.9646696369172509
+5 6 P(V=v) creciente en [0,L]: True  max P/min P: 1.1981835460827506  max q_b/q_m (b<m): 0.9831472076319683
+6 8 P(V=v) creciente en [0,L]: True  max P/min P: 1.1077836631113829  max q_b/q_m (b<m): 0.9918227506097986
+7 10 P(V=v) creciente en [0,L]: True  max P/min P: 1.059264851832831  max q_b/q_m (b<m): 0.9959874766892344
+8 13 P(V=v) creciente en [0,L]: True  max P/min P: 1.032709936862028  max q_b/q_m (b<m): 0.9980164767334664
+9 17 P(V=v) creciente en [0,L]: True  max P/min P: 1.0180343928998772  max q_b/q_m (b<m): 0.9990148767889195
+10 21 P(V=v) creciente en [0,L]: True  max P/min P: 1.0099056150596464  max q_b/q_m (b<m): 0.9995093384062762
+11 27 P(V=v) creciente en [0,L]: True  max P/min P: 1.0054133404158934  max q_b/q_m (b<m): 0.9997552043496618
+12 30 P(V=v) creciente en [0,L]: True  max P/min P: 1.0029422509280472  max q_b/q_m (b<m): 0.9998777509717924
+13 37 P(V=v) creciente en [0,L]: True  max P/min P: 1.0015906020661827  max q_b/q_m (b<m): 0.9999389164299829
+14 47 P(V=v) creciente en [0,L]: True  max P/min P: 1.0008555625089988  max q_b/q_m (b<m): 0.9999694693856043
+15 57 P(V=v) creciente en [0,L]: True  max P/min P: 1.0004580711879159  max q_b/q_m (b<m): 0.9999847377188082
+16 62 P(V=v) creciente en [0,L]: True  max P/min P: 1.0002442281966726  max q_b/q_m (b<m): 0.9999923696741941
+17 75 P(V=v) creciente en [0,L]: True  max P/min P: 1.0001297244494023  max q_b/q_m (b<m): 0.9999961850553587
+18 87 P(V=v) creciente en [0,L]: True  max P/min P: 1.0000686714926574  max q_b/q_m (b<m): 0.9999980925858846

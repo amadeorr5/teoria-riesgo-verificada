@@ -55,3 +55,11 @@
 - **Conjetura [C].** Las dos condiciones valen para todo L: los empates en 1/2 sólo ocurren dentro de una clase, y g es inyectivo sobre los perfiles de cada clase. Si es así, ninguna longitud acotada da ciclos cerca de 1/2. Respecto de la pregunta 44, la longitud mínima de un ciclo en p tendería a ∞ cuando p → 1/2.
 - El margen mínimo de g se reduce a la mitad con cada unidad de longitud: 3,8·10⁻³ (L = 9), 1,9·10⁻³ (L = 10), 9,6·10⁻⁴ (L = 11), 4,6·10⁻⁴ (L = 12). Sugiere que g separa los perfiles con una escala ∼ 2^{−L}, sin empates.
 - **Observación [N]** (`exp05_media.py`). Dentro de cada clase, g es casi proporcional a la derivada de E[W] = Σ_{b ∈ bordes ∪ {L}} 1/P(prefijo de largo b), pero no exactamente: el residuo relativo va de 5·10⁻³ (L = 4) a 4·10⁻⁵ (L = 9). No sirve como prueba de la inyectividad, aunque explica por qué no hay empates. Una prueba de la conjetura podría salir de acotar g − c·dE[W].
+
+## Intento 3 (2026-12-03): versión exacta y reducción del caso general (ver `PRUEBA.md`)
+- **Orden 0 [D, todo L].** Sale del paper sin computar: Prop. "Coefficientwise stochastic order" más el Lema "Independent random-tie comparison". En p = 1/2 se empata sii se tiene la misma clase. Reemplaza a `exp06`.
+- **Fórmula exacta [D].** d/dp Win(X > Y) = Σ_{b ∈ B} 2^b q_b Δd_b, con q_b = P(V ∈ {b−1, b}) y V = W_1 + W_2 − W_3. P(V = v) se obtiene como traza en ℚ[z]/(D*).
+- **Certificación exacta (`exp07`) [D].** Para L ≤ 20 (714 clases, 8629 perfiles), g es inyectivo y su orden es el lexicográfico desde arriba de (d_L, d_{b_k}, …). El teorema queda [D] para L ≤ 20 y reemplaza a `exp04`.
+- **Lema C [D].** Si κ_b/κ_m ≤ ρ 2^{b−m} con ρ < 2,46, el orden es lexicográfico desde arriba. La prueba separa casos periódico y no periódico (Fine–Wilf).
+- **Lema Q [C, exacto L ≤ 18].** P(V = v) es creciente en [0, L]. Es lo único que falta para todo L, y con él ℓ(p) → ∞ cuando p → 1/2.
+- Estancado en la prueba general del Lema Q. Rutas: raíces de D al estilo Guibas–Odlyzko, o la identidad de solapamiento promediada.

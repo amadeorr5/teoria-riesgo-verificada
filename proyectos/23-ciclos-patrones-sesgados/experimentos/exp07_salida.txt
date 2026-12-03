@@ -1,0 +1,20 @@
+L=2: 1 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 2.144e+00
+L=3: 3 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 1.273e+00
+L=4: 3 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 1.119e-01
+L=5: 6 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 5.917e-02
+L=6: 7 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 3.043e-02
+L=7: 10 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 1.543e-02
+L=8: 12 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 7.310e-03
+L=9: 17 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 3.777e-03
+L=10: 20 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 1.891e-03
+L=11: 27 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 9.608e-04
+L=12: 29 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 4.577e-04
+L=13: 37 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 2.422e-04
+L=14: 46 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 1.182e-04
+L=15: 57 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 5.913e-05
+L=16: 61 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 2.861e-05
+L=17: 75 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 1.502e-05
+L=18: 86 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 7.510e-06
+L=19: 102 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 3.695e-06
+L=20: 115 clases con >=2 perfiles; g inyectivo (exacto): True; orden de g = lexicografico desde arriba: True; min separacion = 1.788e-06
+total clases 714 perfiles 8629
