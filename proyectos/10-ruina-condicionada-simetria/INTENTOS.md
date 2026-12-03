@@ -23,6 +23,9 @@
   - Con N = 4 e i = 1, los coeficientes exactos dan simetría ⇔ r(1) = r(3) y [r(2) = r(1) o p(1) = p(3)]. **Hay simetría con r no constante** desde i = 1 y desde i = 2, pero no desde i = 3 (`exp04`, exacto).
   - Conjetura [C]: la simetría para todo i ⇔ r constante. Respaldo numérico en `exp05`.
 
-## Intento 5 (2026-12-02): novedad
+## Intento 5 (2026-12-02): Lean para B
+- Agregué `v` (perder en el paso n), `escala_perder` (r^i v' = v) y `ley_perder_simetrica`. Compilan sin `sorry`; hubo que corregir el orden de un `rw`.
+
+## Intento 6 (2026-12-02): novedad
 - OpenAlex: ningún trabajo que cite el paper resuelve la conjetura.
 - No leí Beyer–Waterman (1977) ni Lengyel (2009); hay que ver si su método para p constante es el mismo conteo de trayectorias.

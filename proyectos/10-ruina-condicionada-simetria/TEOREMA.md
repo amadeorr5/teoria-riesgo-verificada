@@ -42,7 +42,7 @@ No hacen falta ni r ≠ 0 ni p + q ≤ 1: es una identidad algebraica.
 
 La ley de W_{0:i:N} es simétrica en p y q.
 
-**Lo mismo para B [D].** Las trayectorias perdedoras tienen U − D = −i, así que el factor es r^{−i} y la ley de B_{0:i:N} también es simétrica. Más en general vale para cualquier subjuego G(p, q, j, i, k) con r constante en j < x < k. La ley de T sin condicionar **no** es simétrica en general: es una mezcla de W y B con pesos ρ(i) y 1 − ρ(i), que sí cambian.
+**Lo mismo para B [D] [L].** Las trayectorias perdedoras tienen U − D = −i, así que el factor es r^{−i} y la ley de B_{0:i:N} también es simétrica. Más en general vale para cualquier subjuego G(p, q, j, i, k) con r constante en j < x < k. La ley de T sin condicionar **no** es simétrica en general: es una mezcla de W y B con pesos ρ(i) y 1 − ρ(i), que sí cambian.
 
 ## 3. Lectura por la transformada h de Doob [D] [L]
 

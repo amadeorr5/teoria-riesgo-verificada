@@ -10,7 +10,7 @@ P. Lorek, P. Markowski, *Conditional Gambler's Ruin Problem with Arbitrary Winni
 
 ## Resultados (detalle en `TEOREMA.md`)
 - **Teorema 1 [D][L].** r^i · w'(n,i) = r^N · w(n,i), donde w(n,i) = P_i(T = n, X_T = N). Al intercambiar p y q, cada trayectoria ganadora se multiplica por r^{N−i}.
-- **Corolario [D][L].** Sale la Conjetura 2.9: P(W' = n) = P(W = n) para todo n. Lo mismo vale para B (condicionada a perder) [D].
+- **Corolario [D][L].** Sale la Conjetura 2.9: P(W' = n) = P(W = n) para todo n. Lo mismo vale para B (condicionada a perder) [D][L].
 - **Transformada h [D][L].** Las dos cadenas condicionadas son idénticas (identidad de núcleos en Lean), así que coincide la ley de toda la trayectoria condicionada.
 - **Recíproca [D].** Con N ≥ 3, las cadenas condicionadas coinciden ⇔ r es constante.
   - Para la ley de W: con N = 3, la simetría desde un arranque fuerza r constante [D].
@@ -26,6 +26,7 @@ P. Lorek, P. Markowski, *Conditional Gambler's Ruin Problem with Arbitrary Winni
 - `lean/Simetria.lean`: compila sin `sorry`; `#print axioms` da sólo `propext`, `Classical.choice` y `Quot.sound`.
   - `RuinaCond.escala`: la identidad del Teorema 1, para todo n e i ≤ N.
   - `RuinaCond.ley_condicional_simetrica`: w'(n,i)/ρ'(i) = w(n,i)/ρ(i), con ρ = Σ' w.
+  - `RuinaCond.escala_perder` y `RuinaCond.ley_perder_simetrica`: la versión para B.
   - `RuinaCond.nucleo_h_transformada`: igualdad de las probabilidades de subir y de bajar de las cadenas condicionadas, con ρ(i) = (1 − r^i)/(1 − r^N).
 - Queda fuera de Lean:
   - la identificación de la recursión de primer paso con la ley de la cadena de Markov;

@@ -17,6 +17,8 @@ Se certifica:
    No hace falta r ≠ 0 ni p + q ≤ 1: es una identidad algebraica.
  * `ley_condicional_simetrica`: con r > 0, w'(n,i)/ρ'(i) = w(n,i)/ρ(i) para todo n:
    la ley de W_{0:i:N} es simétrica en p y q (Conjetura 2.9).
+ * `escala_perder`, `ley_perder_simetrica`: lo mismo para la duración condicionada a perder
+   B_{0:i:N}, con factor r^(−i): r^i · v'(n,i) = v(n,i).
  * `nucleo_h_transformada`: la identidad de núcleos de la transformada h de Doob,
    p(i) ρ(i+1)/ρ(i) = q(i) ρ'(i+1)/ρ'(i) y q(i) ρ(i−1)/ρ(i) = p(i) ρ'(i−1)/ρ'(i),
    con ρ(i) = (1 − r^i)/(1 − r^N) (r ≠ 1): las dos cadenas condicionadas son la misma.
@@ -92,8 +94,51 @@ theorem ley_condicional_simetrica (N : ℕ) (p q : ℕ → ℝ) (r : ℝ) (hr0 :
     unfold rho; simp_rw [hc]; exact tsum_mul_left
   rw [hrho, hc n, mul_div_mul_left _ _ hcne]
 
-/- Lo mismo vale para la duración condicionada a perder (B_{0:i:N}), con factor r^(−i)
-(juego reflejado); no se formaliza acá. -/
+/-- v N p q n i = P_i(T = n, X_T = 0): perder exactamente en el paso n. -/
+noncomputable def v (N : ℕ) (p q : ℕ → ℝ) : ℕ → ℕ → ℝ
+  | 0, i => if i = 0 then 1 else 0
+  | n + 1, i =>
+      if 1 ≤ i ∧ i < N then
+        p i * v N p q n (i + 1) + q i * v N p q n (i - 1) + (1 - p i - q i) * v N p q n i
+      else 0
+
+/-- Para perder, el factor es r^(−i): r^i · v'(n,i) = v(n,i). -/
+theorem escala_perder (N : ℕ) (p q : ℕ → ℝ) (r : ℝ) (hr : ∀ i, 1 ≤ i → i < N → q i = r * p i) :
+    ∀ n i, r ^ i * v N q p n i = v N p q n i := by
+  intro n
+  induction n with
+  | zero =>
+    intro i
+    by_cases h : i = 0
+    · subst h; simp [v]
+    · simp [v, h]
+  | succ n ih =>
+    intro i
+    by_cases h : 1 ≤ i ∧ i < N
+    · obtain ⟨h1, h2⟩ := h
+      simp only [v, h1, h2, and_self, ite_true]
+      have a1 := ih (i + 1)
+      have a2 := ih (i - 1)
+      have a3 := ih i
+      have hq := hr i h1 h2
+      have hi' : r ^ i = r * r ^ (i - 1) := by
+        rw [← pow_succ']; congr 1; omega
+      rw [← a1, ← a2, ← a3, hq, pow_succ, hi']
+      ring
+    · simp only [v, h, ite_false, mul_zero]
+
+/-- La ley de la duración condicionada a perder, B_{0:i:N}, también es simétrica. -/
+theorem ley_perder_simetrica (N : ℕ) (p q : ℕ → ℝ) (r : ℝ) (hr0 : 0 < r)
+    (hr : ∀ i, 1 ≤ i → i < N → q i = r * p i) (i n : ℕ) :
+    v N q p n i / (∑' m, v N q p m i) = v N p q n i / (∑' m, v N p q m i) := by
+  have hc : ∀ m, v N q p m i = (r ^ i)⁻¹ * v N p q m i := by
+    intro m
+    have := escala_perder N p q r hr m i
+    have hri : r ^ i ≠ 0 := pow_ne_zero _ hr0.ne'
+    rw [← this, ← mul_assoc, inv_mul_cancel₀ hri, one_mul]
+  have hcne : (r ^ i)⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ hr0.ne')
+  simp_rw [hc]
+  rw [tsum_mul_left, mul_div_mul_left _ _ hcne]
 
 /-! ### La transformada h de Doob: las dos cadenas condicionadas coinciden -/
 
@@ -155,3 +200,4 @@ end RuinaCond
 #print axioms RuinaCond.escala
 #print axioms RuinaCond.ley_condicional_simetrica
 #print axioms RuinaCond.nucleo_h_transformada
+#print axioms RuinaCond.ley_perder_simetrica
