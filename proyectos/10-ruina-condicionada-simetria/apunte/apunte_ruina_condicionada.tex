@@ -66,8 +66,11 @@
 material de aprendizaje. Contiene resultados del proyecto 10: la prueba de la Conjetura~2.9 de
 Lorek y Markowski~\cite{LorekMarkowski2025} y las observaciones sobre la recíproca. \emph{El método
 es de Beyer y Waterman (1977)}~\cite{BeyerWaterman1977}; lo propio es notar que cubre la conjetura,
-la formalización en Lean y las observaciones sobre la recíproca. Pasó una ronda de revisión interna,
-no externa. Los números se calcularon con fracciones exactas en Python. Uso punto decimal.
+la formalización en Lean (de la prueba por inducción sobre la recursión de primer paso; el vínculo
+entre la recursión y la ley de la cadena no está formalizado) y las observaciones sobre la recíproca.
+Pasó una ronda de revisión interna, no externa: fue un chequeo independiente asistido por IA (una
+instancia de IA separada que rehizo las pruebas y las cuentas con su propio código), no un arbitraje
+humano. Los números se calcularon con fracciones exactas en Python. Uso punto decimal.
 \end{minipage}
 \end{center}
 
@@ -100,6 +103,8 @@ en $N$ (gana). Las probabilidades dependen de cuántas fichas tiene: por eso $p(
 \caption{La cadena: $0$ y $N$ absorben; en el interior se sube, se baja o se queda.}
 \label{fig:cadena}
 \end{figure}
+
+Si $r=1$, entonces $p=q$ y no hay nada que probar: intercambiar $p$ y $q$ no cambia la cadena.
 
 \begin{proposicion}[Probabilidad de ganar]\label{prop:rho}
 Si $r(i)=q(i)/p(i)=r\ne1$ es constante, la probabilidad de llegar a $N$ antes que a $0$ desde $i$ es

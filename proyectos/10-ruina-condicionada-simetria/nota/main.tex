@@ -29,14 +29,14 @@
 \begin{document}
 
 \begin{abstract}
-Lorek and Markowski conjectured that, for a gambler's ruin chain on $\{0,\dots,N\}$ with position-dependent winning and losing probabilities $p(i),q(i)$ whose ratio $q(i)/p(i)=r$ is constant, the law of the duration conditioned on winning is unchanged when $p$ and $q$ are exchanged. We observe that this follows from the argument of Beyer and Waterman (1977), which applies without change to position-dependent probabilities with ties: the two conditioned chains are the same chain. We record a path-reweighting proof, formalised in Lean~4, and two remarks on the converse: for $N\ge3$ the conditioned chains coincide only if $r$ is constant, but symmetry of the law of the conditioned duration from a single starting point does not force $r$ to be constant when $N=4$.
+Lorek and Markowski conjectured that, for a gambler's ruin chain on $\{0,\dots,N\}$ with position-dependent winning and losing probabilities $p(i),q(i)$ whose ratio $q(i)/p(i)=r$ is constant, the law of the duration conditioned on winning is unchanged when $p$ and $q$ are exchanged. We observe that this follows from the argument of Beyer and Waterman (1977), which applies without change to position-dependent probabilities with ties: the two conditioned chains are the same chain. We record a path-reweighting proof; its inductive form, via the first-step recursion, is formalised in Lean~4 (the link between the recursion and the law of the chain, summability and $\rho>0$ are not formalised); and two remarks on the converse: for $N\ge3$ the conditioned chains coincide only if $r$ is constant, but symmetry of the law of the conditioned duration from a single starting point does not force $r$ to be constant when $N=4$.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Short note. The results passed one internal review round (exact symbolic and rational checks were redone with independent code, and the Lean file was rebuilt). The method is due to Beyer and Waterman \cite{BeyerWaterman1977}; see Section~\ref{sec:lit}. Statement numbers of \cite{LorekMarkowski2025} refer to the published version. Bibliographic data were exported from DOI metadata and from arXiv on 3 December 2026.}}
+\textbf{DRAFT pending the author's reading.} Short note. The results passed one internal review round, an independent AI-assisted check in which a separate AI instance redid the exact symbolic and rational checks with its own code and rebuilt the Lean file. The method is due to Beyer and Waterman \cite{BeyerWaterman1977}; see Section~\ref{sec:lit}. Statement numbers of \cite{LorekMarkowski2025} refer to the published version. Bibliographic data were exported from DOI metadata and from arXiv on 3 December 2026.}}
 \end{center}
 
 \section{Setting and statement}
@@ -71,7 +71,7 @@ The unconditioned duration $T$ is a mixture of $W$ and $B$ with weights $\rho(i)
 
 \section{The conditioned chains coincide, and the method}\label{sec:lit}
 
-For $r\ne1$ the winning probability is $\rho(i)=(1-r^i)/(1-r^N)$, which depends only on $r$. The chain conditioned on winning is Doob's $h$-transform with $h=\rho$: from $i$ it moves up with probability $p(i)\rho(i+1)/\rho(i)$, down with probability $q(i)\rho(i-1)/\rho(i)$ and stays with probability $1-p(i)-q(i)$. Since $\rho'(i)=r^{N-i}\rho(i)$, the up-probability of the exchanged chain is $q(i)\rho'(i+1)/\rho'(i)=r\,p(i)\cdot r^{-1}\rho(i+1)/\rho(i)$, the same as before, and similarly for the down-probability. \emph{The two conditioned chains are identical}, so the law of the whole conditioned path, not only of its duration, is symmetric.
+For $r=1$ we have $p=q$ and there is nothing to prove. For $r\ne1$ the winning probability is $\rho(i)=(1-r^i)/(1-r^N)$, which depends only on $r$. The chain conditioned on winning is Doob's $h$-transform with $h=\rho$: from $i$ it moves up with probability $p(i)\rho(i+1)/\rho(i)$, down with probability $q(i)\rho(i-1)/\rho(i)$ and stays with probability $1-p(i)-q(i)$. Since $\rho'(i)=r^{N-i}\rho(i)$, the up-probability of the exchanged chain is $q(i)\rho'(i+1)/\rho'(i)=r\,p(i)\cdot r^{-1}\rho(i+1)/\rho(i)$, the same as before, and similarly for the down-probability. \emph{The two conditioned chains are identical}, so the law of the whole conditioned path, not only of its duration, is symmetric.
 
 This is the argument of Beyer and Waterman \cite{BeyerWaterman1977}. They work with position-dependent rates $\lambda_z$, $\mu_z=1-\lambda_z$ and no loops, compute the conditioned chain, and observe that the two conditioned chains coincide when $\mu_j/\lambda_j$ does not depend on $j$. In their model this forces constant rates; the computation carries over verbatim to loops and to position-dependent $p(i)$, $q(i)$ with constant ratio. Lengyel \cite[Theorem~6]{Lengyel2009} gives the identity of Theorem~\ref{thm:scale} in generating-function form for constant $p$ and $q$ with ties. Lorek and Markowski cite both works for the constant case. What this note adds is the observation that the argument settles Conjecture~\ref{conj}, a formal proof, and the remarks on the converse below. Citing works listed by OpenAlex on 2 December 2026 do not address the conjecture; this search is not exhaustive.
 
@@ -87,7 +87,7 @@ Let $g=\rho'/\rho$. Equal up-probabilities at $i$ give $g(i+1)/g(i)=1/r(i)$, and
 
 Beyer and Waterman state the ``only if'' direction for their model without proof.
 
-For the law of $W$ alone, the situation depends on $N$. Write $a_i=p(i)$.
+For the law of $W$ alone, the situation depends on $N$. Write $p_i=p(i)$ and $q_i=q(i)$.
 \begin{itemize}[leftmargin=*]
 \item $N=3$: from either starting point, the law of $W_{0:i:3}$ is symmetric if and only if $p(1)q(2)=p(2)q(1)$, i.e.\ $r(1)=r(2)$. Indeed, the numerator of the difference of the conditioned generating functions is $x^2(x-1)(p_1q_2-p_2q_1)\big(1-x(1-p_1-q_1-p_2-q_2)\big)$ from $i=1$ and $x(p_1+q_1)(x-1)(p_1q_2-p_2q_1)\big(1-x(1-p_1-q_1)\big)\big(1-x(1-\Sigma)\big)$ from $i=2$, with $\Sigma=p_1+q_1+p_2+q_2$, and the other factors do not vanish for $x\in(0,1)$.
 \item $N=4$, start $i=1$: the law is symmetric if and only if $r(1)=r(3)$ and [$r(2)=r(1)$ or $p(1)=p(3)$] (exact symbolic computation of all coefficients).
@@ -110,8 +110,10 @@ Theorem~\ref{thm:scale}, Corollary~\ref{cor:conj}, Proposition~\ref{prop:chains}
 \subsection*{Lean}
 In Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revision \texttt{fc4f59e}), file \texttt{Simetria.lean}, without \texttt{sorry} and with the standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}): \texttt{RuinaCond.escala} is Theorem~\ref{thm:scale} for $w$ defined by the first-step recursion, for all $n$ and $i\le N$; \texttt{ley\_condicional\_simetrica} and \texttt{ley\_perder\_simetrica} give Corollary~\ref{cor:conj} with $\rho=\sum_nw(n,\cdot)$; \texttt{nucleo\_h\_transformada} is the identity of the conditioned transition probabilities, with the closed form of $\rho$. Outside Lean are: the identification of the recursion with the law of the chain; summability of $w(\cdot,i)$ and $\rho(i)>0$ (in Lean $\rho$ is a \texttt{tsum}, which would be $0$ for a non-summable sequence; for a genuine chain $w\ge0$ is summable with sum in $(0,1]$); and the link between the closed form of $\rho$ and the \texttt{tsum}. The file and scripts are in the project repository at commit \texttt{df8675c}, not yet public. [TO DECIDE: public repository and archive DOI.]
 
+\paragraph{Internal review.} The internal review round mentioned in this note was an independent check carried out by an AI agent: a separate AI instance that re-derived the arguments and re-computed the results with its own code, at the author's request. It was not a human referee and is no substitute for external refereeing.
+
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the symbolic and numerical computations described in Section~\ref{sec:methods}, and to write the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the symbolic and numerical computations described in Section~\ref{sec:methods}, and to write the Lean formalisation. Separate AI instances were also used for the internal review round, as an independent AI-assisted check (Section~\ref{sec:methods}); it is not peer review. The author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
