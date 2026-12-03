@@ -18,6 +18,7 @@ Una carpeta por proyecto, numerada en orden de inicio. Para arrancar uno nuevo, 
 | 12 | `12-supermodular-comonotono-d2` | Cota comonótona en orden supermodular en d = 2 sin media finita (radar R22; Côté–Wang, IME 128, 2026) | Pregunta abierta respondida: sí, vale (02/12); núcleo en Lean sin `sorry`; falta revisión |
 | 13 | `13-dados-cargados-l1` | Distancia L¹ mínima de p∗q a la uniforme (radar R23; Metya–Mukherjee, Conj. 4.7) | Abierta; cota inferior 0,928/(2n−1) demostrada (02/12), en Lean sin `sorry`; sin contraejemplos para n ≤ 10 |
 | 14 | `14-bonus-malus-mlr` | MLR de las estacionarias en bonus-malus con reglas no uniformes y varios siniestros (radar R26; Ágoston–Papp, ASTIN 2025) | Respondida en parte (02/12): vale con un siniestro efectivo; falsa con varios (K = 4); Lean sin `sorry`; uniforme +h es conjetura |
+| 16 | `16-suma-uniformes-d2` | Suma de dos uniformes dependientes: ¿densidad ≤ 2 y orden convexo alcanzan? (radar R5; Chaudhary–Khandelwal, Problem 5.1) | En curso (03/12), reclamado por un prover |
 | 02 | `02-recursion-panjer` (a crear) | Recursión de Panjer para la distribución del agregado | Planeado |
 | 03 | `03-stop-loss-ruina` (a crear) | Prima stop-loss y probabilidad de ruina a partir de Panjer | Planeado |
 
