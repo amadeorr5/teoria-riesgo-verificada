@@ -140,7 +140,7 @@ Por qué es [D, N]: la parte lógica es una demostración, pero los signos en do
 - *El punto $(1,1,1)$, sin cuentas.* Sobre la diagonal, $\tfrac{d}{dt}g(t,t,t)=3(\varphi'(t)-t^2)=3(a(t)^2-t^2)$ para $t\in[\beta,1]$. Como $a<0$, el signo es el de $-(a(t)+t)$. Además $a(t)+t<0\iff F(-t)>2-2F(t)\iff 3\theta t^2+2t-(2+3\theta)>0$, que vale estrictamente entre las raíces $\beta$ y $1$ porque $\theta<0$. Entonces $g(1,1,1)>g(\beta,\beta,\beta)=0$.
 - **Por lo tanto, (B) no usa nada numérico: es [D].** Las comparaciones con el LP de abajo son sólo un control.
 
-**(A) Si $-1\le\theta\le\theta_1$, vale la forma del Teorema 2 [D, N].** Son las patas hasta $s^*(\theta)$, más el bloque negativo log-mezclable con producto $-\kappa$, donde $E_\theta(s^*)=0$.
+**(A) Si $-1\le\theta\le\theta_c=-0{,}66686$, vale la forma del Teorema 2 [D, N].** Son las patas hasta $s^*(\theta)$, más el bloque negativo log-mezclable con producto $-\kappa$, donde $E_\theta(s^*)=0$.
 - *Uniformidad en θ.* `exp07_uniforme_theta.py` certifica por intervalos, en cajas de θ:
   - el corchete de $s^*$ con $\beta<0$;
   - los signos de $\varphi''$ y $\psi_L'$ en $[x_0,\alpha]$ y de $\psi_R'$ en $[\beta,0]$.
@@ -155,7 +155,7 @@ Por qué es [D, N]: la parte lógica es una demostración, pero los signos en do
     - en $(0,1)$, $a(t)+t<0$ por la misma cuadrática.
 
     Este argumento también reemplaza la suma inferior (c) de `exp05` en el Teorema 2.
-- *Hasta dónde llega.* El bloque negativo existe sólo si $1+\theta/2<s<\tfrac23$, es decir, si $\theta<\theta_0=-\tfrac23$. Cerca de $\theta_0$ el bloque se achica a $\{0\}$ y los corchetes por intervalos se vuelven finos: ver $\theta_1$ en `exp07_salida.txt`.
+- *Hasta dónde llega.* El bloque negativo existe sólo si $1+\theta/2<s<\tfrac23$, es decir, si $\theta<\theta_0=-\tfrac23$. Cerca de $\theta_0$ el bloque se achica a $\{0\}$ y los corchetes por intervalos se vuelven finos. `exp07` certifica hasta $\theta_c=-0{,}66686$ (222 cajas, salida en `exp07_salida.txt`). En $(\theta_c,-\tfrac23)$, un intervalo de ancho $2\cdot10^{-4}$, la forma (A) queda [N]: el chequeo de $\psi_R'$ cerca de $x=0$ deja de cerrar cuando $\beta\to0$.
 
 **Continuidad entre regímenes.**
 - En $\theta=-\tfrac23$, (A) y (B) dan el mismo plan: las tres patas puras, con unión en $c=0$.
