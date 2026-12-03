@@ -16,7 +16,7 @@
   - La API de arXiv tiene un solo preprint de Levin–Leu sobre esto, 2009.02578. Los demás de B. Levin (2311.17884, 2311.02763, 2407.08062, 2409.13087, 2512.06587, 2607.07837) son de otros temas.
   - Resumen del paper "equal odds" (Seq. Anal. 2022, OpenAlex): "rigorous proof of the key inequality for each adaptive procedure in the special case of equal odds parameters… complete proof [for arbitrary odds] for a simple yet non-trivial prototype example. Two errata in the abovementioned publication are also corrected."
   - Ojo: con todas las odds iguales nuestra F es ≡ 0. Entonces su "key inequality" de 2021 (para eventos de red, *lattice events*) es más general que la F de (2.1), o "equal odds" significa otra cosa. No se puede saber qué casos (b, k) quedan abiertos sin el texto.
-  - Las "two errata" podrían tocar la convención. **Convención sin confirmar**; hace falta el texto de 2021/2022 (Taylor & Francis cerrado; quizá Amadeo tenga acceso).
+  - Las "two errata" podrían tocar la convención. **Convención: confirmada después** por la revisión (ver README): el hecho (i) de §4 (p. 11) y (4.1) del propio paper usan nuestra lectura, y sus Lemas 2.1 y 4.2 sólo valen con ella; el desliz es el orden de composición. Menor falla literal: c = 3, b = k = 1, a = (2,1,0), w = (3,3,2), F = −2/11.
 - **b = 2, rutas que fallan** (PRUEBA §6):
   - Teorema B y después un paso: falla I ≤ L (`exp09`).
   - Cadena con E_1(T) = u_1(U − u_1) + e_2(T∖1): falla en escalas extremas (`exp08`). En escalas moderadas no fallaba; el caso extremo lo desmintió.
@@ -43,3 +43,10 @@
 - **Hallazgo:** para b = 2, p = 2, si los nodos con |V∩B| = 1 tienen todos el mismo signo, los conjuntos superiores relevantes del orden cruzado son {V ⊂ B∪K}. Eso llevó a la Proposición E, probada para todo b y p por asociación negativa más Vandermonde (`exp12`).
 - **No cierra:** los nodos mixtos y la parte en B necesitan una versión para conjuntos del Lema 16. La reducción por V_N fijo falla porque la masa tiene que moverse entre distintos V_N. La parte β no se atacó.
 - **Decisión** (según la instrucción del coordinador): se deja escrito el estado exacto (PRUEBA §9) y se pasa al siguiente ítem sin atacar del PLAN.
+
+## Correcciones de la revisión (2026-12-03, `revision.md`, commit 11668ee)
+- Convención: confirmada por §4 del propio paper (hecho (i), p. 11; multiplicidades de (4.1)). README e intento 2 actualizados, con la menor falla literal (c = 3, b = k = 1, a = (2,1,0), w = (3,3,2), F = −2/11).
+- arXiv:2009.02578 se publicó en Seq. Anal. en 2020 (no 2021).
+- Teorema B: Leu–Levin 1999 (leído por la revisión) prueba la cota probabilística para b = 1 con Wald e inducción, sin enunciar F. Queda la cautela por Levin–Leu 2013 y 2022, no leídos.
+- Citas a BBL precisadas: Teorema 4.9 (fuertemente Rayleigh ⇒ CNA+) y Def. 2.7 (NA).
+- Estrictez del Teorema C con u_b = u_{b+1}: marcada [N] (16 de 16 casos), no demostrada.

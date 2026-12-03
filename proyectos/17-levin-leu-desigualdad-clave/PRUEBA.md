@@ -72,7 +72,7 @@ Las dos medidas tienen la misma masa total, C(c−b, m−b). A′Π es no negati
 donde P_T es CB_b(u) restringido a T. La Conjetura D en el modelo V dice: para todo conjunto superior 𝒰 del orden de Gale de los (m−b)-subconjuntos, Σ_{V∈𝒰} ν_L(V) ≥ Σ_{V∈𝒰} ν_R(V).
 
 **Caso |V| = 1 (m = b + 1) [D salvo un lema N].** Con V = {v}, el orden es la recta y basta comparar sumas parciales.
-- **(a) v ∉ B [D].** ν_L(v) = P_{B∪v}(v ∉ S) ≤ P_C(v ∉ S) = ν_R(v). CB_b(u) en B∪v es CB_b(u) en C condicionado a S ⊂ B∪v, y condicionar a que se excluyan elementos sólo aumenta las probabilidades de inclusión de los demás (dependencia negativa de las medidas fuertemente Rayleigh; Borcea–Brändén–Liggett 2009).
+- **(a) v ∉ B [D].** ν_L(v) = P_{B∪v}(v ∉ S) ≤ P_C(v ∉ S) = ν_R(v). CB_b(u) en B∪v es CB_b(u) en C condicionado a S ⊂ B∪v, y condicionar a que se excluyan elementos sólo aumenta las probabilidades de inclusión de los demás (dependencia negativa de las medidas fuertemente Rayleigh; Borcea–Brändén–Liggett 2009, Teorema 4.9: fuertemente Rayleigh ⇒ CNA+, en particular NA en el sentido de la Def. 2.7; CB_b(u) es fuertemente Rayleigh porque su polinomio generador e_b(u_1z_1,…,u_cz_c) es homogéneo y real estable).
 - **(b) v ∈ B [N, `exp10`].** P_C(v ∉ S) ≤ Σ_{j∉B} P_{B∪j}(v ∉ S) = y_v·Σ_{j∉B} 1/(y(B) + y_j), con y = 1/u.
   - Vale en 8225 de 8225 casos cuando B son los b mayores u.
   - **Falla** (633 de 8207) si B es arbitrario: hace falta usar el orden.
@@ -114,12 +114,12 @@ Notación: y = 1/u, y_x ≤ y_j para x ∈ B y j ∈ N := C∖B, n = |N| = c −
 - **Estricta:** si u_b > u_{b+1}.
   - En t = b, la suma parcial es Σ_{v∈B}(ν_L − ν_R) = Σ_{j∈N}[P_C(j ∈ W) − P_{B∪j}(j ∈ W)].
   - Es > 0 porque n ≥ 2: al agregar un z la caída es estricta, ya que e_{b−1}(D′)² > e_{b−2}(D′)e_b(D′) para reales positivos con |D′| ≥ b. Para b = 1 es directo.
-  - Con u_b = u_{b+1} y w no constante no lo cerré.
+  - Con u_b = u_{b+1} y w no constante: **[N] sólo numérico** (F > 0 en 16 de 16 casos de la revisión); no está demostrado.
 - `exp11` (2): F > 0 en 1500 casos al azar.
 - **Novedad:** k = c − b − 1 con a_1 = … = a_b = r es, según lo que sabemos, un caso nuevo para odds arbitrarias. No puedo descartar que el paper "equal odds" de 2022 lo cubra; no se pudo leer.
 
 ## 8. Hacia |V| ≥ 2 (modelo V)
-- **V ⊂ N [D, por dependencia negativa].** CB_p(y) en B∪V es CB_n(y) en C condicionado a W ⊇ N∖V. Entonces ν_L(V) = P_C(V ⊂ W | N∖V ⊂ W) ≤ P_C(V ⊂ W) = ν_R(V), por asociación negativa de las medidas fuertemente Rayleigh (Borcea–Brändén–Liggett, J. Amer. Math. Soc. 22 (2009) 521–567).
+- **V ⊂ N [D, por dependencia negativa].** CB_p(y) en B∪V es CB_n(y) en C condicionado a W ⊇ N∖V. Entonces ν_L(V) = P_C(V ⊂ W | N∖V ⊂ W) ≤ P_C(V ⊂ W) = ν_R(V), por asociación negativa de las medidas fuertemente Rayleigh (Borcea–Brändén–Liggett, J. Amer. Math. Soc. 22 (2009) 521–567, Teorema 4.9 y Def. 2.7).
 - **Patrón de signos [N]** (p = 2, 300 casos): ν_L ≥ ν_R siempre que V ⊂ B; ν_L ≤ ν_R siempre que V ⊂ N; con |V∩B| = 1 los signos se mezclan.
 - **Conjetura D′ [C; N].** La dominancia del modelo V ya vale usando sólo los movimientos cruzados V → V − x + y, con x ∈ V∩N e y ∈ B∖V. El PL dual da violación ≤ 3·10⁻¹⁶ en 120 casos con c ≤ 7 y p ≥ 2.
   - Es más fuerte que D en el modelo V, pero el orden es más simple: un producto de retículos booleanos (la parte en B sube y la parte en N baja, con |V| fijo).
@@ -134,7 +134,7 @@ Notación de §7–§8: S ~ CB_b(u) en C (fuertemente Rayleigh), W = C∖S, N = 
 - **Lado derecho.** |W ∩ (B∪K)| = |K| + |S∩Z|, porque |W∩B| = |S∩N|. Entonces R_K := Σ_{V⊂B∪K} P(V ⊂ W) = E[C(|K| + |S∩Z|, p)].
 - **Lado izquierdo.** W_T ⊂ B∪K ⟺ S_T ⊇ Y∩Z. Además CB_b en T es S condicionado a S ⊂ T. Entonces
  L_K = Σ_{Y} P(Y∩Z ⊂ S | S ⊂ B∪Y) = Σ_q Σ_{Q⊂Z, |Q|=q} Σ_{R⊂K, |R|=p−q} P(Q ⊂ S | S ∩ E_{Q,R} = ∅),  con E_{Q,R} = C∖(B∪Q∪R).
-- **Asociación negativa.** {Q ⊂ S} es creciente, {S ∩ E = ∅} es decreciente y E es disjunto de Q. Por asociación negativa de las medidas fuertemente Rayleigh (Borcea–Brändén–Liggett 2009), P(Q ⊂ S | S∩E = ∅) ≥ P(Q ⊂ S).
+- **Asociación negativa.** {Q ⊂ S} es creciente, {S ∩ E = ∅} es decreciente y E es disjunto de Q. Por asociación negativa de las medidas fuertemente Rayleigh (Borcea–Brändén–Liggett 2009, Teorema 4.9: fuertemente Rayleigh ⇒ CNA+, en particular NA en el sentido de la Def. 2.7), P(Q ⊂ S | S∩E = ∅) ≥ P(Q ⊂ S).
 - **Conclusión.** L_K ≥ Σ_q C(|K|, p−q)·E[C(|S∩Z|, q)] = E[C(|K| + |S∩Z|, p)] = R_K, por Vandermonde. □
 *Chequeo:* `exp12`, 2164 pares (u, K) sin fallas; la identidad de Vandermonde con error 5·10⁻¹⁵.
 - Para p = 1, E es exactamente el Lema 17 sumado.

@@ -29,7 +29,9 @@ con w_π^a "= w_{π(1)}^{a_1} ⋯ w_{π(c)}^{a_c}" (texto literal).
 **Convención (verificada numéricamente, `exp01`):**
 - Con la lectura literal, la coclase a la izquierda manda a_K a w_Z, y F(a) < 0 en 122 de 300 casos al azar (c ≤ 5).
 - Con la lectura w_π^a = Π_j w_j^{a_{π(j)}} (equivalente a usar la coclase a derecha), las poblaciones de K, que nunca son de B, reciben los k exponentes nulos. Así F(a) > 0 en todos los casos con a ≠ a*.
-- Es la lectura con sentido en la aplicación: K son las poblaciones eliminadas. **Usamos esa lectura.** Habría que confirmarla con Levin–Leu (2013).
+- Es la lectura con sentido en la aplicación: K son las poblaciones eliminadas. **Usamos esa lectura.**
+- **La confirma el propio paper** (revisión, `revision.md`): el hecho (i) de §4 (p. 11) y las multiplicidades de (4.1) (M_left,den = b!(c−b−k)!, con los b exponentes r repartidos en C∖K) son exactamente los del Lema 1. Además, los Lemas 2.1 y 4.2 del paper sólo valen con esta lectura. No es una interpretación abierta: es un desliz de notación en el orden de composición de (2.1).
+- Menor falla de la lectura literal (grilla exhaustiva c ≤ 5, F < 0 en 93 de 170 casos): c = 3, b = k = 1, a = (2,1,0), w = (3,3,2), con F = −2/11.
 
 ## Novedad / estado del arte
 - Radar: `proyectos/relevamientos/radar/r28.md`.
@@ -37,8 +39,9 @@ con w_π^a "= w_{π(1)}^{a_1} ⋯ w_{π(c)}^{a_c}" (texto literal).
 - La prueba de 2022 ("…with equal odds", Seq. Anal.) cubre sólo odds iguales, según su resumen; no se pudo leer.
 - **Riesgo para el Teorema B (b = 1):**
   - Leu y Levin (1999, Statistica Sinica 9, 879–891) probaron la fórmula de cota inferior de Levin–Robbins (1981) para el mejor de c binomiales, que es el caso b = 1 de la aplicación.
-  - Es probable que el caso b = 1 de la desigualdad clave esté implícito ahí. No se pudo leer el texto completo.
-  - Lo nuestro es una prueba corta y directa de F > 0 para b = 1. No hay que presentarlo como resultado nuevo sin cotejar ese paper.
+  - El texto completo (acceso libre) lo leyó la revisión: prueban la cota por inducción en c con un cambio de medida de Wald y una desigualdad final elemental. No enuncian F, ni razones de Muirhead, ni coclases.
+  - Entonces: **la consecuencia probabilística del caso b = 1 se conoce desde 1999; la desigualdad algebraica F > 0 para b = 1 no está enunciada ahí.** Lo nuestro es una prueba directa y corta de la desigualdad clave para b = 1.
+  - Sigue la cautela: no se leyeron Levin–Leu 2013 (Seq. Anal. 32(4); el resumen promete "a mostly-complete general proof" y prueba completa hasta c = 7) ni el de 2022 ("equal odds"). Si 2013 cubre b = 1 o k = c − b (casos "matched" del Lema 4.2), los Teoremas A y B no serían nuevos como desigualdad. No presentarlos como nuevos sin leerlos.
 - No se encontró ninguna prueba del caso general.
 
 ## Plan de la demostración
@@ -55,6 +58,6 @@ con w_π^a "= w_{π(1)}^{a_1} ⋯ w_{π(c)}^{a_c}" (texto literal).
 - 2026-12-03: se adopta la convención "K recibe exponente 0" (ver Enunciado).
 
 ## Fuentes
-- B. Levin, C.-S. Leu, *Positivity of cumulative sums for multi-index function components explains the lower bound formula in the Levin–Robbins–Leu family…*, Sequential Analysis (2021), arXiv:2009.02578 (PDF descargado el 03/12/2026).
+- B. Levin, C.-S. Leu, *Positivity of cumulative sums for multi-index function components explains the lower bound formula in the Levin–Robbins–Leu family…*, Sequential Analysis (2020), doi:10.1080/07474946.2020.1826792, arXiv:2009.02578 (PDF descargado el 03/12/2026).
 - B. Levin, C.-S. Leu, *A key inequality for lower bound formulas for lattice event probabilities*, Seq. Anal. 40(4) (2021) 554–574. No se pudo leer.
-- C.-S. Leu, B. Levin, *On the probability of correct selection in the Levin–Robbins sequential elimination procedure*, Statistica Sinica 9 (1999) 879–891 (sólo el resumen).
+- C.-S. Leu, B. Levin, *On the probability of correct selection in the Levin–Robbins sequential elimination procedure*, Statistica Sinica 9 (1999) 879–891 (acceso libre; leído completo en la revisión).
