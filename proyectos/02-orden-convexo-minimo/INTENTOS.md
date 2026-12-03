@@ -163,3 +163,14 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
       - MILP con n = 4: se cortó en el límite de 900 s sin encontrar solución, así que no concluye.
     - **c = 4, (G): 30/32 clases cierran** a profundidad 10; las dos abiertas también tienen x con una coordenada igual a 3. La parte (B) con c = 4 no terminó dentro de esta sesión.
     - **Conclusión para μ ≥ 3:** el esquema es correcto y cierra la mayoría de las clases, pero las clases donde x tiene una coordenada igual a 3 piden otra herramienta. Además falta uniformidad en c. **Queda abierto.**
+49. **(02/12) Correcciones de la revisión de K3** (`revision_K3.md`, commit 4186ef4).
+    - Laguna real en R3: las exclusiones de rama se aplicaban a otro óptimo π′. Reparación: fijar π̄ en el interior relativo de la cara lexicográficamente óptima (su soporte contiene al de todo óptimo) y trasladar el resultado a todo π* por inclusión de soportes. Escrito en el Lema 8 y en la prueba de K3.
+    - ε < min(π(a), π(b)) en los intercambios neutros; caso s = 0 en el Lema 6 (no usa T > 1); desigualdad 2(S(z) − 3) ≤ 0; fuera "por simetría".
+    - `exp65_registro.txt` regenerado con el motor actual: mismos 50 nodos y 29 hojas, λ con 3K+4 entradas.
+    - La misma semántica (π̄) quedó anotada en exp67.
+50. **(02/12–03/12) μ ∈ [3,4): Teorema C3 para c = 3, DEMOSTRADO (asistido por computadora)** (`teorema_c3.md`).
+    - **Diagnóstico (exp69, exp70).** MILP con n = 4 y 5: las tres clases duras (x = 3e_m) no tienen ningún lexicográfico real. La solución primal del motor, realizada como acoplamiento verdadero (exp70), no es óptima: le falta un ciclo de mejora entre dos o tres tipos **no presentes** (por ejemplo 3e_j, 2e_m+e_j+e_k y 3e_m+2e_i), que R1–R3 no ven porque miran un solo tipo por vez.
+    - **R5 (exp71).** Conjuntos de 2 o 3 tipos incompatibles: para toda ubicación relativa de sus valores genéricos, junto con a lo sumo 5 − |I| presentes, hay un reordenamiento que mejora. Ramificación "excluir algún tipo de I" con hojas de Farkas exactas y memo por conjunto de excluidos.
+    - **Resultados.** y = 3e_m+3e_i: cierra en la raíz. y = 2e_m+3e_i: 9 hojas (incompatibles de ≤ 4 puntos). y = 3e_m+2e_i: hace falta ≤ 5 puntos (con ≤ 4 queda una hoja cuya realización tiene un ciclo de mejora de 5 puntos); cierra con 2636 hojas, todas Farkas exacto.
+    - Con las 16 clases restantes de (G) (exp67, extremos, sin μ) y las 7 de (B): **para pmf no crecientes en {0..3} con μ ∈ [3,4), el soporte de π̄ está en {3,4} y existe el mínimo convexo.** Pendiente: revisión independiente de R5.
+    - Detalle: con extremos + μ, la clase x = 3e_m, y = 3e_i+2e_k quedó abierta a profundidad 10 en el motor de exp65 (heurística de ramificación), pero cierra sin μ (31 nodos); se usa esa variante.

@@ -66,6 +66,7 @@
 \newcommand{\enlean}{\etiq{blue}{VERIFICADO EN LEAN}}
 \newcommand{\enpapel}{\etiq{teal}{DEMOSTRADO EN PAPEL}}
 \newcommand{\conj}{\etiq{red}{CONJETURA}}
+\newcommand{\asistido}{\etiq{violet}{DEMOSTRADO CON COMPUTADORA}}
 
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Var}{\operatorname{Var}}
@@ -82,7 +83,7 @@
 \author{Amadeo Rodr\'iguez Ribas\\[2pt]
   {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
   {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
-\date{2 de diciembre de 2026}
+\date{2 de diciembre de 2026 (actualizado el 3 de diciembre: Teorema A, K3 y nivel $c=3$)}
 
 \begin{document}
 \maketitle
@@ -92,7 +93,7 @@
 \small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
 material de aprendizaje. Expone resultados clásicos sobre orden convexo y dependencia extrema y,
 además, los resultados y conjeturas propios del Proyecto~02 (orden convexo mínimo), siempre
-marcados con una etiqueta: \clasico, \nuevo, \enpapel, \enlean\ o \conj. Lo que lleva la etiqueta
+marcados con una etiqueta: \clasico, \nuevo, \enpapel, \asistido, \enlean\ o \conj. Lo que lleva la etiqueta
 de conjetura no está demostrado. Todos los números salen de los scripts de
 \texttt{proyectos/02-orden-convexo-minimo/experimentos/} (corridos para este apunte, en aritmética
 racional cuando se indica) o de la bitácora del proyecto. Uso punto decimal, igual que en el código.
@@ -1032,7 +1033,7 @@ general; la Sección~\ref{sec:012} prueba el primer caso no trivial.
 % decrecientes
 \node[caja,draw=teal!70!black,fill=teal!6,minimum width=4.6cm,minimum height=3.0cm,anchor=north west] (dec) at (6.0,-2.65) {};
 \node[anchor=north west,align=left] at (6.1,-2.75) {\textbf{Decrecientes}\\ \textcolor{red!70!black}{C3, conjetura}\\
-  {\footnotesize 550/550 certificados}\\{\footnotesize $\{0,1,2\}$, $\mu\le2$: \textcolor{teal!50!black}{teorema}}\\{\footnotesize BN ($r<1$)}};
+  {\footnotesize 550/550 certificados}\\{\footnotesize $\{0,1,2\}$: \textcolor{teal!50!black}{Teorema A}}\\{\footnotesize $\{0,..,3\}$, $\mu<4$: \textcolor{violet!60!black}{K3, $c=3$}}\\{\footnotesize BN ($r<1$)}};
 % homogeneas
 \node[caja,draw=brown!70!black,fill=brown!6,minimum width=10.0cm,minimum height=1.7cm,anchor=north west] (hom) at (0.6,-6.95) {};
 \node[anchor=north west,align=left] at (0.7,-7.05) {\textbf{Unimodales iguales} ($f_1=\dots=f_n$): \textcolor{red!70!black}{C2, conjetura}
@@ -1045,7 +1046,8 @@ general; la Sección~\ref{sec:012} prueba el primer caso no trivial.
   $\bullet$ Bernoulli (Cossette et al.)\\
   $\bullet$ $\sum_iP(X_i\ge1)\le1$ (excluyente)\\
   $\bullet$ continuas decrecientes (BJW homog., JHW heterog.)\\
-  $\bullet$ \textcolor{teal!50!black}{$\{0,1,2\}$ decrecientes con $\mu\le2$ (nuevo, en papel)}}};
+  $\bullet$ \textcolor{teal!50!black}{$\{0,1,2\}$ decrecientes (Teorema A, nuevo)}\\
+  $\bullet$ \textcolor{violet!60!black}{$\{0,..,3\}$ decrecientes, $\mu<4$ (K3 y $c=3$, con computadora)}}};
 \end{tikzpicture}
 \caption{Paisaje del problema. En rojo, clases donde hay contraejemplos; en las cajas internas, las
 tres conjeturas; a la derecha, lo que está probado. Las cajas no son disjuntas: la geométrica es
@@ -1239,25 +1241,54 @@ afirmación ``decrecientes y $T>1$ implica un acoplamiento con $S\in\{\lfloor\mu
 valió en $1\,200$ de $1\,200$ casos ($n=2,\dots,5$); con solo $p\ge q$ falla ($74$ de $300$ con $n=2$),
 así que la hipótesis $r\ge p$ también hace falta.
 
-\subsection{El caso \texorpdfstring{$\mu>2$}{mu>2}: abierto, en curso}
+\subsection{El caso \texorpdfstring{$\mu>2$}{mu>2}: el Teorema A}\label{sec:teoA}
 
-Para $\mu>2$ el cuerpo tiene que estar en $\{c,c+1\}$ con $c\ge2$ y la construcción plegada ya no
-alcanza. Lo que se sabe hasta ahora (bitácora, Fase~5):
-\begin{itemize}
-  \item \textbf{Estructura B en dos valores} (\texttt{exp16}): si además se exige que la cantidad de
-  riesgos no nulos $B=\#\{i:X_i\ge1\}$ tome solo los valores $\lfloor T\rfloor$ y $\lceil T\rceil$,
-  no se pierde factibilidad: $0$ fallas en $1\,800$ casos con $n=2,\dots,7$. Es la estructura que
-  habría que demostrar.
-  \item \textbf{Descripción poliedral} (\texttt{exp14}): para $n=3$ y $n=4$, las desigualdades que
-  describen los vectores $(P(X_i\ge1),P(X_i=2))_i$ factibles son ``desigualdades de conteo'' sobre
-  pares de conjuntos disjuntos $I,J$. Que eso valga para todo $n$ es la \emph{Conjetura~H} del
-  proyecto. \conj
-  \item \textbf{Lo que no funcionó}: apilar los $2n$ arcos en cualquier orden (falla en $191$ de
-  $200$ casos con $n=2$), poner los arcos consecutivos y repartir los $G_i$ por flujo (falla en $82$
-  de $150$ con $n=3$), la inducción por fusiones dentro de la clase decreciente, y la inducción en
-  $c$ por fusiones complementarias ($44$ de $150$ casos sin cadena con $n=3$). Hace falta una
-  construcción ``por capas''.
-\end{itemize}
+El caso $\mu>2$ quedó resuelto, para pmf \emph{decrecientes}, con una construcción en dos capas
+(\texttt{teorema\_L2.md}, con revisión independiente en \texttt{revision\_teorema\_A.md}).
+
+\begin{teorema}[Teorema A]\nuevo\ \enpapel\label{thm:A}
+Sean $X_1,\dots,X_n$ con leyes no crecientes en $\{0,1,2\}$, es decir $r_i\ge p_i\ge q_i$, y $n$
+arbitrario. Entonces la suma mínima en orden convexo existe. Más precisamente:
+\begin{enumerate}
+  \item si $T\le1$, es la del acoplamiento excluyente (a lo sumo un $X_i\ne0$);
+  \item si $T>1$, existe un acoplamiento con $S\in\{\lfloor\mu\rfloor,\lceil\mu\rceil\}$ c.s., y esa
+  $S$ es la mínima.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}[Idea de la prueba]
+El caso $T\le1$ sale de la superaditividad de $(x-k)_+$ en $\mathbb{R}_+$ (con $k\ge0$), y el caso de $\mu$
+entero, por compacidad, perturbando hacia $\delta_0$. Sea entonces $\mu\notin\Z$, $c=\lfloor\mu\rfloor$
+y $G=\lfloor Q\rfloor$ con $Q=\sum_iq_i$.
+
+\textbf{Capa de los 2.} Con arcos consecutivos de largo $q_i$ en el círculo $[0,1)$ (el teorema clásico
+para Bernoulli) se obtiene un conjunto aleatorio $\beta$ con $P(i\in\beta)=q_i$ y
+$|\beta|\in\{G,G+1\}$. En $\{i\in\beta\}$ se pone $X_i=2$.
+
+\textbf{Capa de los 1, condicional a $\beta$.} Hace falta un conjunto aleatorio $\pi$ disjunto de
+$\beta$, con $P(i\in\pi)=p_i$ y $|\pi|\in\{K_\beta-1,K_\beta\}$, donde $K_\beta=c+1-2|\beta|$. Así
+$S=2|\beta|+|\pi|\in\{c,c+1\}$. Como el politopo
+$\{x\in[0,1]^{\beta^c}:(K-1)_+\le\sum x\le K\}$ tiene vértices enteros (matriz de intervalos), basta
+encontrar probabilidades condicionales $\rho_i(b)$, y eso es un problema de flujo bipartito
+(elementos $i$ contra estados $b$ de $\beta$). Por el teorema de circulación de Hoffman, es factible si
+y solo si para todo $J\subseteq\{1,\dots,n\}$ valen dos desigualdades,
+\[
+  \textstyle\sum_{i\in J}p_i\le \E\min(|J\setminus\beta|,K_\beta),\qquad
+  \sum_{i\in J}p_i\ge \E\big(K_\beta-1-|J^c\setminus\beta|\big)_+ .
+\]
+\textbf{Certificados.} Cada desigualdad se prueba escribiendo el lado de la derecha como combinación
+convexa de ``átomos'' (funciones del estado cuya esperanza se compara con $\sum_Jp_i$ usando
+$r_i\ge p_i\ge q_i$) y chequeando la desigualdad estado por estado. Los casos forman familias
+paramétricas en $G$, verificadas simbólicamente como polinomios en $G$, más un número finito de casos
+sueltos verificados en aritmética exacta.
+\end{proof}
+
+\begin{obs}
+La monotonía hace falta: con solo $p_i\ge q_i$, la afirmación del punto 2 falla en $74$ de $300$ casos
+con $n=2$ (\texttt{exp10}). Y lo que destrabó la prueba fue el orden de las capas: poner primero los
+``2'' (que pueden ser \emph{cualquier} conjunto de Bernoulli de tamaño $\{G,G+1\}$) y repartir
+después los ``1'' por flujo. Los intentos que elegían primero los eventos $\{X_i\ge1\}$ fallaban.
+\end{obs}
 
 \subsection*{Ejercicios}
 
@@ -1287,6 +1318,121 @@ construcción plegada se puede reusar?
 Buscá el contraejemplo más chico posible con dos marginales iguales y una distinta, todas
 unimodales. ¿Aparece con $L\le5$? ¿Qué dice eso sobre la Conjetura~\ref{conj:homog}?
 \end{ejercicio}
+
+% =====================================================================
+\section{Soporte \texorpdfstring{$\{0,1,2,3\}$}{\{0,1,2,3\}}: contramonotonía de sumas y pruebas asistidas}\label{sec:K3}
+% =====================================================================
+
+Para $L=3$ la construcción por capas deja de alcanzar: la ``conjetura H'' de desigualdades de conteo es
+falsa en general, y en un $7\%$ de los casos el mínimo no tiene la forma ``colas más dos puntos''. El
+enfoque que funcionó es otro: en lugar de construir el acoplamiento, se estudia el soporte de un
+acoplamiento \emph{óptimo} y se muestra que no puede tener sumas lejanas.
+
+\subsection{Minimizantes lexicográficos y \texorpdfstring{$\Sigma$}{Sigma}-contramonotonía}
+
+Fijado $k$, sea $\pi^*$ un acoplamiento que minimiza primero $\E f_k(S)$, con $f_k(s)=(s-k)_+$, y
+después, entre esos, $\E S^2$ (un \emph{minimizante lexicográfico}). Como los dos objetivos son
+lineales en $\pi$, el conjunto de minimizantes es una cara $F$ del politopo de acoplamientos.
+
+\begin{definicion}[Puccetti--Wang]
+Un acoplamiento es \emph{$\Sigma$-contramonótono} si para todo par $x,y$ de su soporte y todo
+$I\subseteq\{1,\dots,n\}$ vale $\big(S_I(y)-S_I(x)\big)\big(S_{I^c}(y)-S_{I^c}(x)\big)\le0$, donde
+$S_I(x)=\sum_{i\in I}x_i$.
+\end{definicion}
+
+\begin{lema}[Intercambio de bloque]\clasico\label{lem:bloque}
+Si $x\ne y$ están en el soporte de $\pi$ e $I$ es un conjunto de coordenadas, al cambiar masa
+$\varepsilon$ de $\{x,y\}$ a $\{x',y'\}$, con $x'=(y_I,x_{I^c})$ e $y'=(x_I,y_{I^c})$, las marginales
+no cambian y $S(x')+S(y')=S(x)+S(y)$. Para toda $\phi$ convexa, el cambio de $\E\phi(S)$ es
+$\varepsilon[\phi(S(x'))+\phi(S(y'))-\phi(S(x))-\phi(S(y))]$.
+\end{lema}
+
+Si las sumas nuevas quedan ``entre'' las viejas, $\E S^2$ baja estrictamente; por eso todo minimizante
+lexicográfico es $\Sigma$-contramonótono. Lo mismo vale para reordenamientos coordenada a coordenada
+de $3$, $4$ o $5$ puntos del soporte (``ciclos''). Si un intercambio solo \emph{permuta} las dos
+sumas, es \emph{neutro}: lleva a otro óptimo, con puntos nuevos en el soporte.
+
+\begin{obs}[La elección de $\bar\pi$]
+Los intercambios neutros llevan de un óptimo a otro, y las hipótesis de una prueba por casos
+(``tal punto está en el soporte'', ``ningún punto es de tal forma'') se refieren a un óptimo
+determinado. Para que valgan para todos se fija $\bar\pi$ en el \emph{interior relativo} de $F$: su
+soporte es la unión de los soportes de todos los óptimos. Así, los puntos que aparecen por intercambios
+neutros ya están en $\mathrm{supp}(\bar\pi)$, y lo que se prueba para $\bar\pi$ vale para todo
+$\pi^*$ por inclusión de soportes. (Este detalle lo detectó la revisión independiente de K3: sin él,
+$10$ de las $29$ hojas de la prueba quedaban sin justificar.)
+\end{obs}
+
+\subsection{El Teorema K3}
+
+\begin{teorema}[Teorema K3]\nuevo\ \asistido\label{thm:K3}
+Sean pmf no crecientes en $\{0,1,2,3\}$, $n$ arbitrario, con $T=\sum_iP(X_i\ge1)>1$ y $\mu<3$.
+Entonces la suma mínima en orden convexo existe y está soportada en $\{1,2,3\}$.
+\end{teorema}
+
+\begin{proof}[Estructura de la prueba]
+Sea $\bar\pi$ como arriba, con $k=2$. Se prueba que $S\in\{1,2,3\}$ en su soporte; entonces
+$\bar\pi$ alcanza todos los mínimos $m_k=\min\E(S-k)_+$ a la vez, porque $\E(S-k)_+$ es lineal entre
+enteros.
+\begin{itemize}
+  \item \emph{$S\ge1$.} Si $0$ estuviera en el soporte, la $\Sigma$-contramonotonía obliga a que los
+  eventos $\{X_i\ge1\}$ sean disjuntos, y entonces $T\le1$.
+  \item \emph{Catálogo de pares.} Si $x$, $y$ están en el soporte con $S(x)\le2<4\le S(y)$, la
+  $\Sigma$-contramonotonía da que toda coordenada donde $y$ supera a $x$ lo hace en al menos
+  $S(y)-S(x)$. Salen $9$ clases de pares, módulo permutación de coordenadas.
+  \item \emph{Caso $S(x)=1$, a mano.} Entonces $x=e_m$ e $y=e_m+3e_i$. Con intercambios en la coordenada
+  $m$ se ve que $\{X_m=0\}$ solo contiene puntos $3e_j$, y luego que $\{X_j=1\}$ y $\{X_j=2\}$ son
+  puntos muy concretos. Contando masas, $P(X_m=1)>P(X_m=0)$, contra la monotonía.
+  \item \emph{Caso $S(x)=2$: las $8$ clases restantes, por computadora.} Ver abajo.
+\end{itemize}
+\end{proof}
+
+\paragraph{Cómo una computadora prueba algo para todo $n$.} El truco es no mirar coordenadas
+individuales. Las coordenadas \emph{especiales} son las de los puntos que se suponen en el soporte; las
+demás son \emph{genéricas} y pueden ser cualquier cantidad. Un \emph{tipo} de punto es el par (valores
+en las especiales, multiconjunto de valores no nulos en las genéricas). Como $S\le5$, hay finitos tipos.
+\begin{enumerate}
+  \item \textbf{Reglas de exclusión.} Un tipo que, junto con los puntos supuestos, admite un
+  intercambio o un ciclo que mejora, no puede estar en el soporte.
+  \item \textbf{Hojas de Farkas.} Las desigualdades de monotonía $p_c(v)\ge p_c(v+1)$ en las especiales,
+  y su \emph{suma} sobre las genéricas (solo con $v=1,2$, para no depender de cuántas genéricas hay), se
+  combinan con multiplicadores $\lambda\ge0$. Si la combinación da $\sum_t\pi_t\,\mathrm{col}(t)\ge0$
+  con $\mathrm{col}(t)\le0$ en todo tipo permitido y estrictamente negativa en los supuestos, hay una
+  contradicción. Los $\lambda$ se verifican en aritmética racional exacta.
+  \item \textbf{Ramificación.} Si no hay certificado, se elige un tipo $t$ y se separa en ``ningún
+  punto de tipo $t$'' y ``hay uno'' (sus genéricas pasan a ser especiales).
+\end{enumerate}
+Las $8$ clases cierran con $50$ nodos y $29$ hojas, todas por certificado exacto
+(\texttt{exp65\_prueba\_ciclos.py}, registro en \texttt{exp65\_registro.txt}). La revisión
+independiente re-verificó los $29$ certificados con código propio y controló numéricamente, en $400$
+instancias con $n\le6$, que ningún óptimo pone masa fuera de $\{1,2,3\}$.
+
+\begin{conexion}[Qué cuenta como prueba]
+Una prueba asistida por computadora es una prueba si (i) la reducción a finitos casos está escrita y
+revisada, (ii) cada caso termina en un certificado que se puede chequear con aritmética exacta, y (iii)
+alguien la re-verifica con código independiente. Es el mismo estándar que el de las pruebas
+``por LP'' de la Sección~\ref{sec:lp}, pero con una abstracción que hace finitos los casos para todo
+$n$.
+\end{conexion}
+
+Con el caso $T\le1$ (excluyente), K3 da la Conjetura~\ref{conj:dec} para soporte $\{0,\dots,3\}$ y
+$\mu<3$.
+
+\subsection{El nivel siguiente: \texorpdfstring{$\mu\in[3,4)$}{mu en [3,4)}}
+
+\begin{teorema}[Nivel $c=3$]\nuevo\ \asistido\label{thm:c3}
+Sean pmf no crecientes en $\{0,1,2,3\}$, $n$ arbitrario, con $\mu\in[3,4)$. Entonces hay un
+acoplamiento con $S\in\{3,4\}$, y su suma es la mínima en orden convexo.
+\end{teorema}
+
+Está \textbf{pendiente de revisión independiente} (\texttt{teorema\_c3.md}). La prueba usa el
+lexicográfico de $(\E f_3,\E S^2)$ y dos afirmaciones: no hay a la vez $S\le3$ y $S\ge5$ (19 clases de
+pares), y no hay a la vez $S\le2$ y $S=4$ (7 clases). Tres clases, las que tienen un punto $x=3e_m$, no
+cierran con las reglas de K3: la búsqueda agrega sin fin puntos $3e_j$, $e_m+3e_j$ en coordenadas
+nuevas. Se cierran con una regla más, de \emph{incompatibilidad}: dos o tres tipos que, ubicados como
+sea, forman un ciclo de mejora de hasta $5$ puntos con los supuestos no pueden estar todos en el
+soporte. La clase más difícil necesita $2\,636$ hojas.
+
+Para $\mu\ge4$ el problema sigue abierto: la abstracción por tipos no es uniforme en $c$.
 
 % =====================================================================
 \section{Mapa de conexiones}\label{sec:conexiones}

@@ -283,3 +283,8 @@ En consecuencia, **C3 vale con $L_i\le2$, para todo $n$**. Antes estaba probado 
   - c = 3: (B) cierra; (G) cierra 16/19, y quedan abiertas las tres clases con x = 3e_m.
   - c = 4: (G) cierra 30/32.
   - No hay uniformidad en c.
+
+## Revisión de K3 aplicada y μ ∈ [3,4) cerrado (intentos 49–50; 2026-12-02/03)
+- Correcciones de la revisión (`revision_K3.md`) aplicadas en `lema_sigma_cm.md`: π̄ en el interior relativo de la cara óptima (cierra la laguna de R3), ε < min, caso s = 0, registro de exp65 regenerado. K3 queda en pie.
+- **Teorema C3 con c = 3** (`teorema_c3.md`): pmf no crecientes en {0..3} con μ ∈ [3,4) ⇒ existe un acoplamiento con S ∈ {3,4}, que es el mínimo convexo. Prueba asistida por computadora: 16 + 7 clases con el motor de exp65; las 3 clases con x = 3e_m, con la regla nueva R5 (tipos incompatibles por ciclos de hasta 5 puntos, `exp71_incompatibles.py`), 2646 hojas de Farkas exactas en total entre las tres.
+- Pendiente: revisión independiente de R5; c ≥ 4 sigue abierto (no uniforme en c). El apunte se actualiza ahora que la revisión de K3 volvió.

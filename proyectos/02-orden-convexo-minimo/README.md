@@ -20,3 +20,4 @@ Ver `BITACORA.md`. Problema general abierto. El caso de conteos de Panjer no apa
 - **Teorema K3 demostrado** (`lema_sigma_cm.md`, Lemas 1–8): con pmf decrecientes en {0,1,2,3}, T > 1 y μ < 3, la suma mínima convexa existe para todo n, con soporte en {1,2,3}. Así C3 queda probada para L ≤ 3 cuando μ < 3.
   - La prueba es asistida por computadora: un motor de ciclos (`experimentos/exp65_prueba_ciclos.py`) emite certificados de Farkas exactos que valen para todo n.
   - El caso μ ≥ 3 está en curso (exp67).
+- **c = 3 (μ ∈ [3,4)) demostrado** (`teorema_c3.md`, asistido por computadora, pendiente de revisión): la suma mínima convexa existe, con soporte en {3,4}. Las correcciones de la revisión de K3 están aplicadas en `lema_sigma_cm.md`.

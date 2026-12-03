@@ -82,3 +82,4 @@ c=4 parte B: 15 clases de pares
    x=(2, 1, 0) y=(2, 0, 3): CERRADA nodos 15 hojas 8
    x=(2, 1, 0) y=(2, 1, 2): CERRADA nodos 33 hojas 17
    x=(2, 1) y=(2, 3): CERRADA nodos 11 hojas 6
+FIN
