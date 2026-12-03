@@ -1,10 +1,15 @@
 # 24 — Inf-convolución contramonótona de distorsiones heterogéneas con agentes aversos al riesgo
 
-**Estado:** En exploración (03/12/2026).
+**Estado:** Resultados [D] para X discreta, listos para revisión (03/12/2026).
 - **Novedad cotejada:** la tesis de Q. Ren (Waterloo 2026, Conclusión del cap. 3, §3.6) repite literalmente la frase de la fuente: el caso de h_i cóncavas heterogéneas "is not our focus". Sus fórmulas explícitas son para el caso homogéneo (cap. 2) y para agentes amantes del riesgo (cap. 3). El sec. 6.2 (trabajo futuro) no lo menciona. **No está resuelto ahí.**
-- [N] **Fórmula de capas** (Conjetura L), verificada contra fuerza bruta en `exp01`, con n = 2 (todas las asignaciones contramonótonas) y n = 3 (formas de Lauzier–Lin–Wang y pares): coincidencia en 30 de 30 casos para n = 2 y para n = 3 (diferencia 0); el valor es estrictamente mayor que ρ_{min h_i} en una parte de ellos (`exp01_resumen.txt`).
-  - Con X discreta de átomos x_1 < … < x_K: □⁻ρ_{h_i}(X) = x_1 + min_σ Σ_{k≥2} (x_k − x_{k−1}) Σ_i h_i(P(X ≥ x_k, σ(X) = i)).
-  - El mínimo es sobre las σ que asignan cada átomo x_2, …, x_K entero a un agente.
+- **Intento 2 (03/12/2026): fórmula exacta para X discreta; la Conjetura L es falsa.** Detalle en `PRUEBA.md`.
+  - Teorema 1 [D]: valores de las formas jackpot (J) y scapegoat (S), cualquier n, como mínimos sobre asignaciones de átomos enteros. Vale también para X general, con particiones borelianas (Teorema 1′).
+  - Teorema 2 [D]: con n ≥ 3, □⁻ = min{J, S, min_{i≠j} □⁻ del par (i, j)}. Usa la caracterización de Lauzier–Lin–Wang.
+  - Teorema 3 [D]: con n = 2, □⁻ = min sobre las K! permutaciones de los átomos de una expresión explícita C(π).
+  - Prop. 4 [D, exacta]: con K = 4, n = 2, □⁻ = 21.46 < min(J, S) = 21.478. Las formas "capas" (jackpot) y scapegoat no alcanzan. Prop. 5: lo mismo con n = 3.
+  - Scapegoat le gana a jackpot en algunos casos [N].
+  - Pendiente: el caso de los pares con X no discreta; la complejidad del mínimo sobre permutaciones.
+- (Superado) [N] La fórmula de capas coincidía con la fuerza bruta en `exp01` (30/30). Con 6 celdas y K ≤ 4 los casos en que falla son raros.
 **Inicio:** 2026-12-03 (radar R18)
 
 ## Enunciado

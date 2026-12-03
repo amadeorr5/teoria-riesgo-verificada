@@ -1,0 +1,1 @@
+3000 intentos, K=5, G=20: 0 contraejemplos

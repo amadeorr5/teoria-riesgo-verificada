@@ -1,0 +1,6 @@
+{"nota": "contraejemplo K = 4 con datos simples (búsqueda en grilla, exp04); se lee con exp04_contraejemplo.py 1000000 exp04_K4_limpio.json",
+ "h1": [[0, 0.3333333333333333, 1], [0, 0.4, 1]],
+ "h2": [[0, 0.05, 0.8, 1], [0, 0.075, 0.84, 1]],
+ "x": [0, 22, 23, 24],
+ "p": [0.05, 0.5833333333333334, 0.3333333333333333, 0.03333333333333333],
+ "perm": [0, 2, 1, 3]}

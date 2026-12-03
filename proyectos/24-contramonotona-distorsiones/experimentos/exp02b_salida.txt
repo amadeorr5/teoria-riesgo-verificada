@@ -1,0 +1,30 @@
+caso 0: n=3 cuentas=[7 3 2]: jackpot fino 7.738988 vs vértices 7.738988; scapegoat fino 7.738988 vs vértices 7.738988
+caso 1: n=2 cuentas=[2 4 6]: jackpot fino 9.104054 vs vértices 9.104054; scapegoat fino 9.104054 vs vértices 9.104054
+caso 2: n=2 cuentas=[4 6 2]: jackpot fino 5.889259 vs vértices 5.889259; scapegoat fino 5.889259 vs vértices 5.889259
+caso 3: n=3 cuentas=[3 1 3 5]: jackpot fino 10.064312 vs vértices 10.064312; scapegoat fino 10.064312 vs vértices 10.064312
+caso 4: n=2 cuentas=[1 2 4 5]: jackpot fino 13.720264 vs vértices 13.720264; scapegoat fino 13.720264 vs vértices 13.720264
+caso 5: n=2 cuentas=[1 5 3 3]: jackpot fino 16.085127 vs vértices 16.085127; scapegoat fino 16.085127 vs vértices 16.085127
+caso 6: n=3 cuentas=[3 5 4]: jackpot fino 6.365366 vs vértices 6.365366; scapegoat fino 6.365366 vs vértices 6.365366
+caso 7: n=2 cuentas=[5 1 4 2]: jackpot fino 4.947873 vs vértices 4.947873; scapegoat fino 4.947873 vs vértices 4.947873
+caso 8: n=3 cuentas=[1 4 3 4]: jackpot fino 12.016847 vs vértices 12.016847; scapegoat fino 12.016847 vs vértices 12.016847
+caso 9: n=2 cuentas=[5 3 4]: jackpot fino 10.463847 vs vértices 10.463847; scapegoat fino 10.463847 vs vértices 10.463847
+caso 10: n=2 cuentas=[1 4 3 4]: jackpot fino 12.950856 vs vértices 12.950856; scapegoat fino 12.950856 vs vértices 12.950856
+caso 11: n=2 cuentas=[6 3 3]: jackpot fino 13.436531 vs vértices 13.436531; scapegoat fino 13.436531 vs vértices 13.436531
+caso 12: n=3 cuentas=[5 4 3]: jackpot fino 10.168628 vs vértices 10.168628; scapegoat fino 10.168628 vs vértices 10.168628
+caso 13: n=3 cuentas=[3 5 4]: jackpot fino 12.062897 vs vértices 12.062897; scapegoat fino 12.062897 vs vértices 12.062897
+caso 14: n=2 cuentas=[3 2 4 3]: jackpot fino 9.502688 vs vértices 9.502688; scapegoat fino 9.502688 vs vértices 9.502688
+caso 15: n=3 cuentas=[1 4 5 2]: jackpot fino 9.069887 vs vértices 9.069887; scapegoat fino 9.069887 vs vértices 9.069887
+caso 16: n=3 cuentas=[5 2 5]: jackpot fino 11.291198 vs vértices 11.291198; scapegoat fino 11.291198 vs vértices 11.291198
+caso 17: n=2 cuentas=[3 2 4 3]: jackpot fino 11.889487 vs vértices 11.889487; scapegoat fino 11.889487 vs vértices 11.889487
+caso 18: n=2 cuentas=[4 4 4]: jackpot fino 8.687256 vs vértices 8.687256; scapegoat fino 8.687256 vs vértices 8.687256
+caso 19: n=3 cuentas=[5 4 3]: jackpot fino 10.685345 vs vértices 10.685345; scapegoat fino 10.685345 vs vértices 10.685345
+caso 20: n=3 cuentas=[3 2 5 2]: jackpot fino 4.957243 vs vértices 4.957243; scapegoat fino 4.957243 vs vértices 4.957243
+caso 21: n=3 cuentas=[2 5 4 1]: jackpot fino 13.114826 vs vértices 13.114826; scapegoat fino 13.114826 vs vértices 13.114826
+caso 22: n=3 cuentas=[6 3 3]: jackpot fino 2.689192 vs vértices 2.689192; scapegoat fino 2.689192 vs vértices 2.689192
+caso 23: n=3 cuentas=[3 2 3 4]: jackpot fino 4.917794 vs vértices 4.917794; scapegoat fino 4.917794 vs vértices 4.917794
+caso 24: n=3 cuentas=[3 5 4]: jackpot fino 11.558832 vs vértices 11.558832; scapegoat fino 11.558832 vs vértices 11.558832
+caso 25: n=3 cuentas=[4 1 4 3]: jackpot fino 3.608856 vs vértices 3.608856; scapegoat fino 3.608856 vs vértices 3.608856
+caso 26: n=2 cuentas=[5 4 3]: jackpot fino 14.317244 vs vértices 14.317244; scapegoat fino 14.317244 vs vértices 14.317244
+caso 27: n=3 cuentas=[2 4 2 4]: jackpot fino 7.048569 vs vértices 7.048569; scapegoat fino 7.048569 vs vértices 7.048569
+caso 28: n=2 cuentas=[2 4 6]: jackpot fino 4.507005 vs vértices 4.507005; scapegoat fino 4.507005 vs vértices 4.507005
+caso 29: n=3 cuentas=[6 3 3]: jackpot fino 6.006339 vs vértices 6.006339; scapegoat fino 6.006339 vs vértices 6.006339

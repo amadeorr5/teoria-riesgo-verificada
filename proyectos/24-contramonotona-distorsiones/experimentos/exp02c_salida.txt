@@ -1,0 +1,20 @@
+caso 0: K=4 cuentas=[2 3 5 2]: búsqueda local 14.254755, fórmula 13.398603
+caso 1: K=3 cuentas=[4 5 3]: búsqueda local 5.030027, fórmula 4.570040
+caso 2: K=3 cuentas=[3 3 6]: búsqueda local 12.822027, fórmula 12.704808
+caso 3: K=3 cuentas=[5 4 3]: búsqueda local 9.165804, fórmula 8.701171
+caso 4: K=4 cuentas=[2 4 3 3]: búsqueda local 15.293017, fórmula 14.094254
+caso 5: K=4 cuentas=[4 2 3 3]: búsqueda local 10.363396, fórmula 9.607107
+caso 6: K=3 cuentas=[3 4 5]: búsqueda local 11.099742, fórmula 10.559636
+caso 7: K=3 cuentas=[3 5 4]: búsqueda local 14.574290, fórmula 14.126969
+caso 8: K=4 cuentas=[3 4 1 4]: búsqueda local 17.080821, fórmula 15.339086
+caso 9: K=3 cuentas=[3 4 5]: búsqueda local 11.388029, fórmula 10.523882
+caso 10: K=3 cuentas=[5 4 3]: búsqueda local 15.729790, fórmula 15.530530
+caso 11: K=3 cuentas=[3 4 5]: búsqueda local 13.814123, fórmula 12.582772
+caso 12: K=3 cuentas=[6 2 4]: búsqueda local 10.390421, fórmula 9.209176
+caso 13: K=4 cuentas=[2 3 4 3]: búsqueda local 7.227483, fórmula 6.694581
+caso 14: K=4 cuentas=[2 2 6 2]: búsqueda local 8.714744, fórmula 8.645320
+caso 15: K=4 cuentas=[3 2 5 2]: búsqueda local 7.191600, fórmula 7.014422
+caso 16: K=3 cuentas=[5 4 3]: búsqueda local 10.384305, fórmula 9.270555
+caso 17: K=3 cuentas=[4 3 5]: búsqueda local 15.962480, fórmula 15.568989
+caso 18: K=4 cuentas=[4 3 4 1]: búsqueda local 10.868728, fórmula 9.990452
+caso 19: K=4 cuentas=[4 1 4 3]: búsqueda local 9.317882, fórmula 8.983836
