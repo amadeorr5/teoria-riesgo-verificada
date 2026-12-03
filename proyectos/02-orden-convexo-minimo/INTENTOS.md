@@ -185,3 +185,11 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     - Por qué no menos: con μ < 3 la mínima no es de dos puntos (LP: 99 de 547 familias con T > 1 no admiten S ∈ {⌊μ⌋, ⌈μ⌉}), así que las partes deben tener μ ≥ 3; y hay familias con μ ∈ [6, 7.5) sin partición (μ_i = (1.4 ×4, 0.7); 1.45 ×5).
     - Descartado: partir por T (partes con T_J > 1, μ_J < 5) andaría con c ≤ 4 (búsqueda exhaustiva: 0 familias sin partición en 4000), pero las partes con μ_J < 3 no son de dos puntos.
     - Control: N_c numérico, 198/198 familias al azar con n = 4..7 y μ ≥ 3 admiten S ∈ {⌊μ⌋, ⌈μ⌉}.
+53. **(03/12) Nivel c = 4 y R5 "perezosa"; un nivel completo con un solo método** (en curso).
+    - **c = 4 con el motor de exp65** (extremos, sin μ; `exp73_c4_{G,B}.txt`, λ en `exp73_c4_lambdas.txt`): G 0–19 y B 0–12 cierran, 123 nodos y 78 hojas, todas Farkas exacto.
+    - **c = 4 con R5 (exp71 vía `exp75_c4_R5.py`)**: B13 (7 hojas), B14 (1916 hojas), G31 (2529 hojas), todas Farkas exacto. Precalcular todos los tríos incompatibles es lento con |T| ~ 100.
+    - **R5 perezosa** (`exp76_r5_perezoso.py`; exp71 no se toca): misma regla y misma ramificación, pero los incompatibles se buscan sólo entre los tipos del soporte primal de cada nodo, con caché. Registra hojas y nodos internos. Con μ ∈ [c, c+1] en los certificados, muchas clases cierran en la raíz.
+    - **Control: c = 3 entero con exp76/exp77** (`exp77_nivel.py 3`): las 26 clases cierran en ~4 min (segunda verificación de c = 3, con un solo método).
+    - **c = 4 con exp76**: G21–G28 cierran (G23: 2973 hojas; G28: 3643; el resto en la raíz). G20 (x = 3e_1+e_2, y = 3e_3+3e_4, |T| = 112, 6 presentes) llega a profundidad 40 sin cerrar: la búsqueda en profundidad excluye tipos de a uno; se re-corre con profundidad 150. G29, G30 en curso.
+    - **c = 5 con exp77** (75 clases): 74 cierran; B17 es la misma forma que G20 de c = 4 (profundidad 40 insuficiente), se re-corre con 150.
+    - **c = 6** (116 clases) lanzado.

@@ -1,0 +1,22 @@
+c=4 parte G: 32 clases de pares
+   x=(1, 1, 1, 0) y=(1, 1, 1, 3): CERRADA nodos 1 hojas 1
+   x=(1, 1, 1, 1, 0) y=(1, 1, 1, 0, 3): CERRADA nodos 1 hojas 1
+   x=(1, 1, 1, 1, 0) y=(1, 1, 1, 1, 2): CERRADA nodos 1 hojas 1
+   x=(1, 1, 1, 1, 0) y=(1, 1, 1, 1, 3): CERRADA nodos 1 hojas 1
+   x=(1, 1, 1, 1) y=(3, 1, 1, 1): CERRADA nodos 1 hojas 1
+   x=(2, 1, 1, 0, 0) y=(0, 1, 1, 2, 2): CERRADA nodos 1 hojas 1
+   x=(2, 1, 1, 0) y=(0, 3, 1, 2): CERRADA nodos 1 hojas 1
+   x=(2, 1, 1) y=(0, 3, 3): CERRADA nodos 1 hojas 1
+   x=(2, 2, 0, 0, 0) y=(0, 0, 2, 2, 2): CERRADA nodos 1 hojas 1
+   x=(2, 1, 1, 0) y=(1, 1, 1, 3): CERRADA nodos 1 hojas 1
+   x=(2, 1, 0) y=(2, 1, 3): CERRADA nodos 1 hojas 1
+   x=(2, 1, 1, 0) y=(2, 1, 0, 3): CERRADA nodos 1 hojas 1
+   x=(2, 1, 1, 0) y=(2, 1, 1, 2): CERRADA nodos 1 hojas 1
+   x=(2, 1, 1, 0) y=(2, 1, 1, 3): CERRADA nodos 1 hojas 1
+   x=(2, 1, 1) y=(2, 3, 1): CERRADA nodos 11 hojas 6
+   x=(2, 2, 0, 0) y=(2, 0, 2, 2): CERRADA nodos 1 hojas 1
+   x=(2, 2, 0) y=(2, 1, 3): CERRADA nodos 1 hojas 1
+   x=(2, 2, 0) y=(2, 2, 2): CERRADA nodos 1 hojas 1
+   x=(2, 2, 0) y=(2, 2, 3): CERRADA nodos 1 hojas 1
+   x=(3, 0, 0) y=(0, 3, 3): CERRADA nodos 1 hojas 1
+c=4 parte G: TODAS CERRADAS
