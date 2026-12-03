@@ -31,7 +31,7 @@ For grouped data from an exponential distribution with mean $\theta$ (equivalent
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The proof passed an internal independent review (3 December 2026), which checked the mixture identity symbolically in all boundary configurations; its correction (the edge case $t=c_l$, $r=l$) is included. The statement of the source refers to arXiv:2401.14593 (v4), which matches the published version. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\textbf{DRAFT pending the author's reading.} The proof passed an internal review (3 December 2026) carried out by an independent AI agent, that is, a separate AI instance that re-derived and re-computed the results with its own code, not a human referee. That review checked the mixture identity symbolically in all boundary configurations; the correction it prompted (the edge case $t=c_l$, $r=l$) is included. The statement of the source refers to arXiv:2401.14593 (v4), which matches the published version. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
 \end{center}
 
 \section{The conjecture}
@@ -139,10 +139,10 @@ $g$ & $1.25$ & $1.3454$ & $1.4421$ & $1.3431$ & $1.1613$ & $0.9991$\\\bottomrule
 \end{example}
 
 \section{Methods}\label{sec:methods}
-For the exponential family, the whole statement of Corollary~\ref{cor:poudyal}, starting from the literal formula \eqref{eq:g}, is formalised in Lean~4 with Mathlib without \texttt{sorry}. Lemma~\ref{lem:mean} is proved as a finite double-sum identity. Lemma~\ref{lem:tp2} for the exponential is proved with Cauchy's mean value theorem instead of a double integral. Lemma~\ref{lem:mix} is proved by telescoping and reindexing. Numerical checks (random windows for the exponential, Pareto and normal families; the lognormal example) were run in Python with \texttt{mpmath}. An independent reviewer checked Lemma~\ref{lem:mix} symbolically in all boundary configurations with up to six groups.
+For the exponential family, the whole statement of Corollary~\ref{cor:poudyal}, starting from the literal formula \eqref{eq:g}, is formalised in Lean~4 with Mathlib without \texttt{sorry}. Lemma~\ref{lem:mean} is proved as a finite double-sum identity. Lemma~\ref{lem:tp2} for the exponential is proved with Cauchy's mean value theorem instead of a double integral. Lemma~\ref{lem:mix} is proved by telescoping and reindexing. Numerical checks (random windows for the exponential, Pareto and normal families; the lognormal example) were run in Python with \texttt{mpmath}. In an independent AI-assisted check (a separate AI instance with its own code, not a human referee), Lemma~\ref{lem:mix} was verified symbolically in all boundary configurations with up to six groups.
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the computations described in Section~\ref{sec:methods}, to write the Lean formalisation and to draft the text. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the computations described in Section~\ref{sec:methods}, to write the Lean formalisation and to draft the text. The internal review was also carried out with AI: an independent AI agent re-derived and re-computed the results with its own code. No human referee has checked this work, and the author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
