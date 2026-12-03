@@ -16,7 +16,7 @@ Para $X\in L^{n-1}$ sea $\bar F_X^{[n]}(t)=E(X-t)_+^{n-1}/(n-1)!$, la cola integ
 
 **Lema 1 (la recíproca vale) [D].** Si $X\le_{(n-1)\text{-cx}}Z\le_{n\text{-cx}}Y$, entonces $X\le_{n\text{-wcx}}Y$.
 
-*Prueba.* $(x-t)_+^{n-1}$ tiene derivada $(n-1)$-ésima $(n-1)!\,\mathbf 1\{x>t\}\ge0$, así que es $(n-1)$-convexa. Como el orden $(n-1)$-cx compara las esperanzas de funciones $(n-1)$-convexas, $E(X-t)_+^{n-1}\le E(Z-t)_+^{n-1}\le E(Y-t)_+^{n-1}$. Los momentos de orden $\le n-2$ coinciden a lo largo de la cadena. $\square$
+*Prueba.* Para $W\in L^{n-1}$, por Fubini, $E(W-t)_+^{n-1}/(n-1)!=\int_t^\infty \bar F_W^{[n-1]}(s)\,ds$. El orden $X\le_{(n-1)\text{-cx}}Z$ da $\bar F_X^{[n-1]}\le\bar F_Z^{[n-1]}$ punto a punto, e integrando sobre $[t,\infty)$ queda $E(X-t)_+^{n-1}\le E(Z-t)_+^{n-1}$. Por $Z\le_{n\text{-cx}}Y$, además $E(Z-t)_+^{n-1}\le E(Y-t)_+^{n-1}$. Los momentos de orden $\le n-2$ coinciden a lo largo de la cadena. $\square$ (Esta dirección no se usa en el contraejemplo.)
 
 Lo que está en juego es entonces la implicación "⇒".
 
@@ -71,6 +71,68 @@ $$E\Psi(Z)\ \ge\ \sum_k\ell_kEY^k+m_1E(X-\tfrac52)_+^2+m_2E(X-3)_+^2-\kappa_1E(t
 ## 4. Qué sigue
 
 - **$n\ge5$:** la misma búsqueda. Para $n$ impar, el orden $n$-cx no confina a $Z$ por abajo, así que el certificado tiene que usar otra cosa. **[pendiente]**
-- **Conjetura 5.2** (órdenes $(n,m)$-cx): si la cadena con $(n,m)=(4,2)$ coincide con 5.1 para $n=4$, el contraejemplo la refuta también. **[a verificar con las definiciones exactas]**
+- **Conjetura 5.2** [D, sin certificado Lean adicional]. El paper define $X\le_{(n,m)\text{-cx}}Y$ por $\bar F_X^{[n]}\le\bar F_Y^{[n]}$ en $\mathbb R$ y $EX^k=EY^k$ para $k=1,\dots,m$. Así, $(3,2)$-cx $=$ 3-cx, $(4,3)$-cx $=$ 4-cx y $(4,2)$-cx $=$ 4-wcx. El mismo par refuta:
+  - **5.2(1) con $(n,m)=(4,2)$ y 5.2(2) con $(n,k,m)=(4,3,2)$.** Ambas son literalmente la 5.1 con $n=4$ (observado en la revisión independiente).
+  - **5.2(1) con $(n,m)=(4,1)$.** Vale $X\le_{(4,1)\text{-cx}}Y$, porque es más débil que 4-wcx. Supongamos que existiera la cadena $X\le_{(2,1)}Z_1\le_{(3,2)}Z_2\le_{(4,3)}Y$. Entonces $EZ_1^2=EZ_2^2=EY^2=EX^2$. Pero $X\le_{\text{cx}}Z_1$ con segundos momentos iguales implica $Z_1\overset d=X$: en efecto, $\int_{\mathbb R}(\bar F^{[2]}_{Z_1}-\bar F^{[2]}_X)=\tfrac12(\operatorname{Var}Z_1-\operatorname{Var}X)=0$ con integrando continuo $\ge0$, y $\bar F^{[2]}$ determina la ley. Así quedaría $X\le_{3\text{-cx}}Z_2\le_{4\text{-cx}}Y$, que no existe por el Teorema 1.
+  - **5.2(2) con $(n,k,m)=(4,3,1)$.** Supongamos $X\le_{(3,1)}Z\le_{(4,3)}Y$. Entonces $EZ^2=EY^2=EX^2$, así que $X\le_{(3,2)}Z$, es decir $X\le_{3\text{-cx}}Z\le_{4\text{-cx}}Y$, imposible.
+  - En cambio, **5.2(2) con $(4,2,1)$** no se refuta: $Z=X$ sirve.
 - **Denuit–Liu–Meyer (2014):** si su enunciado para $s=4$ coincide con 5.1 en variables no negativas (no pude leer el texto completo, que está detrás de un muro de pago), este contraejemplo también lo refuta. **[a verificar]**
 - Una **caracterización correcta** de la implicación "⇒": por ejemplo, si vale cuando $\operatorname{supp}X\subset[\min Y,\max Y]$. **[C]**
+
+## 5. Resultados posteriores (02/12/2026, **sin revisión independiente todavía**)
+
+Herramientas:
+- `experimentos/exp09_pipeline.py`, para $n$ general. Toma $X$ racional e $Y$ como vértice exacto del poliedro 4-wcx/$n$-wcx con Bernstein de grado $n-1$, filtra con el LP de $Z$ y busca un certificado de Farkas **global**:
+  - $\Psi(z)=\sum_k\lambda_kz^k+\sum_t\mu_t(z-t)_+^{n-2}-\sum_t\nu_t(z-t)_+^{n-1}\le0$ en todo $\mathbb R$;
+  - $\mathrm{val}=\sum_k\lambda_kEY^k+\sum_t\mu_tE(X-t)_+^{n-2}-\sum_t\nu_tE(Y-t)_+^{n-1}>0$.
+
+  La verificación es exacta: Bernstein con subdivisión entre nodos, y en las colas $z=a-s$, $z=b+s$ con coeficientes en $s$ que son $\le0$.
+- `experimentos/gen_lean_general.py` genera un archivo Lean con `momentos`, `orden_wcx` (para todo $t$), `psi_nopos` (para todo $z$) y `no_existe_Z` (para toda medida de probabilidad en $\mathbb R$ con $|z|^{n-1}$ integrable). Las desigualdades por tramos salen por `linarith` con las pistas de Bernstein $(z-a)^k(b-z)^{d-k}\ge0$.
+
+El argumento de dualidad es el mismo que en §2.2: si $Z$ cumple $X\le_{(n-1)\text{-cx}}Z\le_{n\text{-cx}}Y$, entonces $E\Psi(Z)\ge\mathrm{val}>0\ge E\Psi(Z)$.
+
+### 5.1 La "corrección" $\operatorname{supp}X\subset[\min Y,\max Y]$ no alcanza [D, L]
+
+**Proposición 2.** Hay pares con $\operatorname{supp}X\subset[\min Y,\max Y]$ y $X\le_{4\text{-wcx}}Y$ para los que no existe $Z$ con $X\le_{3\text{-cx}}Z\le_{4\text{-cx}}Y$. Por ejemplo, en $\{0,\dots,6\}$:
+$$X=(0,\tfrac{83}{1000},\tfrac{21}{250},\tfrac{537}{1000},\tfrac{7}{100},\tfrac{113}{500},0),\qquad Y=(\tfrac1{1000},0,\tfrac{1207}{3000},\tfrac{89}{4500},\tfrac{79}{150},0,\tfrac{113}{2250}).$$
+- $EX=EY=\tfrac{409}{125}$ y $EX^2=EY^2=\tfrac{6011}{500}$, mientras que $EX^3=\tfrac{5998}{125}<EY^3=\tfrac{72461}{1500}$.
+- $\operatorname{supp}X=\{1,\dots,5\}\subset[0,6]$.
+- El certificado tiene $\mu$ en $t=\tfrac{13}4,\tfrac72,4,\tfrac{17}4$, $\nu$ en $t=\tfrac{11}4$ y $\mathrm{val}\approx1{,}07\cdot10^{-3}$.
+
+Archivos: `exp09_cert_n4_hull_s1.json`, índice 0, y Lean `lean/Casco.lean` (compila sin `sorry`; axiomas estándar).
+
+[N] En la búsqueda, con masa de $Y$ en los extremos $\ge\tfrac1{50}$ y $N\le7$ no apareció ningún ejemplo; con masa $\tfrac1{1000}$ sí. El contraejemplo de §5.2 ($n=6$) también cumple $\operatorname{supp}X\subset[\min Y,\max Y]=[0,9]$, con masa de $Y$ en 0 igual a $\tfrac{156}{11275}\approx0{,}014$.
+
+### 5.2 $n=6$: la Conjetura 5.1 también es falsa [D, L]
+
+**Teorema 3.** En $\{0,\dots,9\}$ sean
+$$X=(\tfrac1{20},\tfrac4{25},\tfrac2{25},\tfrac{19}{100},\tfrac3{100},0,\tfrac{29}{100},0,\tfrac1{10},\tfrac1{10}),$$
+$$Y=(\tfrac{156}{11275},\tfrac{12851}{45100},0,0,\tfrac{18159}{56375},0,\tfrac{441}{45100},\tfrac{11411}{45100},0,\tfrac{26229}{225500}).$$
+Entonces:
+- los momentos de orden 1–4 coinciden ($\tfrac{89}{20},\tfrac{2761}{100},\tfrac{19459}{100},\tfrac{29321}{20}$);
+- $EX^5=\tfrac{230327}{20}<EY^5$;
+- $X\le_{6\text{-wcx}}Y$;
+- no existe $Z$ con $X\le_{5\text{-cx}}Z\le_{6\text{-cx}}Y$.
+
+El certificado tiene $\mu$ en $t=\tfrac{11}2,\tfrac{23}4,\tfrac{29}4,\tfrac{15}2$, $\nu$ en $t=4$ y $\mathrm{val}\approx0{,}016$. Archivos: `exp09_cert_n6_libre_s3.json`, índice 7, y Lean `lean/ContraejemploN6.lean` (compila sin `sorry` en unos 80 s; axiomas estándar).
+
+### 5.3 $n$ par contra $n$ impar [N, C]
+
+**Búsquedas** (`exp08`: LP en punto flotante; `exp09`: exacta):
+
+| $n$ | pares probados | resultado |
+|---|---|---|
+| 4 | — | contraejemplos con $N=5,6$ (§2, §5.1) |
+| 6 | 450 ($N=9$) | 25 certificados exactos |
+| 8 | 97 ($N=11$) | 3 certificados exactos; uno en Lean (`lean/ContraejemploN8.lean`, $\mathrm{val}\approx0{,}044$; compila sin `sorry` en unos 90 s) **[D, L]** |
+| 5 | ~2500 ($N=5$–$12$, distintas dispersiones de $X$) | **ningún** certificado. Los pocos candidatos del LP flotante se vuelven factibles al ampliar la grilla de $Z$ hacia la izquierda, y el LP dual global, con nodos cada $1/6$, no da certificado |
+| 7 | 150 ($N=10$) | ningún candidato |
+
+**Mecanismo** [D para el soporte, N para el resto]:
+- Si $n$ es par, $Z\le_{n\text{-cx}}Y$ obliga a $Z\in[\min Y,\max Y]$, con el argumento del Lema 2: $(t-z)_+^{n-1}=(z-t)_+^{n-1}-(z-t)^{n-1}$.
+- Si $n$ es impar, sólo obliga a $Z\le\max Y$. Por abajo, $E(t-Z)_+^{n-1}\ge E(t-Y)_+^{n-1}$ no restringe nada.
+- Experimento con $n=5$ y $N=6$, sobre 100 pares: si se restringe artificialmente $Z\ge0$, el 9 % de los pares queda infactible. Con $Z\ge-1$, ninguno. La libertad de poner masa a la izquierda del soporte es justo lo que falta en el caso par.
+
+**Conjetura 3 [C].** La Conjetura 5.1 vale para todo $n$ impar y falla para todo $n$ par $\ge4$. Para $n=3$ es el Teorema 4.1 de Su et al.
+
+**Construcción para $n$ par general:** **[pendiente]**. Los ejemplos con $n=4,6,8$ (los tres en Lean) salen de la búsqueda; todavía no tengo una familia explícita.

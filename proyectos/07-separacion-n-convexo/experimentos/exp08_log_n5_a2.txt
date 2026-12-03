@@ -1,0 +1,1 @@
+n=5 N=6 modo=x validos=400 candidatos=0

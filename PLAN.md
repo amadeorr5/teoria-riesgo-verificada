@@ -462,3 +462,8 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - Contraejemplo: X = (3/50, 0, 11/20, 1/100, 19/50, 0) e Y = (0, 111/400, 0, 119/200, 1/20, 31/400) en {0,…,5}. Vale X ≤_{4-wcx} Y, pero no existe Z con X ≤_{3-cx} Z ≤_{4-cx} Y.
   - Certificado de Farkas con racionales chicos, válido en todo ℝ. Lean `proyectos/07-separacion-n-convexo/lean/Contraejemplo.lean`: sin `sorry` y con axiomas estándar, para toda medida de probabilidad en ℝ.
   - Pendiente: n ≥ 5, la Conj. 5.2, cotejar el enunciado de Denuit–Liu–Meyer 2014 y una revisión independiente.
+- **(Prover R13, cont., 02/12/2026) Proyecto 07:**
+  - la Conj. 5.1 también es falsa para n = 6 y n = 8 (Lean `ContraejemploN6.lean`, `ContraejemploN8.lean`);
+  - la Conj. 5.2 cae en (4,2), (4,1), (4,3,2) y (4,3,1);
+  - la corrección "supp X ⊂ [min Y, max Y]" es falsa (Lean `Casco.lean`);
+  - con n = 5 y n = 7 no aparece ningún contraejemplo. Conjetura: vale si n es impar y falla si n es par; probar n = 5 es el paso siguiente.

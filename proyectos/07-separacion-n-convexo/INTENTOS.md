@@ -18,3 +18,19 @@
   - `exp07`: certificado **global en ℝ**, con el término −300(51/50 − z)₊³ − (z−5)₊³; da val = 1467/2000000 > 0.
 - **Lean.** `gen_lean.py` genera `lean/Contraejemplo.lean`, que compila sin `sorry` y con axiomas estándar. Contiene `momentos`, `orden_4wcx`, `psi_nopos` y `no_existe_Z` (para toda medida de probabilidad en ℝ).
 - **Resultado [D, L].** La Conjetura 5.1 de Su–Guan–Zou–Hu es falsa para n = 4.
+
+## Intento 4 (2026-12-02): revisión y Conjetura 5.2
+- Apliqué las observaciones de `revision.md`:
+  - prueba directa del Lema 1;
+  - aclaré en el README que el paso de Z a su ley μ queda fuera de Lean;
+  - saqué `i3`, que ahora se deriva de `i3a` dentro del Lean;
+  - tiempo de compilación de 55 a 59 s.
+- **Conj. 5.2 [D]:** con las definiciones exactas del paper (§5), el par refuta 5.2(1) con (4,2) y (4,1), y 5.2(2) con (4,3,2) y (4,3,1). Para (4,1) se usa que X ≤_cx Z₁ con E Z₁² = E X² implica Z₁ =d X.
+
+## Intento 5 (2026-12-02): n general, tubería exacta y Lean automático
+- **Herramientas.** `exp08_general_n.py` (LP en punto flotante), `exp09_pipeline.py` (vértice exacto + certificado de Farkas global verificado en racionales) y `gen_lean_general.py`. En Lean, los tramos salen con `linarith` y las pistas de Bernstein; nlinarith se colgaba en las colas.
+- **supp X ⊂ [min Y, max Y] [D, L]: refutada.** Contraejemplo con n = 4 en {0..6}, X en {1..5} y masa de Y en 0 igual a 1/1000 (`lean/Casco.lean`). Con masa de Y en los extremos ≥ 1/50 y N ≤ 7 no apareció ninguno.
+- **n = 6 [D, L].** 25 certificados exactos con N = 9. Elegí el de mayor val (≈ 0,016) para `lean/ContraejemploN6.lean`, que compila en unos 80 s. Ese ejemplo también cumple supp X ⊂ [min Y, max Y].
+- **n = 8 [D, L].** 3 certificados exactos con N = 11, en 97 pares. El de val ≈ 0,044 está en `lean/ContraejemploN8.lean` (compila en unos 90 s).
+- **n = 5 y 7 [N].** Ningún certificado. Los candidatos del LP flotante con n = 5 se vuelven factibles al ampliar la grilla de Z hacia la izquierda. Si se fuerza Z ≥ 0, el 9 % de 100 pares queda infactible; con Z ≥ −1, ninguno. → **Conjetura 3 [C]:** 5.1 vale si n es impar y falla si n es par.
+- **Denuit–Liu–Meyer.** Busqué el DP LIDAM 2014040 (sin PDF abierto: RePEc apunta a research.dial.uclouvain.be y DIAL está restringido) y papers que lo citen (sólo Su et al.). Sigue **a verificar**.

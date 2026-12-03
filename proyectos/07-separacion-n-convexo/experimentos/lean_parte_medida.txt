@@ -53,10 +53,13 @@ lemma psi_eq (z : ℝ) : Psi z =
 (colas integradas de orden 2) y queda debajo de Y en el orden 4-cx (colas de orden 3), hay contradicción. -/
 theorem no_existe_Z (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (i1 : Integrable (fun z : ℝ => z) μ) (i2 : Integrable (fun z : ℝ => z^2) μ)
-    (i3 : Integrable (fun z : ℝ => z^3) μ) (i3a : Integrable (fun z : ℝ => |z|^3) μ)
+    (i3a : Integrable (fun z : ℝ => |z|^3) μ)
     (hm1 : ∫ z, z ∂μ = 53/20) (hm2 : ∫ z, z^2 ∂μ = 837/100) (hm3 : ∫ z, z^3 ∂μ = 2923/100)
     (h3cx : ∀ t : ℝ, AX t ≤ ∫ z, pp (z - t)^2 ∂μ)
     (h4cx : ∀ t : ℝ, ∫ z, pp (z - t)^3 ∂μ ≤ SY t) : False := by
+  have i3 : Integrable (fun z : ℝ => z^3) μ :=
+    i3a.mono' (continuous_pow 3).aestronglyMeasurable
+      (Filter.Eventually.of_forall (fun z => by rw [Real.norm_eq_abs, abs_pow]))
   have ha := h3cx (5/2)
   have hb := h3cx 3
   have hc := h4cx (51/50)

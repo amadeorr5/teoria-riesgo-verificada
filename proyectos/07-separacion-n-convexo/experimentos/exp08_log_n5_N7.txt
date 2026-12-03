@@ -1,0 +1,1 @@
+n=5 N=7 modo= validos=600 candidatos=0

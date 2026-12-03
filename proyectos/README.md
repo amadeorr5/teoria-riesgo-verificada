@@ -10,7 +10,7 @@ Una carpeta por proyecto, numerada en orden de inicio. Para arrancar uno nuevo, 
 | 04 | `04-credibilidad-panjer` | Orden de credibilidad del modelo colectivo con frecuencia (a,b,0) / (a,b,1) y efecto aleatorio común (radar R9; Park–Kim–Bae–Ahn 2026, §7) | Demostrado en papel (02/12): caracterización exacta; BN falla siempre; contraejemplo y piezas algebraicas en Lean; en revisión |
 | 05 | `05-pesos-san-petersburgo` | Pesos θ para los que X ≤_st Σθ_i X_i con loterías de San Petersburgo i.i.d. (radar R2; Vincent, arXiv:2507.16265, Obs. 6.2) | Demostrado en papel (02/12): Θ_n = pesos diádicos; X̄_k ≤_st X̄_ℓ ⇔ ℓ/k potencia de 2; casos en Lean; falta revisión |
 | 06 | `06-apuestas-reactivas` | Apuesta reactiva: ¿para qué p vale N(z) ≤ 1? (radar R10; Guha Roy–Peres–Qin–Zuo, arXiv:2512.10754, Prop. 5.5) | En exploración (02/12): umbral t* existe y t* ≥ 1/24 (probado); conjetura sup N = lím N(2^k); p* ubicado numéricamente cerca de 0,499 |
-| 07 | `07-separacion-n-convexo` | Separación del orden n-convexo débil, n ≥ 4 (radar R13; Su–Guan–Zou–Hu, arXiv:2610.37025, Conj. 5.1) | Contraejemplo con n = 4 demostrado y certificado en Lean, sin `sorry` (02/12); falta revisión |
+| 07 | `07-separacion-n-convexo` | Separación del orden n-convexo débil, n ≥ 4 (radar R13; Su–Guan–Zou–Hu, arXiv:2610.37025, Conj. 5.1) | Conj. 5.1 falsa para n = 4, 6 y 8 (Lean, sin `sorry`; n = 4 revisado); también la 5.2 en 4 casos y la corrección por soporte; con n impar no hay contraejemplos (conjetura) (02/12) |
 | 02 | `02-recursion-panjer` (a crear) | Recursión de Panjer para la distribución del agregado | Planeado |
 | 03 | `03-stop-loss-ruina` (a crear) | Prima stop-loss y probabilidad de ruina a partir de Panjer | Planeado |
 
