@@ -18,3 +18,13 @@
   - 𝒰(I) es "dos veces derivable", no C² (fuente, l. 324);
   - la extensión de la §1 ahora es explícita y no supone R continua.
 - Novedad: 0 citas en OpenAlex y Semantic Scholar; arXiv sin trabajos posteriores sobre el tema. Revisé las fuentes TeX de 2608.03466, 2606.26031, 2610.32959 y 2608.07122: ninguna lo trata.
+
+## Intento 3 (2026-12-03): R_v discontinua y números de teorema
+- No hace falta un intervalo con R_v ≥ γ. Basta un punto con R_v(x₀) > γ: el paso S_s de indiferencia de v en x₀ es válido (Lema `lem:certainty`) y, por Taylor–Peano, es una submartingala estricta en la escala 𝔢_γ. La cadena uniforme con a' ≥ a y b' ≥ b cierra igual.
+- Resultado [D]: v-Meyer ⇔ (sup R_v)-Meyer para toda v ∈ 𝒰(ℝ).
+- Si b* < sup R_v (derivada de Pompeiu), la versión con b* falla: −E es 0-Meyer pero no v-Meyer.
+- exp02 [N]: CE_γ(S_s) ≈ s²(R_v(x₀) − γ)/2; la cadena con s = 0.05 llega a P(b') = 0.500016 en 2269 pasos.
+- Shaked–Shanthikumar (2007), por citas en fuentes abiertas:
+  - Thm 4.A.6 (≤_icx ⇔ ≤_st∘≤_cx), cita textual en arXiv:2610.37025;
+  - Thm 3.A.4 (Strassen), citado en arXiv:2502.17803 y arXiv:2402.13355.
+- Archivo: `PRUEBA_SUP.md`. `PRUEBA.md` no se tocó (está en revisión y no le encontré errores).

@@ -1,0 +1,13 @@
+gamma= -1.20 s= 0.20 pi=0.450002 CE_gamma= 3.914e-03  aprox s^2(R-gamma)/2= 4.000e-03
+gamma= -1.20 s= 0.10 pi=0.475000 CE_gamma= 9.946e-04  aprox s^2(R-gamma)/2= 1.000e-03
+gamma= -1.20 s= 0.05 pi=0.487500 CE_gamma= 2.497e-04  aprox s^2(R-gamma)/2= 2.500e-04
+gamma= -1.20 s= 0.02 pi=0.495000 CE_gamma= 3.999e-05  aprox s^2(R-gamma)/2= 4.000e-05
+gamma= -1.05 s= 0.20 pi=0.450002 CE_gamma= 9.301e-04  aprox s^2(R-gamma)/2= 1.000e-03
+gamma= -1.05 s= 0.10 pi=0.475000 CE_gamma= 2.456e-04  aprox s^2(R-gamma)/2= 2.500e-04
+gamma= -1.05 s= 0.05 pi=0.487500 CE_gamma= 6.223e-05  aprox s^2(R-gamma)/2= 6.250e-05
+gamma= -1.05 s= 0.02 pi=0.495000 CE_gamma= 9.993e-06  aprox s^2(R-gamma)/2= 1.000e-05
+gamma= -1.01 s= 0.20 pi=0.450002 CE_gamma= 1.331e-04  aprox s^2(R-gamma)/2= 2.000e-04
+gamma= -1.01 s= 0.10 pi=0.475000 CE_gamma= 4.580e-05  aprox s^2(R-gamma)/2= 5.000e-05
+gamma= -1.01 s= 0.05 pi=0.487500 CE_gamma= 1.224e-05  aprox s^2(R-gamma)/2= 1.250e-05
+gamma= -1.01 s= 0.02 pi=0.495000 CE_gamma= 1.993e-06  aprox s^2(R-gamma)/2= 2.000e-06
+cadena: a'=-3.9999 >= -4, b'=4.0001 >= 4, n=2269, P(b')=0.500016
