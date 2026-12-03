@@ -1,0 +1,1 @@
+Proposición E: 0 fallas en 2164 pares (u, K); error de la identidad de Vandermonde 5.3e-15

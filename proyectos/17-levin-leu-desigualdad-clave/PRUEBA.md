@@ -125,3 +125,25 @@ Notación: y = 1/u, y_x ≤ y_j para x ∈ B y j ∈ N := C∖B, n = |N| = c −
   - Es más fuerte que D en el modelo V, pero el orden es más simple: un producto de retículos booleanos (la parte en B sube y la parte en N baja, con |V| fijo).
   - Siguiente paso natural: un emparejamiento como el del Lema 16, sobre pares (W, V).
 - Además, ν_L(V) = Σ_{X⊂N∖V, |X| = |V∩B|} P_C(W = (V∩B) ∪ (N∖X)) / P_C(W ⊇ N∖V∖X), que puede servir para eso.
+
+## 9. Ronda enfocada en D′ (intento 4): una familia de conjuntos superiores, y el estado exacto
+Notación de §7–§8: S ~ CB_b(u) en C (fuertemente Rayleigh), W = C∖S, N = C∖B, y para K ⊂ N sea Z = N∖K. En el modelo V (α_1 = … = α_b = 1, |V| = p), T ⊇ B con |T| = b + p equivale a T = B ∪ Y con Y ⊂ N y |Y| = p. Además W_T = (Y∖S_T) ∪ (B∖S_T), que se obtiene de Y por movimientos cruzados.
+
+**Proposición E [D].** Para todo K ⊂ N: Σ_{V ⊂ B∪K} ν_L(V) ≥ Σ_{V ⊂ B∪K} ν_R(V).
+*Prueba.*
+- **Lado derecho.** |W ∩ (B∪K)| = |K| + |S∩Z|, porque |W∩B| = |S∩N|. Entonces R_K := Σ_{V⊂B∪K} P(V ⊂ W) = E[C(|K| + |S∩Z|, p)].
+- **Lado izquierdo.** W_T ⊂ B∪K ⟺ S_T ⊇ Y∩Z. Además CB_b en T es S condicionado a S ⊂ T. Entonces
+ L_K = Σ_{Y} P(Y∩Z ⊂ S | S ⊂ B∪Y) = Σ_q Σ_{Q⊂Z, |Q|=q} Σ_{R⊂K, |R|=p−q} P(Q ⊂ S | S ∩ E_{Q,R} = ∅),  con E_{Q,R} = C∖(B∪Q∪R).
+- **Asociación negativa.** {Q ⊂ S} es creciente, {S ∩ E = ∅} es decreciente y E es disjunto de Q. Por asociación negativa de las medidas fuertemente Rayleigh (Borcea–Brändén–Liggett 2009), P(Q ⊂ S | S∩E = ∅) ≥ P(Q ⊂ S).
+- **Conclusión.** L_K ≥ Σ_q C(|K|, p−q)·E[C(|S∩Z|, q)] = E[C(|K| + |S∩Z|, p)] = R_K, por Vandermonde. □
+*Chequeo:* `exp12`, 2164 pares (u, K) sin fallas; la identidad de Vandermonde con error 5·10⁻¹⁵.
+- Para p = 1, E es exactamente el Lema 17 sumado.
+- Con b = 2 y p = 2, si todos los nodos con |V∩B| = 1 tuvieran ν_L ≥ ν_R, los conjuntos superiores relevantes del orden cruzado serían justo los de E y D′ saldría. **No es así:** hay nodos mixtos con ν_L < ν_R (§8).
+
+**Por qué no cierra todavía [estado exacto].**
+- D′ (y D) piden la desigualdad para *todos* los conjuntos superiores. E sólo cubre los de la forma {V ⊂ B∪K}, es decir, funciones que dependen únicamente de V∩N y decrecen con la inclusión.
+- La pieza que falta es la distribución de la parte en B. Si V = V_N ∪ V_B, el lado izquierdo produce W_T = V_N ∪ (B∖S_T), con B∖S_T bajo la ley condicionada, mientras que el derecho usa V_B ⊂ B∖S bajo la ley global. Para p = 1 eso es exactamente el Lema 16.
+- Una reducción "por V_N fijo" **falla**: con q = 0 da ν_L ≤ ν_R (§8), así que la masa tiene que viajar entre distintos V_N. La prueba buscada combina el acople por asociación negativa de E con una versión para conjuntos del Lema 16.
+- **Parte β (a_1 > r):** no se atacó en esta ronda.
+
+**Resumen de lo probado para la desigualdad clave:** Teoremas A (k = c − b), B (b = 1) y C (k = c − b − 1, a_1 = … = a_b = r). En el modelo V: dominancia completa para |V| = 1 y la familia E para todo |V|.

@@ -38,3 +38,8 @@
   - Patrón de signos por |V∩B|.
   - Conjetura D′: alcanzan los movimientos cruzados N → B (PL dual, c ≤ 7).
   - Sin prueba todavía.
+
+## Intento 4 (2026-12-03): ronda enfocada en D′
+- **Hallazgo:** para b = 2, p = 2, si los nodos con |V∩B| = 1 tienen todos el mismo signo, los conjuntos superiores relevantes del orden cruzado son {V ⊂ B∪K}. Eso llevó a la Proposición E, probada para todo b y p por asociación negativa más Vandermonde (`exp12`).
+- **No cierra:** los nodos mixtos y la parte en B necesitan una versión para conjuntos del Lema 16. La reducción por V_N fijo falla porque la masa tiene que moverse entre distintos V_N. La parte β no se atacó.
+- **Decisión** (según la instrucción del coordinador): se deja escrito el estado exacto (PRUEBA §9) y se pasa al siguiente ítem sin atacar del PLAN.
