@@ -23,7 +23,7 @@ De (3.7) sale, con x = θ_j*, t = θ_i* y k = λ_j:
 
 El paper escribe σ²δ₀δ_i (x − kt)/D² · [−δ₀ t x + ½δ_i(x − kt)]. La diferencia es σ²δ₀δ_i²(δ₀ − 1)(x − kt)²/(2D²). Sólo coinciden si δ₀ = 1, y los valores por defecto del paper usan δ₀ = 5. Verificado con sympy en `exp01`.
 
-Con la fórmula tal como está impresa, la monotonía falla en ≈ 30 % de 20.000 casos al azar (`exp02`) [N]. Con la fórmula correcta no falla en ninguno [N]. Esto se prueba abajo.
+Con la fórmula tal como está impresa, la monotonía falla en ≈ 30 % de 20.000 casos al azar, con δ₀, δ₁, δ₂ log-uniformes en [0,05; 50] y λ₁λ₂ < 0,99; con otros muestreos la proporción es muy distinta (≈ 2 % según la revisión) (`exp02`) [N]. Con la fórmula correcta no falla en ninguno [N]. Esto se prueba abajo.
 
 ## 3. Forma cerrada [D] [L]
 
@@ -67,6 +67,15 @@ Lean: `equilibrio_decrece` y `bienestar_decrece` en `lean/Bienestar.lean`, sin `
 Además, el argumento de ψ(t)/t decreciente, con ψ(t)/t → 1/(λ₁λ₂) cuando t → 0 y ψ acotada, re-demuestra la existencia y unicidad del Teo. 3.3 [D]. No está en Lean.
 
 Fuera de Lean quedan el modelo y las HJB/verificación del paper (Teos. 3.1–3.2), que dan la tasa.
+
+## 4 bis. Observaciones de la revisión (02/12/2026, `revision.md`)
+
+- **Figuras 12–13 del paper.** Se calcularon con la (4.1) impresa: tres de las cuatro curvas coinciden con la fórmula impresa hasta ~3·10⁻⁹, con la normalización (4.1)/(σ²δ₀(T−t)). La conclusión cualitativa sobrevive, porque con la fórmula correcta la monotonía vale (§4).
+- **Erratas menores del paper:**
+  - falta σ en el término dW;
+  - en el exponente de V₀* aparece δᵢ donde va δ₀;
+  - Y_i se define con λᵢ, pero las fórmulas usan λⱼ.
+- **Convención de bienestar.** y = X_i − λ_i X_j cambia de significado cuando cambia λ: "el bienestar decrece" compara funciones de valor en el mismo argumento y, no la misma riqueza propia.
 
 ## 5. Novedad
 

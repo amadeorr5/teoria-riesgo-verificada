@@ -23,3 +23,6 @@
 
 ## Intento 6 (2026-12-02): novedad
 - 8 citas en OpenAlex; ninguna trata esta monotonía según el título.
+
+## Intento 7 (2026-12-02): correcciones de la revisión (`revision.md`, c8b5d93)
+- Figuras 12–13, muestreo detrás del ≈ 30 %, erratas menores (σ en dW, δᵢ por δ₀ en V₀*, λᵢ/λⱼ) y convención de bienestar.

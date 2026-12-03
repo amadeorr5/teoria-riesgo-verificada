@@ -20,3 +20,6 @@
 
 ## Intento 6 (2026-12-02): novedad
 - 9 citas en OpenAlex. Ninguna trata el caso d = 2 del orden supermodular.
+
+## Intento 7 (2026-12-02): correcciones de la revisión (`revision.md`, c8b5d93)
+- φ Borel explícita; novedad rebajada (Schachermayer–Teichmann 2009, BGMS 2009); Cambanis–Simons–Stout 1976 pendiente para Amadeo; aviso de falsos positivos numéricos.

@@ -65,15 +65,25 @@ Es decir, (X, Y) ≤_sm (X^co, Y^co) en (L⁰)², y por lo tanto también vale p
 
 El paper pregunta además si ≤_sm, ≤_sm^† y ≤_sm^◇ (equivalente a la concordancia) coinciden en (L⁰)². El teorema lo resuelve para los pares extremos: ser comonótono o contramonótono contra cualquier (X, Y). No dice nada de dos pares concordantes cualesquiera, porque ahí no hay un soporte-cadena que dé potenciales con igualdad.
 
+*Sobre "φ Borel".* La pedimos para que a(S) y b(T) sean variables aleatorias: el Paso 1 da a medible sólo si ψ lo es (`pot_medible` usa la medibilidad de la sección ψ(·, 0) y de la diagonal). El paper no la pide en la Def. 3 (dice "all supermodular functions"), aunque está implícita para que E φ(X) tenga sentido.
+
 ## 5. Verificación
 
 - [L] `lean/Potenciales.lean` compila sin `sorry` y sólo usa axiomas estándar. Cubre:
   - el reordenamiento cíclico (`cyc_nonpos`);
   - la existencia de potenciales Borel con igualdad en la diagonal, para toda ψ supermodular y medible en ℝ² (`existen_potenciales`).
 - Fuera de Lean quedan la reducción por cuantiles, la transformada distribucional y el corolario de Simons. Este último está demostrado en el paper, pero no está en Mathlib.
+- [N] Aviso: la primera corrida de `exp01` dio 6 "fallas" que eran falsos positivos de punto flotante (Bellman-Ford cortado por `allclose` relativo con valores grandes). Con rondas completas, 0 fallas. Los chequeos numéricos con colas Cauchy son sensibles a la tolerancia.
 - [N] `exp01`: 400 grillas con ψ supermodular al azar y partes separables con colas Cauchy. En las 400 se cumplen la potencial y la igualdad en la diagonal, la monotonía de g y la desigualdad para permutaciones.
 
-## 6. Novedad
+## 6. Novedad (rebajada tras la revisión del 02/12/2026)
+
+- **El paso de Simons no es una idea nueva.** Es en esencia el argumento de truncación de Schachermayer–Teichmann (2009, Prop. 2.1) y de Beiglböck–Goldstern–Maresch–Schachermayer (2009, Prop. 1.5, arXiv:0802.0646): un plan c-cíclicamente monótono es óptimo aunque los potenciales no sean integrables.
+- **Lo nuestro:** cerrar la pregunta explícita de Côté–Wang (d = 2, ≤_sm y ≤_sm^†), con costos no acotados inferiormente y esperanzas sólo bien definidas; y el corolario X^ct ≤_sm X en toda dimensión.
+- **Pendiente para Amadeo (antes de cualquier afirmación pública):** revisar Cambanis–Simons–Stout (1976, Z. Wahrsch. verw. Gebiete 36), que trata desigualdades de este tipo para funciones supermodulares y podría contener el resultado. Está detrás de un muro de pago.
+
+### Lo que se escribió antes de la revisión
+
 
 - OpenAlex (02/12/2026) da 9 trabajos que citan el paper.
 - Por título y resumen, ninguno trata la cota supermodular en d = 2. El más cercano, *Martingale representations without finite or well-defined mean* (arXiv:2611.10878), trata el teorema de Strassen.

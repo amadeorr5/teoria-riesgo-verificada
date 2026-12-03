@@ -12,6 +12,7 @@ C. Côté, R. Wang, *On convex order and supermodular order without finite mean*
   - potenciales Borel ψ ≤ a ⊕ b con igualdad en la diagonal, construidos à la Rockafellar [L];
   - el corolario de Simons (1977), que el paper demuestra en L⁰.
 - **Corolario [D].** X^ct ≤_sm X en toda dimensión cuando existe la versión contramonótona; el paper sólo lo tenía con ≥ 3 componentes no degeneradas.
+- Novedad rebajada: el paso de Simons es el argumento de truncación de Schachermayer–Teichmann (2009) y BGMS (2009). **Pendiente para Amadeo:** revisar Cambanis–Simons–Stout (1976) antes de afirmar nada.
 - Sigue abierto [C] si ≤_sm = ≤_sm^◇ en (L⁰)² para pares no extremos.
 
 ## Formalización
