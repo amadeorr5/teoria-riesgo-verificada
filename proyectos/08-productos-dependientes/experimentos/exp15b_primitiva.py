@@ -2,9 +2,10 @@
 1. Calcula una primitiva G(m) del integrando racional R(m) (parametrización racional de la elipse) y la guarda en
    exp15b_primitiva.txt; si el archivo ya existe, la lee (srepr) en vez de recalcularla.
 2. Verifica simbólicamente G'(m) - R(m) = 0 (identidad racional en m, t y √7).
-3. Verifica que G(1) - G(m0) + β⁴/4 es la forma cerrada de TEOREMA.md: los arcotangentes se reemplazan por símbolos,
+3. Verifica que G(m0) - G(1) + β⁴/4 es la forma cerrada de TEOREMA.md: los arcotangentes se reemplazan por símbolos,
    y se comparan con `cancel` la parte racional y los coeficientes. Los dos arcotangentes de G se combinan en
-   arctan(√7(2t-1)/5) por tan(x+y) (el rango se argumenta en el texto; acá se comprueba la fórmula de tan)."""
+   arctan(√7(2t-1)/5) con atan x - atan y = atan((x-y)/(1+xy)), válido porque 1 + xy > 0
+   (revisión 5, R4: antes decía tan(x+y); acá se comprueba la fórmula de tan y el signo de 1 + xy)."""
 import os, sympy as sp
 from sympy import *  # para sympify del srepr
 t, m = sp.symbols('t m', positive=True)

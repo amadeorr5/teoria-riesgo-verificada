@@ -119,3 +119,25 @@
   - Jeroslow.
 - Hay una sección de métodos y una "AI use declaration". Las referencias sin cotejar en la fuente van marcadas [VERIFY]: los datos de revista de BCRV, los nombres de pila de Blier-Wong y Chen, y las páginas y el título exacto de Wang–Wang 2011.
 - El Lema C y el Teorema 9 están marcados "under review" (ronda 5).
+
+## Intento 14 (2026-12-03): revisión 5 aplicada, referencias de la nota y apunte
+- Revisión 5 (2655b15) aplicada en TEOREMA.md:
+  - R1: tabla de fases alineada con §10.
+  - R2: el Teorema 7 vale en toda la fase 2 por el Lema C.
+  - R3: la Proposición 8 remite al Teorema 9.
+  - R4: una sola versión con la resta de arcotangentes, también en el docstring de exp15b (que además tenía al revés la orientación G(m0) − G(1)).
+  - R5:
+    - θ_i + θ_k ≤ (σ+1)/2 < 0;
+    - la monotonía de def en τ, demostrada: la derivada logarítmica es suma de cuatro términos ≥ 0, el primero > 0.
+  - R6: el supremo de Φ es ≈ 1,0197, con w ≈ 0,542.
+  - R7: la cota de d log K/dρ sale de las cotas inferiores certificadas de Σp − 2.
+- Wang–Wang 2016, Teorema 3.2, recotejado en el preprint del 23/07/2015: admite distribuciones distintas con soportes acotados propios, así que vale para θ distintas.
+- Nota:
+  - se quitó el "under review";
+  - refs.bib exportado de doi.org (Crossref) y de arxiv.org/bibtex, sin [VERIFY]; latexmk con bibtex, sin cajas desbordadas.
+  - Corrección: en "Joint mixability" el orden de autores es Bin Wang, Ruodu Wang (la nota lo tenía al revés).
+- `apunte/apunte_productos_dependientes.tex` y `.pdf` (13 páginas, en español):
+  - herramientas: clases de Fréchet, politopo de paridad, dualidad, mezclabilidad;
+  - por qué gobierna σ, las patas, el teorema, la forma cerrada, θ idénticas y los ejemplos;
+  - 4 figuras TikZ y 8 ejercicios con solución;
+  - libros con capítulos cotejados en Crossref.

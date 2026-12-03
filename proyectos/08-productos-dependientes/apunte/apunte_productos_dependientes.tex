@@ -1,0 +1,897 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,arrows.meta,decorations.pathreplacing}
+% paleta (Okabe-Ito)
+\definecolor{cuno}{HTML}{0072B2}   % fase 1 / pata tipo 1
+\definecolor{cdos}{HTML}{009E73}   % fase 2 / pata tipo 2
+\definecolor{ctres}{HTML}{D55E00}  % fase 3 / pata tipo 3
+\definecolor{cbloque}{HTML}{CC79A7}% bloque
+\definecolor{cgris}{HTML}{9E9E9E}
+\definecolor{ctxt}{HTML}{333333}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+% ---------------------------------------------------------------- entornos
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\estado}[1]{\textsf{\small[#1]}}
+
+\title{Productos de riesgos dependientes cuando falla la paridad\\[3pt]
+\large Clases de Fréchet, certificados duales, mezclabilidad y el número $\sigma$\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. A diferencia de otros apuntes, este \emph{sí} contiene resultados de
+investigación propios (proyecto 08): los Teoremas~\ref{thm:fases} y \ref{thm:t} y los valores
+exactos de la Sección~\ref{sec:ejemplos}. Las dos piezas que usan certificados por intervalos (el Lema C y la
+fase 3 general) pasaron una revisión interna, que reprodujo los certificados con código independiente; no es una revisión externa. Las herramientas de las
+Secciones~\ref{sec:frechet}--\ref{sec:mezcla} son conocidas y se citan. Los números se calcularon en
+Python (mpmath y sympy). Uso punto decimal, igual que en el código.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{El problema}\label{sec:problema}
+% =====================================================================
+
+\begin{idea}
+Conocés la ley de cada riesgo por separado, pero no cómo dependen entre sí. ¿Cuánto puede valer,
+como máximo, el valor esperado del producto? Para dos riesgos la respuesta es fácil: se ordenan
+juntos (comonotonía). Para tres aparece un obstáculo nuevo, que es combinatorio: los \emph{signos}.
+El producto de tres números es positivo sólo si hay una cantidad par de negativos, y a veces las
+marginales no dejan que eso pase siempre.
+\end{idea}
+
+Sean $X_1,X_2,X_3$ riesgos con leyes $F_1,F_2,F_3$ dadas. Queremos
+\[
+M_3=\sup\E[X_1X_2X_3],\qquad m_3=\inf\E[X_1X_2X_3],
+\]
+donde el supremo y el ínfimo recorren todas las leyes conjuntas con esas marginales. ¿Por qué le
+importa esto a un actuario?
+\begin{itemize}
+\item Si los $X_i$ son retornos o desvíos centrados, $\E[X_1X_2X_3]$ es la \emph{coasimetría}
+      (coskewness): mide si las pérdidas grandes tienden a venir juntas. Bernard, Chen, Rüschendorf
+      y Vanduffel \cite{BCRV} estudian sus cotas bajo incertidumbre de dependencia.
+\item Es el caso más simple de un problema de \emph{riesgo de modelo}: el regulador o el auditor
+      pregunta ``¿qué es lo peor que puede pasar si me equivoqué en la cópula?''. La misma pregunta
+      con $\mathrm{VaR}$ de la suma lleva al algoritmo de reordenamiento (RA/BRA) de Embrechts,
+      Puccetti y Rüschendorf \cite{EPR2013}.
+\end{itemize}
+
+Blier-Wong y Chen \cite{BWC} resolvieron cuándo vale la cota ``obvia'' (la de la
+Sección~\ref{sec:frechet}) y dejaron abierto qué pasa cuando no vale. Su ejemplo es la familia de
+densidades lineales en $[-1,1]$:
+\begin{equation}\label{eq:lineal}
+f_i(x)=\frac{1+\theta_ix}{2},\qquad F_i(x)=\frac{x+1}{2}+\frac{\theta_i}{4}(x^2-1),\qquad |\theta_i|\le1 .
+\end{equation}
+Con $\theta_i>0$ la masa se carga hacia la derecha; con $\theta_i<0$, hacia la izquierda. Este apunte
+cuenta las herramientas para resolverlo y la solución completa.
+
+% =====================================================================
+\section{Herramienta 1: clases de Fréchet y comonotonía}\label{sec:frechet}
+% =====================================================================
+
+\begin{definicion}
+La \emph{clase de Fréchet} $\mathcal F(F_1,\dots,F_d)$ es el conjunto de leyes en $\R^d$ con
+marginales $F_1,\dots,F_d$. A cada elemento se lo llama \emph{acoplamiento}.
+\end{definicion}
+
+Dos hechos básicos, que vas a usar todo el tiempo:
+\begin{enumerate}
+\item \textbf{Nunca es vacía}: la ley independiente está siempre.
+\item \textbf{Es compacta} (en la topología débil) si las marginales son fijas: las marginales
+      controlan las colas, así que la familia es ajustada (Prokhorov). Por lo tanto, si $c$ es
+      continua y acotada, $\sup\E\,c(X)$ \emph{se alcanza}. En nuestro problema $c=x_1x_2x_3$ en
+      $[-1,1]^3$, así que siempre hay un acoplamiento óptimo.
+\end{enumerate}
+
+\begin{definicion}
+$(X_1,\dots,X_d)$ es \emph{comonótono} si $X_i=F_i^{-1}(U)$ para una misma $U$ uniforme en $[0,1]$:
+todos crecen juntos.
+\end{definicion}
+
+\begin{conexion}[Conexión con lo que ya sabés: orden de riesgos]
+La comonotonía es la dependencia ``peor'' para la suma en orden convexo: si $S^c$ es la suma
+comonótona, $\sum X_i\le_{cx}S^c$ para cualquier acoplamiento (Kaas et al.\ \cite{Kaas2008},
+capítulo 7, ``Ordering of risks''). Para el producto de \emph{dos} variables positivas pasa lo mismo:
+$\E[XY]$ es máximo en la comonotonía (desigualdad de reordenamiento). El problema de este apunte es
+qué queda de eso con tres variables que pueden ser negativas.
+\end{conexion}
+
+\subsection{La cota universal}
+Escribí $X_i=\sgn(X_i)\,|X_i|$. Entonces
+\[
+\E[X_1X_2X_3]\le\E\bigl[|X_1||X_2||X_3|\bigr]\le\E\Bigl[\textstyle\prod_iG_i^{-1}(U)\Bigr],
+\]
+donde $G_i$ es la ley de $|X_i|$. La segunda desigualdad es reordenamiento: con tres variables
+\emph{positivas}, el producto esperado es máximo cuando se ordenan juntas.
+
+\begin{ejemplo}[los módulos de \eqref{eq:lineal} son uniformes]\label{ej:modulos}
+$|X_i|$ tiene densidad $f_i(w)+f_i(-w)=\tfrac{1+\theta_iw}{2}+\tfrac{1-\theta_iw}{2}=1$ en $[0,1]$,
+\emph{cualquiera sea} $\theta_i$. Así que la cota universal es $\E[W^3]=\int_0^1w^3\,dw=\tfrac14$, con
+$W$ uniforme. (También sale por Hölder: $\E|X_1X_2X_3|\le\prod_i(\E|X_i|^3)^{1/3}=\tfrac14$.)
+\end{ejemplo}
+
+¿Se alcanza el $\tfrac14$? Hace falta $|X_1|=|X_2|=|X_3|=W$ y, además, que el producto sea $\ge0$
+siempre, o sea, una cantidad \emph{par} de signos negativos. Dado el nivel $|X_i|=w$, el signo de
+$X_i$ es negativo con probabilidad
+\begin{equation}\label{eq:qw}
+q_i(w)=\frac{f_i(-w)}{f_i(w)+f_i(-w)}=\frac{1-\theta_iw}{2}.
+\end{equation}
+Esa probabilidad la fija la marginal: no la elegimos nosotros. La pregunta pasa a ser puramente
+combinatoria: \emph{¿hay una ley de signos con marginales $q_i(w)$ y paridad par?}
+
+% =====================================================================
+\section{Herramienta 2: el politopo de paridad}\label{sec:paridad}
+% =====================================================================
+
+\begin{idea}
+Una ley de signos es una ley sobre los $2^d$ vértices del cubo $\{0,1\}^d$ (1 = negativo). Su vector
+de marginales $q=(q_1,\dots,q_d)$ es el promedio de los vértices. ``Paridad par siempre'' quiere decir
+que la ley vive en los vértices con una cantidad par de unos. Las marginales alcanzables son
+entonces la cápsula convexa de esos vértices: un politopo.
+\end{idea}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.3, x={(1cm,0cm)}, y={(0.42cm,0.32cm)}, z={(0cm,1cm)},
+  v/.style={circle, inner sep=1.6pt}]
+\coordinate (O) at (0,0,0); \coordinate (A) at (1,0,0); \coordinate (B) at (0,1,0); \coordinate (C) at (0,0,1);
+\coordinate (AB) at (1,1,0); \coordinate (AC) at (1,0,1); \coordinate (BC) at (0,1,1); \coordinate (ABC) at (1,1,1);
+\draw[black!35] (O)--(A)--(AB)--(B)--cycle; \draw[black!35] (C)--(AC)--(ABC)--(BC)--cycle;
+\draw[black!35] (O)--(C); \draw[black!35] (A)--(AC); \draw[black!35] (B)--(BC); \draw[black!35] (AB)--(ABC);
+\fill[cdos, opacity=0.18] (O)--(AB)--(AC)--cycle; \fill[cdos, opacity=0.12] (O)--(AC)--(BC)--cycle;
+\fill[cdos, opacity=0.10] (AB)--(AC)--(BC)--cycle;
+\draw[cdos, thick] (O)--(AB)--(AC)--cycle; \draw[cdos, thick] (O)--(BC); \draw[cdos, thick] (AB)--(BC); \draw[cdos, thick] (AC)--(BC);
+\foreach \p in {O,AB,AC,BC} \node[v, fill=cdos] at (\p) {};
+\foreach \p in {A,B,C,ABC} \node[v, fill=white, draw=ctres, thick] at (\p) {};
+\node[below left, font=\scriptsize] at (O) {$000$};
+\node[below right, font=\scriptsize] at (A) {$100$};
+\node[right, font=\scriptsize] at (B) {$010$};
+\node[left, font=\scriptsize] at (C) {$001$};
+\node[right, font=\scriptsize] at (AB) {$110$};
+\node[right, font=\scriptsize] at (AC) {$101$};
+\node[above left, font=\scriptsize] at (BC) {$011$};
+\node[above right, font=\scriptsize] at (ABC) {$111$};
+\end{tikzpicture}
+\caption{El cubo de signos para $d=3$ (1 = negativo). Los vértices pares (verdes) forman un
+tetraedro: el politopo de paridad par. Cada vértice impar (anaranjado) queda cortado por una de las
+cuatro caras del tetraedro, que son las desigualdades \eqref{eq:jeroslow}.}\label{fig:cubo}
+\end{figure}
+
+Para un conjunto $S\subset\{1,\dots,d\}$ definí
+\[
+g_q(S)=\sum_{i\in S}(1-q_i)+\sum_{i\notin S}q_i=\E\,|T\,\triangle\,S| ,
+\]
+donde $T$ es el conjunto (aleatorio) de coordenadas negativas: es la distancia de Hamming esperada
+entre $T$ y $S$. Jeroslow \cite{Jeroslow} describió el politopo de paridad par:
+\begin{equation}\label{eq:jeroslow}
+q\in\operatorname{conv}\{\mathbf 1_T:|T|\text{ par}\}\iff q\in[0,1]^d\ \text{ y }\ g_q(S)\ge1\ \text{ para todo }|S|\text{ impar}.
+\end{equation}
+La necesidad es fácil y vale la pena entenderla: si $|T|$ es par y $|S|$ impar, entonces $T\ne S$,
+así que $|T\triangle S|\ge1$; tomando esperanza, $g_q(S)\ge1$.
+
+\begin{proposicion}[signos con módulos fijos; consecuencia directa de Jeroslow]\label{prop:signos}
+Sean $X_i\in\{-c_i,c_i\}$, $c_i>0$, con $q_i=\Prob(X_i<0)$. Entonces
+\[
+\sup\E\Bigl[\prod_iX_i\Bigr]=\prod_ic_i\,(1-2\delta),\qquad\delta=\max\Bigl(0,\max_{|S|\text{ impar}}\bigl(1-g_q(S)\bigr)\Bigr).
+\]
+A lo sumo un $S$ impar tiene $g_q(S)<1$. El óptimo pone masa $\delta$ en ese patrón $S$ y el resto en
+patrones pares.
+\end{proposicion}
+
+\begin{proof}[Idea de la prueba]
+$\prod X_i=\prod c_i\,(-1)^{|T|}$, así que hay que minimizar $\Prob(|T|\text{ impar})$.
+\emph{Cota inferior:} $1-|T\triangle S|\le\mathbf 1\{|T|\text{ impar}\}$ para todo $T$ si $|S|$ es
+impar; tomando esperanza, $\Prob(|T|\text{ impar})\ge1-g_q(S)$. \emph{A lo sumo uno violado:} si
+$S\ne S'$ son impares, $g(S)+g(S')\ge|S\triangle S'|\ge2$. \emph{Construcción:} se saca masa
+$\delta$ al vértice $S$; lo que queda, renormalizado, cumple \eqref{eq:jeroslow}.
+\end{proof}
+
+\begin{ejemplo}\label{ej:signos}
+$d=3$, $c_i=1$ y $q=(0.8,0.8,0.8)$: cada variable es negativa con probabilidad $0.8$. Con
+$S=\{1,2,3\}$, $g=3\cdot0.2=0.6<1$, así que $\delta=0.4$ y $\sup\E[X_1X_2X_3]=1-0.8=0.2$. El
+óptimo: con probabilidad $0.4$ los tres negativos; con probabilidad $0.6$, exactamente dos negativos,
+eligiendo el par al azar (cada coordenada es negativa en $2/3$ de esos casos, y
+$0.4+0.6\cdot\tfrac23=0.8$). Fijate que el óptimo \emph{acepta} una masa impar, pero la concentra en un
+solo patrón.
+\end{ejemplo}
+
+\subsection{Cuándo se alcanza el $\tfrac14$}
+Aplicando \eqref{eq:jeroslow} nivel a nivel con $q(w)$ de \eqref{eq:qw}:
+
+\begin{corolario}[Blier-Wong y Chen \cite{BWC}, Teorema 1 y Ejemplo 1]\label{cor:cuarto}
+Con densidades \eqref{eq:lineal}, $M_3=\tfrac14$ si y sólo si
+\[
+\theta_1+\theta_2+\theta_3\ge-1\quad\text{y}\quad\theta_j+\theta_k-\theta_i\le1\ \text{ para todo }i .
+\]
+\end{corolario}
+\begin{proof}
+Hace falta paridad par en casi todo nivel $w$. Cada $g_{q(w)}(S)$ es afín en $w$ y vale $\tfrac32$ en
+$w=0$, así que alcanza con mirar $w=1$, donde $q_i=(1-\theta_i)/2$. Con $S=\{1,2,3\}$ sale
+$\sum_i(1+\theta_i)/2\ge1$; con $S=\{i\}$ sale la otra.
+\end{proof}
+
+\begin{idea}[: los niveles altos mandan]
+El riesgo de paridad está en los niveles $w$ cercanos a $1$, donde $q_i(w)=(1-\theta_iw)/2$ está más
+lejos de $\tfrac12$. Si la paridad par es posible en el nivel más alto, lo es en todos.
+\end{idea}
+
+% =====================================================================
+\section{Herramienta 3: dualidad y certificados}\label{sec:dual}
+% =====================================================================
+
+\begin{idea}
+Para probar que un acoplamiento es \emph{óptimo} no hace falta compararlo con todos los demás. Basta
+exhibir funciones $\varphi_i$ de una variable con $\sum_i\varphi_i(x_i)\ge x_1x_2x_3$ en todo el
+cubo. Esas funciones son un \emph{certificado}: dan una cota superior que vale para cualquier
+acoplamiento. Si además hay igualdad en el soporte de tu plan, el plan es óptimo. Es la misma lógica
+que el dual de programación lineal.
+\end{idea}
+
+\begin{lema}[dualidad débil]\label{lem:debil}
+Si $\varphi_1(x_1)+\varphi_2(x_2)+\varphi_3(x_3)\ge x_1x_2x_3$ en $[-1,1]^3$, entonces, para todo
+acoplamiento, $\E[X_1X_2X_3]\le\sum_i\E\varphi_i(X_i)$. El lado derecho depende sólo de las
+marginales.
+\end{lema}
+\begin{proof}Tomá esperanza en la desigualdad puntual.\end{proof}
+
+La dualidad fuerte (que el ínfimo de las cotas duales es exactamente $M_3$) es el teorema de
+Kantorovich, en versión multimarginal; ver Villani \cite{Villani2003}, capítulo ``The Kantorovich
+duality'', y Rüschendorf \cite{Ruschendorf2013}, capítulo 2, ``Fréchet classes, risk bounds, and
+duality theory''. Acá no la usamos: siempre construimos el certificado explícitamente.
+
+\subsection{Cómo se encuentra un certificado}
+Sea $g(x)=\sum_i\varphi_i(x_i)-x_1x_2x_3$. Queremos $g\ge0$ con $g=0$ en el soporte del plan. En un
+punto del soporte interior al cubo, $g$ tiene un mínimo, así que su gradiente se anula:
+\begin{equation}\label{eq:kkt}
+\varphi_i'(x_i)=\prod_{j\ne i}x_j\qquad\Longleftrightarrow\qquad \psi_i(x_i):=x_i\varphi_i'(x_i)=x_1x_2x_3=:P .
+\end{equation}
+Es la herramienta central: \textbf{en el soporte de un plan óptimo, $\psi_i(x_i)$ vale lo mismo en las
+tres coordenadas, y ese valor común es el producto $P$}. Si el plan está armado con piezas en las que
+cada punto tiene un ``nivel'' $P$, el candidato es $\varphi_i'(x)=P(x)/x$.
+
+Para verificar $g\ge0$ se buscan \emph{todos} los puntos críticos de $g$ y se comprueba que $g\ge0$
+en cada uno, más el borde del cubo. Si $\psi_i$ es monótona a cada lado del $0$, para cada nivel $P$
+hay a lo sumo un $x_i<0$ y un $x_i>0$ con $\psi_i(x_i)=P$, y los críticos se clasifican por patrón de
+signos. En el borde: si $\varphi_i'(\pm1)=\pm1$, las condiciones de Karush--Kuhn--Tucker dejan sólo
+las esquinas de paridad par.
+
+\begin{ejemplo}[el caso uniforme, $\theta=0$]\label{ej:uniforme}
+Tomá $\varphi(x)=|x|^3/3$ en las tres coordenadas. Por la desigualdad entre medias aritmética y
+geométrica,
+\[
+\frac{|x_1|^3+|x_2|^3+|x_3|^3}{3}\ge|x_1x_2x_3|\ge x_1x_2x_3,
+\]
+con igualdad si y sólo si $|x_1|=|x_2|=|x_3|$ y el producto es $\ge0$. Así que
+$M_3\le3\E|X|^3/3=\tfrac14$, y el plan ``módulos iguales, signos pares'' alcanza la cota. Con
+$q_i=\tfrac12$, una ley par es: los cuatro patrones $\emptyset,\{1,2\},\{1,3\},\{2,3\}$ con
+probabilidad $\tfrac14$ cada uno. Acá $\psi(x)=|x|^3$ y el nivel es $P=w^3$.
+\end{ejemplo}
+
+% =====================================================================
+\section{Herramienta 4: mezclabilidad completa y conjunta}\label{sec:mezcla}
+% =====================================================================
+
+\begin{idea}
+A veces el óptimo necesita un tramo donde el producto sea \emph{constante}. Con logaritmos,
+producto constante es suma constante: $\log|X_1|+\log|X_2|+\log|X_3|=\text{cte}$. ``¿Se pueden
+acoplar estas leyes para que la suma sea constante?'' es exactamente la pregunta de la
+mezclabilidad.
+\end{idea}
+
+\begin{definicion}
+Una ley $F$ es \emph{$n$-completamente mezclable} si hay $Y_1,\dots,Y_n\sim F$ con $Y_1+\dots+Y_n$
+constante. Leyes $F_1,\dots,F_n$ son \emph{conjuntamente mezclables} si hay $Y_i\sim F_i$ con suma
+constante. La constante es forzosamente $\sum_i\E Y_i$.
+\end{definicion}
+
+\begin{ejemplo}
+La uniforme en $[0,1]$ es $2$-completamente mezclable: $Y_2=1-Y_1$. Para $n=3$ también lo es,
+aunque la construcción ya no es una línea; sale del teorema siguiente.
+\end{ejemplo}
+
+Hay una condición necesaria evidente. Si $Y_i\in[a_i,b_i]$ y la suma es $\sum\mu_i$ ($\mu_i=\E Y_i$),
+entonces $Y_1=\sum\mu_i-\sum_{j\ne1}Y_j\ge\sum\mu_i-\sum_{j\ne1}b_j$, y eso tiene que ser compatible
+con $Y_1\le b_1$, etc. Wang y Wang mostraron que, con densidades monótonas, esta condición de medias
+también es suficiente:
+
+\begin{teorema}[Wang y Wang \cite{WW2011}, Cor.~2.9; Wang y Wang \cite{WW2016}, Thm.~3.2]\label{thm:ww}
+\leavevmode
+\begin{enumerate}
+\item Una ley con densidad creciente en $[a,b]$ y media $\mu$ es $n$-completamente mezclable si
+      $\mu\le b-\frac{b-a}{n}$ (y la condición también es necesaria).
+\item Leyes con densidades decrecientes en $[a_i,b_i]$, con $\ell_i=b_i-a_i$, son conjuntamente
+      mezclables si y sólo si
+      \[
+      \textstyle\sum_ia_i+\max_i\ell_i\ \le\ \sum_i\mu_i\ \le\ \sum_ib_i-\max_i\ell_i .
+      \]
+      Por reflexión $Y\mapsto-Y$ vale lo mismo con densidades crecientes (observación que sigue
+      al teorema en \cite{WW2016}); la necesidad es su Teorema 2.1(a).
+\end{enumerate}
+\end{teorema}
+
+\begin{ejemplo}
+La densidad $2y$ en $[0,1]$ es creciente, con media $\tfrac23$. Con $n=3$, $b-\frac{b-a}{n}=\tfrac23$:
+está \emph{justo} en el borde, y es $3$-completamente mezclable. En nuestro problema el bloque
+negativo siempre aparece en el borde de la condición: la ecuación que lo define es ``la media está
+exactamente en el extremo''.
+\end{ejemplo}
+
+\begin{conexion}[Conexión: coasimetría y VaR]
+Bernard, Chen, Rüschendorf y Vanduffel \cite{BCRV} (Proposición 3.2) usan un bloque de producto
+constante como caso de igualdad. En el VaR de una suma, el peor caso también es ``cola comonótona
+más un bloque mezclable'' (Embrechts, Puccetti y Rüschendorf \cite{EPR2013}). Acá aparece la misma
+arquitectura, pero con productos.
+\end{conexion}
+
+% =====================================================================
+\section{Por qué todo depende de un solo número, \texorpdfstring{$\sigma$}{sigma}}\label{sec:sigma}
+% =====================================================================
+
+\subsection{Cambiar dos signos}
+Si cambiás el signo de $X_j$ y de $X_k$, el producto $X_1X_2X_3$ no cambia y las densidades pasan a
+tener $-\theta_j$ y $-\theta_k$. Así que $M_3(\theta)$ es invariante bajo esos cambios. Las cuatro
+desigualdades del Corolario~\ref{cor:cuarto} son $\varepsilon\cdot\theta\ge-1$ para
+\[
+\varepsilon\in\{(1,1,1),\,(1,-1,-1),\,(-1,1,-1),\,(-1,-1,1)\},
+\]
+y definimos
+\[
+\boxed{\ \sigma(\theta)=\min_\varepsilon\ \varepsilon\cdot\theta\ }
+\]
+Tres hechos elementales:
+\begin{enumerate}
+\item $\sigma\le0$ siempre, porque las cuatro $\varepsilon$ suman $(0,0,0)$ y el mínimo es a lo
+      sumo el promedio. Y $\sigma\ge-3$.
+\item \textbf{A lo sumo una desigualdad falla}: si fallaran dos, sumándolas saldría $2\theta_i<-2$.
+\item Cambiando dos signos se puede suponer que el mínimo es $\varepsilon=(1,1,1)$:
+      $\sigma=\theta_1+\theta_2+\theta_3$. Le decimos \emph{marco normalizado}. Ahí, si $\sigma<-1$,
+      vale $\theta_i+\theta_k<0$ para todo par, así que a lo sumo una $\theta_i$ es positiva.
+\end{enumerate}
+
+\subsection{Los dos umbrales}
+\begin{lema}\label{lem:umbrales}
+En el marco normalizado:
+\begin{enumerate}
+\item $\sigma\ge-1$ si y sólo si la paridad par es posible en el nivel de módulos más alto, $w=1$
+      (Corolario~\ref{cor:cuarto}).
+\item Si $\sigma<-2$, \emph{todo} acoplamiento tiene $\Prob(X_1,X_2,X_3<0)\ge\frac{-\sigma-2}{4}>0$:
+      el producto negativo es inevitable.
+\item Si $\sigma\ge-2$, hay acoplamientos con $X_1X_2X_3\ge0$ casi seguro.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(2) $\Prob(X_i<0)=F_i(0)=\tfrac12-\tfrac{\theta_i}{4}$, y por Bonferroni
+$\Prob(\cap_i\{X_i<0\})\ge\sum_iF_i(0)-2=\frac{-\sigma-2}4$. (3) Aplicá \eqref{eq:jeroslow} a los
+signos solos, con $q_i=F_i(0)$: con $S=\{1,2,3\}$ sale $\sigma\ge-2$; con $S=\{i\}$ sale
+$\theta_j+\theta_k-\theta_i\le2$, que vale en el marco normalizado. Primero se acoplan los signos con
+paridad par y después cada $X_i$ con su signo.
+\end{proof}
+
+\begin{idea}[: $\sigma$ mide cuánta paridad hay que romper]
+Con $\sigma\ge-1$ la paridad par se puede imponer nivel a nivel: no se rompe nada. Con
+$-2\le\sigma<-1$ no se puede nivel a nivel, pero sí globalmente: hay que \emph{descomonotonizar} los
+módulos (las ``patas'' de la Sección~\ref{sec:piezas}) y el producto sigue siendo $\ge0$. Con
+$\sigma<-2$ ni siquiera globalmente: una masa de producto negativo es inevitable, y lo mejor es
+hacerla de producto \emph{constante y chico} (el bloque mezclable).
+\end{idea}
+
+\subsection{El tamaño del bloque depende sólo de \texorpdfstring{$\sigma$}{sigma}}
+En la fase 2 el plan termina en un cubo $[-\beta,\beta]^3$. La condición para que las patas
+desemboquen en el vértice $(-\beta,-\beta,\beta)$ y sus permutaciones es
+$F_i(-\beta)+F_j(\beta)+F_k(\beta)=2$. Pero
+\[
+F_i(-\beta)+F_j(\beta)+F_k(\beta)=\frac32+\frac\beta2-\frac{(1-\beta^2)\,\sigma}{4},
+\]
+que no depende de $i$: sólo entra $\sum\theta=\sigma$ (Ejercicio~\ref{ej:beta}). La ecuación se
+factoriza como $(1-\beta)\bigl(2+\sigma(1+\beta)\bigr)=0$, así que
+\[
+\boxed{\ \beta=\frac{2}{|\sigma|}-1\ }
+\]
+que va de $1$ (en $\sigma=-1$: todo es bloque) a $0$ (en $\sigma=-2$: no queda bloque).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.86\textwidth, height=5.6cm, xmin=-3, xmax=0, ymin=0, ymax=1.08,
+  xlabel={$\sigma=\min_\varepsilon\varepsilon\cdot\theta$}, ylabel={$\beta$ (tamaño del bloque de paridad)},
+  xtick={-3,-2.5,-2,-1.5,-1,-0.5,0}, ytick={0,0.25,0.5,0.75,1}, clip=false]
+\fill[ctres, opacity=0.13] (axis cs:-3,0) rectangle (axis cs:-2,1.08);
+\fill[cdos, opacity=0.13] (axis cs:-2,0) rectangle (axis cs:-1,1.08);
+\fill[cuno, opacity=0.13] (axis cs:-1,0) rectangle (axis cs:0,1.08);
+\addplot[cdos!70!black, very thick, domain=-2:-1, samples=60] {2/abs(x)-1};
+\addplot[cuno!70!black, very thick] coordinates {(-1,1) (0,1)};
+\draw[black, dashed] (axis cs:-2,0) -- (axis cs:-2,1.08);
+\draw[black, dashed] (axis cs:-1,0) -- (axis cs:-1,1.08);
+\node[font=\scriptsize, align=center, text=ctxt] at (axis cs:-2.5,0.62) {\textbf{fase 3}\\patas +\\bloque negativo\\mezclable\\$\Prob(\text{producto}<0)>0$};
+\node[font=\scriptsize, align=center, text=ctxt] at (axis cs:-1.68,0.84) {\textbf{fase 2}\\patas + bloque\\de paridad};
+\node[font=\scriptsize, align=center, text=ctxt] at (axis cs:-0.5,0.62) {\textbf{fase 1}\\un solo bloque\\$M_3=1/4$};
+\node[font=\scriptsize, text=cdos!60!black, anchor=west] at (axis cs:-1.62,0.2) {$\beta=2/|\sigma|-1$};
+\end{axis}
+\end{tikzpicture}
+\caption{El diagrama de fases. En la fase 1 el bloque es todo $[-1,1]$ ($\beta=1$). En la fase 2 el
+bloque de paridad $[-\beta,\beta]^3$ se achica hasta desaparecer en $\sigma=-2$. En la fase 3 el
+bloque es negativo, con producto constante.}\label{fig:fases}
+\end{figure}
+
+% =====================================================================
+\section{Las piezas del óptimo: patas y bloque}\label{sec:piezas}
+% =====================================================================
+
+\begin{idea}
+Cuando la paridad falla en los niveles altos, el óptimo no deja los módulos comonótonos. En cambio
+arma \emph{patas}: en cada pata, dos coordenadas van juntas hacia la izquierda (negativas y grandes en
+módulo) y la tercera va hacia la derecha. Dos negativos y un positivo dan producto positivo, y las
+tres colas se consumen al mismo ritmo. Cuando las colas se agotan, lo que queda en el medio se acopla
+como bloque.
+\end{idea}
+
+En el marco normalizado, una pata ``de tipo $i$'' es un punto que tiene el punto alto $r_i$ en la
+coordenada $i$ y los puntos bajos en las otras dos:
+\[
+(r_i,\ l_j,\ l_k),\qquad l_i=-a_i,\quad r_i=\rho\,a_i ,
+\]
+con un parámetro $\rho$ común: las tres razones $r_i/|l_i|$ tienen que ser iguales para que las
+tres patas tengan el mismo producto $P=\rho\,a_1a_2a_3$. Que las colas se consuman de manera
+compatible es el \emph{sistema de patas}:
+\begin{equation}\label{eq:patas}
+F_i(-a_i)+\sum_{j\ne i}F_j(\rho\,a_j)=2,\qquad i=1,2,3 .
+\end{equation}
+Son tres ecuaciones en cuatro incógnitas $(a_1,a_2,a_3,\rho)$: una curva, que arranca en
+$a=(1,1,1)$, $\rho=1$. La masa de la pata de tipo $i$ hasta ahí es $M_i=1-F_i(\rho a_i)$, y la
+masa total es $S=M_1+M_2+M_3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[yscale=2.3, xscale=1.0]
+% bloque
+\foreach \x in {0,3.5,7} {\fill[cbloque, opacity=0.25] (\x-0.18,-0.3333) rectangle (\x+0.18,0.3333);}
+% ejes
+\foreach \x/\n in {0/1,3.5/2,7/3} {
+  \draw[black, thick] (\x,-1) -- (\x,1);
+  \node[below, font=\small] at (\x,-1.04) {$X_\n$};
+  \draw (\x-0.06,1) -- (\x+0.06,1); \draw (\x-0.06,-1) -- (\x+0.06,-1); \draw (\x-0.06,0) -- (\x+0.06,0);
+}
+\node[left, font=\scriptsize] at (-0.1,1) {$1$}; \node[left, font=\scriptsize] at (-0.1,0) {$0$}; \node[left, font=\scriptsize] at (-0.1,-1) {$-1$};
+% patas tipo 3: (l,l,r)
+\foreach \l/\r in {-1.0/1.0, -0.8355/0.7834, -0.6/0.544, -0.3333/0.3333} {\draw[ctres, thick] (0,\l) -- (3.5,\l) -- (7,\r);}
+% patas tipo 1: (r,l,l)
+\foreach \l/\r in {-1.0/1.0, -0.8355/0.7834, -0.6/0.544, -0.3333/0.3333} {\draw[cuno, thick, dashed] (0,\r) -- (3.5,\l) -- (7,\l);}
+% patas tipo 2: (l,r,l)
+\foreach \l/\r in {-1.0/1.0, -0.8355/0.7834, -0.6/0.544, -0.3333/0.3333} {\draw[cdos, thick, dotted] (0,\l) -- (3.5,\r) -- (7,\l);}
+% bloque: ejemplos de puntos pares
+\draw[cbloque!80!black, thick] (0,0.2) -- (3.5,0.2) -- (7,0.2);
+\draw[cbloque!80!black, thick] (0,-0.12) -- (3.5,0.12) -- (7,-0.12);
+\draw[decorate, decoration={brace, amplitude=4pt}] (7.35,0.3333) -- (7.35,-0.3333) node[midway, right=5pt, font=\scriptsize, align=left] {bloque $[-\beta,\beta]^3$\\módulos iguales,\\signos pares};
+\node[font=\scriptsize, ctres, anchor=west] at (7.1,0.92) {pata tipo 3: $(l,l,r)$};
+\node[font=\scriptsize, cuno, anchor=east] at (-0.15,0.62) {tipo 1: $(r,l,l)$};
+\node[font=\scriptsize, cdos!80!black, anchor=south] at (3.5,1.03) {tipo 2: $(l,r,l)$};
+\end{tikzpicture}
+\caption{Patas y bloque en coordenadas paralelas, para $\theta=(-0.5,-0.5,-0.5)$ ($\sigma=-1.5$,
+$\beta=1/3$). Cada línea quebrada es un punto del soporte: une el valor de $X_1$, $X_2$ y $X_3$. Las
+patas empiezan en las esquinas $(\pm1,\pm1,\pm1)$ pares y terminan en el borde del bloque
+(sombreado). Adentro del bloque, dos ejemplos de puntos con módulos iguales y paridad par.
+Valores de $Q(u)$ y $Q(1-u/2)$ para $u=0,\,0.12,\,0.28,\,4/9$.}\label{fig:patas}
+\end{figure}
+
+\begin{lema}[cantidad conservada]\label{lem:A}
+Sobre una solución de \eqref{eq:patas}, la masa que queda dentro de $[l_i,r_i]$ es la misma en las
+tres coordenadas, $K=1-S$, y
+\[
+K=\frac{1+\rho}{2}\,a_i-\frac{\theta_i(1-\rho^2)}{4}\,a_i^2,\qquad i=1,2,3 .
+\]
+\end{lema}
+Esto es lo que hace que, al final, el bloque tenga la misma masa en las tres coordenadas. Derivando
+\eqref{eq:patas} se obtiene una fórmula cerrada para las tasas $m_i=dM_i/dS$ (Lema B del proyecto);
+lo que hay que probar es que $0<m_i<1$ a lo largo de toda la curva, porque eso dice que cada cola se
+consume en el sentido correcto. La parte $m_i<1$ es inmediata; $m_i>0$ es la \emph{condición C}.
+
+% =====================================================================
+\section{El teorema principal}\label{sec:teorema}
+% =====================================================================
+
+\begin{teorema}[diagrama de fases; marco normalizado, $|\theta_i|<1$]\label{thm:fases}
+Sea $\sigma=\theta_1+\theta_2+\theta_3$.
+\begin{enumerate}
+\item \textbf{Fase 1} ($\sigma\ge-1$): $M_3=\tfrac14$ (Blier-Wong y Chen). Plan: módulos iguales,
+      signos pares en cada nivel. Dual: $\varphi_i(x)=|x|^3/3$.
+\item \textbf{Fase 2} ($-2<\sigma<-1$): con $\beta=2/|\sigma|-1$, la curva de \eqref{eq:patas} va de
+      $S=0$ a $S=1-\beta$ con $\rho\in(0,1]$, $0<m_i<1$, y termina en $a=(\beta,\beta,\beta)$,
+      $\rho=1$. Entonces
+      \[
+      M_3=\int_0^{1-\beta}P\,dS+\frac{\beta^4}{4}.
+      \]
+      Plan: patas y después el bloque de paridad $[-\beta,\beta]^3$ (módulos iguales, signos pares).
+      Dual: $\varphi_i'(x)=P/x$ en las patas y $\varphi_i'(x)=x|x|$ en el bloque.
+      \estado{demostrado; usa un certificado por intervalos para la condición C; revisado internamente}
+\item \textbf{Fase 3} ($\sigma<-2$): todas las $\theta_i<0$. La curva pasa por $\rho=0$ y sigue con
+      $\rho<0$ hasta un $\rho_T\in(-\tfrac15,-0.1165)$, la primera raíz de la condición de medias de
+      Wang--Wang. Entonces, con $S_T$ la masa de las patas y $\kappa_b=|\rho_T|\,a_1a_2a_3$,
+      \[
+      M_3=\int_0^{S_T}P\,dS-\kappa_b\,(1-S_T).
+      \]
+      Plan: patas (con $\rho<0$ las tres coordenadas de la pata son negativas) y después un bloque
+      negativo donde los $\log|X_i|$ son conjuntamente mezclables, de modo que $X_1X_2X_3=-\kappa_b$.
+      Dual: $\varphi_i'=P/x$ en las patas y $-\kappa_b/x$ en el bloque.
+      \estado{demostrado; usa otro certificado por intervalos; revisado internamente}
+\end{enumerate}
+\end{teorema}
+
+\subsection{Cómo se prueba la fase 2, en cuatro pasos}
+\begin{enumerate}
+\item \textbf{La curva existe y llega al cruce.} Mientras $a_i>0$ y $\rho\in(0,1]$ la ecuación
+      diferencial es suave. La curva sólo podría salir del dominio de tres maneras. $\rho\to0$ es
+      imposible, porque el Lema~\ref{lem:A} daría $K=-\tfrac12-\tfrac\sigma4<0$. $a_i\to0$ también,
+      porque las masas no cerrarían. Queda $\rho\to1$, y ahí el Lema~\ref{lem:A} da $a_i=K=\beta$.
+\item \textbf{Condición C.} Se reduce a una desigualdad en dos variables, $\Phi(w,t)<1$, en una
+      región acotada usando la masa recorrida. Se certifica con aritmética de intervalos.
+\item \textbf{Dual.} $\psi_i=x\varphi_i'$ vale $P$ en las patas y $|x|^3$ en el bloque, y es monótona a
+      cada lado del $0$. Clasificando por patrón de signos: $(r,l,l)$ son las patas; $(r,r,r)$ tiene
+      producto $\rho^2P<P$; los patrones impares dan producto negativo; en el bloque vale la
+      desigualdad entre medias del Ejemplo~\ref{ej:uniforme}.
+\item \textbf{La esquina $(1,1,1)$.} Es la única esquina par que no es comienzo de pata:
+      $g(1,1,1)=2\int_{-1}^1\varphi_i'>0$, por una integración por partes.
+\end{enumerate}
+
+\begin{idea}[: el bloque no es ``donde la paridad es posible'']
+Con $\theta=(-0.5,-0.5,-0.5)$, la paridad par es posible nivel a nivel exactamente cuando
+$q(w)=(1+0.5w)/2\le\tfrac23$, o sea $w\le\tfrac23$. Uno esperaría un bloque de tamaño $\tfrac23$. Pero
+$\beta=2/1.5-1=\tfrac13$: las patas consumen también masa de los niveles bajos, y el bloque que queda
+es más chico. La frontera la decide el balance de masas \eqref{eq:patas}, no la paridad nivel a nivel.
+\end{idea}
+
+% =====================================================================
+\section{Una forma cerrada: la familia \texorpdfstring{$(t,-t,0)$}{(t,-t,0)}}\label{sec:cerrada}
+% =====================================================================
+
+Con $\theta=(t,-t,0)$, cambiando los signos de $X_1$ y $X_3$ se llega a $(-t,-t,0)$, con
+$\sigma=-2t$. Es fase 1 si $t\le\tfrac12$ y fase 2 si $t>\tfrac12$.
+
+\begin{teorema}[forma cerrada]\label{thm:t}
+Para $\tfrac12<t\le1$, con $\beta=(1-t)/t$, el camino de las patas es un arco de la elipse
+$t(2a^2-ab+b^2)-4a+2b+2-2t=0$, entre $(1,1)$ y $(\beta,\beta)$, y
+\[
+\begin{aligned}
+M_3(t)={}&\frac{(1-t)^4}{4t^4}+\frac{(2t-1)(287t^4-574t^3+4128t^2-3841t+1937)}{5145\,t^4}\\
+&-\frac{4\sqrt7\,(t^2-t+1)(7t^2-7t+8)^2}{2401\,t^4}\arctan\frac{\sqrt7\,(2t-1)}{5}.
+\end{aligned}
+\]
+\estado{demostrado sin computadora, salvo la verificación simbólica de la primitiva}
+\end{teorema}
+
+La idea: la elipse tiene un punto racional, $(1,1)$, así que se la parametriza por la pendiente $m$
+de la cuerda que pasa por él (como se hace con el círculo para obtener las ternas pitagóricas). El
+integrando pasa a ser racional en $m$, y una función racional se integra con logaritmos y
+arcotangentes. El $\sqrt7$ sale del discriminante de $m^2-m+2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.8\textwidth, height=5.2cm, xmin=-2.05, xmax=0, ymin=0.2385, ymax=0.2512,
+  xlabel={$\sigma=-2t$}, ylabel={$M_3$}, ytick={0.24,0.245,0.25}, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+  xtick={-2,-1.5,-1,-0.5,0}]
+\fill[cdos, opacity=0.13] (axis cs:-2,0.2385) rectangle (axis cs:-1,0.2512);
+\fill[cuno, opacity=0.13] (axis cs:-1,0.2385) rectangle (axis cs:0,0.2512);
+\addplot[cdos!70!black, very thick] coordinates {(-1.0000,0.250000) (-1.0500,0.250000) (-1.1000,0.249999) (-1.1500,0.249993) (-1.2000,0.249975) (-1.2500,0.249936) (-1.3000,0.249863) (-1.3500,0.249744) (-1.4000,0.249568) (-1.4500,0.249321) (-1.5000,0.248992) (-1.5500,0.248570) (-1.6000,0.248045) (-1.6500,0.247408) (-1.7000,0.246650) (-1.7500,0.245764) (-1.8000,0.244743) (-1.8500,0.243580) (-1.9000,0.242270) (-1.9500,0.240808) (-2.0000,0.239187)};
+\addplot[cuno!70!black, very thick] coordinates {(-1,0.25) (0,0.25)};
+\addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(-1.98,0.2398547)};
+\node[font=\scriptsize, anchor=west, text=ctxt] at (axis cs:-1.96,0.2394) {$(0.99,-0.99,0)$ del paper};
+\end{axis}
+\end{tikzpicture}
+\caption{$M_3$ en la familia $(t,-t,0)$, graficado contra $\sigma=-2t$. El déficit respecto de
+$\tfrac14$ arranca muy despacio: en $t=0.55$ es $1.1\cdot10^{-6}$. Por eso un programa lineal
+discretizado no distingue ``casi $\tfrac14$'' de $\tfrac14$.}\label{fig:mt}
+\end{figure}
+
+\begin{ejemplo}[el cruce racional para $t=0.99$]\label{ej:cruce}
+Con $t=0.99$, $\beta=0.01/0.99=\tfrac1{99}$. Verifiquemos que la cola izquierda de $X_1$ hasta
+$-\beta$ tiene masa $\tfrac{49}{198}$. Con $\theta_1=0.99=\tfrac{99}{100}$:
+\[
+F_1\bigl(-\tfrac1{99}\bigr)=\frac{98/99}{2}+\frac{99}{400}\Bigl(\frac{1}{9801}-1\Bigr)
+=\frac{49}{99}-\frac{99}{400}\cdot\frac{9800}{9801}=\frac{49}{99}-\frac{49}{198}=\frac{49}{198}.
+\]
+En el cruce los seis módulos valen exactamente $\tfrac1{99}$, y el bloque aporta
+$\beta^4/4\approx2.6\cdot10^{-9}$: casi nada, pero hace falta para que el plan sea exacto. El valor
+es $M_3=0.2398547335\ldots$.
+\end{ejemplo}
+
+% =====================================================================
+\section{Marginales idénticas}\label{sec:identicas}
+% =====================================================================
+
+Con $\theta_1=\theta_2=\theta_3=\theta<0$, $\sigma=3\theta$, y las fases se leen en $\theta$. Sea $Q$
+la inversa de $F_\theta$; las patas son $(Q(U),Q(U),Q(1-U/2))$ y sus permutaciones.
+\begin{itemize}
+\item[(C)] $\theta\ge-\tfrac13$: $M_3=\tfrac14$. Para $\theta=0$ ya estaba en Bernard et al.\
+      \cite{BCRV} (Teorema 3.1 y Corolario 3.1).
+\item[(B)] $-\tfrac23\le\theta\le-\tfrac13$: con $\beta=\frac{2}{3|\theta|}-1$ y $s=F(-\beta)$,
+      $M_3=\tfrac32\int_0^sQ(u)^2Q(1-u/2)\,du+\tfrac{\beta^4}4$. La prueba es totalmente analítica.
+      Por ejemplo, $M_3(-0.5)=0.2490618$.
+\item[(A)] $-1\le\theta<-\tfrac23$: patas hasta $s^*$ y después un bloque negativo de producto
+      constante $-\kappa$, donde $\log|X|$ es $3$-completamente mezclable (Teorema~\ref{thm:ww}(1),
+      justo en el borde). Para $\theta=-1$:
+      \[
+      M_3=\tfrac32\int_0^{s^*}Q(u)^2Q(1-u/2)\,du-\kappa\bigl(1-\tfrac32s^*\bigr)=0.1790246689\ldots,
+      \]
+      con $s^*\approx0.55243693$.
+\end{itemize}
+Por simetría ($X_1\mapsto-X_1$), $m_3(\theta)=-M_3(-\theta)$.
+
+% =====================================================================
+\section{Los dos ejemplos de Blier-Wong y Chen}\label{sec:ejemplos}
+% =====================================================================
+
+\begin{table}[ht]
+\centering
+\caption{Los ejemplos del paper. El BRA es el algoritmo de reordenamiento por bloques que usan
+ellos; da una cota inferior numérica.}\label{tab:ejemplos}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\theta$ & normalizado & $\sigma$ & fase & $M_3$ exacto & BRA del paper\\
+\midrule
+$(-0.99,-0.98,-0.97)$ & igual & $-2.94$ & 3 & $0.1845335\ldots$ & $\approx0.18$\\
+$(0.99,-0.99,0)$ & $(-0.99,-0.99,0)$ & $-1.98$ & 2 & $0.2398547335\ldots$ & $\approx0.24$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En el primero, $\rho_T=-0.1491$, el bloque negativo tiene masa $0.161$ y producto constante
+$-\kappa_b=-0.00495$. En el segundo, el bloque de paridad tiene tamaño $\tfrac1{99}$
+(Ejemplo~\ref{ej:cruce}). En los dos, dejar los módulos comonótonos y optimizar sólo los signos con
+la Proposición~\ref{prop:signos} da mucho menos ($-0.089$ y $0.101$): el óptimo \emph{necesita}
+romper la comonotonía.
+
+% =====================================================================
+\section{Qué es asistido por computadora y qué falta}\label{sec:falta}
+% =====================================================================
+
+\begin{itemize}
+\item \textbf{Aritmética de intervalos.} Dos desigualdades de la prueba general se verifican en
+      Python con \texttt{mpmath.iv}, partiendo el dominio en cajas: la condición C (unas $30\,000$
+      cajas) y el tramo $\rho<0$ de la fase 3 (unas $7\,500$ cajas). Es riguroso en la medida en que
+      lo sean la librería y los scripts; no está formalizado en Lean.
+\item \textbf{Lo abierto.} La estructura exacta en $\sigma=-2$ fuera de $(-1,-1,0)$ (el valor sale por
+      continuidad); los bordes $|\theta_i|=1$ (también por continuidad, salvo $\theta=-1$ idéntico y
+      $(1,-1,0)$, que están probados aparte); la unicidad de $\rho_T$ (no hace falta); densidades no
+      lineales; $d\ge4$.
+\end{itemize}
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+
+Los datos de cada obra se verificaron con su DOI; los capítulos, en el índice de Crossref.
+\begin{itemize}
+\item \textbf{Rüschendorf}, \emph{Mathematical Risk Analysis} \cite{Ruschendorf2013}. Capítulo 2,
+      ``Fréchet classes, risk bounds, and duality theory'' (clases de Fréchet y la dualidad que
+      usamos en la Sección~\ref{sec:dual}); capítulo 3, ``Convex order, excess of loss, and
+      comonotonicity''; capítulo 4, cotas para el VaR de una suma. Es el libro más cercano a este
+      apunte.
+\item \textbf{Villani}, \emph{Topics in Optimal Transportation} \cite{Villani2003}. El capítulo ``The
+      Kantorovich duality'' es la dualidad fuerte de la que el Lema~\ref{lem:debil} es la mitad fácil.
+\item \textbf{Nelsen}, \emph{An Introduction to Copulas} \cite{Nelsen2006}. Capítulo 2,
+      ``Definitions and basic properties'': cotas de Fréchet--Hoeffding y comonotonía en lenguaje de
+      cópulas.
+\item \textbf{Kaas, Goovaerts, Dhaene y Denuit}, \emph{Modern Actuarial Risk Theory} \cite{Kaas2008}.
+      Capítulo 7, ``Ordering of risks'': orden convexo y comonotonía, la versión actuarial.
+\item \textbf{Artículos.} Blier-Wong y Chen \cite{BWC} (el problema); Bernard, Chen, Rüschendorf y
+      Vanduffel \cite{BCRV} (coasimetría); Wang y Wang \cite{WW2011,WW2016} (mezclabilidad); Jeroslow
+      \cite{Jeroslow} (el politopo de paridad); Embrechts, Puccetti y Rüschendorf \cite{EPR2013}
+      (VaR y el BRA).
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:sig}
+Calculá $\sigma$ para $\theta=(0.5,0.7,-0.2)$. ¿En qué fase está? Llevalo al marco normalizado y
+calculá $\beta$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:signos2}
+Con $d=3$, $c_i=1$ y $q=(0.9,0.6,0.1)$, calculá $\sup\E[X_1X_2X_3]$ con la
+Proposición~\ref{prop:signos} y describí una ley óptima.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:beta}
+Probá la identidad $F_i(-\beta)+F_j(\beta)+F_k(\beta)=\frac32+\frac\beta2-\frac{(1-\beta^2)\sigma}{4}$
+y deducí $\beta=2/|\sigma|-1$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:bonf}
+Con $\theta=(-0.9,-0.8,-0.7)$, calculá la cota de Bonferroni para $\Prob(X_1,X_2,X_3<0)$. ¿Qué dice
+sobre el óptimo?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:sigmaneg}
+Mostrá que $\sigma(\theta)\le0$ para todo $\theta$, y que $\sigma=0$ si $\theta=(0,0,0)$. ¿Para qué
+$\theta\in[-1,1]^3$ vale $\sigma=-3$?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:dual}
+Verificá que $\varphi(x)=|x|^3/3$ es un certificado para $\theta=(0.2,-0.3,0.1)$ y que da
+$M_3\le\tfrac14$. ¿Por qué el mismo certificado sirve para cualquier $\theta$? ¿Por qué, entonces,
+no es siempre $M_3=\tfrac14$?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:mezcla}
+Mostrá que si $\log|X_1|+\log|X_2|+\log|X_3|=c$ con $X_i<0$, entonces $X_1X_2X_3=-e^c$. Con la
+densidad $2y$ en $[0,1]$ y $n=3$, chequeá la condición del Teorema~\ref{thm:ww}(1).
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:cerrada}
+Verificá que la forma cerrada del Teorema~\ref{thm:t} da $M_3(\tfrac12)=\tfrac14$, y que en $t=1$
+queda $\frac{1937}{5145}-\frac{256\sqrt7}{2401}\arctan\frac{\sqrt7}{5}$.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:sig}.} Las cuatro sumas: $(1,1,1)$: $1.0$; $(1,-1,-1)$: $0.5-0.7+0.2=0$;
+$(-1,1,-1)$: $-0.5+0.7+0.2=0.4$; $(-1,-1,1)$: $-0.5-0.7-0.2=-1.4$. Así que $\sigma=-1.4$: fase 2.
+Cambiando los signos de $X_1$ y $X_2$ queda $(-0.5,-0.7,-0.2)$, de suma $-1.4$, y
+$\beta=2/1.4-1=\tfrac37$.
+
+\textbf{\ref{ej:signos2}.} Los $S$ impares: $\{1,2,3\}$: $0.1+0.4+0.9=1.4$; $\{1\}$: $0.1+0.6+0.1=0.8$;
+$\{2\}$: $0.9+0.4+0.1=1.4$; $\{3\}$: $0.9+0.6+0.9=2.4$. Sólo $S=\{1\}$ viola, con $\delta=0.2$, así que
+el supremo es $1-0.4=0.6$. Ley óptima: masa $0.2$ en ``sólo $X_1$ negativo''. El resto ($0.8$) tiene
+que dar marginales $q'=(0.7,0.6,0.1)/0.8=(0.875,0.75,0.125)$ con paridad par. Con
+pesos $p_{12},p_{13},p_{23},p_\emptyset$ en los patrones pares hay que resolver
+$p_{12}+p_{13}=0.875$, $p_{12}+p_{23}=0.75$, $p_{13}+p_{23}=0.125$; sumando, $p_{12}+p_{13}+p_{23}=0.875$,
+así que $p_{23}=0$, $p_{13}=0.125$, $p_{12}=0.75$ y $p_\emptyset=0.125$. Sin renormalizar, la ley
+óptima es: $\{1\}$ con $0.2$, $\{1,2\}$ con $0.6$, $\{1,3\}$ con $0.1$ y $\emptyset$ con $0.1$. Chequeo
+de marginales: $0.2+0.6+0.1=0.9$, $0.6$ y $0.1$.
+
+\textbf{\ref{ej:beta}.} $F_i(-\beta)=\frac{1-\beta}2+\frac{\theta_i}4(\beta^2-1)$ y
+$F_j(\beta)=\frac{1+\beta}2+\frac{\theta_j}4(\beta^2-1)$. Sumando:
+$\frac{1-\beta}{2}+(1+\beta)+\frac{\sigma}{4}(\beta^2-1)$, que es la identidad. Igualando a $2$ y
+multiplicando por $4$: $2\beta-2-\sigma(1-\beta)(1+\beta)=0$, o sea
+$-(1-\beta)\bigl(2+\sigma(1+\beta)\bigr)=0$. La raíz $\beta=1$ es el comienzo; la otra es
+$\beta=-2/\sigma-1=2/|\sigma|-1$.
+
+\textbf{\ref{ej:bonf}.} $F_i(0)=\tfrac12-\tfrac{\theta_i}{4}$: $0.725$, $0.7$, $0.675$, que suman
+$2.1$. La cota es $0.1=(-\sigma-2)/4$ con $\sigma=-2.4$. Todo acoplamiento, incluido el óptimo, pone al
+menos $0.1$ de masa en el octante negativo, donde el producto es negativo: estamos en la fase 3.
+
+\textbf{\ref{ej:sigmaneg}.} Las cuatro $\varepsilon$ suman cero, así que las cuatro sumas
+$\varepsilon\cdot\theta$ promedian $0$ y la menor es $\le0$. Con $\theta=0$ todas valen $0$. Como
+$|\varepsilon\cdot\theta|\le3$, $\sigma=-3$ exige $\varepsilon\cdot\theta=-3$, o sea
+$\theta=-\varepsilon$: $(-1,-1,-1)$, $(-1,1,1)$, $(1,-1,1)$ y $(1,1,-1)$. Son todos el mismo caso,
+módulo cambiar dos signos.
+
+\textbf{\ref{ej:dual}.} La desigualdad entre medias da $\sum|x_i|^3/3\ge x_1x_2x_3$ en todo el cubo,
+sin mirar $\theta$. Y $\E|X_i|^3/3=\tfrac1{12}$ para todo $\theta$ (módulos uniformes), así que la cota
+es $3\cdot\tfrac1{12}=\tfrac14$. La cota vale siempre; lo que falla con $\sigma<-1$ es la
+\emph{igualdad}: haría falta un plan concentrado en $\{|x_1|=|x_2|=|x_3|,\ x_1x_2x_3\ge0\}$, y la
+paridad no lo permite en los niveles altos. Con $\sigma<-1$ el certificado óptimo es otro.
+
+\textbf{\ref{ej:mezcla}.} $|X_1X_2X_3|=e^c$ y el signo es $(-1)^3=-1$. La densidad $2y$ es creciente
+en $[0,1]$, con media $\tfrac23$, y $b-\frac{b-a}{3}=\tfrac23$: la condición vale con igualdad.
+
+\textbf{\ref{ej:cerrada}.} En $t=\tfrac12$: $(1-t)^4/(4t^4)=\frac{1/16}{4/16}=\tfrac14$, el segundo
+término tiene el factor $2t-1=0$, y $\arctan0=0$. En $t=1$: el primer término es $0$; el segundo,
+$\frac{1\cdot(287-574+4128-3841+1937)}{5145}=\frac{1937}{5145}$; el tercero,
+$\frac{4\sqrt7\cdot1\cdot64}{2401}\arctan\frac{\sqrt7}{5}=\frac{256\sqrt7}{2401}\arctan\frac{\sqrt7}5$.
+Numéricamente, $0.2391873538$.
+
+{\small
+\begin{thebibliography}{11}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Bernard et~al.(2023)]{BCRV}
+Carole Bernard, Jinghui Chen, Ludger R{\"u}schendorf, and Steven Vanduffel.
+\newblock Coskewness under dependence uncertainty.
+\newblock \emph{Statistics \& Probability Letters}, 199:109853, 2023.
+\newblock \doi{10.1016/j.spl.2023.109853}. Preprint arXiv:2303.17266.
+
+\bibitem[Blier-Wong and Chen(2026)]{BWC}
+Christopher Blier-Wong and Jinghui Chen.
+\newblock Sharp bounds for products of dependent random variables.
+\newblock arXiv:2604.22667 [math.ST], v2, 6 de septiembre de 2026.
+
+\bibitem[Embrechts et~al.(2013)]{EPR2013}
+Paul Embrechts, Giovanni Puccetti, and Ludger R{\"u}schendorf.
+\newblock Model uncertainty and {VaR} aggregation.
+\newblock \emph{Journal of Banking \& Finance}, 37(8):2750--2764, 2013.
+\newblock \doi{10.1016/j.jbankfin.2013.03.014}.
+
+\bibitem[Jeroslow(1975)]{Jeroslow}
+R.~G. Jeroslow.
+\newblock On defining sets of vertices of the hypercube by linear inequalities.
+\newblock \emph{Discrete Mathematics}, 11(2):119--124, 1975.
+\newblock \doi{10.1016/0012-365X(75)90003-5}.
+
+\bibitem[Kaas et~al.(2008)]{Kaas2008}
+Rob Kaas, Marc Goovaerts, Jan Dhaene, and Michel Denuit.
+\newblock \emph{Modern Actuarial Risk Theory: Using {R}}.
+\newblock Springer, Berlin, Heidelberg, 2nd edition, 2008.
+\newblock \doi{10.1007/978-3-540-70998-5}.
+
+\bibitem[Nelsen(2006)]{Nelsen2006}
+Roger B. Nelsen.
+\newblock \emph{An Introduction to Copulas}.
+\newblock Springer Series in Statistics. Springer, New York, 2nd edition, 2006.
+\newblock \doi{10.1007/0-387-28678-0}.
+
+\bibitem[R{\"u}schendorf(2013)]{Ruschendorf2013}
+Ludger R{\"u}schendorf.
+\newblock \emph{Mathematical Risk Analysis: Dependence, Risk Bounds, Optimal Allocations and
+  Portfolios}.
+\newblock Springer Series in Operations Research and Financial Engineering. Springer, Berlin,
+  Heidelberg, 2013.
+\newblock \doi{10.1007/978-3-642-33590-7}.
+
+\bibitem[Villani(2003)]{Villani2003}
+C{\'e}dric Villani.
+\newblock \emph{Topics in Optimal Transportation}, volume~58 of \emph{Graduate Studies in
+  Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2003.
+\newblock \doi{10.1090/gsm/058}.
+
+\bibitem[Wang and Wang(2011)]{WW2011}
+Bin Wang and Ruodu Wang.
+\newblock The complete mixability and convex minimization problems with monotone marginal
+  densities.
+\newblock \emph{Journal of Multivariate Analysis}, 102(10):1344--1360, 2011.
+\newblock \doi{10.1016/j.jmva.2011.05.002}.
+
+\bibitem[Wang and Wang(2016)]{WW2016}
+Bin Wang and Ruodu Wang.
+\newblock Joint mixability.
+\newblock \emph{Mathematics of Operations Research}, 41(3):808--826, 2016.
+\newblock \doi{10.1287/moor.2015.0755}.
+\end{thebibliography}
+}
+
+\end{document}
