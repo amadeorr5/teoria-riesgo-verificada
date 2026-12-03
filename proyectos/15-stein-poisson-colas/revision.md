@@ -91,7 +91,7 @@ Su desigualdad final es $(1+\tfrac{k+1}{\lambda})\tfrac{\lambda^2}{k(k-1)}<1$, q
 
 1. **Fuentes:** Lema 4.1(iii) y Conjetura 4.2 textuales y correctos. La re-solución de Stein independiente da $C_{1-}=4/9<C_{1+}=0{,}4706630145$. **El contraejemplo vale.** Sólo depende de la convención $f(0)=f(1)$ del paper, que hay que citar, y no del Lema 4.1.
 2. **Lema 1, (⋆) y Prop. 3:** correctos. La hipótesis $x\ge\lambda$ de (⋆) puede cambiarse por $c>0$.
-3. **Lean:** las definiciones son fieles, $F+\overline F=1$ está probado desde la serie, y la cota usada es `exp_one_lt_d9`. La compilación está en la sección 3.
+3. **Lean:** las definiciones son fieles, $F+\overline F=1$ está probado desde la serie, y la cota usada es `exp_one_lt_d9`. Compila sin errores ni `sorry` y sólo usa los axiomas estándar.
 4. **Prop. 2:** correcta, y el umbral es exactamente la mitad del de LTX. Pero eso es lo que da la propia prueba de LTX, así que hay que reformular cómo se presenta.
 5. **Novedad:** no hay refutación previa visible. Novak 2026 no se pudo leer desde aquí, y hay borradores comentados de LTX que sospechaban de la conjetura sin contraejemplo.
 
