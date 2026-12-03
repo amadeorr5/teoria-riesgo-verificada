@@ -195,3 +195,29 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     - **c = 6** (116 clases) lanzado.
     - **Actualización.** c = 4: G29 cierra con 162 597 hojas (registro comprimido `exp76_c4_G29.txt.gz`, 374 MB sin comprimir; sha256 en `exp76_c4_G29_resumen.txt`) y G30 en la raíz. **Estado de c = 4: 46 de 47 clases cerradas; falta G20** (x = 3e_1+e_2, y = 3e_3+3e_4).
 54. **(03/12) R5 + R3 con exclusiones** (`exp78_r5_r3.py`): en cada nodo se propaga R3 a las exclusiones de rama, es decir, se quita un tipo si un intercambio neutro con un presente produce un tipo excluido. Es válido por la elección de π̄, igual que en el motor de exp65. En c = 3 baja las hojas de 2389 a 542 (G17) y de 403 a 334 (G13). Corriendo con profundidad 150: c = 4 G20, c = 5 B17 (la misma forma) y c = 6 entero (`MOTOR_R5=exp78_r5_r3 exp77_nivel.py 6`). En c = 6 cerraron 67 de 116 clases; la más lenta es G11 (x = (2,2,2,0,0,0,0), y = (0,0,0,2,2,2,2), 7 especiales).
+55. **(03/12) hay_mejora acelerada; c = 4 y c = 5 completos** (`exp80_rapido.py`, `exp80_motor.py`).
+    - Diagnóstico (cProfile): con exp78 en G20 (c = 4) cada nodo tardaba 20–60 s, casi todo en `hay_mejora` (programación dinámica sobre vectores de sumas parciales de hasta 8 puntos). Las corridas de exp78 con profundidad 150 se cortaron; un híbrido motor-de-exp65 + R5 tampoco avanzó y se descartó.
+    - Aceleración **equivalente**, sin tocar los archivos revisados (se reemplaza `M.hay_mejora` en ejecución): (i) memo por (sumas S, multiconjunto de columnas no constantes); (ii) estados de la programación dinámica **ordenados**. Es exacto porque el conjunto de vectores alcanzables es cerrado por permutar los puntos (misma permutación en todas las columnas) y el criterio (Σf_c, ΣS²) es simétrico. Control: 0 discrepancias con la versión original en 3000 casos al azar (k ≤ 4 puntos, ≤ 5 coordenadas). Unas 100 veces más rápido en G20.
+    - **c = 4, G20** (x = 3e_1+e_2, y = 3e_3+3e_4, |T| = 112): CERRADA con 23 161 hojas, todas Farkas exacto, y 23 714 nodos internos. **c = 4: 47 de 47 clases.**
+    - **c = 5, B17** (la misma forma): CERRADA con 20 179 hojas, todas Farkas exacto, y 20 492 nodos internos. **c = 5: 75 de 75 clases.**
+    - Registros con nodos internos, comprimidos: `exp80_c4_G20.txt.gz` y `exp80_c5_B17.txt.gz`, con sha256 del texto y del .gz en `exp80_*_resumen.txt`.
+    - c = 6 y c = 7 con `MOTOR_R5=exp80_motor exp77_nivel.py c 2 150`: cierran 115/116 y 170/172 (registros `exp77_c{6,7}_registro_exp80.txt.gz`, más las B de c = 6 en `exp81_c6_resto_registro.txt.gz`). Las que faltaban se cerraron en el intento 56.
+    - Para la revisión: exp80 es una reimplementación de `hay_mejora`. Su solidez depende del argumento de simetría de arriba; conviene re-verificar algunas hojas con la versión original. Control hecho: c = 3, G13 (x = 3e_1, y = 3e_2+2e_3) con exp78 original y con exp80 da registros **idénticos** (334 hojas y 379 nodos internos, mismos certificados), en 120 s contra 9 s.
+56. **(03/12) Elección del incompatible por peso primal (`exp83_peso.py`): los niveles c = 3..7 cierran enteros.**
+    - Misma regla que exp78 (R5 + R3 con exclusiones, hojas de Farkas exacto), con la `hay_mejora` acelerada de exp80. Entre los conjuntos incompatibles del soporte primal se elige el de **mayor peso primal mínimo**; antes se tomaba el primero en orden lexicográfico. Sólo cambia el orden de ramificación. Ejemplos: c = 3 G13 baja de 334 a 112 hojas; c = 6 B37, de 8986 a 90.
+    - Las tres clases que faltaban cierran en segundos: c = 6 G73 (x = (3,3,0), y = (3,3,2)) con 270 hojas; c = 7 G107 (x = (3,3,1), y = (3,3,3)) con 182; c = 7 B63 con 310.
+    - **Corrida completa con un solo método** (`exp83_niveles.sh` = `MOTOR_R5=exp83_peso exp77_nivel.py c 3 150`). Todas las hojas son Farkas exacto y ninguna queda ABIERTA:
+
+      | c | clases (G + B) | hojas | nodos internos |
+      |---|---|---|---|
+      | 3 | 26/26 | 601 | 568 |
+      | 4 | 47/47 | 34 908 | 36 344 |
+      | 5 | 75/75 | 17 701 | 18 466 |
+      | 6 | 116/116 | 590 | 508 |
+      | 7 | 172/172 | 714 | 575 |
+
+      Registros con nodos internos en `exp77_c<c>_registro_exp83.txt.gz`, sha256 en `exp83_registros_sha256.txt` (commit 79ae3e1).
+    - **Re-verificación con la `hay_mejora` original** (`exp84_verifica_nivel.py`): raíz (presentes y T) igual con las dos versiones, todo incompatible elegido confirmado con la original, y todas las hojas Farkas. c = 3: 165 conjuntos, 0 fallas; c = 4: 844, 0 fallas; c = 5: 728, 0 fallas; c = 6 y 7: ver `exp84_c3a6.txt` y `exp84_c7.txt`.
+    - **Catálogo.** `exp77` arma el catálogo con el filtro `par_valido` bajo f_2 (todavía no fijó f_c). Comprobé que con f_c el catálogo es idéntico para c = 3..7. La completitud para todo n está escrita en `teorema_niveles.md`.
+    - Consecuencia: con el Teorema R, K3, c = 3 y el caso T ≤ 1, **C3 para L = 3 queda verificada por computadora** (`teorema_L3.md`). **Los niveles 4–7 no tienen revisión independiente todavía**; hasta entonces no se informa como demostrada.
+    - Descartado: un híbrido (rama "t presente" del motor de exp65 + R5), probado antes de acelerar `hay_mejora`, que no avanzó.

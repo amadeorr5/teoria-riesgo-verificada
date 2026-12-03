@@ -293,3 +293,10 @@ En consecuencia, **C3 vale con $L_i\le2$, para todo $n$**. Antes estaba probado 
 - c = 3 revisado (`revision_c3.md`): el teorema se mantiene; correcciones de redacción y de registros aplicadas.
 - Teorema R (`reduccion_niveles.md`, en papel): pegando leyes de dos puntos, N_3..N_7 ⇒ N_c para todo c ≥ 3. Con K3, C3 para L = 3 queda reducida a los niveles 4, 5, 6 y 7.
 - R5 perezosa (`exp76`, `exp77`) cierra niveles enteros: c = 3 26/26; c = 4 casi completo; c = 5 74/75. La clase difícil se repite: x = 3e_1+e_2, y = 3e_3+3e_4 (|T| = 112).
+
+## Revisión de la reducción aplicada; c = 4 y c = 5 completos (intento 55; 2026-12-03)
+- Correcciones de `revision_niveles.md` aplicadas en `reduccion_niveles.md`: Lema 2 con {⌊μ⌋, ⌊μ⌋+1}, el cálculo de las marginales, y la observación de que μ ≥ 3 implica T > 1. El estado dice ahora explícitamente que C3 (L = 3) queda REDUCIDA a N_4..N_7, no probada.
+- `hay_mejora` acelerada de forma equivalente (`exp80_rapido.py`): memo más estados ordenados por simetría. Unas 100 veces más rápido; registros idénticos a los de la versión original en un control de c = 3.
+- **c = 4: 47/47** (G20: 23 161 hojas Farkas exacto). **c = 5: 75/75** (B17: 20 179 hojas Farkas exacto). Registros comprimidos con sha256.
+- c = 6 y c = 7 en curso (ver intento 55 y la actualización de abajo).
+- **Actualización (intento 56).** Con la elección del incompatible por peso primal (`exp83_peso.py`) cierran las clases que faltaban y los niveles c = 3..7 enteros, con un solo método: 26, 47, 75, 116 y 172 clases, todas las hojas Farkas exacto. Re-verificado con la `hay_mejora` original (`exp84`). C3 para L = 3 queda **verificada por computadora** (`teorema_L3.md`, `teorema_niveles.md`); los niveles 4–7 **todavía sin revisión independiente**. Desde ahora no corro más búsquedas: la CPU queda para los revisores.

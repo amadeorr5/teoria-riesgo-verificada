@@ -21,3 +21,9 @@ Ver `BITACORA.md`. Problema general abierto. El caso de conteos de Panjer no apa
   - La prueba es asistida por computadora: un motor de ciclos (`experimentos/exp65_prueba_ciclos.py`) emite certificados de Farkas exactos que valen para todo n.
   - El caso μ ≥ 3 está en curso (exp67).
 - **c = 3 (μ ∈ [3,4)) demostrado** (`teorema_c3.md`, asistido por computadora, pendiente de revisión): la suma mínima convexa existe, con soporte en {3,4}. Las correcciones de la revisión de K3 están aplicadas en `lema_sigma_cm.md`.
+
+**Actualización (03/12/2026):**
+- c = 3 **revisado** (`revision_c3.md`).
+- **Teorema R** (`reduccion_niveles.md`, revisado en `revision_niveles.md`): para μ ≥ 3 alcanza con los niveles c = 3..7.
+- **Niveles c = 4, 5, 6 y 7: verificación por computadora completa** (`teorema_niveles.md`): 47, 75, 116 y 172 clases, con todas las hojas Farkas exacto. Registros con nodos internos y sha256 en `experimentos/exp83_registros_sha256.txt`.
+- Consecuencia: **C3 para L = 3** (pmf no crecientes en {0..3}, todo n y todo μ) queda **verificada por computadora** (`teorema_L3.md`). **Los niveles 4–7 todavía no tienen revisión independiente**; hasta entonces no se informa como demostrada.
