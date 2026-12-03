@@ -38,3 +38,11 @@
   - Cita de la frase posterior a la Proposición 8.
   - Refuerzos del Teorema 1: las cotas son igualdades (11, 101, 100,5, 10,5), y tampoco es ΛVaR^{+,w}, ni con desigualdad estricta ni con {X ≥ x}.
   - Matiz sobre Liu–Tsanakas–Wei: "respuesta negativa en la lectura de Liu–Schied".
+
+## Intento 4 (2026-12-03): Ω infinito en la caracterización (opción a)
+- **Elección.** La opción (a) es la continuación directa, con ideas ya armadas. El resultado esperable era binario: alcanza o no alcanza el anidamiento. La opción (b) pedía empezar de cero con otro problema.
+- **Resultado** (`CARACTERIZACION_GENERAL.md`):
+  - **No alcanza** (Proposición 4 [D]). En Ω = [0,1), un rango lexicográfico (Lebesgue, ¿contiene 0?) produce los S*_E = (−∞, a] y (−∞, a) para todo a. Es una cadena con incontables saltos, que no se sumerge en ℝ, así que no es ΛVaR^w.
+  - **Iff correcto** (Teorema 5 [D]): cadena + inmersión en ℝ. Los cortes "aislados por derecha" (tipo I) son numerables y se les abre un hueco. En los de tipo II se usa una Λ tipo Thomae, con h(z_k) = 1/k sobre un conjunto numerable denso por partes.
+  - El Lema A vale en Ω general por la propiedad de downset, sin argumento por tramos.
+- **Abierto [C].** ¿La inmersión es automática para las inf-convoluciones de la Proposición 8?
