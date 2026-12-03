@@ -1,0 +1,22 @@
+(1)-(2) condicion, min H en (0,b-a], min H_F, min C en (0,6a]
+  (0.9,0.95) umbral=0.973636 cond=True  minH=0.00011124  minH_F=0.00011124  min(H-H_F)=-2.3e-41  minC=-3.16e-34  max|C| en t>=2a=9.0e-36
+  (0.9,0.97) umbral=0.973636 cond=True  minH=2.1257e-5  minH_F=2.1257e-5  min(H-H_F)=-1.15e-41  minC=-3.16e-34  max|C| en t>=2a=9.0e-36
+  (0.9,0.9736) umbral=0.973636 cond=True  minH=2.5528e-7  minH_F=2.5528e-7  min(H-H_F)=-1.15e-41  minC=-3.16e-34  max|C| en t>=2a=9.0e-36
+  (0.9,0.9737) umbral=0.973636 cond=False  minH=-1.1933e-6  minH_F=-1.1933e-6  min(H-H_F)=-1.15e-41  minC=-3.16e-34  max|C| en t>=2a=9.0e-36
+  (0.9,0.98) umbral=0.973636 cond=False  minH=-0.010452  minH_F=-0.010452  min(H-H_F)=-1.15e-41  minC=-0.010452  max|C| en t>=2a=9.0e-36
+  (0.8,0.9) umbral=0.906667 cond=True  minH=2.1685e-5  minH_F=2.1685e-5  min(H-H_F)=-2.3e-41  minC=-4.5261e-34  max|C| en t>=2a=9.01e-36
+  (0.8,0.9066) umbral=0.906667 cond=True  minH=2.5432e-7  minH_F=2.5432e-7  min(H-H_F)=-4.59e-41  minC=-4.5261e-34  max|C| en t>=2a=9.01e-36
+  (0.8,0.9067) umbral=0.906667 cond=False  minH=-9.843e-8  minH_F=-9.843e-8  min(H-H_F)=-3.44e-41  minC=-4.5261e-34  max|C| en t>=2a=9.01e-36
+  (0.95,0.99) umbral=0.992976 cond=True  minH=3.4843e-5  minH_F=3.4843e-5  min(H-H_F)=0.0  minC=-1.9148e-34  max|C| en t>=2a=7.08e-36
+  (0.99,0.999) umbral=0.999704 cond=True  minH=4.6393e-5  minH_F=4.6393e-5  min(H-H_F)=-1.15e-41  minC=-1.783e-35  max|C| en t>=2a=9.9e-37
+  (0.75,0.86) umbral=0.862500 cond=True  minH=7.3484e-6  minH_F=7.3484e-6  min(H-H_F)=-1.15e-41  minC=-5.2662e-34  max|C| en t>=2a=9.03e-36
+  (0.75,0.9) umbral=0.862500 cond=False  minH=-0.064107  minH_F=-0.064606  min(H-H_F)=0.0  minC=-0.064107  max|C| en t>=2a=9.03e-36
+  (0.5,0.6) umbral=0.583333 cond=False  minH=-0.026759  minH_F=-0.026933  min(H-H_F)=-5.74e-42  minC=-0.026756  max|C| en t>=2a=1.2e-35
+  (0.5,0.62) umbral=0.583333 cond=False  minH=-0.087812  minH_F=-0.097117  min(H-H_F)=-2.87e-41  minC=-0.087811  max|C| en t>=2a=1.2e-35
+(3) perturbacion, beta > umbral
+  (0.9,0.98) t=0.01: R-R0=-8.28  prediccion (t^2/2)Delta/M0=3.88889e-6
+  (0.9,0.98) t=0.001: R-R0=-8.28  prediccion (t^2/2)Delta/M0=3.88889e-8
+  (0.75,0.9) t=0.01: R-R0=-2.54999  prediccion (t^2/2)Delta/M0=1.25e-5
+  (0.75,0.9) t=0.001: R-R0=-2.55  prediccion (t^2/2)Delta/M0=1.25e-7
+  (0.9,0.975) t=0.01: R-R0=-8.325  prediccion (t^2/2)Delta/M0=8.33333e-7
+  (0.9,0.975) t=0.001: R-R0=-8.325  prediccion (t^2/2)Delta/M0=8.33333e-9

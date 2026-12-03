@@ -1,0 +1,3 @@
+alpha=0.9: certificado vale hasta beta=0.973641 (b/a=1.5791); familia supera a la geometrica desde beta=0.973642 (b/a=1.5791); delta=(1-al)(1+a) en beta=0.985311 (b/a=1.8330)
+alpha=0.8: certificado vale hasta beta=0.906676 (b/a=1.4736); familia supera a la geometrica desde beta=0.906680 (b/a=1.4736); delta=(1-al)(1+a) en beta=0.938847 (b/a=1.7362)
+alpha=0.95: certificado vale hasta beta=0.992978 (b/a=1.6552); familia supera a la geometrica desde beta=0.992978 (b/a=1.6553); delta=(1-al)(1+a) en beta=0.996509 (b/a=1.8886)

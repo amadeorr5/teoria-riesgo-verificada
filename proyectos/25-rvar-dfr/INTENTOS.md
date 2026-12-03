@@ -102,3 +102,12 @@
 - Hallazgo más simple: la geométrica (g = ⌊y/a⌋) da α/(1−α) si b ≤ 2a, por encima de DFRA si y sólo si δ > (1−α)(1+y_α). Ejemplos: (0,8; 0,9), (0,9; 0,95), (0,95; 0,99), (0,99; 0,999).
 - **Conclusión: la conjetura sup_NWU = sup_DFRA es falsa [D].** El sup exacto queda abierto: conjeturas C1 (geométrica óptima si b ≤ 2a y δ ≥ (1−α)(1+y_α)) y C2 (máximo de la familia rampa–meseta).
 - Por qué exp13 no lo vio: g lineal a trozos con cola lineal no representa escalones.
+
+## Intento 10 (2026-12-03): C1 y el régimen de la geométrica
+- exp15: LP dual con pares en la grilla. Es riguroso pero converge lento (error relativo ~V·h), porque los pares solos tienen que encadenarse.
+- exp16: LP dual con k-tuplas iguales (g(ks) ≥ k g(s)), exacto en t. En (0,9; 0,95), con U = 300, da 9,0044 → 9. Las masas por k tienden a (1−q)²q^{k−1}.
+- Medida analítica: s_k = a + Z/k, con Z ~ Exp(1) | Z < a. C(t) = 0 exacto en t ≥ 2a y C(a+x) = H(x). Además H ≥ H_F, que es convexa en u = e^{−x} y se anula en u = 1, así que H_F ≥ 0 ⟺ H_F′(1) ≤ 0 ⟺ β ≤ β* = α + α²(1−α)/(2−α).
+- El recíproco sale de perturbar la escalera (familia con c = 1 y t chico): el primer orden es neutro y el segundo es ∝ (q−r)(1+q)/(1−q)² − q.
+- exp17/17b/18 lo confirman: los umbrales numéricos coinciden con β* con 5 cifras en α = 0,8, 0,9 y 0,95.
+- **C1 como estaba enunciada es falsa** (contraejemplos (0,9; 0,98) y (0,75; 0,9)). Se reemplaza por el Teorema 8, que no tiene revisión.
+- NWUE/DMRL con segundo momento: no empezado en esta sesión.

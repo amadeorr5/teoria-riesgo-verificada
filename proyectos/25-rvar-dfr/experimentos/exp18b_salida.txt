@@ -1,0 +1,7 @@
+(3) perturbacion, beta > umbral
+  (0.9,0.98) t=0.01: R-R0=4.71247e-5  prediccion (t^2/2)Delta/((q-r)M0)=4.86111e-5
+  (0.9,0.98) t=0.001: R-R0=4.84601e-7  prediccion (t^2/2)Delta/((q-r)M0)=4.86111e-7
+  (0.75,0.9) t=0.01: R-R0=8.09372e-5  prediccion (t^2/2)Delta/((q-r)M0)=8.33333e-5
+  (0.75,0.9) t=0.001: R-R0=8.30894e-7  prediccion (t^2/2)Delta/((q-r)M0)=8.33333e-7
+  (0.9,0.975) t=0.01: R-R0=1.0117e-5  prediccion (t^2/2)Delta/((q-r)M0)=1.11111e-5
+  (0.9,0.975) t=0.001: R-R0=1.10101e-7  prediccion (t^2/2)Delta/((q-r)M0)=1.11111e-7

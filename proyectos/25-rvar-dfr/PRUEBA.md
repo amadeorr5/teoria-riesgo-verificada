@@ -603,6 +603,68 @@ El óptimo del LP (F) en (0,9; 0,99) tiene exactamente la forma rampa–meseta (
 - (C2) En general, sup_NWU es el máximo sobre la familia rampa–meseta, y vale sup_DFRA cuando b/a es grande (por ejemplo, b ≥ 3a en los pares probados).
 Ninguna de las dos está probada. Una prueba necesita una cota superior que use la superaditividad entre bloques [ka, (k+1)a), algo que la relajación por grilla sólo ve en el límite.
 
+## 3.11 NWU: el régimen de la geométrica, Teorema 8 [D] (2026-12-03, sin revisión)
+
+Notación de la §3.10: q = 1 − α, r = 1 − β, a = y_α, b = y_β, X = g(Y) con g no decreciente y superaditiva, g(0) = 0, E g(Y) = 1, y se admite átomo en 0. Se quiere el sup de N(g)/M(g), con N(g) = ∫_a^b g e^{−y} dy/(β−α) y M(g) = ∫_0^∞ g e^{−y} dy.
+
+**Teorema 8.** Sea β* = α + α²(1−α)/(2−α).
+- (a) Si β ≤ β*, entonces sup_NWU RVaR_{α,β} = α/(1−α), y lo alcanza la ley geométrica X = K(1−q)/q, con P(K ≥ k) = q^k.
+- (b) Si β > β*, entonces sup_NWU RVaR_{α,β} > α/(1−α).
+
+Equivalencias: β ≤ β* ⟺ (q − r)(1+q) ≤ q(1−q)². Además 1 − β* = q²(2+α)/(2−α) > q², así que en (a) vale b < 2a y la geométrica da α/(1−α) (Proposición 7).
+
+**La conjetura C1 de la §3.10 es falsa tal como estaba enunciada.** La condición correcta es β ≤ β*, y no δ ≥ (1−α)(1+y_α). Por ejemplo, en (0,9; 0,98) vale δ > (1−α)(1+y_α), pero β = 0,98 > β* = 0,97364, y la familia rampa–meseta da 9,0306 > 9 (`exp17b` y exp14b). En (0,75; 0,9) da 3,0544 > 3.
+
+### Prueba de (a): un certificado dual explícito
+
+*Paso 1 (dualidad elemental).* Si g ≥ 0 es no decreciente con g(0) = 0, entonces g(y) = ∫_{(0,∞)} 1{y ≥ t} dg(t) (versión continua por derecha; con la otra versión se usa 1{y > t} y todo sigue igual, porque C tiene límites laterales y se controla por los dos lados). Sea ν ≥ 0 una medida finita sobre pares (k, s), con k ≥ 2 entero y s > 0. La superaditividad iterada da g(ks) ≥ k g(s). Por Fubini:
+- V·M(g) − N(g) = ∫ (V e^{−t} − W(t)) dg(t), con W(t) = ∫_t^∞ e^{−y} 1[a,b)(y) dy/(β−α);
+- ∫ Φ(t) dg(t) = ∫ν [k g(s) − g(ks)] ≤ 0, con Φ(t) = ∫ν(dk,ds) [k·1{s ≥ t} − 1{ks ≥ t}].
+Entonces V·M(g) − N(g) = ∫ C dg − ∫ Φ dg ≥ ∫ C dg, con C(t) = V e^{−t} − W(t) + Φ(t). Si C ≥ 0 en (0, ∞), N ≤ V·M. (La integrabilidad vale: en el Paso 2, ∫ν g(ks) = Σ_k w_k E[g(ka+Z)] ≤ const·M(g).)
+
+*Paso 2 (la medida).* V = (1−q)/q. ν pone masa w_k = (1−q)² q^{k−1} en k-tuplas iguales de s_k = a + Z/k, con Z ~ Exp(1) condicionada a Z < a, para k ≥ 2. Es decir: el k-ésimo término usa g(ka + Z) ≥ k·g(a + Z/k). La masa total es (1−q)q.
+
+*Paso 3 (C en cada tramo).* Con P_Z(z) := P(Z ≥ z) = (e^{−z} − q)_+/(1−q) para z ≥ 0, y P_Z = 1 para z ≤ 0:
+- t ≤ a: Φ(t) = Σ_k w_k (k − 1) = q, W(t) = 1, y C(t) = V e^{−t} − 1 + q ≥ Vq − 1 + q = 0.
+- t = a + x, 0 < x ≤ a: todas las tuplas tienen ks ≥ 2a ≥ t, así que
+  Φ = (1−q) Σ_{k≥2} k q^{k−1} (e^{−kx} − q)_+ − (1−q)q,  y  C(a+x) = H(x),
+  H(x) = (1−q) Σ_{k≥2} k q^{k−1}(e^{−kx} − q)_+ − (1−q)q − (q e^{−x} − r)_+/(q−r) + (1−q)e^{−x}.
+- t = ja + z, j ≥ 2, 0 < z ≤ a: s_k < 2a < t, y ks_k ≥ t ⟺ (k ≥ j+1, o k = j y Z ≥ z). Entonces
+  C = V q^j e^{−z} − (1−q)q^j − (1−q)² q^{j−1} (e^{−z} − q)/(1−q) = 0, **exactamente**.
+
+*Paso 4 (H ≥ 0).*
+- En x ∈ (b−a, a], el término con W es 0. La suma es ≥ 0, así que H ≥ (1−q)(e^{−x} − q) ≥ 0.
+- En x ∈ (0, b−a], como (v)_+ ≥ v, H(x) ≥ H_F(x), donde H_F se obtiene sumando sin la parte positiva. Con u = e^{−x} ∈ [r/q, 1), y usando Σ_{k≥1} k q^{k−1} u^k = u/(1−qu)²:
+  H_F(u) = (1−q) u/(1−qu)² − q/(1−q) − (qu − r)/(q − r).
+- u ↦ u/(1−qu)² es convexa en [0,1] (su derivada es (1+qu)/(1−qu)³, creciente), y lo demás es afín, así que H_F es convexa. Además H_F(1) = (1−q)/(1−q)² − q/(1−q) − 1 = 1/(1−q) − q/(1−q) − 1 = 0.
+- Una función convexa que se anula en 1 es ≥ 0 en [r/q, 1] si H_F′(1) ≤ 0, y
+  H_F′(1) = (1+q)/(1−q)² − q/(q−r) ≤ 0 ⟺ (q − r)(1+q) ≤ q(1−q)² ⟺ β ≤ β*.
+- Entonces C ≥ 0 en todo (0, ∞), y N(g) ≤ V M(g). Como la geométrica da RVaR = V (Proposición 7, b < 2a), el sup es V = α/(1−α). □
+
+*Observaciones.*
+- (i) C = 0 en todo t ≥ 2a y en t = a: es la holgura complementaria con la escalera g = ⌊y/a⌋.
+- (ii) La medida ν es la descomposición del bloque: la k-tupla suma ka + Z, con ka + Z ~ Y | {K = k}. Las tuplas son aditivas para la escalera: k(a + Z/k) = ka + Z < (k+1)a.
+- (iii) Si se exige P(X > 0) = 1, el sup es el mismo (se acerca con ε·Y + (1−ε)·geométrica, que sigue siendo NWU porque la suma de superaditivas lo es), pero no se alcanza. No lo probé en detalle.
+
+### Prueba de (b): una perturbación de la escalera
+
+Si b > 2a, la geométrica ya da más que α/(1−α): con probabilidad q² vale K ≥ 2, así que su VaR vale 2(1−q)/q en (1 − q², β). Queda el caso b ≤ 2a, y ahí sirve t ≤ b − a. Con c = 1 en la familia rampa–meseta de la §3.10 (pendiente 1, meseta en 1 + t), el miembro g_t es superaditivo, y en los bloques k ≤ 1/t + 1 vale g_t(ka + z) = k + min(z, kt): el término j = k del máximo es ése, y los j < k valen a lo sumo (k−1)(1+t) ≤ k. Los bloques con k > 1/t pesan O(q^{1/t}/t). Con N₀ = q − r y M₀ = q/(1−q), si t ≤ b − a:
+- N(g_t)(β−α) = (q − r) + q[(1 − e^{−t}) − t r/q] = (q − r) + t(q − r) − q t²/2 + O(t³);
+- M(g_t) = Σ_k q^k [k(1−q) + (1 − e^{−kt}) − kt q] + O(q^{1/t}) = M₀ + t q/(1−q) − (t²/2) q(1+q)/(1−q)³ + O(t³).
+El primer orden se cancela en el cociente (es neutro). Como se cancela exactamente, las correcciones del denominador son de tercer orden, y queda
+  RVaR(g_t) − α/(1−α) = (t²/2)·[(q − r)(1+q)/(1−q)² − q] / ((q − r)M₀) + O(t³),
+que es > 0 para t chico exactamente cuando β > β*. □
+
+### Controles [N]
+- `exp16_dual_tuplas.py`: LP dual con k-tuplas iguales en una grilla de u. Da cotas superiores rigurosas para (0,9; 0,95): 9,0324, 9,0131 y 9,0044 con U = 40, 100 y 300. Tiende a 9 y sugirió la medida del Paso 2.
+- `exp17_certificado_C1.py`: min H en una red. Vale (≥ 0) en los pares con β ≤ β* y falla en los otros.
+- `exp17b_umbral.py` (salida `exp17b_salida.txt`): bisección en β, con α = 0,9, 0,8 y 0,95. El certificado deja de valer y la familia empieza a superar a la geométrica en el mismo β, que coincide con β* con 5 cifras: 0,973641 frente a 0,9736364 (α = 0,9), 0,906676 frente a 0,9066667 (α = 0,8) y 0,992978 frente a 0,9929762 (α = 0,95).
+- `exp18_teorema_nwu.py` (40 dígitos; salidas `exp18_salida.txt` y `exp18b_salida.txt`): en 14 pares, min H y min H_F son ≥ 0 si y sólo si β ≤ β* (por ejemplo, 2,6·10⁻⁷ en (0,9; 0,9736) y −1,2·10⁻⁶ en (0,9; 0,9737)); H − H_F ≥ 0; C(t), calculado directamente desde ν en (0, 6a], es ≥ −5·10⁻³⁴ cuando vale la condición, y |C| ≤ 10⁻³⁵ en t ≥ 2a. El desarrollo de (b) coincide con el cociente exacto: con t = 0,001, en (0,9; 0,98) da 4,846·10⁻⁷ frente a 4,861·10⁻⁷ predicho.
+
+### Lo que queda abierto en NWU
+- Para β > β*, el sup exacto. La conjetura C2 de la §3.10 (máximo de la familia rampa–meseta) sigue en pie, sin prueba.
+- En el límite β → β*⁺ el óptimo de la familia tiende a la escalera (t → 0).
+
 ## 4. Novedad
 - arXiv (2026-12-03): no hay nada posterior sobre DFR combinado con RVaR, peor caso o distorsión. Los trabajos posteriores de Zou (2604.10657, 2609.*, 2610.37025) no tratan DFR.
 - OpenAlex y Crossref: no hay versión publicada ni citas. La charla de SUSTech del 27/10/2025 trata sólo IFR.
