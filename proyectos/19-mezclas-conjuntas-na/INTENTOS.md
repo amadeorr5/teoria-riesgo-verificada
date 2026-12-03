@@ -48,7 +48,17 @@
   - `exp13`: las funciones soporte no sirven. Los extremos son marginales degeneradas y N, E no son convexos.
   - `exp14`: búsqueda directa de a(F). No es confiable: daba a(F) > e(F), cuando E ⊆ N obliga a(F) ≤ e(F).
   - `exp15`: JM NA "extremas" (máximos de funcionales lineales al azar), y para su F, e(F) = mínimo de la peor covarianza en la fibra intercambiable. Resultados en `exp15_salida_k4.txt` y `exp15_salida_k5.txt`.
+    - Marcó dos "candidatos": {0,…,3}, c = 6, muestra 10, con e = 0,11; y {0,…,4}, c = 8, muestra 1, con e = 7,7e−4.
+    - **Los dos son falsos.** Rehechos con `exp11` (Nelder–Mead en coordenadas de la fibra, con oráculo exacto), la fibra tiene puntos NA: mínimo 0.
+    - El minmax por SLSQP de `exp14`/`exp15` no es confiable para e(F). Se cortó la corrida; usar `exp11` para cualquier candidato.
 - **n = 6** (`exp08_n6_salida.txt`, test (2,2) sobre 4 de las 6 coordenadas): sin violaciones en los inicios corridos [N].
 - **Conclusión del intento:**
   - La vía de simetrización está cerrada: la Prop. 6 es un contraejemplo exacto.
   - La pregunta del paper sigue abierta. Toda F probada hasta ahora tiene alguna JM intercambiable NA [N].
+- **n = 5 con objetivos del mecanismo** (U = ortante en el par, V = ortante en el trío; `exp08_n5_mecanismo_salida.txt`):
+  - {0,1,2,3} con c = 7: 12 inicios. Con c = 8: 4 inicios antes del corte.
+  - Peor covarianza (2,3) de X^Π = 0 en todos [N].
+  - {0,…,4} con c = 10 no llegó a correr (cortado por tiempo).
+  - Con n = 4 hicieron falta 5 valores para ver la falla, así que lo natural es probar n = 5 con 5 o 6 valores.
+- **`exp16`** (JM NA extremas + `exp11` para e(F)): 4 muestras en {0,1,2,3} con c = 6, todas con e(F) = 0. Cortado por lentitud, porque la CPU estaba compartida con las corridas del Proyecto 02.
+- Ninguna corrida mía quedó viva.

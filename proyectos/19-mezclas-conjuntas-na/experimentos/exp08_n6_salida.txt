@@ -3,3 +3,7 @@ inicio 1: rondas 2, restr 407; X: viol NA 4.02e-16, |eq| 5.0e-16; X^Π (2,2): 2.
 inicio 2: rondas 4, restr 9845; X: viol NA 3.52e-16, |eq| 1.8e-17; X^Π (2,2): -6.1860e-06
 inicio 3: rondas 4, restr 5951; X: viol NA 1.39e-16, |eq| 1.0e-16; X^Π (2,2): -4.4444e-03
 inicio 4: rondas 3, restr 2120; X: viol NA 4.37e-16, |eq| 5.0e-16; X^Π (2,2): 2.5535e-15
+inicio 5: rondas 3, restr 1717; X: viol NA 2.76e-16, |eq| 3.5e-16; X^Π (2,2): 2.3315e-15
+inicio 6: rondas 9, restr 3061; X: viol NA 1.66e-16, |eq| 3.1e-17; X^Π (2,2): -7.6605e-15
+inicio 7: rondas 3, restr 4075; X: viol NA 5.90e-17, |eq| 8.3e-17; X^Π (2,2): -4.4444e-03
+n=6 vals=(0, 1, 2) c=6 tipo (2,2) N=141: mejor max Cov(X^Π) con X NA = 2.5535e-15

@@ -64,8 +64,12 @@ for x in pts:
     for pi in perms:
         S[idx[tuple(x[s] for s in pi)], idx[x]] += 1 / len(perms)
 A0 = tuple(range(aT)); B0 = tuple(range(aT, n)) if bT is None else tuple(range(aT, aT + bT))
-UA0 = [U for U in superiores(vals, len(A0)) if 0 < len(U) < k ** len(A0)]
-UB0 = [U for U in superiores(vals, len(B0)) if 0 < len(U) < k ** len(B0)]
+if OBJETIVO == 'mecanismo':  # sólo ortantes {y >= t} (evita enumerar todos los superiores de grillas grandes)
+    UA0 = [frozenset(y for y in product(vals, repeat=len(A0)) if min(y) >= t) for t in vals[1:]]
+    UB0 = [frozenset(y for y in product(vals, repeat=len(B0)) if min(y) >= t) for t in vals[1:]]
+else:
+    UA0 = [U for U in superiores(vals, len(A0)) if 0 < len(U) < k ** len(A0)]
+    UB0 = [U for U in superiores(vals, len(B0)) if 0 < len(U) < k ** len(B0)]
 Am = np.array([[1.0 if tuple(x[i] for i in A0) in U else 0. for x in pts] for U in UA0])
 Bm = np.array([[1.0 if tuple(x[i] for i in B0) in U else 0. for x in pts] for U in UB0])
 def covsym(q):
