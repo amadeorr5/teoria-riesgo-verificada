@@ -69,11 +69,11 @@
 \begin{minipage}{0.88\textwidth}
 \small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
 material de aprendizaje. Contiene resultados de investigación propios (proyecto 09): el
-contraejemplo del Teorema~\ref{thm:contra}, la obstrucción de los extremos (Teorema~\ref{thm:extremos})
-y la caracterización para dos participantes (Teorema~\ref{thm:caract}). Pasaron una ronda de
+contraejemplo del Teorema~\ref{thm:contra}, la obstrucción de los extremos (Teorema~\ref{thm:extremos},
+para dos participantes y cuando los dos pozos tienen pesos justos) y la caracterización para dos participantes (Teorema~\ref{thm:caract}). Pasaron una ronda de
 revisión interna, no una revisión externa. El contraejemplo está verificado en Lean~4 con Mathlib,
 tomando como dado el teorema de Borch. El resto (orden convexo, regla de Borch, reglas AFPO) es
-conocido y se cita. Los números se calcularon en Python (fracciones exactas, sympy y mpmath). Uso
+conocido y se cita. Los números se calcularon en Python (fracciones exactas, sympy y mpmath). Las rondas de revisión interna fueron chequeos independientes asistidos por IA (instancias de IA separadas que rehicieron las pruebas y las cuentas con su propio código), no arbitrajes humanos. Uso
 punto decimal, igual que en el código.
 \end{minipage}
 \end{center}
@@ -333,7 +333,8 @@ $\tfrac{11}4$.
 % =====================================================================
 
 \begin{teorema}\label{thm:extremos}
-Sea $n=2$, $\E X_i=\E\tilde X_i$, $S\cx\tilde S$, con pesos justos $\lambda\ne\tilde\lambda$.
+Sea $n=2$, $\E X_i=\E\tilde X_i$, $S\cx\tilde S$. Supongamos que los dos pozos tienen pesos justos
+$\lambda$ y $\tilde\lambda$ (es una hipótesis: no siempre existen) y que $\lambda\ne\tilde\lambda$.
 \begin{enumerate}[label=(\alph*)]
 \item Si $\essinf S=\essinf\tilde S=m>0$: falla para el participante~2 si $\tilde\lambda>\lambda$, y
 para el participante~1 si $\tilde\lambda<\lambda$.
