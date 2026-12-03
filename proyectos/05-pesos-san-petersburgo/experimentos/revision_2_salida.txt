@@ -1,0 +1,56 @@
+R1. Barrido exhaustivo de dominancia (exacto)
+  vectores: 37
+  colas calculadas en 6.6 s
+  pares que dominan hasta 2^9: 496 ; con Delta e2 = 0: 0 ; pares con Delta e2 < 0 en total: 666
+  [OK] ningún par que domina tiene Delta e2 < 0
+  [OK] ningún par que domina tiene Delta e2 = 0 y Delta e3 < 0
+  [OK] versión fuerte: ningún par que domina tiene Delta e3 < 0
+  [OK] (1/2,1/4,1/8,1/8) vs (1/4)^4: Delta e_k >= 0 para todo k y no domina
+  [OK] A=(1/2,1/8^4) <=st B=(1/4^3,1/8^2) hasta 2^9
+R2. g y h3: fórmula cerrada vs enumeración
+  [OK] g(t) = p^2 (2^{J+2} - 4) exacto en todo t de (2^{L-1}, 2^L], L = 4..10
+  [OK] h3(t) = p^3 (24*2^{-ceil log2(f-3/2)} - 40) >= 8 p^3 en f in (3/2, 2]  (508 umbrales)
+R3. Umbrales de la prueba del Teorema 6
+  mínimo popcount de v - c (0 <= c <= n, n < 64): orden 2 -> 4 ; orden 3 -> 5
+  [OK] orden 2: v - c tiene siempre >= 4 unos (la línea 179 dice 3; con 3 unos v - c SÍ es suma de 3 potencias)
+  [OK] orden 3: v - c tiene >= 5 unos
+  (1, 3, 3, 3, 3) vs (2, 2, 2, 3, 3) orden 2: De2=3/64 De3=5/256  D/eps^2 (m=6,8,10,12) = ['2.86117e-06', '2.86106e-06', '2.86103e-06', '2.86103e-06'] ; pred 2.86102e-06
+  [OK]    resto (D - desarrollo)/eps^3 acotado (máx 1.91e-10)
+  (1, 3, 3, 3, 3) vs (2, 2, 2, 3, 3) orden 3: De2=3/64 De3=5/256  D/eps^3 (m=6,8,10,12) = ['9.31448e-09', '9.31354e-09', '9.3133e-09', '9.31325e-09'] ; pred 9.31323e-09
+  [OK]    resto (D - desarrollo)/eps^4 acotado (máx 1.6e-10)
+  [OK]    orden 3: g(t) = 0 exacto en el umbral
+  (1, 2, 3, 3) vs (2, 2, 2, 2) orden 2: De2=3/64 De3=5/256  D/eps^2 (m=6,8,10,12) = ['2.86117e-06', '2.86106e-06', '2.86103e-06', '2.86103e-06'] ; pred 2.86102e-06
+  [OK]    resto (D - desarrollo)/eps^3 acotado (máx 1.39e-10)
+  (1, 2, 3, 3) vs (2, 2, 2, 2) orden 3: De2=3/64 De3=5/256  D/eps^3 (m=6,8,10,12) = ['9.31414e-09', '9.31345e-09', '9.31328e-09', '9.31324e-09'] ; pred 9.31323e-09
+  [OK]    resto (D - desarrollo)/eps^4 acotado (máx 1.16e-10)
+  [OK]    orden 3: g(t) = 0 exacto en el umbral
+  (2, 2, 2, 2) vs (1, 2, 3, 3) orden 2: De2=-3/64 De3=-5/256  D/eps^2 (m=6,8,10,12) = ['-2.86117e-06', '-2.86106e-06', '-2.86103e-06', '-2.86103e-06'] ; pred -2.86102e-06
+  [OK]    resto (D - desarrollo)/eps^3 acotado (máx 1.39e-10)
+  (2, 2, 2, 2) vs (1, 2, 3, 3) orden 3: De2=-3/64 De3=-5/256  D/eps^3 (m=6,8,10,12) = ['-9.31414e-09', '-9.31345e-09', '-9.31328e-09', '-9.31324e-09'] ; pred -9.31323e-09
+  [OK]    resto (D - desarrollo)/eps^4 acotado (máx 1.16e-10)
+  [OK]    orden 3: g(t) = 0 exacto en el umbral
+  (1, 1) vs (1, 2, 2) orden 2: De2=1/16 De3=1/32  D/eps^2 (m=6,8,10,12) = ['1.52607e-05', '1.52593e-05', '1.52589e-05', '1.52588e-05'] ; pred 1.52588e-05
+  [OK]    resto (D - desarrollo)/eps^3 acotado (máx 0)
+  (1, 1) vs (1, 2, 2) orden 3: De2=1/16 De3=1/32  D/eps^3 (m=6,8,10,12) = ['1.19209e-07', '1.19209e-07', '1.19209e-07', '1.19209e-07'] ; pred 1.19209e-07
+  [OK]    resto (D - desarrollo)/eps^4 acotado (máx 0)
+  [OK]    orden 3: g(t) = 0 exacto en el umbral
+  (1, 2, 2) vs (1, 1) orden 2: De2=-1/16 De3=-1/32  D/eps^2 (m=6,8,10,12) = ['-1.52607e-05', '-1.52593e-05', '-1.52589e-05', '-1.52588e-05'] ; pred -1.52588e-05
+  [OK]    resto (D - desarrollo)/eps^3 acotado (máx 0)
+  (1, 2, 2) vs (1, 1) orden 3: De2=-1/16 De3=-1/32  D/eps^3 (m=6,8,10,12) = ['-1.19209e-07', '-1.19209e-07', '-1.19209e-07', '-1.19209e-07'] ; pred -1.19209e-07
+  [OK]    resto (D - desarrollo)/eps^4 acotado (máx 0)
+  [OK]    orden 3: g(t) = 0 exacto en el umbral
+R4. Versión fuerte: Delta e3 >= 0 sin pedir Delta e2 = 0
+  pares del barrido R1 (largo <= 6) con Delta e2 > 0 y Delta e3 < 0: 0 -> la versión fuerte no es vacía recién con profundidad 4 y largo 8:
+  par (1, 3, 4, 4, 4, 4, 4, 4) vs (2, 2, 2, 2)  De2 = 5/256  De3 = -5/2048
+    m=3  D/eps^3 = -1.46246e-10  (pred 8 De3 h3 = -1.45519e-10)  D<0: True
+    m=4  D/eps^3 = -1.45878e-10  (pred 8 De3 h3 = -1.45519e-10)  D<0: True
+    m=5  D/eps^3 = -1.45697e-10  (pred 8 De3 h3 = -1.45519e-10)  D<0: True
+  [OK] testigo exacto de no dominancia en el umbral de orden 3 (D < 0) pese a Delta e2 > 0
+  [OK]    Delta e2 > 0 y Delta e3 < 0 en ese par
+R5. Lema 9 (identidad de redondeo)
+  [OK] Lema 9 tal como está: diferencia exacta 0 en 30 casos del núcleo (|M| = 4)
+  mezcla con |M| = 5, 6: casos con diferencia != 0 en la forma del texto: 25 de 30; ejemplo (m, v, u0, dif) = (3, 11, 4, Fraction(-15, 2097152))
+  [OK] Lema 9 literal falla si algún |M_j| >= 5 (faltan c >= 2 y la cota S_R < 2^{m+2})
+  [OK] forma corregida (suma sobre c >= 1 con ventana [c 2^{m+1}+u0, (c+1) 2^{m+1})): diferencia 0
+
+RESULTADO: TODO OK (29 chequeos)
