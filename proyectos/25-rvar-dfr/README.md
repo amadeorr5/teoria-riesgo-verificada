@@ -10,12 +10,20 @@
     - Con "= m₂", en el régimen 1 el sup no se alcanza.
   - **Inf: Teorema 3 [D, N], revisado** (`revision_3.md`, 7918034). W = 0 ⟺ m₂ ≥ 2/(1−β). Los regímenes están probados para todo α ≥ 0 (§3.6).
 - **β = 1 (TVaR) con segundo momento:** revisado. El sup tiene los valores y regímenes del Teorema 2; en el régimen 1 el maximizador no es único y el sup se alcanza con "=". El inf es TVaR(Exp(1)), y no se alcanza si α > 0.
-- **DFRA (en curso, 2026-12-03).**
-  - Sólo media: Teorema 4 (§3.7) [D, N], sin revisión: sup = κ/((1−α)(1+y_α)), con el extremo α·δ₀ + cola exponencial corrida.
-  - Media y segundo momento: Teorema 5 (§3.8) [D, N], sin revisión, en forma cerrada.
+- **DFRA: revisado** (`revision_4.md`, 033b840; las correcciones O1–O5 están aplicadas, y la nota y el apunte incluyen DFRA).
+  - Sólo media: Teorema 4 (§3.7) [D, N]. El caso VaR es clásico (Sengupta 1994, Tabla 2, verificado en la revisión 4).
+    Valor: sup = κ/((1−α)(1+y_α)), con el extremo α·δ₀ + cola exponencial corrida.
+  - Media y segundo momento: Teorema 5 (§3.8) [D, N], en forma cerrada.
     - sup: Exp(1) mezclada con una cola desde y_α;
     - inf: lo mismo con una cola desde y_β; vale 0 si m₂ ≥ (y_β²+2y_β+2)/((1−β)(1+y_β)²).
-- **Abierto:** otras nociones de envejecimiento (NWU, NWUE, DMRL).
+- **NWUE, IMRL y DMRL con sólo la media: Teorema 6 (§3.9) [D, sin revisión].**
+  - El método usa τ(y) = TVaR_{1−e^{−y}}. NWUE ⟺ τ′ ≥ 1, DMRL ⟺ τ cóncava, IMRL ⟹ τ′ no decreciente con τ′(0) = 1.
+  - NWUE: sup = 1/(1−α) − δ.
+  - IMRL: el mismo sup que DFR.
+  - DMRL: sup = 1 + y_α, inf = min(1, κ).
+  - Chequeos en exp13 y exp13b.
+- **NWU:** con un LP (exp13), el sup coincide con el de DFRA [N]; queda como conjetura [C].
+- **Abierto:** NWU (prueba), NWUE/IMRL/DMRL con segundo momento, e inf de NBUE. **En pausa desde el 2026-12-03, porque el prover pasó a R30.**
 - **Paquete:** nota en inglés (BORRADOR) y apunte en español en `nota/` y `apunte/`.
 **Inicio:** 2026-12-03
 

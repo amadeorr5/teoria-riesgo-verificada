@@ -1,0 +1,54 @@
+== (1) NWUE: LP independiente en dominio t vs forma cerrada ==
+(al,be)=(0.5,0.9): LP=1.58767  cerrada=1.59764  dif=-9.97e-03  DFRA=1.52472  DFR=1.33748  atomo en 0=0.5000 (alpha=0.5); inicio de la cola ~ 1.000 (alpha/(1-alpha)=1.000)
+(al,be)=(0.9,0.99): LP=9.73783  cerrada=9.74416  dif=-6.32e-03  DFRA=9.22533  DFR=7.74264  atomo en 0=0.9000 (alpha=0.9); inicio de la cola ~ 9.000 (alpha/(1-alpha)=9.000)
+(al,be)=(0.1,0.5): LP=0.35819  cerrada=0.37638  dif=-1.82e-02  DFRA=0.37256  DFR=0.37063  atomo en 0=0.1000 (alpha=0.1); inicio de la cola ~ 0.100 (alpha/(1-alpha)=0.111)
+(al,be)=(0.3,0.7): LP=0.77717  cerrada=0.79310  dif=-1.59e-02  DFRA=0.75942  DFR=0.72120  atomo en 0=0.3000 (alpha=0.3); inicio de la cola ~ 0.400 (alpha/(1-alpha)=0.429)
+(al,be)=(0.0,0.5): LP=0.28986  cerrada=0.30685  dif=-1.70e-02  DFRA=0.30685  DFR=0.30685  atomo en 0=0.0476 (alpha=0.0); inicio de la cola ~ 0.050 (alpha/(1-alpha)=0.000)
+(al,be)=(0.7,0.95): LP=2.96610  cerrada=2.97498  dif=-8.88e-03  DFRA=2.79135  DFR=2.32942  atomo en 0=0.7000 (alpha=0.7); inicio de la cola ~ 2.300 (alpha/(1-alpha)=2.333)
+
+== (2) DMRL: 150 leyes al azar; violaciones de monotonia de m(t) directa: 37
+   (0.5, 0.9): max exceso sobre la cota = -3.65e-03
+   (0.9, 0.99): max exceso sobre la cota = -3.65e-03
+   (0.1, 0.5): max exceso sobre la cota = -1.10e-02
+   (0.3, 0.7): max exceso sobre la cota = -9.90e-03
+   (0.0, 0.5): max exceso sobre la cota = -3.65e-03
+   (0.7, 0.95): max exceso sobre la cota = -3.65e-03
+== (2) IMRL: 150 leyes al azar; violaciones de monotonia de m(t) directa: 44
+   (0.5, 0.9): max exceso sobre la cota = -8.99e-04
+   (0.9, 0.99): max exceso sobre la cota = -9.50e-02
+   (0.1, 0.5): max exceso sobre la cota = -1.37e-02
+   (0.3, 0.7): max exceso sobre la cota = -7.90e-03
+   (0.0, 0.5): max exceso sobre la cota = -1.46e-02
+   (0.7, 0.95): max exceso sobre la cota = +9.06e-02
+
+== (3) NWU: LP sobre g superaditiva (grilla h=0.06, ymax=12) ==
+(al,be)=(0.5,0.9): sup_NWU(LP)=1.51648  [DFRA 1.52472 <= . <= NWUE 1.59764]  inf_NWU(LP)=0.00e+00
+    g = 0 hasta y ~ 0.720 (y_alpha = 0.693, y_beta = 2.303)
+    saltos (incrementos > 5% de max g) en y ~ 0.66
+      g(0.72) = 0.8491, g/y = 1.1793, pendiente = 1.1793
+      g(1.50) = 1.7690, g/y = 1.1793, pendiente = 1.1793
+      g(2.28) = 2.6889, g/y = 1.1793, pendiente = 1.1793
+      g(3.30) = 3.8918, g/y = 1.1793, pendiente = 1.1793
+      g(5.28) = 6.2269, g/y = 1.1793, pendiente = 1.1793
+(al,be)=(0.9,0.99): sup_NWU(LP)=9.23004  [DFRA 9.22533 <= . <= NWUE 9.74416]  inf_NWU(LP)=0.00e+00
+    g = 0 hasta y ~ 2.340 (y_alpha = 2.303, y_beta = 4.605)
+    saltos (incrementos > 5% de max g) en y ~ 2.28
+      g(2.28) = 0.0000, g/y = 0.0000, pendiente = 94.5268
+      g(3.48) = 12.4066, g/y = 3.5651, pendiente = 5.9079
+      g(4.62) = 12.7611, g/y = 2.7621, pendiente = 0.0000
+      g(5.58) = 16.6604, g/y = 2.9857, pendiente = 5.9079
+      g(7.62) = 25.5222, g/y = 3.3494, pendiente = 0.0000
+(al,be)=(0.3,0.7): sup_NWU(LP)=0.75393  [DFRA 0.75942 <= . <= NWUE 0.79310]  inf_NWU(LP)=0.00e+00
+    g = 0 hasta y ~ 0.360 (y_alpha = 0.357, y_beta = 1.204)
+      g(0.36) = 0.3764, g/y = 1.0455, pendiente = 1.0455
+      g(0.78) = 0.8155, g/y = 1.0455, pendiente = 1.0455
+      g(1.20) = 1.2545, g/y = 1.0455, pendiente = 1.0455
+      g(2.22) = 2.3209, g/y = 1.0455, pendiente = 1.0455
+      g(4.20) = 4.3909, g/y = 1.0455, pendiente = 1.0455
+(al,be)=(0.1,0.5): sup_NWU(LP)=0.37165  [DFRA 0.37256 <= . <= NWUE 0.37638]  inf_NWU(LP)=0.00e+00
+    g = 0 hasta y ~ 0.120 (y_alpha = 0.105, y_beta = 0.693)
+      g(0.12) = 0.1204, g/y = 1.0034, pendiente = 1.0034
+      g(0.42) = 0.4214, g/y = 1.0034, pendiente = 1.0034
+      g(0.72) = 0.7225, g/y = 1.0034, pendiente = 1.0034
+      g(1.68) = 1.6857, g/y = 1.0034, pendiente = 1.0034
+      g(3.72) = 3.7327, g/y = 1.0034, pendiente = 1.0034

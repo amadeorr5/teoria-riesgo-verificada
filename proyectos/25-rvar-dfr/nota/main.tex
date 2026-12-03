@@ -32,19 +32,19 @@
 \begin{document}
 
 \begin{abstract}
-Su, Hu and Zou reduced the extreme-case Range Value-at-Risk problem for distributions with increasing failure rate (IFR) and given mean, or given mean and second moment, to one-parameter families. They asked how to do the same for decreasing failure rate (DFR) distributions. We answer this for $0\le\alpha<\beta<1$. Write $\kappa=\RVaR_{\alpha,\beta}(\Exp(1))$ and normalise the mean to $1$. With the mean alone, the supremum is $\max(\kappa,e^{\kappa-1})$ and the infimum is $0$. With second moment $m_2$ and $\kappa>1$, the supremum has three regimes: it equals $e^{\kappa-1}$ for $m_2\ge 2e^{\kappa-1}$, and $\tfrac{m_2}{2}(\kappa-\ln\tfrac{m_2}{2})$ for $\max(2,2e^{\kappa-2})\le m_2\le 2e^{\kappa-1}$. For smaller $m_2$ it is attained by a law with a two-step failure rate, and its value is given by an explicit scalar equation with a unique root. If $\kappa\le1$ it equals $\kappa$ for every $m_2$. The infimum is $0$ exactly when $m_2\ge 2/(1-\beta)$; below that threshold it has the mirror structure, also in closed form or through a scalar equation. The tools are classical: the cumulative-hazard transform, the extreme rays of a cone of convex functions, and a Kuhn--Tucker certificate. What is new is the closed-form answer.
+Su, Hu and Zou reduced the extreme-case Range Value-at-Risk problem for distributions with increasing failure rate (IFR) and given mean, or given mean and second moment, to one-parameter families. They asked how to do the same for decreasing failure rate (DFR) distributions. We answer this for $0\le\alpha<\beta<1$. Write $\kappa=\RVaR_{\alpha,\beta}(\Exp(1))$ and normalise the mean to $1$. With the mean alone, the supremum is $\max(\kappa,e^{\kappa-1})$ and the infimum is $0$. With second moment $m_2$ and $\kappa>1$, the supremum has three regimes: it equals $e^{\kappa-1}$ for $m_2\ge 2e^{\kappa-1}$, and $\tfrac{m_2}{2}(\kappa-\ln\tfrac{m_2}{2})$ for $\max(2,2e^{\kappa-2})\le m_2\le 2e^{\kappa-1}$. For smaller $m_2$ it is attained by a law with a two-step failure rate, and its value is given by an explicit scalar equation with a unique root. If $\kappa\le1$ it equals $\kappa$ for every $m_2$. The infimum is $0$ exactly when $m_2\ge 2/(1-\beta)$; below that threshold it has the mirror structure, also in closed form or through a scalar equation. For distributions that are decreasing in failure rate average (DFRA), with an atom at $0$ and gaps allowed, both extrema are in closed form: with the mean alone the supremum is $\kappa/((1-\alpha)(1+y_\alpha))$, where $y_\alpha=-\ln(1-\alpha)$, and with a second moment each extremum mixes $\Exp(1)$ with a single shifted exponential tail starting at $\VaR_\alpha$ or $\VaR_\beta$. The tools are classical: the cumulative-hazard transform, the extreme rays of a cone of convex functions, and a Kuhn--Tucker certificate. What is new is the closed-form answer.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Each result passed one round of internal independent review (3 December 2026): Theorem~\ref{thm:mean} in round 1, Theorem~\ref{thm:mv} in round 2, and Proposition~\ref{prop:unique}, Theorem~\ref{thm:inf} (including the proof of its part (c)) and Corollary~\ref{cor:tvar} in round 3. The corrections of all three rounds are included. Statements of \cite{SHZ2025} refer to arXiv:2506.23073 v1. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\textbf{DRAFT pending the author's reading.} Each result passed one round of internal independent review (3 December 2026): Theorem~\ref{thm:mean} in round 1, Theorem~\ref{thm:mv} in round 2, and Proposition~\ref{prop:unique}, Theorem~\ref{thm:inf} (including the proof of its part (c)) and Corollary~\ref{cor:tvar} in round 3, and Theorems~\ref{thm:dfra} and~\ref{thm:dfra2} (DFRA) in round 4. The corrections of all four rounds are included. Statements of \cite{SHZ2025} refer to arXiv:2506.23073 v1. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
 \end{center}
 
 \section{The question}
 
-Let $\mathcal M$ be the laws on $\R_+$. Write $\VaR_u(F)=F^{-1}(u)$ (left quantile) and $\RVaR_{\alpha,\beta}(F)=(\beta-\alpha)^{-1}\int_\alpha^\beta\VaR_u(F)\,du$. Su, Hu and Zou \cite{SHZ2025} computed $\sup$ and $\inf$ of $\RVaR_{\alpha,\beta}$ over IFR laws with a given mean, or a given mean and second moment. They reduced each problem to one-parameter families of truncated or two-phase exponentials. The first item of their concluding section reads: ``How to find the extreme-case RVaR under the mean/variance ambiguity sets of distributions with DFR property or other ageing notions?'' This note answers the DFR part for $\beta<1$, and the supremum also for $\beta=1$. Other ageing notions are not treated.
+Let $\mathcal M$ be the laws on $\R_+$. Write $\VaR_u(F)=F^{-1}(u)$ (left quantile) and $\RVaR_{\alpha,\beta}(F)=(\beta-\alpha)^{-1}\int_\alpha^\beta\VaR_u(F)\,du$. Su, Hu and Zou \cite{SHZ2025} computed $\sup$ and $\inf$ of $\RVaR_{\alpha,\beta}$ over IFR laws with a given mean, or a given mean and second moment. They reduced each problem to one-parameter families of truncated or two-phase exponentials. The first item of their concluding section reads: ``How to find the extreme-case RVaR under the mean/variance ambiguity sets of distributions with DFR property or other ageing notions?'' This note answers the DFR part for $\beta<1$, and the supremum also for $\beta=1$. Among the other ageing notions it treats DFRA (Section~\ref{sec:dfra}).
 
 By positive homogeneity the mean is $1$. Put $y_u=-\ln(1-u)$ and
 \[
@@ -170,14 +170,49 @@ Let $0\le\alpha<\beta<1$, $m_2>2$, and let $W(m_2)$ be the infimum of $\RVaR_{\a
 For $\beta=1$ ($\kappa=1+y_\alpha$), the supremum has the same values and regimes as in Theorem~\ref{thm:mv}, and in regimes 2 and 3 the statement and proof carry over. In regime 1 ($m_2\ge2/(1-\alpha)$) the maximiser is not unique, and the supremum is attained with $\E X^2=m_2$ by the ray $e^C(Y-C)_+$ with $C=\ln(m_2/2)\ge y_\alpha$. In particular, $\sup\TVaR_\alpha$ is $1/(1-\alpha)$ for $m_2\ge2/(1-\alpha)$, and $\tfrac{m_2}{2}(1+y_\alpha-\ln\tfrac{m_2}{2})$ for $\max(2,2e^{y_\alpha-1})\le m_2\le 2/(1-\alpha)$. The infimum is $1+y_\alpha$, and for $\alpha>0$ it is not attained when $m_2>2$ (for $\alpha=0$, $\TVaR_0$ is the mean).
 \end{corollary}
 
+\section{Decreasing failure rate in average}\label{sec:dfra}
+
+\emph{Convention.} A law on $\R_+$ is DFRA if $\Lambda(x)/x$ is nonincreasing on $x>0$, with $\Lambda=-\ln\bar F$. As in Barlow--Proschan and in Sengupta \cite{Sengupta1994}, an atom at $0$ and gaps in the support (flat parts of $\Lambda$) are allowed; atoms at $x>0$ are not. If a density is required, the extremal laws below are not attained but are approximated.
+
+\begin{lemma}\label{lem:dfra}
+Let $g(y)=F^{-1}(1-e^{-y})$ (left-continuous). Then $X=g(Y)$ in law, and $F$ is DFRA if and only if $g(y)/y$ is nondecreasing on $y>0$. Hence $g=\int k_c\,\mu(dc)$ with $\mu\ge0$ and the rays $k_c(y)=y\mathbf 1\{y>c\}$, for which $\E k_c(Y)=(1+c)e^{-c}$.
+\end{lemma}
+
+The law of $k_c(Y)$ is an atom $1-e^{-c}$ at $0$ followed by $c+\Exp(1)$: an atom and a gap. Put $s_\alpha=\kappa/((1-\alpha)(1+y_\alpha))$.
+
+\begin{theorem}\label{thm:dfra}
+Let $0\le\alpha<\beta\le1$. Over DFRA laws with mean $1$, $\sup\RVaR_{\alpha,\beta}=s_\alpha$. For $0<\alpha$ and $\beta<1$ it is attained only by $\alpha\delta_0+(1-\alpha)\cdot\mathcal L\big((y_\alpha+E)/((1-\alpha)(1+y_\alpha))\big)$ with $E\sim\Exp(1)$; for $\alpha=0$ it is $\kappa$ (attained by $\Exp(1)$). The infimum is $0$ if $\beta<1$, and $1+y_\alpha$ if $\beta=1$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+By Lemma~\ref{lem:dfra}, $\RVaR(g)=\int s(c)\,\pi(dc)$ with $\pi$ a probability and $s(c)=e^c\RVaR(k_c(Y))/(1+c)$. On $[0,y_\alpha]$, $s=\kappa e^c/(1+c)$ increases; on $[y_\alpha,y_\beta)$ it decreases to $0$; and $s=0$ beyond $y_\beta$.
+\end{proof}
+
+As $\beta\downarrow\alpha$ the bound becomes $\sup\VaR_\alpha=y_\alpha/((1-\alpha)(1+y_\alpha))$ (approached, not attained). This is exactly the DFRA bound $\bar F(x)\le\delta_x$, $\delta_x(1-1/\ln\delta_x)=\mu/x$, of Sengupta \cite[Table~2]{Sengupta1994}, inverted. Thus the VaR case and the technique are classical. Sengupta treats one moment at a time and pointwise bounds on $\bar F$; the $\RVaR$ forms with $0<\alpha<\beta<1$ and the two-moment case below are, as far as we found, new.
+
+With a second moment, let $\tilde k_c=k_c/\E k_c$, $q(c)=\E\tilde k_c(Y)^2=(c^2+2c+2)e^c/(1+c)^2$, which is increasing since $(\ln q)'=(c^3+3c^2+4c)/((c^2+2c+2)(1+c))>0$. For $2\le m_2\le q(c)$ let $u_c(m_2)\in[0,1]$ solve $\E[((1-u)Y+u\tilde k_c(Y))^2]=m_2$ (a quadratic).
+
+\begin{theorem}\label{thm:dfra2}
+Let $0<\alpha<\beta<1$ and $m_2>2$. Over DFRA laws with mean $1$ and $\E X^2=m_2$:
+\begin{enumerate}[label=(\alph*)]
+\item the supremum is $\kappa+u_{y_\alpha}(m_2)(s_\alpha-\kappa)$ if $m_2\le q(y_\alpha)$, attained only by $(1-u)Y+u\tilde k_{y_\alpha}(Y)$, and $s_\alpha$ if $m_2\ge q(y_\alpha)$;
+\item the infimum is $(1-u_{y_\beta}(m_2))\kappa$ if $m_2\le q(y_\beta)$, attained only by $(1-u)Y+u\tilde k_{y_\beta}(Y)$, and $0$ if $m_2\ge q(y_\beta)$.
+\end{enumerate}
+For $\alpha=0$ the supremum is $\kappa$ for every $m_2$ and (b) is unchanged.
+\end{theorem}
+
+\begin{proof}[Sketch]
+As in Theorem~\ref{thm:mv}, a Kuhn--Tucker certificate: with multipliers $\lambda$ and $\eta>0$, explicit from the two contact conditions, $\psi(c)=S(c)-\lambda\E k_c-2\eta\E[k_cg^*]$ satisfies $\psi'(c)=ce^{-c}B(c)$ with $B$ monotone on each piece, so $\psi$ is quasi-convex there and $\psi\le0$; Cauchy--Schwarz with $\eta>0$ gives the value and uniqueness. The threshold $q(y_\beta)$ is below the DFR threshold $2/(1-\beta)$, as it must be.
+\end{proof}
+
 \section{Comparison with the IFR case and open points}
 
 For IFR with given mean and second moment, \cite[Thms.~4.5--4.6]{SHZ2025} reduce both extrema to two one-parameter families: two-phase constant failure rates, and delayed truncated exponentials. The DFR extremals here mirror them. Regime~3 is a two-phase failure rate, decreasing instead of increasing, and the atom-plus-exponential plays the role of the delay. For the TVaR supremum, IFR needs only the delayed family \cite[Thm.~4.4]{SHZ2025}. Under DFR the two-step law appears when $\alpha>1-1/e$ and $m_2<2e^{y_\alpha-1}$. In the DFR case two of the three regimes are in closed form, and the third is a scalar equation with a unique root.
 
-\emph{Open:} other ageing notions. For DFRA the cone is generated by the rays $y\mathbf 1\{y>c\}$, which have jumps (an atom at $0$ and a gap); this case is in progress.
+\emph{Open:} the remaining ageing notions (NWU, NWUE, IMRL, DMRL) and DFRA with $\beta=1$ and a second moment. Under DFRA the kink stays at $y_\alpha$ (or $y_\beta$) for every $m_2$, which is why there is no mixed regime as in Theorem~\ref{thm:mv}.
 
 \section{Methods}\label{sec:methods}
-The proofs were checked numerically. First, the one-dimensional reductions were compared with SLSQP over $121$--$241$ discretised rays (maximum gap $5.5\cdot10^{-4}$, always attributable to the grid). Second, the Kuhn--Tucker certificates were evaluated on fine grids, with violations at round-off level only. Third, the regime formulas agree with the one-dimensional reduction to $10^{-8}$ across 6 pairs $(\alpha,\beta)$ and 9 values of $m_2$. An independent reviewer's own cutting-plane programs reproduced 12 cases covering the three regimes of Theorem~\ref{thm:mv}, and the infimum and TVaR formulas in further cases, including $\alpha=0$. Scripts are in the project repository.
+The proofs were checked numerically. First, the one-dimensional reductions were compared with SLSQP over $121$--$241$ discretised rays (maximum gap $5.5\cdot10^{-4}$, always attributable to the grid). Second, the Kuhn--Tucker certificates were evaluated on fine grids, with violations at round-off level only. Third, the regime formulas agree with the one-dimensional reduction to $10^{-8}$ across 6 pairs $(\alpha,\beta)$ and 9 values of $m_2$. An independent reviewer's own cutting-plane programs reproduced 12 cases covering the three regimes of Theorem~\ref{thm:mv}, and the infimum and TVaR formulas in further cases, including $\alpha=0$. For DFRA, a certificate check over $3376$ cases found no failure, and the reviewer's own program in the parametrisation $g=y\,h(y)$ reproduced Theorems~\ref{thm:dfra} and~\ref{thm:dfra2} to $10^{-6}$. Scripts are in the project repository.
 
 \section*{AI use declaration}
 The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature and to run the computations described in Section~\ref{sec:methods}. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.

@@ -1,0 +1,5 @@
+(0.5, 0.9): max (RVaR - sup_DFR) sobre 300 leyes IMRL continuas = -1.18e-02
+(0.9, 0.99): max (RVaR - sup_DFR) sobre 300 leyes IMRL continuas = -5.50e-01
+(0.1, 0.5): max (RVaR - sup_DFR) sobre 300 leyes IMRL continuas = -4.96e-04
+(0.3, 0.7): max (RVaR - sup_DFR) sobre 300 leyes IMRL continuas = -2.84e-04
+(0.7, 0.95): max (RVaR - sup_DFR) sobre 300 leyes IMRL continuas = -2.31e-02

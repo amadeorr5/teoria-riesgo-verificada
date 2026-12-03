@@ -68,7 +68,7 @@
 
 \begin{center}
 \begin{minipage}{0.88\textwidth}
-\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como material de aprendizaje. Contiene el resultado del proyecto 25, que responde la parte DFR de la primera pregunta abierta de Su, Hu y Zou~\cite{SHZ2025}. Cada resultado pasó una ronda de revisión interna independiente: el Teorema~\ref{t:media} en la primera, el Teorema~\ref{t:mv} en la segunda, y la Proposición~\ref{p:unica}, el Teorema~\ref{t:inf} y el caso TVaR en la tercera. No está formalizado en Lean. Uso punto decimal.
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como material de aprendizaje. Contiene el resultado del proyecto 25, que responde la parte DFR de la primera pregunta abierta de Su, Hu y Zou~\cite{SHZ2025}. Cada resultado pasó una ronda de revisión interna independiente: el Teorema~\ref{t:media} en la primera, el Teorema~\ref{t:mv} en la segunda, la Proposición~\ref{p:unica}, el Teorema~\ref{t:inf} y el caso TVaR en la tercera, y los dos teoremas DFRA (Teoremas~\ref{t:dfra} y~\ref{t:dfra2}) en la cuarta. No está formalizado en Lean. Uso punto decimal.
 \end{minipage}
 \end{center}
 
@@ -212,6 +212,45 @@ Con $\beta=1$ (TVaR), el sup tiene los mismos valores y regímenes que el Teorem
 \end{corolario}
 
 % =====================================================================
+\section{DFRA: tasa de falla decreciente en promedio}
+% =====================================================================
+
+\begin{definicion}
+$F$ es DFRA si $\Lambda(x)/x$ es no creciente en $x>0$, con $\Lambda=-\ln\bar F$. Como en Barlow--Proschan y en Sengupta~\cite{Sengupta1994}, se admiten un átomo en $0$ y huecos en el soporte (tramos planos de $\Lambda$). No se admiten átomos en $x>0$.
+\end{definicion}
+
+\begin{lema}
+Sea $g(y)=F^{-1}(1-e^{-y})$, continua por izquierda. Entonces $F$ es DFRA si y sólo si $g(y)/y$ es no decreciente. Por lo tanto $g=\int k_c\,\mu(dc)$, con los rayos $k_c(y)=y\mathbf 1\{y>c\}$ y $\E k_c(Y)=(1+c)e^{-c}$.
+\end{lema}
+
+La ley de $k_c(Y)$ tiene un átomo $1-e^{-c}$ en $0$, un hueco $(0,c)$ y después $c+\Exp(1)$. A diferencia de DFR, los rayos tienen \emph{salto}.
+
+\begin{teorema}[revisado]\label{t:dfra}
+Con media $1$ y $0\le\alpha<\beta\le1$: $\sup_{\mathrm{DFRA}}\RVaR_{\alpha,\beta}=s_\alpha:=\kappa/((1-\alpha)(1+y_\alpha))$. Si $\alpha>0$ y $\beta<1$, lo alcanza sólo $\alpha\delta_0+(1-\alpha)\cdot$ley de $(y_\alpha+E)/((1-\alpha)(1+y_\alpha))$: todo el $\alpha$ inferior va a $0$, y la cola es una exponencial corrida. El inf es $0$ si $\beta<1$, y $1+y_\alpha$ si $\beta=1$.
+\end{teorema}
+
+\begin{proof}[Idea]
+$\RVaR(g)=\int s(c)\,\pi(dc)$, con $\pi$ una probabilidad y $s(c)=e^c\RVaR(k_c)/(1+c)$. $s$ crece hasta $y_\alpha$ y después decrece.
+\end{proof}
+
+\begin{obs}
+Con $\beta\downarrow\alpha$ sale $\sup\VaR_\alpha=y_\alpha/((1-\alpha)(1+y_\alpha))$, que es exactamente la cota DFRA de Sengupta~\cite[Tabla~2]{Sengupta1994} invertida. El caso VaR y la técnica son clásicos. Lo nuevo es la forma de RVaR con $0<\alpha<\beta<1$ y el caso con dos momentos.
+\end{obs}
+
+\begin{teorema}[revisado]\label{t:dfra2}
+Sean $\tilde k_c=k_c/\E k_c$ y $q(c)=\E\tilde k_c^2=(c^2+2c+2)e^c/(1+c)^2$, que es creciente porque $(\ln q)'=(c^3+3c^2+4c)/((c^2+2c+2)(1+c))>0$. Con $0<\alpha<\beta<1$ y $\E X^2=m_2>2$:
+\begin{itemize}
+\item \textbf{sup}: $\kappa+u(s_\alpha-\kappa)$ si $m_2\le q(y_\alpha)$, alcanzado por $(1-u)Y+u\tilde k_{y_\alpha}(Y)$ con $u$ el que da $\E X^2=m_2$; vale $s_\alpha$ si $m_2\ge q(y_\alpha)$;
+\item \textbf{inf}: $(1-u)\kappa$ si $m_2\le q(y_\beta)$, alcanzado con el rayo en $y_\beta$; vale $0$ si $m_2\ge q(y_\beta)$.
+\end{itemize}
+Con $\alpha=0$, el sup es $\kappa$ para todo $m_2$.
+\end{teorema}
+
+\begin{idea}
+Bajo DFRA el peor caso le agrega a $\Exp(1)$ una cola que arranca justo en $\VaR_\alpha$, y el mejor caso, una que arranca justo en $\VaR_\beta$. Como los rayos tienen salto, el quiebre no se mueve con $m_2$, y por eso no hay régimen mixto como en DFR.
+\end{idea}
+
+% =====================================================================
 \section{Espejo con IFR y lo que queda abierto}
 % =====================================================================
 
@@ -220,7 +259,7 @@ Para IFR, Su, Hu y Zou reducen todo a dos familias de un parámetro: tasas de fa
 \end{conexion}
 
 \begin{problema}
-DFRA y otras nociones de envejecimiento. Para DFRA el cono está generado por los rayos $y\mathbf 1\{y>c\}$, que tienen saltos (un átomo en $0$ y un hueco). El caso de sólo media está en curso.
+Las demás nociones de envejecimiento (NWU, NWUE, IMRL, DMRL) y DFRA con $\beta=1$ y segundo momento. NWUE, IMRL y DMRL con sólo la media ya están en \texttt{PRUEBA.md} (§3.9), sin revisión todavía.
 \end{problema}
 
 \begin{ejercicio}
@@ -234,6 +273,12 @@ Con $(\alpha,\beta)=(0.5,0.9)$, calcular $\kappa$ y el sup con $m_2=2.5$ usando 
 {\small
 \begin{thebibliography}{9}
 \providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Sengupta(1994)]{Sengupta1994}
+Debasis Sengupta.
+\newblock Another look at the moment bounds on reliability.
+\newblock \emph{Journal of Applied Probability}, 31(3):777--787, 1994.
+\newblock \doi{10.2307/3215155}.
 
 \bibitem[Barlow y Marshall(1964a)]{BM1964a}
 Richard E. Barlow y Albert W. Marshall.

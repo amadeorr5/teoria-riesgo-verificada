@@ -69,3 +69,19 @@
 - Resultado: sup = κ + u(s_α − κ) e inf = (1−u)κ, con u raíz de una cuadrática.
 - exp12: 3376 casos con la cota activa, sin fallas.
 - Comparación: en DFR el régimen mixto es una ecuación escalar; en DFRA todo es cerrado, porque los rayos tienen salto.
+
+## Intento 7 (2026-12-03): NWUE, IMRL y DMRL con sólo la media; NWU por LP
+- Cambio de variable: τ(y) := TVaR_{1−e^{−y}}(X), con τ(0) = 1 y τ′₋ = τ − g =: M. RVaR es lineal en τ y sólo lo evalúa en dos puntos: (β−α)RVaR = e^{−a}τ(a) − e^{−b}τ(b).
+- Lema B: m(t) = τ(Λ(t)) − t.
+  - NWUE ⟺ M ≥ 1.
+  - DMRL (sin átomo en 0) ⟺ τ cóncava.
+  - IMRL ⟹ no hay huecos, g(0+) = 0 y M no decreciente.
+- Resultados (Teorema 6, PRUEBA §3.9):
+  - NWUE: sup = 1/(1−α) − δ, con extremo αδ₀ + (α/(1−α) + Exp(1)).
+  - IMRL: sup = sup DFR (max_W W(κ − ln W)).
+  - DMRL: rayos τ_c = 1 + min(y,c) (exponencial truncada en c, con la masa e^{−c} restante en c + 1); sup = 1 + y_α, inf = min(1, κ).
+  - inf = 0 para β < 1 en NWUE e IMRL.
+- exp13: LP NWUE independiente en el dominio t, con una cola exponencial (sin ella el LP es infactible: ninguna ley de soporte acotado es NWUE). Coincide con la estructura predicha, y la brecha de grilla es ≤ 1,8·10⁻².
+- exp13 (2): el chequeo con leyes discretas equiprobables estaba mal diseñado, porque esas leyes tienen huecos. Lo rehice con leyes continuas (exp13b): IMRL sin violaciones.
+- NWU: LP sobre g superaditiva. El óptimo es el rayo DFRA en 3 de 4 pares; en (0,9; 0,99) la diferencia es de 5·10⁻³, del orden de la grilla. Conjetura: sup_NWU = sup_DFRA.
+- Pausado: el coordinador asignó R30.
