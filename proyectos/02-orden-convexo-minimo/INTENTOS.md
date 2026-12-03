@@ -318,3 +318,21 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     - **Convexidad por celdas [D]:** con tipo combinatorio σ_k fijo, ψ_k es afín en las marginales. "∃π con E_π(S−k)_+ ≤ A_{σ_k,k}" es convexo, y alcanzan los vértices de cada celda; eso prueba a la vez la existencia de la mínima y ψ = φ en la celda. Es la cota afín por celdas que faltaba en el intento 62. No implementado.
     - **K3:** todavía no hay segunda prueba corta. El chequeo por celdas sirve para cada (L, n). Falta una reducción en n como la de quitar pares de D_L.
     - Ascensos adversarios sobre max_k(φ_k − ψ_k), del mismo tipo que rompió Φ″: L = 3, 15 ascensos (844 evaluaciones); L = 4, 8 ascensos (483). Ninguna brecha (máx. 1,6e-15).
+67. **(03/12) Ψ con n = 2: DEMOSTRADA** (`JHW_discreto.md` §3.1, Teorema 3; `exp95_psi_n2.py`). **Incluye el traspaso de lo pendiente.**
+    - **Prueba [D].**
+      - Para p no creciente, F^{-1} = ⌊H⌋, con H la poligonal convexa por (F(v−1), v); la pendiente es 1/p(v), no decreciente.
+      - Entonces g(u) = F_1^{-1}(u) + F_2^{-1}(1−u) cumple g(u_2) ≤ max(g(u_1), g(u_3)) + 1 para u_1 < u_2 < u_3.
+      - Así {g > k}, con los empates g = k a elección, es (0, p_2) ∪ (1−p_1, 1). Eso es la cola JHW, y por la Prop. 2 el contramonótono alcanza ψ_k ≤ φ_k. No hace falta citar a Tchen.
+    - **Chequeo exacto en Q**, todas las pmf Σ(w_k/Q)U_k y todos los pares: 0 brechas (L = 3 con Q = 4, 6, 8; L = 4 con Q = 4; unos 20 000 pares). Con los empates como comodines, 0 patrones estrictos (<k, >k, <k).
+      - La primera versión del test no trataba los empates como comodines y daba miles de "no en U" falsos.
+    - **TRASPASO (lo que pidió el coordinador y queda sin hacer):**
+      - (1) **Chequeo por celdas, L = 3, n = 2, 3: NO implementado.** Plan:
+        - enumerar los tipos σ (qué quiebre de Top/Bot usa cada coordenada; el valor de corte de cada Top_i/Bot_i) como en `exp93.vertices`, pero guardando los índices simbólicos;
+        - para cada k, la celda R_σ son las desigualdades lineales en los pesos sobre U_0..U_3;
+        - enumerar los vértices de ∩_k R_{σ_k} (pycddlib o un LP por vértice) y resolver en cada vértice el LP "E_π(S−k)_+ ≤ A_{σ_k,k}", con certificado en Fraction como en exp88.
+        - Atajo con n = 2: el Teorema 3 ya da ψ = φ y la existencia de la mínima (es el contramonótono), así que para n = 2 el chequeo es redundante. Lo útil es n = 3.
+      - (2) **Ψ con n = 3: abierta.** Idea: construir a mano la cola JHW con el grande i contramonótono a la suma de los chicos, y probar que la suma de dos chicos de cuantil inferior admite un "H convexo". El ascenso exacto cerca de los peores casos no se hizo: con pmf no crecientes nunca hubo brecha, así que no hay "peores casos" por donde empezar. Lo razonable es un ascenso sobre la holgura de la Prop. 2.
+      - (3) **(B_t) autónomo: no logrado.** Lo que se sabe:
+        - las piezas de cuerpo tienen anchos iguales en 81/84 y están por debajo del umbral de media de D_L en 84/84;
+        - con el primer átomo libre, (M) + (W) falla (exp94_cuerpo).
+        - Hipótesis candidata a probar por LP (sin probar): piezas q_i en {α_i..α_i+ℓ} de igual ancho ℓ, cada una truncación por cuantiles de una pmf no creciente, y además "ψ de las piezas = su φ en el nivel s+1" (la cola de las piezas es vacía). Formularla sin la cola es el problema abierto.

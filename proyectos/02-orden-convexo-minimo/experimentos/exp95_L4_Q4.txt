@@ -1,0 +1,1 @@
+L=4 Q=4: 70 pmf, 2485 pares (k incluidos: 19880); brechas exactas ψ<φ: 0; niveles no en U: 0

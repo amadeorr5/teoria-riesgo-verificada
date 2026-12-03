@@ -10,7 +10,7 @@ Archivo nuevo (2026-12-03). Sigue a `hacia_DL_y_KL.md` §2.3–2.4. Intentos 65�
 
 - **Cota de cuantiles en el retículo [D].** Para marginales cualesquiera en $\mathbb Z_{\ge0}$, $\varphi_k=\min_\pi E(S-k)_+\ \ge\ \psi_k$, con $\psi_k$ el máximo de una función lineal a trozos (§1). Es la cota de la prueba de JHW, adaptada a átomos. Se calcula exacta en $\mathbb Q$ por enumeración de vértices.
 - **Caracterización de la igualdad [D].** Un acoplamiento alcanza $\psi_k$ si y sólo si su evento superior de nivel $k$ es una unión disjunta de eventos "uno grande, los demás chicos", en cuantiles (§2). Es la cola de JHW.
-- **$\psi_k=\varphi_k$ para pmf no crecientes [C, N].** Sin ninguna brecha en 650 familias al azar ($L=3,4,6$), en los cuatro contraejemplos exactos a $\Phi,\Phi',\Phi''$ y en 23 ascensos adversarios (1327 evaluaciones), del mismo tipo que sí rompió $\Phi''$ (§3). Con pmf cualesquiera falla (78 de 300): la monotonía importa.
+- **$\psi_k=\varphi_k$ para pmf no crecientes: [D] con $n=2$** (Teorema 3, §3.1: $F_i^{-1}$ es el piso de una función convexa); **[C, N] con $n\ge3$.** Sin ninguna brecha en 650 familias al azar ($L=3,4,6$), en los cuatro contraejemplos exactos a $\Phi,\Phi',\Phi''$ y en 23 ascensos adversarios (1327 evaluaciones), del mismo tipo que sí rompió $\Phi''$ (§3). Con pmf cualesquiera falla (78 de 300): la monotonía importa.
 - **Forma cola + cuerpo de las mínimas [N].** Con umbrales en *valores* falla en 8 de 500 familias (exp91). Con umbrales en *cuantiles* (átomos partidos) aparece en todas las familias con cola: 245 de 245, incluidas las 8 (§4).
 - **El cuerpo NO es (A2) ni $\mathcal D_L$ (§5).** Los cuerpos de las mínimas tienen anchos iguales (81 de 84, como en JHW) y media por debajo del umbral de $\mathcal D_L$/Wang–Wang (84 de 84). Hace falta un enunciado nuevo. Lo dejo planteado en forma condicional exacta, (B$_t$).
 - **Ruta a K_L sin $\psi=\varphi$ como hipótesis (§6).** $\psi_k$ es afín en las marginales en cada celda combinatoria. Por eso "existe $\pi$ con $E_\pi(S-k)_+\le\psi_k$ para todo $k$" es convexo por celdas y alcanza con chequear los vértices de cada celda. Esto prueba a la vez $\psi=\varphi$ y la existencia de la mínima en la celda. Es el "$\psi_k$ afín por celdas" que faltaba en `hacia_DL_y_KL.md` §2.
@@ -82,6 +82,43 @@ Evidencia (`exp92_cota_jhw.py`: $\psi_k$ exacta en $\mathbb Q$, $\varphi_k$ por 
 | **control:** pmf cualesquiera, $L=3$, $n=3$ | **78/300 con $\psi<\varphi$**, peor brecha 0,371 | `exp92_gen_control.txt` |
 
 La cota no es trivialmente justa: con pmf no monótonas falla seguido. **Diferencia con $\Phi$:** $\Phi$ usaba sólo particiones (cada bloque de forma fija) y se rompía justo donde la cola necesita partir átomos y mezclar los roles "grande" y "chico" entre componentes. $\psi$ parte átomos por construcción.
+
+### 3.1. $\Psi$ con $n=2$ [D]
+
+**Teorema 3.** Sean $p_1,p_2$ pmf no crecientes con soporte finito en $\mathbb Z_{\ge0}$. Entonces $\psi_k=\varphi_k$ para todo $k$, y el acoplamiento contramonótono alcanza $\varphi_k$ para todo $k$ a la vez.
+
+*Prueba.* Sea $L_i$ el máximo del soporte de $p_i$. Como $p_i$ es no creciente, su soporte es $\{0..L_i\}$ y $p_i(v)>0$ ahí.
+
+*Paso 1: $F_1^{-1}$ es el piso de una función convexa.* Sea $H_1$ la poligonal que une los puntos $(F_1(v-1),\,v)$ para $v=0..L_1+1$, con $F_1(-1)=0$; el último punto es $(1,L_1+1)$.
+- Entre $v$ y $v+1$ la abscisa avanza $p_1(v)$ y la ordenada $1$, así que la pendiente es $1/p_1(v)$.
+- Esa pendiente es no decreciente porque $p_1$ es no creciente. Luego $H_1$ es convexa.
+- En $[F_1(v-1),F_1(v))$ vale $F_1^{-1}(u)=v$ y $H_1(u)\in[v,v+1)$. Entonces $F_1^{-1}=\lfloor H_1\rfloor$.
+
+*Paso 2: lo mismo para la segunda coordenada.* Con $H_2$ construida igual para $p_2$, $F_2^{-1}(1-u)=\lfloor H_2(1-u)\rfloor$ para casi todo $u$, y $u\mapsto H_2(1-u)$ también es convexa.
+
+*Paso 3: $g$ casi no tiene jorobas.* Sean $g(u)=F_1^{-1}(u)+F_2^{-1}(1-u)$ y $H(u)=H_1(u)+H_2(1-u)$. $H$ es convexa y $H-2<g\le H$. Para $u_1<u_2<u_3$:
+$$g(u_2)\le H(u_2)\le\max(H(u_1),H(u_3))<\max(g(u_1),g(u_3))+2.$$
+Como $g$ es entera, $g(u_2)\le\max(g(u_1),g(u_3))+1$.
+
+*Paso 4: los eventos.* Fijemos $k$. No existen $u_1<u_2<u_3$ con $g(u_1)<k<g(u_2)$ y $g(u_3)<k$, porque eso pediría $g(u_2)\ge\max(g(u_1),g(u_3))+2$.
+- Entonces, asignando los tramos con $g=k$ adentro o afuera, el conjunto $A=\{g>k\}\cup(\text{parte de }\{g=k\})$ se puede tomar de la forma $(0,p_2)\cup(1-p_1,1)$, con $c=p_1+p_2\le1$.
+- Sea $U$ uniforme, con $X=F_1^{-1}(U)$ e $Y=F_2^{-1}(1-U)$ (contramonótono). Sobre $\{U>1-p_1\}$, $X$ está en su cuantil superior $p_1$ e $Y$ en su cuantil inferior $p_1=c-p_2$. Sobre $\{U<p_2\}$ pasa lo simétrico.
+- Por lo tanto $E(S-k)_+=E[(S-k)\mathbf 1_A]=\Gamma(p,c)-kc\le\psi_k$.
+
+*Paso 5: cierre.* Con la Proposición 1, $\psi_k\le\varphi_k\le E_{\rm contra}(S-k)_+\le\psi_k$. $\square$
+
+**Observaciones.**
+- La prueba no cita la minimalidad del contramonótono para $n=2$ (Tchen 1980): la reobtiene para estas marginales.
+- Sin monotonía, $H_i$ no es convexa y aparecen jorobas de altura $\ge2$. Eso es consistente con el control de §3 (78/300 brechas con pmf cualesquiera, $n=3$).
+
+**Chequeo exacto** (`exp95_psi_n2.py`, todo en $\mathbb Q$, todas las pmf $\sum_k(w_k/Q)U_k$ y todos los pares no ordenados):
+- $L=3$, $Q=4$: 0 brechas en 630 pares; $L=3$, $Q=6$: 0 en 3570 pares; $L=3$, $Q=8$: 0 en 13695 pares; $L=4$, $Q=4$: 0 en 2485 pares.
+- En todos, 0 niveles con patrón estricto (<k, >k, <k).
+- La primera versión del test contaba los tramos con $g=k$ como "abajo". Así daba "no en U" en miles de niveles, aunque nunca hubo brecha. Con los empates como comodines da 0, como dice el Paso 4.
+
+**$n=3$: abierto.** Con tres componentes no hay un acoplamiento explícito que juegue el papel del contramonótono.
+- Idea a probar: una cola JHW construida *a mano*, en la que el grande $i$ va acoplado contramonótonamente con la suma de los chicos. Para eso habría que mostrar que la suma de dos chicos tomados de sus cuantiles inferiores, con la dependencia adecuada, sigue teniendo $H$ convexa.
+- No lo intenté en esta sesión.
 
 ## 4. Forma cola + cuerpo de las mínimas [N]
 

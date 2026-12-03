@@ -1,0 +1,1 @@
+L=3 Q=6: 84 pmf, 3570 pares (k incluidos: 21420); brechas exactas ψ<φ: 0; niveles no en U: 0
