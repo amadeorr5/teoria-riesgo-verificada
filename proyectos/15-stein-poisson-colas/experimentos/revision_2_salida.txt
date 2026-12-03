@@ -1,0 +1,44 @@
+== A: Teorema 5 ==
+OK   con x = lam = n, a = 1/2 + tau m, b = 1/2 - tau m: G = n[1/4 - tau^2 m^2 - 2 n tau m^2]
+OK   (2/3)(2/3+2n)/(2 pi n) <= 1/4  <=>  16/9 <= n(2 pi - 16/3)
+OK   vale para n >= 2 y no para n = 1 (por eso n = 1 va aparte)
+OK   n = 1: ab - m(a-b) = (3e-8)/e^2 > 0
+OK   theta_n en (1/3, 1/2) y m^2 <= 1/(2 pi n) para n = 1..399 y 400..3000 de a 50 [N]
+OK   margen 1/4 - m^2 tau(tau+2n) >= 0.02096 (PRUEBA: de 0,021 a 0,0378)
+== B: Lema 6 y Prop. 7 ==
+OK   H' del Lema 6 contra derivada numérica (60 puntos): error relativo 1.58e-48
+OK   Q = H'/(lam s)
+OK   a' = -m, m' = m delta
+OK   (s/r)' = -1/(m r^2)
+OK   r + s = 1/m
+OK   H = G/(m b)
+OK   lambda0(x) es la raíz y 0 < lambda0 < x
+OK   lambda0(96) = 59.226614, eps = 1/sqrt(lambda0(96)) = 0.12994 <= 0.13
+== C: Lemas 8 y 9 ==
+OK   L(d)(d + L(d)) = lambda
+OK   L' = -L/sqrt(d^2+4 lam)
+OK   L convexa en d (L'' > 0 en muestras)
+OK   L'' = 2 lam/(d^2+4lam)^{3/2} > 0
+OK   (x+1)L - lam(1+L(d+1)) = lam(L(d) - L(d+1)) - L(d)^2
+OK   L sqrt(d^2+4lam) = lam + L^2
+OK   Lema 8: min r/L = 1.0 >= 1 en la grilla (incluye lambda > x)
+OK   Lema 9: min s/(1+x/lam) = 1.0, min s/(lam sqrt(pi/2x)) = 1.0219
+OK   Cor. 10: r <= lam/(x+1-lam) para x >= lam
+== D: Cor. 10, Phi, intervalos propios, cola ==
+OK   Phi sin el max: -2 - w^2(rho+1) - w rho e + rho/l^2 - rho e/l = -2 - w^2 + rho(1 + w l)  (usa l(v+l) = 1)
+OK   argumento del max: (2-rho)e - w(rho+1) + rho/l = 2e - w + rho l
+OK   Q <= S2 <= Phi y Q < 0 en 600 puntos (x en [96, 2e4], lambda en [lambda0, x]); max Q = -0.689
+OK   forma simplificada de Phi = forma de exp11 (numérico)
+OK   lambda0(x)/x crece, así que rho = x/lambda <= 96/lambda0(96) = 1.62089 para x >= 96
+OK   cola w >= 8: max inactivo (2e + rho l - w < 0 porque l <= 1) y Phi = -2 - w^2 + rho(1 + w l) < -2 - w^2 + 2 rho < 0 (w l < v l < 1)
+OK   intervalos propios: Phi < 0 en [0,8] x [0,0.13] (1140 cajas, peor cota superior -0.00018336, 0 s)
+OK   máximo de Phi en grilla: -0.044281 en w = 0.02, eps = 0.13 (borde eps = 0,13)
+OK   (informativo) Phi(0, 0.15) = -0.020351: el umbral x >= 96 está ajustado
+== E: x <= 95 con intervalos propios ==
+OK   x = 1..95: Fm > 0 en cajas que cubren [lambda0(x) - 1e-20, x] sin huecos (5816 cajas, 42 s)
+OK   la suma parcial de r con J = 3x+60 términos es precisa (x = 95)
+== F: barrido independiente ==
+OK   G > 0 en 3241 pares (lambda, k = x+1) con k >= lambda + 1; margen relativo mínimo de (⋆) 0.0003328; malos: []
+OK   control: lambda = 3/2, k = 2 (k < lambda+1) da G < 0
+RESULTADO: TODO OK
+done 0
