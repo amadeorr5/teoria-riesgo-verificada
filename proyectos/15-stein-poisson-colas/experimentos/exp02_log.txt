@@ -1,0 +1,16 @@
+λ=0.05: min r/cota = 1.00278 en x=16  (z=71.33); ahí r - cota = 0.0000
+λ=0.3: min r/cota = 1.01360 en x=20  (z=35.97); ahí r - cota = 0.0002
+λ=0.7: min r/cota = 1.02680 en x=24  (z=27.85); ahí r - cota = 0.0008
+λ=1: min r/cota = 1.03430 en x=27  (z=26.00); ahí r - cota = 0.0012
+λ=1.5: min r/cota = 1.04657 en x=30  (z=23.27); ahí r - cota = 0.0023
+λ=2: min r/cota = 1.05836 en x=32  (z=21.21); ahí r - cota = 0.0036
+λ=3: min r/cota = 1.06990 en x=3  (z=0.00); ahí r - cota = 0.1029
+λ=5: min r/cota = 1.06121 en x=5  (z=0.00); ahí r - cota = 0.1262
+λ=8: min r/cota = 1.05250 en x=8  (z=0.00); ahí r - cota = 0.1456
+λ=13: min r/cota = 1.04380 en x=13  (z=0.00); ahí r - cota = 0.1630
+λ=20: min r/cota = 1.03677 en x=20  (z=0.00); ahí r - cota = 0.1760
+λ=50: min r/cota = 1.02463 en x=50  (z=0.00); ahí r - cota = 0.1974
+λ=100: min r/cota = 1.01788 en x=100  (z=0.00); ahí r - cota = 0.2087
+λ=300: min r/cota = 1.01059 en x=300  (z=0.00); ahí r - cota = 0.2206
+λ=1000: min r/cota = 1.00589 en x=1000  (z=0.00); ahí r - cota = 0.2281
+λ=3000: min r/cota = 1.00343 en x=3000  (z=0.00); ahí r - cota = 0.2321

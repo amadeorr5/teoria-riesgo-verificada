@@ -1,0 +1,6 @@
+λ=3/2, k=2: G = -0.00873041419012 ; forma cerrada 2.75E-12.5E^2 = -0.00873041419012
+e^{3/2} = 4.48168907034 < 50/11 = 4.54545454545 ; e^3 = 20.08553692 < (50/11)^2 = 20.66115702
+Prop. 2: 75000 pares (λ en (0,60], k desde el umbral), fallas = 0
+λ=1: umbral propio k >= 2.73; Lu–Tan–Xia k >= 5.46
+λ=10: umbral propio k >= 17.34; Lu–Tan–Xia k >= 34.69
+λ=100: umbral propio k >= 162.97; Lu–Tan–Xia k >= 325.95
