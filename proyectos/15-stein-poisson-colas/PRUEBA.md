@@ -30,3 +30,50 @@ Basta entonces (λ/(x+1))(1 + λ/(x+2)) ≥ λx/c, es decir (x+2+λ)c ≥ x(x+1)
 `exp02`: el margen de (⋆) se hace mínimo en x = λ. Ahí r − λxs/(λ²+cs) vale 0,103; 0,146; 0,176; 0,209; 0,228 y 0,232 para λ = 3; 8; 20; 100; 1000 y 3000.
 - **Heurística:** con Ramanujan, P(Y ≤ λ) ≈ 1/2 + (2/3)m, así que r − s ≈ −4/3 y s²/λ ≈ π/2. Por lo tanto el margen tiende a π/2 − 4/3 ≈ 0,2375. Es positivo pero de orden 1 frente a r, s ~ √λ, y la prueba necesita precisión de segundo orden (tipo θ_n de Ramanujan–Szegő) para λ real y x ≥ λ.
 - En la cola lejana con λ chico, el margen relativo es ≥ 1,3 % (λ = 0,3); esa zona se cubre extendiendo la Prop. 2 con más términos.
+
+## 5. El borde k = λ + 1 con λ entero
+**Teorema 5 [D, con Szegő–Watson].** Para todo entero n ≥ 1, con λ = n y k = n + 1, vale C1− > C1+.
+*Prueba.*
+- Ramanujan define θ_n por P(Y ≤ n−1) + θ_n π_n = 1/2. Szegő (1928) y Watson (1929) probaron que 1/3 < θ_n < 1/2.
+- Con x = n, m = π_n y τ := 1 − θ_n ∈ (1/2, 2/3), se tiene a = 1/2 + τm y b = 1/2 − τm. Como x = λ, G = n[ab − nm(a − b)] = n[1/4 − τ²m² − 2nτm²].
+- Entonces G > 0 ⟺ 1/4 > m²τ(τ + 2n). Por Stirling, n! ≥ √(2πn)(n/e)ⁿ, así que m² ≤ 1/(2πn); y τ < 2/3. Basta (2/3)(2/3 + 2n)/(2πn) ≤ 1/4, es decir 16/9 ≤ n(2π − 16/3), que vale para n ≥ 2.
+- Para n = 1: ab − m(a − b) = (3e − 8)/e² > 0. □
+
+*Numérico* (`exp06`): θ_n = 0,3591; 0,3473; …; 0,33336 para n = 1, 2, …, 1000. El margen 1/4 − m²τ(τ+2n) va de 0,021 a 0,0378 y tiende a 1/4 − 2/(3π) ≈ 0,0378.
+
+## 6. Reducción al borde por monotonía en λ
+Se fija x = k − 1 y se mueve λ ∈ (0, x]. Valen a′ = −m, b′ = m y m′ = mδ, con δ = (x−λ)/λ. Por lo tanto r′ = 1 − rδ, s′ = −1 − sδ y (s/r)′ = −(r+s)/r² = −1/(mr²).
+
+**Lema 6 [D].** Sea H := G/(mb) = cs + λ² − λx·s/r. Entonces H′ = −2λs − c(1 + sδ) + 2λ − x s/r + λx(r+s)/r², y
+ Q := H′/(λs) = −2 − cδ/λ + [(2λ − c)/λ + x/r]/s + (x/r²)(1 − r/λ).
+(Se deriva con las fórmulas de arriba; `exp06` y `exp10` lo confirman contra diferencias finitas con error de 10⁻³⁸.)
+
+**Proposición 7 (reducción) [D].** Supongamos que H es decreciente en λ sobre R_x = {λ ≤ x : λ(x+2+λ) > x(x+1)}. Entonces **C1− > C1+ para todo λ > 0 y todo entero k ≥ λ + 1** (la Conjetura 4.2 corregida).
+*Prueba.*
+- R_x es un intervalo [λ₀, x], porque λ(x+2+λ) es creciente. Fuera de R_x vale la Prop. 2.
+- Dentro de R_x, G = mb·H(λ) ≥ mb·H(x). Si x = λ es entero, H(x) > 0 por el Teorema 5.
+- Ojo: λ = x sólo es parámetro válido si λ es entero, pero H(x) se evalúa con λ = x real = x entero. Por lo tanto la monotonía sobre [λ₀, x] cubre todo λ real en ese intervalo. □
+
+**Lema 8 (cota tipo Birnbaum para el cociente de Mills de la Poisson) [D].** Para todo entero x ≥ 0 y todo λ > 0, con d = x + 1 − λ,
+ r_x = P(Y ≥ x+1)/P(Y = x) ≥ L(d) := (√(d² + 4λ) − d)/2.
+*Prueba.*
+- r satisface r_x = λ(1 + r_{x+1})/(x+1), y L(d) es la raíz positiva de L(d + L) = λ. Además L es decreciente y convexa en d, con L′(d) = −L/√(d²+4λ).
+- **Subsolución.** Como x + 1 = d + λ y dL = λ − L², la desigualdad (x+1)L(d) ≤ λ(1 + L(d+1)) equivale a λ(L(d) − L(d+1)) ≤ L².
+  - Por convexidad, L(d) − L(d+1) ≤ −L′(d) = L/√(d²+4λ).
+  - Por otro lado, L√(d²+4λ) = L(2L + d) = λ + L² ≥ λ.
+- **Conclusión.** Iterando, r_x − L_x ≥ Π_{i=1}^{n}(λ/(x+i))·(r_{x+n} − L_{x+n}) ≥ −Π_{i=1}^{n}(λ/(x+i))·L_{x+n} → 0. □
+(`exp09`: r/L ≥ 1 en 39.300 puntos, y tiende a 1 en la cola.)
+
+**Lema 9 [D].** Para x ≥ λ, s = P(Y ≤ x)/P(Y = x) ≥ max(1 + x/λ, λ√(π/(2x))).
+*Prueba.* La primera cota son los dos primeros términos de s = Σ_{j=0}^{x} x!/((x−j)!λ^j). Para la segunda: s = ∫_λ^∞ e^{λ−t}(t/λ)^x dt. Con t = λ + w y log(1+u) ≥ u − u²/2, el exponente es ≥ (x/λ − 1)w − xw²/(2λ²) ≥ −xw²/(2λ²). □
+
+**Corolario 10 (criterio explícito) [D].** Como r ≤ λ/(x+1−λ) ≤ λ para x ≥ λ, los dos términos de Q que dependen de r decrecen en r. Por los Lemas 8 y 9, Q ≤ S₂ con
+ S₂ := −2 − cδ/λ + max(0, (2λ − c)/λ + x/L)/s_lo + (x/L²)(1 − L/λ),
+donde s_lo es la cota del Lema 9 y L = L(x+1−λ). Por lo tanto **S₂ < 0 en R_x implica H′ < 0 en R_x**.
+
+## 7. Estado de la monotonía
+- **[N]** H′ < 0 en todo λ ∈ (0, x]. El máximo de Q es −0,26 (x = 1) y tiende a ≈ −0,74 (x = 3·10⁴); siempre se alcanza en λ = x (`exp05`–`exp08`).
+- **[N]** S₂ < 0 en R_x para todo x de la grilla con x ≥ 38 (hasta 3000). Para x ≤ 37 el criterio falla cerca de la diagonal (λ/x ≥ 0,56 en x = 1, ≥ 0,99 en x = 37), donde las correcciones O(1/√λ) importan.
+- **[C → plan]** Faltan dos cosas para cerrar la Conjetura 4.2 corregida.
+  - (i) x ≤ 37: verificar H′ < 0 en R_x con aritmética de intervalos. Para x fijo todo es elemental: s es una suma finita, r = e^λx!/λ^x − s y m es explícita.
+  - (ii) x ≥ 38: probar S₂ < 0 analíticamente. En escala z = (x−λ)/√λ, el límite es S₂^∞(z) = −2 − 2z² + √(2/π)·max(0, 1/ℓ − 2z) + 1/ℓ², con ℓ = (√(z²+4) − z)/2. Vale −0,20 en z = 0 y decrece. Hay que acotar las correcciones finitas de forma uniforme, o verificar con intervalos hasta un X₁ y usar la asintótica más allá.

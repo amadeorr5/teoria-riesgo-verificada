@@ -1,0 +1,7 @@
+G/(ab)    : x=1,2,3,5,8,13,21,40 -> ['no', 'no', 'no', 'no', 'no', 'no', 'no', 'no']
+G/(mb)    : x=1,2,3,5,8,13,21,40 -> ['dec', 'dec', 'dec', 'dec', 'dec', 'dec', 'dec', 'dec']
+G/m^2     : x=1,2,3,5,8,13,21,40 -> ['no', 'no', 'dec', 'dec', 'dec', 'dec', 'dec', 'dec']
+G/b       : x=1,2,3,5,8,13,21,40 -> ['no', 'no', 'no', 'no', 'no', 'no', 'no', 'no']
+G/(l b)   : x=1,2,3,5,8,13,21,40 -> ['dec', 'dec', 'dec', 'dec', 'dec', 'dec', 'dec', 'dec']
+G/(l^2 b) : x=1,2,3,5,8,13,21,40 -> ['dec', 'dec', 'dec', 'dec', 'dec', 'dec', 'dec', 'dec']
+G/(l m b) : x=1,2,3,5,8,13,21,40 -> ['dec', 'dec', 'dec', 'dec', 'dec', 'dec', 'dec', 'dec']

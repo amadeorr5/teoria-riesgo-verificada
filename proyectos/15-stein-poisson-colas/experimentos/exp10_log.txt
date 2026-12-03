@@ -1,0 +1,2 @@
+identidad de Q (muestras): error 3.53e-38
+R: 30817 puntos; S2 >= 0 en 2066; max S2 = 0.64737 en (1, 0.5625)

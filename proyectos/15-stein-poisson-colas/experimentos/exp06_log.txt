@@ -1,0 +1,9 @@
+error relativo fórmula de H' vs diferencias finitas: 8.96e-39
+H' >= 0 en 0 de 56400 puntos; máximo de H'/(λH) = -0.00049062 en (x, λ) = (298, 280.6166666666667)
+n=1: θ_n=0.35914091; 1/4 − m²(1−θ)(1−θ+2n) = 0.0209561; cota Stirling m²≤1/(2πn): True
+n=2: θ_n=0.34726402; 1/4 − m²(1−θ)(1−θ+2n) = 0.027501; cota Stirling m²≤1/(2πn): True
+n=3: θ_n=0.34283744; 1/4 − m²(1−θ)(1−θ+2n) = 0.0304062; cota Stirling m²≤1/(2πn): True
+n=5: θ_n=0.33913265; 1/4 − m²(1−θ)(1−θ+2n) = 0.03308; cota Stirling m²≤1/(2πn): True
+n=10: θ_n=0.33626627; 1/4 − m²(1−θ)(1−θ+2n) = 0.0353223; cota Stirling m²≤1/(2πn): True
+n=100: θ_n=0.33362935; 1/4 − m²(1−θ)(1−θ+2n) = 0.0375353; cota Stirling m²≤1/(2πn): True
+n=1000: θ_n=0.33336296; 1/4 − m²(1−θ)(1−θ+2n) = 0.0377675; cota Stirling m²≤1/(2πn): True

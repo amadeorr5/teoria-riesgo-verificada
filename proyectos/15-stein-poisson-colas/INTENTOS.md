@@ -21,3 +21,15 @@
 - **Lean:** `lean/Contraejemplo.lean`, sin `sorry` y con axiomas estándar.
   - Hubo un tropiezo: `field_simp` dejó una disyunción `A = 10/9 ∨ (…) = 0` y se resolvió con `left`. Lo demás compiló al primer intento.
   - C1−(3/2, 2) = 4/9, y C1+(3/2, 2) = (10/9)(1 − (4/3)(1 − 29E/8)/(1 − 5E/2)) con E = e^{−3/2} ∈ (11/50, 2/5).
+
+## Intento 3 (2026-12-03): ventana central y desvíos moderados
+- **Teorema 5 [D]:** el borde λ = n entero, k = n + 1, sale de Szegő–Watson (θ_n > 1/3) y Stirling.
+- **Reducción [D]** (Prop. 7): si H = G/(mb) es decreciente en λ en la región que no cubre la Prop. 2, la conjetura corregida vale completa.
+- **Monotonía.** Encontré la normalización con exp05: G/(ab) y G/b no son monótonas, y G/(mb), G/(λb), G/(λ²b) sí. H′ se calcula con el sistema cerrado de ODE en λ.
+  - Numéricamente H′/(λs) ≤ −0,26 en todo (0, x], con el peor caso en la diagonal (exp06–exp08).
+  - Un primer normalizador, H′/(λH), daba márgenes engañosamente chicos (−5·10⁻⁴); con H′/(λs) el margen es robusto.
+- **Herramientas probadas:** cota tipo Birnbaum r ≥ (√(d²+4λ) − d)/2 por subsolución (Lema 8) y s ≥ λ√(π/(2x)) (Lema 9).
+- **Criterio explícito S₂ (Cor. 10):**
+  - El primer intento (exp09) descartaba −x/(λr) y −c/(λs) y fallaba en la mitad de R.
+  - Reagrupado, con los términos en r monótonos (exp10), vale para x ≥ 38 en la grilla y falla para x ≤ 37 cerca de la diagonal.
+- **Pendiente:** intervalos para x ≤ 37 y prueba analítica (o intervalos + asintótica) de S₂ < 0 para x ≥ 38.
