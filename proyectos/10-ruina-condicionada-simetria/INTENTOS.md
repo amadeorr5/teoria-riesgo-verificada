@@ -29,3 +29,7 @@
 ## Intento 6 (2026-12-02): novedad
 - OpenAlex: ningún trabajo que cite el paper resuelve la conjetura.
 - No leí Beyer–Waterman (1977) ni Lengyel (2009); hay que ver si su método para p constante es el mismo conteo de trayectorias.
+
+## Intento 7 (2026-12-02): correcciones de la revisión (`revision.md`, c3cd387)
+- Atribución: el argumento de la transformada h y la afirmación de la recíproca para las cadenas son de Beyer–Waterman (1977). La identidad en funciones generadoras (p y q constantes) es de Lengyel (2009, Teo. 6). TEOREMA §3 y §4 y el README quedan reescritos con lo que es nuestro.
+- Lean: dejé documentadas en comentarios las dos salvedades: `rho` sin sumabilidad ni positividad, y `rhoF` no ligada a `rho`. No cambia ningún enunciado.

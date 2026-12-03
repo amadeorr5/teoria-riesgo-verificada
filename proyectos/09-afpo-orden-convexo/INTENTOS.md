@@ -29,3 +29,9 @@
 
 ## Intento 6 (2026-12-02): novedad
 - OpenAlex: 3 trabajos citan el paper y ninguno trata la Conj. 5.3. Las búsquedas web no muestran resolución. La versión de EAJ no fue legible (login de Springer): pendiente confirmar el enunciado publicado.
+
+## Intento 7 (2026-12-02): correcciones de la revisión (`revision.md`, c3cd387)
+- l. 24: aviso de no-ripoff con X_i proporcionales; remite a las leyes conjuntas de §3.
+- Teorema 2: monotonía de h_1 en (i) y (ii); existencia de los pesos AFPO explícita.
+- Corolario 2': σ = (1, 2).
+- Teorema 3: marco explícito (v en [0, ∞), distinto del Supuesto 2.1).

@@ -1,6 +1,6 @@
 # 10 — Ruina del jugador condicionada: simetría en p y q (Lorek–Markowski, Conj. 2.9)
 
-**Estado:** Conjetura demostrada (en papel y en Lean, sin `sorry`); falta revisión independiente y leer Beyer–Waterman (1977) y Lengyel (2009).
+**Estado:** Conjetura demostrada (en papel y en Lean, sin `sorry`), revisada (`revision.md`). El método es de Beyer–Waterman (1977): ver Novedad.
 **Inicio:** 2026-12-02
 
 ## Enunciado
@@ -20,6 +20,8 @@ P. Lorek, P. Markowski, *Conditional Gambler's Ruin Problem with Arbitrary Winni
 ## Novedad / estado del arte
 - La versión publicada (acceso abierto) mantiene la Conjetura 2.9 como abierta: se leyó el PDF el 02/12/2026.
 - OpenAlex no muestra trabajos posteriores que la resuelvan.
+- **El método no es nuevo.** Beyer–Waterman (1977) ya calculan la transformada h con tasas dependientes de la posición, y afirman que las cadenas condicionadas coinciden si μ_j/λ_j es constante. Lengyel (2009, Teo. 6) tiene la identidad del Teorema 1 en funciones generadoras para p y q constantes con lazos.
+- **Lo nuestro:** cerrar la Conjetura 2.9 de 2025, la prueba por trayectorias en Lean y la recíproca para la ley de W (N = 3; contraejemplo con N = 4 desde un solo arranque).
 - Es un resultado corto. Conviene presentarlo como nota breve u observación.
 
 ## Estado de la formalización
@@ -30,7 +32,8 @@ P. Lorek, P. Markowski, *Conditional Gambler's Ruin Problem with Arbitrary Winni
   - `RuinaCond.nucleo_h_transformada`: igualdad de las probabilidades de subir y de bajar de las cadenas condicionadas, con ρ(i) = (1 − r^i)/(1 − r^N).
 - Queda fuera de Lean:
   - la identificación de la recursión de primer paso con la ley de la cadena de Markov;
-  - la sumabilidad de w(·, i): la igualdad vale igual, porque `tsum` de c·f es c·`tsum` f;
+  - la sumabilidad de w(·, i) y ρ(i) > 0. `rho` es un `tsum` sin esas hipótesis: si w no fuera sumable, Lean daría ρ = 0 y la igualdad se volvería 0 = 0. Para una cadena genuina (p, q ≥ 0, p + q ≤ 1, 1 ≤ i ≤ N) w ≥ 0 es sumable con suma ρ(i) ∈ (0, 1], pero eso no está en Lean;
+  - el vínculo entre la fórmula cerrada `rhoF` de `nucleo_h_transformada` y `rho`;
   - la fórmula clásica de ρ.
 
 ## Experimentos
@@ -48,5 +51,5 @@ P. Lorek, P. Markowski, *Conditional Gambler's Ruin Problem with Arbitrary Winni
 
 ## Fuentes
 - Lorek–Markowski, MCAP 27:54 (2025), PDF publicado y fuente LaTeX de arXiv:1812.00687.
-- W. A. Beyer, M. S. Waterman, *Symmetries for conditioned ruin problems*, Math. Mag. 50(1) (1977) 42–45 (no leído).
-- T. Lengyel, *The conditional gambler's ruin problem with ties allowed*, Appl. Math. Lett. 22(3) (2009) 351–355 (no leído).
+- W. A. Beyer, M. S. Waterman, *Symmetries for conditioned ruin problems*, Math. Mag. 50(1) (1977) 42–45 (leído por la revisión, pp. 43–44).
+- T. Lengyel, *The conditional gambler's ruin problem with ties allowed*, Appl. Math. Lett. 22(3) (2009) 351–355, Teo. 6 (leído por la revisión).

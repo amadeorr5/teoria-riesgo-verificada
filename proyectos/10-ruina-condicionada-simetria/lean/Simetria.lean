@@ -77,7 +77,11 @@ theorem escala (N : ℕ) (p q : ℕ → ℝ) (r : ℝ) (hr : ∀ i, 1 ≤ i → 
 /-- Probabilidad de ganar: ρ(i) = Σ_n P_i(T = n, X_T = N). -/
 noncomputable def rho (N : ℕ) (p q : ℕ → ℝ) (i : ℕ) : ℝ := ∑' n, w N p q n i
 
-/-- **Conjetura 2.9 (Lorek–Markowski).** Con q(i) = r p(i), r > 0, la ley de la duración
+/-- Salvedad: `rho` es un `tsum` sin hipótesis de sumabilidad ni de positividad. Para una cadena
+genuina (p, q ≥ 0, p + q ≤ 1) w(·, i) ≥ 0 es sumable y ρ(i) ∈ (0, 1] si 1 ≤ i ≤ N; eso queda fuera de
+Lean. Si w no fuera sumable, los dos lados valdrían 0.
+
+**Conjetura 2.9 (Lorek–Markowski).** Con q(i) = r p(i), r > 0, la ley de la duración
 condicionada a ganar es la misma para (p, q) y para (q, p): para todo n,
 P'(W = n) = P(W = n). -/
 theorem ley_condicional_simetrica (N : ℕ) (p q : ℕ → ℝ) (r : ℝ) (hr0 : 0 < r)
@@ -142,7 +146,8 @@ theorem ley_perder_simetrica (N : ℕ) (p q : ℕ → ℝ) (r : ℝ) (hr0 : 0 < 
 
 /-! ### La transformada h de Doob: las dos cadenas condicionadas coinciden -/
 
-/-- Probabilidad clásica de ganar con cociente r ≠ 1. -/
+/-- Probabilidad clásica de ganar con cociente r ≠ 1. Salvedad: en este archivo no se prueba que
+coincida con `rho` (= Σ' w); es la fórmula clásica, que se toma de la literatura. -/
 noncomputable def rhoF (N : ℕ) (r : ℝ) (i : ℕ) : ℝ := (1 - r ^ i) / (1 - r ^ N)
 
 /-- ρ' = ρ con r ↦ 1/r cumple ρ'(i) r^i = ρ(i) r^N. -/

@@ -23,6 +23,8 @@ Sea n = 2, v_1(x) = x²/2, v_2(x) = x³/3 (σ_1 = 1, σ_2 = 2 = 2σ_1, la famili
 - S̃ ∈ {2, 72} con probabilidades (17/20, 3/20);
 - E X_1 = E X̃_1 = 39/4, E X_2 = E X̃_2 = 11/4 (por ejemplo X_2 = (11/50)S, X_1 = (39/50)S, y lo mismo con S̃).
 
+  *Aviso (revisión 02/12/2026).* Con X_i proporcionales a S, max X_1 = 56,16 < h_1(72) = 64, lo que viola el no-ripoff h_i ≤ max X_i. El no-ripoff está garantizado por el Supuesto 2.1, que las potencias no cumplen. Las leyes conjuntas de §3 lo arreglan (max X_i = 72), y con ellas el contraejemplo cumple los supuestos del paper al pie de la letra.
+
 Entonces E S = E S̃ = 25/2, S ≤_cx S̃, y:
 
 | | s | h_2 | h_1 |
@@ -57,11 +59,11 @@ Las medias son E X_2 = E X̃_2 = 11/4. Todas las asignaciones del Teorema 1 son 
 ## 4. Teorema 2 (obstrucción por los extremos del soporte) [D]
 
 n = 2, desutilidades generales (v_i' continua, estrictamente creciente, v_i'(0) = 0). Para λ = α_1/α_2 sea h_2(s; λ) la solución de λ v_1'(s − h) = v_2'(h). Entonces:
-- (i) h_2(s; λ) es continua y no decreciente en s;
-- (ii) h_2(s; λ) es estrictamente creciente en λ si s > 0;
+- (i) h_2(s; λ) y h_1(s; λ) = s − h_2(s; λ) son continuas y no decrecientes en s (por el mismo argumento, intercambiando los papeles de 1 y 2);
+- (ii) si s > 0, h_2(s; λ) es estrictamente creciente en λ y h_1(s; λ) es estrictamente decreciente en λ;
 - (iii) el peso AFPO λ(S) es el único que da E h_2(S; λ) = E X_2.
 
-**Teorema 2.** Sean dos pools con E X_i = E X̃_i, S ≤_cx S̃ y λ̃ = λ(S̃) ≠ λ = λ(S).
+**Teorema 2.** Sean dos pools con E X_i = E X̃_i y S ≤_cx S̃, y supongamos que **existen** los pesos AFPO de los dos pools, λ = λ(S) y λ̃ = λ(S̃), con λ̃ ≠ λ. Con v_i' → ∞ la existencia está garantizada, porque E h_2(S; λ) recorre (0, E S).
 - (a) Si ess inf S = ess inf S̃ = m > 0, la conjetura falla para el participante 2 cuando λ̃ > λ, y para el 1 cuando λ̃ < λ.
 - (b) Si ess sup S = ess sup S̃ = M < ∞, falla para el participante 1 cuando λ̃ > λ, y para el 2 cuando λ̃ < λ.
 - En particular, si S y S̃ tienen el mismo mínimo m > 0 y el mismo máximo M < ∞, **falla para los dos**.
@@ -70,11 +72,13 @@ n = 2, desutilidades generales (v_i' continua, estrictamente creciente, v_i'(0) 
 
 **Cuándo λ̃ ≠ λ.** Como E h_2(S̃; ·) es estrictamente creciente, λ̃ = λ ⇔ E h_2(S̃; λ) = E h_2(S; λ). Si h_2(·; λ) es estrictamente cóncava o convexa y S ≠ S̃ en ley, la desigualdad de Jensen estricta para el orden convexo da λ̃ ≠ λ. Con potencias σ_1 ≠ σ_2: h_1 = c·h_2^{σ_2/σ_1}, así que s(h_2) = h_2 + c·h_2^{k} con k ≠ 1, y h_2 es estrictamente cóncava (k > 1) o convexa (k < 1).
 
-**Corolario 2' (el esquema del propio paper) [D].** Con potencias σ_1 ≠ σ_2: si X_1 es independiente de X_2 y de X̃_2, X_1 no cambia y X̃_2 es una dispersión de X_2 que preserva la media y conserva el mínimo y el máximo, con min X_1 + min X_2 > 0, entonces S ≤_cx S̃, y S y S̃ tienen los mismos extremos. La conjetura falla para los dos participantes. Ejemplo numérico: X_1 ∈ {1, 3}, X_2 ∈ {1, 2, 3} con (1/4, 1/2, 1/4), X̃_2 ∈ {1, 3}: min h_2 1,25119 < 1,25665 y max h_1 3,35255 > 3,33734 [N] (`exp04`).
+**Corolario 2' (el esquema del propio paper) [D].** Con potencias σ_1 ≠ σ_2 (los números de abajo usan σ = (1, 2); con σ = (1, 3) también falla): si X_1 es independiente de X_2 y de X̃_2, X_1 no cambia y X̃_2 es una dispersión de X_2 que preserva la media y conserva el mínimo y el máximo, con min X_1 + min X_2 > 0, entonces S ≤_cx S̃, y S y S̃ tienen los mismos extremos. La conjetura falla para los dos participantes. Ejemplo numérico: X_1 ∈ {1, 3}, X_2 ∈ {1, 2, 3} con (1/4, 1/2, 1/4), X̃_2 ∈ {1, 3}: min h_2 1,25119 < 1,25665 y max h_1 3,35255 > 3,33734 [N] (`exp04`).
 
 ## 5. Teorema 3 (caracterización, n = 2) [D]
 
-Sean v_1, v_2 definidas en [0, ∞) (como en los ejemplos del paper), con v_i' continua, estrictamente creciente, v_i'(0) = 0 y v_i'(∞) = ∞. Son equivalentes:
+**Marco.** Este teorema vale en el marco de los ejemplos del paper (potencias, Gamma, Poisson compuesta): v_i definidas en [0, ∞), las mismas para todos los pools. **No** es el marco del Supuesto 2.1, donde v_i vive en [0, max X_i) y su dominio depende del pool, así que "las mismas v para todo par de pools" no tiene sentido literal. La parte (a) ⇒ (b), que es la que construye contraejemplos, sí se traslada al marco del paper con la misma modificación por encima de los átomos que en §3.
+
+Sean v_1, v_2 definidas en [0, ∞), con v_i' continua, estrictamente creciente, v_i'(0) = 0 y v_i'(∞) = ∞. Son equivalentes:
 - (a) la conclusión de la Conjetura 5.3 vale para todo par de pools (pérdidas acotadas, no negativas, no constantes);
 - (b) todas las reglas de Borch son proporcionales: h_i(s; λ) = k_i(λ)·s;
 - (c) v_i'(x) = c_i x^σ con el **mismo** σ > 0 (CRRA "equicautious").
