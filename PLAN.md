@@ -723,3 +723,7 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - Z_{24/25} (y Z_{97/100}) no es super Cauchy: K = −cot(πG) no es cóncava en tres puntos, con intervalos sobre la serie convergente.
   - S(1,1) no es super Cauchy: Riemann monótono con intervalos. Entonces S(1,β) no crece en ≤_skew con β.
   - Umbral α* ≈ 0,9553441 [N]. Lévy (α = 1/2) super Cauchy [D]. Para α ≤ 1/2, reducción a (M) "moda ≤ mediana de log Z" (Simon 2011, MSU) [D], con (M) verificada numéricamente.
+- 2026-12-03: **R32 (Proyecto 30), segunda tanda** (`PRUEBA_2.md`, sin revisión).
+  - Super Cauchy para todo α ≤ 0,4867 sin la hipótesis (M) [D]: la cota del hazard en la cola derecha y f̃ ≤ k/e por Kanter más Gumbel. Esa cota reemplaza la cita de Bobkov–Chistyakov, que no se pudo verificar. α = 1/2 ya estaba (Lévy). El hueco (0,489; 1/2) y el rango (1/2, α*) siguen abiertos.
+  - S(1,β) no es super Cauchy para β = 1/5 y 1/2 (certificados) [D]. Numéricamente falla para todo β ∈ [0,02; 0,9]: β* = 0 [C].
+- 2026-12-03: notas 26 y 28, auditoría 3 aplicada (f2cb0df).
