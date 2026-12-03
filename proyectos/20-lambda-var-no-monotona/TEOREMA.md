@@ -11,7 +11,7 @@ Fecha: 2026-12-03. Estado de cada resultado: **[D]** demostrado en papel, **[N]*
 - Para Λ: ℝ → [0,1] y una capacidad w, ΛVaR^w(X) = inf{x ∈ ℝ : w(X > x) ≤ Λ(x)}, con inf ∅ = ∞.
 - 𝓗 es la clase de las Λ: ℝ → (0,1), y λ⁻ = inf Λ.
 - La inf-convolución es (ρ₁ □ ρ₂)(X) = inf{ρ₁(X₁) + ρ₂(X₂) : X₁ + X₂ = X}.
-- **Pregunta (§7 del paper):** Liu y Schied prueban (Prop. 5.2) que, si todas las Λᵢ son monótonas en el mismo sentido, □ΛᵢVaR^{wᵢ} vuelve a ser una ΛVaR^w. Escriben: "whether this property holds for non-monotone Λ remains an open question".
+- **Pregunta (§7 del paper):** Liu y Schied prueban (Proposición 8) que, si todas las Λᵢ son monótonas en el mismo sentido, □ΛᵢVaR^{wᵢ} vuelve a ser una ΛVaR^w (arXiv v1 numera los resultados en forma global: la Proposición 8 es `Thmain` en el TeX, y el Teorema 3 es `Th:sharing`). Justo después de la Proposición 8 escriben: "it is not clear whether the inf-convolution of ΛVaR^w for general Λ functions is still of the form ΛVaR^w or not". En la conclusión: "whether this property holds for non-monotone Λ remains an open question".
 - Con probabilidades heterogéneas wᵢ = ℙᵢ y Λᵢ generales, Liu–Tsanakas–Wei (Finance Stoch. 30(4), 2026, §3.1) dejan abierto el problema: "it is unclear what the inf-convolution of multiple ΛVaR under general heterogeneous beliefs is".
 
 Usamos la misma definición. Con w = ℙ, ℙ(X > x) ≤ Λ(x) ⇔ F_X(x) ≥ 1 − Λ(x), que es la (2.1) de Liu–Tsanakas–Wei.
@@ -78,7 +78,18 @@ Luego x ≥ 11 y ρ₁(X₁) + ρ₂(X₂) > 11 − 2η. El caso de B es igual: 
 4. Con los puntos 2 y 3, **w(B) < w(A)**.
 5. Con el mismo argumento en 100,5, intercambiando los papeles (Lema 2 para B, Lema 3 para A), **w(A) < w(B)**. Absurdo. □
 
-**Mecanismo.** Para una ΛVaR^w, los conjuntos S_E = {x : w(E) ≤ Λ(x)} son conjuntos de nivel superior de una sola función Λ, así que están **anidados**. Para la inf-convolución, S_E es una suma de Minkowski de conjuntos de nivel de Λ₁ y Λ₂. Con Λ monótonas en el mismo sentido son semirrectas anidadas, y por eso vale la Prop. 5.2 de Liu–Schied. Con "jorobas" en lugares distintos, dos conjuntos E y F se cubren en intervalos de x disjuntos, y el anidamiento falla.
+**Mecanismo.** Para una ΛVaR^w, los conjuntos S_E = {x : w(E) ≤ Λ(x)} son conjuntos de nivel superior de una sola función Λ, así que están **anidados**. Para la inf-convolución, S_E es una suma de Minkowski de conjuntos de nivel de Λ₁ y Λ₂. Con Λ monótonas en el mismo sentido son semirrectas anidadas, y por eso vale la Proposición 8 de Liu–Schied. Con "jorobas" en lugares distintos, dos conjuntos E y F se cubren en intervalos de x disjuntos, y el anidamiento falla.
+
+**Refuerzos [D]** (pedidos en la revisión, `revision.md`, bcdd2f6).
+- **Las cuatro cotas son igualdades.**
+  - ρ(X_A^{10,5}) = 11: la asignación (X, 0) da ρ₁(X) ≤ 11, porque la cola en 11 es ∅, y ρ₂(0) = 0.
+  - ρ(X_B^{100,5}) = 101, por lo mismo.
+  - ρ(X_A^{100,5}) = 100,5 y ρ(X_B^{10,5}) = 10,5, porque ρ(X_E^c) ≥ c: Ω no se puede cubrir.
+- **Tampoco es ΛVaR^{+,w}.** Supongamos ρ = ΛVaR^{+,w}, con ΛVaR^{+,w}(X) = sup{x : w(X > x) ≥ Λ(x)}.
+  - De ΛVaR^{+,w}(X_B^{10,5}) = 10,5: para x ∈ (10,5; 11) vale w(B) < Λ(x), y además 11 no está en el conjunto (w(∅) < Λ(11)).
+  - Entonces ΛVaR^{+,w}(X_A^{10,5}) = 11 obliga a que haya x ∈ (10,5; 11) con w(A) ≥ Λ(x). Así w(B) < w(A).
+  - En 100,5, con los papeles cambiados, w(A) < w(B). Absurdo.
+- **Variantes de la definición.** El mismo argumento vale si la condición es estricta (w(X > x) < Λ(x)) o si se usa {X ≥ x} en lugar de {X > x}. Sólo cambian los extremos de los intervalos de prueba, y las desigualdades del Lema 1 tienen margen. La revisión lo comprobó convención por convención.
 
 ## 4. Observaciones
 
@@ -88,9 +99,9 @@ Luego x ≥ 11 y ρ₁(X₁) + ρ₂(X₂) > 11 − 2η. El caso de B es igual: 
   - Con A = {1,2} y B = {3,4}: S_A = L_{1/2} + L_{1/5} = [0,2] ∪ [10,12] ∪ [100,102], mientras que S_B = L_{3/10} + L_{3/10} = [0,2] ∪ [10,12] ∪ [20,22]. Las pruebas en c = 20,5 y c = 100,5 son las mismas.
   - Esa w no es subaditiva. Con capacidades maxitivas, es decir medidas de posibilidad, que son envolventes superiores de probabilidades, hace falta heterogeneidad: con w idénticas y maxitivas, un solo agente puede tomar todo E al costo del máximo.
 - **Alcance.**
-  - El ejemplo cumple todas las hipótesis de la Prop. 5.2 de Liu–Schied salvo la monotonía: Λᵢ ∈ 𝓗, λᵢ⁻ > 0 y wᵢ continuas.
+  - El ejemplo cumple todas las hipótesis de la Proposición 8 de Liu–Schied salvo la monotonía: Λᵢ ∈ 𝓗, λᵢ⁻ > 0 y wᵢ continuas.
   - Por su fórmula, ρ es una medida "inducida por downsets", pero no una ΛVaR^w.
-  - El resultado también da una respuesta parcial (negativa) al problema de Liu–Tsanakas–Wei: con creencias heterogéneas generales, la inf-convolución no tiene por qué ser una ΛVaR bajo ninguna capacidad, ni siquiera con ℙ₁ ~ ℙ₂ no atómicas.
+  - El problema de Liu–Tsanakas–Wei pregunta qué es la inf-convolución, no literalmente si es una ΛVaR. El ejemplo da **una respuesta negativa en la lectura de Liu–Schied**: con creencias heterogéneas generales, la inf-convolución no tiene por qué ser una ΛVaR bajo ninguna capacidad, ni siquiera con ℙ₁ ~ ℙ₂ no atómicas.
 - **Qué falta.**
   - Caracterizar cuándo la inf-convolución sí es una ΛVaR^w. Una condición necesaria es que los S_E observables estén anidados; queda por ver si también es suficiente.
   - Ver si con Λ₁ = Λ₂ y ℙ₁ = ℙ₂ (creencias homogéneas) siempre vale; Liu–Tsanakas–Wei, Teorema 3.4, lo prueban con un supuesto de atingibilidad.

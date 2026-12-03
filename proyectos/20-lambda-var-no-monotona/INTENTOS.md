@@ -7,7 +7,7 @@
   - **(c) Un ítem nuevo del PLAN.** R4, R6, R11 y R18 los está mirando otro prover. R12 está descartado, R8 probablemente ya refutado (Zenodo), R20 tiene competencia anunciada y R17 está lejos del núcleo actuarial.
   - R19 es una pregunta de sí o no, explícita en la conclusión del paper. Tiene estructura finita (conjuntos y niveles) y un mecanismo candidato claro: los conjuntos de nivel de una sola Λ están anidados, pero las sumas de Minkowski de conjuntos de nivel de Λ no monótonas no tienen por qué estarlo.
 - **Qué se hizo.**
-  - Leí la fuente TeX de arXiv:2511.00717v1: definiciones, Teorema 5.1 (downsets), Prop. 5.2 y §7. También Liu–Tsanakas–Wei (versión publicada en City Research Online), donde §3.1 deja abierto el caso de creencias heterogéneas generales.
+  - Leí la fuente TeX de arXiv:2511.00717v1: definiciones, Teorema 3 (downsets), Proposición 8 y §7. También Liu–Tsanakas–Wei (versión publicada en City Research Online), donde §3.1 deja abierto el caso de creencias heterogéneas generales.
   - Armé el ejemplo de `TEOREMA.md`: dos agentes con Λ escalonadas (jorobas en [0,1], [10,11] y [100,101]) y probabilidades constantes por celdas.
 - **Resultado.**
   - **Teorema 1 [D]:** la inf-convolución no es ΛVaR^w para ninguna (Λ, w). La prueba es directa desde las definiciones (Lemas 1–3) y no usa la fórmula del paper.
@@ -17,3 +17,24 @@
     - una búsqueda al azar de asignaciones, que no baja de las cotas inferiores probadas.
   - Variante finita con agentes idénticos (capacidad no subaditiva) en TEOREMA §4.
 - **Decisión.** Pedir revisión independiente y, después, formalizar la variante finita en Lean.
+
+## Intento 2 (2026-12-03): caracterización (¿alcanza el anidamiento?)
+- **Idea.** El anidamiento crudo de los S_E no puede ser necesario, porque ρ no ve los puntos aislados de S_E que no se acumulan por derecha. Hay que pasar al regularizado S*_E = {x : S_E ∩ [x, x+ε) ≠ ∅ ∀ε}. Con eso:
+  - ρ sólo depende de S* (Lema A, tramos constantes de {X > x});
+  - ρ determina S* a través de los riesgos x + k·1_E (Lema B, si Ω nunca es aceptable).
+- **Resultado.** `CARACTERIZACION.md`, Teorema 2 [D]: con Ω finito y Ω nunca aceptable (equivale a ρ(c) = c), la medida inducida es una ΛVaR^w si y sólo si los S*_E están totalmente ordenados. La construcción de (w, Λ) usa la cadena finita de los S*_E.
+  - Corolario 3: con S_E = ⋃ (L¹_{w₁(E₁)} + ⋯ + Lⁿ_{wₙ(Eₙ)}), se obtiene un iff para la inf-convolución.
+  - Con Λᵢ monótonas en el mismo sentido se recupera la Proposición 8 de Liu–Schied (las semirrectas están anidadas).
+- **Límites.**
+  - Con Ω infinito sólo está probada la necesidad. La suficiencia requiere encajar la cadena en [0,1] alcanzando los supremos, y aproximar X general por X simples.
+  - Sin (N2), la parte por encima de inf S_Ω no es observable y la condición cambia.
+- **Decisión.** No se tocó TEOREMA.md (está en revisión). La caracterización va en un archivo aparte.
+
+## Intento 3 (2026-12-03): Lean de la variante finita y arreglos de la revisión
+- `lean/VarianteFinita.lean` compila sin `sorry`. `#print axioms` da sólo los tres axiomas estándar.
+  - Problemas resueltos: `decide` no reduce la aritmética de ℚ, así que la capacidad pasó a ℕ/10; `mod_cast` con la coerción a EReal escrita como lambda; `card_insert_of_notMem`; `push Not`.
+- Arreglos pedidos en `revision.md`:
+  - Numeración global de arXiv v1: Proposición 8 y Teorema 3.
+  - Cita de la frase posterior a la Proposición 8.
+  - Refuerzos del Teorema 1: las cotas son igualdades (11, 101, 100,5, 10,5), y tampoco es ΛVaR^{+,w}, ni con desigualdad estricta ni con {X ≥ x}.
+  - Matiz sobre Liu–Tsanakas–Wei: "respuesta negativa en la lectura de Liu–Schied".
