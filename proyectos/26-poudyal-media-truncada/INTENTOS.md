@@ -14,3 +14,7 @@
 - `conjetura_1`: TP2 de los pesos (con fracción α₀ = A₁ que puede ser 0 cuando t = c_l: se usa ≤ y el par estricto se elige (0, d+1) si t < c_l o (1, d+1) si d ≥ 1).
 - Tropiezos: `simp` reescribe `k+1 = d+1` como `k = d` (dar `k ≠ d`); el orden de reescritura de índices `j+2+k−1` importaba (usar `rw` antes de `simp`).
 - `PRUEBA.md` y `ConjeturaPoudyal.lean` no se tocaron (están en revisión).
+
+## Intento 3 (2026-12-03): revisión aplicada
+- `revision.md` (6320852): prueba correcta; Lema 1 verificado simbólicamente en 60 configuraciones. Corrección: con t = c_l y r = l la ventana corta un solo grupo en longitud positiva, g ≡ (c_l+T)/2 y la conjetura literal falla; no es el caso que excluye el autor (r = l − 1). "No contenida en un solo grupo" no alcanzaba (grupos semiabiertos).
+- Reformulados el Corolario 2, el README y el estado: "corta al menos dos grupos en longitud positiva (t < c_l o r > l)". Agregados c_{r+1} ≤ c_m, el caso t = 0, el intervalo de unicidad vacío en el borde y la extensión a T > c_m (argumento de razón de verosimilitud de la revisión).

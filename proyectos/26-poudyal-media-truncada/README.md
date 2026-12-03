@@ -1,12 +1,12 @@
 # 26 — Conjetura 1 de Poudyal: monotonía de la media truncada linealizada con datos agrupados
 
-**Estado:** Resuelta afirmativamente [D] (prueba en `PRUEBA.md`; para la exponencial, el enunciado completo está verificado en Lean, incluido el Lema 1). Revisión independiente en curso.
+**Estado:** Resuelta [D] y revisada (`revision.md`): la Conjetura 1 vale siempre que la ventana corte al menos dos grupos en longitud positiva (y falla trivialmente si no), para toda familia MLR. Para la exponencial, verificada completa en Lean, incluido el Lema 1.
 **Inicio:** 2026-12-03 (radar R29)
 
 ## Enunciado
 Datos agrupados con bordes c₀ < … < c_m, X ~ Exp(θ) (X = log(Y/x₀), Y Pareto I con α = 1/θ), ventana c_{l−1} < t ≤ c_l ≤ c_r < T ≤ c_{r+1}. La media linealizada g_{tT}(θ) (ec. (gTt1) de la fuente) es estrictamente creciente en θ (Conjetura 1 de la fuente).
 
-Resultado: vale siempre que [t,T] no esté contenida en un solo grupo (en ese caso g es constante), y más en general para toda familia MLR de un parámetro (estricta si la MLR es estricta en los grupos que corta la ventana). Sin MLR puede fallar (lognormal en σ, [N]).
+Resultado: vale siempre que [t,T] corte al menos dos grupos en longitud positiva (t < c_l o r > l); si no, g es constante y la conjetura falla trivialmente (incluido el caso t = c_l, r = l, que los índices del paper admiten y el autor no excluye), y más en general para toda familia MLR de un parámetro (estricta si la MLR es estricta en los grupos que corta la ventana). Sin MLR puede fallar (lognormal en σ, [N]).
 
 ## Novedad / estado del arte
 - Fuente: C. Poudyal, *Risks* 12(3) (2024) 45, doi:10.3390/risks12030045; arXiv:2401.14593 (TeX leído). El autor la deja abierta ("it is complicated to come up with an analytic justification") y su Teorema 1 la asume.

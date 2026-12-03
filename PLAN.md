@@ -654,3 +654,4 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 - **Prioridad.** Alta: conjetura explícita, sin competencia visible, con un camino de prueba identificado y verificado numéricamente.
 - 2026-12-03: **R29 (Proyecto 26), Lema 1 en Lean.** `lean/ConjeturaCompleta.lean`: la fórmula (gTt1) del paper, tal cual, es estrictamente creciente en θ para la exponencial (ventana en ≥ 2 grupos); 0 `sorry`. La Conjetura 1 queda verificada por máquina de punta a punta.
 - 2026-12-03: **R30 → Proyecto 27** (`27-doumas-coleccionista`), reclamado.
+- 2026-12-03: **R29 (Proyecto 26), revisión aplicada.** Prueba correcta; corrección del enunciado: la Conjetura 1 vale si la ventana corta ≥ 2 grupos en longitud positiva y falla trivialmente si no, incluido el borde t = c_l, r = l que el autor no excluye.

@@ -7,7 +7,7 @@ Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se us
 C. Poudyal, "Robust Estimation of the Tail Index of a Single Parameter Pareto Distribution from Grouped Data", *Risks* 12(3) (2024) 45, doi:10.3390/risks12030045. También está en arXiv:2401.14593 (cuatro versiones). Leímos el TeX de la última, `gMTuM_ArXiv.tex`, del 22/02/2024.
 
 - **Modelo.** Y ~ Pareto I(α, x₀) y X = log(Y/x₀) ~ Exp(θ) con θ = 1/α, es decir F(x|θ) = 1 − e^{−x/θ}. Todo el paper trabaja con X y con θ ("we investigate θ, rather than α").
-- **Grupos.** Los bordes son c₀ < c₁ < … < c_m. La ventana cumple c_{l−1} < t ≤ c_l ≤ c_r < T ≤ c_{r+1}.
+- **Grupos.** Los bordes son c₀ = 0 < c₁ < … < c_m (y c_{m+1} = ∞). La ventana cumple c₀ ≤ c_{l−1} < t ≤ c_l ≤ c_r < T ≤ c_{r+1} ≤ c_m. El paper también admite t = 0, pero con c₀ = 0 la condición c_{l−1} < t lo excluye de los índices de su fórmula; la forma de mezcla del Lema 1 sí lo cubre (el primer trozo es el grupo 1 entero).
 - **Ec. (gTt1).** La media poblacional "linealizada" (la ojiva, con densidad uniforme dentro de cada grupo) es
 
   g_{tT}(θ) = [u_l P_l(θ) + Σ_{i=l+1}^{r} v_i P_i(θ) + z_r P_{r+1}(θ)] / [A₂p_r + B₂p_{r+1} − A₁p_{l−1} − B₁p_l],
@@ -48,7 +48,8 @@ y m₀ < m₁ < … < m_K.
 [N] `experimentos/exp01`: la fórmula del paper y la de la mezcla coinciden en 2000 ventanas al azar con la exponencial.
 
 - La diferencia máxima, 7·10⁻⁵, sale de la cancelación numérica en 1 − e^{−x/θ} con θ chico. Con mpmath a 50 dígitos coincide con la forma de mezcla.
-- Si la ventana cae en un solo grupo, los índices del paper dan r < l y su fórmula no vale. Es el caso que el autor excluye.
+- Si t y T caen en el interior del mismo grupo, los índices del paper dan r = l − 1 y su fórmula no vale. Es el caso que el autor excluye.
+- Con t = c_l y r = l (permitido por los índices del paper), la ventana [c_l, T] ⊂ [c_l, c_{l+1}] corta un solo grupo en longitud positiva: el trozo I₀ es vacío, la mezcla tiene un solo trozo y g ≡ (c_l + T)/2. Ese caso **no** es el que excluye el autor (ver §3).
 
 ## 2. Resultado
 
@@ -88,7 +89,7 @@ La desigualdad es estricta si existe un par i < j con m_i < m_j y w′_i w_j < w
 - **Monotonía.** Para k < k′ los grupos G_k y G_{k′} están ordenados (c_{i_k} ≤ c_{i_{k′}−1}). Por el Lema 2, multiplicado por α_k α_{k′} > 0, los pesos cumplen la hipótesis TP2 del Lema 3.
 - **Estrictez.** Hay al menos dos trozos, con m₀ < m_K. Los grupos G₀ y G_K están contenidos en [c_{l−1}, c_{r+1}], donde la MLR es estricta, así que el par (0, K) es estricto en el Lema 2. (Hace falta pedir la estrictez en los grupos enteros y no solo en [t, T], porque P_{i_k} integra sobre todo el grupo.) ∎
 
-**Corolario 2 (Conjetura 1 de Poudyal).** Para X ~ Exp(θ), que es el caso del paper, y una ventana [t, T] que no está contenida en un único grupo, g_{tT}(θ) es estrictamente creciente en θ > 0.
+**Corolario 2 (Conjetura 1 de Poudyal).** Para X ~ Exp(θ), que es el caso del paper, y una ventana [t, T] que corta al menos dos grupos en longitud positiva (con los índices del paper: t < c_l o r > l), g_{tT}(θ) es estrictamente creciente en θ > 0. En el caso restante que admiten los índices del paper, t = c_l y r = l, g ≡ (c_l + T)/2 es constante y la conjetura, tomada literalmente, no vale.
 
 *Prueba.* Para θ < θ′, f(y|θ′)/f(y|θ) = (θ/θ′) e^{y(1/θ − 1/θ′)} es estrictamente creciente en y > 0, y f > 0 en (0, ∞). Se aplica el Teorema 1. ∎
 
@@ -102,12 +103,13 @@ Observaciones sobre los límites (Proposición 1 del paper):
 
 - **Límite en θ → ∞.** P_i(θ) ~ (c_i − c_{i−1})/θ, así que los pesos se vuelven proporcionales a las longitudes de los trozos y L_∞ = (t + T)/2. La expresión del paper, [u_l(c_{l−1} − c_l) + Σ v_i(c_{i−1} − c_i) + z_r(c_r − c_{r+1})] / [A₁c_{l−1} + B₁c_l − A₂c_r − B₂c_{r+1}], tiene numerador −(T² − t²)/2 y denominador t − T, así que es exactamente (t + T)/2.
 - **Límite en θ → 0⁺.** Toda la masa se va al primer trozo, así que L₀ = (t + c_l)/2 = u_l/A₁ cuando t < c_l.
-- **Caso borde t = c_l**, permitido por el enunciado del paper. Ahí u_l = A₁ = 0, así que u_l/A₁ no está definido, y el límite correcto es el punto medio del primer trozo no vacío, (c_l + min(c_{l+1}, T))/2. Es una errata menor.
+- **Caso borde t = c_l**, permitido por el enunciado del paper. Ahí u_l = A₁ = 0, así que u_l/A₁ no está definido, y el límite correcto es el punto medio del primer trozo no vacío, (c_l + min(c_{l+1}, T))/2. Es una errata menor. Si además r = l, entonces L₀ = L_∞ = (c_l + T)/2: g es constante y el intervalo de unicidad del Teorema 1 del paper, (L₀, L_∞), es vacío.
 - **Parametrización.** g crece en θ = 1/α, es decir que **decrece en el índice de cola α**. Si se agrupara Y directamente en la escala original, la familia Pareto I(α, x₀) también es MLR creciente en θ = 1/α, y vale lo mismo.
 
 ## 3. Alcance y necesidad de las hipótesis
 
-- **Ventana en un solo grupo.** g ≡ (t + T)/2 es constante. La hipótesis de al menos dos grupos es necesaria para la estrictez, y coincide con el caso que excluye el autor.
+- **Ventana en un solo grupo.** g ≡ (t + T)/2 es constante. Pasa en dos situaciones: t y T en el interior del mismo grupo (r = l − 1, el caso que excluye el autor) y t = c_l con r = l (la ventana [c_l, T] corta en longitud positiva solo el grupo (c_l, c_{l+1}]; los índices del paper lo admiten y ahí la Conjetura 1, tomada literalmente, no vale). La hipótesis de al menos dos grupos en longitud positiva es necesaria para la estrictez.
+- **Último grupo abierto (T > c_m), fuera del alcance del paper.** Ahí la ojiva es la F verdadera en (c_m, T], así que el Lema 1 no vale tal cual. La monotonía se extiende igual: la densidad de la ojiva restringida a [t, T] tiene cociente de verosimilitud θ′/θ no decreciente en x (entre trozos uniformes por el Lema 2; para x > c_m porque P_m(θ′)/P_m(θ) ≤ sup_{y ≤ c_m} f(y|θ′)/f(y|θ) ≤ f(x|θ′)/f(x|θ)), y el orden de razón de verosimilitud implica que la media crece. Observación de la revisión (`revision.md` §2), sin numérica propia más allá de la suya.
 - **Otras familias** (la dirección futura que propone el paper). El Teorema 1 vale para toda familia MLR de un parámetro: exponencial, Pareto I en 1/α, normal de posición, gamma con forma fija y escala θ, Weibull con forma fija y escala θ, etc. [N, `exp01`] Sin violaciones en unas 2000 ventanas al azar por familia, para Exp, Pareto I y Normal(θ, 1).
 - **Sin MLR puede fallar** [N, `exp02`, mpmath con 40 dígitos]. Para la lognormal(0, σ = θ), que no es MLR en σ, con grupos (0, 1, 2, 4) y ventana [0,5; 3,5]:
 
@@ -127,4 +129,4 @@ Archivo `lean/ConjeturaPoudyal.lean`. Compila sin `sorry` con `lake env lean` (�
 - `conjetura_poudyal`: la forma abstracta del Teorema 1 para la exponencial. Los trozos k : Fin n están en grupos [lo k, hi k] ordenados, con fracciones α_k > 0, medias m estrictamente crecientes y al menos dos trozos. La conclusión es g(θ) < g(θ′) para 0 < θ < θ′.
 - **Lo que no está formalizado** es el paso del Lema 1, que identifica la fórmula del paper con la mezcla. Es álgebra de la ojiva y se verificó en papel y numéricamente.
 
-Estado: **[D]**. La prueba está en papel, y en Lean está el núcleo para el caso del paper. Revisión independiente pendiente.
+Estado: **[D]**, revisada (`revision.md`, 03/12/2026). Para la exponencial, el enunciado completo, incluido el Lema 1, está además verificado en Lean (`lean/ConjeturaCompleta.lean`, con la hipótesis t < c_l o r > l).
