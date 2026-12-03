@@ -34,7 +34,7 @@ For marginals $F_1,\dots,F_n$ let $\D_n(F_1,\dots,F_n)$ be the set of laws of $X
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The $n=2$ results (Theorems~\ref{thm:U2}--\ref{thm:unif}) passed one internal review round; the corrections from that review are included. Theorem~\ref{thm:n3} has not yet been reviewed independently. Statement numbers of \cite{CLLW2021} refer to arXiv:2007.12338 v2 (the published version was not read). Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\textbf{DRAFT pending the author's reading.} All results passed internal review in two rounds (Theorems~\ref{thm:U2}--\ref{thm:unif}, then Theorem~\ref{thm:n3}); the corrections from both rounds are included. Statement numbers of \cite{CLLW2021} refer to arXiv:2007.12338 v2 (the published version was not read). Bibliographic data were exported from DOI metadata on 3 December 2026.}}
 \end{center}
 
 \section{The question}
@@ -107,7 +107,11 @@ Right: on $\{x_1+\dots+x_n=c,\ x_i\ge0\}$ every $x_i\le c$ and some $x_i\ge s$ (
 Left: write $k_i=n\lambda_i$ for the scales and call $[0,h_i)$, $h_i=k_is$, the head of component $i$ (density $\alpha/k_i$) and $[h_i,c]$ its useful tail (density $\beta/k_i$; note $c/k_i\le1$). The heads add up to $c$: $\sum_ih_i=ns\big((n-1)s+\tfrac12\big)=c$. The useful tails have masses $m_i=\beta(c/k_i-s)$, i.e.\ $\beta(1-s)$ for $i<n$ and $\beta s$ for $i=n$. With probability $m_j$ draw $X_j$ uniformly on its useful tail, let $u=(c-X_j)/(c-h_j)$, which is uniform on $[0,1]$, and set $X_k=uh_k$ for $k\ne j$. Then $\sum_iX_i=c$, and head $k$ receives density $m_j/h_k$. The total load on head $k$ is at most its capacity $\alpha/k_k$ iff $\sum_{j\ne k}m_j\le\alpha s$, which follows from $\beta\le1/(n(1-s)+s)$. Couple the remainders independently. Then $\Prob(T=c)=\sum_jm_j$.
 \end{proof}
 
-For $n=2$ the difference in Theorem~\ref{thm:n3} vanishes, which is why Section~3 uses different examples. For $n\ge3$ and uniform marginals the inclusion holds \cite[Proposition~2]{CLLW2021}, so a non-uniform $F$ is necessary there.
+\begin{remark}
+The capacity condition binds only at $k=n$, where the excluded mass $m_n=\beta s$ is smallest. Hence the sharp condition is $\beta\le1/(n(1-s))$. For $n=3$ this gives $\beta=\tfrac49$ and $\tfrac79$ on the left against at most $\tfrac23$ on the right.
+\end{remark}
+
+Theorem~\ref{thm:n3} also disproves the main statement of the conjecture for every $n\ge3$, with $\Lambda=(1/n)_{n\times n}$. For $n=2$ the difference in Theorem~\ref{thm:n3} vanishes, which is why Section~3 uses different examples. For $n\ge3$ and uniform marginals the inclusion holds \cite[Proposition~2]{CLLW2021}, so a non-uniform $F$ is necessary there.
 
 \section{Methods and formal verification}\label{sec:methods}
 
