@@ -101,3 +101,15 @@ Notación: para una serie f, f(x) = f_e(x²) + x f_o(x²). Sean π_0 = 1, E_j = 
 - Harnack sí se cumple: el mínimo de c(a) = min_{a/2≤a′≤a} v_{a′}/v_a por bloque diádico es 0,45–0,63 en p ∈ {0,4; 0,45; 0,49; 0,499}, para a < 2¹⁵.
 - En p = 0,4 baja muy despacio (0,4497 en el último bloque); en p ≥ 0,45 sube.
 - Probar Harnack desde v_{2b+1} = tΣ v_iv_{2j} y v_{2b} = tΣ v_iv_{2j+1} queda pendiente.
+
+## 10. El caso j = 0 como desigualdad de coeficientes
+**Modelo combinatorio.** De V = 1/(1 − txV(x²)), v_a es la suma de t^{#nodos} sobre los bosques planos (sucesiones ordenadas de árboles planos) con Σ_{nodos} 2^{profundidad} = a. La paridad de a es la del número de raíces.
+
+**Lema 15.** H_0(a) = (v_{2a+1} − v_{2a+2})/t. Por lo tanto **H_0 ≥ 0 ⟺ v_{2m+2} ≤ v_{2m+1} para todo m ≥ 0** (y H_0 ≥ 0 implica B_0).
+*Prueba.* Un bosque no vacío es un primer árbol, raíz con hijo F, seguido de un bosque G, con tamaño 1 + 2|F| + |G|. Entonces Σ_{2i+k=n−1} v_iv_k = v_n/t. Con n = 2a+1 y n = 2a+2 se obtienen las dos sumas de H_0(a) = Σ_i v_i(v_{2(a−i)} − v_{2(a−i)+1}). □ (`exp18`: error 10⁻¹⁷.)
+*Numérico* (`exp18`, a < 8192): min (v_{2m+1} − v_{2m+2})/v_{2m+1} vale 0,398; 0,259; 0,208 y 0,2015 en t = 0,2; 0,24; 0,249 y 1/4. **Margen de 20 % en t = 1/4.**
+- Con z = t²yV², alcanza con Q_k = (1 + … + z^{k−1})V(1 − tV) ≥ 0 para algún k. Numéricamente basta k = 1 para t ≤ 0,24 y k = 2 en t = 0,249 y 1/4.
+*Intentos que no cierran:*
+- Inyecciones con pérdida de peso: borrar la última raíz hoja, fusionar las dos últimas raíces (el hijo pasa a ser F₁F₂), promover una hoja de profundidad 1. Cada una exige multiplicidad de preimagen ≤ 1/t, y la fusión tiene multiplicidad igual al número de raíces del hijo, que no está acotado.
+- Las recursiones por paridad son circulares: e = tVf y f = 1 − tV + tyVe devuelven e = tH_0.
+- **Abierto**, aunque el margen de 20 % sugiere que es demostrable.

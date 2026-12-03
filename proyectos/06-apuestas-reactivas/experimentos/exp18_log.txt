@@ -1,0 +1,4 @@
+t=0.2: err identidad combinatoria 1.4e-16; min (v_(2m+1)-v_(2m+2))/v_(2m+1) = 0.3981; menor k con Q_k >= 0 (a<8192): 1
+t=0.24: err identidad combinatoria 3.7e-17; min (v_(2m+1)-v_(2m+2))/v_(2m+1) = 0.2591; menor k con Q_k >= 0 (a<8192): 1
+t=0.249: err identidad combinatoria 7.4e-17; min (v_(2m+1)-v_(2m+2))/v_(2m+1) = 0.2084; menor k con Q_k >= 0 (a<8192): 2
+t=0.25: err identidad combinatoria 1.7e-18; min (v_(2m+1)-v_(2m+2))/v_(2m+1) = 0.2015; menor k con Q_k >= 0 (a<8192): 2

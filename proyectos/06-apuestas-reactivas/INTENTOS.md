@@ -98,3 +98,8 @@
 - **Cota puntual por bloques diádicos:** reducida a una desigualdad de Harnack (Lema 14), que vale numéricamente con c ≈ 0,45 (exp17).
   - La monotonía por paridad, que daría la cota directamente, es falsa (exp16).
   - Abierto: probar Harnack.
+
+## Intento 11 (2026-12-02): prueba de H_0 ≥ 0 (no cierra)
+- Reformulación combinatoria (Lema 15, PRUEBA §10): H_0 ≥ 0 ⟺ v_{2m+2} ≤ v_{2m+1}, sobre bosques planos con peso diádico por profundidad. Margen numérico de 20 % en t = 1/4 (exp18).
+- Condición suficiente: Q_2 = (1 + t²yV²)V(1 − tV) ≥ 0, que vale numéricamente.
+- No logré una prueba: inyecciones (borrar hoja, fusionar raíces, promover hoja), recursiones de paridad (circulares) y descomposición de V_e en bloques. Tampoco encontré una ruta para Harnack. Queda abierto y paso a otro ítem del PLAN, por decisión del coordinador.
