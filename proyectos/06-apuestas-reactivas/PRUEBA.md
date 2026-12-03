@@ -63,3 +63,11 @@ porque 1 − x² ≤ 2u. El lado izquierdo es δ(u)/(V(x)V(1)) ≥ q²δ(u). Com
 Ahora 2p/q > 1 y 2^m ≤ 1/u, así que la suma es ≤ (2p/q)^m/(2p/q − 1) y (p/q)^m = 2^{−sm} ≤ (2u)^s. Esto da δ(u) ≤ C u^s. Por último, τ(A)(1 − (1−u)^A) ≤ Σ_a v_a(1 − (1−u)^a) = δ(u); con u = 1/A, 1 − (1 − 1/A)^A ≥ 1 − 1/e. □
 
 *Numérico* (`exp10`): τ(A)A^s se mantiene entre 0,18 y 0,76 hasta A = 4·10⁴ (p = 0,4; 0,45; 0,49), contra C′ ≈ 5 a 9,5. Puntualmente, v_a a^{1+s} (promediando paridades) es de orden 0,02 a 0,4 y se estabiliza lento, lo que es consistente con v_a ~ a^{−1−s}. Heurística: los términos dominantes de v_a = tΣ_{2i+j=a−1}v_iv_j dan v_a ≈ (p/(2q))·v_{a/2}·(1 + o(1)) en promedio de paridad, de donde sale el exponente 1 + s. Una cota puntual rigurosa queda pendiente; es lo que hace falta para una supersolución con cola analítica en el Corolario 6.
+
+## 6. Una identidad para los impares y el caso j = 0 de la Conjetura B
+**Lema 9.** Separando por paridad, V(x) = V_e(x²) + xV_o(x²) con V_o = t·V·V_e. Por lo tanto v_{2b+1} = tΣ_{i+j=b}v_iv_{2j}, y para todo z par
+ N(z+1) = t Σ_{i≥0} v_i N(z − 2i).
+*Prueba.* La parte impar de V = 1 + txV(x²)V(x) da xV_o(x²) = txV(x²)V_e(x²). Entonces N(z+1) = Σ_b v_{2b+1}N(z/2−b) = tΣ_iv_iΣ_jv_{2j}N(z/2−i−j), y Σ_jv_{2j}N(y−j) = N(2y) por P(x) = V(x)P(x²). □ (Chequeo numérico `exp11`: error relativo 10⁻¹⁴.)
+
+**Corolario 10.** Sea M(y) = tΣ_iv_iN(y−i). Para z par, N(z+1) = Σ_bv_{2b}M(z/2−b) y N(z) = Σ_bv_{2b}N(z/2−b). Por lo tanto, **si M ≤ N en todo punto, entonces N(2y+1) ≤ N(2y) para todo y**: es el caso j = 0 de la Conjetura B. A su vez, M ≤ N se sigue de t(v*v)_a ≤ v_a para todo a, porque M = [x^y] tV²P(x²) y N = [x^y] VP(x²).
+*Numérico* (`exp11`, `exp12`): M/N ≤ 0,68 para y < 2¹⁵ incluso en t = 1/4. La condición coeficiente a coeficiente t(v*v)_a ≤ v_a vale con margen para t ≤ 0,24 (máximo 0,928, para a < 2¹⁴), pero **falla** en t = 0,249 (1,026 en a = 2¹⁴ − 2). Así que en el rango que importa hay que probar M ≤ N directamente. Para j ≥ 1, la descomposición N(z+2^j) − N(z) = Σ_uπ_j(u)[N(y+1−u) − N(y−u)] (con y = z/2^j y π_j los coeficientes de Π_{i<j}V(x^{2^i}) en múltiplos de 2^j) mezcla términos de los dos signos. Queda abierto.

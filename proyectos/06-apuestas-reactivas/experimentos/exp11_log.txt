@@ -1,0 +1,5 @@
+t=0.1: error rel. identidad (z<400) = 2.0e-12; max_y M(y)/N(y) = 0.21011 en y=11 (0b1011)
+t=0.2: error rel. identidad (z<400) = 1.2e-14; max_y M(y)/N(y) = 0.45854 en y=23 (0b10111)
+t=0.24: error rel. identidad (z<400) = 4.4e-15; max_y M(y)/N(y) = 0.60664 en y=32767 (0b111111111111111)
+t=0.249: error rel. identidad (z<400) = 5.4e-15; max_y M(y)/N(y) = 0.66759 en y=32767 (0b111111111111111)
+t=0.25: error rel. identidad (z<400) = 5.5e-15; max_y M(y)/N(y) = 0.67699 en y=32767 (0b111111111111111)

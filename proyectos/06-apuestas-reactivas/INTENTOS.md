@@ -55,3 +55,24 @@
   2. Hacer F = 2560 en p = 0,4991–0,4992 para ajustar la estimación.
   3. Cota superior rigurosa (N ≤ 1) para p cerca de 0,49: hace falta una supersolución φ ≈ h con cola analítica, lo que requiere cotas puntuales de la cola de v_a (v_a ~ a^{−1−s}, s = log₂(q/p)).
   4. Probar la Conjetura A.
+
+## Intento 7 (2026-12-02): certificado entero exacto (en curso)
+- `certificado/genera.py` y `certificado/comun.py`:
+  - La matriz tiene entradas enteras ⌊C(n,k)·τ(f′) / 2^{n+W−48}⌋, con τ(f′) = ⌊2^W (4t)^{f′}⌋ y W = 160. Son cotas inferiores exactas en escala 2⁻⁴⁸, calculadas con enteros de Python.
+  - La iteración y ← s + ⌊T y / 2⁴⁸⌋ se hace exacta con int64, partiendo vector y matriz en limbs de 24 bits. No hay overflow: las filas tienen largo ≤ 330, los productos son < 2⁴⁸ y las sumas < 2⁵⁷.
+  - Se guardan puntos de control cada 1000 iteraciones y el hash de la matriz.
+- `certificado/verifica.py`, independiente (no importa el generador):
+  - Reconstruye la matriz con su propio código y compara el hash.
+  - Rehace cada tramo entre puntos de control en paralelo, combinando los productos parciales con enteros de Python exactos (sin pisos anidados).
+  - Recalcula la cota con Fraction.
+- Probado en F = 120 y 160: coincide con el cálculo en punto flotante (0,889397863 contra 0,889398) y el verificador da todos los tramos OK.
+- Por qué es válido: todas las entradas y la fuente son cotas inferiores, el piso es monótono y y_k es ≤ 2⁴⁸ por la suma exacta de los caminos de largo ≤ k. Esa suma es ≤ N(2^{k+1}), porque cada camino es un bloque final de acarreos de largo ≤ k+1 (§3) y la banda sólo descarta términos ≥ 0.
+
+## Intento 8 (2026-12-02): Conjetura A → Conjetura B
+- Una forma local más fuerte (Conjetura B, PRUEBA §4): agregar un bit por debajo del bit más bajo no aumenta N. Su versión de operadores es B′: T_1 f_j ≤ T_0 f_j. Numéricamente se cumple con margen (cocientes ≤ 0,85 en t = 1/4 para z < 2¹⁷; margen relativo de B′ ≥ 7 % en t = 0,249). B implica sup N = g directamente.
+- Intenté una prueba por inducción con la recursión de abajo hacia arriba y no cierra: los términos no se aparean (v_3 > v_2, h(7) > h(6)). Queda abierta.
+
+## Intento 9 (2026-12-02): colas de v
+- Lema 7 (PRUEBA §5), probado: τ(A) ≤ C′A^{−s}, s = log₂(q/p), por una desigualdad funcional para δ(u) = V(1) − V(1−u). `exp10` lo confirma con holgura (constante real ~0,2–0,8, contra C′ ~5–10).
+- La cota puntual v_a ≲ a^{−1−s} sigue pendiente. La heurística está escrita: v_a ≈ (p/2q)·v_{a/2} en promedio de paridad.
+- **Cota puntual: lo que da una inducción directa (esbozo, no probado en detalle).** Separando por paridad, V_o = tVV_e y V_e = 1/(1 − t²yV²), así que v_{2b+1} = tΣ_{i+j=b} v_i v_{2j} y v_{2b} = tΣ_{i+j=b−1} v_i v_{2j+1}. Una inducción v_a ≤ K(a+1)^{−γ} se puede intentar con constantes separadas por paridad y la cola del Lema 7 para los términos intermedios. Con el máximo de las dos constantes en el índice mitad, se cierra sólo si 2^γ < (1−p²)²/(pq(1+p²)): por ejemplo γ < 0,90 en p = 0,49. Eso queda por debajo del exponente verdadero 1 + s. Además, para una supersolución con cola φ ~ c^{−β} (β > log₂(1/q) ≈ 1) hace falta γ > 1. **Conclusión:** la inducción directa no alcanza cerca de 1/2. Hay que promediar la paridad a lo largo de las mitades sucesivas, en un argumento por bloques diádicos, en vez de tomar el máximo. Queda pendiente.

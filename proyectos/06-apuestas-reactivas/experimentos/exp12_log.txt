@@ -1,0 +1,6 @@
+t=0.05: max_a t(v*v)_a/v_a = 0.156401 en a=6; en a cerca de n: [0.1508 0.1055 0.1527 0.1   ]
+t=0.1: max_a t(v*v)_a/v_a = 0.324633 en a=6; en a cerca de n: [0.307  0.2247 0.313  0.2   ]
+t=0.2: max_a t(v*v)_a/v_a = 0.711679 en a=14; en a cerca de n: [0.6744 0.5444 0.6902 0.411 ]
+t=0.24: max_a t(v*v)_a/v_a = 0.927739 en a=254; en a cerca de n: [0.9094 0.777  0.9253 0.6591]
+t=0.249: max_a t(v*v)_a/v_a = 1.025567 en a=16382; en a cerca de n: [1.0116 0.8844 1.0256 0.793 ]
+t=0.25: max_a t(v*v)_a/v_a = 1.040873 en a=16382; en a cerca de n: [1.0272 0.9011 1.0409 0.8132]
