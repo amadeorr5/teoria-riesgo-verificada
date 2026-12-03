@@ -51,7 +51,7 @@
 material de aprendizaje.
 \begin{itemize}
 \item Las Secciones~\ref{sec:juego}--\ref{sec:justa} exponen el marco de Riis y Paterson y resultados clásicos (Guibas--Odlyzko, Blom), y los citan.
-\item Las Secciones~\ref{sec:orden1}--\ref{sec:todo} contienen resultados propios del proyecto 23. Cada parte pasó por una revisión interna independiente.
+\item Las Secciones~\ref{sec:orden1}--\ref{sec:todo} contienen resultados propios del proyecto 23. Cada parte pasó por una revisión interna hecha por agentes de IA independientes: instancias separadas que rehicieron las cuentas con código propio. No hubo árbitros humanos, y el autor todavía no leyó este material.
 \end{itemize}
 Uso punto decimal.
 \end{minipage}
@@ -71,7 +71,7 @@ con $W_X$ y $W_Y$ independientes. Decimos que $X$ \emph{le gana} a $Y$ si $\Win_
 En el juego de Penney los dos jugadores miran la \emph{misma} sucesión, y ahí hay ciclos aun con moneda justa. Acá cada uno tiene su moneda, los tiempos son independientes, y el resultado depende sólo de las \emph{leyes} de $W_X$ y $W_Y$.
 \end{conexion}
 
-Riis y Paterson~\cite{RP} prueban que con moneda justa la relación es un preorden total, así que no hay ciclos. Con moneda sesgada encuentran ciclos $A\to B\to C\to A$ en ventanas angostas de $p$; por ejemplo, uno con longitudes $(6,5,6)$ a distancia $0.0074$ de $1/2$. Su Pregunta~44 es doble: ¿hay ciclos para todo $p\ne1/2$?, y ¿cómo depende de $p$ la longitud mínima? Este apunte responde la segunda parte cerca de $p=1/2$.
+Riis y Paterson~\cite{RP} prueban que con moneda justa la relación es un preorden total, así que no hay ciclos. Con moneda sesgada encuentran ciclos $A\to B\to C\to A$ en ventanas angostas de $p$; por ejemplo, uno con longitudes $(6,5,6)$ a distancia $0.0074$ de $1/2$. Su Pregunta~44 es doble: ¿hay ciclos para todo $p\ne1/2$?, y ¿cómo depende de $p$ la longitud mínima? Este apunte responde la segunda parte en forma cualitativa cerca de $p=1/2$: la longitud mínima tiende a infinito. La velocidad queda abierta.
 
 \section{Bordes, clases y perfiles}\label{sec:bordes}
 
@@ -173,7 +173,7 @@ Si $L\ge19$, $\max_{0\le v\le L}\Prob(V=v)<1.01\,\min_{0\le v\le L}\Prob(V=v)$.
 $W$ es casi exponencial con media $\approx2^L$. Entonces $V$ tiene una densidad suave a escala $2^L$, y en una ventana de ancho $L$ no puede cambiar casi nada.
 \end{idea}
 
-Para $L\le20$ no hace falta este lema: se calcularon exactamente (en aritmética racional) todos los $q_b$ de las 714 clases con al menos dos perfiles. Se comprobó que $g$ separa los 8629 perfiles en el orden lexicográfico, y otro método exacto lo reprodujo.
+Para $L\le20$ no hace falta este lema: se calcularon exactamente (en aritmética racional) todos los $q_b$ de las 714 clases con al menos dos perfiles. Se comprobó que $g$ separa los 8629 perfiles en el orden lexicográfico, y una verificación independiente asistida por IA lo reprodujo con otro método exacto.
 
 \section{El teorema}\label{sec:todo}
 

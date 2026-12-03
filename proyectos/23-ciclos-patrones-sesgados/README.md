@@ -34,3 +34,4 @@ Riis & Paterson, *Coin flipping and waiting times paradoxes: why fair coins are 
 
 ## Fuentes
 - Riis, Paterson, arXiv:2601.16580v2 (fuente TeX leída: §IV, §VI, §VII y el apéndice del censo).
+- Atribución a Blom (1984), cotejada en la fuente TeX de Riis–Paterson v2: en la introducción hablan de "Blom's fair-source theorem", y antes de la prueba del Teorema de orden total dicen "The stochastic-order statement is due to Blom". La Prop. 48 es su prueba coeficiente a coeficiente.

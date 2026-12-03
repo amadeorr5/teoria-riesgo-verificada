@@ -32,14 +32,14 @@
 \begin{document}
 
 \begin{abstract}
-Two players flip their own independent coins with $\Prob(1)=p$ and race to see a chosen binary pattern first, with ties broken at random. Riis and Paterson showed that for a fair coin the resulting ``beats'' relation is a total preorder, found three-pattern cycles for some biased coins, and asked whether cycles exist for every $p\neq 1/2$ and how the minimal pattern length depends on $p$. We answer the second half near the fair coin. For every $L$ there is $\eta_L>0$ such that, for $0<|p-1/2|<\eta_L$, the relation on patterns of length at most $L$ is a strict weak order, given explicitly: first by expected waiting time at $p=1/2$, then, among patterns with the same autocorrelation, lexicographically by the excess of ones in the pattern, then in its longest border, and so on (reversed for $p<1/2$). Hence there are no cycles of any length among such patterns, and the minimal length of a cycle tends to infinity as $p\to1/2$. The proof combines an exact formula for the first-order term, written in terms of the law of $W_1+W_2-W_3$ for three independent waiting times, a combinatorial lemma on borders, a dominant-root estimate for $L\ge19$, and an exact rational certification for $L\le20$.
+Two players flip their own independent coins with $\Prob(1)=p$ and race to see a chosen binary pattern first, with ties broken at random. Riis and Paterson showed that for a fair coin the resulting ``beats'' relation is a total preorder, found three-pattern cycles for some biased coins, and asked whether cycles exist for every $p\neq 1/2$ and how the minimal pattern length depends on $p$. We give a qualitative answer to the second half near the fair coin: the minimal length tends to infinity as $p\to1/2$. The rate is not determined. For every $L$ there is $\eta_L>0$ such that, for $0<|p-1/2|<\eta_L$, the relation on patterns of length at most $L$ is a strict weak order, given explicitly: first by expected waiting time at $p=1/2$, then, among patterns with the same autocorrelation, lexicographically by the excess of ones in the pattern, then in its longest border, and so on (reversed for $p<1/2$). Hence there are no cycles of any length among such patterns, and the minimal length of a cycle tends to infinity as $p\to1/2$. The proof combines an exact formula for the first-order term, written in terms of the law of $W_1+W_2-W_3$ for three independent waiting times, a combinatorial lemma on borders, a dominant-root estimate for $L\ge19$, and an exact rational certification for $L\le20$.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Every piece of the proof was checked by an independent reviewer, in three internal rounds.
+\textbf{DRAFT pending the author's reading; the author has not yet reviewed it.} Every piece of the proof was checked in three internal review rounds. These rounds were carried out by independent AI agents, that is, separate AI instances that re-derived and re-computed the results with their own code. They were not human referees.
 \begin{itemize}
 \item The reduction to the first-order term and Lemma~\ref{lem:comb} were checked, and the first-order formula (Proposition~\ref{prop:first}) was verified exactly on all 623 same-class pairs with $L\le6$ by differentiating the product Markov chain.
 \item Lemma~\ref{lem:Q} was checked with every constant recomputed.
@@ -54,11 +54,11 @@ Fix $p\in(0,1)$. Each of two players watches her own i.i.d.\ sequence of bits wi
 \[
 \Win_p(X>Y)=\Prob(W_X<W_Y)+\tfrac12\Prob(W_X=W_Y),
 \]
-with $W_X$ and $W_Y$ independent, and say that $X$ \emph{beats} $Y$ if $\Win_p(X>Y)>1/2$. Riis and Paterson \cite{RiisPaterson2026} study this independent-race game. For a fair coin, Blom's theorem \cite{Blom1984} implies that the relation is a total preorder (see Proposition~48 and Lemma~49 of \cite{RiisPaterson2026}), so there are no cycles. For biased coins they certify 16 families of three-pattern cycles $A\to B\to C\to A$ of lengths at most $8$, all in narrow windows of $p$, prove that no cycle has all lengths at most $4$, and ask (Open Question~44):
+with $W_X$ and $W_Y$ independent, and say that $X$ \emph{beats} $Y$ if $\Win_p(X>Y)>1/2$. Riis and Paterson \cite{RiisPaterson2026} study this independent-race game. For a fair coin, a theorem of Blom \cite{Blom1984} (to which Riis and Paterson attribute the stochastic-order statement) implies that the relation is a total preorder (see Proposition~48 and Lemma~49 of \cite{RiisPaterson2026}), so there are no cycles. For biased coins they certify 16 families of three-pattern cycles $A\to B\to C\to A$ of lengths at most $8$, all in narrow windows of $p$, prove that no cycle has all lengths at most $4$, and ask (Open Question~44):
 \begin{quote}
-for every $p\neq1/2$, do cycles exist, and how does the minimal length of a cycle depend on $p$?
+``For a non-fair binary source, must there always be finite patterns $A,B,C$ forming a non-transitive random-tie cycle on independent streams?  If so, how does the least possible value of $\max\{|A|,|B|,|C|\}$ depend on the bias?''
 \end{quote}
-Let $\ell(p)$ be the least $L$ such that there is a cycle at $p$ among patterns of length at most $L$, with $\ell(p)=\infty$ if there is none. Their census contains a cycle of lengths $(6,5,6)$ in a window at distance $0.0074$ from $1/2$, so $\ell(p)\le6$ there.
+Let $\ell(p)$ be the least $L$ such that there is a cycle at $p$ among patterns of length at most $L$, with $\ell(p)=\infty$ if there is none. Row~6 of their census table has lengths $(6,5,6)$, patterns $000111,\,11111,\,100001$ and window $(0.50739\ldots,0.50740\ldots)$, in their convention for the bias. So there is a window at distance $0.0074$ from $1/2$ where $\ell(p)\le6$. We recomputed it with our own code.
 
 We use $\Prob(1)=p$ throughout. Complementing all patterns maps $p$ to $1-p$, so every statement has a mirror image. The \emph{borders} of a word $X$ of length $L$ are the $b\in\{1,\dots,L\}$ such that the prefix of length $b$ equals the suffix of length $b$. We write $B(X)$ for the set of borders and always include $b=L$. The \emph{class} of $X$ is the pair $(L,B(X))$. For $b\in B(X)$ let
 \[
@@ -106,7 +106,7 @@ The proof has four parts:
 
 At $p=1/2$, $\E[W_X]=\sum_{b\in B(X)}2^b$ \cite{GuibasOdlyzko1981}. This sum is a binary expansion, so it determines $B(X)$, including the length.
 
-By Proposition~48 of \cite{RiisPaterson2026} (Blom's theorem with a coefficientwise proof), $\E[W_U]<\E[W_V]$ if and only if $W_U$ is strictly stochastically smaller than $W_V$. Equality of the means is equivalent to equality in distribution. By their Lemma~49, strict stochastic order gives $\Win>1/2$ strictly. Hence, at $p=1/2$:
+By Proposition~48 of \cite{RiisPaterson2026} (a coefficientwise proof of the statement that they attribute to Blom \cite{Blom1984}), $\E[W_U]<\E[W_V]$ if and only if $W_U$ is strictly stochastically smaller than $W_V$. Equality of the means is equivalent to equality in distribution. By their Lemma~49, strict stochastic order gives $\Win>1/2$ strictly. Hence, at $p=1/2$:
 \begin{itemize}
 \item $\Win_{1/2}(X>Y)=1/2$ if and only if $X$ and $Y$ are in the same class;
 \item otherwise the pattern with smaller mean wins.
@@ -243,7 +243,7 @@ For $v\le L$ and $D^*(z)=z^LD(1/z)$, the residue theorem gives
 \]
 When $D^*$ is squarefree, this is a trace in $\mathbb Q[z]/(D^*)$. It can be computed in exact rational arithmetic with Newton's power sums.
 
-We did this for all $714$ classes with at least two profiles and $L\le20$, containing $8629$ profiles in total. In every one of them $D^*$ is squarefree. The values of $\sum_b\kappa_bd_b$ are pairwise distinct on the profiles of each class, and their order coincides exactly with the lexicographic order of Theorem~\ref{thm:main}(b). The smallest gap between consecutive values is $1.79\cdot10^{-6}$ (at $L=20$). The same certification was reproduced independently with a method that uses no roots of $D^*$.
+We did this for all $714$ classes with at least two profiles and $L\le20$, containing $8629$ profiles in total. In every one of them $D^*$ is squarefree. The values of $\sum_b\kappa_bd_b$ are pairwise distinct on the profiles of each class, and their order coincides exactly with the lexicographic order of Theorem~\ref{thm:main}(b). The smallest gap between consecutive values is $1.79\cdot10^{-6}$ (at $L=20$). The same certification was reproduced in an independent AI-assisted check, with separate code and a method that uses no roots of $D^*$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 \emph{Pairs in different classes, or with the same profile.} These are treated in Section~\ref{sec:zero}.
@@ -270,19 +270,19 @@ In each case the first pair to cross is $0^{L-1}1$ against $101^{L-2}$. These ar
 
 These first changes are reversals of the mean order, not cycles. A Bradley--Terry relation is transitive, so a cycle needs the non-exponential part of the waiting-time laws. That part is of relative size about $L2^{-L}$, and it can only beat the mean term near points where the log-means of three patterns nearly coincide.
 
-\emph{Heuristic order of $\ell(p)$.} This suggests $\eta_L\asymp2^{-L}/L$ and that cycles of maximal length $L$, when they exist, first appear at $|p-1/2|$ of order $2^{-L}$ times a polynomial factor. The census cycle of lengths $(6,5,6)$ at $|p-1/2|\approx0.0074\approx0.47\cdot2^{-6}$ fits this picture. On the other hand, a scan of $p\in(1/2,\,0.5076]$ with step $3\cdot10^{-6}$ finds, for patterns of length at most $7$, no window other than that $(6,5,6)$ window. So the closest window does not move towards $1/2$ between $L=6$ and $L=7$, and we have no numerical evidence yet of accumulation. If windows of all large lengths exist, they accumulate at $1/2$, and
+\emph{Heuristic order of $\ell(p)$.} This suggests $\eta_L\asymp2^{-L}/L$ and that cycles of maximal length $L$, when they exist, first appear at $|p-1/2|$ of order $2^{-L}$ times a polynomial factor. The census cycle of lengths $(6,5,6)$ at $|p-1/2|\approx0.0074\approx0.47\cdot2^{-6}$ fits this picture. On the other hand, a scan of $p\in(1/2,\,0.5076]$ with step $3\cdot10^{-6}$ finds, for patterns of length at most $7$, no window other than that $(6,5,6)$ window (windows narrower than the step could be missed). So the closest window does not move towards $1/2$ between $L=6$ and $L=7$, and we have no numerical evidence yet of accumulation. If windows of all large lengths exist, they accumulate at $1/2$, and
 \[
 \ell(p)\asymp\log_2\frac1{|p-1/2|}.
 \]
-We have proved neither bound. Making $\eta_L$ explicit would need explicit bounds on $\partial_p^2\Win$ near $1/2$ and on the zeroth-order gaps. Numerically, the smallest $|\Win_{1/2}-1/2|$ between different classes of length at most $L$ is about $0.45\cdot2^{-L}$ for $L\le12$.
+We have proved neither bound. Making $\eta_L$ explicit would need explicit bounds on $\partial_p^2\Win$ near $1/2$ and on the zeroth-order gaps. Numerically, the smallest $|\Win_{1/2}-1/2|$ between different classes of length at most $L$ is between $0.43\cdot2^{-L}$ and $0.47\cdot2^{-L}$ for $L=10,11,12$ (floating point).
 
-\emph{Far from $1/2$.} Following the families $(C,1^n,1^a01^b)$, which give the census windows near $0.72$--$0.78$, up to $n=14$ and $|C|\le5$ produces windows at least up to $p\approx0.847$. These are islands of width about $10^{-3}$, separated by gaps of at least $5\cdot10^{-3}$, so this family alone does not cover an interval.
+\emph{Far from $1/2$.} Following the families $(C,1^n,1^a01^b)$, which give the census windows near $0.72$--$0.78$, up to $n=14$ and $|C|\le5$ produces windows at least up to $p\approx0.847$. These are islands of width at most about $2\cdot10^{-3}$, separated by gaps of at least $5\cdot10^{-3}$, so this family alone does not cover an interval.
 
 \section{Methods}\label{sec:methods}
-All proofs are on paper. The certification of Section~\ref{sec:cert} uses exact rational arithmetic in Python; it was reproduced independently with a different exact method. The first-order formula was cross-checked against finite differences of the product chain for $L\le12$ and, by an independent reviewer, exactly for $L\le6$. The decomposition in Lemma~\ref{lem:Q} was checked numerically against exact values for $L=8,\dots,14$, and its constants were recomputed by a reviewer. The numerics of Section~\ref{sec:eta} use floating-point dynamic programming with a geometric tail correction, validated against the census windows of \cite{RiisPaterson2026}. The scripts are in the project repository, which is not yet public. [TO DECIDE: public repository.]
+All proofs are on paper. The certification of Section~\ref{sec:cert} uses exact rational arithmetic in Python; it was reproduced with a different exact method in an independent AI-assisted check. The first-order formula was cross-checked against finite differences of the product chain for $L\le12$, and exactly for $L\le6$ in an independent AI-assisted check. The decomposition in Lemma~\ref{lem:Q} was checked against exact values for $L=8,10,12$, and by direct floating-point summation for $L=8,\dots,14$. Its constants were recomputed in an independent AI-assisted check. All internal reviews (three rounds) were carried out by independent AI agents, that is, separate AI instances with their own code, and not by human referees. The numerics of Section~\ref{sec:eta} use floating-point dynamic programming with a geometric tail correction, validated against the census windows of \cite{RiisPaterson2026}. The scripts are in the project repository, which is not yet public. [TO DECIDE: public repository.]
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the exact-arithmetic and numerical checks and to draft text. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the exact-arithmetic and numerical checks and to draft text. The internal review rounds were also carried out with AI: independent AI agents re-derived and re-computed the results with their own code. No human referee has checked this work, and the author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
