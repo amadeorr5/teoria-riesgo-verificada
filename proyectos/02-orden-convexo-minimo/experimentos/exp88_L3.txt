@@ -1,0 +1,1 @@
+L=3 umbral=3: (A1) 24 familias irreducibles, (A2) 36; fallas: 0 []

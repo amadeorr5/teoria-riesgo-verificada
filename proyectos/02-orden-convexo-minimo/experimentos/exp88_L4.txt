@@ -1,0 +1,1 @@
+L=4 umbral=4: (A1) 64 familias irreducibles, (A2) 207; fallas: 0 []
