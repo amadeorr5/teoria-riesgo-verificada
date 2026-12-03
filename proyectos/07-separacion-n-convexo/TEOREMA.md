@@ -191,9 +191,9 @@ Todos son $>0$. Para que $\lambda_d>0$ sea compatible con $\Psi\le0$ hace falta 
 
 *Prueba.*
 1. **$H$ es no creciente.** $-H'(t)/d=E(Z-t)_+^{d-1}-E(X-t)_+^{d-1}\ge0$, por el orden $(n-1)$-cx.
-2. **Límites.** Para $t$ por debajo de ambos soportes, $H(t)=E(Z-t)^d-E(X-t)^d=EZ^d-EX^d=\Delta$, porque los momentos $1,\dots,d-1$ coinciden. Además $H(+\infty)=0$. Como $H$ es no creciente, $H\ge0$.
+2. **Límites.** Para cualquier $W\in L^d$, $G_W(t)-E(W-t)^d=E[(t-W)_+^d]\cdot(-1)^{d+1}\to0$ cuando $t\to-\infty$, por convergencia dominada: $(t-W)_+^d\le|W|^d$ si $t\le0$, y tiende a $0$ puntualmente. Como los momentos $1,\dots,d-1$ de $Z$ y $X$ coinciden, $E(Z-t)^d-E(X-t)^d=EZ^d-EX^d=\Delta$ para todo $t$, así que $H(t)\to\Delta$ cuando $t\to-\infty$. Además $H(+\infty)=0$ (también por convergencia dominada). Como $H$ es no creciente, $H\ge0$.
 3. **$H\le D$.** Equivale a $G_Z\le G_Y$, que es el orden $n$-cx.
-4. **Si $D(t_0)=0$.** Entonces $H(t_0)=0$, y por monotonía $H=0$ en $[t_0,\infty)$. Derivando $d$ veces, $\bar F_Z=\bar F_X$ en $(t_0,\infty)$.
+4. **Si $D(t_0)=0$.** Entonces $H(t_0)=0$, y por monotonía $H=0$ en $[t_0,\infty)$. Derivando $d-1$ veces (las funciones $G_W$ son $C^{d-1}$), $E(Z-t)_+-E(X-t)_+=0$ en $(t_0,\infty)$, y la derivada lateral derecha da $\bar F_Z(t)=\bar F_X(t)$ para todo $t>t_0$.
 5. **Propiedades de $\sigma$.** Por el paso 4, $\sigma$ no tiene masa en $(t_0,\infty)$. Además $\sigma^-\le P_X$, porque $P_Z\ge0$. Sus momentos de orden $0,\dots,d-1$ se anulan porque los de $Z$ y $X$ coinciden, y su momento $d$ es $\Delta$.
 6. **Caso de un solo átomo.** Si $P_X|_{(-\infty,t_0]}=p\,\delta_{x_1}$, entonces $\sigma=\rho-\alpha\delta_{x_1}$ con $\rho\ge0$, y $\rho$ tiene masa, media y segundo momento iguales a los de $\alpha\delta_{x_1}$ (se usa $d-1\ge2$). Una medida positiva con varianza nula es un átomo, así que $\rho=\alpha\delta_{x_1}$ y $\sigma=0$. Eso contradice $\Delta>0$. Si $P_X|_{(-\infty,t_0]}=0$, entonces $\sigma\ge0$ con masa 0, y otra vez $\sigma=0$. $\square$
 
@@ -220,7 +220,7 @@ $$q=2^{d-1}p,\qquad P(t)=p\Big[\tfrac12+2^{d-1}\big(t-\tfrac12\big)^d-t^d\Big].$
    - Como $\omega$ escala con $p$, para $p$ chico vale $\omega^\pm(\mathbb R)\le\tfrac12$ y $q\le\tfrac12$.
    - Ponemos
    $$X=p\,\delta_0+\omega^-+c_X\,\delta_4,\qquad Y=q\,\delta_{1/2}+\omega^++c_Y\,\delta_4,$$
-   con $c_X=1-p-\omega^-(\mathbb R)\ge0$ y $c_Y=1-q-\omega^+(\mathbb R)\ge0$.
+   con $c_X=1-p-\omega^-(\mathbb R)\ge0$ y $c_Y=1-q-\omega^+(\mathbb R)\ge0$. De hecho $c_X=c_Y$, porque $c_Y-c_X=p-q-(\omega^+-\omega^-)(\mathbb R)=p-q-m_0(\omega)=0$ (punto 3 con $k=0$). La masa común en 4 es la misma para las dos leyes.
 3. **Momentos.** Comparando los coeficientes de $(-t)^{d-k}$ en $\int(z-t)^d\,d\omega=P(t)$, y usando que $d$ es impar, sale
 $$m_k(\omega)=p\,0^k-q\,2^{-k}\quad(k=0,\dots,d-1),\qquad m_d(\omega)=\tfrac p2-q\,2^{-d}.$$
    Entonces $EY^k-EX^k=q2^{-k}-p0^k+m_k(\omega)=0$ para $k\le d-1$, y la masa total da 1. Además $\Delta=EY^d-EX^d=\tfrac p2>0$.
@@ -248,7 +248,7 @@ Este miembro de la familia, escalado por 2 (soporte $\{0,4,8,12\}$ y $\{1,6,10,1
 **Lema 7 (dualidad en un compacto) [D].** Fijemos $M$ con $[-M,b]\supset\operatorname{supp}X\cup\operatorname{supp}Y$, donde $b=\max Y$. Con $n$ impar, $Z\le_{n\text{-cx}}Y$ implica $Z\le b$. No existe $Z$ con valores en $K=[-M,b]$ si y sólo si hay $\lambda\in\mathbb R^{d+1}$ y medidas $\alpha,\nu\ge0$ en $K$ con $\Psi\le0$ en $K$ y $\mathrm{val}>0$ (las sumas se reemplazan por integrales).
 
 *Prueba.*
-1. El conjunto $\mathcal C=\{((\int z^k d\mu)_k,\ \int(z-\cdot)_+^{d-1}d\mu,\ \int(z-\cdot)_+^{d}d\mu):\mu\in\mathcal P(K)\}$ es convexo y compacto en $\mathbb R^d\times C(K)^2$. Es la imagen continua de $\mathcal P(K)$, que es compacto débil-*, y los núcleos son conjuntamente continuos en $K\times K$.
+1. El conjunto $\mathcal C=\{((\int z^k d\mu)_k,\ \int(z-\cdot)_+^{d-1}d\mu,\ \int(z-\cdot)_+^{d}d\mu):\mu\in\mathcal P(K)\}$ es convexo y compacto en $\mathbb R^d\times C(K)^2$. Es la imagen continua de $\mathcal P(K)$, que es compacto débil-*, y los núcleos son conjuntamente continuos en $K\times K$. Detalle de la continuidad: el núcleo $(z,t)\mapsto(z-t)_+^{j}$ es uniformemente continuo en el compacto $K\times K$. Entonces, si $\mu_\alpha\to\mu$ débil-*, $\sup_t|\int(z-t)_+^j\,d(\mu_\alpha-\mu)|\to0$ (equicontinuidad de la familia $\{(\cdot-t)_+^j\}_t$ más compacidad de $K$, vía una red finita en $t$). Así, el mapa de débil-* a norma es continuo y $\mathcal C$ es compacto. Por qué $Z$ e $Y$ viven en $(-\infty,b]$: $G_Y(t)=0$ para $t\ge b$, así que $G_Z\le G_Y=0$ (orden $n$-cx) y también $G_X\le G_Y=0$ (orden $n$-wcx) para $t\ge b$. Por lo tanto $X,Z\le b$ casi seguro.
 2. Las restricciones con $t<-M$ son redundantes, por los momentos.
 3. El conjunto objetivo $\{m\}\times\{f\ge A\}\times\{f\le B\}$ es convexo y cerrado.
 4. Si $\mathcal C$ y el objetivo son disjuntos, Hahn–Banach los separa estrictamente con un funcional $(\lambda,\alpha,-\nu)$. La separación es finita sólo si $\alpha,\nu\ge0$, y el supremo sobre $\mathcal P(K)$ se alcanza en átomos. $\square$
@@ -260,7 +260,7 @@ Este miembro de la familia, escalado por 2 (soporte $\{0,4,8,12\}$ y $\{1,6,10,1
 - La identidad $\mathrm{val}=E\Psi(X)+\lambda_d\Delta-\int D\,d\nu$ sigue valiendo. Pero ahora $\Psi\le0$ sólo en $[-M,b]$, así que $\lambda_d>0$ ya no está excluido.
 - Probando con la medida $(1-\varepsilon)P_X+\varepsilon\delta_{-M}$, con $\varepsilon M^d=\Delta$, se obtiene $\mathrm{val}\le O(\sum_k|\lambda_k|/M)$. Haría falta acotar los $\lambda_k$ uniformemente en $M$ (normalizando $\alpha(K)+\nu(K)=1$).
 - Una ruta alternativa, la que sugiere el coordinador, es la compactificación por un punto, con el peso $1+|z|^d$ (Kemperman trata dominios no acotados con pesos).
-- **Obstáculo concreto:** el Lema 5 generalizado. Si $D(t_0)=0$ y $P_X|_{(-\infty,t_0]}$ tiene "índice" menor que $d/2$ (está en la frontera del espacio de momentos de orden $d-1$), entonces no existe $Z$. Por lo tanto, cualquier prueba para $n$ impar tiene que mostrar, en particular, que esas configuraciones de toque **no pueden darse** con $d$ par. Numéricamente no se dan [N], pero no lo probé.
+- **Obstáculo concreto [C]:** el Lema 5 generalizado. Si $D(t_0)=0$ y $P_X|_{(-\infty,t_0]}$ tiene "índice" menor que $d/2$ (está en la frontera del espacio de momentos de orden $d-1$), entonces no existe $Z$. Por lo tanto, cualquier prueba para $n$ impar tiene que mostrar, en particular, que esas configuraciones de toque **no pueden darse** con $d$ par. Numéricamente no se dan [N], pero no lo probé. (La forma general, con la frontera del cono de momentos en $(-\infty,t_0]$, es **[C]**. El caso particular $2r+e\le d-1$ está probado en el Lema 5' de §9.)
 
 ## 9. $n$ impar $\ge5$: problema abierto (estado al 02/12/2026)
 
