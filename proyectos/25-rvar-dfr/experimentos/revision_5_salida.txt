@@ -1,0 +1,41 @@
+== B: Lema B ==
+OK    m(t) directa = τ(Λ(t)) − t en 60 leyes al azar (error máx 1.5e-04, discretización)
+      NWUE: 60/60 leyes donde la clasificación por m directa coincide con la condición en M
+      DMRL: 60/60 leyes donde la clasificación por m directa coincide con la condición en M
+      IMRL⇒: 12/12 leyes donde la clasificación por m directa coincide con la condición en M
+OK    Lema B: NWUE ⟺ M >= 1, DMRL ⟺ M no creciente, IMRL ⟹ M no decreciente con M(0+) = 1
+== N: NWUE, LP propio con la definición m(t) >= 1 ==
+      (0.1,0.5): LP sup 0.37272 <= fórmula 0.37638 (brecha 9.7e-03); átomo en 0 = 0.1000; primer valor > 0: 0.1111 (α/(1−α) = 0.1111); inf LP 0.00000 (fórmula 0.0000)
+      (0.3,0.7): LP sup 0.78993 <= fórmula 0.79310 (brecha 4.0e-03); átomo en 0 = 0.3000; primer valor > 0: 0.4286 (α/(1−α) = 0.4286); inf LP 0.00000 (fórmula 0.0000)
+      (0.5,0.9): LP sup 1.59563 <= fórmula 1.59764 (brecha 1.3e-03); átomo en 0 = 0.5000; primer valor > 0: 1.0000 (α/(1−α) = 1.0000); inf LP 0.00000 (fórmula 0.0000)
+      (0.7,0.95): LP sup 2.97319 <= fórmula 2.97498 (brecha 6.0e-04); átomo en 0 = 0.7000; primer valor > 0: 2.3333 (α/(1−α) = 2.3333); inf LP 0.00000 (fórmula 0.0000)
+      (0.9,0.99): LP sup 9.74288 <= fórmula 9.74416 (brecha 1.3e-04); átomo en 0 = 0.9000; primer valor > 0: 9.0000 (α/(1−α) = 9.0000); inf LP 0.00000 (fórmula 0.0000)
+      (0.0,0.5): LP sup 0.30339 <= fórmula 0.30685 (brecha 1.1e-02); átomo en 0 = 0.0100; primer valor > 0: 0.0101 (α/(1−α) = 0.0000); inf LP 0.00000 (fórmula 0.0000)
+      (0.5,1.0): LP sup 2.00000 <= fórmula 2.00000 (brecha 1.1e-16); átomo en 0 = 0.9748; primer valor > 0: 38.6464 (α/(1−α) = 1.0000); inf LP 1.69661 (fórmula 1.6931)
+OK    NWUE: LP con la definición queda <= fórmula, brecha de grilla < 2% (decrece con α), con átomo α en 0 y salto a α/(1−α) (β < 1, α > 0); inf correcto
+      extremo NWUE (0.3,0.7): media 1.000007, min m(t) = 1.000046, RVaR directo 0.793095 vs 0.793098
+      extremo NWUE (0.9,0.99): media 1.000032, min m(t) = 0.999965, RVaR directo 9.744483 vs 9.744157
+      extremo NWUE (0.5,1.0): media 0.999999, min m(t) = 1.000003, RVaR directo 1.999997 vs 2.000000
+OK    la ley αδ₀ + (1−α)(α/(1−α) + Exp(1)) es NWUE (m >= 1, directo), media 1, y da la fórmula
+OK    1/(1−α) − δ = κ + (e^a − 1 − a), y κ = 1 + a − δ
+== I: IMRL ==
+      115 leyes IMRL (por m directa); max(RVaR − sup DFR) = -5.02e-06
+OK    IMRL: ninguna ley supera el sup DFR
+OK    max_{W∈[1,e^a]} W(κ − ln W) = sup DFR (Teorema 1)
+OK    extremo DFR (atomo + exponencial): m(t) ≡ e^c = 7.7426 constante, IMRL
+== D: DMRL ==
+      (0.1,0.5): LP sup 1.105361 (fórmula 1+y_α = 1.105361), inf 0.370627 (min(1,κ) = 0.370627); óptimo: m directa no creciente = True, RVaR directo 1.10539
+      (0.3,0.7): LP sup 1.356675 (fórmula 1+y_α = 1.356675), inf 0.721202 (min(1,κ) = 0.721202); óptimo: m directa no creciente = True, RVaR directo 1.35671
+      (0.5,0.9): LP sup 1.693147 (fórmula 1+y_α = 1.693147), inf 1.000000 (min(1,κ) = 1.000000); óptimo: m directa no creciente = True, RVaR directo 1.69313
+      (0.9,0.99): LP sup 3.302585 (fórmula 1+y_α = 3.302585), inf 1.000000 (min(1,κ) = 1.000000); óptimo: m directa no creciente = True, RVaR directo 3.30271
+      (0.0,0.5): LP sup 1.000000 (fórmula 1+y_α = 1.000000), inf 0.306853 (min(1,κ) = 0.306853); óptimo: m directa no creciente = True, RVaR directo 0.99990
+      (0.5,1.0): LP sup 1.693147 (fórmula 1+y_α = 1.693147), inf 1.000000 (min(1,κ) = 1.000000); óptimo: m directa no creciente = True, RVaR directo 1.69314
+OK    DMRL: LP en τ da sup = 1 + y_α e inf = min(1, κ); el óptimo es DMRL según la m directa
+OK    rayos L_c (exponencial truncada en c, masa e^{−c} en 1+c): media 1, m ≡ 1 y después c+1−t (DMRL), RVaR según el texto
+OK    8 leyes IFR: RVaR − (1+y_α) <= -2.63e-01 y RVaR − min(1,κ) >= 1.10e-01
+OK    inf DMRL = min(1, κ) coincide con el inf IFR de la fuente (Thm 3.7), como debe: IFR ⊂ DMRL y los extremos (δ₁, Exp) son IFR
+OK    con átomo en 0, {0, 1/(1−α)} tiene m no creciente y RVaR = 1/(1−α): la convención P(X>0)=1 es necesaria
+== C: inclusiones DFR ⊂ IMRL ⊂ NWUE y DFR ⊂ DFRA ⊂ NWU ⊂ NWUE ==
+OK    sup DFR = sup IMRL <= sup DFRA <= sup NWUE <= 1/(1−α) en 1500 pares (márgenes mínimos 0.0e+00, -1.5e-14, 6.9e-03)
+      ejemplos: (0.5,0.9): DFR 1.3375, DFRA 1.5247, NWUE 1.5976, DMRL 1.6931; (0.9,0.99): DFR 7.7426, DFRA 9.2253, NWUE 9.7442, DMRL 3.3026; (0.1,0.5): DFR 0.3706, DFRA 0.3726, NWUE 0.3764, DMRL 1.1054
+RESULTADO: TODO OK
