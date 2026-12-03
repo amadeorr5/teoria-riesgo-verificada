@@ -250,7 +250,7 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
       Sólo si los dos dan bien vale la pena generalizar el motor y probar primero un nivel (c = 4).
 59. **(03/12) L = 4: chequeos baratos por LP y búsqueda adversaria** (`exp85_L4_lp.py`, `exp86_L4_adversario.py`, `exp87_L4_vertices.py`; un proceso, minutos).
     - **(1) Ley de dos puntos.** Se busca un acoplamiento con S ∈ {⌊μ⌋, ⌊μ⌋+1}, midiendo con un LP la masa máxima que puede caer en esos dos valores. Marginales exactas, con denominador 60 o mezclas de uniformes.
-      - Al azar, n = 3..6: con μ ≥ 4, **376/376 OK** (`exp85_dos_a.txt`, `exp85_dos_b.txt`). Con μ ∈ [3,4) falla a veces.
+      - Al azar, n = 3..6: con μ ≥ 4, **375/375 OK** (`exp85_dos_a.txt`, `exp85_dos_b.txt`). Con μ ∈ [3,4) falla a veces.
       - **Vértices del cono** (las uniformes U_k en {0..k}, todas las familias con n = 2..5) y **mezclas de dos vértices** con pesos j/4, para n ≤ 3 (5425 familias; `exp87_*`): con μ ≥ 4, **0 fallas en 737 familias**. Con μ ∈ [3,4) hay 446 fallas y con μ ∈ [2,3), 1508.
       - Fallas exactas con μ = 3, verificables a mano:
         - **U(2) + U(4)** (uniformes en {0,1,2} y {0,..,4}): con probabilidad 1/5 vale X₂ = 0, y entonces S ≤ 2. La masa máxima en {3,4} es 4/5.
