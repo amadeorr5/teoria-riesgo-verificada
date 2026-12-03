@@ -730,3 +730,4 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 - 2026-12-03: Proyecto 30, PRUEBA_3: ninguna S(1,β) con 0 < β ≤ 1 es super Cauchy (β* = 0) [D, sin revisión].
 - 2026-12-03: Proyecto 30, PRUEBA_3: ninguna S(1,β) con 0 < β ≤ 1 es super Cauchy (β* = 0) [D, sin revisión].
 - 2026-12-03: Proyecto 30, PRUEBA_4: Z_α es super Cauchy para todo α ≤ 1/2, con lo que se cierra el hueco (0,4889; 1/2) [D, sin revisión].
+- 2026-12-03: Proyecto 26: ConjeturaCompleta.lean chequeado de forma independiente (revision_lean.md); `borde_constante` agregado; nota con numeración de arXiv v4 (Conj. 3.1, Prop. 3.2).

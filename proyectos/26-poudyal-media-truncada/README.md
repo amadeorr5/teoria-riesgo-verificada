@@ -20,7 +20,7 @@ Resultado: vale siempre que [t,T] corte al menos dos grupos en longitud positiva
 
 ## Estado de la formalización
 - Archivo: `lean/ConjeturaPoudyal.lean` (`media_estricta`, `tp2_exp`, `conjetura_poudyal`). Compila con `lake env lean` desde la raíz (≈ 1 min); 0 `sorry`; axiomas estándar.
-- `lean/ConjeturaCompleta.lean` (autocontenido, 03/12): define N*, H* y g_{tT} de la ec. (gTt1) literalmente (F = 1 − e^{−x/θ}, l = j+1, r = j+1+d), prueba el Lema 1 (`num_eq`, `den_eq`) y el teorema `conjetura_1`: con c estrictamente creciente, c_{l−1} < t ≤ c_l ≤ c_r < T ≤ c_{r+1} y (t < c_l o r > l), g_{tT}(θ) < g_{tT}(θ′) para 0 < θ < θ′. 0 `sorry`; axiomas `propext`, `Classical.choice`, `Quot.sound`. Con esto la Conjetura 1, en el caso del paper, queda verificada por máquina de punta a punta.
+- `lean/ConjeturaCompleta.lean` (autocontenido, 03/12): define N*, H* y g_{tT} de la ec. (gTt1) literalmente (F = 1 − e^{−x/θ}, l = j+1, r = j+1+d), prueba el Lema 1 (`num_eq`, `den_eq`) y el teorema `conjetura_1`: con c estrictamente creciente, c_{l−1} < t ≤ c_l ≤ c_r < T ≤ c_{r+1} y (t < c_l o r > l), g_{tT}(θ) < g_{tT}(θ′) para 0 < θ < θ′. 0 `sorry`; axiomas `propext`, `Classical.choice`, `Quot.sound`. Chequeado de forma independiente por un agente de IA (`revision_lean.md`, 2c82ddb: compila, axiomas estándar, fórmula comparada término a término con el TeX de arXiv v4, hipótesis del Corolario 2 una a una). Cubre sólo la exponencial (no familias MLR generales) y excluye el último grupo abierto (T > c_m) y t = 0. Incluye `borde_constante` (t = c_l, r = l ⇒ g ≡ (c_l + T)/2: la hipótesis de dos grupos es necesaria).
 
 ## Decisiones
 - 2026-12-03: se trabaja en θ, como el paper; g crece en θ = 1/α (decrece en el índice de cola).

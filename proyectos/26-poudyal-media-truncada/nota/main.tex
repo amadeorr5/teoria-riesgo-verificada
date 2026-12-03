@@ -8,7 +8,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{conjecture}{Conjecture}
 \theoremstyle{definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
@@ -31,7 +31,7 @@ For grouped data from an exponential distribution with mean $\theta$ (equivalent
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The proof passed an internal review (3 December 2026) carried out by an independent AI agent, that is, a separate AI instance that re-derived and re-computed the results with its own code, not a human referee. That review checked the mixture identity symbolically in all boundary configurations with up to six groups, and it reviewed the Lean core file \texttt{ConjeturaPoudyal.lean}; the full formalisation \texttt{ConjeturaCompleta.lean} (Lemma~\ref{lem:mix} and the literal formula) has not yet been independently checked; the correction it prompted (the edge case $t=c_l$, $r=l$) is included. The statement of the source refers to arXiv:2401.14593 (v4), which matches the published version. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\textbf{DRAFT pending the author's reading.} The proof passed an internal review (3 December 2026) carried out by an independent AI agent, that is, a separate AI instance that re-derived and re-computed the results with its own code, not a human referee. That review checked the mixture identity symbolically in all boundary configurations with up to six groups, and it reviewed the Lean core file \texttt{ConjeturaPoudyal.lean}; the full formalisation \texttt{ConjeturaCompleta.lean} (Lemma~\ref{lem:mix} and the literal formula) was then independently checked by an AI agent (clean compilation, only the standard axioms, the formula compared term by term with the arXiv v4 source, hypotheses matched one to one with Corollary~\ref{cor:poudyal}); the Lean result covers the exponential family only, not general MLR families, and excludes the open last group ($T>c_m$) and $t=0$; the correction it prompted (the edge case $t=c_l$, $r=l$) is included. References to the source use the numbering of arXiv:2401.14593 (v4) (Conjecture~3.1, Proposition~3.2, eq.~(3.2)), since the numbering of the published version could not be confirmed. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
 \end{center}
 
 \section{The conjecture}
@@ -51,7 +51,7 @@ g_{tT}(\theta)=\frac{u_lP_l+\sum_{i=l+1}^{r}v_iP_i+z_rP_{r+1}}{A_2p_r+B_2p_{r+1}
 \end{equation}
 The paper notes that ``due to the intense nature of the function $g_{tT}(\theta)$, it is complicated to come up with an analytic justification'' and states:
 
-\begin{conjecture}[{\cite[Conjecture~1]{Poudyal2024}}]
+\begin{conjecture}[{\cite[Conjecture~3.1 in arXiv v4]{Poudyal2024}}]
 The function $g_{tT}(\theta)$ is strictly increasing.
 \end{conjecture}
 
@@ -103,7 +103,7 @@ By Lemma~\ref{lem:mix}, $g_{tT}$ is the mean of $(m_k)$ under weights $\alpha_kP
 The tools used here (TP2 kernels and the likelihood-ratio order) are classical \cite{Karlin1968,SS2007}; the contribution is the observation that they suffice for the linearised truncated mean.
 
 \begin{corollary}\label{cor:poudyal}
-For $X\sim\mathrm{Exp}(\theta)$ and a window \eqref{eq:window} with $t<c_l$ or $r>l$, $g_{tT}$ is strictly increasing on $(0,\infty)$. Hence Conjecture~1 holds whenever the window meets at least two groups with positive length.
+For $X\sim\mathrm{Exp}(\theta)$ and a window \eqref{eq:window} with $t<c_l$ or $r>l$, $g_{tT}$ is strictly increasing on $(0,\infty)$. Hence Conjecture~3.1 of \cite{Poudyal2024} holds whenever the window meets at least two groups with positive length.
 \end{corollary}
 
 \begin{proof}
@@ -119,7 +119,7 @@ In the setting of Corollary~\ref{cor:poudyal}, $\hat\mu=g_{tT}(\theta)$ has a un
 \end{corollary}
 
 \begin{remark}[Limits]
-As $\theta\to\infty$, $P_i(\theta)\sim(c_i-c_{i-1})/\theta$, so the weights become proportional to piece lengths and $L_\infty=(t+T)/2$; the expression in \cite[Prop.~1]{Poudyal2024} simplifies to this value. As $\theta\to0^+$ the mass concentrates on the first piece, so $L_0$ is its midpoint: $(t+c_l)/2=u_l/A_1$ if $t<c_l$, and $(c_l+\min(c_{l+1},T))/2$ if $t=c_l$, where the quotient $u_l/A_1$ is $0/0$. In the case of Remark~\ref{rem:edge}, $L_0=L_\infty$ and the interval of uniqueness is empty.
+As $\theta\to\infty$, $P_i(\theta)\sim(c_i-c_{i-1})/\theta$, so the weights become proportional to piece lengths and $L_\infty=(t+T)/2$; the expression in \cite[Prop.~3.2 in arXiv v4]{Poudyal2024} simplifies to this value. As $\theta\to0^+$ the mass concentrates on the first piece, so $L_0$ is its midpoint: $(t+c_l)/2=u_l/A_1$ if $t<c_l$, and $(c_l+\min(c_{l+1},T))/2$ if $t=c_l$, where the quotient $u_l/A_1$ is $0/0$. In the case of Remark~\ref{rem:edge}, $L_0=L_\infty$ and the interval of uniqueness is empty.
 \end{remark}
 
 \begin{remark}[Scope]
@@ -141,7 +141,7 @@ $g$ & $1.25$ & $1.3454$ & $1.4421$ & $1.3431$ & $1.1613$ & $0.9991$\\\bottomrule
 \end{example}
 
 \section{Methods}\label{sec:methods}
-For the exponential family, the whole statement of Corollary~\ref{cor:poudyal}, starting from the literal formula \eqref{eq:g}, is formalised in Lean~4 with Mathlib without \texttt{sorry} (\texttt{ConjeturaCompleta.lean}; an independent compilation and check of this file is pending, while the core file \texttt{ConjeturaPoudyal.lean} was reviewed). Lemma~\ref{lem:mean} is proved as a finite double-sum identity. Lemma~\ref{lem:tp2} for the exponential is proved with Cauchy's mean value theorem instead of a double integral. Lemma~\ref{lem:mix} is proved by telescoping and reindexing. Numerical checks (random windows for the exponential, Pareto and normal families; the lognormal example) were run in Python with \texttt{mpmath}. In an independent AI-assisted check (a separate AI instance with its own code, not a human referee), Lemma~\ref{lem:mix} was verified symbolically in all boundary configurations with up to six groups.
+For the exponential family, the whole statement of Corollary~\ref{cor:poudyal}, starting from the literal formula \eqref{eq:g}, is formalised in Lean~4 with Mathlib without \texttt{sorry} (\texttt{ConjeturaCompleta.lean}, independently checked by an AI agent: it compiles, uses only the standard axioms (\texttt{propext}, \texttt{Classical.\allowbreak choice} and \texttt{Quot.\allowbreak sound}), and its formula matches the arXiv v4 source term by term; the core file \texttt{ConjeturaPoudyal.lean} was reviewed earlier). The Lean result covers the exponential family only, not general MLR families, and it excludes the open last group ($T>c_m$, where the ogive is not linear) and $t=0$; those cases rest on the paper proof. The file also proves the lemma \texttt{borde\_\allowbreak constante}: for $t=c_l$ and $r=l$, $g_{tT}\equiv(c_l+T)/2$, so the two-group hypothesis is necessary. Lemma~\ref{lem:mean} is proved as a finite double-sum identity. Lemma~\ref{lem:tp2} for the exponential is proved with Cauchy's mean value theorem instead of a double integral. Lemma~\ref{lem:mix} is proved by telescoping and reindexing. Numerical checks (random windows for the exponential, Pareto and normal families; the lognormal example) were run in Python with \texttt{mpmath}. In an independent AI-assisted check (a separate AI instance with its own code, not a human referee), Lemma~\ref{lem:mix} was verified symbolically in all boundary configurations with up to six groups.
 
 \section*{AI use declaration}
 The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the computations described in Section~\ref{sec:methods}, to write the Lean formalisation and to draft the text. The internal review was also carried out with AI: an independent AI agent re-derived and re-computed the results with its own code. No human referee has checked this work, and the author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
