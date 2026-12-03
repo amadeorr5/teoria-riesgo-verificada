@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem{problema}{Problema abierto}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\M}{\mathcal{M}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\e}{\mathfrak{e}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\vsd}{\le_v}
+\newcommand{\st}{\le_{\mathrm{st}}}
+
+\title{Medidas de riesgo y dominancia estocástica\\[3pt]
+\large Toda medida de Meyer es consistente con un orden CARA\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene el resultado del proyecto 22, que responde una pregunta abierta de
+Laudagé y Liebrich~\cite{LL2025}: toda medida $v$-Meyer es $\lambda$-SD-consistente con $\lambda=\sup R_v$.
+Pasó una ronda de revisión interna independiente. No está formalizado en Lean. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{Medidas de riesgo monetarias}
+% =====================================================================
+
+Trabajamos con pérdidas y ganancias acotadas $X\in L^\infty$ sobre un espacio de probabilidad \emph{sin átomos}.
+Una \textbf{medida de riesgo monetaria} es una $\rho\colon L^\infty\to\R$ que cumple:
+\begin{itemize}
+\item \emph{antitonía}: si $X\le Y$, entonces $\rho(X)\ge\rho(Y)$. Más ganancia pide menos capital;
+\item \emph{cash-aditividad}: $\rho(X+c)=\rho(X)-c$. Agregar $c$ pesos seguros baja el capital exactamente en $c$.
+\end{itemize}
+Ejemplos: el VaR, el ES, la entrópica $\rho_\beta(X)=\beta^{-1}\log\E e^{-\beta X}$ y el peor caso $-\operatorname{ess\,inf}X$.
+
+\begin{definicion}
+Sea $\U(\R)$ el conjunto de las utilidades $u$ dos veces derivables con $u'>0$. Su aversión absoluta al riesgo es
+$R_u=-u''/u'$. Para una utilidad umbral $v$, sea $\U_v=\{u:R_u\ge R_v\}$, es decir, los agentes \emph{al menos tan
+aversos} como $v$. Escribimos $X\vsd Y$ si todos ellos prefieren $Y$: $\E u(X)\le\E u(Y)$ para toda $u\in\U_v$.
+\end{definicion}
+
+Con $v(x)=x$ (aversión 0), $\le_v$ es la dominancia estocástica de segundo orden (SSD). Con la CARA
+$\e_\lambda(x)=-\lambda e^{-\lambda x}$ ($R\equiv\lambda$) se obtiene el orden $\lambda$-SD.
+\begin{itemize}
+\item Si $\lambda$ crece, hay \emph{menos} utilidades de prueba, así que el orden compara \emph{más} pares y ser
+consistente con él es \emph{más} exigente.
+\item Si $\lambda<0$ entran utilidades amantes del riesgo, y el orden se acerca al de primer orden.
+\end{itemize}
+
+\begin{definicion}
+$\rho$ es \textbf{$v$-Meyer} si $X\vsd Y$ implica $\rho(X)\ge\rho(Y)$, y es \textbf{$\lambda$-SD-consistente} si es
+$\e_\lambda$-Meyer.
+\end{definicion}
+
+\begin{conexion}{Conexión: orden convexo y SSD}
+Para $\lambda=0$ esto es la SSD-consistencia de siempre. Las medidas convexas e invariantes en ley la
+cumplen. Los órdenes $\lambda$-SD interpolan entre SSD y la dominancia de primer orden, y por eso permiten
+hablar de ``cuánta'' aversión al riesgo respeta una medida.
+\end{conexion}
+
+% =====================================================================
+\section{La pregunta}
+% =====================================================================
+
+Laudagé y Liebrich~\cite{LL2025} prueban dos cosas. Si $R_v\ge\gamma$ en todo $\R$, toda $v$-Meyer es
+$\gamma$-SD-consistente. Si $R_v\le\lambda$, toda $\lambda$-SD-consistente es $v$-Meyer, porque
+$\U_{\e_\lambda}\subseteq\U_v$. También prueban que si $R_v\to\infty$ en una cola sólo sobrevive el peor caso.
+Y preguntan:
+\begin{quote}\itshape
+``Whether there exist $v$-Meyer risk measures that are not also $\lambda$-SD-consistent for some
+$\lambda\in\mathbb{R}$ remains open, although our results tentatively suggest that none do.''
+\end{quote}
+El caso difícil es una $v$ cuya aversión es muy negativa (muy amante del riesgo) lejos del origen, por
+ejemplo $R_v(x)=-\sqrt{1+x^2}$. Allí ningún $\gamma$ cumple $R_v\ge\gamma$ en todo $\R$.
+
+\begin{teorema}\label{thm:main}
+En un espacio sin átomos, sea $v\in\U(\R)$ y $\bar s=\sup_xR_v(x)$.
+\begin{enumerate}[label=(\roman*)]
+\item Si $\bar s<\infty$: $\rho$ es $v$-Meyer $\iff$ $\rho$ es $\bar s$-SD-consistente.
+\item Si $\bar s=\infty$: las únicas $v$-Meyer son $\rho(0)-\operatorname{ess\,inf}X$.
+\end{enumerate}
+\end{teorema}
+
+O sea: lo que cuenta es el punto \emph{más averso} del perfil de $v$, aunque sea un único punto. Con
+$R_v=-\sqrt{1+x^2}$, ser $v$-Meyer equivale a ser $(-1)$-SD-consistente.
+
+% =====================================================================
+\section{Primera herramienta: trasladar}
+% =====================================================================
+
+\begin{idea}[: la cash-aditividad mueve las comparaciones]
+$X\vsd Y$ \emph{no} implica $X+m\vsd Y+m$, porque $\U_v$ no es invariante por traslaciones salvo que $v$ sea CARA.
+Pero si $X+m\vsd Y+m$ y $\rho$ es $v$-Meyer, entonces $\rho(X)=\rho(X+m)+m\ge\rho(Y+m)+m=\rho(Y)$. Así, una
+comparación válida en \emph{algún} lugar del eje vale en \emph{todos} lados. Podemos llevar cualquier comparación
+local al punto $x_0$ donde $v$ es más aversa.
+\end{idea}
+
+Además, las comparaciones se hacen ``por partes''. Si dos leyes coinciden salvo en una submasa $q$, la parte
+común se cancela en $\E u$, y basta comparar las submasas. Para eso hace falta poder realizar mezclas con
+pesos $q$ arbitrarios, y por eso el espacio tiene que ser sin átomos.
+
+% =====================================================================
+\section{Segunda herramienta: un paso de Arrow--Pratt}
+% =====================================================================
+
+Fijemos $x_0$ y $s>0$, y sea $S_s$ la lotería $\pm s$ que deja a $v$ indiferente en $x_0$:
+$\pi_sv(x_0+s)+(1-\pi_s)v(x_0-s)=v(x_0)$, con $\Prob(S_s=s)=\pi_s$. Todo agente más averso que $v$ prefiere el
+seguro: $x_0+S_s\vsd\delta_{x_0}$ (Lema \texttt{lem:certainty} de~\cite{LL2025}). Trasladando, en cualquier
+punto $y$ abrir $\delta_y$ en $y+S_s$ \emph{aumenta} $\rho$.
+
+Por Taylor (Arrow--Pratt), $\pi_s=\tfrac12+R_v(x_0)\,s/4+o(s)$, y para la CARA con parámetro $\gamma$:
+\[
+\CE_\gamma(S_s)=\tfrac{s^2}{2}\big(R_v(x_0)-\gamma\big)+o(s^2).
+\]
+Si $\gamma<R_v(x_0)$, el agente CARA $\gamma$ ve el paso como una \emph{ganancia}: la cadena de pasos es una
+submartingala en la escala $\e_\gamma$.
+
+% =====================================================================
+\section{Ruina del jugador en finitos pasos}
+% =====================================================================
+
+Queremos ver que, para una lotería $A=(1-p)\delta_a+p\delta_b$ y $z>\CE_\gamma(A)$, vale
+$\rho(A)\ge\rho(\delta_z)$. Partimos de $\delta_z$ y aplicamos pasos $\pm s$ a todos los átomos interiores, con
+absorción en $a'\ge a$ y $b'\ge b$. Cada paso sube $\rho$. La masa que llega a $b'$ crece hacia un límite que
+supera a $p$, porque la desigualdad $z>\CE_\gamma(A)$ es estricta. Entonces, en \emph{finitos} pasos, la ley
+$L_n$ ya tiene masa $\ge p$ en $b'$ y domina estocásticamente a $A$, aunque quede masa en el medio.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.72\textwidth, height=5.2cm, xlabel={paso $n$}, ylabel={probabilidad},
+  xmin=0, xmax=3000, ymin=0, ymax=1.02, legend pos=north east]
+\addplot[cuno, thick] coordinates {(0,0.0000) (150,0.2031) (300,0.3143) (450,0.3703) (600,0.4045) (750,0.4276) (900,0.4442) (1050,0.4567) (1200,0.4665) (1350,0.4742) (1500,0.4806) (1650,0.4858) (1800,0.4901) (1950,0.4938) (2100,0.4970) (2250,0.4997) (2400,0.5020) (2550,0.5041) (2700,0.5058) (2850,0.5074) (3000,0.5088)};
+\addlegendentry{masa absorbida en $b'$}
+\addplot[ctres, thick, dashed] coordinates {(0,1.0000) (150,0.7969) (300,0.6857) (450,0.6297) (600,0.5955) (750,0.5724) (900,0.5558) (1050,0.5431) (1200,0.5329) (1350,0.5241) (1500,0.5158) (1650,0.5074) (1800,0.4982) (1950,0.4880) (2100,0.4766) (2250,0.4639) (2400,0.4501) (2550,0.4351) (2700,0.4193) (2850,0.4028) (3000,0.3857)};
+\addlegendentry{masa todavía interior}
+\addplot[cgris, dotted, thick] coordinates {(0,0.5)(3000,0.5)};
+\end{axis}
+\end{tikzpicture}
+\caption{$R_v=-\sqrt{1+x^2}$, $\gamma=-1.05$, $A=\pm4$, $z=\CE_\gamma(A)+0.01$ y pasos de $s=0.05$. La masa
+en $b'$ pasa $p=\tfrac12$ en el paso $2269$, cuando todavía queda casi la mitad de la masa en el interior.
+No hace falta esperar la absorción total.}
+\end{figure}
+
+\begin{idea}[: por qué no hace falta continuidad]
+La ruina del jugador necesita, en principio, infinitos pasos, y una medida de riesgo en $L^\infty$ no tiene
+por qué ser continua (el peor caso no lo es). Pero no hace falta llegar al límite. Alcanza con que, en
+algún paso finito, la ley obtenida domine a $A$ en primer orden, y la holgura $z>\CE_\gamma(A)$ lo garantiza.
+\end{idea}
+
+% =====================================================================
+\section{Del caso de dos puntos al teorema}
+% =====================================================================
+
+Para un par general $X\le_{\e_\beta}Y$, con $\beta=\bar s$ y $\varphi=\e_\beta$:
+\begin{enumerate}
+\item Se discretizan $X$ hacia abajo e $Y$ hacia arriba.
+\item Por Strassen~\cite{Strassen1965} y la caracterización del orden convexo creciente~\cite[Thms.~3.A.4 y
+4.A.6]{SS2007}, $\varphi(X)$ sale de una $W\st\varphi(Y)$ por dispersiones que preservan la media.
+\item Cada dispersión se parte en finitos pasos de dos puntos, con $\CE_\beta(A)=y$.
+\item A cada paso se le da una holgura $\delta/N$. Por continuidad de $\gamma\mapsto\CE_\gamma$ hay un $\gamma<\beta$ que la
+conserva, y se aplica el caso de dos puntos.
+\end{enumerate}
+Al final queda $\rho(X)\ge\rho(Y)-\delta$, para todo $\delta>0$. Para (ii) se usa que $\CE_\beta(X)\to\operatorname{ess\,inf}X$ cuando $\beta\to\infty$.
+
+% =====================================================================
+\section{Sin átomos es indispensable}
+% =====================================================================
+
+En un espacio con dos estados equiprobables, el revisor interno construyó una $\rho$ monetaria que (según
+un chequeo numérico) es $v$-Meyer para $R_v=-\sqrt{1+x^2}$ y, sin embargo, valúa la lotería $\pm4$ por encima de
+su equivalente cierto $\CE_{-1}$. Sin masas chicas no hay cadena de pasos, y la respuesta cambia. La pregunta
+del paper vive en un espacio sin átomos, y allí el teorema vale.
+
+\begin{obs}
+Lo que importa es el supremo \emph{puntual} de $R_v$. Si $R_v$ supera a $\beta$ en un solo punto $x_0$, la
+entrópica $\rho_\beta$ ya no es $v$-Meyer: la lotería $x_0+S_s$ le es indiferente a $v$ (y peor que $x_0$ para todo agente más averso), pero es mejor que $x_0$ para la
+CARA $\beta$.
+\end{obs}
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+
+\begin{itemize}
+\item Föllmer y Schied~\cite{FS2016}, cap.~4: medidas de riesgo monetarias, convexas e invariantes en ley.
+\item Shaked y Shanthikumar~\cite{SS2007}, cap.~3 y~4: orden convexo, orden convexo creciente y el teorema de
+Strassen.
+\item Laudagé y Liebrich~\cite{LL2025}: órdenes $v$-SD, medidas de Meyer y su representación con órdenes CARA.
+\item Mu, Pomatto, Strack y Tamuz~\cite{MPST2024}: otra vía por la que aparecen los equivalentes ciertos CARA
+(aditividad frente a riesgos independientes).
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:ent}
+Mostrá que la entrópica $\rho_\beta(X)=\beta^{-1}\log\E e^{-\beta X}$ es cash-aditiva, y que
+$\rho_\beta(X)=-\CE_\beta(X)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:pi}
+Con $v$ dos veces derivable en $x_0$, probá que $\pi_s=\tfrac12+R_v(x_0)s/4+o(s)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:pinf}
+En la cadena de pasos $\pm s$ con probabilidades de martingala para $\e_\gamma$, mostrá que la probabilidad de
+absorción en $b$ desde $z$ es $(\e_\gamma(z)-\e_\gamma(a))/(\e_\gamma(b)-\e_\gamma(a))$, y que supera a $p$ si y sólo si
+$z>\CE_\gamma(A)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:mean}
+¿Para qué $v$ es $-\E$ una medida $v$-Meyer? Usá el Teorema~\ref{thm:main}.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:ent}.} $\log\E e^{-\beta(X+c)}=\log\E e^{-\beta X}-\beta c$. Además
+$\e_\beta^{-1}(\E\e_\beta(X))=-\beta^{-1}\log\E e^{-\beta X}$.
+
+\textbf{\ref{ej:pi}.} Escribí $v(x_0\pm s)=v(x_0)\pm v'(x_0)s+v''(x_0)s^2/2+o(s^2)$ y despejá
+$\pi_s=(v(x_0)-v(x_0-s))/(v(x_0+s)-v(x_0-s))$.
+
+\textbf{\ref{ej:pinf}.} $\e_\gamma(Z_n)$ es una martingala acotada; parada opcional. La segunda parte es
+$\e_\gamma(z)>(1-p)\e_\gamma(a)+p\,\e_\gamma(b)$.
+
+\textbf{\ref{ej:mean}.} $-\E$ es $\lambda$-SD-consistente exactamente para $\lambda\le0$ (para $\lambda>0$ falla con una
+lotería y su equivalente cierto). Por el Teorema~\ref{thm:main}, $-\E$ es $v$-Meyer si y sólo si $\sup R_v\le0$, es
+decir, si $v$ es convexa.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Föllmer y Schied(2016)]{FS2016}
+Hans Föllmer y Alexander Schied.
+\newblock \emph{Stochastic Finance: An Introduction in Discrete Time}, 4.\textordfeminine\ ed.
+\newblock De Gruyter, 2016.
+\newblock \doi{10.1515/9783110463453}.
+
+\bibitem[Laudagé y Liebrich(2025)]{LL2025}
+Christian Laudagé y Felix-Benedikt Liebrich.
+\newblock Meyer risk measures.
+\newblock arXiv:2509.24747 v2, 2025.
+\newblock \doi{10.48550/arXiv.2509.24747}.
+
+\bibitem[Mu et~al.(2024)]{MPST2024}
+Xiaosheng Mu, Luciano Pomatto, Philipp Strack y Omer Tamuz.
+\newblock Monotone additive statistics.
+\newblock \emph{Econometrica}, 92(4):995--1031, 2024.
+\newblock \doi{10.3982/ECTA19967}.
+
+\bibitem[Shaked y Shanthikumar(2007)]{SS2007}
+Moshe Shaked y J.~George Shanthikumar.
+\newblock \emph{Stochastic Orders}.
+\newblock Springer, 2007.
+\newblock \doi{10.1007/978-0-387-34675-5}.
+
+\bibitem[Strassen(1965)]{Strassen1965}
+V.~Strassen.
+\newblock The existence of probability measures with given marginals.
+\newblock \emph{The Annals of Mathematical Statistics}, 36(2):423--439, 1965.
+\newblock \doi{10.1214/aoms/1177700153}.
+\end{thebibliography}
+}
+
+\end{document}

@@ -28,3 +28,20 @@
   - Thm 4.A.6 (≤_icx ⇔ ≤_st∘≤_cx), cita textual en arXiv:2610.37025;
   - Thm 3.A.4 (Strassen), citado en arXiv:2502.17803 y arXiv:2402.13355.
 - Archivo: `PRUEBA_SUP.md`. `PRUEBA.md` no se tocó (está en revisión y no le encontré errores).
+
+## Revisión y paquete (2026-12-03)
+- Revisión independiente (a6e21e8): Teoremas 3.3 y 3.3' correctos en el marco sin átomos de la fuente. En un espacio de dos puntos la conclusión falla (ρ = −Φ del revisor, v-Meyer [N]).
+- Correcciones (7f73e8f):
+  - "sin átomos" en los enunciados, más la Observación 3.3a con los dos usos de esa hipótesis;
+  - signo de la l. 78;
+  - rango de φ si β > 0;
+  - caso z ≥ b en el Lema 3.2';
+  - Pompeiu extendido a ℝ;
+  - "falla la recíproca" en lugar de "la versión con b* falla";
+  - números de Shaked y Shanthikumar (4.A.6 y 3.A.4), confirmados por citas textuales.
+- Novedad, pistas de la revisión:
+  - Mu–Pomatto–Strack–Tamuz (2024): no lo cubre.
+  - UAB 50602: no se pudo abrir (bloqueo anti-bots). La coincidencia probable es Caballé–Esteban (2006), que trata pares de leyes y no medidas cash-aditivas.
+- Paquete:
+  - `nota/main.tex` (borrador en inglés, 4 págs.): prueba con el Lema 3.2' y `lem:certainty`(a), sin b*, sin Baire y sin el Lema 3.1;
+  - `apunte/apunte_meyer_cara.tex` (4 págs.).

@@ -1,6 +1,6 @@
 # 22 — ¿Hay medidas de riesgo v-Meyer que no sean γ-SD-consistentes para ningún γ?
 
-**Estado:** Resuelto (03/12/2026) [D], sin revisión independiente. "None do" es cierta para toda v ∈ 𝒰(ℝ). Todo v-Meyer es b*(v)-SD-consistente, donde b*(v) = sup R_v si R_v es continua. Si R_v es continua, v-Meyer ⇔ (sup R_v)-Meyer, y si sup R_v = ∞ sólo queda el peor caso, lo que extiende el Thm `thm:unbounded`. Prueba en `PRUEBA.md` §3 (en revisión), chequeo numérico en `experimentos/exp01_*`. Adenda `PRUEBA_SUP.md` (sin revisión): con un paso puntual, v-Meyer ⇔ (sup R_v)-Meyer para **toda** v ∈ 𝒰(ℝ), y la versión con b*(v) falla si b* < sup R_v (ejemplo de Pompeiu).
+**Estado:** Resuelto y revisado (03/12/2026) [D, N]. En un espacio sin átomos, para toda v ∈ 𝒰(ℝ): v-Meyer ⇔ (sup R_v)-SD-consistente; si sup R_v = ∞, sólo queda el peor caso. Revisión independiente en `revision.md` (a6e21e8), correcciones aplicadas en 7f73e8f. Sin átomos es esencial (ejemplo de dos puntos del revisor, [N]). Paquete: `nota/` (borrador en inglés) y `apunte/` (español). Abierto [C]: dominios I ≠ ℝ.
 **Inicio:** 2026-12-03 (radar R11)
 
 ## Enunciado
