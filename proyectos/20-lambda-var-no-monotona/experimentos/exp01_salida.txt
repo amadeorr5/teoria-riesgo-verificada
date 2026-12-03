@@ -1,0 +1,12 @@
+c_E(u) exactos:
+  A {'1/5': '1/10', '1/10': '3/10', '1/100': '12/25'}
+  B {'1/5': '1/8', '1/10': '3/16', '1/100': '39/160'}
+  Omega {'1/5': '3/5', '1/10': '4/5', '1/100': '49/50'}
+niveles (Lambda1, Lambda2) que cubren cada conjunto:
+  A [('1/5', '1/5'), ('1/5', '1/10')]
+  B [('1/5', '1/5'), ('1/10', '1/5')]
+  Omega []
+S_A = [0,2] u [100,102],  S_B = [0,2] u [10,12]  -> no anidados
+cotas superiores: rho(100.5+1/2 1_A) <= 100.5, rho(10.5+1/2 1_B) <= 10.5  OK
+azar: rho(10.5 + 1/2 1_A) aprox >= 11.0 (cota probada: 11.0)
+azar: rho(100.5 + 1/2 1_B) aprox >= 101.0 (cota probada: 101.0)
