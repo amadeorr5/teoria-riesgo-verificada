@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem{problema}{Problema abierto}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\M}{\mathcal{M}}
+
+\title{Agregación de riesgos con dependencia libre\\[3pt]
+\large Escalar una marginal decreciente puede crear leyes nuevas de la suma\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene resultados del proyecto 21: contraejemplos a las versiones (i) y (iii)
+de una conjetura de Chen, Liu, Liu y Wang~\cite{CLLW2021} para todo $n\ge2$. Los de $n=2$ pasaron una
+ronda de revisión interna; el de $n\ge3$ todavía no. Las cuentas aritméticas finales están verificadas
+en Lean~4 con Mathlib. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{Conjuntos de agregación}
+% =====================================================================
+
+Un asegurador conoce las marginales $F_1,\dots,F_n$ de sus riesgos pero no su dependencia. Todo lo que
+puede pasar con el total está en el \emph{conjunto de agregación}
+\[
+\D_n(F_1,\dots,F_n)=\{\text{ley de }X_1+\dots+X_n:\ X_i\sim F_i\}.
+\]
+Si un conjunto está contenido en otro, cualquier cota de riesgo (VaR, ES, probabilidad de ruina) del
+grande vale para el chico. Por eso interesa comparar estos conjuntos.
+
+\begin{ejemplo}
+Con $X,Y\sim U[0,1]$: la suma comonótona $2U$ y la contramonótona $U+(1-U)=1$ están en $\D_2$. La
+segunda es una constante: el riesgo se cancela por completo (una \emph{mezcla conjunta}).
+\end{ejemplo}
+
+Notación: $F^a$ es la ley de $aX$ con $X\sim F$, y $\M_D$ son las leyes con densidad decreciente (no
+creciente) en su soporte.
+
+\begin{conexion}[Conexión: mezcla de cuantiles]
+Promediar cuantiles $F^{-1}=\tfrac1n\sum F_i^{-1}$ es lo que hace la \emph{mezcla de cuantiles}. Con
+marginales $F^{n\lambda_i}$ de una misma $F$, el promedio de cuantiles es $\tfrac1n\sum n\lambda_iF^{-1}=F^{-1}$:
+se vuelve a $F$.
+\end{conexion}
+
+\section{La conjetura}
+
+Chen, Liu, Liu y Wang~\cite{CLLW2021} probaron que la mezcla de \emph{distribuciones} agranda el
+conjunto de agregación, y conjeturaron lo mismo para la mezcla de \emph{cuantiles} con densidades
+decrecientes. Una versión débil es:
+
+\begin{conjetura}[versión (iii), ahora refutada]
+Si $F\in\M_D$ y $\lambda\in\Delta_n$, entonces $\D_n(F^{n\lambda_1},\dots,F^{n\lambda_n})\subset\D_n(F,\dots,F)$.
+\end{conjetura}
+
+La intuición de los autores: igualar las escalas ``homogeneiza'' y da más libertad para cancelar. He~\cite{He2026}
+refutó la versión principal y otra versión débil con dos marginales distintas. Acá mostramos que también falla
+la (iii), para todo $n\ge2$.
+
+% =====================================================================
+\section{La herramienta: el tamaño máximo de un átomo}
+% =====================================================================
+
+\begin{lema}\label{lem:atomo}
+Si $X\sim g_1$ e $Y\sim g_2$ (densidades), entonces
+$\max\Prob(X+Y=c)=\int\min\big(g_1(x),g_2(c-x)\big)\,dx$.
+\end{lema}
+
+\begin{idea}[: emparejar densidades]
+Sobre el evento $\{X+Y=c\}$ se empareja cada valor $x$ con $c-x$. La masa que se puede emparejar en
+$x$ es, a lo sumo, la menor de las dos densidades. El resto de la masa se acopla como sea.
+\end{idea}
+
+Para refutar una inclusión $\D\subset\D'$ alcanza con encontrar un $c$ en el que el lado izquierdo admita un
+átomo más grande que cualquiera del derecho. \textbf{Ojo:} el átomo tiene que estar en el mismo $c$ en los
+dos lados; comparar los máximos sobre todos los $c$ no sirve.
+
+% =====================================================================
+\section{Dos riesgos}
+% =====================================================================
+
+\begin{teorema}\label{thm:U2}
+Sea $F$ la ley de $U^2$ (densidad $1/(2\sqrt x)$ en $(0,1]$). Para $a\in(0,2)$, $a\ne1$, $b=2-a$,
+$s=\sqrt{ab}$ y $0<c\le\min(a,b)$:
+\[
+\max_{\D_2(F^a,F^b)}\Prob(T=c)=\sqrt{2c}\,\frac{\sqrt{1+s}-1}{s}\;>\;(2-\sqrt2)\sqrt c=\max_{\D_2(F,F)}\Prob(T=c).
+\]
+\end{teorema}
+
+La clave es que $(\sqrt{1+s}-1)/s=1/(\sqrt{1+s}+1)$ decrece en $s$, y $s=\sqrt{ab}<1$ salvo si $a=b=1$ (AM-GM).
+Como todo escala con $\sqrt c$, el cociente no depende de $c$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.7\textwidth, height=5cm, xlabel={$a$ (escala del primer riesgo; $b=2-a$)},
+  ylabel={izquierda / derecha}, xmin=0, xmax=2, ymin=0.98, ymax=1.14]
+\addplot[cuno, thick] coordinates {(0.05,1.1252)(0.10,1.0982)(0.15,1.0799)(0.20,1.0659)(0.25,1.0547)(0.30,1.0455)(0.35,1.0376)(0.40,1.0310)(0.45,1.0253)(0.50,1.0204)(0.55,1.0161)(0.60,1.0125)(0.65,1.0094)(0.70,1.0068)(0.75,1.0047)(0.80,1.0030)(0.85,1.0017)(0.90,1.0007)(0.95,1.0002)(1.00,1.0000)(1.05,1.0002)(1.10,1.0007)(1.15,1.0017)(1.20,1.0030)(1.25,1.0047)(1.30,1.0068)(1.35,1.0094)(1.40,1.0125)(1.45,1.0161)(1.50,1.0204)(1.55,1.0253)(1.60,1.0310)(1.65,1.0376)(1.70,1.0455)(1.75,1.0547)(1.80,1.0659)(1.85,1.0799)(1.90,1.0982)(1.95,1.1252)};
+\addplot[cgris, dashed] coordinates {(0,1)(2,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{Cociente entre el átomo máximo en $\D_2(F^a,F^{2-a})$ y en $\D_2(F,F)$ para $F$ = ley de $U^2$ y
+$c\le\min(a,2-a)$. Es mayor que 1 para todo $a\ne1$: la inclusión conjeturada falla para toda escala no
+uniforme.}
+\end{figure}
+
+\begin{idea}[: por qué gana el lado escalado]
+Achicar un riesgo ($a<1$) le sube la densidad cerca de 0. Esa masa concentrada se empareja con la cola
+del riesgo estirado ($b>1$), y eso da más masa en la recta $x+y=c$ de la que pueden dar dos copias de $F$.
+\end{idea}
+
+\begin{ejemplo}[uniformes]
+Con $X\sim U[0,\tfrac23]$ e $Y\sim U[0,\tfrac43]$ la suma puede caer en $\{\tfrac23,\tfrac54\}$ con
+probabilidad $\tfrac{15}{16}$. Con dos $U[0,1]$, a lo sumo $\tfrac56$. Así que la inclusión falla también con
+uniformes y $n=2$; con $n\ge3$ y uniformes sí vale~\cite{CLLW2021,MWW2019}.
+\end{ejemplo}
+
+% =====================================================================
+\section{Tres o más riesgos}
+% =====================================================================
+
+\begin{teorema}\label{thm:n3}
+Sea $n=3$, $F$ con densidad $3$ en $[0,\tfrac14)$ y $\tfrac13$ en $[\tfrac14,1]$, escalas $(\tfrac34,\tfrac34,\tfrac32)$
+(o sea $\lambda=(\tfrac14,\tfrac14,\tfrac12)$) y $c=\tfrac34$. En $\D_3(F,F,F)$, $\Prob(T=\tfrac34)\le\tfrac12$; en el
+lado escalado hay una ley con $\Prob(T=\tfrac34)=\tfrac7{12}$. Lo mismo, con otros números, para todo $n\ge3$.
+\end{teorema}
+
+\textbf{Cota del lado derecho.} Si $x_1+x_2+x_3=\tfrac34$ con $x_i\ge0$, alguno es $\ge\tfrac14$ y todos son
+$\le\tfrac34$. Por la unión, $\Prob(T=\tfrac34)\le3\,\Prob(X\in[\tfrac14,\tfrac34])=3\cdot\tfrac16=\tfrac12$.
+
+\textbf{Construcción del lado izquierdo.} Las ``cabezas'' (tramos de densidad alta) son $[0,\tfrac3{16})$,
+$[0,\tfrac3{16})$ y $[0,\tfrac38)$, y suman justo $\tfrac34$. Cada componente aporta su cola útil (masas
+$\tfrac14,\tfrac14,\tfrac1{12}$). Cuando una componente está en la cola, las otras dos se ponen en sus cabezas,
+de manera comonótona, para completar exactamente $\tfrac34$. Total: $\tfrac14+\tfrac14+\tfrac1{12}=\tfrac7{12}$.
+
+\begin{idea}[: un argumento de conteo]
+En la recta (o el plano) de suma $c$, alguien tiene que estar en la cola. Del lado derecho las colas son
+cortas y livianas; del lado escalado, las escalas chicas tienen cola útil larga. Contar cuánta cola hay
+disponible ya decide.
+\end{idea}
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+
+\begin{itemize}
+\item Rüschendorf~\cite{Ruschendorf2013}, cap.~2 (\emph{Fréchet Classes, Risk Bounds, and Duality Theory}) y
+cap.~4 (\emph{Bounds for the Distribution Function and Value at Risk of the Joint Portfolio}): cotas con
+marginales dadas y su dual.
+\item Wang y Wang~\cite{WangWang2016}: mezclabilidad conjunta, la condición media-longitud para densidades
+decrecientes.
+\item Mao, Wang y Wang~\cite{MWW2019}: el conjunto de agregación de uniformes.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:der}
+Con $F$ de densidad decreciente en $[0,1]$ y $c\le1$, mostrá que
+$\max_{\D_2(F,F)}\Prob(T=c)=2(F(c)-F(c/2))$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:esc}
+Con $f=2$ en $[0,\tfrac14)$, $f=\tfrac23$ en $[\tfrac14,1]$, $a=\tfrac12$, $b=\tfrac32$ y $c=\tfrac12$, calculá los dos
+máximos del Lema~\ref{lem:atomo}.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:s}
+Probá que $(\sqrt{1+s}-1)/s$ es decreciente en $s>0$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:cap}
+En la construcción del Teorema~\ref{thm:n3}, verificá que la cabeza de la tercera componente (densidad 2 en
+$[0,\tfrac38)$) alcanza: ¿qué densidad recibe de los casos 1 y 2?
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:der}.} Para $x<c/2$, $c-x>x$ y $f(c-x)\le f(x)$, así que el mínimo es $f(c-x)$; integrando y
+duplicando por simetría queda $2\int_{c/2}^cf=2(F(c)-F(c/2))$.
+
+\textbf{\ref{ej:esc}.} Derecha: $2\cdot\tfrac23\cdot\tfrac14=\tfrac13$. Izquierda: en $x<\tfrac18$ el mínimo es
+$\tfrac49$ (cola de $Y$) y en $x\in[\tfrac18,\tfrac12)$ es $\tfrac43$: $\tfrac1{18}+\tfrac12=\tfrac59$.
+
+\textbf{\ref{ej:s}.} Con $t=\sqrt{1+s}$, $(t-1)/(t^2-1)=1/(t+1)$, que decrece en $t$ y por lo tanto en $s$.
+
+\textbf{\ref{ej:cap}.} Cada uno de los casos 1 y 2 tiene masa $\tfrac14$ repartida uniforme en $[0,\tfrac38)$:
+densidad $\tfrac14/\tfrac38=\tfrac23$ cada uno, total $\tfrac43\le2$.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Chen et~al.(2021)]{CLLW2021}
+Yuyu Chen, Peng Liu, Yang Liu, and Ruodu Wang.
+\newblock Ordering and inequalities for mixtures on risk aggregation.
+\newblock \emph{Mathematical Finance}, 32(1):421--451, 2021.
+\newblock \doi{10.1111/mafi.12323}.
+
+\bibitem[He(2026)]{He2026}
+Zixuan He.
+\newblock Quantile averaging can remove attainable aggregate laws.
+\newblock Zenodo, 2026.
+\newblock \doi{10.5281/zenodo.24669508}.
+
+\bibitem[Mao et~al.(2019)]{MWW2019}
+Tiantian Mao, Bin Wang, and Ruodu Wang.
+\newblock Sums of standard uniform random variables.
+\newblock \emph{Journal of Applied Probability}, 56(3):918--936, 2019.
+\newblock \doi{10.1017/jpr.2019.52}.
+
+\bibitem[Rüschendorf(2013)]{Ruschendorf2013}
+Ludger Rüschendorf.
+\newblock \emph{Mathematical Risk Analysis}.
+\newblock Springer, Berlin, Heidelberg, 2013.
+\newblock \doi{10.1007/978-3-642-33590-7}.
+
+\bibitem[Wang and Wang(2016)]{WangWang2016}
+Bin Wang and Ruodu Wang.
+\newblock Joint mixability.
+\newblock \emph{Mathematics of Operations Research}, 41(3):808--826, 2016.
+\newblock \doi{10.1287/moor.2015.0755}.
+
+\end{thebibliography}
+}
+
+\end{document}

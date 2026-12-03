@@ -1,0 +1,129 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\M}{\mathcal{M}}
+
+\title[Scaled quantile mixtures and aggregation sets]{DRAFT --- Scaling a decreasing-density marginal can create new aggregate laws}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For marginals $F_1,\dots,F_n$ let $\D_n(F_1,\dots,F_n)$ be the set of laws of $X_1+\dots+X_n$ with $X_i\sim F_i$ and arbitrary dependence, and let $F^a$ be the law of $aX$, $X\sim F$. Chen, Liu, Liu and Wang conjectured that for every $F$ with a decreasing density and every $\lambda$ in the simplex, $\D_n(F^{n\lambda_1},\dots,F^{n\lambda_n})\subset\D_n(F,\dots,F)$, and a stronger majorization version. We show that both fail for every $n\ge2$. For $n=2$ a single atom separates the two sets: with $F$ the law of $U^2$, the inclusion fails for every non-uniform $\lambda$, and the same happens with $F$ uniform and $\lambda=(1/3,2/3)$ when two atoms are used. For $n\ge3$ an explicit two-step density gives an atom of mass $7/12$ on the left against at most $1/2$ on the right when $n=3$.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} The $n=2$ results (Theorems~\ref{thm:U2}--\ref{thm:unif}) passed one internal review round; the corrections from that review are included. Theorem~\ref{thm:n3} has not yet been reviewed independently. Statement numbers of \cite{CLLW2021} refer to arXiv:2007.12338 v2 (the published version was not read). Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\end{center}
+
+\section{The question}
+
+Let $\M_D$ be the class of laws with a decreasing (non-increasing) density on their support. In the conclusion of \cite{CLLW2021} (Section~9, Conjecture~1 in arXiv v2) the authors conjecture that $\D_n(\mathbf F)\subset\D_n(\Lambda\otimes\mathbf F)$ for $\mathbf F\in\M_D^n$ and doubly stochastic $\Lambda$, where $\Lambda\otimes\mathbf F$ mixes quantile functions, and they list weaker versions:
+\begin{enumerate}[label=(\roman*)]
+\item for $F\in\M_D$ and $\gamma\prec\lambda$ in $\mathbb R_+^n$, $\D_n(F^{\lambda_1},\dots,F^{\lambda_n})\subset\D_n(F^{\gamma_1},\dots,F^{\gamma_n})$;
+\item for $F_1,\dots,F_n\in\M_D$, $\D_n(F_1,\dots,F_n)\subset\D_n(F,\dots,F)$ with $F^{-1}=\frac1n\sum_iF_i^{-1}$;
+\item for $F\in\M_D$ and $\lambda\in\Delta_n$, $\D_n(F^{n\lambda_1},\dots,F^{n\lambda_n})\subset\D_n(F,\dots,F)$.
+\end{enumerate}
+As noted in \cite{CLLW2021}, (i) and (ii) each imply (iii). He \cite{He2026} disproved the main statement and (ii) with two different marginals, using the size of an atom, and left (i) and (iii) unresolved. For uniform marginals and $n\ge3$, \cite[Proposition~2]{CLLW2021} proves the inclusion with $\Lambda=(1/n)$, using \cite[Theorem~5]{MWW2019}; the authors ask whether the same holds for $n=2$.
+
+We disprove (iii), and hence (i), for every $n\ge2$. Each counterexample also disproves the main statement, with $\Lambda=(1/n)_{n\times n}$, inside one scale family: the quantile mixture of $(F^{n\lambda_i})_i$ is $(F,\dots,F)$. Theorem~\ref{thm:unif} answers the $n=2$ question for uniform marginals in the negative.
+
+\section{The atom lemma}
+
+\begin{lemma}\label{lem:atom}
+Let $G_1,G_2$ have densities $g_1,g_2$ and let $c\in\mathbb R$. Then $\sup\{\Prob(X+Y=c):X\sim G_1,\,Y\sim G_2\}=\int\min(g_1(x),g_2(c-x))\,dx$, and the supremum is attained.
+\end{lemma}
+
+\begin{proof}
+If $\mu(B)=\Prob(X\in B,X+Y=c)$, then $\mu\le G_1$ and the image of $\mu$ under $x\mapsto c-x$ is at most $G_2$, so $\mu$ has density at most $\min(g_1(x),g_2(c-x))$. Conversely, let $\mu$ have that density, set $Y=c-X$ on $\mu$ and couple the two remainders, which have equal mass, independently.
+\end{proof}
+
+If $\D_n(\mathbf G)$ contains a law with $\Prob(T=c)$ larger than the supremum over $\D_n(\mathbf H)$, then $\D_n(\mathbf G)\not\subset\D_n(\mathbf H)$.
+
+\section{Two summands}
+
+\begin{theorem}\label{thm:U2}
+Let $F$ be the law of $U^2$, $U$ uniform on $[0,1]$, with density $1/(2\sqrt x)$ on $(0,1]$. Let $a\in(0,2)$, $a\neq1$, $b=2-a$, $s=\sqrt{ab}$ and $0<c\le\min(a,b)$. Then
+\[
+\max_{\D_2(F^a,F^b)}\Prob(T=c)=\sqrt{2c}\,\frac{\sqrt{1+s}-1}{s}\;>\;(2-\sqrt2)\sqrt c=\max_{\D_2(F,F)}\Prob(T=c).
+\]
+Hence (iii) fails for $n=2$ and every $\lambda\neq(\tfrac12,\tfrac12)$, and (i) fails with $\gamma=(1,1)\prec(a,b)$.
+\end{theorem}
+
+\begin{proof}
+On the right, $f$ is decreasing and $c\le1$, so $\min(f(x),f(c-x))=f(c-x)$ for $x<c/2$, and Lemma~\ref{lem:atom} gives $2(F(c)-F(c/2))=(2-\sqrt2)\sqrt c$. On the left, $F^a$ and $F^b$ have densities $\tfrac12a^{-1/2}x^{-1/2}$ on $(0,a]$ and $\tfrac12b^{-1/2}y^{-1/2}$ on $(0,b]$; since $c\le\min(a,b)$ every $x\in(0,c)$ lies in both supports, and the first density exceeds the second at $c-x$ iff $x<x^*=bc/2$. Lemma~\ref{lem:atom} gives
+\[
+\sqrt{c/b}-\sqrt{ac/(2b)}+\sqrt{c/a}-\sqrt{bc/(2a)}=\sqrt{2c}\,(\sqrt{1+s}-1)/s,
+\]
+using $u=\sqrt a$, $v=\sqrt b$, $u^2+v^2=2$ and $(u+v)^2=2+2s$. Finally, with $t=\sqrt{1+s}\in(1,\sqrt2)$, $(\sqrt{1+s}-1)/s=1/(t+1)>\sqrt2-1$, and $s<1$ when $a\ne b$.
+\end{proof}
+
+\begin{remark}
+The restriction $c\le\min(a,b)$ is needed: for $a>1$ and $b<c\le1$ the closed form overstates the left-hand maximum (for $a=1.5$, $c=0.8$ the true value is about $0.28$, not $0.53$).
+\end{remark}
+
+\begin{example}[bounded density]\label{ex:step}
+Let $f=2$ on $[0,\tfrac14)$ and $f=\tfrac23$ on $[\tfrac14,1]$, and take $a=\tfrac12$, $b=\tfrac32$, $c=\tfrac12$. The right-hand maximum is $2(F(\tfrac12)-F(\tfrac14))=\tfrac13$. On the left, $F^{1/2}$ has density $4$ then $\tfrac43$ and $F^{3/2}$ has density $\tfrac43$ then $\tfrac49$, and the integral of Lemma~\ref{lem:atom} is $\tfrac49\cdot\tfrac18+\tfrac43\cdot\tfrac38=\tfrac59$.
+\end{example}
+
+\begin{theorem}[uniform marginals]\label{thm:unif}
+$\D_2(U[0,\tfrac23],U[0,\tfrac43])\not\subset\D_2(U[0,1],U[0,1])$. More precisely, with $S=\{X+Y\in\{\tfrac23,\tfrac54\}\}$, the left side contains a law with $\Prob(S)=\tfrac{15}{16}$, while $\Prob(S)\le\tfrac56$ for every law on the right.
+\end{theorem}
+
+\begin{proof}
+Left: split $X\sim U[0,\frac23]$ (density $\tfrac32$) into two measures of density $\tfrac34$. On the first put $Y=\tfrac23-X$, which fills $[0,\tfrac23]$ with density $\tfrac34$ (mass $\tfrac12$). On the part of the second with $X\le\tfrac7{12}$ put $Y=\tfrac54-X\in[\tfrac23,\tfrac54]$ (mass $\tfrac7{16}$). Couple the remainders arbitrarily. Right: on $S\cap\{U>\tfrac23\}$ necessarily $V=\tfrac54-U\in[\tfrac14,\tfrac7{12})$, and on $S\cap\{U<\tfrac14\}$ necessarily $V=\tfrac23-U\in(\tfrac5{12},\tfrac23]$. These events are disjoint with $V\in[\tfrac14,\tfrac23]$, so their total probability is at most $\tfrac5{12}$, while $\Prob(U>\tfrac23)+\Prob(U<\tfrac14)=\tfrac7{12}$. Hence $\Prob(S^c)\ge\tfrac16$.
+\end{proof}
+
+\section{Three or more summands}
+
+\begin{theorem}\label{thm:n3}
+Let $n\ge3$, $s=1/(2(n-1))$, $0<\beta\le1/(n(1-s)+s)$, and let $F$ have density $\alpha$ on $[0,s)$ and $\beta$ on $[s,1]$, with $\alpha=(1-\beta(1-s))/s\ge\beta$. Let $\lambda=(s,\dots,s,\tfrac12)\in\Delta_n$ and $c=ns$. Then every law in $\D_n(F,\dots,F)$ has $\Prob(T=c)\le n\beta/2$, while $\D_n(F^{n\lambda_1},\dots,F^{n\lambda_n})$ contains a law with $\Prob(T=c)=\beta[(n-1)(1-s)+s]$. The difference is $\beta[(n-3)/2+1/(2(n-1))]>0$. For $n=3$, $\beta=\tfrac13$: $\tfrac7{12}$ against at most $\tfrac12$.
+\end{theorem}
+
+\begin{proof}
+Right: on $\{x_1+\dots+x_n=c,\ x_i\ge0\}$ every $x_i\le c$ and some $x_i\ge s$ (otherwise the sum is below $ns$). So $\Prob(T=c)\le n\Prob(X\in[s,c])=n\beta(n-1)s=n\beta/2$.
+
+Left: write $k_i=n\lambda_i$ for the scales and call $[0,h_i)$, $h_i=k_is$, the head of component $i$ (density $\alpha/k_i$) and $[h_i,c]$ its useful tail (density $\beta/k_i$; note $c/k_i\le1$). The heads add up to $c$: $\sum_ih_i=ns\big((n-1)s+\tfrac12\big)=c$. The useful tails have masses $m_i=\beta(c/k_i-s)$, i.e.\ $\beta(1-s)$ for $i<n$ and $\beta s$ for $i=n$. With probability $m_j$ draw $X_j$ uniformly on its useful tail, let $u=(c-X_j)/(c-h_j)$, which is uniform on $[0,1]$, and set $X_k=uh_k$ for $k\ne j$. Then $\sum_iX_i=c$, and head $k$ receives density $m_j/h_k$. The total load on head $k$ is at most its capacity $\alpha/k_k$ iff $\sum_{j\ne k}m_j\le\alpha s$, which follows from $\beta\le1/(n(1-s)+s)$. Couple the remainders independently. Then $\Prob(T=c)=\sum_jm_j$.
+\end{proof}
+
+For $n=2$ the difference in Theorem~\ref{thm:n3} vanishes, which is why Section~3 uses different examples. For $n\ge3$ and uniform marginals the inclusion holds \cite[Proposition~2]{CLLW2021}, so a non-uniform $F$ is necessary there.
+
+\section{Methods and formal verification}\label{sec:methods}
+
+\subsection*{What is proved}
+Lemma~\ref{lem:atom}, Theorems~\ref{thm:U2}, \ref{thm:unif} and~\ref{thm:n3} and Example~\ref{ex:step} are proved here. The reading of $\M_D$ as non-increasing densities is needed for Example~\ref{ex:step} and Theorems~\ref{thm:unif}--\ref{thm:n3}; Theorem~\ref{thm:U2} uses a strictly decreasing continuous density.
+
+\subsection*{Lean}
+In Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revision \texttt{fc4f59e}), without \texttt{sorry} and with the standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), we checked the arithmetic cores: the inequality between the two closed forms of Theorem~\ref{thm:U2} for every $a\in(0,2)\setminus\{1\}$; $5/9>1/3$; and, for every $n\ge3$ and $\beta>0$, the strict inequality of Theorem~\ref{thm:n3} together with $\alpha\ge\beta$. The measure-theoretic steps (Lemma~\ref{lem:atom} and the constructions) are not formalised. Files are in the project repository (commits \texttt{f6ffc62} and \texttt{5b539fc}), not yet public. [TO DECIDE: public repository and archive DOI.]
+
+\subsection*{Computations}
+Exact rational searches over two-step densities; a cell-wise linear program for the region of attainable atom masses, which is exact when densities are constant on cells (it reproduces $15/16$ and $5/6$ in Theorem~\ref{thm:unif} on grids of mesh $1/36$ to $1/144$); high-precision quadrature for Theorem~\ref{thm:U2}; a lattice linear program for $n=3$, whose values converge to $7/12$ and $1/2$; exact checks of Theorem~\ref{thm:n3} for $n\le8$; and a Monte Carlo check of the $n=3$ construction (marginals by Kolmogorov--Smirnov tests, atom frequency $0.583$).
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate counterexamples, to search the literature, to run the computations described in Section~\ref{sec:methods}, and to write the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

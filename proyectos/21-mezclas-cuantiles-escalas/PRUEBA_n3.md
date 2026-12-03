@@ -24,7 +24,7 @@ Ejemplo, n = 3: α = 3, β = 1/3, s = 1/4, λ = (1/4, 1/4, 1/2), c = 3/4. Da 7/1
 Entonces S ⊂ ∪_i {X_i ∈ [s, c]}, y P(S) ≤ n·P(X ∈ [s,c]) = nβ(c − s) = nβ(n−1)s = nβ/2. Se usa c = ns = n/(2(n−1)) ≤ 1.
 
 **Izquierda (construcción).** Llamamos cabeza de la componente i al tramo [0, h_i), con h_i = (escala_i)·s, donde la densidad es α/escala_i. Llamamos cola útil al tramo [h_i, c], donde la densidad es β/escala_i: vale c/σ = 1 y c/τ = 2s ≤ 1, así que ese tramo cae en el escalón β.
-- **Las cabezas suman c:** Σ h_i = s(nσ'…) = (n−1)·ns·s + (n/2)s = ns[(n−1)s + 1/2] = ns = c.
+- **Las cabezas suman c:** Σ h_i = (n−1)·ns·s + (n/2)·s = ns[(n−1)s + 1/2] = ns = c.
 - **Masas de las colas útiles:** m_i = β(c/escala_i − s), o sea β(1 − s) para i < n y βs para i = n.
 - **Caso j** (probabilidad m_j). X_j tiene la ley de su cola útil, uniforme en [h_j, c]. Ponemos u = (c − X_j)/(c − h_j) ∈ [0,1], que es uniforme, y X_k = u·h_k para k ≠ j (cabezas comonótonas). Como Σ_{k≠j} h_k = c − h_j, la suma es exactamente c. La componente k ≠ j recibe densidad m_j / h_k sobre su cabeza.
 - **Capacidad.** En la cabeza k se usa Σ_{j≠k} m_j / h_k, y eso es ≤ α/escala_k si y sólo si Σ_{j≠k} m_j ≤ αs. Basta con Σ_j m_j ≤ αs = 1 − β(1−s), que equivale a β[(n−1)(1−s) + s + (1−s)] ≤ 1, es decir, β ≤ 1/(n(1−s)+s).
