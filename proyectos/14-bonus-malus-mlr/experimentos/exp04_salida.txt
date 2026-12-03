@@ -1,0 +1,3 @@
+h=1: pares (j,n) con menor 2x2 negativo: 0 de 336
+h=2: pares (j,n) con menor 2x2 negativo: 0 de 336
+h=3: pares (j,n) con menor 2x2 negativo: 0 de 336

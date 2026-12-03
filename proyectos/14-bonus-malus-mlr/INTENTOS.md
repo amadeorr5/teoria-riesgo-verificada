@@ -19,3 +19,6 @@
 ## Pendiente
 - (b) uniforme: buscar una prueba (TP2 de la sucesión de renovación).
 - (Hecho) PDF leído: marco reflejado, Teorema 4 (+1/−d), Ej. 6 (vale) y Ej. 7 (falla con ley no MLR).
+
+## Intento 5 (2026-12-02): caso (b) uniforme
+- Reducción a la TP2 de los coeficientes a_{j,n}. Los menores consecutivos son ≥ 0 para h = 1, 2, 3 (`exp04`). Falta la prueba.

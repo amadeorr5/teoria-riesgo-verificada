@@ -63,6 +63,8 @@ La regla es monótona en la clase y en el número de siniestros, y tiene una int
 - **(b) uniforme:** T(j, n) = min(j + n·h, K) con N Poisson. 20.000 casos con K ≤ 40, h ≤ 6 y λ ∈ [0,01; 3] no muestran ninguna violación (`exp02`, punto flotante, con colas Poisson sumadas sin cancelación) [N].
   - La recursión queda w_{j+1} = Σ_{d=0}^{j} c_d(λ) w_{j−d}, con c_d = e^λ P(N ≥ ⌈(d+1)/h⌉). Es una sucesión de renovación con núcleo TP2 en (d, λ).
   - El argumento de ventanas del Teorema A no alcanza, porque los pesos cambian con la ventana.
+  - **Reducción [D] + evidencia [N].** Escribamos w_j(λ) = Σ_n a_{j,n} λ^n. Si a_{j,n} ≥ 0 es TP2 en (j, n), la MLR sale por la fórmula de composición de Karlin, porque λ^n es TP2 en (n, λ).
+  - En `exp04` (racionales exactos, h = 1, 2, 3, j ≤ 12, n ≤ 28), los 1008 menores 2×2 consecutivos son ≥ 0. Conjetura: a es TP2. Sería una propiedad combinatoria de composiciones con partes pesadas por colas de Poisson.
 - **(a) general con varios siniestros:** caracterizar qué reglas T(j, n) preservan la MLR.
 
 ## 5. Novedad
