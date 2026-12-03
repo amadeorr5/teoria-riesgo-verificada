@@ -12,4 +12,9 @@
 - **Positivo:**
   - Lévy probada a mano (Prop. 2).
   - Para α ≤ 1/2, reducción a la hipótesis (M) "moda de log Z ≤ mediana", vía la unimodalidad multiplicativa fuerte de Simon (2011) (Prop. 3). (M) se verificó numéricamente (`exp05`).
-- **α = 1, β = 1** (`exp04`): en curso.
+- **α = 1, β = 1** (`exp04`, `exp06`).
+  - Primero probé mpmath con la integral de Nolan: demasiado lento, sin salida en 10 minutos, así que lo corté. Pasé a scipy en doble precisión (con log V para evitar inf·0).
+  - Resultado: r baja desde x ≈ 3,6, una caída de alrededor de 5 %.
+  - Certificado riguroso: V es creciente, así que alcanzan cotas de Riemann monótonas con `mpmath.iv` y n = 20000. Margen 0,07.
+- **`exp05`/`exp05b`** ((M) para α ≤ 1/2). mpmath es lento; scipy dio la grilla completa. F̃(moda de log Z) ∈ [0,317; 0,368] ≤ 1/2.
+  - Corrección mía: había escrito 2Φ̄(√2) para α = 1/2, pero lo correcto es 2Φ̄(1) = 0,317 (s g(s) = xφ(x)).

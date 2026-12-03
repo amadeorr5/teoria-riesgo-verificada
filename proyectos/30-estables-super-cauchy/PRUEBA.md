@@ -98,12 +98,29 @@ Sea α ≤ 1/2, Y = log Z_α con densidad f̃, cdf F̃, ℓ = (log f̃)′ y mod
 3. F̃ > 1/2 y ℓ ≤ 0: el lado izquierdo es ≤ −1. Como cot z ≤ 1/z, el derecho es ≥ −2f̃/(1 − F̃) = −2h ≥ −2α ≥ −1.
 4. F̃ > 1/2 y ℓ > 0, es decir y < y_m: por (M), F̃ < F̃(y_m) ≤ 1/2, así que este caso no ocurre. Con la versión 0,5136 se usa f̃·w(F̃) ≤ 1 como en el caso 2. ∎
 
-**(M) numérica [N]** (`exp05`): F̃(y_m) = G(argmax s g(s)) en α ∈ {0,05; …; 0,5} (resultados en `exp05_salida.txt`). Con α = 1/2 vale F̃(y_m) = 2Φ̄(√2) = 0,157. En el límite α → 0, αY → −log E (Gumbel) y F̃(y_m) → 1/e ≈ 0,368.
+**(M) numérica [N]** (`exp05b`, scipy en doble precisión; `exp05` con mpmath para α = 0,05 y 0,1 coincide en 6 dígitos):
+- F̃(y_m) = G(argmax s g(s)) decrece de 0,367 (α = 0,05) a 0,317 (α = 1/2) en la grilla α ∈ {0,05; 0,10; …; 0,50}. Siempre queda ≤ 1/2, con margen ≥ 0,13.
+- f̃max ≤ 0,242 < 1/σ en todos los casos.
+- Con α = 1/2 hay forma cerrada: s·g(s) = xφ(x) con x = s^{−1/2} (versión 1/N²), así que la moda de log Z está en x = 1 y F̃(y_m) = 2Φ̄(1) = 0,3173, que coincide.
+- En el límite α → 0, αY → −log E (Gumbel) y F̃(y_m) → 1/e ≈ 0,368.
 
 **Estado de la Proposición 3.** La reducción está probada. Falta una prueba de (M) para α ∈ (0, 1/2) en general. Con α = 1/2 la Proposición 2 ya da el resultado.
 
-## 4. α = 1, β = 1 (otra pregunta de Müller) [N, en curso]
-Ver `exp04_landau.py`. Si también ahí r baja, Cauchy = S(1,0) ≰_skew S(1,1), y eso refutaría la conjetura de monotonía en β de la Sección 4.
+## 4. α = 1, β = 1: también falla la otra conjetura de Müller [D, asistido por computadora]
+
+**Teorema 4.** S(1,1) (Nolan, parametrización 1) no es super Cauchy. Como S(1,0) es la Cauchy, eso dice que Cauchy = S(1,0) ≰_skew S(1,1). Por lo tanto **es falsa** la conjetura de la Sección 4 de que S(1,β) crece en ≤_skew con β, y también es falso, por otro camino, que toda estable de D⁻ sea super Cauchy.
+
+*Certificado* (`experimentos/exp06_certificado_landau.py`).
+
+1. **Fórmula integral** (Nolan 2020, Teorema 3.3 con β = 1): G(x) = (1/π)∫_{−π/2}^{π/2} exp(−e^{−πx/2}V(θ)) dθ, con V(θ) = (2/π)(π/2+θ)/cos θ · exp((π/2+θ) tan θ). Coincide con `scipy.stats.levy_stable` (S1) en 15 dígitos en x ∈ {−1, 0, 2, 8}, y g coincide con dG/dx [N, `exp04`].
+2. **V es creciente.** Con φ = π/2+θ: (log V)′ = [(φ − sin φ cos φ)² + sin⁴φ]/(φ sin²φ) > 0.
+3. **Cotas de Riemann.** El integrando es decreciente en θ y toma valores en (0,1]. Las sumas de Riemann izquierda y derecha en una grilla uniforme de n = 20000 puntos encierran G: el ancho es ≤ 1/n.
+4. **Evaluación.** Las sumas se calculan con `mpmath.iv` en x = 3, 8, 20:
+   - G(3) ∈ [0,779272; 0,779322], G(8) ∈ [0,910928; 0,910978], G(20) ∈ [0,965503; 0,965553];
+   - [(20−8)K(3) + (8−3)K(20)]/17 − K(8) ∈ [0,0706; 0,0769] > 0.
+5. Entonces K = −cot(πG) no es cóncava. ∎
+
+**Numérica [N]** (`exp04`). r = sin²(πG)/(πg) crece hasta x ≈ 3,6 (G ≈ 0,81), con máximo r ≈ 2,224, y después baja: r(12) ≈ 2,109. La caída es de alrededor de 5 %, no un efecto de redondeo.
 
 ## 5. Qué queda abierto
 - Probar α* (o al menos un intervalo α ∈ (1/2, α₀] con α₀ > 1/2).
