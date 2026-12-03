@@ -12,9 +12,9 @@ Todo es para n = 2: por el Teorema 2, el caso n ≥ 3 se reduce a pares. Se escr
    - "Una es una transformación cóncava de la otra" es el caso trivial: implica h_2 ≥ h_1, así que □⁻ = ρ_{h_1}.
    - Lo que sí vale [D]: K ≤ 3, o h_1 y h_2 ordenadas.
 2. **X no discreta.**
-   - [D] □⁻(X) ≥ V(μ) ≥ límite superior de los valores discretizados.
+   - [D] □⁻(X) ≥ V(μ) ≥ inf_s P(X_{N,s}) − 1/N para todo N (valores discretizados).
    - [D] Igualdad □⁻(X) = V(μ) si hay una uniforme independiente de X.
-   - [C, esbozo] Igualdad en general si los órdenes óptimos discretos tienen pocos extremos (o(N)), y entonces □⁻(X) = lím_N min_s P(X_{N,s}).
+   - [C, esbozo] Igualdad en general si los órdenes óptimos discretos tienen pocos extremos (o(N)), y entonces □⁻(X) = lím_N inf_s P(X_{N,s}).
    - Que el ínfimo se alcance queda abierto.
 3. **Estructura del mínimo sobre K! órdenes.**
    - [D] Programación dinámica exacta en O(2^K K²): el costo de cada paso depende sólo del par de átomos y de la masa del prefijo.
@@ -55,7 +55,7 @@ Resultado:
 
 Sea μ la ley de X ∈ L^∞. Se define V(μ) := inf{C(q) : q de variación acotada en (0, 1), q_#Leb = μ}, con C(q) como en `PRUEBA.md` §3 (c).
 
-**Forma por niveles de C [D].** Para casi todo y, B_y := {u : q(u) > y} es una unión de intervalos (componentes). Para un intervalo de B_y,
+**Forma por niveles de C [D].** Se usa la versión continua a derecha de q (la que determinan las medidas μ±; cambiar q en un conjunto nulo no cambia ni la ley ni C). Para casi todo y, B_y := {u : q(u) > y} es una unión de intervalos (componentes), finita para casi todo y por la coárea. Para un intervalo de B_y,
 - sea L la masa de (0, u) hasta su extremo derecho, y R la masa desde su extremo izquierdo hasta 1;
 - su costo es h_1(R) + h_2(L) − 1;
 - c_y := la suma de esos costos sobre las componentes;
@@ -63,15 +63,15 @@ Sea μ la ley de X ∈ L^∞. Se define V(μ) := inf{C(q) : q de variación acot
 
 Se obtiene de §3 (c) contando cada subida que cruza y con peso h_1 (masa a la derecha) y cada bajada con −h̃_2 (masa a la derecha) = h_2(masa a la izquierda) − 1. Si una componente toca 0, su costo es h_2(L). Si toca 1, es h_1(R).
 
-**Proposición 2.1 (cota inferior) [D].** □⁻(X) ≥ V(μ). Además, para cada N existe s ∈ [0, 1/N) tal que V(μ) ≥ P(X_{N,s}) − 1/N, donde X_{N,s} = g_{N,s}(X) y g_{N,s}(x) = s + ⌊N(x − s)⌋/N.
+**Proposición 2.1 (cota inferior) [D].** □⁻(X) ≥ V(μ). Además, para cada N, V(μ) ≥ inf_{s ∈ [0, 1/N)} P(X_{N,s}) − 1/N, donde X_{N,s} = g_{N,s}(X) y g_{N,s}(x) = s + ⌊N(x − s)⌋/N.
 *Prueba.*
 - **Primera desigualdad.** Son los pasos (a)–(c) de la prueba del Teorema 3, que no usan que X sea discreta.
 - **Discretización de q.** Sea q de variación acotada con ley μ. Para y ∈ [s + k/N, s + (k+1)/N) vale {g(q) > y} = {q ≥ s + (k+1)/N}. Por la forma por niveles,
   C(g∘q) = a′ + Σ_k (1/N) c_{s+(k+1)/N}(q).
   - {q ≥ c} y {q > c} difieren en un conjunto nulo salvo para una cantidad numerable de c, que se evitan.
-- **Promedio en s.** Promediando en s uniforme en [0, 1/N), la suma de Riemann promedia a ∫ c_y dy. La base a′ difiere en a lo sumo 1/N. Entonces existe s con C(g_s∘q) ≤ C(q) + 1/N.
+- **Promedio en s.** Promediando en s uniforme en [0, 1/N), la suma de Riemann promedia a ∫ c_y dy. La base a′ difiere en a lo sumo 1/N. Entonces, para cada q, existe s = s(q), fuera de un conjunto nulo, con C(g_s∘q) ≤ C(q) + 1/N. El s depende de q.
 - **Finitos saltos.** Por la fórmula de coárea, ∫ #(cruces de q por el nivel y) dy ≤ VT(q) < ∞. Así, para casi todo s, g_s∘q tiene finitos saltos.
-- **Cierre.** Para casi todo s, g_s∘q es entonces una sucesión finita de bloques con ley discreta (g_s)_#μ. Por los pasos (d)–(e) de la prueba del Teorema 3, C(g_s∘q) ≥ P(X_{N,s}). Se toma ínfimo sobre q. ∎
+- **Cierre.** Para casi todo s, g_s∘q es entonces una sucesión finita de bloques con ley discreta (g_s)_#μ. Por los pasos (d)–(e) de la prueba del Teorema 3, C(g_s∘q) ≥ P(X_{N,s}). Así, C(q) ≥ P(X_{N,s(q)}) − 1/N ≥ inf_s P(X_{N,s}) − 1/N, y se toma ínfimo sobre q. ∎
 
 **Proposición 2.2 (igualdad con aleatorización) [D].** Si existe una uniforme independiente de X (X ∈ 𝒳^⊥ en la notación de la fuente), entonces □⁻(X) = V(μ). En particular, □⁻ depende sólo de la ley de X.
 *Prueba.*
@@ -94,8 +94,8 @@ con ω(δ) = h_1(δ) + h_2(δ) → 0.
 - **A verificar.** Los átomos de μ (una celda con átomo no tiene masa chica) y los bordes.
 
 **Corolario 2.4 [C, condicionado al Lema 2.3].** Supongamos que los órdenes óptimos discretos tienen e_N = o(N) extremos interiores; por ejemplo, ≤ 2, como en la Conjetura 3.2. Entonces, para μ sin átomos y h_i continuas en 0,
-□⁻(X) = V(μ) = lím_N min_s P(X_{N,s}).
-Por la Prop. 2.1, □⁻ ≥ V ≥ P(X_{N,s}) − 1/N para algún s, y por el Lema 2.3, □⁻ ≤ P(X_{N,s}) + o(1). La Conjetura 3.2 cerraría así el caso general sin aleatorización.
+□⁻(X) = V(μ) = lím_N inf_s P(X_{N,s}).
+Por la Prop. 2.1, □⁻ ≥ V ≥ inf_s P(X_{N,s}) − 1/N. Por el Lema 2.3, que vale para cada s con error uniforme en s, □⁻ ≤ inf_s P(X_{N,s}) + o(1). La Conjetura 3.2 cerraría así el caso general sin aleatorización.
 
 **Alcance (attainment).** Abierto. La variación de q cerca de u = 0 y u = 1 es casi gratis cuando h_1(t) − h̃_2(t) → 0. Entonces no hay una cota uniforme de la variación total, y la compacidad no sale directamente.
 - Si vale la Conjetura 3.2, las q candidatas tienen a lo sumo 3 tramos monótonos.
