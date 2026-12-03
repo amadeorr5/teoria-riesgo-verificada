@@ -1,0 +1,7 @@
+'KLW.jm_valor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLW.cota_inferior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLW.wstar_marginales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLW.wstar_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLW.wstar_pares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLW.ninguna_jm_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

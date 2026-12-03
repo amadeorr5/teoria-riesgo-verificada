@@ -1,0 +1,85 @@
+### Parte T: filas de la tabla del README
+== (x-2)+: n=3, F=U['0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=2/9 V_D=2/9 certificado=SI soporte=7 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=1/3 V_D=1/3 certificado=SI soporte=3 lam={(0, 2):1}
+  => optimo 2/9, mejor JM 1/3, brecha 1/9 (certificada) | coincide con la tabla
+== (x-2)+ + x^2/4: n=3, F=U['0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=13/9 V_D=13/9 certificado=SI soporte=7 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=3/2 V_D=3/2 certificado=SI soporte=3 lam={(0, 2):1}
+  => optimo 13/9, mejor JM 3/2, brecha 1/18 (certificada) | coincide con la tabla
+== (x-2)+: n=4, F=U['0', '1', '2', '3'], |K| en [2] (6 subconjuntos)
+  [todos] V_P=13/12 V_D=13/12 certificado=SI soporte=14 lam={(0, 1):1/6, (0, 2):1/6, (0, 3):1/6, (1, 2):1/6, (1, 3):1/6, (2, 3):1/6}
+  [JM] V_P=10/9 V_D=10/9 certificado=SI soporte=14 lam={(0, 1):1/6, (0, 2):5/36, (0, 3):1/6, (1, 2):1/6, (1, 3):7/36, (2, 3):1/6}
+  => optimo 13/12, mejor JM 10/9, brecha 1/36 (certificada) | coincide con la tabla
+== 3^x: n=4, F=U['0', '1', '2', '3'], |K| en [3] (4 subconjuntos)
+  [todos] V_P=531/2 V_D=531/2 certificado=SI soporte=14 lam={(0, 1, 2):1/4, (0, 1, 3):1/4, (0, 2, 3):1/4, (1, 2, 3):1/4}
+  [JM] V_P=270 V_D=270 certificado=SI soporte=4 lam={(0, 1, 3):1}
+  => optimo 531/2, mejor JM 270, brecha 9/2 (certificada) | coincide con la tabla
+== 2^x: n=3, F=U['-2', '-1', '0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=179/120 V_D=179/120 certificado=SI soporte=9 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=31/20 V_D=31/20 certificado=SI soporte=5 lam={(0, 1):13/45, (1, 2):32/45}
+  => optimo 179/120, mejor JM 31/20, brecha 7/120 (certificada) | coincide con la tabla
+== 3^x: n=3, F=U['-2', '-1', '0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=307/135 V_D=307/135 certificado=SI soporte=9 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=121/45 V_D=121/45 certificado=SI soporte=5 lam={(1, 2):1}
+  => optimo 307/135, mejor JM 121/45, brecha 56/135 (certificada) | coincide con la tabla
+== |x|, M = todo 2^[n]: n=3, F=U['-1', '0', '2'], |K| en [0, 1, 2, 3] (8 subconjuntos)
+  [todos] V_P=10/9 V_D=10/9 certificado=SI soporte=7 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=4/3 V_D=4/3 certificado=SI soporte=3 lam={(1, 2):1}
+  => optimo 10/9, mejor JM 4/3, brecha 2/9 (certificada) | coincide con la tabla
+== (x-3/2)+, M = todo 2^[n]: n=4, F=U['-3/2', '-1/2', '1/2', '3/2'], |K| en [0, 1, 2, 3, 4] (16 subconjuntos)
+  [todos] V_P=1/14 V_D=1/14 certificado=SI soporte=19 lam={(0, 1):1/7, (0, 2):1/7, (0, 3):1/7, (1, 2):1/7, (1, 3):1/7, (2, 3):1/7, (0, 1, 2, 3):1/7}
+  [JM] V_P=1/12 V_D=1/12 certificado=SI soporte=12 lam={(0, 1):1/6, (0, 2):1/6, (0, 3):1/6, (1, 2):1/6, (1, 3):1/6, (2, 3):1/6}
+  => optimo 1/14, mejor JM 1/12, brecha 1/84 (certificada) | coincide con la tabla
+### Parte Q: control f = x^2 (Teorema 4: alguna JM es optima)
+== x^2: n=3, F=U['0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=14/3 V_D=14/3 certificado=SI soporte=3 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=14/3 V_D=14/3 certificado=SI soporte=3 lam={(0, 2):1}
+  => optimo 14/3, mejor JM 14/3, brecha 0 (certificada)
+== x^2: n=4, F=U['0', '1', '2', '3'], |K| en [2] (6 subconjuntos)
+  [todos] V_P=32/3 V_D=32/3 certificado=SI soporte=9 lam={(0, 1):1/6, (0, 2):1/6, (0, 3):1/6, (1, 2):1/6, (1, 3):1/6, (2, 3):1/6}
+  [JM] V_P=32/3 V_D=32/3 certificado=SI soporte=8 lam={(0, 1):1/3, (0, 3):1/3, (1, 3):1/3}
+  => optimo 32/3, mejor JM 32/3, brecha 0 (certificada)
+== x^2: n=4, F=U['0', '1', '2', '3'], |K| en [3] (4 subconjuntos)
+  [todos] V_P=43/2 V_D=43/2 certificado=SI soporte=4 lam={(0, 1, 2):1/4, (0, 1, 3):1/4, (0, 2, 3):1/4, (1, 2, 3):1/4}
+  [JM] V_P=43/2 V_D=43/2 certificado=SI soporte=4 lam={(1, 2, 3):1}
+  => optimo 43/2, mejor JM 43/2, brecha 0 (certificada)
+== x^2: n=3, F=U['-2', '-1', '0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=2 V_D=2 certificado=SI soporte=5 lam={(0, 1):3/10, (0, 2):2/5, (1, 2):3/10}
+  [JM] V_P=2 V_D=2 certificado=SI soporte=10 lam={(1, 2):1}
+  => optimo 2, mejor JM 2, brecha 0 (certificada)
+== x^2, M = todo: n=3, F=U['-1', '0', '2'], |K| en [0, 1, 2, 3] (8 subconjuntos)
+  [todos] V_P=2 V_D=2 certificado=SI soporte=3 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=2 V_D=2 certificado=SI soporte=3 lam={(1, 2):1}
+  => optimo 2, mejor JM 2, brecha 0 (certificada)
+== x^2, M = todo: n=4, F=U['-3/2', '-1/2', '1/2', '3/2'], |K| en [0, 1, 2, 3, 4] (16 subconjuntos)
+  [todos] V_P=5/3 V_D=5/3 certificado=SI soporte=8 lam={(0, 1):1/6, (0, 2):1/6, (0, 3):1/6, (1, 2):1/6, (1, 3):1/6, (2, 3):1/6}
+  [JM] V_P=5/3 V_D=5/3 certificado=SI soporte=14 lam={(0, 1):1/3, (0, 2):1/3, (0, 3):1/3}
+  => optimo 5/3, mejor JM 5/3, brecha 0 (certificada)
+### Parte Q2: valor teorico de las JM con f = x^2 y correlacion -1/(n-1): k^2 mu^2 + k sigma^2 (1 - (k-1)/(n-1))
+  n=3 F=U['0', '1', '2'] k=2: 14/3
+  n=4 F=U['0', '1', '2', '3'] k=2: 32/3
+  n=4 F=U['0', '1', '2', '3'] k=3: 43/2
+  n=3 F=U['-2', '-1', '0', '1', '2'] k=2: 2
+### Parte C: caracterizacion n=3, F=U{0,1,2}, |K|=2; f = afin + d1 (x-1)+ + d2 (x-2)+ + d3 (x-3)+
+== rayo d=(1, 0, 0): n=3, F=U['0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=1 V_D=1 certificado=SI soporte=3 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=1 V_D=1 certificado=SI soporte=3 lam={(0, 2):1}
+  => optimo 1, mejor JM 1, brecha 0 (certificada)
+== rayo d=(1, 1, 0): n=3, F=U['0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=4/3 V_D=4/3 certificado=SI soporte=3 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=4/3 V_D=4/3 certificado=SI soporte=3 lam={(0, 2):1}
+  => optimo 4/3, mejor JM 4/3, brecha 0 (certificada)
+== rayo d=(0, 1, 1): n=3, F=U['0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=1/3 V_D=1/3 certificado=SI soporte=9 lam={(0, 1):1/3, (0, 2):1/3, (1, 2):1/3}
+  [JM] V_P=1/3 V_D=1/3 certificado=SI soporte=3 lam={(0, 2):1}
+  => optimo 1/3, mejor JM 1/3, brecha 0 (certificada)
+== rayo d=(0, 0, 1): n=3, F=U['0', '1', '2'], |K| en [2] (3 subconjuntos)
+  [todos] V_P=0 V_D=0 certificado=SI soporte=3 lam={(0, 2):1}
+  [JM] V_P=0 V_D=0 certificado=SI soporte=3 lam={(0, 1):1}
+  => optimo 0, mejor JM 0, brecha 0 (certificada)
+  (rayos con brecha 0 => JM optima en todo el cono d2 <= d1 + d3, porque la brecha JM - opt es convexa, >= 0 y homogenea)
+  60 d al azar: 60/60 cumplen [brecha 0 <=> d2 <= d1 + d3] con certificados exactos
+  E_wstar (X_0+X_1-1)+ = 10/9
+  E_wstar (X_0+X_1-2)+ = 2/9
+  E_wstar (X_0+X_1-3)+ = 1/9
