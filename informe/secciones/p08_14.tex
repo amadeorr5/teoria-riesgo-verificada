@@ -1,0 +1,339 @@
+% =====================================================================
+\subsection{Proyecto 08 --- Cotas exactas del producto de variables dependientes}\label{p08}
+% =====================================================================
+
+\rot{Origen} Radar R16. Blier-Wong y Chen, \emph{Sharp bounds for products of dependent random variables}
+\cite{BWC}, conclusión: ``Determining the exact extremal expected products in such cases, together with
+the dependence structures of the associated optimal couplings, remains an open problem. \dots{} Extending
+these results to discrete marginals is another interesting open direction''. El antecedente es Bernard,
+Chen, Rüschendorf y Vanduffel \cite{BCRV}.
+
+\rot{Por qué} Es incertidumbre de dependencia, como el Proyecto~02, con otro funcional: el producto
+$\E[X_1\cdots X_d]$ es la base de los co-momentos (coasimetría, cocurtosis) y del riesgo de modelo cuando
+se conocen las marginales y no la dependencia. Con marginales discretas es un problema de transporte
+multimarginal que se resuelve exacto y se certifica por dualidad.
+
+\rot{Enunciado} Sea $M_d=\sup\E[X_1\cdots X_d]$ sobre todos los acoplamientos con marginales dadas, que
+toman valores positivos y negativos. Blier-Wong y Chen prueban que la cota universal (módulos
+comonótonos, signos ``de paridad par'') se alcanza si y sólo si cierto vector de sesgos de signo cae en
+el \emph{politopo de paridad} para casi todo nivel. Su familia de ejemplo son las densidades lineales en
+$[-1,1]$,
+\[
+f_i(x)=\frac{1+\theta_ix}{2},\qquad|\theta_i|\le1,\qquad d=3,
+\]
+para las que la cota universal es $M_3=\tfrac14$.
+
+\begin{proposicion}[signos con módulos fijos; \eD, consecuencia directa de Jeroslow \cite{Jeroslow}]
+Sean $X_i\in\{-c_i,c_i\}$ con $q_i=\PP(X_i<0)$ y, para $S\subseteq\{1,\dots,d\}$,
+$g_q(S)=\sum_{i\in S}(1-q_i)+\sum_{i\notin S}q_i$. Entonces
+\[
+\sup\E\Bigl[\prod_iX_i\Bigr]=\prod_ic_i\,(1-2\delta),\qquad
+\delta=\max\Bigl(0,\max_{|S|\text{ impar}}\bigl(1-g_q(S)\bigr)\Bigr).
+\]
+\end{proposicion}
+
+Para la familia lineal, el resultado principal es un \emph{mapa de fases} gobernado por un solo número.
+Cambiar el signo de dos coordenadas no cambia el producto, así que $M_3$ depende de
+$\sigma(\theta)=\min_\varepsilon\varepsilon\cdot\theta$, con el mínimo sobre los cuatro vectores de
+signos $\varepsilon$ con producto positivo.
+
+\begin{teorema}[diagrama de fases, $|\theta_i|<1$; \eD\ con certificados por intervalos, revisado]\label{t08}
+\begin{enumerate}
+\item \textbf{Fase 1} ($\sigma\ge-1$): $M_3=\tfrac14$ (es el resultado de Blier-Wong y Chen). El plan
+óptimo tiene módulos iguales y signos pares en cada nivel.
+\item \textbf{Fase 2} ($-2<\sigma<-1$): el óptimo tiene ``patas'' (en cada una, dos coordenadas son
+comonótonas y la tercera antimonótona) seguidas de un bloque central de paridad $[-\beta,\beta]^3$, con
+$\beta=2/|\sigma|-1$. El valor es $M_3=\int_0^{1-\beta}P\,dS+\beta^4/4$, donde $P$ se calcula a lo largo
+del camino de las patas, que resuelve un sistema explícito de ecuaciones.
+\item \textbf{Fase 3} ($\sigma<-2$): todo acoplamiento tiene
+$\PP(X_1,X_2,X_3<0)\ge(-\sigma-2)/4>0$; el producto negativo es inevitable y el bloque es de otro tipo.
+\end{enumerate}
+\end{teorema}
+
+\begin{teorema}[forma cerrada para $\theta=(t,-t,0)$; \eD]
+Para $\tfrac12<t\le1$, con $\beta=(1-t)/t$, el camino de las patas es un arco de elipse y
+\[
+\begin{aligned}
+M_3(t)={}&\frac{(1-t)^4}{4t^4}+\frac{(2t-1)(287t^4-574t^3+4128t^2-3841t+1937)}{5145\,t^4}\\
+&-\frac{4\sqrt7\,(t^2-t+1)(7t^2-7t+8)^2}{2401\,t^4}\arctan\frac{\sqrt7\,(2t-1)}{5}.
+\end{aligned}
+\]
+\end{teorema}
+
+Casos particulares \eD\eN: con $\theta=(-1,-1,-1)$, $M_3\approx0{,}1790246689$; los dos ejemplos del
+artículo fuera de la condición de paridad dan $M_3=0{,}1845335\ldots$ para
+$\theta=(-0{,}99;-0{,}98;-0{,}97)$ y $M_3\approx0{,}2398548$ para $(0{,}99;-0{,}99;0)$, en línea con las
+aproximaciones numéricas de los autores ($0{,}18$ y $0{,}24$).
+
+\rot{Idea de la prueba} Dualidad débil: si $\varphi_1(x_1)+\varphi_2(x_2)+\varphi_3(x_3)\ge x_1x_2x_3$ en
+el cubo, todo acoplamiento cumple $\E[X_1X_2X_3]\le\sum_i\E\varphi_i(X_i)$. Se propone un plan (patas más
+bloque) y unos potenciales, y se verifica que coinciden. El plan se leyó primero de la solución numérica
+del problema lineal discretizado, que mostró que el óptimo \emph{rompe} la comonotonía de los módulos.
+El bloque central usa los teoremas de mezclabilidad completa y conjunta de Wang y Wang
+\cite{WW2011,WW2016}. Las desigualdades del dual se cierran por clasificación de puntos críticos, con
+aritmética de intervalos donde hace falta.
+
+\rot{Verificación} Sin Lean. La proposición de signos se cotejó contra el problema lineal exacto en
+3.000 casos. Hubo cinco rondas de revisión, que corrigieron entre otras cosas las citas a Wang--Wang,
+condiciones de borde y los encierros por intervalos. En el camino, la primera descripción de uno de los
+ejemplos tenía un error de estructura, que se corrigió. La primitiva de la forma cerrada se verificó
+derivando simbólicamente.
+
+\rot{Estado} En curso, con el mapa de fases cerrado para $|\theta_i|<1$ salvo un punto. Nota (borrador
+largo) y apunte.
+
+\rot{Qué queda abierto} La estructura en la frontera $\sigma=-2$ fuera del punto $(-1,-1,0)$ \eC; las
+marginales discretas generales y $d\ge4$, que es lo que pide el artículo en general.
+
+\rot{Archivos} \arch{proyectos/08-productos-dependientes/}: \arch{TEOREMA.md}, \arch{revision.md} a
+\arch{revision_5.md}, \arch{nota/main.tex}, \arch{apunte/apunte_productos_dependientes.tex}.
+
+% =====================================================================
+\subsection{Proyecto 09 --- Reglas de reparto AFPO y orden convexo (Niakh)}\label{p09}
+% =====================================================================
+
+\rot{Origen} Radar R21. Niakh, \emph{A fixed point approach for computing actuarially fair Pareto optimal
+risk-sharing rules}, European Actuarial Journal \cite{Niakh2024} (también \cite{Niakh2023arxiv}), §5.2,
+Conjetura~5.3. El artículo la prueba sólo en un ejemplo Gamma con dos participantes (Proposición~5.4).
+
+\rot{Por qué} Una conjetura publicada en una revista actuarial, que el cálculo del radar ya mostraba
+falsa con un ejemplo de dos átomos. Es reparto de riesgo entre pares (seguros \emph{peer-to-peer}).
+
+\rot{Enunciado} Una regla $h=(h_1,\dots,h_n)$ con $\sum h_i(S)=S$ es AFPO si es Pareto óptima para las
+desutilidades $v_i$ y actuarialmente justa, $\E h_i(S)=\E X_i$. La Conjetura~5.3 dice: si
+$S=\sum X_i$, $\tilde S=\sum\tilde X_i$, $\E X_i=\E\tilde X_i$ y $S\cx\tilde S$, entonces
+$h_i(S)\cx\tilde h_i(\tilde S)$ para todo $i$.
+
+\begin{teorema}[\eD\eL]
+La conjetura es falsa. Con $v_1(x)=x^2/2$, $v_2(x)=x^3/3$, $S\in\{2,12,72\}$ con probabilidades
+$(\tfrac14,\tfrac7{10},\tfrac1{20})$, $\tilde S\in\{2,72\}$ con $(\tfrac{17}{20},\tfrac3{20})$,
+$\E X_1=39/4$ y $\E X_2=11/4$, vale $S\cx\tilde S$ y la conclusión falla para los dos participantes.
+\end{teorema}
+\begin{teorema}[\eD, en papel]
+Para $n=2$, con desutilidades en $[0,\infty)$ y condiciones de Inada: la conjetura vale para todos los
+\emph{pools} si y sólo si todas las reglas son proporcionales, si y sólo si $v_i'(x)=c_ix^\sigma$ con el
+mismo $\sigma$.
+\end{teorema}
+
+\rot{Idea de la prueba} Una variable mayor en orden convexo tiene ínfimo esencial menor o igual y
+supremo esencial mayor o igual. Al dispersar $S$ cambia el peso que exige la justicia actuarial, y eso
+mueve la regla también en los estados que no se tocaron. Si $S$ y $\tilde S$ comparten el mínimo y el
+peso cambia, la parte de algún participante en ese estado sube, y el orden convexo es imposible.
+
+\rot{Verificación} \eL\ \arch{lean/Contraejemplo.lean} (\texttt{AFPO.conjetura\_5\_3\_falsa}): la regla
+como raíz de la ecuación de Borch, la justicia actuarial, $S\cx\tilde S$ para toda $\varphi$ convexa y
+la falla para $h_1$ y $h_2$. Fuera de Lean: el teorema de Borch \cite{Borch1962}. Una ronda de revisión.
+
+\rot{Estado} Refutada; nota y apunte en borrador.
+
+\rot{Qué queda abierto} La versión publicada no se pudo leer (pide acceso); hay que confirmar que el
+enunciado es el mismo que en arXiv. ¿Vale la conjetura cuando los soportes son $[0,\infty)$? \eC.
+
+\rot{Archivos} En la carpeta \arch{proyectos/09-afpo-orden-convexo/}: los archivos \arch{TEOREMA.md} y \arch{revision.md},
+\arch{lean/Contraejemplo.lean}, \arch{nota/main.tex}, \arch{apunte/apunte_reparto_afpo.tex}.
+
+% =====================================================================
+\subsection{Proyecto 10 --- Ruina del jugador condicionada: simetría en \texorpdfstring{$p$}{p} y \texorpdfstring{$q$}{q}}\label{p10}
+% =====================================================================
+
+\rot{Origen} Radar R24. Lorek y Markowski, \emph{Conditional Gambler's Ruin Problem with Arbitrary
+Winning and Losing Probabilities with Applications} \cite{LorekMarkowski2025}, Conjetura~2.9. El 02/12 se
+verificó en la versión publicada (acceso abierto) que sigue enunciada como abierta.
+
+\rot{Por qué} Ruina discreta, y una prueba corta que se formaliza con álgebra de cadenas finitas.
+
+\rot{Enunciado} Cadena de nacimiento y muerte en $\{0,\dots,N\}$, absorbente en los extremos, con
+probabilidades $p(i)$ de subir y $q(i)$ de bajar, $p(i)+q(i)\le1$ y cociente $r=q(i)/p(i)$ constante.
+Sea $W$ el tiempo hasta llegar a $N$ desde $i$, condicionado a llegar a $N$ antes que a $0$.
+
+\begin{teorema}[\eD\eL]
+Sea $w(n,i)$ la probabilidad de llegar a $N$ exactamente en $n$ pasos desde $i$, y $w'(n,i)$ la misma
+con $p$ y $q$ intercambiadas. Entonces $r^i\,w'(n,i)=r^N\,w(n,i)$. En consecuencia la ley de $W$ no
+cambia al intercambiar $p$ y $q$ (Conjetura~2.9), y de hecho las dos cadenas condicionadas son idénticas.
+\end{teorema}
+
+Recíprocas \eD: con $N\ge3$, las cadenas condicionadas coinciden si y sólo si $r$ es constante. Para la
+ley de $W$ desde un solo punto de partida, la simetría fuerza $r$ constante si $N=3$ pero no si $N=4$
+(ejemplo exacto: $p=(\tfrac15,\tfrac17,\tfrac15)$, $r=(2,\tfrac13,2)$).
+
+\rot{Idea de la prueba} Al intercambiar $p$ y $q$, cada trayectoria que llega a $N$ desde $i$ tiene
+$N-i$ subidas netas, y su probabilidad se multiplica por $r^{N-i}$. Dicho con la transformada $h$ de
+Doob: $h(i)\propto1-r^i$ se convierte en $h'(i)\propto r^{-i}h(i)$, y los núcleos condicionados
+coinciden.
+
+\rot{Novedad} \textbf{El método no es nuevo.} La revisión encontró que Beyer y Waterman
+\cite{BeyerWaterman1977} ya calculan esta transformada con tasas dependientes de la posición y afirman la
+coincidencia de las cadenas, y que Lengyel \cite{Lengyel2009} tiene la identidad para $p,q$ constantes.
+Lo propio es cerrar la conjetura de 2025 tal como está enunciada, la prueba en Lean y las recíprocas.
+Conviene presentarlo como observación breve.
+
+\rot{Verificación} \eL\ \arch{lean/Simetria.lean}. Queda fuera de Lean la identificación de la recursión
+de primer paso con la ley de la cadena y la sumabilidad; el README lo documenta con detalle. Control
+exacto en 200 casos.
+
+\rot{Estado} Demostrada, formalizada, revisada. Nota corta y apunte.
+
+\rot{Qué queda abierto} ¿La simetría de $W$ desde \emph{todos} los puntos de partida fuerza $r$
+constante? \eC.
+
+\rot{Archivos} \arch{proyectos/10-ruina-condicionada-simetria/}: \arch{TEOREMA.md}, \arch{revision.md},
+\arch{lean/Simetria.lean}, \arch{nota/main.tex}, \arch{apunte/apunte_ruina_condicionada.tex}.
+
+% =====================================================================
+\subsection{Proyecto 11 --- Bienestar de los reaseguradores y competencia}\label{p11}
+% =====================================================================
+
+\rot{Origen} Radar R25. Liang, Xia y Zou, \emph{A two-layer stochastic game approach to reinsurance
+contracting and competition} \cite{LXZ2024}, Sección~3: ``we conjecture that \dots{} the reinsurers'
+welfare decreases when competition intensifies. We analytically prove the former conjecture below and
+numerically confirm the latter''.
+
+\rot{Por qué} Una afirmación confirmada sólo con gráficos en una revista central del área, que se reduce
+a una desigualdad entre funciones explícitas.
+
+\rot{Enunciado} En el equilibrio del juego (Stackelberg entre la aseguradora y cada reasegurador, Nash
+entre los dos reaseguradores con preferencias de desempeño relativo de grados $\lambda_1,\lambda_2$):
+
+\begin{teorema}[\eD\eL]
+El exponente de valor de equilibrio de cada reasegurador tiene la forma cerrada
+\[
+f_i^*=-\,\frac{\sigma^2\delta_0^2\,\delta_i\,(\theta_j^*)^2\,(T-t)}
+{2\bigl(\delta_0(1+\lambda_j)+2\theta_j^*\bigr)\bigl(\delta_0\delta_i(1+\lambda_j)+2(\delta_0+\delta_i)\theta_j^*\bigr)},
+\]
+y al subir $\lambda_1$ o $\lambda_2$ bajan las dos primas de equilibrio y los dos reaseguradores
+empeoran estrictamente.
+\end{teorema}
+
+\rot{Idea de la prueba} La forma cerrada permite comparar dos equilibrios directamente, sin derivadas ni
+función implícita. La positividad se reduce a numeradores polinomiales con coeficientes positivos.
+
+\rot{Verificación} \eL\ \arch{lean/Bienestar.lean} (\texttt{bienestar\_decrece},
+\texttt{minimizador\_unico}, entre otros). Fuera de Lean: el modelo estocástico del artículo. Un barrido
+de 20.000 casos no muestra violaciones con la fórmula correcta \eN. \textbf{Hallazgo lateral:} la
+expresión impresa (4.1) del artículo difiere de la correcta en un factor $\delta_0$ (sólo coincide si
+$\delta_0=1$); con la impresa, la monotonía fallaría en cerca del 30\,\% de los casos al azar. Esto no
+fue confirmado por los autores.
+
+\rot{Estado} Demostrada, formalizada, revisada. Nota y apunte.
+
+\rot{Qué queda abierto} Nada matemático; avisar a los autores, si el autor lo decide.
+
+\rot{Archivos} \arch{proyectos/11-bienestar-reaseguradores/}: \arch{TEOREMA.md}, \arch{revision.md},
+\arch{lean/Bienestar.lean}, \arch{nota/main.tex}, \arch{apunte/apunte_juego_reaseguro.tex}.
+
+% =====================================================================
+\subsection{Proyecto 12 --- Cota comonótona en orden supermodular sin media finita, \texorpdfstring{$d=2$}{d = 2}}\label{p12}
+% =====================================================================
+
+\rot{Origen} Radar R22. Côté y Wang, \emph{On convex order and supermodular order without finite mean}
+\cite{CoteWang2026}, §1: ``many questions remain open, including whether (2) holds when $d=2$''.
+
+\rot{Por qué} Orden convexo y comonotonía con medias infinitas: el cruce de los Proyectos 02 y 05. En
+dimensión $d\ge3$ los autores muestran que la cota falla.
+
+\rot{Enunciado}
+\begin{teorema}[\eD; núcleo \eL]
+Para cualesquiera variables $X,Y$ (sin hipótesis de momentos), con $(X^{\mathrm{co}},Y^{\mathrm{co}})$ y
+$(X^{\mathrm{ct}},Y^{\mathrm{ct}})$ las versiones comonótona y contramonótona,
+\[
+(X^{\mathrm{ct}},Y^{\mathrm{ct}})\sm(X,Y)\sm(X^{\mathrm{co}},Y^{\mathrm{co}}),
+\]
+es decir, $\E\varphi$ se ordena así para toda $\varphi$ supermodular con las esperanzas involucradas
+bien definidas.
+\end{teorema}
+
+\rot{Idea de la prueba} Dos pasos: (i) para $\varphi$ supermodular se construyen funciones $a,b$ con
+$\varphi(x,y)\le a(x)+b(y)$ e igualdad sobre el soporte comonótono, al estilo de Rockafellar
+\cite{Rockafellar1966}, cuidando que sean medibles; (ii) un resultado de Simons \cite{Simons1977} (que el
+artículo fuente demuestra en su marco) permite integrar sin integrabilidad de cada sumando.
+
+\rot{Novedad, rebajada} La revisión y un chequeo posterior bajaron el alcance: el paso (ii) es un
+argumento de truncación conocido \cite{SchachermayerTeichmann2009,BGMS2009}; y según la reformulación de
+Ko\l{}odziejek \cite{Kolodziejek2018}, el teorema de Cambanis, Simons y Stout \cite{CSS1976} ya da la
+cota cuando las secciones de $\varphi$ son integrables. Lo propio es sacar esa condición. \textbf{El
+original de 1976 no se leyó}; hasta leerlo no se afirma novedad.
+
+\rot{Verificación} \eL\ \arch{lean/Potenciales.lean}: el núcleo determinístico (existencia de los
+potenciales y su medibilidad). Fuera de Lean: la reducción por cuantiles y el paso de Simons. Control
+numérico en 400 grillas.
+
+\rot{Estado} Respondida afirmativamente, con novedad acotada. Nota y apunte.
+
+\rot{Qué queda abierto} Leer \cite{CSS1976}. La otra pregunta del artículo (si las distintas definiciones
+de orden supermodular coinciden para pares no extremos) sigue abierta \eC.
+
+\rot{Archivos} \arch{proyectos/12-supermodular-comonotono-d2/}: \arch{TEOREMA.md}, \arch{revision.md},
+\arch{lean/Potenciales.lean}, \arch{nota/main.tex}, \arch{apunte/apunte_cota_comonotona.tex}.
+
+% =====================================================================
+\subsection{Proyecto 13 --- Dados cargados: distancia \texorpdfstring{$L^1$}{L1} a la uniforme}\label{p13}
+% =====================================================================
+
+\rot{Origen} Radar R23. Metya y Mukherjee, \emph{Approximate uniformity in finite convolution models}
+\cite{MetyaMukherjee2026}, §4, Conjetura~4.7: ``a lower bound still needs to be proven. We conjecture
+that this is the lower bound too''.
+
+\rot{Por qué} Una desigualdad discreta sobre convoluciones, buena para la línea de certificados. Está
+lejos de lo actuarial y entró con prioridad baja.
+
+\rot{Enunciado} Para $p,q$ leyes en $\{0,\dots,n-1\}$ y $u$ la uniforme en $\{0,\dots,2n-2\}$, la
+conjetura es $\min_{p,q}\|p*q-u\|_1=1/(2n-1)$ para $n\ge3$.
+\begin{proposicion}[\eD\eL]
+Para todo $n\ge2$, $\|p*q-u\|_1\ge(4\sqrt3-6)/(2n-1)\approx0{,}928/(2n-1)$.
+\end{proposicion}
+
+\rot{Idea de la prueba} Se miran sólo los dos extremos y el centro de la convolución y se usa la
+desigualdad entre medias aritmética y geométrica.
+
+\rot{Verificación} \eL\ \arch{lean/CotaInferior.lean}. Búsqueda numérica para $n\le10$ sin
+contraejemplos \eN.
+
+\rot{Estado} La conjetura sigue abierta; se tiene el 92,8\,\% de la constante. Sin nota ni apunte.
+
+\rot{Qué queda abierto} La constante 1.
+
+\rot{Archivos} \arch{proyectos/13-dados-cargados-l1/}: \arch{TEOREMA.md}, \arch{revision.md},
+\arch{lean/CotaInferior.lean}.
+
+% =====================================================================
+\subsection{Proyecto 14 --- Bonus-malus y razón de verosimilitud monótona}\label{p14}
+% =====================================================================
+
+\rot{Origen} Radar R26. Ágoston y Papp, \emph{Stationary probabilities and the monotone likelihood ratio
+in bonus-malus systems}, ASTIN Bulletin \cite{AgostonPapp2025}, Conclusiones: ``The transition rules need
+not be uniform \dots{} and certainly more than one claim can occur in each period''. Antecedente:
+\cite{AgostonGyetvai2022}.
+
+\rot{Por qué} Tarificación de automotores. La propiedad MLR dice que, cuanto mayor es la frecuencia
+$\lambda$ de un asegurado, más cargada hacia las clases caras está su distribución estacionaria: es lo
+que justifica que el sistema ``separe'' buenos y malos riesgos. El radar ya tenía un contraejemplo
+numérico.
+
+\rot{Enunciado} Clases $0,\dots,K$; un año sin siniestros baja una clase; la regla $T(j,n)$ es no
+decreciente en la clase $j$ y en la cantidad de siniestros $n$; $\pi_\lambda$ es la estacionaria.
+\begin{itemize}
+\item \eD\eL\ Con \emph{un siniestro efectivo} ($T(j,n)=T(j,1)$ para $n\ge1$) y regla monótona
+cualquiera, la MLR vale, para cualquier ley de siniestros con $\PP(N=0)$ decreciente en el parámetro.
+\item \eD\eL\ Con reglas no uniformes y varios siniestros la MLR es \textbf{falsa}, incluso con Poisson.
+Contraejemplo mínimo: $K=4$, un siniestro sube una clase, dos o más llevan a la clase 4; la MLR falla
+entre las clases 3 y 4 ($\pi(4)/\pi(3)=1-2\lambda+O(\lambda^2)$).
+\item \eC\eN\ Con salto uniforme $+h$ por siniestro y Poisson, la MLR vale (20.000 casos sin
+violaciones).
+\end{itemize}
+
+\rot{Idea de la prueba} Con un siniestro efectivo, las ecuaciones de corte de la cadena dan los
+cocientes $\pi(j+1)/\pi(j)$ como sumas sobre ``ventanas'' de clases, monótonas en $\lambda$. El
+contraejemplo se calcula en forma cerrada.
+
+\rot{Verificación} \eL\ \arch{lean/UnSiniestro.lean} y \arch{lean/Contraejemplo.lean} (este, con
+$\lambda=1/20$ y $\lambda'=1/10$). Dos rondas de revisión, sin errores.
+
+\rot{Estado} Respondida en parte. Nota y apunte. El artículo fuente ya tenía un ejemplo de falla
+(Ejemplo~7), pero con una ley de siniestros que no es MLR; el de acá es con Poisson.
+
+\rot{Qué queda abierto} El caso uniforme con varios siniestros, reducido a una propiedad de positividad
+total de ciertos coeficientes.
+
+\rot{Archivos} \arch{proyectos/14-bonus-malus-mlr/}: \arch{TEOREMA.md}, \arch{REDUCCION_h1.md},
+\arch{revision.md}, \arch{revision_2.md}, \arch{lean/}, \arch{nota/main.tex},
+\arch{apunte/apunte_bonus_malus_mlr.tex}.

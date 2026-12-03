@@ -1,0 +1,120 @@
+% =====================================================================
+\section{Difusión y próximos pasos}\label{sec:difusion}
+% =====================================================================
+
+La regla general del proyecto es que nada sale sin el visto bueno del autor: la herramienta prepara
+borradores, y el autor aprueba y envía. El archivo \arch{CANALES.md} lleva la lista de canales.
+
+\subsection{Lo que es público al 03/12/2026}
+
+\begin{itemize}
+\item \textbf{Repositorio en GitHub:} \url{https://github.com/amadeorr5/teoria-riesgo-verificada}
+\cite{ThisRepo}. Contiene la biblioteca Lean (\arch{RiesgoVerificado/}), las carpetas de los 31
+proyectos con pruebas, revisiones, notas, apuntes y experimentos, el plan y los canales. El último
+\emph{push} es del 03/12/2026. Quedan fuera, por decisión del autor: la correspondencia, la
+configuración de la herramienta, y la carpeta del radar (que contiene texto completo de artículos de
+terceros). La versión pública de la nota de Sundt--Jewell no incluye el correo personal del autor. Un
+registro de 145~MB se versiona comprimido.
+\item \textbf{Revista:} la nota del Proyecto~01, enviada a la European Actuarial Journal como
+\emph{Letter} (manuscrito EUAJ-D-26-00211), en proceso.
+\item \textbf{formal-mathfin:} \emph{issue} \#665 (Sundt--Jewell), abierto el 30/11/2026, sin respuesta.
+\item \textbf{LinkedIn:} un post publicado el 30/11/2026 sobre la Etapa~1. Hay dos borradores más (el
+contraejemplo unimodal del Proyecto~02 y las medidas de Meyer del 22), sin publicar; el canal quedó en
+pausa por decisión del autor el 02/12.
+\end{itemize}
+
+\subsection{Lo que está preparado y no se envió}
+
+\begin{itemize}
+\item \textbf{Mails a autores.} El 03/12/2026 se prepararon cuatro borradores, cada uno con la nota
+correspondiente adjunta: a Koike, Lin y Wang (Proyecto~31), a Müller (30), a Guéant (28) y a Poudyal
+(26). Las copias están en \arch{correspondencia/}, que es privada. \textbf{Ninguno fue enviado}: queda
+pendiente que el autor lea las cuatro notas y decida.
+\item Un resumen de resultados para la profesora de la facultad con la que se habló del proyecto,
+también sin enviar.
+\item Un borrador de consulta a la comunidad de Lean sobre la binomial negativa, sin enviar.
+\item Para los demás proyectos con conjeturas resueltas (03, 04, 07, 09, 10, 11, 14, 15, 20, 22) no se
+redactaron mails: quedó anotado que lo decide el autor.
+\end{itemize}
+
+\subsection{Canales posibles}
+
+Del relevamiento de revistas del 30/11 y de las recorridas de canales:
+\begin{itemize}
+\item \emph{European Actuarial Journal, Letters} (hasta cinco páginas): ya hay un manuscrito ahí; no
+conviene mandar dos juntos.
+\item Para la nota del Proyecto~02 se anotaron como candidatas \emph{Dependence Modeling},
+\emph{Insurance: Mathematics and Economics} (en una versión larga) o la misma EAJ. Para los demás
+proyectos no hay destino decidido; el relevamiento lista también \emph{ASTIN Bulletin},
+\emph{Scandinavian Actuarial Journal} y \emph{Annals of Actuarial Science}.
+\item \emph{Annals of Formalized Mathematics} y los congresos de formalización, para lo que tiene Lean
+como aporte central.
+\item Para los resultados cortos que responden una pregunta de un artículo (10, 11, 26), un mail a los
+autores o un comentario breve puede ser el canal adecuado.
+\item \emph{Preprints.} arXiv pide, desde enero de 2026, el aval de alguien que ya publique en la
+categoría; hay que conseguirlo. Zenodo no lo pide y da DOI, pero algunas revistas no aceptan trabajos ya
+depositados.
+\item Todas las editoriales consultadas exigen declarar el uso de IA y no admiten que figure como
+autora. Las notas llevan esa declaración.
+\end{itemize}
+
+\subsection{Lecturas pendientes antes de cualquier envío}
+
+\begin{center}\small
+\begin{tabular}{@{}lp{11.6cm}@{}}
+\toprule
+Proyecto & Qué hay que leer\\
+\midrule
+02 & Versión publicada de Perchet--Rigollet--Le Gouic \cite{PRL2024} (¿la prueba está corregida ahí?).\\
+03 & Versiones publicadas de \cite{AG2022} y de un artículo de Grigutis de 2023.\\
+07 & Denuit, Liu y Meyer \cite{DLM2014}: definición del orden y alcance de su teorema.\\
+09 & Versión publicada de Niakh \cite{Niakh2024}.\\
+12 & Cambanis, Simons y Stout \cite{CSS1976}, y Simons \cite{Simons1977} en el original.\\
+15 & El artículo de revisión de 2026 sobre aproximación Poisson; la versión de revista de \cite{LiuXia2020}.\\
+17 & Los artículos de Levin y Leu de 2013 y 2022.\\
+21 & Versión publicada de \cite{CLLW2021}.\\
+22 & Numeración de enunciados en la versión~2 de \cite{LL2025}.\\
+27 & Giam \cite{Giam2026}.\\
+29 & Newton \cite{Newton2026} (se leyó sólo el resumen) y Fradelizi \cite{Fradelizi1999}.\\
+31 & Numeración de la versión de revista de \cite{KLW2024}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Próximos pasos}
+
+\paragraph{Inmediatos (dependen del autor).}
+\begin{enumerate}
+\item Leer las notas 31, 30, 28 y 26 y decidir si se envían los cuatro mails.
+\item Repetir el chequeo de Zenodo para cada una justo antes.
+\item Recorrer \arch{CANALES.md} para los hitos del 03/12, que quedó pendiente.
+\item Cerrar los procesos de cálculo que quedaron corriendo en la máquina.
+\end{enumerate}
+
+\paragraph{Revisiones que quedaron a medio hacer.}
+\begin{itemize}
+\item La ruta JHW del Proyecto~02 (\arch{JHW_discreto.md}).
+\item $\mathcal D_6$ y $\mathcal D_7$ (Proyecto~02).
+\item El último teorema del Proyecto~25 (NWUE y DMRL con segundo momento).
+\item La prueba propia de la conjetura de Doumas (27), si después de leer a Giam todavía interesa.
+\end{itemize}
+
+\paragraph{Problemas abiertos para continuar, por orden de interés.}
+\begin{enumerate}
+\item \textbf{(A2-3)} en el Proyecto~02: una afirmación concreta sobre dos uniformes discretas y una
+mezcla de dos uniformes. Probarla cierra $\mathcal D_L$ para todo $L$ sin cómputo.
+\item \textbf{La conjetura $\Psi$} con $n=3$ (Proyecto~02): si la cota de cuantiles es exacta para leyes
+no crecientes, abre el camino a C3 con cualquier soporte.
+\item \textbf{C1} (Proyecto~02): la existencia de la suma mínima para marginales log-cóncavas, que es la
+que cubre Poisson, binomial y binomial negativa. Era la pregunta original y sigue sin teoría.
+\item \textbf{El intervalo $(\tfrac12,\alpha^*)$} del Proyecto~30.
+\item \textbf{Q2} del Proyecto~28 y la caracterización general con $n\ge3$ componentes.
+\item \textbf{Otros conjuntos de incertidumbre} en el Proyecto~31.
+\item \textbf{$n$ impar} en el Proyecto~07.
+\item Llevar a Lean los certificados de Farkas del Teorema L3, para que la prueba asistida por
+computadora no dependa del motor de búsqueda.
+\end{enumerate}
+
+\paragraph{Del plan original.} Las etapas 4 a 8 siguen en el plan como trabajo de fondo. Los dos
+entregables concretos más cercanos son la binomial negativa para Mathlib y la recursión de Panjer para
+formal-mathfin (que tiene un pedido abierto sobre ese tema).

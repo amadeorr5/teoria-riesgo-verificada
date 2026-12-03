@@ -1,0 +1,341 @@
+% =====================================================================
+\subsection{Proyecto 03 --- Determinantes en el modelo de riesgo discreto (Grigutis--Jankauskas, Grigutis--Petkelis, Gerv\.e--Grigutis)}\label{p03}
+% =====================================================================
+
+\rot{Origen} Tres conjeturas de la misma línea de trabajo, sobre el modelo de riesgo en tiempo discreto
+con siniestros enteros.
+\begin{itemize}
+\item \textbf{R14.} Grigutis y Jankauskas \cite{GJ2022}, Conjetura~1 (formulada antes, a partir de
+cálculos numéricos, en Grigutis y \v{S}iaulys \cite{GS2020}). Los autores escriben que la no anulación
+de los determinantes ``seems to be a non-trivial problem''. Versiones bi-estacionales en Alencenovi\v{c}
+y Grigutis \cite{AG2022} (Conjeturas 1 y 2) y una versión $\kappa\times\kappa$ en la tesis de Coffman
+\cite{Coffman2021}.
+\item \textbf{R3.} Grigutis y Petkelis \cite{GP2026}, §2, Conjetura~1: ``a general non-singularity proof
+\dots{} remains elusive''.
+\item Gerv\.e y Grigutis \cite{GG2024}, Conjetura~1, que apareció en el barrido de MSTA del 03/12.
+\end{itemize}
+
+\rot{Por qué} Es ruina en tiempo discreto con recurrencias lineales y álgebra exacta: el terreno del
+plan original. R14 tenía prioridad alta en el radar: enunciado elemental, abierto desde 2021, sin
+competencia visible (los ocho trabajos que citan al artículo son del mismo grupo y siguen otros caminos)
+y con evidencia exacta propia a favor (661 leyes sin contraejemplos antes de intentar la prueba). El
+interés práctico: si los determinantes no se anulan, las probabilidades de supervivencia iniciales se
+recuperan de un sistema lineal sin calcular raíces de la función generatriz.
+
+\rot{Enunciado} Modelo: excedente $W(n)=u+2n-\sum_{i\le n}Z_i$, con $Z_i$ i.i.d.\ enteros no negativos,
+$h_k=\PP(Z=k)$ y $h_0>0$. Se definen dos sucesiones por $x_0=1$, $x_1=0$, $y_0=0$, $y_1=1$ y, para las
+dos, $f_n=\bigl(f_{n-2}-\sum_{i=1}^{n-1}h_{n-i}f_i\bigr)/h_0$; y $D_n=x_ny_{n+1}-x_{n+1}y_n$. La
+conjetura dice que $1\le D_{2n}\le D_{2n+2}$ y $D_{2n+3}\le D_{2n+1}\le-1$ para todo $n\ge0$.
+
+\begin{teorema}[\eD\eL]\label{t03:gj}
+Si $h_k\ge0$, $h_0>0$ y $\sum_kh_k\le1$, existen números $\beta_j\in[h_0,1]$ tales que
+\[
+D_N=\frac{(-1)^N}{\beta_0\beta_1\cdots\beta_{N-1}}\qquad\text{para todo }N\ge0.
+\]
+En particular el signo de $D_N$ es $(-1)^N$ y $|D_N|$ es no decreciente: la conjetura de
+Grigutis--Jankauskas vale, y no hace falta pedir $\E Z<2$.
+\end{teorema}
+
+\begin{teorema}[Conjetura~1 de Grigutis--Petkelis; \eD, dos rondas de revisión]\label{t03:gp}
+Sean $X_1,\dots,X_N$ independientes, enteras, con $X_j\ge m_j$, repetidas con período $N$ en
+distribución, y $\E(X_1+\dots+X_N)<0$. La matriz del sistema (2.7) de \cite{GP2026}, que se arma
+evaluando una identidad de funciones generatrices en las raíces de $G_{S_N}(s)=1$ del disco unidad, es
+no singular (en su forma reducida si algún $m_j>0$).
+\end{teorema}
+
+\begin{corolario}[Conjetura~1 de Gerv\.e--Grigutis; \eD, derivado]
+La matriz (16) de \cite{GG2024} (modelo multiestacional con prima $\kappa$) es no singular, y no hace
+falta pedir que las raíces sean simples.
+\end{corolario}
+
+Además, en papel \eD: la misma prueba con matrices $\kappa\times\kappa$ da la conjetura de la tesis de
+Coffman para prima $\kappa$ entera, y la Conjetura~2 bi-estacional de Alencenovi\v{c}--Grigutis. La
+Conjetura~1 de ese artículo, \emph{tal como está impresa en la versión~1 de arXiv}, falla en $n=0$ por
+un signo; la versión con los signos corregidos queda demostrada. Falta cotejar la versión publicada.
+
+\rot{Idea de la prueba} \emph{Teorema~\ref{t03:gj}.} La lectura que guía (y que no se usa en la prueba)
+es probabilística: $\beta_j$ es la probabilidad de que el excedente, partiendo de $j$ y antes de la
+ruina, supere por primera vez el nivel $j$ \emph{saltando a $j+2$}. Con prima 2, al subir sólo se puede
+caer en $j+1$ o en $j+2$. Se definen matrices $S_j=\bigl(\begin{smallmatrix}\alpha_j&\beta_j\\1&0
+\end{smallmatrix}\bigr)$, no negativas y con filas que suman a lo sumo 1, y se prueba que el producto
+$S_0S_1\cdots S_{N-1}$ es la inversa de la matriz $\bigl(\begin{smallmatrix}x_N&y_N\\x_{N+1}&y_{N+1}
+\end{smallmatrix}\bigr)$. Como $\det S_j=-\beta_j$, sale la fórmula. Todo es álgebra de matrices
+$2\times2$; por eso se pudo formalizar sin cadenas de Markov.
+
+La versión general (``Teorema G'', \eD\ en papel) dice: para cualquier cadena matada que sube a lo sumo
+$\kappa$ por paso, una solución de la ecuación armónica en un punto bajo es una combinación de sus
+valores en $\kappa$ puntos consecutivos de más arriba, con coeficientes no negativos que suman a lo
+sumo~1.
+
+\emph{Teorema~\ref{t03:gp}.} Se toma un vector $\pi$ que anula todas las filas y se prueba que es cero,
+en cuatro pasos. (0) Cada $\pi$ genera, por la recursión de Lindley, una familia de funciones $g_j$
+(serían las funciones de distribución de los máximos si $\pi$ fuera una probabilidad). (1) Sus
+generatrices cumplen $\widehat G_N(s)\bigl(G_{S_N}(s)-1\bigr)=R(\pi;s)$, con $R$ la forma lineal de las
+filas. (2) Si $\pi$ anula las filas, $R$ se anula en todas las raíces del disco; dividiendo, el lema de
+Wiener da $\sum_x|g_N(x)|<\infty$, así que $g_N(x)\to0$. (3) $g_N$ es armónica para una cadena matada
+que sube a lo sumo $\kappa$ por paso; por el Teorema G, sus valores están acotados por los de más
+arriba, que tienden a 0. Entonces $g_N\equiv0$ y $\pi=0$. Que el sistema es cuadrado sale del teorema de
+Rouché. Si algún $m_j>0$ se fusionan pasos consecutivos.
+
+\emph{Corolario.} Con $X_j=Y_j-\kappa$ el modelo de Gerv\.e--Grigutis es el caso $m_j=-\kappa$, y su
+matriz es la de Grigutis--Petkelis multiplicada por una diagonal invertible.
+
+\rot{Verificación} \eL\ \arch{proyectos/03-determinantes-ruina-discreta/lean/DeterminantesRuina.lean},
+teorema \texttt{grigutis\_jankauskas'}, sin \texttt{sorry}; cubre el caso de prima 2. La fórmula se
+verificó además en racionales exactos con 700 leyes y $N\le23$, y como identidad simbólica. La prueba de
+Grigutis--Petkelis no está en Lean; se controló numéricamente en 150 casos, más 60 para el caso
+$m_j>0$, y tuvo dos rondas de revisión (\arch{revision_R3.md}, \arch{revision_R3_2.md}). El corolario se
+controló comparando filas en aritmética exacta: 66 instancias, y otras 40 con código aparte. En el
+camino se encontró una errata de índices en la identidad (2.5) de \cite{GP2026}: con la convención
+impresa la identidad falla para las probabilidades verdaderas; la convención que usan la matriz, la
+prueba y los ejemplos del artículo es la correcta.
+
+\rot{Estado} Grigutis--Jankauskas: demostrada y formalizada. Grigutis--Petkelis: demostrada en papel,
+revisada dos veces. Gerv\.e--Grigutis: derivada. Dos borradores de nota en inglés y un apunte. El barrido
+de Zenodo no encontró antecedentes.
+
+\rot{Qué queda abierto} Formalizar en Lean el caso $\kappa$ general y la prueba de Grigutis--Petkelis.
+Cotejar las versiones publicadas de \cite{AG2022} y de un artículo posterior de Grigutis (2023), del que
+se leyó sólo la versión de arXiv (no prueba la conjetura). Decidir el destino de las notas.
+
+\rot{Archivos} \arch{proyectos/03-determinantes-ruina-discreta/}: \arch{PRUEBA.md}, \arch{R3_PRUEBA.md},
+\arch{chequeo_gerve_grigutis.md}, \arch{revision*.md}, \arch{lean/DeterminantesRuina.lean},
+\arch{nota/determinantes_ruina.tex}, \arch{nota/grigutis_petkelis.tex},
+\arch{apunte/apunte_determinantes_ruina.tex}.
+
+% =====================================================================
+\subsection{Proyecto 04 --- Orden de credibilidad con frecuencia de la clase de Panjer}\label{p04}
+% =====================================================================
+
+\rot{Origen} Radar R9. Park, Kim, Bae y Ahn, \emph{Can a small additional claim lower the premium?
+Credibility orders for collective risk models} \cite{PKBA2026}, §7: los resultados del lado de la
+frecuencia ``are currently limited to the Poisson and CMP settings \dots{} Extending the framework to
+richer frequency models \dots{} remains a promising direction''. El mismo grupo, en \cite{LKSA2026},
+deja como trabajo futuro ``broader distributional families''.
+
+\rot{Por qué} Era el ítem más cercano al plan original: junta la clase $(a,b,0)$ de la Etapa~1, la
+binomial negativa de la Etapa~2 y la credibilidad de la Etapa~6. La pregunta actuarial es concreta: en
+un sistema de tarificación por experiencia, \emph{¿puede un siniestro adicional chico bajar la prima?}
+Una primera cuenta a mano sugería que con binomial negativa sí.
+
+\rot{Enunciado} Modelo colectivo con un efecto aleatorio común $R>0$: dado $R=r$, los conteos $N_t$
+tienen ley $p_{t,n}(r)$ de la clase $(a,b,0)$ con parámetros $(a_t(r),b_t(r))$, y los montos son i.i.d.\
+con densidad de escala $\frac1{\mu_tr}g\bigl(\frac{y}{\mu_tr}\bigr)$. Una historia $h'$ es ``peor'' que
+$h$ si en cada período tiene al menos tantos siniestros y montos mayores o iguales. El \emph{orden de
+credibilidad completo} pide que el agregado del período siguiente, dada la historia, sea
+estocásticamente mayor con la historia peor.
+
+\begin{teorema}[caracterización; \eD, revisado]\label{t04}
+Sea $q_n(r)=p_{n+1}(r)/p_n(r)=a(r)+b(r)/(n+1)$ y $\Gamma_g(c)=\sup_xg(cx)/g(x)$. El orden de credibilidad
+completo vale para toda distribución previa de $R$ con soporte en un conjunto $\mathcal R$ si y sólo si
+vale para toda previa de dos puntos de $\mathcal R$, si y sólo si: (C1) la familia de escala es TP2 en
+$\mathcal R$, y (C2) para todo período, todo $n$ y todos $r_1<r_2$ en $\mathcal R$,
+\[
+\frac{q_n(r_2)}{q_n(r_1)}\ \ge\ c\,\Gamma_g(c),\qquad c=r_2/r_1 .
+\]
+\end{teorema}
+
+Consecuencias \eD:
+\begin{itemize}
+\item Si $\log g(e^v)$ es cóncava (Gamma, Weibull, Lomax), $\Gamma_g(c)=c^{\nu-1}$ con un índice $\nu$
+(para la Gamma de forma $\kappa$, $\nu=\kappa$), y la condición es: \emph{$a(r)/r^\nu$ y
+$(a(r)+b(r))/r^\nu$ no decrecientes}.
+\item \emph{No-go.} Si el soporte de $R$ no es acotado, la única $(a,b,0)$ de soporte infinito que
+cumple el orden es la Poisson. \textbf{La binomial negativa falla} para todo vínculo razonable con $R$ y
+toda forma $\kappa>0$; también en la clase $(a,b,1)$.
+\item Con binomial negativa de media $\lambda R$ y severidad Gamma de forma $\kappa<1$ hay un umbral
+$r^*=(1-\kappa)\rho/(\kappa\lambda)$: el orden vale para previas con soporte en $(0,r^*]$ y falla para
+toda previa con densidad continua y positiva más allá de $r^*$. No es una dicotomía: hay previas con
+masa más allá de $r^*$ que cumplen el orden.
+\item \emph{Contraejemplo exacto} \eL: frecuencia geométrica de media $R$, severidad exponencial de media
+$R$, previa en $\{1,2\}$. Hay dos historias $h\le h'$ con
+$\PP(S_2>0\mid h')=77/138<17/30=\PP(S_2>0\mid h)$ y $\E[S_2\mid h']=47/23<11/5=\E[S_2\mid h]$.
+\end{itemize}
+
+\rot{Idea de la prueba} Pasar de una historia a otra peor se descompone en movimientos elementales:
+agregar un siniestro o agrandar un monto. Cada movimiento multiplica la verosimilitud, como función de
+$r$, por un factor: al agregar un siniestro de monto $y$, por $q_n(r)$ veces la densidad de escala en
+$y$. El orden de credibilidad vale si y sólo si cada factor es creciente en $r$ en el sentido de razón
+de verosimilitud, porque entonces la posterior de $R$ crece en ese orden y arrastra a la predictiva
+(una desigualdad de Chebyshev para previas finitas). La necesidad se ve con previas de dos puntos. Lo
+que rompe a la binomial negativa es la severidad: un siniestro muy chico es evidencia de $R$ chico, y
+con binomial negativa esa evidencia puede pesar más que la de ``un siniestro más''.
+
+\rot{Verificación} \eL\ \arch{lean/Contraejemplo.lean} (el contraejemplo exacto) y \arch{lean/Teorema.lean}
+(las piezas algebraicas: suficiencia con previa finita, necesidad con dos puntos, la combinación de
+Panjer y el no-go), sin \texttt{sorry}. Fuera de Lean: el modelo completo con historias y el paso a
+previas generales. Controles \eN: ninguna violación en 4.500 casos donde el teorema dice que vale, y
+50 testigos de 50 donde dice que falla. La revisión (\arch{revision.md}) encontró correcto lo central y
+marcó dos afirmaciones exageradas, que se corrigieron (Sección~\ref{sec:errores}).
+
+\rot{Estado} Caracterización demostrada en papel y revisada; contraejemplo y núcleo en Lean; nota y
+apunte en borrador.
+
+\rot{Qué queda abierto} Formalizar el modelo con historias. Los teoremas del artículo fuente resultan
+ser exactos (sus condiciones suficientes son también necesarias) en los casos comparables; conviene
+decírselo a los autores.
+
+\rot{Archivos} \arch{proyectos/04-credibilidad-panjer/}: \arch{TEOREMA.md}, \arch{revision.md},
+\arch{lean/}, \arch{nota/main.tex}, \arch{apunte/apunte_credibilidad_panjer.tex}.
+
+% =====================================================================
+\subsection{Proyecto 05 --- Pesos de San Petersburgo}\label{p05}
+% =====================================================================
+
+\rot{Origen} Radar R2. Vincent, \emph{Diversification and Stochastic Dominance: When All Eggs Are Better
+Put in One Basket} \cite{Vincent2026}, Observación~6.2: ``A complete characterization of the weight
+vectors for which $X\le_{\mathrm{st}}\sum\theta_iX_i$ holds for iid St.\ Petersburg lotteries remains an
+open problem''. La misma observación pregunta para qué pares $(k,\ell)$ el promedio de $k$ copias es
+dominado por el de $\ell$.
+
+\rot{Por qué} Prioridad alta en el radar: enunciado preciso, todo discreto y diádico (las probabilidades
+se calculan exactas), y cada contraejemplo es un certificado finito. Pertenece a la línea de la ``trampa
+de no diversificación'' para riesgos de media infinita. Antes de abrir el proyecto, una cuenta exacta
+corrigió una lectura del radar: los pesos iguales \emph{no} sirven para todo $n$ (falla con $n=3$,
+como ya estaba en \cite{CHWZ2025}).
+
+\rot{Enunciado} $X$ es la lotería de San Petersburgo, $\PP(X=2^j)=2^{-j}$ para $j\ge1$; $X_1,X_2,\dots$
+son copias independientes; $\bar X_k$ es el promedio de $k$ copias.
+
+\begin{teorema}[\eD, revisado]
+\begin{enumerate}
+\item $X\st\sum_i\theta_iX_i$ si y sólo si todo $\theta_i$ no nulo es una potencia $2^{-k}$. Es decir,
+los pesos admisibles son los de las hojas de un árbol binario completo (igualdad de Kraft). En
+particular, $X\st\bar X_n$ si y sólo si $n$ es potencia de 2.
+\item Para $n=2$ y $\theta=(\tfrac12+\varepsilon,\tfrac12-\varepsilon)$ hay una fórmula exacta de la
+cola, y el primer umbral $2^{m+1}$ en que falla la dominancia es
+$m^*(\varepsilon)=\min\{m:2^{m+2}>2+1/\varepsilon\}$.
+\item $\bar X_k\st\bar X_\ell$ si y sólo si $\ell/k$ es una potencia de 2 (con exponente $\ge0$).
+\item Si $\sum\theta_iX_i\st\sum\varphi_iX_i$, entonces en cada clase de pesos cuyo cociente es potencia
+de 2 la masa total de $\theta$ y la de $\varphi$ coinciden; además $\sum\theta_i^2\ge\sum\varphi_i^2$.
+\end{enumerate}
+\end{teorema}
+
+\rot{Idea de la prueba} La inclusión ``diádicos $\Rightarrow$ dominan'' se conocía: se unen dos hojas
+hermanas usando el caso de dos copias \cite{CHWZ2025} y se induce. Lo nuevo es la recíproca. Alcanza con
+mirar los umbrales $2^{m+1}$. Si $\theta$ no es diádico se define su \emph{déficit diádico}
+$D=1-\sum_i2^{-\lceil\log_2(1/\theta_i)\rceil}>0$ y se prueba
+$\PP\bigl(\sum\theta_iX_i\ge2^{m+1}\bigr)\le2^{-m}(1-D)+O(2^{-2m})$, mientras que $\PP(X\ge2^{m+1})=2^{-m}$.
+Para $m$ grande la combinación tiene \emph{menos} cola que una sola lotería, y la dominancia falla. La
+cota da un umbral testigo explícito. La intuición: un premio grande $2^{j}$ con peso $\theta_i$ sólo
+alcanza el umbral si $\theta_i2^j\ge2^{m+1}$, y si $\theta_i$ no es potencia de 2 se ``desperdicia''
+parte del peso.
+
+\rot{Verificación} \eL\ \arch{lean/Contraejemplos.lean}: los pesos $(3/4,1/4)$ y $(17/32,15/32)$ no
+dominan (el segundo cae exactamente en el umbral $m^*=4$ de la fórmula). El teorema general no está en
+Lean. Controles exactos en miles de casos. Dos rondas de revisión; la segunda encontró que un lema
+auxiliar era falso sin una hipótesis de tamaño, y se corrigió.
+
+\rot{Estado} Teoremas demostrados en papel y revisados; nota (cinco páginas) y apunte en borrador.
+
+\rot{Qué queda abierto} La caracterización completa de cuándo una combinación domina a otra. Hay una
+conjetura propia de ``refinamiento por mitades'' que es \emph{probablemente falsa}: nueve pares diádicos
+dominan sin ser refinamiento uno del otro, en verificación exacta hasta $2^{17}$, pero falta controlar
+la cola, así que no se afirma como contraejemplo \eN. Otra conjetura: dominancia implica mayorización
+\eC.
+
+\rot{Archivos} \arch{proyectos/05-pesos-san-petersburgo/}: \arch{TEOREMA.md}, \arch{revision.md},
+\arch{revision_2.md}, \arch{lean/Contraejemplos.lean}, \arch{nota/main.tex},
+\arch{apunte/apunte_san_petersburgo.tex}.
+
+% =====================================================================
+\subsection{Proyecto 06 --- La apuesta reactiva}\label{p06}
+% =====================================================================
+
+\rot{Origen} Radar R10. Guha Roy, Peres, Qin y Zuo, \emph{Survival probability in reactive gambling:
+monotonicity, singularity, and Hölder continuity} \cite{GPQZ2025}, §5, final de la Proposición~5.5: ``The
+remaining question is: for which $p\in(0,1/2)$ does $N(z)\le1$ hold for every $z$?''.
+
+\rot{Por qué} Es un problema de ruina (la supervivencia de un jugador que dobla la apuesta al ganar y la
+divide al perder), puramente discreto: $N(z)$ es un polinomio en $t=p(1-p)$ con coeficientes enteros, y
+una desigualdad $N(z)>1$ se certifica con aritmética exacta. Los autores sólo sabían que la propiedad
+falla para $p\ge0{,}49998$.
+
+\rot{Enunciado} Con $t=p(1-p)$, sea $V$ la serie con $V(x)=1/(1-tx\,V(x^2))$ y
+$\prod_{j\ge0}V(x^{2^j})=\sum_zN(z)x^z$.
+\begin{itemize}
+\item \eD\ El conjunto de $t$ para los que $N(z)\le1$ para todo $z$ es un intervalo cerrado $[0,t^*]$, y
+$t^*\ge1/24$.
+\item \eD\ $N(2z)\ge N(z)$; el límite $g(t)=\lim_kN(2^k)$ es una serie $\sum c_nt^n$ con coeficientes
+enteros explícitos; y $t^*\le t_g:=\sup\{t:g(t)\le1\}$.
+\item \eD\ (certificado con enteros exactos) \textbf{$p^*<0{,}4993$}: para $p=0{,}4993$,
+$N(2^{10301})>1$.
+\item \eC\ \eN\ $\sup_zN(z)=g(t)$, con lo que el umbral sería exactamente la solución de $g=1$, en
+$p^*\approx0{,}4992$.
+\end{itemize}
+
+\rot{Idea de la prueba} $N$ cuenta particiones binarias con pesos, y se calcula de arriba hacia abajo
+por los dígitos binarios de $z$ con dos operadores lineales. La cota superior de $p^*$ es un cálculo
+finito: se sigue una cadena de ``acarreos'' truncada, con cotas inferiores enteras, hasta que el valor
+pasa de 1.
+
+\rot{Verificación} El certificado y un verificador independiente están en \arch{certificado/}. No hay
+Lean. El certificado no puede bajar mucho más: en $p=0{,}499$ el límite $g$ es menor que 1.
+
+\rot{Estado} En exploración; resultado parcial. Nota y apunte en borrador.
+
+\rot{Qué queda abierto} Una cota superior rigurosa de $N$ (es decir, una cota inferior de $p^*$ mejor
+que $1/24$ en $t$) y la conjetura $\sup N=g$, reducida a una familia de desigualdades verificadas sólo
+numéricamente.
+
+\rot{Archivos} \arch{proyectos/06-apuestas-reactivas/}: \arch{PRUEBA.md}, \arch{INTENTOS.md},
+\arch{revision.md}, \arch{certificado/}, \arch{nota/main.tex}, \arch{apunte/apunte_apuestas_reactivas.tex}.
+
+% =====================================================================
+\subsection{Proyecto 07 --- Separación para el orden \texorpdfstring{$n$}{n}-convexo débil}\label{p07}
+% =====================================================================
+
+\rot{Origen} Radar R13. Su, Guan, Zou y Hu, \emph{Separation theorems for increasing convex and weak
+3-convex orders on real-valued random variables} \cite{SGZH2026}, §5, Conjeturas~5.1 y 5.2. Los autores
+señalan además que la prueba del resultado análogo en Denuit, Liu y Meyer \cite{DLM2014} para $n\ge4$
+``contains notable gaps''.
+
+\rot{Por qué} Son los órdenes $s$-convexos de uso actuarial \cite{DLS1998}. El caso $n=2$ es la
+separación clásica del orden stop-loss (dominancia estocástica seguida de orden convexo). Sobre un
+soporte finito, la existencia de la variable intermedia es un problema lineal, y un contraejemplo se
+certifica con un dual de Farkas: la técnica del Proyecto~02.
+
+\rot{Enunciado} $X\le_{n\text{-wcx}}Y$ (orden $n$-convexo débil) si los momentos de orden $1,\dots,n-2$
+coinciden y $\E(X-t)_+^{n-1}\le\E(Y-t)_+^{n-1}$ para todo $t$; $\le_{n\text{-cx}}$ pide además que
+coincida el momento de orden $n-1$. La Conjetura~5.1 dice: para $n>2$, $X\le_{n\text{-wcx}}Y$ si y sólo
+si existe $Z$ con $X\le_{(n-1)\text{-cx}}Z\le_{n\text{-cx}}Y$.
+
+\begin{teorema}[\eD\eL]\label{t07}
+La Conjetura~5.1 es falsa para $n=4$. Con las leyes en $\{0,\dots,5\}$
+\[
+X:\ \bigl(\tfrac3{50},0,\tfrac{11}{20},\tfrac1{100},\tfrac{19}{50},0\bigr),\qquad
+Y:\ \bigl(0,\tfrac{111}{400},0,\tfrac{119}{200},\tfrac1{20},\tfrac{31}{400}\bigr),
+\]
+vale $X\le_{4\text{-wcx}}Y$ y no existe ninguna variable real $Z$ con momento tercero finito tal que
+$X\le_{3\text{-cx}}Z\le_{4\text{-cx}}Y$.
+\end{teorema}
+
+También: contraejemplos para $n=6$, $8$ y $10$ \eD\eL; una familia explícita para \textbf{todo $n$ par
+$\ge4$} \eD\ (``Teorema 6''; el índice de proyectos todavía lo marca como sin revisar, pero la tercera
+ronda de revisión, del 02/12, lo cubre; su miembro $n=4$ está en Lean); la Conjetura~5.2 cae en cuatro casos \eD; y la corrección natural ``pedir que el soporte
+de $X$ esté dentro del rango de $Y$'' tampoco alcanza \eD\eL. La dirección ``$\Leftarrow$'' de la
+conjetura vale siempre.
+
+\rot{Idea de la prueba} El certificado es una función $\Psi$ (combinación de potencias truncadas con
+racionales chicos) con $\Psi\le0$ en todo $\R$ y tal que toda $Z$ admisible tendría
+$\E\Psi(Z)\ge1467/2.000.000>0$. Usa sólo los tres momentos, el orden 3-convexo en dos puntos y el
+4-convexo en otros dos. Vale para toda $Z$ real, no sólo para las de una grilla. La familia general usa
+un ``lema del toque'': se fuerza a que la diferencia de colas integradas se anule en un punto, lo que
+deja a $Z$ sin lugar.
+
+\rot{Verificación} Seis archivos Lean en \arch{lean/} (\arch{Contraejemplo.lean},
+\arch{ContraejemploN6.lean}, \arch{ContraejemploN8.lean}, \arch{ContraejemploN10.lean},
+\arch{Casco.lean}, \arch{FamiliaN4.lean}), generados automáticamente a partir de los certificados, sin
+\texttt{sorry}. En Lean el enunciado es sobre medidas de probabilidad en $\R$; el paso de variable
+aleatoria a su ley queda en papel. Cuatro rondas de revisión.
+
+\rot{Estado} Conjetura refutada para $n$ par. Nota y apunte en borrador.
+
+\rot{Qué queda abierto} \textbf{$n$ impar.} Con $n=5$ y $7$ no se encontraron contraejemplos en unos
+2.650 pares \eN, y se probó que con $n$ impar ningún certificado de Farkas del tipo usado puede existir
+\eD\ (sin revisar, según el README del proyecto). La conjetura propia es que 5.1 vale para $n$ impar \eC. Además: el artículo de Denuit,
+Liu y Meyer no se pudo leer (muro de pago); \emph{si} su definición coincide con la de Su et al., el
+contraejemplo contradice también su enunciado para $s=4$. Queda a verificar con el texto.
+
+\rot{Archivos} \arch{proyectos/07-separacion-n-convexo/}: \arch{TEOREMA.md}, \arch{revision.md} a
+\arch{revision_4.md}, \arch{lean/}, \arch{nota/main.tex}, \arch{apunte/apunte_separacion_n_convexo.tex}.

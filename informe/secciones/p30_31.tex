@@ -1,0 +1,272 @@
+% =====================================================================
+\subsection{Proyecto 30 --- Estables positivas y la clase ``super Cauchy'' (Müller)}\label{p30}
+% =====================================================================
+
+\rot{Origen} Radar R32. Müller, \emph{Some remarks on the effect of risk sharing and diversification for
+infinite mean risks}, ASTIN Bulletin \cite{Muller2025}, Sección~4. Ahí pregunta si toda ley estable de la
+clase $\mathcal D^-$ es super Cauchy, dice que hay experimentos numéricos a favor para las estables
+positivas ($\alpha<1$, $\beta=1$), y pregunta también si, con índice $\alpha=1$, la familia $S(1,\beta)$
+crece con $\beta$ en el orden de asimetría.
+
+\rot{Por qué} Es la ``trampa de no diversificación'': con riesgos de media infinita (catástrofes,
+riesgos operativos extremos, ciberriesgo), repartir una exposición entre varios riesgos independientes
+puede \emph{empeorar} la posición. Conecta con el Proyecto~05. El cálculo del radar, con dos métodos
+independientes, mostraba que la conjetura falla cerca de $\alpha=1$; faltaba un certificado riguroso.
+
+\rot{Definiciones}
+\begin{itemize}
+\item $\mathcal D^-$ es la clase de leyes $X$ tales que $X\st\sum_i\theta_iX_i$ para toda combinación
+convexa de copias independientes: cualquier promedio es estocásticamente \emph{mayor} que una sola
+copia. La Cauchy es el caso de borde (el promedio tiene la misma ley).
+\item Orden de transformación convexa (van Zwet): $F\sk G$ si $G^{-1}\circ F$ es convexa; equivale a que
+$Y\overset d=\varphi(X)$ con $\varphi$ creciente y convexa. Dice que $G$ es ``más asimétrica a la
+derecha'' que $F$.
+\item $G$ es \emph{super Cauchy} si la Cauchy estándar $F_C$ cumple $F_C\sk G$. Müller prueba que toda
+ley super Cauchy está en $\mathcal D^-$, y que las estables de $\mathcal D^-$ son $S(\alpha,1)$ con
+$\alpha<1$ y $S(1,\beta)$ con $\beta\ge0$.
+\item $Z_\alpha$ es la estable positiva con $\E e^{-tZ_\alpha}=e^{-t^\alpha}$; coincide con $S(\alpha,1)$
+salvo una transformación afín creciente, que el orden no ve.
+\end{itemize}
+
+\rot{Enunciado}
+\begin{lema}[criterio; \eD]\label{l30:K}
+Sea $G$ con densidad $g$ y $K=F_C^{-1}\circ G=-\cot(\pi G)$. Entonces $G$ es super Cauchy si y sólo si
+$K$ es cóncava; equivalentemente (criterio (6) de Müller), $r=\sin^2(\pi G)/(\pi g)$ es no decreciente.
+\end{lema}
+\begin{teorema}[contraejemplo; \eD, asistido por computadora con aritmética de intervalos, revisado]\label{t30:contra}
+$Z_{24/25}$ y $Z_{97/100}$ no son super Cauchy. Por lo tanto la primera pregunta de Müller tiene
+respuesta negativa ya dentro de la familia $\alpha<1$, $\beta=1$.
+\end{teorema}
+\begin{teorema}[resultado positivo; \eD, dado un teorema de Simon, revisado]\label{t30:mitad}
+Para todo $\alpha\in(0,\tfrac12]$, $Z_\alpha$ es super Cauchy.
+\end{teorema}
+Además: el umbral numérico es $\alpha^*\approx0{,}95534$ \eN\ (por debajo no se encontraron violaciones,
+por encima sí); el intervalo $(\tfrac12,\alpha^*)$ queda abierto.
+
+\rot{Lo que ya estaba (Paiva)} El barrido de Zenodo del 03/12 encontró que Paiva \cite{Paiva2026}
+(versión del 23/11/2026, Proposición~3.6, dentro de un trabajo largo sobre otro tema, sin arbitraje)
+prueba: (a) que la ley de Lévy ($\alpha=\tfrac12$) es super Cauchy; (b) que $S(\alpha,\beta_1)$ no es
+menor que $S(\alpha,\beta_2)$ en el orden de asimetría para $\beta_1<\beta_2$, de donde ninguna
+$S(1,\beta)$ con $\beta\in(0,1]$ es super Cauchy. Eso responde la segunda pregunta de Müller y la primera
+con índice uno. En este proyecto se habían probado las mismas cosas por otro camino (por la cola
+izquierda, en vez de la derecha), antes de encontrar el registro: \textbf{quedan como pruebas
+alternativas y se acredita a Paiva}. Paiva no compara la Cauchy con $Z_\alpha$ para $\alpha<1$, que es
+lo que hacen los Teoremas~\ref{t30:contra} y~\ref{t30:mitad}. Otra pregunta de Müller, sobre leyes
+discretas, la respondieron Wang y Guo \cite{WangGuo2026} y el propio Müller \cite{Muller2026}.
+
+\rot{Idea de la prueba} \emph{El contraejemplo.} Para mostrar que $K$ no es cóncava alcanzan tres puntos
+$s_1<s_2<s_3$ con la cuerda por encima del valor intermedio:
+\[
+\frac{(s_3-s_2)K(s_1)+(s_2-s_1)K(s_3)}{s_3-s_1}-K(s_2)>0 .
+\]
+Si $G$ se puede encerrar en intervalos rigurosos en esos tres puntos, la refutación es una prueba. $G$
+se calcula con la serie convergente de la cola (Feller \cite{Feller1971}),
+\[
+1-G(s)=\frac1\pi\sum_{n\ge1}\frac{(-1)^{n+1}}{n!}\,\Gamma(n\alpha)\sin(n\pi\alpha)\,s^{-n\alpha},
+\]
+truncada en 400 términos, con una cota explícita del resto (menor que $10^{-32}$ en los puntos usados)
+y sumada con aritmética de intervalos de 40 dígitos.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+$\alpha$ & $(s_1,s_2,s_3)$ & valor de la expresión\\
+\midrule
+$24/25$ & $(5/4,\ 7/5,\ 31/20)$ & $8{,}1618\times10^{-4}>0$\\
+$97/100$ & $(6/5,\ 3/2,\ 2)$ & $1{,}1119\times10^{-2}>0$\\
+$1/2$ (control) & $(2,\ 3,\ 4)$ & $-3{,}22\times10^{-2}<0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Los intervalos tienen ancho menor que $10^{-30}$, así que el signo es seguro.
+
+\emph{El resultado positivo.} Se pasa a $Y=\log Z_\alpha$, con densidad $\tilde f$, función de
+distribución $\tilde F$, puntaje $\ell=(\log\tilde f)'$ y tasa de falla $h$. El criterio se convierte en
+\[
+\ell(y)-1\ \le\ 2\pi\,\tilde f(y)\cot\bigl(\pi\tilde F(y)\bigr)\qquad\text{para todo }y.
+\]
+El único dato externo es un teorema de Simon \cite{Simon2011}: $\log Z_\alpha$ tiene densidad
+log-cóncava si y sólo si $\alpha\le\tfrac12$. Con eso se prueban tres cotas: (i) la tasa de falla cumple
+$h\le\alpha$ (es no decreciente y, por el comportamiento de la cola, tiende a $\alpha$); (ii)
+$\tilde f\le\frac{\alpha}{(1-\alpha)e}$, por la representación de Kanter \cite{Kanter1975}; (iii)
+$\Var Y=\frac{\pi^2}6(\alpha^{-2}-1)$, que acota por abajo el pico de la densidad. La desigualdad se
+revisa en cuatro casos según el signo de $\ell$ y si $\tilde F$ está antes o después de $\tfrac12$. El
+caso difícil es la zona a la izquierda de la moda con $\tilde F>\tfrac12$: ahí hace falta saber que a la
+derecha de la moda queda bastante masa, y las cotas (i) y (iii) juntas dan
+$1-\tilde F(\text{moda})\ge1/(\pi\sqrt2)\approx0{,}2251$, que supera lo necesario ($0{,}2184$).
+
+\rot{Verificación} Sin Lean. La revisión independiente (\arch{revision.md}) recalculó $G$ por la serie
+con su propio corte y por la integral de Kanter, obtuvo los mismos valores, volvió a certificar el
+margen del caso difícil con intervalos propios y \textbf{no encontró errores matemáticos}; sus
+observaciones fueron de citas, de rótulos y de novedad (registra el antecedente de Paiva). Una
+cita no se pudo confirmar: una cota para densidades log-cóncavas que se había atribuido a una
+referencia; se reemplazó por el lema (ii). Auditoría de la nota aplicada.
+
+El índice general de proyectos todavía dice ``en revisión'' y ``sin revisión'' para algunas piezas; el
+README del proyecto y la revisión son posteriores y registran todo como revisado.
+
+\rot{Estado} Dos resultados propios sin antecedente encontrado (contraejemplo con $\alpha=24/25$ y
+resultado positivo para $\alpha\le\tfrac12$), revisados; el umbral $\alpha^*$ es numérico. Nota y apunte.
+Borrador de mail a Müller, sin enviar. El README pide \emph{volver a chequear la novedad antes de
+cualquier envío}.
+
+\rot{Qué queda abierto} El intervalo $(\tfrac12,\alpha^*)$: ¿$Z_\alpha$ es super Cauchy ahí? \eC, con
+evidencia numérica a favor. Probar que hay un umbral único. Un certificado riguroso para $\alpha$ más
+cerca de $\alpha^*$.
+
+\rot{Archivos} \arch{proyectos/30-estables-super-cauchy/}: \arch{PRUEBA.md} a \arch{PRUEBA_4.md},
+\arch{revision.md}, \arch{auditoria_nota.md}, \arch{nota/main.tex},
+\arch{apunte/apunte_estables_super_cauchy.tex}; antecedentes en
+\arch{proyectos/relevamientos/prior_art_zenodo.md}.
+
+% =====================================================================
+\subsection{Proyecto 31 --- Costo convexo con incertidumbre: la pregunta 4 de Koike, Lin y Wang}\label{p31}
+% =====================================================================
+
+\rot{Origen} Radar R33. Koike, Lin y Wang, \emph{Joint mixability and notions of negative dependence},
+Mathematics of Operations Research \cite{KLW2024}, §6 (Conclusión), ítem~4, textual:
+\begin{quote}\small
+``Assuming homogeneous marginals, does an exchangeable joint mix solve problem [el problema de
+minimización con incertidumbre] for a general convex cost function $f$? In Theorem [4], we showed that
+this holds true for quadratic cost. We also know that a joint mix is an optimizer for the general convex
+cost problem without uncertainty. These observations seem to hint at the possible optimality of some
+exchangeable joint mix for general convex cost under uncertainty, but we do not have a proof.''
+\end{quote}
+La numeración de teoremas es la de la versión~4 de arXiv; la de la revista no se chequeó.
+
+\rot{Por qué} Es la pregunta que mejor junta los temas del proyecto: mezclas conjuntas (la dependencia
+negativa extrema del Proyecto~02), costos convexos y transporte multimarginal con certificados
+exactos. El radar la encontró el 03/12 al releer el artículo fuente del Proyecto~19 y vio enseguida un
+candidato a contraejemplo con $n=3$. Antes de trabajar se cotejó el enunciado en el código fuente, por
+si había una mala lectura; no la había: la minimización es sobre \emph{todos} los acoplamientos, no sólo
+sobre las mezclas conjuntas.
+
+\rot{Enunciado} Sean $X_1,\dots,X_n$ con la misma ley $F$ y dependencia libre, $f$ convexa y, para un
+grupo $K\subseteq\{1,\dots,n\}$, $S_K=\sum_{i\in K}X_i$. Si no se sabe qué grupo va a participar, se toma
+un conjunto $\M$ de probabilidades sobre los grupos y se minimiza el peor caso:
+\[
+\min_{X_i\sim F}\ \sup_{\mu\in\M}\ \sum_K\E f(S_K)\,\mu(K).
+\]
+Dos casos: $\M_k$ (grupos de tamaño $k$; el objetivo es $\max_{|K|=k}\E f(S_K)$) y $\M_{\mathrm{all}}$
+(cualquier grupo). Una \emph{mezcla conjunta} (JM) es un acoplamiento con $S_{\{1,\dots,n\}}$ constante,
+y $F$ es \emph{$n$-completamente mezclable} si existe alguna. Sin incertidumbre toda JM es óptima, por
+Jensen. Koike, Lin y Wang prueban (Teorema~4) que con $f(x)=x^2$ y $\M$ simétrico toda JM
+intercambiable es óptima.
+
+\begin{teorema}[contraejemplo mínimo; \eD\eL, revisado]\label{t31:min}
+Sean $n=3$, $F$ uniforme en $\{0,1,2\}$, $k=2$ y $f(x)=(x-2)_+$.
+\begin{itemize}
+\item Toda JM da $\E f(X_i+X_j)=\tfrac13$ en cada par.
+\item El acoplamiento que elige con probabilidad $\tfrac13$ cada una de las ternas $(0,0,2)$, $(0,2,2)$
+y $(1,1,1)$ y la permuta al azar da $\tfrac29$ en cada par, y $\tfrac29$ es el óptimo.
+\end{itemize}
+Por lo tanto ninguna mezcla conjunta es óptima: la respuesta a la pregunta es \textbf{no}.
+\end{teorema}
+
+La respuesta sigue siendo no con $f$ estrictamente convexa y suave, y con $\M_{\mathrm{all}}$. Todos
+los valores de la tabla son exactos, con certificados racionales primal y dual \eD, revisados:
+\begin{center}\small
+\begin{tabular}{@{}cllccc@{}}
+\toprule
+$n$ & $F$ uniforme en & $\M$ & $f$ & óptimo & mejor JM\\
+\midrule
+3 & $\{0,1,2\}$ & $\M_2$ & $(x-2)_+$ & $2/9$ & $1/3$\\
+3 & $\{0,1,2\}$ & $\M_2$ & $(x-2)_++x^2/4$ & $13/9$ & $3/2$\\
+4 & $\{0,1,2,3\}$ & $\M_2$ & $(x-2)_+$ & $13/12$ & $10/9$\\
+4 & $\{0,1,2,3\}$ & $\M_3$ & $3^x$ & $531/2$ & $270$\\
+3 & $\{-2,\dots,2\}$ & $\M_2$ & $2^x$ & $179/120$ & $31/20$\\
+3 & $\{-2,\dots,2\}$ & $\M_2$ & $3^x$ & $307/135$ & $121/45$\\
+3 & $\{-1,0,2\}$ & $\M_{\mathrm{all}}$ & $|x|$ & $10/9$ & $4/3$\\
+4 & $\{-\tfrac32,-\tfrac12,\tfrac12,\tfrac32\}$ & $\M_{\mathrm{all}}$ & $(x-\tfrac32)_+$ & $1/14$ & $1/12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con $f=x^2$, las mismas cuentas devuelven el valor de la JM, como dice el Teorema~4 de la fuente.
+
+\begin{proposicion}[el caso más chico, completo; \eD, cálculo exacto, revisado]
+Sean $n=3$, $F$ uniforme en $\{0,1,2\}$, $\M_2$ y $f$ convexa. Alguna JM es óptima si y sólo si
+$\Delta^2f(2)\le\Delta^2f(1)+\Delta^2f(3)$, donde $\Delta^2f$ es la segunda diferencia.
+\end{proposicion}
+
+Para la caracterización general, sea $\mathcal F_U$ la clase de las mezclas
+$\frac1n\sum_{l=1}^n\Unif[x_l-h,x_l+h]$ (centros libres, mismo ancho). Se dice que $f$ es \emph{válida}
+para $(n,k)$ si, para \emph{toda} $F\in\mathcal F_U$ que sea $n$-completamente mezclable, alguna JM es
+óptima con $\M_k$. Es una propiedad de $f$ sola.
+
+\begin{teorema}[caracterización; \eD, tres rondas de revisión]\label{t31:car}
+Sean $n\ge3$ y $2\le k\le n-1$. Una $f$ convexa es válida para $(n,k)$ si y sólo si es cuadrática:
+$f(x)=\alpha x^2+\beta x+\gamma$ con $\alpha\ge0$.
+\end{teorema}
+Con $k=1$ o $k=n$ cualquier $f$ convexa sirve. La caracterización vale igual para toda clase de
+marginales completamente mezclables de varianza finita que contenga a $\mathcal F_U$ (por ejemplo, todas
+las que tienen densidad). En cambio, para una $F$ \emph{fija} una $f$ no cuadrática puede tener JM
+óptima, como muestra la proposición.
+
+\rot{Idea de la prueba} \emph{Reducción.} Con $\M$ simétrico, el objetivo es convexo e invariante por
+permutaciones, así que se puede simetrizar sin empeorar, y una JM simetrizada sigue siendo JM
+(Proposición~5 de la fuente). Con $\M_k$ el problema pasa a ser un transporte multimarginal clásico, con
+costo igual al promedio de $f(S_K)$ sobre los grupos de tamaño $k$. Las cotas inferiores salen por
+dualidad: una función $\varphi$ con $\sum_i\varphi(x_i)\le$ costo en todos los puntos.
+
+\emph{El contraejemplo.} En una JM con $n=3$ la suma es 3, así que cada par suma $3-X_l$, uniforme en
+$\{1,2,3\}$, con colas en 1 y en 3. El otro acoplamiento junta casi toda la masa de los pares en 2
+(suma de par igual a 0, 2 y 4 con probabilidades $\tfrac19,\tfrac79,\tfrac19$), justo en el quiebre de
+$f$. A cambio, la varianza de los pares es más grande, que es lo que mira $x^2$. La optimalidad de
+$\tfrac29$ la da el dual $\varphi=(-\tfrac29,0,\tfrac49)$, verificado en los 27 puntos.
+
+\emph{La caracterización, parte regular.} Se escribe $f''=g\,dx+\nu_s$ (parte absolutamente continua más
+parte singular). Para probar que $g$ es constante se usan cúmulos chicos alrededor de dos centros $p$ y
+$p'$ y un acoplamiento ``esférico'': si $\xi$ es uniforme en la esfera, por el teorema de Arquímedes
+$\langle u,\xi\rangle$ es uniforme en $[-|u|,|u|]$, y con vectores unitarios $u_l$ se obtienen
+desplazamientos uniformes cuya dependencia se controla con un solo parámetro $r=|\sum_{l\ge2}u_l|$. Las
+JM corresponden a $r=1$. Desarrollando el costo a segundo orden en el ancho $h$ (con el teorema de
+Alexandrov para funciones convexas), la derivada en $r=1$ del término de orden $h^2$ es
+$\binom{n-3}{k-2}\bigl(g(b)-g(a)\bigr)$, donde $a$ y $b$ son los dos centros posibles de un grupo. Si
+$g(a)\ne g(b)$, mover $r$ un poco desde 1 baja el costo por debajo del de \emph{toda} JM.
+
+\emph{La caracterización, parte singular.} Si $\nu_s\ne0$, hay un punto $a$ donde $\nu_s$ tiene densidad
+infinita. Se ponen $k-1$ cúmulos en $p$ y $n-k+1$ en $p'$ con $(k-1)p+p'=a$, y se construye un
+acoplamiento (que no es JM) en el que cada grupo crítico suma \emph{exactamente} $a$. Toda JM, en
+cambio, tiene dispersión positiva alrededor de $a$ en esos grupos, y la parte singular le cobra un costo
+de orden mayor que $h^2$. Para $h$ chico, el acoplamiento le gana a toda JM.
+
+\emph{La recíproca} es el Teorema~4 de Koike, Lin y Wang.
+
+\rot{Verificación}
+\begin{itemize}
+\item \eL\ \arch{lean/KLWPregunta4.lean}, sobre $\Q$: el caso $n=3$ completo. \texttt{jm\_valor} (toda JM
+da $\tfrac13$), \texttt{cota\_inferior} (todo acoplamiento da al menos $\tfrac29$),
+\texttt{acoplamiento\_wstar} (el acoplamiento explícito da $\tfrac29$) y \texttt{ninguna\_jm\_optima}.
+Sin \texttt{sorry}. Lean cubre sólo $n=3$.
+\item \emph{Revisión 1} (\arch{revision.md}): reprodujo las ocho filas de la tabla con programas lineales
+exactos propios, \emph{sin imponer simetría}, verificó 16 de 16 certificados y la proposición del caso
+chico.
+\item \emph{Revisión 2} (\arch{revision_2.md}): rehízo la prueba de la parte regular y confirmó a 50
+dígitos las constantes del término de orden $h^2$.
+\item \emph{Revisión 3} (\arch{revision_3.md}): rehízo las dos pruebas de la parte singular (con anchos
+iguales y con anchos libres), certificó en exacto 13 programas lineales de control y confirmó a 50
+dígitos el orden de la brecha con un átomo. Un ejemplo exacto: $f=x^2+x_+$, $n=4$, $k=2$; el óptimo es
+$76/75$, la mejor JM da $51/50$, y la brecha es $1/150$.
+\item \emph{Auditoría de la nota}: sin objeciones matemáticas; correcciones menores aplicadas. La
+auditoría declara un conflicto de interés: la hizo el mismo agente que escribió las tres revisiones, así
+que no es una verificación independiente de ellas.
+\end{itemize}
+
+\rot{Estado} Respondida negativamente, con caracterización completa en $\mathcal F_U$, todo revisado. El
+barrido de Zenodo no encontró antecedentes. Nota y apunte. Borrador de mail a los autores, sin enviar.
+Es, junto con el Proyecto~02, el resultado más fuerte del período.
+
+\rot{Qué queda abierto}
+\begin{itemize}
+\item Clases de marginales que no contienen a $\mathcal F_U$: leyes en una red (donde aparecen
+artefactos periódicos), unimodales, o una familia paramétrica fija.
+\item Otros conjuntos de incertidumbre: $\M_{\mathrm{all}}$ y otros simétricos. Hay contraejemplos, no
+caracterización.
+\item Para una $f$ no cuadrática fija, describir las $F$ con JM óptima. Sólo está hecho el caso más
+chico.
+\end{itemize}
+
+\rot{Archivos} En \arch{proyectos/31-klw-costo-convexo/}: el \arch{README.md}, los archivos
+\arch{caracterizacion/CARACTERIZACION.md}, \arch{caracterizacion/SINGULAR.md},
+\arch{caracterizacion/ANCHOS_IGUALES.md}, \arch{revision.md}, \arch{revision_2.md}, \arch{revision_3.md},
+\arch{auditoria_nota.md}, \arch{lean/KLWPregunta4.lean}, \arch{nota/main.tex},
+\arch{apunte/apunte_klw_costo_convexo.tex}.

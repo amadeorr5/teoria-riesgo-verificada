@@ -1,0 +1,319 @@
+% =====================================================================
+\subsection{Proyecto 25 --- Peor caso de RVaR bajo DFR y otras nociones de envejecimiento}\label{p25}
+% =====================================================================
+
+\rot{Origen} Radar R20. Su, Hu y Zou, \emph{Extreme-case Range Value-at-Risk under increasing failure
+rate} \cite{SHZ2025}, Conclusión: ``How to find the extreme-case RVaR under the mean/variance ambiguity
+sets of distributions with DFR property or other ageing notions?''. Los autores resuelven el caso de
+tasa de falla creciente (IFR) y dicen que el resto es tema de su investigación en curso.
+
+\rot{Por qué} Es el ítem más actuarial de los que quedaban el 03/12: un actuario conoce la media (y
+quizás la varianza) de una pérdida y sabe que su ley tiene tasa de falla decreciente (DFR), como las
+mezclas de exponenciales; ¿cuánto puede valer, como máximo y como mínimo, una medida de riesgo como el
+RVaR? El riesgo de la elección era conocido: competencia anunciada por los propios autores.
+
+\rot{Enunciado} $\RVaR_{\alpha,\beta}(X)=\frac1{\beta-\alpha}\int_\alpha^\beta\VaR_u(X)\,du$, que
+interpola entre el VaR ($\beta\downarrow\alpha$) y el TVaR ($\beta=1$). Se normaliza la media a 1. Sean
+$y_u=-\ln(1-u)$ (el cuantil de la exponencial estándar) y
+\[
+\kappa=\RVaR_{\alpha,\beta}(\Exp(1))=\frac{(1-\alpha)(1+y_\alpha)-(1-\beta)(1+y_\beta)}{\beta-\alpha}.
+\]
+
+\begin{teorema}[DFR, sólo la media; \eD, revisado]\label{t25:media}
+Sobre las leyes DFR con media 1: el supremo de $\RVaR_{\alpha,\beta}$ es $\kappa$ si $\kappa\le1$
+(alcanzado por la exponencial) y $e^{\kappa-1}$ si $\kappa\ge1$, alcanzado por la mezcla
+$(1-p)\delta_0+p\,\Exp(\text{media }1/p)$ con $p=e^{1-\kappa}$. El ínfimo es 0 si $\beta<1$, y
+$1+y_\alpha$ si $\beta=1$.
+\end{teorema}
+\begin{teorema}[DFR, media y segundo momento $m_2>2$, $\beta<1$; \eD\eN, revisado]\label{t25:mv}
+El supremo $V(m_2)$ tiene tres regímenes:
+\begin{enumerate}
+\item si $m_2\ge2e^{\kappa-1}$ (o $\kappa\le1$), el segundo momento no restringe y
+$V=\max(\kappa,e^{\kappa-1})$;
+\item si $\max(2,2e^{\kappa-2})\le m_2\le2e^{\kappa-1}$,
+$V(m_2)=\dfrac{m_2}2\Bigl(\kappa-\ln\dfrac{m_2}2\Bigr)$, con extremo átomo más exponencial;
+\item si $\kappa>2$ y $m_2<2e^{\kappa-2}$, el extremo tiene tasa de falla de dos escalones y el valor
+sale de una ecuación escalar con raíz única.
+\end{enumerate}
+El ínfimo vale 0 si y sólo si $m_2\ge2/(1-\beta)$; por debajo, el minimizador es único y también es de
+la familia de dos escalones.
+\end{teorema}
+\begin{teorema}[otras clases, sólo la media; \eD, revisado]\label{t25:otras}
+Con $\delta=(1-\beta)(y_\beta-y_\alpha)/(\beta-\alpha)$:
+\begin{itemize}
+\item \textbf{DFRA} (tasa de falla decreciente en promedio): $\sup=\kappa/\bigl((1-\alpha)(1+y_\alpha)\bigr)$.
+Con media y segundo momento hay también forma cerrada.
+\item \textbf{NWUE}: $\sup=\frac1{1-\alpha}-\delta$.
+\item \textbf{IMRL}: el mismo supremo que DFR.
+\item \textbf{DMRL}: $\sup=1+y_\alpha$ e $\inf=\min(1,\kappa)$.
+\end{itemize}
+\end{teorema}
+\begin{proposicion}[NWU; \eD, revisado]
+$\sup_{\mathrm{NWU}}\RVaR_{\alpha,\beta}=\alpha/(1-\alpha)$, alcanzado por una ley geométrica, si y sólo
+si $\beta\le\beta^*=\alpha+\alpha^2(1-\alpha)/(2-\alpha)$.
+\end{proposicion}
+Además, NWUE y DMRL con media y segundo momento tienen fórmulas cerradas \eD\eN\ que quedaron
+\textbf{sin revisión} (la ronda correspondiente se cortó el 03/12).
+
+\rot{Idea de la prueba} Todo sale de una observación: si $Y$ es exponencial estándar y
+$\Lambda=-\ln\bar F$ es la tasa acumulada, entonces $X\overset d=g(Y)$ con $g=\Lambda^{-1}$, y
+\emph{DFR equivale a que $g$ sea convexa} con $g(0)=0$. Toda función así es una suma de ``rampas''
+$(y-c)_+$. La media y el RVaR son \emph{lineales} en $g$, porque el cuantil de $g(Y)$ es $g(y_u)$.
+Entonces optimizar sobre leyes DFR con media dada es optimizar una función lineal sobre un cono, y el
+óptimo está en una sola rampa: un átomo en 0 más una exponencial. El RVaR de la rampa normalizada con
+quiebre en $c$ es $r(c)=e^c(\kappa-c)$ para $c\le y_\alpha$, y se maximiza en $c=(\kappa-1)_+$. Con el
+segundo momento, que es cuadrático en $g$, aparecen extremos con dos rampas y se usa un argumento de
+multiplicadores. Las otras clases de envejecimiento se traducen de la misma forma a condiciones sobre
+$g$ o sobre $\tau(y)=\TVaR_{1-e^{-y}}$ (por ejemplo, DFRA equivale a que $g(y)/y$ sea no decreciente).
+
+\rot{Verificación} Sin Lean. Controles numéricos de cada fórmula. Siete rondas de revisión
+(\arch{revision.md} a \arch{revision_7.md}); una octava quedó sin terminar. La revisión~4 verificó que
+el caso VaR bajo DFRA es clásico (Sengupta \cite{Sengupta1994}).
+
+\rot{Novedad, encuadrada} Las piezas son clásicas: para el VaR ($\beta\downarrow\alpha$) se recupera la
+cota de Barlow y Marshall \cite{BM1964a,BM1964b}, y la representación por la tasa acumulada es estándar.
+Lo propio son las formas cerradas para $0<\alpha<\beta<1$ y el tratamiento conjunto de las distintas
+clases. Hay dos convenciones: si se exige densidad, algunos supremos no se alcanzan; si se admite un
+átomo en 0, sí, con los mismos valores.
+
+\rot{Estado} Respondido para $\beta<1$ en las clases listadas. El índice del proyecto lo marca
+``pausado''. Nota y apunte.
+
+\rot{Qué queda abierto} El supremo exacto bajo NWU cuando $\beta>\beta^*$ \eC. Una primera conjetura
+propia (que el peor caso NWU coincide con el DFRA) resultó falsa. También: IMRL con segundo momento, el
+ínfimo bajo NBUE, y la revisión del último teorema.
+
+\rot{Archivos} \arch{proyectos/25-rvar-dfr/}: \arch{PRUEBA.md}, las siete revisiones,
+\arch{auditoria_nota.md}, \arch{nota/main.tex}, \arch{apunte/apunte_rvar_dfr.tex}.
+
+% =====================================================================
+\subsection{Proyecto 26 --- La Conjetura 1 de Poudyal: media truncada con datos agrupados}\label{p26}
+% =====================================================================
+
+\rot{Origen} Radar R29. Poudyal, \emph{Robust Estimation of the Tail Index of a Single Parameter Pareto
+Distribution from Grouped Data}, Risks \cite{Poudyal2024}, Conjetura~1 (en la numeración de la versión~4
+de arXiv, Conjetura~3.1). El autor escribe: ``Due to the intense nature of the function
+$g_{tT}(\theta)$, it is complicated to come up with an analytic justification'', y su Teorema~1
+(existencia y unicidad del estimador) la supone.
+
+\rot{Por qué} Es un problema de estimación actuarial con datos agrupados (sólo se sabe cuántos siniestros
+cayeron en cada tramo), publicado en una revista de acceso abierto, y cae con la herramienta más
+habitual de los órdenes estocásticos: la razón de verosimilitud. El radar ya tenía el argumento en
+pocas líneas.
+
+\rot{Enunciado} Bordes de grupo $0=c_0<c_1<\dots<c_m$; la \emph{ojiva} reparte la masa de cada grupo de
+manera uniforme dentro del grupo. Para una ventana $[t,T]$ con
+$c_{l-1}<t\le c_l\le c_r<T\le c_{r+1}$, y con $p_i=F(c_i\mid\theta)$, $P_i=p_i-p_{i-1}$, la media de la
+ojiva truncada a la ventana es
+\[
+g_{tT}(\theta)=\frac{u_lP_l+\sum_{i=l+1}^{r}v_iP_i+z_rP_{r+1}}{A_2p_r+B_2p_{r+1}-A_1p_{l-1}-B_1p_l},
+\]
+con constantes explícitas que dependen sólo de los bordes y de la ventana. El artículo trabaja con
+$F(x\mid\theta)=1-e^{-x/\theta}$ (el logaritmo de una Pareto de índice de cola $1/\theta$). La conjetura
+dice que $g_{tT}$ es estrictamente creciente en $\theta$.
+
+\begin{teorema}[\eD, revisado; caso exponencial \eL]\label{t26}
+Si la familia $\{F(\cdot\mid\theta)\}$ tiene razón de verosimilitud monótona (MLR) creciente y la ventana
+corta \textbf{al menos dos grupos en longitud positiva}, entonces $g_{tT}$ es no decreciente en
+$\theta$; si la MLR es estricta en $[c_{l-1},c_{r+1}]$, es estrictamente creciente. En particular, para
+la exponencial la Conjetura~1 vale siempre que $t<c_l$ o $r>l$.
+\end{teorema}
+Si la ventana corta un solo grupo, $g_{tT}$ es constante (el punto medio del trozo) y la conjetura,
+tomada literalmente, falla. Eso incluye el caso $t=c_l$, $r=l$, que los índices del artículo admiten.
+Sin MLR puede fallar: con una lognormal en el parámetro de dispersión, $g$ sube y después baja \eN.
+Como subproducto, $g_{tT}(\theta)\to(t+T)/2$ cuando $\theta\to\infty$, y el estimador existe y es único
+si y sólo si la media observada cae estrictamente entre los dos límites.
+
+\rot{Idea de la prueba} Tres pasos cortos.
+\begin{enumerate}
+\item \emph{La fórmula es la media de una mezcla.} Los ``trozos'' son los pedazos de la ventana dentro de
+cada grupo. Si el trozo $k$ ocupa una fracción $\alpha_k$ de su grupo $i_k$ y tiene punto medio $m_k$,
+\[
+g_{tT}(\theta)=\frac{\sum_k\alpha_kP_{i_k}(\theta)\,m_k}{\sum_k\alpha_kP_{i_k}(\theta)} .
+\]
+Los puntos medios están fijos y ordenados; lo único que mueve $\theta$ son los pesos.
+\item \emph{Los pesos se corren a la derecha.} Si la familia es MLR, las probabilidades de grupos
+ordenados son TP2: para $a<b\le c<d$ y $\theta<\theta'$,
+$P_{[a,b]}(\theta)P_{[c,d]}(\theta')\ge P_{[a,b]}(\theta')P_{[c,d]}(\theta)$. Es la fórmula de composición
+de Karlin \cite{Karlin1968}; dicho en órdenes estocásticos \cite{SS2007}, la ley de ``en qué grupo cae
+$X$'' crece en orden de razón de verosimilitud.
+\item \emph{Una media ponderada de valores crecientes, con pesos que crecen en ese orden, crece.} Es una
+identidad: $\sum_{i,j}(w'_iw_j-w'_jw_i)(m_i-m_j)$ es el doble de la diferencia de medias, y cada término
+es no negativo.
+\end{enumerate}
+
+\rot{Verificación} \eL\ \arch{lean/ConjeturaCompleta.lean}: define $g_{tT}$ \emph{literalmente} con la
+fórmula del artículo para la exponencial, prueba el paso~1 y el teorema \texttt{conjetura\_1}; incluye
+\texttt{borde\_constante} (el caso en que la hipótesis de dos grupos falla y $g$ es constante). En Lean
+el paso~2 se hace sin integrales dobles, con el teorema del valor medio de Cauchy. Un chequeo
+independiente (\arch{revision_lean.md}) comparó la fórmula de Lean con el código fuente del artículo
+término a término. Lean cubre sólo la exponencial; excluye el último grupo abierto y $t=0$. Control
+numérico previo: 5.965 casos sin violaciones. Una ronda de revisión de la prueba y tres pasadas de
+auditoría de la nota.
+
+\rot{Estado} Resuelta y revisada. Nota (tres páginas) y apunte. Las herramientas son clásicas: el aporte
+es corto y definitivo, no una técnica nueva. Hay un borrador de mail al autor, sin enviar.
+
+\rot{Qué queda abierto} Nada matemático. Elegir el canal: un comentario en la revista o el mail.
+
+\rot{Archivos} \arch{proyectos/26-poudyal-media-truncada/}: \arch{PRUEBA.md}, \arch{revision.md},
+\arch{revision_lean.md}, \arch{auditoria_nota.md}, \arch{lean/ConjeturaPoudyal.lean},
+\arch{lean/ConjeturaCompleta.lean}, \arch{nota/main.tex}, \arch{apunte/apunte_poudyal_media_truncada.tex}.
+
+% =====================================================================
+\subsection{Proyecto 27 --- La conjetura de Doumas (coleccionista de cupones)}\label{p27}
+% =====================================================================
+
+\rot{Origen} Radar R30. Doumas \cite{Doumas2022} conjeturó que la sucesión
+$s_n=\pi^2/6+nw_n-n^2c_n^2$ es decreciente, con
+$c_n=-\frac1n\sum_{j=1}^n(-1)^j\binom nj\ln j$ y $w_n=-\frac1n\sum_{j=1}^n(-1)^j\binom nj(\ln j)^2$. En
+\cite{Doumas2026} prueba $s_n>0$ y escribe: ``This question remains open''.
+
+\rot{Por qué} Pregunta de sí o no con estructura calculable, del perfil que mejor había rendido. Según
+Doumas, $s_n=\Var(\ln M_n)$ con $M_n$ el máximo de $n$ exponenciales independientes.
+
+\rot{Lo hecho} Una prueba propia \eD, \textbf{sin revisión}: $\ln M_{n+1}$ se escribe como $\psi(\ln M_n)$
+con $\psi$ una contracción estricta, lo que da el orden dispersivo y con él la monotonía de la varianza;
+todo se reduce a la desigualdad elemental $-\ln x<(1-x)/x$. Cálculo previo \eN: $s_n$ decrece para
+$n\le150$ con 120 dígitos.
+
+\rot{Estado} \textbf{Probablemente ya resuelta por otro autor.} Al buscar citas apareció Giam,
+\emph{Decreasing nature of a sequence related to the Coupon Collector's problem} \cite{Giam2026}, que por
+el título la resuelve. No se pudo leer. El proyecto quedó pausado: no se escribe nota hasta comparar.
+
+\rot{Archivos} \arch{proyectos/27-doumas-coleccionista/}: \arch{README.md}, \arch{PRUEBA.md}.
+
+% =====================================================================
+\subsection{Proyecto 28 --- Orden convexo: una gaussiana contra una mezcla de tres gaussianas}\label{p28}
+% =====================================================================
+
+\rot{Origen} Radar R8. Jourdain y Pagès, \emph{Convex comparison of Gaussian mixtures}
+\cite{JP2025}: prueban una cadena de implicaciones (su Teorema~1.1) y escriben que no pudieron exhibir
+un ejemplo en que valga la condición necesaria y falle la suficiente. Guéant, \emph{Convex Order Beyond
+Dimension One: Projection Tests, Counterexamples and Gaussian Mixtures} \cite{Gueant2026}, §4: ``The
+case of mixtures with $n\ge3$ centred Gaussian components remains open''.
+
+\rot{Por qué} El radar lo había rebajado a prioridad baja, porque un registro anónimo de Zenodo
+\cite{Zenodo2026} afirmaba un contraejemplo. El 03/12 se retomó con dos objetivos: verificar ese
+registro y ver qué quedaba abierto. Lo que quedaba resultó ser la pregunta interesante.
+
+\rot{Enunciado} Sean $X\sim N(0,\Sigma)$ e $Y\sim\sum_{i=1}^np_iN(0,\Sigma_i)$ en $\R^d$. Tres condiciones
+de \cite{JP2025}, con $(1.5)\Rightarrow(1.6)\Rightarrow(1.7)$:
+\begin{description}[leftmargin=1.3cm,labelwidth=1cm]
+\item[(1.5)] hay un acoplamiento \emph{gaussiano} $(Z_1,\dots,Z_n)$, $Z_i\sim N(0,\Sigma_i)$, con
+$\Cov\bigl(\sum_ip_iZ_i\bigr)\succeq\Sigma$;
+\item[(1.6)] $N(0,\Sigma)\cx\sum_ip_iN(x_i,\Sigma_i)$ para todos los $x_i$ con $\sum_ip_ix_i=0$;
+\item[(1.7)] $\sqrt{\xi^\top\Sigma\xi}\le\sum_ip_i\sqrt{\xi^\top\Sigma_i\xi}$ para todo $\xi$ (el orden
+convexo de todas las proyecciones).
+\end{description}
+(1.5) es suficiente para $X\cx Y$ y (1.7) es necesaria. El registro de Zenodo muestra que (1.7) no
+implica el orden convexo con $n=3$, y aclara que no decide si el orden convexo puede valer sin (1.5).
+Esa es la pregunta (``Q1''): \emph{¿el orden convexo centrado implica (1.5)?}
+
+La familia del ejemplo: tres direcciones a $60^\circ$ en el plano, $u_i=(\cos\alpha_i,\sin\alpha_i)$ con
+$\alpha_i\in\{0,\pi/3,2\pi/3\}$, pesos $\tfrac13$, $X\sim N(0,I_2)$ e
+\[
+Y_\lambda=\lambda\,u_I\,g,\qquad I\text{ uniforme en }\{1,2,3\},\quad g\sim N(0,1)\text{ independientes}.
+\]
+Cada componente es una gaussiana degenerada sobre una recta.
+
+\begin{proposicion}[\eD, revisado]
+En la familia: (1.7) vale si y sólo si $\lambda\ge\sqrt3$; (1.5) vale si y sólo si $\lambda\ge2$.
+\end{proposicion}
+\begin{teorema}[respuesta a Q1; \eD, revisado]\label{t28:q1}
+Si $\lambda\ge\pi/\sqrt3\approx1{,}8138$, entonces $X\cx Y_\lambda$. Para $\lambda\in[\pi/\sqrt3,2)$,
+por ejemplo $\lambda=1{,}9$, vale el orden convexo y falla (1.5): \textbf{la condición suficiente de
+Jourdain y Pagès no es necesaria}.
+\end{teorema}
+\begin{corolario}[con covarianzas definidas positivas; \eD, revisado]
+Con $\lambda=19/10$ y $0\le\delta<4693/651100$, para $\Sigma=(1+\delta)I_2$ y
+$\Sigma_i=\lambda^2u_iu_i^\top+\delta I_2$ vale el orden convexo y falla (1.5). El ejemplo no depende de
+que las componentes sean degeneradas.
+\end{corolario}
+\begin{teorema}[umbral exacto; \eD, revisado]\label{t28:umbral}
+En la familia, $X\cx Y_\lambda$ si y sólo si $\lambda\ge\sqrt3$, es decir, si y sólo si vale (1.7). Todo
+$\lambda\in[\sqrt3,2)$ da un ejemplo.
+\end{teorema}
+
+\rot{Idea de la prueba} Por el teorema de Strassen \cite{Strassen1965}, $X\cx Y$ equivale a que exista
+una \emph{martingala de un paso}: un par $(X,Y)$ con esas marginales y $\E[Y\mid X]=X$.
+
+\emph{Por qué (1.5) alcanza, y por qué cuesta caro.} Con el acoplamiento gaussiano y un índice $I$
+\emph{independiente}, $Y=Z_I$ tiene la ley de la mezcla y $\E[Y\mid Z]=\sum_ip_iZ_i$. El precio de que
+el índice sea independiente de $X$ es alto: se prueba que con índice independiente hace falta
+$\lambda\ge2$ \eD.
+
+\emph{Por qué (1.5) falla para $\lambda<2$.} Las componentes tienen rango uno, así que todo acoplamiento
+gaussiano es $Z_i=\lambda u_ig_i$ con $(g_i)$ de correlación $R$. Un certificado de Farkas (una matriz
+diagonal) muestra que la traza de $\frac{\lambda^2}9URU^\top-I_2$ es a lo sumo $\frac{\lambda^2}2-2<0$
+para toda $R$, y una matriz de traza negativa no es semidefinida positiva.
+
+\emph{La martingala del Teorema~\ref{t28:q1}.} Se escribe $X=R\,e(\Theta)$ en coordenadas polares. La
+clave es que \emph{la recta se elige mirando la dirección de $X$}: el punto $e(\Theta)/(a\lambda)$, con
+$a=2/\pi=\E|\cos V|$, cae dentro del hexágono de vértices $\pm u_i$ y se escribe como combinación convexa
+de los dos vértices del lado correspondiente. Con esas probabilidades se eligen recta y signo $(I,S)$,
+y se pone $g=S\,R\,|\cos V|$ con $V$ uniforme independiente. Entonces $\E[Y\mid X]=X$, y por las
+simetrías del hexágono $g$ resulta gaussiana estándar e independiente de $I$. La cota $\pi/\sqrt3$ es
+justa para \emph{esta} construcción.
+
+\emph{El umbral $\sqrt3$.} Se proyecta $e(\Theta)$ radialmente sobre el borde del hexágono y se elige uno
+de los dos vértices del lado con su peso baricéntrico. Queda por resolver un problema de orden convexo
+en dimensión uno, que es el lema clave: si $\psi$ es uniforme en $[0,\pi/6]$, $\varepsilon$ un signo
+justo y $U$ uniforme en $[0,2\pi)$, entonces $\tfrac23\varepsilon\cos\psi\cx\cos U$. Se prueba
+comparando primas stop-loss: en el tramo no trivial la diferencia es una función cóncava, positiva en los
+extremos.
+
+\rot{Verificación} \eL\ \arch{lean/CertificadoFarkas.lean}: con $\lambda=19/10$ y coordenadas
+racionales, para toda matriz $R$ semidefinida positiva con diagonal 1 la matriz de (1.5) no es
+semidefinida positiva (alcanza con usar $v^\top Rv\ge0$ para $v=(1,-1,1)$; la brecha es $39/200$). Las
+construcciones de martingalas no están en Lean. El contraejemplo de Zenodo se verificó a mano, paso por
+paso \eD, y con una cuadratura numérica \eN: es correcto. Dos rondas de revisión del proyecto y tres
+pasadas de auditoría de la nota. El índice general marca el umbral $\sqrt3$ como ``sin revisión''; el
+README del proyecto registra que la segunda ronda (\arch{revision_2.md}) lo revisó.
+
+\rot{Estado} Q1 respondida negativamente; umbral exacto en la familia. Nota y apunte. Hay un borrador de
+mail a Guéant, sin enviar. El crédito de que (1.7) no implica el orden convexo es del registro de
+Zenodo; el de plantear la pregunta, de Jourdain--Pagès y de Guéant.
+
+\rot{Qué queda abierto} ``Q2'': ¿vale (1.6), el orden convexo con medias corridas, para algún
+$\lambda\in[\sqrt3,2)$? Si vale, (1.6) tampoco implica (1.5). Hay evidencia numérica débil a favor \eN.
+Y, en general, la caracterización del orden convexo entre una gaussiana y una mezcla con $n\ge3$.
+
+\rot{Archivos} \arch{proyectos/28-mezclas-gaussianas-cx/}: \arch{PRUEBA.md}, \arch{PRUEBA_2.md},
+\arch{revision.md}, \arch{revision_2.md}, \arch{auditoria_nota.md}, \arch{lean/CertificadoFarkas.lean},
+\arch{nota/main.tex}, \arch{apunte/apunte_mezclas_gaussianas_cx.tex}.
+
+% =====================================================================
+\subsection{Proyecto 29 --- Ventana unilateral para leyes log-cóncavas (Pinelis)}\label{p29}
+% =====================================================================
+
+\rot{Origen} Radar R31. Pinelis, \emph{One-sided concentration near the mean of log-concave
+distributions} \cite{Pinelis2026}, Conjetura~1.3: para $X$ con densidad log-cóncava, media 0 y varianza
+1, $\min\PP(0<X<\delta)=e^{-1}(1-e^{-\delta})$ para todo $\delta>0$, alcanzado por la exponencial
+centrada, y por lo tanto $\min f_X(0)=e^{-1}$.
+
+\rot{Por qué} La log-concavidad es la puerta de las nociones de envejecimiento de los Proyectos 25 y
+26. El radar encontró un contraejemplo de dos líneas (la uniforme) y lo anotó con prioridad alta.
+
+\rot{Lo hecho, y lo que ya estaba}
+\begin{itemize}
+\item La conjetura es \textbf{falsa}: la uniforme en $[-\sqrt3,\sqrt3]$ tiene
+$f(0)=1/(2\sqrt3)\approx0{,}2887<e^{-1}$ y $\PP(0<X<\delta)=\delta/(2\sqrt3)$, menor que el valor
+conjeturado para $\delta<\delta^*\approx0{,}5062$. Está en Lean \eL\ (\arch{lean/UniformeContraejemplo.lean}).
+\item \textbf{Pero no es nuevo.} El barrido de Zenodo encontró dos registros anteriores: Newton
+\cite{Newton2026} (28/10/2026), con la uniforme y el mismo umbral, y He \cite{HePinelis2026}
+(01/12/2026), que la refuta para todo $\delta$ y recuerda que $f_X(0)\ge1/\sqrt{12}$ es un teorema de
+Fradelizi \cite{Fradelizi1999}.
+\item Lo que queda abierto es el valor exacto de $I(\delta)=\inf\PP(0<X<\delta)$. Un teorema posterior
+del propio Pinelis \cite{Pinelis2026b} lo reduce a densidades de dos trozos exponenciales. Búsqueda
+numérica propia \eN: el mínimo está siempre en una exponencial truncada decreciente, y cerca de
+$\delta=0$ se comporta como $\delta/\sqrt{12}-(5\sqrt3/96)\delta^3$.
+\end{itemize}
+
+\rot{Estado} En exploración. El contraejemplo no se reclama como nuevo. Sin nota ni apunte.
+
+\rot{Qué queda abierto} Probar que el mínimo se alcanza en la familia de exponenciales truncadas, y la
+fórmula de $I(\delta)$.
+
+\rot{Archivos} En la carpeta \arch{proyectos/29-pinelis-ventana-logconcava/}: el \arch{README.md}, el
+archivo \arch{lean/UniformeContraejemplo.lean} y la carpeta \arch{experimentos/}.

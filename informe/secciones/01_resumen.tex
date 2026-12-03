@@ -1,0 +1,104 @@
+% =====================================================================
+\section{Resumen ejecutivo}\label{sec:resumen}
+% =====================================================================
+
+\subsection*{Qué es el proyecto}
+
+``Teoría del riesgo verificada'' empezó el 30 de noviembre de 2026 como un plan para formalizar en
+Lean~4, con la biblioteca Mathlib, resultados clásicos de la matemática actuarial: la clase $(a,b,0)$ de
+distribuciones de conteo, la recursión de Panjer, la prima stop-loss, la credibilidad de Bühlmann y la
+desigualdad de Lundberg. El mismo día, después de cerrar la primera etapa (el teorema de Sundt y
+Jewell), la prioridad cambió: \emph{probar algo nuevo, o resolver algo que estaba planteado y sin
+resolver, antes que reformalizar lo conocido}. Desde entonces el trabajo consistió en buscar, en revistas
+actuariales y de probabilidad y en arXiv, preguntas y conjeturas que los propios autores declaran
+abiertas, y atacarlas una por una.
+
+En cuatro días (30/11, 01/12, 02/12 y 03/12 de 2026) se abrieron 31 proyectos. El repositorio tiene
+461 \emph{commits}, 34 archivos Lean entre la biblioteca y los proyectos (unas 8.200 líneas, todos sin
+\texttt{sorry}; el inventario está en el Apéndice~\ref{sec:lean}) y más de 450
+\emph{scripts} de experimentos. De los 31 proyectos, 24 tienen un borrador de nota en inglés (26 notas
+en total) y un apunte de estudio en castellano.
+
+\subsection*{Los resultados principales y su grado de certeza}
+
+La lista que sigue ordena los resultados por importancia. En todos los casos ``revisado'' quiere decir
+\emph{chequeo interno independiente asistido por IA, con código propio}, no arbitraje humano.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Proyecto 02: suma mínima en orden convexo con marginales enteras}
+(problema abierto OP11 de Wang, 2015 \cite{Wang2015}).
+  \begin{itemize}
+  \item Hay marginales enteras \emph{unimodales}, incluso estrictamente unimodales, sin suma mínima en
+  orden convexo; el ejemplo más chico encontrado vive en $\{0,\dots,5\}$ \eD\eL.
+  \item \textbf{Teorema L3:} si $p_1,\dots,p_n$ son leyes no crecientes en $\{0,1,2,3\}$ (cualquier $n$),
+  la suma mínima en orden convexo existe, con una descripción explícita en tres regímenes \eD. La prueba
+  es asistida por computadora (53.913 certificados de Farkas en aritmética racional exacta para los
+  niveles $c=4,\dots,7$, más los del nivel $c=3$ y los del caso $\mu<3$) y todas las piezas tienen
+  revisión interna.
+  \item \textbf{Teorema $\mathcal D_L$:} con soporte $\{0,\dots,L\}$ y media total $\mu\ge L$, la mínima es
+  una ley de dos puntos consecutivos. Demostrado y revisado para $L=2,3,4,5$ \eD; verificación finita
+  exacta sin revisión para $L=6,7$; para todo $L$ queda reducido a una sola familia de casos, (A2-3),
+  que es conjetura \eC.
+  \item Un \emph{lema del triángulo} para uniformes discretas (enunciado de Perchet, Rigollet y Le Gouic
+  \cite{PRL2024}) con prueba propia completa \eD, después de encontrar que la prueba de la versión de
+  arXiv tiene un error de pesos reparable.
+  \end{itemize}
+\item \textbf{Proyecto 31: pregunta 4 de Koike, Lin y Wang} (Math.\ Oper.\ Res.\ 2024 \cite{KLW2024}).
+¿Una mezcla conjunta intercambiable es óptima para un costo convexo cualquiera cuando hay incertidumbre
+sobre qué componentes participan? \textbf{No} \eD, con certificados racionales exactos; el caso $n=3$
+está en Lean \eL. Además, en una clase natural de marginales, las únicas $f$ convexas para las que la
+respuesta es sí son las cuadráticas \eD. Todo con tres rondas de revisión interna.
+\item \textbf{Proyecto 30: estables positivas y la clase ``super Cauchy''} (Müller, ASTIN Bulletin 2025
+\cite{Muller2025}). La estable positiva de índice $24/25$ no es super Cauchy \eD\ (con aritmética de
+intervalos), así que la conjetura falla donde el autor tenía evidencia numérica a favor; para todo índice
+$\alpha\le1/2$ sí lo es \eD\ (dado un teorema de Simon, 2011); el umbral es $\alpha^*\approx0{,}9553$ \eN.
+Una ronda de revisión interna sin errores. La parte de índice uno ya la había probado Paiva (Zenodo,
+23/11/2026).
+\item \textbf{Proyecto 28: gaussiana contra mezcla de tres gaussianas} (Jourdain y Pagès 2025
+\cite{JP2025}; Guéant 2026 \cite{Gueant2026}). El orden convexo puede valer \emph{sin} el acoplamiento
+gaussiano que Jourdain y Pagès dan como condición suficiente \eD; en la familia del ejemplo, el umbral
+exacto es $\sqrt3$ \eD. Dos rondas de revisión; el certificado de infactibilidad está en Lean \eL.
+\item \textbf{Proyecto 26: Conjetura 1 de Poudyal} (Risks 2024 \cite{Poudyal2024}). Verdadera, con la
+hipótesis justa (la ventana tiene que cortar al menos dos grupos) y para toda familia con razón de
+verosimilitud monótona \eD; el caso exponencial del artículo está completo en Lean \eL.
+\item \textbf{Proyecto 03: determinantes en el modelo de riesgo discreto.} La conjetura de Grigutis y
+Jankauskas (Results Math.\ 2022 \cite{GJ2022}) queda demostrada \eD\eL; también la Conjetura~1 de
+Grigutis y Petkelis \cite{GP2026} \eD\ y, como corolario, la de Gerv\.e y Grigutis \cite{GG2024}.
+\item \textbf{Otros resultados cerrados}: el contraejemplo a la conjetura de separación $n$-convexa de
+Su, Guan, Zou y Hu para todo $n$ par (Proyecto~07, \eD\eL\ para $n=4,6,8,10$); la refutación de la
+Conjetura~5.3 de Niakh (09, \eD\eL); la Conjetura~2.9 de Lorek y Markowski (10, \eD\eL; el método es de
+1977); la monotonía del bienestar en Liang, Xia y Zou (11, \eD\eL); la caracterización del orden de
+credibilidad con frecuencia de Panjer (04, \eD); los pesos de San Petersburgo (05, \eD); la inf-convolución
+de $\LVaR$ con $\Lambda$ no monótona (20, \eD\eL); las medidas de Meyer (22, \eD); la versión corregida
+de la conjetura de Liu y Xia sobre constantes de Stein (15, \eD); el peor caso de RVaR bajo DFR y otras
+nociones de envejecimiento (25, \eD); las versiones débiles de la conjetura de Chen, Liu, Liu y Wang (21,
+\eD); la ausencia de ciclos de patrones cerca de la moneda justa (23, \eD); y la fórmula exacta para la
+inf-convolución contramonótona con riesgo discreto (24, \eD).
+\end{enumerate}
+
+\subsection*{Lo que hay que tener presente}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Nada está arbitrado.} Los chequeos independientes se hicieron con IA. Sólo la nota de
+Sundt--Jewell (Proyecto~01) fue enviada a una revista (European Actuarial Journal, manuscrito
+EUAJ-D-26-00211), y espera decisión.
+\item \textbf{La novedad se chequeó sólo contra arXiv, los trabajos que citan a cada fuente y Zenodo.}
+En tres casos apareció un antecedente \emph{después} de trabajar (Proyectos 27, 29 y parte del 30), y en
+otros dos la búsqueda lo encontró antes de empezar y el proyecto se limitó a lo que quedaba (21 y 28);
+ver Sección~\ref{sec:nosalio}. Varias fuentes detrás de muros de pago quedaron sin leer.
+\item \textbf{Hubo errores propios}, encontrados y corregidos en el camino: conjeturas que resultaron
+falsas (H, DJM2 y $\Phi$ en el Proyecto~02; la conjetura de capas en el 24; la de simetrización en el 19;
+la de NWU en el 25), afirmaciones exageradas que marcaron las revisiones (Proyectos 04, 05 y 12) y
+artefactos numéricos tomados al principio por contraejemplos (Proyecto~02, día 30/11). La
+Sección~\ref{sec:metodo} los cuenta.
+\item \textbf{Pruebas asistidas por computadora.} Las del Proyecto~02 (niveles 3--7 y $\mathcal D_L$), el
+15, el 30 y parte del 08 dependen de cálculos exactos o de aritmética de intervalos. Para que alguien
+las acepte hace falta publicar el código y los registros; están en el repositorio.
+\end{itemize}
+
+\subsection*{Estado de difusión al 03/12/2026}
+
+El repositorio público es \url{https://github.com/amadeorr5/teoria-riesgo-verificada} (último
+\emph{push} el 03/12/2026). Hay un \emph{issue} abierto en la biblioteca formal-mathfin (\#665, sin
+respuesta) y cuatro borradores de mails a autores (Koike--Lin--Wang, Müller, Guéant y Poudyal) que
+todavía no se enviaron. Ninguna nota, salvo la del Proyecto~01, salió del repositorio.

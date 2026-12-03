@@ -1,0 +1,97 @@
+% =====================================================================
+\subsection{Proyecto 01 --- El teorema de Sundt y Jewell: la clase \texorpdfstring{$(a,b,0)$}{(a,b,0)}}\label{p01}
+% =====================================================================
+
+\rot{Origen} Es la Etapa~1 del plan inicial, no un problema abierto. La recursión
+$p_n=(a+b/n)\,p_{n-1}$ aparece en Panjer \cite{Panjer1981}, y la caracterización de las leyes que la
+cumplen es de Sundt y Jewell \cite{SundtJewell1981}; en estadística la misma familia se conocía desde
+Katz \cite{Katz1965}. Las extensiones a órdenes mayores son de Willmot \cite{Willmot1988} y de Hess,
+Liewald y Schmidt \cite{HessLiewaldSchmidt2002}.
+
+\rot{Por qué} Es el primer teorema de cualquier curso de teoría del riesgo y la puerta de entrada a la
+recursión de Panjer. El barrido del 30/11/2026 no encontró ninguna formalización en Lean, Rocq ni
+Isabelle (se revisaron Mathlib, actlib, formal-mathfin, la búsqueda de código de GitHub, la biblioteca
+actuarial de Rocq y el archivo de pruebas de Isabelle). La matemática estaba resuelta; la formalización
+era el aporte.
+
+\rot{Enunciado}
+\begin{teorema}[Sundt--Jewell; \eL]
+Sea $(p_n)_{n\ge0}$ con $p_n\ge0$, $\sum_np_n=1$ y $p_n=(a+b/n)\,p_{n-1}$ para todo $n\ge1$, con
+$a,b\in\R$. Entonces vale exactamente uno de estos casos:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Caso & Parámetros & Ley\\
+\midrule
+Degenerada & $a+b=0$ & $p_0=1$\\
+Poisson & $a=0$, $b>0$ & Poisson de media $\lambda=b$\\
+Binomial negativa & $0<a<1$, $a+b>0$ & $r=(a+b)/a$, $p_0=(1-a)^r$\\
+Binomial & $a<0$, $b=-a(m+1)$, $m\ge1$ entero & $m$ ensayos, probabilidad $-a/(1-a)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ningún otro par $(a,b)$ admite una distribución de probabilidad. Recíprocamente, las cuatro leyes
+cumplen la recursión.
+\end{teorema}
+
+\rot{Idea de la prueba} Se sigue el camino clásico, en seis lemas.
+\begin{enumerate}
+\item \emph{Fórmula cerrada.} $p_n=p_0\prod_{k=1}^n(a+b/k)$, por inducción; en particular $p_0>0$.
+\item \emph{$a+b<0$ es imposible}, porque daría $p_1<0$.
+\item \emph{$a+b=0$} da $p_1=0$ y entonces todo $p_n=0$ para $n\ge1$: la degenerada.
+\item \emph{$a=0$} da $p_n=p_0\,b^n/n!$, y la suma uno fuerza $p_0=e^{-b}$: la Poisson.
+\item \emph{$a>0$.} Si $a\ge1$ la serie no converge. Acá está la trampa de la formalización: con $a=1$
+el cociente de términos tiende a 1 y el criterio del cociente no decide. Se compara con la serie
+armónica. Si $0<a<1$, el producto es $\binom{r+n-1}{n}a^n$ con $r=(a+b)/a$, y la serie binomial real
+(que Mathlib tiene) da la suma $(1-a)^{-r}$: la binomial negativa.
+\item \emph{$a<0$.} Los factores $a+b/k$ terminan siendo negativos salvo que alguno se anule exactamente,
+lo que fuerza $b=-a(m+1)$ con $m$ entero; queda la binomial.
+\end{enumerate}
+La exclusividad de los casos se prueba aparte. Para que sean excluyentes, la binomial pide $m\ge1$: con
+$m=0$ coincide con la degenerada. Ese detalle salió del punto de control de enunciados.
+
+\rot{Verificación}
+\begin{itemize}
+\item \eL\ \arch{RiesgoVerificado/SundtJewell.lean}: la estructura \texttt{IsAB0}, el teorema
+\texttt{sundt\_jewell}, la exclusividad (\texttt{cases\_exclusive}) y los cuatro recíprocos. Compila sin
+\texttt{sorry}; los axiomas son los tres estándar. La hipótesis de suma se escribe como ``la serie
+converge a 1'' (\texttt{HasSum}), no como ``la suma infinita vale 1'', porque en Lean la suma de una
+serie no convergente vale~0 por convención y el enunciado quedaría vacío de contenido.
+\item \emph{Ilustración con datos.} Con freMTPL2freq \cite{CASdatasets} (170.179 pólizas con exposición
+de un año) el gráfico diagnóstico $n\,\hat p_n/\hat p_{n-1}=an+b$ da $a=0{,}038$ (intervalo
+$[0{,}028;0{,}046]$) y $b=0{,}015$: binomial negativa. La Poisson ($a=0$) se rechaza.
+\end{itemize}
+
+\rot{Etapas 2 y 3 del plan (02/12/2026)} Se hicieron a continuación, también como formalización de
+resultados conocidos.
+\begin{itemize}
+\item \eL\ \arch{RiesgoVerificado/BinomialNegativa.lean}: la binomial negativa con $r>0$ \emph{real}
+(Mathlib no la tenía, y no había ninguna propuesta abierta): suma uno, media, varianza, la geométrica
+como caso $r=1$ y la pertenencia a la clase $(a,b,0)$.
+\item \eL\ \arch{RiesgoVerificado/Panjer.lean}: la recursión de Panjer
+\[
+g_s=\frac1{1-af_0}\sum_{j=1}^{s}\Bigl(a+\frac{bj}{s}\Bigr)f_j\,g_{s-j},\qquad s\ge1,
+\]
+por series de potencias formales, en cuatro pasos: la recursión $(a,b,0)$ equivale a la ecuación
+$(1-az)P_N'=(a+b)P_N$; la generadora del agregado es $G=P_N\circ F$; la regla de la cadena da
+$(1-aF)G'=(a+b)F'G$; y de ahí se despejan los coeficientes. El caso $f_0=0$ está completo. El caso
+general $f_0>0$ está probado \emph{para cualquier serie $Q$ que cumpla la ecuación recentrada}; falta el
+paso analítico que dice que $Q(y)=P_N(f_0+y)$ la cumple. El archivo lo declara.
+\end{itemize}
+
+\rot{Estado} Etapa~1 completa. La nota (cinco páginas, en inglés) fue \textbf{enviada el 30/11/2026 a la
+European Actuarial Journal como \emph{Letter}}, manuscrito EUAJ-D-26-00211. El 01/12 la oficina editorial
+la devolvió por un dato formal; el 02/12 se volvió a subir y quedó en proceso. Es el único trabajo del
+proyecto que está en manos de una revista. En formal-mathfin hay un \emph{issue} (\#665) que ofrece la
+formalización; al 03/12 no tenía respuesta. Las Etapas 2 y 3 están en Lean y sin difusión.
+
+\rot{Qué queda abierto} Nada en lo matemático. Pendientes: la decisión de la revista; consultar a la
+comunidad de Lean antes de proponer la binomial negativa a Mathlib; el paso analítico del caso general
+de Panjer; y una comparación numérica de la recursión con un paquete estadístico. Una síntesis posible,
+anotada para más adelante, es una versión formalizada de la fórmula unificada de Fackler
+\cite{Fackler2023} para la clase de Panjer.
+
+\rot{Archivos} \arch{RiesgoVerificado/SundtJewell.lean}, \arch{RiesgoVerificado/BinomialNegativa.lean},
+\arch{RiesgoVerificado/Panjer.lean}; \arch{proyectos/01-sundt-jewell/} (\arch{BITACORA.md},
+\arch{DESTINOS.md}, \arch{nota/sundt_jewell_lean.tex}, \arch{apunte/apunte_sundt_jewell.tex},
+\arch{datos/}).

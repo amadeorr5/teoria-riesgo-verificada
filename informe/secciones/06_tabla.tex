@@ -1,0 +1,66 @@
+% =====================================================================
+\section{Tabla general de estado de los 31 proyectos}\label{sec:tabla}
+% =====================================================================
+
+La tabla resume la Sección~\ref{sec:proyectos}. Columnas: \emph{Lean} indica si hay una pieza
+formalizada (``parcial'' = sólo un contraejemplo, un certificado o el núcleo algebraico);
+\emph{Rev.} es la cantidad de rondas de chequeo independiente asistido por IA registradas en la carpeta
+del proyecto (no cuenta las auditorías de notas); \emph{Nota} indica si hay borrador en inglés y apunte.
+
+{\small
+\begin{longtable}{@{}rp{3.6cm}p{6.6cm}ccc@{}}
+\caption{Estado al 03/12/2026.}\label{tab:estado}\\
+\toprule
+N.º & Tema (fuente) & Resultado y rótulo & Lean & Rev. & Nota\\
+\midrule
+\endfirsthead
+\toprule
+N.º & Tema (fuente) & Resultado y rótulo & Lean & Rev. & Nota\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+01 & Sundt--Jewell, clase $(a,b,0)$ (plan inicial) & Teorema formalizado \eL. Nota \textbf{enviada} a EAJ. Binomial negativa y Panjer en Lean. & sí & -- & sí\\
+02 & Suma mínima en orden convexo (Wang OP11) & Contraejemplos unimodales \eD\eL. Teorema L3 \eD\ (computadora). $\mathcal D_L$, $L\le5$ \eD. Para todo $L$: \eC, reducido a (A2-3). & parcial & 10 & sí\\
+03 & Determinantes en ruina discreta (Grigutis y coautores) & Tres conjeturas demostradas \eD; la primera en \eL. & parcial & 3 & sí\\
+04 & Credibilidad con frecuencia de Panjer (Park et al.) & Caracterización exacta \eD; la binomial negativa falla. & parcial & 1 & sí\\
+05 & Pesos de San Petersburgo (Vincent) & Pesos admisibles = diádicos \eD. Caso general abierto. & parcial & 2 & sí\\
+06 & Apuesta reactiva (Guha Roy et al.) & $p^*<0{,}4993$ certificado \eD; umbral exacto \eC. & no & 1 & sí\\
+07 & Separación $n$-convexa (Su et al.) & Conjetura falsa para $n$ par \eD; $n=4,6,8,10$ \eL. $n$ impar abierto. & parcial & 4 & sí\\
+08 & Producto de variables dependientes (Blier-Wong--Chen) & Mapa de fases de la familia lineal, $d=3$ \eD\ (intervalos). & no & 5 & sí\\
+09 & Reglas AFPO (Niakh) & Conjetura 5.3 refutada \eD\eL; caracterización $n=2$ \eD. & parcial & 1 & sí\\
+10 & Ruina condicionada (Lorek--Markowski) & Conjetura 2.9 demostrada \eD\eL. Método de 1977. & parcial & 1 & sí\\
+11 & Bienestar de reaseguradores (Liang--Xia--Zou) & Monotonía demostrada \eD\eL. & parcial & 1 & sí\\
+12 & Cota comonótona supermodular (Côté--Wang) & Vale en $d=2$ \eD; núcleo \eL. Novedad acotada. & parcial & 1 & sí\\
+13 & Dados cargados (Metya--Mukherjee) & Cota parcial (92,8\,\%) \eD\eL. Conjetura abierta. & parcial & 1 & no\\
+14 & Bonus-malus y MLR (Ágoston--Papp) & Vale con un siniestro; falla con varios \eD\eL. Caso uniforme \eC. & parcial & 2 & sí\\
+15 & Constantes de Stein (Liu--Xia) & Conjetura 4.2 refutada \eD\eL\ y corregida \eD\ (intervalos). & parcial & 3 & sí\\
+16 & Suma de dos uniformes (Chaudhary--Khandelwal) & Sólo evidencia \eN. & no & -- & no\\
+17 & Desigualdad de Levin--Leu & Tres familias de casos \eD. General abierto. & no & 1 & no\\
+18 & Juegos de solvencia (Guilmant et al.) & Subpregunta trivial; cerrado. & no & -- & no\\
+19 & Mezclas conjuntas NA (Koike--Lin--Wang, §3) & Simetrizar no preserva NA \eD. Pregunta abierta. & no & -- & no\\
+20 & $\LVaR$ no monótona (Liu--Schied) & Respuesta negativa \eD; variante finita \eL; caracterización \eD. & parcial & 4 & sí\\
+21 & Mezclas de cuantiles (Chen et al.) & Versiones (i) y (iii) refutadas \eD. & parcial & 2 & sí\\
+22 & Medidas de Meyer (Laudagé--Liebrich) & Pregunta resuelta \eD. & no & 1 & sí\\
+23 & Ciclos de patrones (Riis--Paterson) & Sin ciclos cerca de $p=\tfrac12$ \eD. Pregunta principal abierta. & no & 3 & sí\\
+24 & Inf-convolución contramonótona (Ghossoub et al.) & Fórmula exacta, $X$ discreta \eD. & no & 2 & sí\\
+25 & RVaR bajo DFR (Su--Hu--Zou) & Formas cerradas para seis clases \eD; último teorema sin revisar. & no & 7 & sí\\
+26 & Media truncada (Poudyal) & Conjetura 1 demostrada \eD; exponencial \eL. & sí & 2 & sí\\
+27 & Coleccionista (Doumas) & Prueba propia \eD\ sin revisar; \textbf{probablemente ya resuelta}. & no & -- & no\\
+28 & Gaussiana contra mezcla (Jourdain--Pagès; Guéant) & Orden convexo sin acoplamiento gaussiano \eD; umbral $\sqrt3$ \eD. & parcial & 2 & sí\\
+29 & Ventana log-cóncava (Pinelis) & Conjetura falsa \eL, pero \textbf{ya refutada por otros}. & parcial & -- & no\\
+30 & Estables super Cauchy (Müller) & $Z_{24/25}$ no lo es \eD\ (intervalos); $\alpha\le\tfrac12$ sí \eD. Índice uno: ya en Paiva. & no & 1 & sí\\
+31 & Costo convexo con incertidumbre (Koike--Lin--Wang, §6) & Respuesta negativa \eD\eL; caracterización \eD. & parcial & 3 & sí\\
+\end{longtable}
+}
+
+\paragraph{Lectura de la tabla.}
+\begin{itemize}
+\item \emph{Preguntas o conjeturas ajenas respondidas por completo} (en el alcance en que estaban
+enunciadas): 03 (tres), 04, 09, 10, 11, 20, 22, 26, 28 (la pregunta sobre la necesidad del acoplamiento
+gaussiano) y 31; y, con la salvedad de novedad que se indica en cada caso, 12 y 21.
+\item \emph{Conjeturas refutadas con una versión corregida o un resultado parcial}: 07, 14, 15 y 30.
+\item \emph{Problemas en los que se avanzó sin cerrarlos}: 02, 05, 06, 08, 13, 17, 19, 23, 24 y 25.
+\item \emph{Sin resultado nuevo}: 16, 18, 27 y 29.
+\item \emph{Reformalización}: 01.
+\end{itemize}

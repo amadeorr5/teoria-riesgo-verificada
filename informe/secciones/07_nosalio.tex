@@ -1,0 +1,83 @@
+% =====================================================================
+\section{Lo que no salió y lo que ya estaba hecho}\label{sec:nosalio}
+% =====================================================================
+
+Un informe honesto tiene que separar con claridad lo que es propio de lo que resultó ser de otros, y
+contar lo que se intentó sin éxito.
+
+\subsection{Resultados que ya estaban en la literatura o en registros abiertos}
+
+\begin{description}[leftmargin=0.6cm]
+\item[R31, Conjetura 1.3 de Pinelis (Proyecto 29).] El radar la anotó el 03/12 como ``falsa, con un
+contraejemplo elemental'' y prioridad alta. El mismo día el barrido de Zenodo mostró que ya estaba
+refutada dos veces: por Newton \cite{Newton2026} el 28/10/2026, con el mismo ejemplo (la uniforme) y el
+mismo umbral, y por He \cite{HePinelis2026} el 01/12/2026, para todo $\delta$. La cota para la densidad
+en la media es, además, un teorema de Fradelizi de 1999 \cite{Fradelizi1999}. El contraejemplo quedó en
+Lean, pero no se reclama.
+
+\item[R30, conjetura de Doumas (Proyecto 27).] Se escribió una prueba propia. Al buscar citas apareció
+un artículo de Giam \cite{Giam2026} cuyo título anuncia exactamente ese resultado. No se pudo leer. El
+proyecto se pausó sin nota. Hasta comparar, hay que suponer que la conjetura ya estaba resuelta.
+
+\item[R32, pregunta de Müller, parte de índice uno (Proyecto 30).] Se probó que ninguna $S(1,\beta)$
+con $\beta\in(0,1]$ es super Cauchy y que la ley de Lévy sí lo es, y recién después se encontró que las
+dos cosas están en la Proposición~3.6 de Paiva \cite{Paiva2026} (Zenodo, 23/11/2026), dentro de un
+trabajo sobre otro tema. Quedan como pruebas alternativas. Lo propio del Proyecto~30 es lo que Paiva no
+trata: las estables positivas con $\alpha<1$.
+
+\item[R4, conjetura de Chen--Liu--Liu--Wang (Proyecto 21).] La conjetura principal y una de sus versiones
+débiles ya las había refutado He \cite{He2026} el 30/11/2026. Esto se supo antes de abrir el proyecto,
+que se limitó a las dos versiones que He dejaba sin resolver. La técnica (comparar la masa máxima de un
+átomo) es la misma.
+
+\item[R8, mezclas gaussianas (Proyecto 28).] Que la condición de proyecciones no implica el orden
+convexo con tres componentes ya estaba en un registro anónimo de Zenodo \cite{Zenodo2026} del
+10/10/2026. Se verificó y se acredita. Lo propio es la otra pregunta (la necesidad del acoplamiento
+gaussiano) y el umbral exacto.
+
+\item[R22, cota comonótona (Proyecto 12).] Según una reformulación de 2018 \cite{Kolodziejek2018}, un
+teorema de Cambanis, Simons y Stout de 1976 \cite{CSS1976} ya da la cota bajo una condición de
+integrabilidad. Lo propio se reduce a quitar esa condición, y el original de 1976 sigue sin leerse.
+
+\item[R24, ruina condicionada (Proyecto 10).] El método (la transformada $h$ y la coincidencia de las
+cadenas condicionadas) está en un artículo de 1977 \cite{BeyerWaterman1977}. Lo propio es cerrar la
+conjetura de 2025 tal como está enunciada, el Lean y las recíprocas.
+
+\item[R1, juegos de solvencia (Proyecto 18).] La subpregunta atacada es trivial y está en sustancia en un
+artículo de 2008 que la fuente cita.
+
+\item[Lema del triángulo (Proyecto 02).] Se lo conjeturó como propio y después se encontró enunciado en
+Perchet, Rigollet y Le Gouic \cite{PRL2024}. El enunciado se les acredita; la prueba que se usa es
+propia porque la de la versión de arXiv tiene un error.
+
+\item[R12, ruina con dos patrones.] Descartado antes de abrir proyecto: ya resuelto.
+
+\item[Casos parciales posiblemente conocidos (Proyecto 17).] Dos de los tres casos probados de la
+desigualdad de Levin--Leu podrían estar en artículos de la misma serie que no se pudieron leer.
+\end{description}
+
+\subsection{Problemas que no cedieron}
+
+\begin{itemize}
+\item \textbf{La pregunta original del Proyecto~02}: ¿existe siempre la suma mínima con marginales de la
+familia de Panjer (conjetura C1, log-cóncavas)? Sigue sin teoría; sólo hay evidencia numérica.
+\item \textbf{$\mathcal D_L$ para todo $L$}: falta (A2-3). \textbf{C3 con soporte $\{0,\dots,4\}$}: falta
+K4.
+\item \textbf{Proyecto 05}: la caracterización general de la dominancia entre dos combinaciones de
+loterías; la refutación de una conjetura propia quedó a mitad de camino.
+\item \textbf{Proyecto 06}: el umbral exacto de la apuesta reactiva.
+\item \textbf{Proyecto 07}: el caso $n$ impar de la conjetura de separación.
+\item \textbf{Proyecto 13}: la constante 1 en la conjetura de los dados cargados.
+\item \textbf{Proyecto 16}: sin avance teórico.
+\item \textbf{Proyecto 17}: el caso general de la desigualdad de Levin--Leu.
+\item \textbf{Proyecto 19}: la pregunta de Koike--Lin--Wang sobre asociación negativa sigue abierta.
+\item \textbf{Proyecto 23}: la pregunta principal de Riis--Paterson (ciclos para todo $p\ne\tfrac12$).
+\item \textbf{Proyectos 14 y 24}: una conjetura propia en cada uno, sin prueba.
+\end{itemize}
+
+\subsection{Del plan original}
+
+De las nueve etapas del plan de formalización se completaron tres. Las etapas 4 a 8 (Poisson compuesta,
+stop-loss, Bühlmann, Lundberg) no se empezaron; varias ya existen en otra biblioteca. Las contribuciones
+a Mathlib y a formal-mathfin que el plan preveía como entregables no se hicieron todavía: hay un
+\emph{issue} abierto sin respuesta y un borrador de consulta a la comunidad de Lean sin enviar.

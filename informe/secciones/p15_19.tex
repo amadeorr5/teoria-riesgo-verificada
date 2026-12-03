@@ -1,0 +1,233 @@
+% =====================================================================
+\subsection{Proyecto 15 --- Constantes de Stein para colas de la Poisson (Liu--Xia)}\label{p15}
+% =====================================================================
+
+\rot{Origen} Radar R27. Liu y Xia, \emph{On moderate deviations in Poisson approximation}, Journal of
+Applied Probability \cite{LiuXia2020}, Sección~4, Conjetura~4.2, textual: ``We conjecture that
+$C_1^-(\lambda,k)>C_1^+(\lambda,k)$ for all $k>\lambda$ and the gap increases exponentially as a function
+of $k-\lambda$''. Lu, Tan y Xia \cite{LTX2026}, §2.4, la prueban sólo para $k$ grande
+(Proposición~1: $k\ge(\lambda+1)+\sqrt{(\lambda+1)(5\lambda+1)}$).
+
+\rot{Por qué} La Poisson es la distribución de frecuencia actuarial por excelencia, y las constantes de
+Stein son las que controlan el error relativo de la aproximación Poisson en las colas (por ejemplo, para
+el número de siniestros de una cartera grande). El cálculo del radar mostraba que la conjetura falla, y
+de una forma muy ordenada: sólo cuando $k$ es el primer entero por encima de $\lambda$.
+
+\rot{Enunciado} Sea $Y\sim\mathrm{Poisson}(\lambda)$, $h=\mathbf 1_{[k,\infty)}$ y $f$ la solución de la
+ecuación de Stein $\lambda f(j+1)-jf(j)=h(j)-\PP(Y\ge k)$. Las constantes son
+$C_1^-=\sup_{i\le k-1}|\Delta f(i)|/\PP(Y\ge k)$ y $C_1^+=\sup_{i\ge k}|\Delta f(i)|/\PP(Y\ge k)$, y el
+Lema~4.1(iii) de Liu--Xia las da en forma cerrada: con $F(n)=\PP(Y\le n)$, $\bar F(n)=\PP(Y\ge n)$ y
+$\pi_k=\PP(Y=k)$,
+\[
+C_1^-=\frac{F(k-1)}{k\pi_k}\Bigl(1-\frac{F(k-2)}{F(k-1)}\cdot\frac{\lambda}{k-1}\Bigr),\qquad
+C_1^+=\frac{F(k-1)}{k\pi_k}\Bigl(1-\frac{\bar F(k+1)}{\bar F(k)}\cdot\frac{k}{\lambda}\Bigr).
+\]
+
+\begin{proposicion}[contraejemplo; \eD\eL]
+Con $\lambda=\tfrac32$ y $k=2$, $C_1^-=\tfrac49<C_1^+\approx0{,}4707$. La desigualdad equivale a
+$e^{3/2}<50/11$.
+\end{proposicion}
+\begin{teorema}[versión corregida; \eD, asistido por computadora, revisado]\label{t15}
+$C_1^-(\lambda,k)>C_1^+(\lambda,k)$ para todo $\lambda>0$ y todo entero $k\ge\lambda+1$.
+\end{teorema}
+\begin{proposicion}[frontera; \eD\ con intervalos para $k\le200$, revisado]
+Para cada entero $k\le200$ hay un único $c_k$ tal que, en $k=\lceil\lambda\rceil$,
+$C_1^->C_1^+$ si y sólo si $k-\lambda>c_k$. Además
+$c_k\to c_\infty=\dfrac{3\pi-4}{6\pi-12}\approx0{,}792$ \eD, con $c_k\approx c_\infty-0{,}2284/\sqrt k$
+\eN. La unicidad para $k>200$ es numérica \eN.
+\end{proposicion}
+
+\rot{Idea de la prueba} La conjetura se reescribe como una cota inferior para un cociente de colas de
+la Poisson (un ``cociente de Mills'' discreto). El teorema corregido se arma con cuatro piezas: (i)
+lejos de la media, una cota elemental que es en esencia la de Lu--Tan--Xia (cuya prueba da, en realidad,
+la mitad del umbral que enuncian); (ii) una monotonía en $\lambda$ que reduce todo al borde
+$\lambda=k-1$; (iii) en ese borde entero, el resultado clásico de Szeg\H{o} y Watson
+\cite{Szego1928,Watson1929} sobre la cantidad $\theta_n$ de Ramanujan (que mide cuánto de la serie de
+$e^n$ cae antes del término $n$), con el refinamiento $\theta_n\to\tfrac13$ de \cite{FGKP1995}; (iv) dos
+verificaciones con aritmética de intervalos para la ventana central con parámetros chicos. El límite
+$c_\infty$ sale de Stirling y de $\theta_n\to1/3$.
+
+\rot{Verificación} \eL\ \arch{lean/Contraejemplo.lean}: define las colas como series, las constantes
+exactamente como en el Lema~4.1(iii), y prueba $C_1^-(3/2,2)=4/9<C_1^+(3/2,2)$; la única cota numérica es
+una del número $e$ que ya está en Mathlib. \eL\ \arch{lean/Borde.lean}: el caso de borde entero, sin
+condiciones para $n=1$ y \emph{condicional} al teorema de Szeg\H{o}--Watson (como hipótesis explícita)
+para $n\ge2$. Fuera de Lean: la identificación de las constantes con el supremo de $|\Delta f|$, que es
+el lema del artículo fuente (chequeada numéricamente). Tres rondas de revisión: la primera cubrió el
+contraejemplo, la segunda el teorema corregido (reimplementó las dos verificaciones por intervalos con
+otras fórmulas y no encontró huecos) y la tercera la frontera y el Lean. El índice general de proyectos
+todavía dice ``falta revisión de la parte nueva''; las revisiones 2 y 3 son posteriores.
+
+\rot{Novedad} No se encontró una refutación previa. Un detalle: el código fuente de una versión de
+arXiv de Lu--Tan--Xia tiene borradores comentados que dicen que la conjetura ``does NOT hold in
+general'', con un argumento equivocado y sin contraejemplo. No es una refutación publicada, pero
+muestra que los autores sospechaban. Riesgo residual: un artículo de revisión de 2026 sobre métodos de
+aproximación Poisson, que cita a Liu--Xia, no se pudo leer completo.
+
+\rot{Estado} Conjetura refutada en $k=\lceil\lambda\rceil$ y corregida. Nota y apunte.
+
+\rot{Qué queda abierto} La parte de la conjetura sobre el crecimiento exponencial de la brecha no se
+trató. La unicidad de $c_k$ para $k>200$. Confirmar la lectura del artículo de revisión.
+
+\rot{Archivos} \arch{proyectos/15-stein-poisson-colas/}: \arch{PRUEBA.md}, \arch{revision.md},
+\arch{revision_2.md}, \arch{revision_3.md}, \arch{lean/}, \arch{nota/main.tex},
+\arch{apunte/apunte_stein_poisson.tex}.
+
+% =====================================================================
+\subsection{Proyecto 16 --- Suma de dos uniformes dependientes}\label{p16}
+% =====================================================================
+
+\rot{Origen} Radar R5. Chaudhary y Khandelwal, \emph{Sums of two dependent uniform random variables: a
+characterization by joint tail bounds} \cite{ChaudharyKhandelwal2026}, §5, Problema~5.1, que en su §7
+llaman la más importante de sus tres preguntas abiertas.
+
+\rot{Por qué} Es la pregunta ``¿qué leyes puede tener una suma con marginales dadas?'' con $n=2$ y
+uniformes: el mismo objeto que el Proyecto~02. Se eligió el 03/12 porque otros dos ítems se habían
+trabado.
+
+\rot{Enunciado} Sea $D_2$ el conjunto de leyes de $U+V$ con $U,V$ uniformes en $[0,1]$ y dependencia
+libre. \emph{Problema 5.1:} si $T$ tiene densidad $\le2$ en $[0,2]$ y $T\cx2U$, ¿está la ley de $T$ en
+$D_2$?
+
+\rot{Lo hecho} \emph{Sin resultado nuevo.} Todo es \eN:
+\begin{itemize}
+\item Un programa lineal primal independiente del artículo: ninguna de las 32.767 ``escaleras'' con
+umbrales en la grilla $1/16$ (ni las de $1/8$ y $1/12$) viola la cota que habría que violar para un
+contraejemplo; una búsqueda local en grillas $1/40$ y $1/48$ tampoco encuentra violaciones.
+\item Sobre la forma de los certificados convexos: la conjetura propia ``alcanzan certificados de dos
+bisagras'' vale en todas las escaleras de $1/8$ y $1/12$, pero falla para la escalera
+$(4,8,10,12,13,14,15)/16$, que necesita tres.
+\end{itemize}
+
+\rot{Estado} En exploración. La evidencia apoya el ``sí'', en la misma dirección que el artículo. Sin
+nota ni apunte.
+
+\rot{Qué queda abierto} Todo: no hay prueba. Una pregunta lateral: si la cantidad de bisagras necesarias
+crece con la cantidad de escalones.
+
+\rot{Archivos} \arch{proyectos/16-suma-uniformes-d2/}: \arch{README.md}, \arch{INTENTOS.md},
+\arch{experimentos/}.
+
+% =====================================================================
+\subsection{Proyecto 17 --- La desigualdad clave de Levin y Leu}\label{p17}
+% =====================================================================
+
+\rot{Origen} Radar R28. Levin y Leu, en una serie de artículos de \emph{Sequential Analysis}
+\cite{LevinLeu2020,LevinLeu2021}. En \cite{LevinLeu2020} el lema del que depende todo (Lema~2.1,
+positividad de sumas acumuladas) ``is still an open problem for all values of $c$'' y está verificado
+hasta $c=6$. La desigualdad sostiene la fórmula de cota inferior para la probabilidad de selección
+correcta en los procedimientos secuenciales de Levin--Robbins--Leu.
+
+\rot{Por qué} Una desigualdad de tipo Muirhead, puramente algebraica, con casos chicos verificables y
+casi sin competencia (el tema lo trabajan sólo sus autores). Está fuera del núcleo actuarial; entró con
+prioridad media.
+
+\rot{Enunciado} Datos: enteros $1\le b<c$ y $1\le k\le c-b$; $r>0$; ``odds'' $w_1\ge\dots\ge w_c\ge1$ no
+todos iguales; un vector $a$ con $a_1\ge\dots\ge a_b=r\ge a_{b+1}\ge\dots\ge a_{c-k}>0=a_{c-k+1}=\dots=a_c$;
+y $a^*=(r,\dots,r,0,\dots,0)$ con $b$ componentes iguales a $r$. La función $F(a)$ (ecuación (2.1) de
+\cite{LevinLeu2020}) compara el promedio, sobre los subconjuntos $K$ de tamaño $k$ fuera de
+$B=\{1,\dots,b\}$, de cocientes de sumas de monomios $\prod_jw_j^{a_{\pi(j)}}$ sobre ciertas clases de
+permutaciones, con el mismo cociente sobre el grupo simétrico completo. La \textbf{desigualdad clave}
+dice $F(a)>0$ para todo $a\ne a^*$.
+
+\begin{aviso}[Una cuestión de lectura]
+El artículo de arXiv no tiene fuente \LaTeX{}; la fórmula se transcribió del PDF. Leída al pie de la
+letra, con la convención de exponentes impresa, da $F(a)<0$ en muchos casos (el menor: $c=3$, $b=k=1$,
+$a=(2,1,0)$, $w=(3,3,2)$, $F=-2/11$). Con la lectura en que las poblaciones de $K$ reciben los
+exponentes nulos, $F>0$ en todos los casos probados. La revisión confirmó, con otros pasajes del mismo
+artículo, que esa es la lectura correcta: se trata de un desliz de notación en el orden de composición.
+\end{aviso}
+
+\begin{teorema}[\eD, revisado]
+La desigualdad clave vale, con odds arbitrarias, en estos casos:
+\begin{enumerate}
+\item[(A)] $k=c-b$, para todo $b$;
+\item[(B)] $b=1$, para todo $c$ y todo $k$;
+\item[(C)] $k=c-b-1$ y $a=(r,\dots,r,a_{b+1},0,\dots,0)$, para todo $b$ (en este caso se prueba $F\ge0$).
+\end{enumerate}
+\end{teorema}
+
+\rot{Idea de la prueba} Una reformulación exacta escribe $F$, salvo un factor positivo, como diferencia
+de dos sumas de permanentes divididos por funciones simétricas elementales. El caso (B) sale por un
+transporte explícito de masa entre términos; el (C), por un lema de inclusión para el muestreo
+condicional de Bernoulli (un emparejamiento) y las desigualdades de Newton. Para el caso general se
+formuló una conjetura de dominancia estocástica que lo implicaría, verificada con programación lineal
+para $c\le6$ \eN.
+
+\rot{Verificación} Sin Lean. Búsqueda adversaria sin contraejemplos para $c\le6$ y 600 casos al azar con
+$c=7$ y $8$ \eN. Una ronda de revisión.
+
+\rot{Novedad, con cautela} La consecuencia probabilística del caso $b=1$ se conoce desde Leu y Levin
+\cite{LeuLevin1999}; la desigualdad algebraica para $b=1$ no está enunciada ahí. Pero dos artículos de
+la serie (uno de 2013 y uno de 2022) no se pudieron leer, y si cubren los casos (A) o (B), esos no
+serían nuevos. \textbf{No se presentan como nuevos hasta leerlos.}
+
+\rot{Estado} En exploración; casos parciales. Sin nota ni apunte.
+
+\rot{Qué queda abierto} El caso general: $b\ge2$ con $1\le k<c-b$.
+
+\rot{Archivos} \arch{proyectos/17-levin-leu-desigualdad-clave/}: \arch{PRUEBA.md}, \arch{INTENTOS.md},
+\arch{revision.md}.
+
+% =====================================================================
+\subsection{Proyecto 18 --- Juegos de solvencia}\label{p18}
+% =====================================================================
+
+\rot{Origen} Radar R1. Guilmant, Luca, Mayr, Ouaknine y Worrell, \emph{On Periodic and Aperiodic Optimal
+Strategies in Solvency Games} \cite{GLMOW2026}: ``Computability of optimal strategies remains an open
+question in the general case with gains in $\{-\ell,\dots,m\}$ for $m>1$''.
+
+\rot{Por qué} Es ruina en tiempo discreto con ganancias enteras. El radar propuso atacar una
+subpregunta: pérdidas de a lo sumo 1 ($\ell=1$) y ganancias de hasta $m\ge2$.
+
+\rot{Resultado} La subpregunta es \textbf{trivial}, y en sustancia ya está en un artículo de 2008 de
+Berger, Kapur, Schulman y Vazirani (actas de FSTTCS) que la propia fuente cita. Con pérdidas de a lo
+sumo 1, la probabilidad óptima de ruina desde la fortuna $n$ es $\theta^{*n}$, donde $\theta^*$ es la
+menor de las raíces características de las acciones; la acción que la realiza es óptima en toda fortuna
+\eD. No es un resultado nuevo.
+
+\rot{Estado} Cerrado el 03/12. El caso general ($\ell\ge2$ y $m\ge2$) es lo realmente abierto, y se
+consideró fuera del alcance actuarial.
+
+\rot{Archivos} \arch{proyectos/18-juegos-solvencia/}: \arch{README.md}, \arch{PRUEBA.md}.
+
+% =====================================================================
+\subsection{Proyecto 19 --- Mezclas conjuntas con asociación negativa}\label{p19}
+% =====================================================================
+
+\rot{Origen} Radar R7. Koike, Lin y Wang, \emph{Joint mixability and notions of negative dependence}
+\cite{KLW2024}, §3, después de la Proposición~2: ``One may wonder whether Proposition~2 holds with NSD
+replaced by NA. Unfortunately, this question remains open, as our proof for Proposition~2 does not extend
+to NA''. Es el mismo artículo del Proyecto~31, otra pregunta.
+
+\rot{Por qué} Dependencia negativa extrema, el tema del Proyecto~02, en versión finita: con soporte
+finito, la asociación negativa (NA \cite{JoagDevProschan1983}) se reduce a finitas desigualdades, y todo
+se verifica en racionales.
+
+\rot{Enunciado} Una \emph{$n$-mezcla conjunta} con marginal $F$ es un vector $(X_1,\dots,X_n)$ con
+$X_i\sim F$ y suma constante. Pregunta: si $F$ admite una $n$-mezcla conjunta NA, ¿admite una que además
+sea intercambiable?
+
+\rot{Lo hecho}
+\begin{itemize}
+\item Para $n\le3$ la respuesta es sí, y ya estaba: aparece en el archivo fuente de los autores, en un
+tramo que no se compila. Lo abierto es $n\ge4$.
+\item \eD\ Sí para $F$ con dos puntos, para $F$ con masas múltiplos de $1/n$ y para una familia de
+construcciones de tipo ``producto condicionado a la suma''.
+\item \eD\ (certificado exacto) \textbf{Simetrizar no alcanza:} hay una 4-mezcla conjunta NA en
+$\{0,\dots,4\}$ (suma 8, 36 átomos racionales) cuyo simetrizado \emph{no} es NA. Esto refuta una
+conjetura propia y muestra que la técnica de la fuente no se extiende. Para esa misma $F$ sí existe otra
+mezcla conjunta intercambiable NA, así que no es un contraejemplo a la pregunta.
+\item \eD\ Con $n=4$ y soporte $\{0,1,3\}$ hay leyes completamente mezclables que no admiten
+\emph{ninguna} mezcla conjunta NA.
+\item \eN\ En todo lo probado, las $F$ que admiten una mezcla conjunta NA admiten también una
+intercambiable.
+\end{itemize}
+
+\rot{Estado} La pregunta del artículo \textbf{sigue abierta}. Ronda cerrada el 03/12. Sin nota ni
+apunte, sin revisión independiente.
+
+\rot{Qué queda abierto} Encontrar una $F$ con mezcla conjunta NA y sin ninguna intercambiable NA, o
+probar que no hay.
+
+\rot{Archivos} \arch{proyectos/19-mezclas-conjuntas-na/}: \arch{PRUEBA.md}, \arch{INTENTOS.md},
+\arch{README.md}.

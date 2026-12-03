@@ -1,0 +1,106 @@
+% =====================================================================
+\section{Qué grado de certeza tiene todo esto}\label{sec:certeza}
+% =====================================================================
+
+Esta sección dice sin adornos cuánto se puede confiar en lo anterior.
+
+\subsection{Quién revisó qué}
+
+\begin{aviso}[Lo esencial]
+\textbf{Todos los chequeos internos se hicieron con inteligencia artificial.} No hubo árbitros humanos.
+Lo que en este informe y en los archivos del proyecto se llama ``revisión independiente'' es una
+\emph{verificación independiente asistida por IA}: otra instancia de la misma herramienta, que no
+participó en la prueba, la relee con la consigna de encontrar errores y rehace los cálculos con código
+separado. \textbf{Nada fue revisado por pares}, con una sola excepción en trámite: la nota del
+Proyecto~01 fue enviada a la European Actuarial Journal y espera decisión.
+\end{aviso}
+
+Qué tan bueno es ese chequeo, a juzgar por lo que pasó:
+\begin{itemize}
+\item \emph{Encuentra errores reales.} Detectó una hipótesis faltante en la prueba de K3 (el óptimo
+tiene que tomarse en el interior relativo de una cara), un lema falso en el Proyecto~05, dos
+afirmaciones exageradas en el 04, una hipótesis faltante en el 07, el error de pesos de una prueba ajena
+en el 02, y antecedentes que rebajaron la novedad en los Proyectos 10 y 12.
+\item \emph{No es infalible.} En el Proyecto~05 la propia revisión afirmó algo incorrecto sobre un par
+de vectores. En el 31, la auditoría de la nota la hizo el mismo agente que había escrito las revisiones,
+y lo declara. Dos instancias de una misma herramienta pueden compartir un punto ciego.
+\item \emph{El autor todavía no leyó todo.} Los apuntes y las notas del 03/12 dicen expresamente que el
+autor no los había leído al momento de escribirse. Los enunciados Lean de los Proyectos 01 y 02 sí
+pasaron por su punto de control.
+\end{itemize}
+
+\subsection{Cuatro niveles de confianza}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Formalizado en Lean \eL.} Es el nivel más alto: la corrección de la prueba no depende de
+nadie. Pero conviene mirar \emph{qué} dice el enunciado formal. En la mayoría de los proyectos Lean
+cubre un contraejemplo o un núcleo algebraico, y la conexión con el modelo probabilístico queda en
+papel. Los casos en que el enunciado formal coincide con el resultado completo son pocos: Sundt--Jewell
+(01), los ejemplos del 02, la conjetura de Grigutis--Jankauskas (03), el caso exponencial de Poudyal
+(26), el caso $n=3$ de la pregunta de Koike--Lin--Wang (31) y varios contraejemplos (07, 09, 14, 15,
+20). Otro riesgo es que el enunciado formal no diga lo que uno cree; por
+eso existen los puntos de control y, en los Proyectos 20 y 26, auditorías del enunciado contra la
+fuente.
+\item \textbf{Demostrado en papel, con chequeo independiente \eD.} La mayoría de los resultados. Son
+pruebas escritas en archivos de texto, releídas por otra instancia de IA. Es razonable creerlas, y
+es razonable también esperar que un árbitro humano encuentre huecos de redacción y algún error.
+\item \textbf{Demostrado con ayuda de computadora.} El Teorema L3 y $\mathcal D_L$ (02), la versión
+corregida de Liu--Xia (15), el contraejemplo de las estables (30), partes del 08 y el certificado del
+06. Aquí la prueba incluye una verificación finita: decenas de miles de certificados racionales, o
+aritmética de intervalos. Son exactas, no aproximadas, y fueron reproducidas con código independiente.
+Pero \textbf{una prueba asistida por computadora sólo vale públicamente si el código y los registros son
+públicos y otros pueden correrlos}. Están en el repositorio, con sumas de control; eso es condición
+necesaria, no suficiente. Lo ideal, para los certificados de Farkas, sería verificarlos dentro de Lean,
+como se hizo con los ejemplos chicos.
+\item \textbf{Numérico \eN\ y conjeturas \eC.} No son resultados. La experiencia del proyecto obliga a
+desconfiar: varias conjeturas con cientos o miles de casos a favor resultaron falsas apenas se las
+buscó con malicia (la conjetura $\Phi$ del 02, la de capas del 24, la de simetrización del 19).
+\end{enumerate}
+
+\subsection{La novedad}
+
+La novedad de cada resultado se chequeó \emph{sólo} contra arXiv, los trabajos que citan a cada fuente
+(OpenAlex, Semantic Scholar) y Zenodo, más búsquedas web. Eso deja afuera:
+\begin{itemize}
+\item \textbf{Artículos detrás de muros de pago} que no se pudieron leer y que importan: Denuit, Liu y
+Meyer (07); la versión publicada del artículo de Niakh (09); Cambanis, Simons y Stout (12); dos
+artículos de Levin y Leu (17); Giam (27); un artículo de revisión sobre aproximación Poisson (15); la
+versión publicada de Perchet, Rigollet y Le Gouic (02) y la de Chen, Liu, Liu y Wang (21); y las
+versiones publicadas de varias fuentes de las que se leyó sólo la de arXiv.
+\item \textbf{Repositorios que no se pudieron consultar} (SSRN, ResearchGate).
+\item \textbf{Lo que aparezca después.} En 2026 hay una producción diaria alta de notas, muchas hechas
+con IA, que resuelven conjeturas recientes. En cuatro días aparecieron coincidencias con registros de
+Zenodo en cuatro proyectos (21, 28, 29 y 30). Es posible que alguno de los resultados propios tenga, o
+vaya a tener pronto, un duplicado independiente.
+\end{itemize}
+Por eso cada nota dice ``sin antecedente encontrado'' y no ``nuevo'', y la recomendación escrita es
+repetir la búsqueda justo antes de cada envío.
+
+\subsection{Los errores de las fuentes}
+
+En seis lugares el trabajo sostiene que hay un error en un artículo publicado o en un preprint
+(Sección~\ref{sec:errores}). Ninguno fue confirmado por los autores. Hasta que lo sean, deben leerse
+como ``según nuestra verificación''. En un caso (la errata de una conjetura bi-estacional, Proyecto~03)
+ni siquiera se cotejó la versión publicada.
+
+\subsection{Resumen por resultado}
+
+\begin{center}\small
+\begin{tabular}{@{}p{6.4cm}p{8.8cm}@{}}
+\toprule
+Resultado & Lo que falta para poder afirmarlo en público\\
+\midrule
+Sundt--Jewell en Lean (01) & Decisión de la revista.\\
+Contraejemplos unimodales (02) & Nada técnico: están en Lean. Nota lista.\\
+Teorema L3 y $\mathcal D_L$, $L\le5$ (02) & Lectura del autor; idealmente, certificados verificados en Lean; arbitraje.\\
+Grigutis--Jankauskas (03) & Nada técnico: está en Lean.\\
+Grigutis--Petkelis, Gerv\.e--Grigutis (03) & Lectura del autor; arbitraje.\\
+Pregunta 4 de Koike--Lin--Wang (31) & Contraejemplo: en Lean. Caracterización: lectura del autor; arbitraje.\\
+Estables (30) & Repetir el chequeo de novedad; lectura del autor.\\
+Mezclas gaussianas (28) & Lectura del autor; opinión de los autores de la fuente.\\
+Poudyal (26) & Nada técnico para la exponencial: está en Lean.\\
+Niakh (09), Lorek--Markowski (10), Liang--Xia--Zou (11) & Contraejemplo o teorema en Lean; leer las versiones publicadas y los antecedentes.\\
+Los demás & Lectura del autor y arbitraje; en varios, lecturas pendientes.\\
+\bottomrule
+\end{tabular}
+\end{center}

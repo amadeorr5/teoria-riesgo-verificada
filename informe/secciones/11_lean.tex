@@ -1,0 +1,59 @@
+% =====================================================================
+\section{Inventario de lo formalizado en Lean}\label{sec:lean}
+% =====================================================================
+
+Entorno: Lean v4.36.0 con Mathlib v4.36.0. Los archivos de \arch{RiesgoVerificado/} forman la biblioteca
+y se compilan juntos; los de \arch{proyectos/NN-*/lean/} se compilan uno por uno desde la raíz del
+repositorio. Ninguno contiene \texttt{sorry}. La columna ``Alcance'' dice qué parte del resultado del
+proyecto cubre el archivo; lo que queda fuera se indica en la subsección del proyecto.
+
+{\small
+\begin{longtable}{@{}p{5.9cm}rp{8.3cm}@{}}
+\caption{Archivos Lean al 03/12/2026 (34 archivos, unas 8.200 líneas).}\label{tab:lean}\\
+\toprule
+Archivo & Líneas & Alcance\\
+\midrule
+\endfirsthead
+\toprule
+Archivo & Líneas & Alcance\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Biblioteca} \texttt{RiesgoVerificado/}}\\
+\texttt{SundtJewell.lean} & 476 & Teorema de Sundt--Jewell completo, exclusividad de casos y recíprocos.\\
+\texttt{BinomialNegativa.lean} & 322 & Binomial negativa con $r$ real: suma, media, varianza, geométrica, clase $(a,b,0)$.\\
+\texttt{Panjer.lean} & 417 & Recursión de Panjer por series formales; caso $f_0=0$ completo, caso general condicional.\\
+\texttt{OrdenConvexoMinimo.lean} & 509 & Definiciones, dualidad débil, ``stop-loss implica orden convexo'', certificados de existencia y de no existencia.\\
+\texttt{OrdenConvexoMinimoEjemplos.lean} & 411 & Tres ejemplos unimodales sin mínimo y un ejemplo binomial con mínimo.\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Proyectos}}\\
+03: \texttt{DeterminantesRuina.lean} & 313 & Conjetura de Grigutis--Jankauskas (prima 2), completa.\\
+04: \texttt{Contraejemplo.lean} & 80 & Contraejemplo exacto con frecuencia geométrica.\\
+04: \texttt{Teorema.lean} & 111 & Piezas algebraicas de la caracterización.\\
+05: \texttt{Contraejemplos.lean} & 95 & Dos vectores de pesos que no dominan.\\
+07: \texttt{Contraejemplo.lean} & 335 & Conjetura de separación falsa para $n=4$.\\
+07: \texttt{ContraejemploN6.lean} & 372 & Ídem, $n=6$.\\
+07: \texttt{ContraejemploN8.lean} & 397 & Ídem, $n=8$.\\
+07: \texttt{ContraejemploN10.lean} & 545 & Ídem, $n=10$.\\
+07: \texttt{Casco.lean} & 320 & La corrección por soporte tampoco alcanza.\\
+07: \texttt{FamiliaN4.lean} & 468 & El miembro $n=4$ de la familia explícita.\\
+09: \texttt{Contraejemplo.lean} & 207 & Conjetura 5.3 de Niakh, falsa.\\
+10: \texttt{Simetria.lean} & 208 & Identidad de escala y simetría de la ley condicionada.\\
+11: \texttt{Bienestar.lean} & 288 & Monotonía del bienestar; unicidad del minimizador.\\
+12: \texttt{Potenciales.lean} & 217 & Existencia y medibilidad de los potenciales (núcleo determinístico).\\
+13: \texttt{CotaInferior.lean} & 194 & Cota inferior $0{,}928/(2n-1)$.\\
+14: \texttt{UnSiniestro.lean} & 164 & MLR con un siniestro efectivo.\\
+14: \texttt{Contraejemplo.lean} & 105 & Falla de la MLR con $K=4$.\\
+15: \texttt{Contraejemplo.lean} & 111 & $\lambda=3/2$, $k=2$.\\
+15: \texttt{Borde.lean} & 193 & Borde entero; condicional a Szeg\H{o}--Watson para $n\ge2$.\\
+20: \texttt{VarianteFinita.lean} & 427 & La inf-convolución no es una $\LVaR$ (cuatro puntos).\\
+21: \texttt{Contraejemplo.lean} & 70 & Desigualdad entre las dos formas cerradas ($n=2$).\\
+21: \texttt{NMayor3.lean} & 31 & Desigualdad final para $n\ge3$.\\
+26: \texttt{ConjeturaPoudyal.lean} & 183 & Lemas de media ponderada y TP2 para la exponencial.\\
+26: \texttt{ConjeturaCompleta.lean} & 389 & Conjetura 1 con la fórmula literal del artículo.\\
+28: \texttt{CertificadoFarkas.lean} & 46 & Infactibilidad del acoplamiento gaussiano con $\lambda=19/10$.\\
+29: \texttt{UniformeContraejemplo.lean} & 112 & Contraejemplo con la uniforme (no es nuevo).\\
+31: \texttt{KLWPregunta4.lean} & 104 & Caso $n=3$ completo: ninguna mezcla conjunta es óptima.\\
+\end{longtable}
+}

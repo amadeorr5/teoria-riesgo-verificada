@@ -1,0 +1,98 @@
+% =====================================================================
+\section{Glosario para un actuario}\label{sec:glosario}
+% =====================================================================
+
+Definiciones breves de las nociones que más aparecen. Las referencias generales son Shaked y
+Shanthikumar \cite{ShakedShanthikumar2007}, Müller y Stoyan \cite{MullerStoyan2002} y Denuit, Dhaene,
+Goovaerts y Kaas \cite{Denuit2005}.
+
+\begin{description}[leftmargin=0.6cm,itemsep=5pt]
+\item[Acoplamiento.] Dadas las leyes $F_1,\dots,F_n$, un acoplamiento es una ley conjunta de un vector
+$(X_1,\dots,X_n)$ con $X_i\sim F_i$. Elegir un acoplamiento es elegir la estructura de dependencia. La
+``dependencia libre'' o ``incertidumbre de dependencia'' consiste en considerarlos todos.
+
+\item[Orden estocástico ($\st$).] $X\st Y$ si $\PP(X>t)\le\PP(Y>t)$ para todo $t$. Es la dominancia de
+primer orden: $Y$ es ``más grande'' que $X$.
+
+\item[Orden convexo ($\cx$).] $X\cx Y$ si $\E\varphi(X)\le\E\varphi(Y)$ para toda $\varphi$ convexa. Las
+dos variables tienen la misma media, e $Y$ es ``más dispersa''. Para un asegurador: toda prima
+stop-loss de $Y$ es mayor o igual que la de $X$, y todo decisor averso al riesgo prefiere la pérdida
+$X$. Por el teorema de Strassen, equivale a que $Y$ se obtenga de $X$ agregando un ruido de media
+condicional nula (una martingala de un paso).
+
+\item[Prima stop-loss.] $\E(S-k)_+$: la prima pura de un reaseguro que paga el exceso de la pérdida
+agregada $S$ sobre la retención $k$. Para variables enteras con la misma media, el orden convexo
+equivale a comparar las primas stop-loss en todas las retenciones enteras; esa es la herramienta básica
+del Proyecto~02.
+
+\item[Comonotonía.] Un vector es comonótono si todas sus coordenadas son funciones crecientes de una
+misma variable: se mueven juntas. Es la dependencia positiva extrema, y da la suma \emph{máxima} en
+orden convexo. Es el peor caso clásico de agregación.
+
+\item[Contramonotonía.] En dimensión 2, las coordenadas se mueven en sentidos opuestos ($X$ creciente e
+$Y$ decreciente en la misma variable); da la suma \emph{mínima} en orden convexo. En dimensión mayor no
+hay una noción única. Dos versiones que aparecen acá: contramonotonía de a pares (Proyecto~24) y
+$\Sigma$-contramonotonía, que pide que cada bloque de coordenadas sea contramonótono con el resto
+(Proyecto~02).
+
+\item[Mezcla conjunta (\emph{joint mix}) y mezclabilidad completa.] Un vector con marginales dadas cuya
+suma es \emph{constante}. Es la dependencia negativa extrema ideal: las coordenadas se compensan
+perfectamente. Una ley $F$ es $n$-completamente mezclable si existen $n$ copias con suma constante;
+leyes $F_1,\dots,F_n$ son conjuntamente mezclables si hay un vector con esas marginales y suma constante.
+Cuando existe, la mezcla conjunta da la suma mínima en orden convexo. Aparece en el cálculo de cotas de
+VaR con dependencia desconocida.
+
+\item[Suma mínima en orden convexo.] Una suma $S^*$, alcanzable con las marginales dadas, tal que
+$S^*\cx S$ para toda otra suma alcanzable. Puede no existir (Proyecto~02). Cuando las marginales son
+enteras y la mínima vive en dos enteros consecutivos, es lo más parecido a una constante que permiten
+los enteros.
+
+\item[Orden supermodular.] Compara vectores con las mismas marginales por su grado de dependencia
+positiva: $\E\varphi$ para toda $\varphi$ supermodular (Proyecto~12).
+
+\item[Asociación negativa (NA).] Una noción fuerte de dependencia negativa: funciones crecientes de
+bloques disjuntos de coordenadas tienen covarianza no positiva (Proyecto~19).
+
+\item[Razón de verosimilitud monótona (MLR) y TP2.] Una familia de densidades $f(\cdot\mid\theta)$ es MLR
+si $f(x\mid\theta')/f(x\mid\theta)$ crece en $x$ cuando $\theta<\theta'$. Equivale a que el núcleo
+$(x,\theta)\mapsto f(x\mid\theta)$ sea totalmente positivo de orden 2 (TP2). Implica el orden estocástico
+y es la herramienta de los Proyectos 04, 14 y 26.
+
+\item[Medida de riesgo.] Una regla que asigna a una posición un capital. Las monetarias son monótonas y
+aditivas en efectivo. Ejemplos: el VaR (un cuantil), el TVaR o \emph{expected shortfall} (el promedio de
+los cuantiles por encima de un nivel) y el RVaR, que promedia los cuantiles entre dos niveles
+(Proyecto~25). Una medida de distorsión es una integral de los cuantiles con pesos (Proyecto~24). La
+$\LVaR$ es un VaR cuyo nivel de confianza depende del monto (Proyecto~20).
+
+\item[Inf-convolución.] Para medidas de riesgo $\rho_1,\dots,\rho_n$ y un riesgo total $X$, el ínfimo de
+$\sum\rho_i(X_i)$ sobre las formas de repartir $X=\sum X_i$. Es el valor del reparto óptimo de riesgo
+entre $n$ agentes.
+
+\item[Nociones de envejecimiento.] Clases de leyes de variables positivas definidas por su tasa de
+falla $f/\bar F$: IFR y DFR (creciente o decreciente), IFRA y DFRA (en promedio), NBU y NWU, NBUE y
+NWUE, DMRL e IMRL (vida residual media decreciente o creciente). Vienen de la teoría de la
+confiabilidad y sirven para acotar primas y medidas de riesgo con poca información (Proyecto~25).
+
+\item[Clase $(a,b,0)$ y recursión de Panjer.] Las leyes de conteo con $p_n=(a+b/n)p_{n-1}$: Poisson,
+binomial y binomial negativa (Proyecto~01). Para esas frecuencias, la ley del monto agregado se calcula
+con la recursión de Panjer.
+
+\item[Certificado de Farkas.] Para un sistema de desigualdades lineales sin solución, el lema de Farkas
+garantiza que existe una combinación no negativa de las desigualdades que da una contradicción evidente
+($0\le-1$). Esos coeficientes son un certificado: verificarlo es una cuenta, y con racionales la cuenta
+es exacta. Es la forma en que este proyecto prueba que ``no existe ningún acoplamiento tal que\dots''.
+
+\item[Aritmética de intervalos.] Cálculo en el que cada número se reemplaza por un intervalo que lo
+contiene con seguridad, y los redondeos se hacen siempre hacia afuera. Si al final el intervalo del
+resultado está de un lado de cero, el signo queda \emph{demostrado}, no estimado.
+
+\item[Lean y Mathlib.] Lean~4 es un asistente de demostración \cite{Lean4}: un lenguaje en el que se
+escriben definiciones, enunciados y demostraciones, y un núcleo pequeño que verifica cada paso. Mathlib
+\cite{Mathlib2020} es su biblioteca comunitaria de matemática. La palabra \texttt{sorry} marca un hueco
+admitido sin prueba; un archivo ``sin \texttt{sorry}'' está verificado de punta a punta. Lo que Lean
+garantiza es que la demostración prueba el enunciado \emph{tal como está escrito}; que el enunciado diga
+lo que uno quiere es responsabilidad de quien lo lee.
+
+\item[Zenodo, arXiv.] Repositorios abiertos. arXiv aloja preprints con moderación mínima; Zenodo acepta
+cualquier registro, sin revisión, y le asigna un identificador permanente.
+\end{description}

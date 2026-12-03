@@ -1,0 +1,246 @@
+% =====================================================================
+\section{Método de trabajo}\label{sec:metodo}
+% =====================================================================
+
+\subsection{Cómo se encontraron los problemas: el ``radar''}
+
+El \emph{radar} es el nombre interno de la búsqueda sistemática de preguntas abiertas. Un problema entra
+al radar sólo si cumple tres condiciones: (i) alguien lo declara abierto \emph{por escrito} en un
+artículo (una conjetura numerada, una frase del tipo ``remains open'', o un hueco que los autores
+reconocen); (ii) la fuente se leyó en la misma sesión en que se agregó, y se anota el lugar exacto;
+(iii) tiene una versión finita o calculable, de modo que un contraejemplo o una evidencia se pueda
+obtener con aritmética exacta. Cada ítem se anota en \arch{PLAN.md} con el mismo formato: enunciado,
+fuente, estado, por qué sirve, primer ataque y prioridad. Los ítems se numeran R1, R2, \dots{} y no se
+reordenan. Al 03/12/2026 hay 33.
+
+\paragraph{Qué se barrió.}
+\begin{itemize}
+\item \textbf{Ocho revistas, años 2024 a 2026} (02/12): \emph{Insurance: Mathematics and Economics}
+(IME), \emph{ASTIN Bulletin}, \emph{Scandinavian Actuarial Journal} (SAJ), \emph{European Actuarial
+Journal} (EAJ), \emph{Dependence Modeling}, \emph{Methodology and Computing in Applied Probability}
+(MCAP), \emph{Journal of Applied Probability} (JAP) y \emph{Advances in Applied Probability} (AAP). Se
+bajaron de Crossref 1.357 títulos y se filtraron a 781 del área (IME 199, ASTIN 78, SAJ 100, EAJ 57,
+Dependence Modeling 24, MCAP 148, JAP 113, AAP 62). Para cada uno se buscó una versión en arXiv; se
+consiguió texto para 150, y en ellos se revisaron todas las frases con ``conjecture'', ``open problem'',
+``remains open'' y similares.
+\item \textbf{Los 631 sin versión en arXiv} (03/12): se usaron OpenAlex (resumen y PDF abierto),
+Crossref, las páginas de Springer y Semantic Scholar. La cobertura final, en la forma
+texto\,/\,sólo resumen\,/\,nada, fue: IME 62/55/82; ASTIN 54/24/0; SAJ 37/63/0; EAJ 40/16/1; Dependence
+Modeling 13/11/0; MCAP 67/46/35; JAP 85/24/4; AAP 45/15/2. Las editoriales que no dejan bajar texto
+(ScienceDirect, Taylor \& Francis) son el hueco principal.
+\item \textbf{arXiv 2026} (02/12): el listado de math.PR, q-fin.RM y math.ST con ``conjecture'', ``open
+problem'' u ``open question'' en el resumen. Fueron 702 resúmenes, 111 del área, revisados todos. Una
+observación de ese día: la gran mayoría eran \emph{resoluciones} de conjeturas, no problemas abiertos.
+\item \textbf{Otros canales} (03/12): \emph{Electronic Communications in Probability} (266 artículos,
+81 del área), \emph{ALEA} (180/17), \emph{ESAIM: Probability and Statistics} (64/23) y \emph{Modern
+Stochastics: Theory and Applications} (87/29). No salió ningún ítem nuevo.
+\item \textbf{Citas de cada fuente}: para cada candidato se miraron los trabajos que lo citan (OpenAlex,
+Semantic Scholar) para ver si alguien ya lo había resuelto.
+\item \textbf{Zenodo}: desde el 03/12 es un paso obligatorio (ver~\ref{sec:prior}).
+\end{itemize}
+Los programas del barrido y la tabla de cobertura por artículo están en
+\arch{proyectos/relevamientos/radar/}, que no se sube al repositorio público porque contiene texto
+completo de artículos de terceros.
+
+\paragraph{Qué se descartó.} Varios candidatos se cayeron en el chequeo: la duración esperada de la ruina
+con dos patrones (R12; ya resuelta por Chi y Pozdnyakov, arXiv:2506.00990), una pregunta de Chen y Shneer
+(resuelta en arXiv:2505.01739), los puntos extremos no atómicos de distribuciones coherentes (resuelto en
+arXiv:2311.08140), y varios temas ``muy poblados'' donde la competencia es alta. Otros ítems quedaron en
+el radar sin atacar: R6 (facetas del politopo de rayos X de matrices doblemente estocásticas,
+arXiv:2610.30058) y R15 (teoremas de Mack del \emph{chain-ladder} en Lean, que es reformalización).
+
+\begin{center}\small
+\begin{longtable}{@{}lp{7.6cm}lp{3.7cm}@{}}
+\caption{Los 33 ítems del radar y su destino.}\label{tab:radar}\\
+\toprule
+Ítem & Problema (fuente) & Proyecto & Destino\\
+\midrule
+\endfirsthead
+\toprule
+Ítem & Problema (fuente) & Proyecto & Destino\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R1 & Juegos de solvencia con saltos hacia arriba $\ge2$ (arXiv:2609.19438) & 18 & Cerrado: trivial o ya conocido\\
+R2 & Pesos de San Petersburgo (Vincent, arXiv:2507.16265) & 05 & Resuelto \eD\\
+R3 & No singularidad en caminatas periódicas (Grigutis--Petkelis) & 03 & Resuelto \eD\\
+R4 & Mezclas de cuantiles (Chen--Liu--Liu--Wang) & 21 & Versiones débiles refutadas \eD\\
+R5 & Suma de dos uniformes (Chaudhary--Khandelwal) & 16 & Sólo evidencia \eN\\
+R6 & Facetas del politopo de rayos X (arXiv:2610.30058) & -- & Sin atacar\\
+R7 & Mezclas conjuntas NA intercambiables (Koike--Lin--Wang, §3) & 19 & Abierto; casos parciales\\
+R8 & Gaussiana contra mezcla de $n\ge3$ gaussianas & 28 & Q1 respondida \eD\\
+R9 & Orden de credibilidad con frecuencia de Panjer & 04 & Caracterizado \eD\\
+R10 & Apuesta reactiva (Guha Roy--Peres--Qin--Zuo) & 06 & Parcial: cota certificada\\
+R11 & Medidas de Meyer (Laudagé--Liebrich) & 22 & Resuelto \eD\\
+R12 & Ruina con dos patrones: duración esperada & -- & Descartado: ya resuelto\\
+R13 & Separación $n$-convexa (Su--Guan--Zou--Hu) & 07 & Refutada para $n$ par \eD\eL\\
+R14 & Determinantes $D_n$ (Grigutis--Jankauskas) & 03 & Demostrada \eD\eL\\
+R15 & Teoremas de Mack en Lean & -- & Sin atacar (reformalización)\\
+R16 & Productos de variables dependientes (Blier-Wong--Chen) & 08 & Mapa de fases (familia lineal) \eD\\
+R17 & Ciclos de patrones con moneda sesgada (Riis--Paterson) & 23 & Parcial \eD\\
+R18 & Inf-convolución contramonótona (Ghossoub--Ren--Wang) & 24 & Fórmula exacta, $X$ discreta \eD\\
+R19 & $\LVaR$ con $\Lambda$ no monótona (Liu--Schied) & 20 & Respondida: no \eD\eL\\
+R20 & RVaR bajo DFR (Su--Hu--Zou) & 25 & Respondida para $\beta<1$ \eD\\
+R21 & Reglas AFPO (Niakh, Conj.~5.3) & 09 & Refutada \eD\eL\\
+R22 & Cota comonótona supermodular, $d=2$ (Côté--Wang) & 12 & Sí \eD; novedad acotada\\
+R23 & Dados cargados (Metya--Mukherjee) & 13 & Abierta; cota parcial \eD\eL\\
+R24 & Ruina condicionada (Lorek--Markowski, Conj.~2.9) & 10 & Demostrada \eD\eL\\
+R25 & Bienestar de reaseguradores (Liang--Xia--Zou) & 11 & Demostrada \eD\eL\\
+R26 & Bonus-malus y MLR (Ágoston--Papp) & 14 & Respondida en parte \eD\eL\\
+R27 & Constantes de Stein (Liu--Xia, Conj.~4.2) & 15 & Refutada y corregida \eD\\
+R28 & Desigualdad clave de Levin--Leu & 17 & Casos parciales \eD\\
+R29 & Media truncada (Poudyal, Conj.~1) & 26 & Demostrada \eD\eL\\
+R30 & Coleccionista de cupones (Doumas) & 27 & Probablemente ya resuelta\\
+R31 & Ventana log-cóncava (Pinelis, Conj.~1.3) & 29 & Ya refutada por otros\\
+R32 & Estables super Cauchy (Müller) & 30 & Refutada para $\alpha<1$ \eD\\
+R33 & Costo convexo con incertidumbre (Koike--Lin--Wang, §6) & 31 & Respondida: no \eD\eL\\
+\end{longtable}
+\end{center}
+
+\subsection{El ciclo de trabajo de cada problema}
+
+Cada problema siguió, con variantes, los mismos pasos. Se usan acá los nombres internos.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Cotejo de la fuente.} Antes de probar nada se lee el enunciado en la fuente (cuando se
+puede, en el código \LaTeX{} que los autores subieron a arXiv) para descartar una mala lectura. Esto
+evitó trabajo inútil varias veces: en el Proyecto~17 la fórmula impresa, leída literalmente, da una
+desigualdad falsa por un desliz de notación; en el 26 los índices del artículo admiten un caso en que la
+conjetura falla trivialmente; en el 19 el caso $n\le3$ ya estaba resuelto en un tramo del archivo de los
+autores que no se compila.
+\item \textbf{Exploración exacta} (el ``\emph{prover}''). Se formula la versión finita del problema y se
+calcula con racionales exactos. Si aparece un contraejemplo, se busca un certificado (dual de Farkas,
+potenciales de Kantorovich, aritmética de intervalos). Si no aparece, se busca la estructura del óptimo
+y se intenta la prueba. Todos los intentos, también los fallidos, se anotan en \arch{INTENTOS.md}.
+\item \textbf{Chequeo independiente asistido por IA.} Otra instancia de la herramienta, que no participó
+en la prueba, recibe los archivos con la consigna de buscar errores. Trabaja con \emph{código propio}:
+no importa los programas del primer paso, rehace los cálculos y vuelve a derivar las fórmulas. Su informe
+queda en \arch{revision.md} (y \arch{revision_2.md}, etc., si hay más rondas).
+\item \textbf{Correcciones.} Las observaciones se aplican y se anota cuáles.
+\item \textbf{Paquete de lectura.} Un borrador de nota en inglés (\arch{nota/}, marcado DRAFT) y un
+apunte de estudio en castellano (\arch{apunte/}), autocontenido, con ejercicios, para que el autor
+pueda estudiar el resultado antes de decidir qué hacer con él.
+\item \textbf{Auditoría de la nota.} Un último chequeo compara la nota con los archivos de la prueba y de
+las revisiones: que no afirme más de lo probado, que los rótulos coincidan, que las citas existan y digan
+lo que se les atribuye, y que la declaración de uso de IA esté (\arch{auditoria_nota.md}).
+\item \textbf{Lean}, cuando la pieza finita lo permite.
+\end{enumerate}
+
+El 02/12 y el 03/12 varios problemas se trabajaron en paralelo, con un tope de dos procesos de cálculo a
+la vez. El 03/12, a pedido del autor, se detuvieron todos los procesos en segundo plano; quedaron sin
+terminar una revisión del Proyecto~25, la revisión de la ruta JHW del Proyecto~02 y dos ataques del
+Proyecto~02 (Sección~\ref{sec:cronologia}).
+
+\subsection{Los rótulos \eD, \eL, \eN, \eC}
+
+\begin{description}[leftmargin=1.2cm,labelwidth=1cm]
+\item[\eD] Demostrado. Hay una prueba escrita. Si una parte es una verificación finita por computadora
+(enumeración exacta, certificados racionales, intervalos), se dice ``asistida por computadora''.
+\item[\eL] Formalizado en Lean~4 con Mathlib, compila sin \texttt{sorry} y con los axiomas estándar.
+\item[\eN] Numérico: evidencia de cálculo, exacta en un rango finito o en punto flotante, sin prueba.
+\item[\eC] Conjetura.
+\end{description}
+A cada rótulo se le agrega, cuando corresponde, ``revisado'' (pasó un chequeo independiente asistido por
+IA) o ``sin revisión''. Las fuentes externas se clasificaron con otra escala, de A (verificado
+formalmente o leído completo) a D (registro sin arbitraje ni verificación).
+
+\subsection{El chequeo de novedad y sus límites}\label{sec:prior}
+
+Para cada proyecto la novedad se chequeó contra: (i) arXiv; (ii) los trabajos que citan a la fuente,
+según OpenAlex y Semantic Scholar; (iii) una búsqueda web; y, desde el 03/12, (iv) Zenodo.
+
+Zenodo resultó importante por una razón propia de 2026: hay varios autores (y registros anónimos) que
+suben notas cortas en masa, muchas hechas con sistemas de IA, que resuelven o refutan conjeturas
+recientes. El barrido del 03/12 (\arch{proyectos/relevamientos/prior_art_zenodo.md}) descargó los
+registros completos de los que más suben (uno de ellos tenía 1.958 registros entre el 22/09 y el
+03/12/2026) e hizo 62 búsquedas por palabra clave. La recomendación que quedó escrita es repetir esa
+búsqueda inmediatamente antes de mandar cada nota.
+
+Los casos en que apareció un antecedente se detallan en la Sección~\ref{sec:nosalio}. En tres, apareció
+\emph{tarde}, con trabajo ya hecho: la conjetura de Doumas (probablemente resuelta por Giam,
+Proyecto~27), la Conjetura~1.3 de Pinelis (ya refutada por Newton y por He, Proyecto~29) y la parte de
+índice uno de la pregunta de Müller (ya en Paiva, Proyecto~30). En otros dos apareció a tiempo y el
+proyecto se limitó a lo que quedaba abierto: la conjetura de Chen--Liu--Liu--Wang (la principal ya
+refutada por He; Proyecto~21) y las mezclas gaussianas (un registro anónimo; Proyecto~28).
+
+Los límites del chequeo son claros: Zenodo indexa metadatos y no el texto de los PDF; SSRN y
+ResearchGate no se pudieron consultar; y varias fuentes clave están detrás de muros de pago y no se
+leyeron. Un resultado negativo quiere decir ``no encontrado con este método'', no ``no existe''.
+
+\subsection{Errores encontrados y corregidos en el camino}\label{sec:errores}
+
+Esta lista es deliberadamente completa. Sirve para calibrar cuánto confiar en el resto.
+
+\paragraph{Artefactos numéricos tomados por resultados.}
+\begin{itemize}
+\item \emph{Proyecto~02, 30/11.} El primer experimento, en punto flotante, daba ``no existe mínimo'' para
+dos casos de Poisson truncadas, con un exceso de $10^{-6}$. El 02/12 se vio que era ruido del
+optimizador (tolerancias de $10^{-7}$ por restricción con mil variables), no un contraejemplo. De ahí
+salió una regla: \emph{ningún ``no existe'' cuenta sin certificado exacto}.
+\item \emph{Proyecto~12.} Las seis ``fallas'' iniciales de un experimento venían de cortar antes de tiempo
+un algoritmo de caminos mínimos.
+\item \emph{Proyecto~30 y radar R30.} Una rutina de biblioteca para leyes estables da violaciones falsas
+en la cola; un cálculo a 30 dígitos daba violaciones falsas por cancelación. Se pasó a series con cota
+de resto y aritmética de intervalos.
+\item \emph{Proyectos~07 y 21.} Una grilla mal elegida producía pares inválidos (07) y un test que
+comparaba supremos en lugares distintos era incorrecto (21). Ambos se rehicieron.
+\end{itemize}
+
+\paragraph{Conjeturas propias que resultaron falsas.}
+\begin{itemize}
+\item \emph{Proyecto~02.} La ``conjetura H'' (desigualdades de conteo con coeficientes $0/\pm1$) cayó con
+soportes $(5,4,3)$; ``DJM2'' cayó con $n=2$; ``$\Sigma$-contramonótono implica mínimo'' es falso; la fórmula
+explícita $G$ para el caso homogéneo falla en un caso; y la ``conjetura $\Phi$'' para las primas
+stop-loss mínimas, junto con sus dos extensiones, quedó refutada con contraejemplos exactos. La lección
+de $\Phi$ quedó anotada: más de 1.400 familias al azar no mostraban fallas porque el generador producía
+familias ``fáciles''; una búsqueda adversaria las encontró enseguida.
+\item \emph{Proyecto~19.} La conjetura de que, con $n=4$, simetrizar una mezcla conjunta NA da otra NA
+es falsa (certificado exacto con soporte $\{0,\dots,4\}$).
+\item \emph{Proyecto~24.} La ``conjetura de capas'' para la inf-convolución contramonótona, que coincidía
+con la fuerza bruta en 30 de 30 casos, es falsa (contraejemplo exacto con cuatro átomos).
+\item \emph{Proyecto~25.} La conjetura de que el peor caso NWU coincide con el DFRA es falsa, y también
+lo era su primera corrección.
+\item \emph{Proyecto~16.} ``Alcanzan certificados de dos bisagras'' quedó refutada numéricamente.
+\item \emph{Proyecto~08.} Una primera estructura conjeturada para el óptimo (``tres patas'') quedó
+refutada numéricamente; la correcta agrega un bloque central.
+\item \emph{Radar R27.} El radar anotó que cierta constante tendía a $3/4$; el límite correcto es
+$(3\pi-4)/(6\pi-12)\approx0{,}792$.
+\end{itemize}
+
+\paragraph{Afirmaciones exageradas que detectaron las revisiones o las auditorías.}
+\begin{itemize}
+\item \emph{Proyecto~04.} Un corolario para leyes truncadas no estaba probado (se probó después, con un
+lema nuevo) y un ``cuadro completo'' se presentaba como dicotomía sin serlo.
+\item \emph{Proyecto~05.} Un lema era falso sin una hipótesis de tamaño (se encontró el contraejemplo y
+se corrigió el enunciado). La revisión, a su vez, se equivocó en un detalle sobre mayorización, y se
+anotó.
+\item \emph{Proyecto~12.} La novedad se rebajó dos veces: el paso central es un argumento de truncación
+conocido, y un teorema de 1976 ya da el resultado bajo una condición de integrabilidad.
+\item \emph{Proyecto~15.} Un umbral que se había presentado como mejora propia es el que ya da la prueba
+de los autores citados.
+\item \emph{Proyecto~26.} El enunciado se corrigió: la conjetura vale sólo si la ventana corta al menos
+dos grupos.
+\item \emph{Proyecto~30.} Una cota atribuida a una referencia no se pudo confirmar y se reemplazó por un
+lema propio.
+\item \emph{Proyectos~21, 22 y 24.} Las auditorías pidieron correcciones a las notas (alcance de Lean,
+créditos, hipótesis ``sin átomos'', declaración de IA), aplicadas el 03/12.
+\end{itemize}
+
+\paragraph{Errores de proceso.}
+\begin{itemize}
+\item El número de manuscrito de la revista se anotó mal el 30/11 y se corrigió el 02/12. El manuscrito
+fue devuelto una vez por la oficina editorial porque faltaba el correo del autor de correspondencia.
+\item Un mensaje con la nota de Sundt--Jewell salió el 30/11 antes de lo que el autor quería, por una
+mala interpretación de una indicación.
+\item Antes del \emph{push} del 03/12 se reescribió el historial local (para sacar texto de terceros y
+un archivo de 145~MB). Por eso los identificadores de \emph{commit} citados en bitácoras y revisiones
+anteriores no coinciden con los del historial público.
+\end{itemize}
+
+\paragraph{Errores encontrados en las fuentes.} También aparecieron errores en artículos ajenos, que se
+informan con cuidado porque no fueron confirmados por sus autores: un error de signo en una conjetura
+bi-estacional (Proyecto~03), una errata de índices en un lema (03), una fórmula impresa a la que le
+falta un factor (11), un desliz de notación en una desigualdad (17), un enunciado que pierde un factor~2
+respecto de su propia prueba (15) y los pesos de una prueba en la versión de arXiv de un artículo
+(Proyecto~02, lema del triángulo).

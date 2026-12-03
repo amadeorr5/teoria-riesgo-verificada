@@ -1,0 +1,154 @@
+% =====================================================================
+\section{Cronología día por día}\label{sec:cronologia}
+% =====================================================================
+
+La fuente son las bitácoras diarias (\arch{bitacora/2026-11-30.md}, \arch{bitacora/2026-12-02.md} y
+\arch{bitacora/2026-12-03.md}) y el historial de \texttt{git}: 16 \emph{commits} el 30/11, 152 el 02/12 y
+293 el 03/12. No hay bitácora del 01/12 porque ese día no hubo sesión de trabajo.
+
+\subsection{Lunes 30 de noviembre de 2026}
+
+\paragraph{Preparación.} Se copiaron al proyecto las nueve ``habilidades'' (instrucciones de trabajo
+para la herramienta de IA) del flujo de investigación: búsqueda de estado del arte, formalización en
+Lean, extracción y limpieza de datos, diseño de modelos, redacción. Se armó la estructura de carpetas y
+se escribieron las reglas (\arch{CLAUDE.md}) y el plan (\arch{PLAN.md}). Se envió un mensaje a una
+profesora de Estadística Actuarial de la FCE-UBA presentando el proyecto y pidiendo opinión.
+
+\paragraph{Etapa 1, de punta a punta.}
+\begin{itemize}
+\item \emph{Estado del arte.} El teorema de Sundt--Jewell está resuelto como matemática desde 1981 (y la
+familia, en estadística, desde Katz 1965), pero no se encontró formalizado en Lean, Rocq ni Isabelle.
+\item \emph{Datos.} Con la base pública freMTPL2freq (170.179 pólizas de un año) se ajustó la recta
+diagnóstica de la clase $(a,b,0)$: sale binomial negativa con $a=0{,}038$ (intervalo $[0{,}028;0{,}046]$)
+y $b=0{,}015$; la Poisson se rechaza.
+\item \emph{Lean.} Se instaló el entorno, se escribió el esqueleto con 14 huecos, se pasó el punto de
+control de enunciados y se demostró todo. Al final del día \arch{RiesgoVerificado/SundtJewell.lean}
+compilaba sin \texttt{sorry}.
+\item \emph{Nota.} Borrador en inglés, recortado a cinco páginas y \textbf{enviado a la European
+Actuarial Journal} como \emph{Letter}.
+\item \emph{Difusión.} Repositorio público creado; \emph{issue} \#665 abierto en formal-mathfin; un
+post publicado en LinkedIn; apunte de estudio de 12 páginas.
+\end{itemize}
+
+\paragraph{Relevamientos y cambio de prioridad.} Se hicieron dos relevamientos (revistas posibles y
+problemas abiertos) y se creó el archivo de canales de difusión (\arch{CANALES.md}). Se decidió que la
+prioridad fuera un resultado nuevo.
+
+\paragraph{Proyecto 02, fase 1.} Estado del arte del problema del mínimo en orden convexo: abierto en
+general (Wang 2015), siempre existe con marginales Bernoulli, y el caso de conteos de Panjer no aparece
+tratado. Un primer experimento en punto flotante dio seis casos binomiales con mínimo y dos casos de
+Poisson ``sin mínimo'', que se anotaron como probable artefacto.
+
+\subsection{Martes 1 de diciembre de 2026}
+
+Sin sesión de trabajo. Ese día la oficina editorial de la revista devolvió el manuscrito porque faltaba
+el correo del autor de correspondencia. No es un rechazo. Se vio recién el 02/12.
+
+\subsection{Miércoles 2 de diciembre de 2026}
+
+\paragraph{Revista.} Se agregó a la nota la línea del autor de correspondencia, se corrigió una
+observación sobre series infinitas en Lean que estaba pendiente, y el autor volvió a subir y aprobó el
+manuscrito, que quedó en proceso con el número EUAJ-D-26-00211. En el repositorio público la nota va sin
+el correo personal.
+
+\paragraph{Proyecto 02, fases 2 a 5.}
+\begin{itemize}
+\item Herramientas exactas: el ``gap'' del programa lineal y un certificado racional de no existencia.
+Reproducen el contraejemplo conocido de formal-mathfin con margen $1/6$.
+\item Los ``sin mínimo'' de Poisson del 30/11 eran ruido numérico.
+\item En 16.050 ternas de binomiales con $m_i\le5$, todas tienen mínimo.
+\item \textbf{Resultado nuevo:} marginales unimodales (y estrictamente unimodales) sin mínimo,
+certificadas en Lean. El ejemplo más chico está en $\{0,\dots,5\}$.
+\item En el otro sentido, un ejemplo binomial con mínimo certificado en Lean, y el lema que dice que,
+para sumas enteras, comparar primas stop-loss alcanza para el orden convexo.
+\item Tres conjeturas de trabajo: C1 (log-cóncavas), C2 (iguales y unimodales) y C3 (decrecientes).
+\item Nota de cinco páginas y apunte de 21 páginas. El autor aprobó enunciados, nota y apuntes, y se hizo
+el \emph{push}.
+\item Por la noche: \textbf{Teorema A} (C3 con soporte $\{0,1,2\}$) demostrado y revisado; conjeturas H y
+DJM2 refutadas; \textbf{K3} (soporte $\{0,\dots,3\}$, media menor que 3) demostrada con ayuda de
+computadora.
+\end{itemize}
+
+\paragraph{Etapas 2 y 3.} La binomial negativa con $r$ real (suma uno, media, varianza, geométrica como
+caso $r=1$, pertenencia a la clase $(a,b,0)$) y la recursión de Panjer por series formales quedaron en
+Lean. El autor observó que eran reformalización, y se volvió a los problemas nuevos.
+
+\paragraph{El radar y la primera tanda de proyectos.} Ese día se agregaron al radar los ítems R1 a R27
+y se abrieron los Proyectos 03 a 14:
+\begin{itemize}
+\item 03: conjetura de Grigutis--Jankauskas demostrada en papel y en Lean; después, la Conjetura~1 de
+Grigutis--Petkelis en papel, con dos rondas de revisión.
+\item 04: caracterización del orden de credibilidad con frecuencia de Panjer; contraejemplo en Lean.
+\item 05: los pesos de San Petersburgo son exactamente los diádicos.
+\item 06: apuesta reactiva; cota $p^*<0{,}4993$ certificada con enteros exactos.
+\item 07: conjetura de separación $n$-convexa refutada para $n=4$, después $6$, $8$ y $10$ (Lean), y para
+todo $n$ par (familia explícita).
+\item 08: primeros teoremas sobre productos de variables dependientes.
+\item 09, 10, 11, 12, 13, 14: una conjetura refutada (Niakh), dos demostradas (Lorek--Markowski;
+Liang--Xia--Zou), una pregunta respondida (Côté--Wang), una cota parcial (dados cargados) y una respuesta
+en parte (bonus-malus). Todas con una pieza en Lean.
+\end{itemize}
+
+\paragraph{Otros.} Dos videos de divulgación (Sundt--Jewell y Panjer) y un mapa de estudio.
+
+\subsection{Jueves 3 de diciembre de 2026}
+
+Fue el día más cargado: 293 \emph{commits}, 17 proyectos nuevos (15 a 31) y los resultados más fuertes.
+
+\paragraph{Proyecto 02: de K3 al Teorema L3 y a $\mathcal D_L$.}
+\begin{itemize}
+\item Correcciones de la revisión de K3; nivel $c=3$ demostrado con computadora y revisado.
+\item Teorema R: para media $\ge3$ alcanzan los niveles $c=3,\dots,7$. Niveles 4 a 7 cerrados con
+computadora y revisados. Con eso, \textbf{Teorema L3} completo.
+\item \textbf{Teorema $\mathcal D_L$} con una segunda prueba, mucho más corta, de la parte $\mu\ge3$;
+demostrado y revisado para $L=2,\dots,5$.
+\item El lema del triángulo: primero se lo conjeturó, después se lo encontró en la literatura (Perchet,
+Rigollet y Le Gouic), la revisión detectó que la prueba de arXiv tenía los pesos mal, y se escribió una
+prueba propia completa, revisada.
+\item Lema de absorción: $\mathcal D_L$ para todo $L$ queda reducido a la familia (A2-3).
+\item Conjetura $\Phi$ refutada; ruta nueva por la cota de cuantiles de Jakobsons, Han y Wang en el
+retículo (sin revisar).
+\end{itemize}
+
+\paragraph{Resultados nuevos del día, en orden de aparición.}
+\begin{itemize}
+\item 15 (R27): la conjetura de Liu--Xia es falsa en $k=\lceil\lambda\rceil$; la versión corregida,
+probada; frontera exacta y pieza en Lean.
+\item 17 (R28): desigualdad clave de Levin--Leu probada en tres familias de casos.
+\item 18 (R1): cerrado, la subpregunta era trivial.
+\item 19 (R7): la simetrización no preserva la asociación negativa; la pregunta sigue abierta.
+\item 20 (R19): la inf-convolución de $\LVaR$ con $\Lambda$ no monótona no es una $\LVaR$; variante finita
+en Lean; caracterización.
+\item 21 (R4): versiones débiles de la conjetura de Chen--Liu--Liu--Wang refutadas para todo $n\ge2$.
+\item 22 (R11): pregunta de Laudagé--Liebrich resuelta.
+\item 23 (R17): sin ciclos de patrones cerca de $p=1/2$; primero hasta longitud 12, después 20, después
+para toda longitud.
+\item 24 (R18): fórmula exacta para la inf-convolución contramonótona con riesgo discreto.
+\item 25 (R20): peor caso de RVaR bajo DFR, DFRA, NWUE, IMRL, DMRL y NWU, con siete rondas de revisión.
+\item 26 (R29): Conjetura~1 de Poudyal demostrada, con Lean completo para la exponencial.
+\item 27 (R30): prueba propia de la conjetura de Doumas, pero probablemente ya resuelta; pausado.
+\item 28 (R8): orden convexo sin acoplamiento gaussiano; umbral exacto $\sqrt3$.
+\item 29 (R31): la conjetura de Pinelis es falsa, pero ya estaba refutada.
+\item 30 (R32): $Z_{24/25}$ no es super Cauchy; $Z_\alpha$ sí lo es para $\alpha\le1/2$. Se encontró el
+antecedente de Paiva para el índice uno.
+\item 31 (R33): la pregunta~4 de Koike--Lin--Wang tiene respuesta negativa; caracterización completa en
+una clase de marginales, con tres rondas de revisión.
+\end{itemize}
+
+\paragraph{Empaquetado.} Notas en inglés y apuntes para los Proyectos 03 a 12, 14, 15, 20 a 26, 28, 30 y
+31, y auditorías de las notas contra las pruebas.
+
+\paragraph{Barridos.} Cobertura final del barrido de editoriales, canales nuevos, y el barrido de
+antecedentes en Zenodo para todos los proyectos.
+
+\paragraph{Cierre del día.}
+\begin{itemize}
+\item A pedido del autor se detuvieron todos los procesos en segundo plano. Quedaron a medio hacer, sin
+resultado: la revisión del Teorema~9 del Proyecto~25, la revisión de \arch{JHW_discreto.md} (Proyecto~02),
+un ataque a (A2-3) y un ataque a la conjetura $\Psi$ con $n=3$.
+\item Se prepararon borradores de mails a los autores de cuatro de las fuentes (Koike--Lin--Wang, Müller,
+Guéant y Poudyal) y un resumen de resultados para la profesora de la facultad. Ninguno se envió.
+\item Se aplicaron las correcciones de auditoría a las notas 21, 22 y 24.
+\item Se reescribió el historial local para dejar fuera el material del radar con texto de terceros y un
+registro de 145~MB (se versiona comprimido), y se hizo el \emph{push} al repositorio público.
+\end{itemize}

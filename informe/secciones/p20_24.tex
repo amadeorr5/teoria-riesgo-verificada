@@ -1,0 +1,291 @@
+% =====================================================================
+\subsection{Proyecto 20 --- Inf-convolución de \texorpdfstring{$\Lambda$}{Lambda}VaR con \texorpdfstring{$\Lambda$}{Lambda} no monótona}\label{p20}
+% =====================================================================
+
+\rot{Origen} Radar R19. Liu y Schied, \emph{Lambda Value-at-Risk under ambiguity and risk sharing}
+\cite{LiuSchied2025}, §7: ``whether this property holds for non-monotone $\Lambda$ remains an open
+question and warrants further investigation''. La propiedad es la de su Proposición~8: si todas las
+$\Lambda_i$ son monótonas en el mismo sentido, la inf-convolución de varias $\LVaR$ bajo capacidades es
+otra vez una $\LVaR$ bajo una capacidad.
+
+\rot{Por qué} Pregunta explícita de respuesta binaria. La $\LVaR$ generaliza al VaR dejando que el nivel
+de confianza dependa del monto de la pérdida; la inf-convolución es el valor del reparto óptimo de un
+riesgo entre agentes. Se eligió el 03/12 por la probabilidad de llegar a un resultado definitivo: en un
+espacio finito todo se calcula por enumeración.
+
+\rot{Enunciado} Para una capacidad $w$ y $\Lambda:\R\to[0,1]$,
+$\LVaR^w(X)=\inf\{x:w(X>x)\le\Lambda(x)\}$. La inf-convolución de $\rho_1,\rho_2$ es
+$(\rho_1\,\square\,\rho_2)(X)=\inf\{\rho_1(X_1)+\rho_2(X-X_1)\}$.
+
+\begin{teorema}[\eD\eN, revisado]\label{t20:principal}
+Hay dos funciones escalonadas $\Lambda_1,\Lambda_2$ con valores en $(0,1)$, no monótonas, y dos
+probabilidades $\PP_1,\PP_2$ en $\Omega=[0,1)$, no atómicas y equivalentes, tales que
+$\Lambda_1\mathrm{VaR}^{\PP_1}\,\square\,\Lambda_2\mathrm{VaR}^{\PP_2}$ \textbf{no} es $\LVaR^w$ para
+ninguna $\Lambda:\R\to[0,1]$ ni ninguna capacidad $w$. Tampoco lo es con las variantes de la definición
+(con supremo, con desigualdad estricta, o con $\{X\ge x\}$).
+\end{teorema}
+\begin{teorema}[variante finita; \eD\eL]\label{t20:finita}
+En un espacio de cuatro puntos hay una capacidad $w$ y una $\Lambda$ con valores en
+$[\tfrac1{10},\tfrac12]$ tales que, con $\rho=\LVaR^w$, la inf-convolución $\rho\,\square\,\rho$ de dos
+agentes \emph{idénticos} no es $\LVaR^{w'}$ para ninguna $w'$ monótona ni ninguna $\Lambda'$.
+\end{teorema}
+\begin{teorema}[caracterización; \eD, revisado]
+Sea $\rho$ un funcional dado por conjuntos de aceptación (``$E$ es aceptable en el nivel $x$''), y para
+cada evento $E$ sea $S_E$ el conjunto de niveles en que $E$ es aceptable. En un espacio finito, $\rho$
+es una $\LVaR^w$ si y sólo si los $S_E$ (regularizados) están totalmente ordenados por inclusión. En un
+espacio general hace falta más: que formen una cadena que se pueda sumergir en $\R$ de forma
+estrictamente monótona; el anidamiento solo no alcanza (contraejemplo con un orden lexicográfico).
+\end{teorema}
+\begin{teorema}[una muesca de un punto; \eD\eN, revisado]
+Con la convención ``$\le$'' del artículo, hay un ejemplo en el que todos los $S_E$ de la inf-convolución
+están anidados (son $\R$, vacío o semirrectas izquierdas) y aun así no es una $\LVaR^w$. Este teorema
+\emph{sí} depende de la convención; el Teorema~\ref{t20:principal} no.
+\end{teorema}
+
+\rot{Idea de la prueba} Para una $\LVaR^w$, el conjunto de niveles en que un evento $E$ es aceptable es
+$\{x:\Lambda(x)\ge w(E)\}$: un conjunto de nivel de \emph{una sola} función. Los conjuntos de nivel de
+una función están anidados. En la inf-convolución, en cambio, $E$ es aceptable en $x$ si se puede partir
+$x=x_1+x_2$ y $E$ en dos partes aceptables para cada agente: los conjuntos resultantes son sumas de
+Minkowski de conjuntos de nivel de $\Lambda_1$ y de $\Lambda_2$. Si las dos funciones tienen ``jorobas''
+en lugares distintos, esas sumas dejan de estar anidadas, y ninguna $(\Lambda,w)$ las puede representar.
+
+\rot{Verificación} \eL\ \arch{lean/VarianteFinita.lean}, teorema \texttt{no\_es\_lambdaVaR}, sin
+\texttt{sorry}. El enunciado en Lean se auditó contra el artículo: la definición con ínfimo en la recta
+extendida, la inf-convolución como ínfimo sobre \emph{todas} las asignaciones reales, y que $w$ es
+capacidad y $\Lambda$ toma valores en $(0,1)$. Es más fuerte que lo pedido (no exige que $w'$ esté
+normalizada). La versión no atómica y la caracterización no están en Lean. Cuatro rondas de revisión.
+
+\rot{Estado} Respondida negativamente; revisada. Nota de ocho páginas y apunte. Según la lectura de
+Liu--Schied, también responde negativamente una pregunta de Liu, Tsanakas y Wei \cite{LTW2026} sobre
+creencias heterogéneas.
+
+\rot{Qué queda abierto} Formalizar la versión no atómica. Describir, para $\Lambda_i$ no monótonas, qué
+clase de funcionales sí es cerrada por inf-convolución.
+
+\rot{Archivos} \arch{proyectos/20-lambda-var-no-monotona/}: \arch{TEOREMA.md}, \arch{CARACTERIZACION.md},
+\arch{CARACTERIZACION_GENERAL.md}, \arch{INMERSION_INFCONV.md}, \arch{revision.md} a \arch{revision_4.md},
+\arch{lean/VarianteFinita.lean}, \arch{nota/main.tex}, \arch{apunte/apunte_lambda_var_no_monotona.tex}.
+
+% =====================================================================
+\subsection{Proyecto 21 --- Mezclas de cuantiles con densidades decrecientes}\label{p21}
+% =====================================================================
+
+\rot{Origen} Radar R4. Chen, Liu, Liu y Wang, \emph{Ordering and inequalities for mixtures on risk
+aggregation}, Mathematical Finance \cite{CLLW2021}, sección final, Conjetura~1 y sus tres versiones
+débiles (i)--(iii). ``Many questions on quantile mixtures are still open''.
+
+\rot{Por qué} Es la misma estructura del Proyecto~02: leyes decrecientes y el conjunto $D_n$ de sumas
+alcanzables. \textbf{Antecedente encontrado antes de empezar:} el 02/12 el chequeo de Zenodo mostró que
+He \cite{He2026} (30/11/2026) ya había refutado la conjetura principal y la versión (ii) con $n=2$, y
+dejaba (i) y (iii) explícitamente sin resolver. El proyecto se limitó a lo que quedaba.
+
+\rot{Enunciado} $\mathcal M_D$ es la clase de leyes con densidad no creciente en su soporte; $F^a$ es la
+ley de $aX$ con $X\sim F$; $D_n(F_1,\dots,F_n)$ es el conjunto de leyes de sumas con esas marginales.
+\begin{itemize}
+\item (i) Si $\gamma\prec\lambda$ (mayorización) en $\R_+^n$:
+$D_n(F^{\lambda_1},\dots,F^{\lambda_n})\subset D_n(F^{\gamma_1},\dots,F^{\gamma_n})$.
+\item (iii) Si $\lambda$ está en el símplex: $D_n(F^{n\lambda_1},\dots,F^{n\lambda_n})\subset D_n(F,\dots,F)$.
+\end{itemize}
+
+\begin{teorema}[\eD, revisado; aritmética en \eL]
+Las versiones (i) y (iii) son falsas para todo $n\ge2$.
+\begin{itemize}
+\item $n=2$. Sea $F$ la ley de $U^2$ (densidad $1/(2\sqrt x)$, estrictamente decreciente). Para
+$a\in(0,2)$, $a\ne1$, $b=2-a$, $s=\sqrt{ab}$ y $0<c\le\min(a,b)$,
+\[
+\max_{D_2(F^a,F^b)}\PP(T=c)=\sqrt{2c}\,\frac{\sqrt{1+s}-1}{s}\;>\;(2-\sqrt2)\sqrt c=\max_{D_2(F,F)}\PP(T=c).
+\]
+\item Con uniformes: $D_2(U[0,\tfrac23],U[0,\tfrac43])\not\subset D_2(U[0,1],U[0,1])$.
+\item $n\ge3$: una familia de densidades de dos escalones. Para $n=3$, con densidad 3 en
+$[0,\tfrac14)$ y $\tfrac13$ en $[\tfrac14,1]$ y escalas $(\tfrac34,\tfrac34,\tfrac32)$, el lado escalado
+alcanza $\PP(T=\tfrac34)=\tfrac7{12}$ y el otro lado no pasa de $\tfrac12$.
+\end{itemize}
+\end{teorema}
+
+\rot{Idea de la prueba} Se compara una sola cosa: cuánta masa puede poner la suma en un punto $c$. Para
+dos variables con densidades $g_1,g_2$, el máximo de $\PP(X+Y=c)$ es
+$\int\min\bigl(g_1(x),g_2(c-x)\bigr)dx$, y se alcanza. Si un lado puede concentrar más masa en $c$ que el
+otro, hay una ley alcanzable de un lado que no lo es del otro. Es la misma técnica ``de un átomo'' que
+usa He.
+
+\rot{Verificación} \eL\ \arch{lean/Contraejemplo.lean} (la desigualdad entre las dos formas cerradas
+para todo $a\ne1$, y un ejemplo escalonado) y \arch{lean/NMayor3.lean} (sólo la desigualdad final para
+$n\ge3$). El lema del átomo y las construcciones están en papel. Dos rondas de revisión (una para $n=2$,
+otra para $n\ge3$) y una auditoría de la nota, cuyas correcciones se aplicaron. El índice general de
+proyectos todavía dice que $n\ge3$ está sin revisión; el README del proyecto registra la segunda ronda.
+
+\rot{Estado} Refutadas. Nota (tres páginas) y apunte.
+
+\rot{Qué queda abierto} La versión publicada del artículo no se leyó (según He, ahí es la
+Conjetura~9.1). Qué versión de la conjetura, si alguna, sobrevive.
+
+\rot{Archivos} \arch{proyectos/21-mezclas-cuantiles-escalas/}: \arch{PRUEBA.md}, \arch{PRUEBA_n3.md},
+\arch{revision.md}, \arch{revision_2.md}, \arch{auditoria_nota.md}, \arch{lean/}, \arch{nota/main.tex},
+\arch{apunte/apunte_mezclas_cuantiles.tex}.
+
+% =====================================================================
+\subsection{Proyecto 22 --- Medidas de riesgo de Meyer}\label{p22}
+% =====================================================================
+
+\rot{Origen} Radar R11. Laudagé y Liebrich, \emph{Meyer risk measures} \cite{LL2025}: ``Whether there
+exist $v$-Meyer risk measures that are not also $\lambda$-SD-consistent for some $\lambda\in\mathbb R$
+remains open, although our results tentatively suggest that none do''.
+
+\rot{Por qué} Pregunta precisa sobre qué medidas de riesgo respetan el consenso de todos los decisores
+``al menos tan aversos al riesgo'' como un umbral dado. Se eligió frente a otros ítems con enunciados
+más vagos o con cómputo más pesado.
+
+\rot{Enunciado} Las medidas de riesgo son monetarias sobre $L^\infty$: antítonas y con
+$\rho(X+c)=\rho(X)-c$. Para una utilidad $v$ dos veces derivable con $v'>0$, sea $R_v=-v''/v'$ su
+aversión absoluta al riesgo. $X\le_vY$ si $\E u(X)\le\E u(Y)$ para toda utilidad $u$ con $R_u\ge R_v$.
+Una medida es \emph{$v$-Meyer} si $X\le_vY$ implica $\rho(X)\ge\rho(Y)$, y \emph{$\lambda$-SD-consistente}
+si es Meyer para la utilidad exponencial de aversión constante $\lambda$.
+
+\begin{teorema}[\eD\eN, revisado]\label{t22}
+En un espacio de probabilidad sin átomos, sea $\bar s=\sup_xR_v(x)$.
+\begin{enumerate}
+\item Si $\bar s<\infty$: $\rho$ es $v$-Meyer si y sólo si es $\bar s$-SD-consistente.
+\item Si $\bar s=\infty$: las únicas medidas $v$-Meyer son las del peor caso, $\rho(0)-\operatorname{ess\,inf}X$.
+\end{enumerate}
+\end{teorema}
+Entonces la respuesta a la pregunta es \emph{no existen}: toda medida $v$-Meyer es
+$\lambda$-SD-consistente para algún $\lambda$ (o es el peor caso). Lo que cuenta es el punto \emph{más
+averso} del perfil de $v$, aunque sea uno solo.
+
+\rot{Idea de la prueba} Tres ingredientes. (i) \emph{Trasladar.} Por la aditividad en efectivo, una
+comparación válida en algún lugar del eje vale en todos; se puede llevar cualquier comparación local al
+punto donde $v$ es más aversa. (ii) \emph{Un paso de Arrow--Pratt.} En ese punto, abrir una constante en
+una lotería chica $\pm s$ que deja indiferente a $v$ empeora la posición para todo agente más averso,
+así que \emph{aumenta} $\rho$; para el agente exponencial de parámetro $\gamma<\bar s$ el mismo paso es
+una ganancia de orden $s^2$. (iii) \emph{Ruina del jugador en finitos pasos.} Encadenando pasos se lleva
+una constante $z$ a una ley que domina a una lotería de dos puntos $A$, siempre que $z$ supere el
+equivalente cierto de $A$ para el agente $\gamma$. No hace falta pasar al límite, y por eso no se
+necesita continuidad de $\rho$ (el peor caso no es continuo). El caso general se reduce al de dos
+puntos con el teorema de Strassen \cite{Strassen1965}.
+
+\rot{Verificación} Sin Lean. Controles numéricos de las cadenas de pasos. Una ronda de revisión, con
+correcciones aplicadas, y una auditoría de la nota. La hipótesis ``sin átomos'' es esencial: en el
+chequeo independiente apareció, en un espacio de dos estados, una medida que numéricamente es $v$-Meyer
+y viola la conclusión \eN.
+
+\rot{Estado} Resuelto y revisado. Nota y apunte; hay además un borrador de post de LinkedIn sobre este
+resultado, sin publicar. Pendientes de la auditoría: ajustar los números de enunciado a la versión~2 de
+arXiv y volver a mirar la prueba del caso del peor caso.
+
+\rot{Qué queda abierto} Utilidades definidas en un intervalo distinto de toda la recta \eC. El problema
+inverso que plantean los autores: dada $\rho$, hallar todas las $v$ para las que es $v$-Meyer.
+
+\rot{Archivos} \arch{proyectos/22-meyer-cara/}: \arch{PRUEBA.md}, \arch{PRUEBA_SUP.md},
+\arch{revision.md}, \arch{auditoria_nota.md}, \arch{nota/main.tex}, \arch{apunte/apunte_meyer_cara.tex}.
+
+% =====================================================================
+\subsection{Proyecto 23 --- Ciclos no transitivos de patrones con moneda sesgada}\label{p23}
+% =====================================================================
+
+\rot{Origen} Radar R17. Riis y Paterson, \emph{Coin flipping and waiting times paradoxes: why fair coins
+are exceptional} \cite{RiisPaterson2026}, §VII, Pregunta abierta~44: ¿existen, para todo $p\ne1/2$, tres
+patrones que formen un ciclo no transitivo? Y si es así, ¿cómo depende de $p$ la longitud mínima?
+
+\rot{Por qué} Los tiempos de espera de patrones son un tema clásico de probabilidad aplicada con
+herramientas de martingalas que también se usan en seguros. Las probabilidades de victoria son funciones
+racionales de $p$, así que todo es certificable. Entró con prioridad baja a media.
+
+\rot{Enunciado} Cada jugador tira \emph{su propia} moneda, con probabilidad $p$ de cara, y espera a ver
+su patrón; gana el que lo ve primero, y los empates se sortean. (No es el juego de Penney, donde los dos
+miran la misma sucesión.) Para un patrón $X$ de longitud $L$, un \emph{borde} es un $b$ tal que el
+prefijo y el sufijo de largo $b$ coinciden; la \emph{clase} de $X$ es $L$ junto con su conjunto de
+bordes; y $d_b(X)$ es el exceso de unos sobre ceros en el prefijo de largo $b$.
+
+\begin{teorema}[\eD, revisado]
+Para cada $L$ hay $\eta_L>0$ tal que, si $\tfrac12<p<\tfrac12+\eta_L$ y $X,Y$ son patrones de longitud
+$\le L$, $X$ le gana a $Y$ si y sólo si: (a) la espera media de $X$ con moneda justa es menor que la de
+$Y$; o (b) son de la misma clase y el vector $(d_L,d_{b_k},\dots,d_{b_1})$ de $X$ es lexicográficamente
+mayor que el de $Y$. Para $p$ apenas menor que $\tfrac12$ vale lo mismo con (b) invertido.
+\end{teorema}
+\begin{corolario}[\eD]
+Cerca de $p=\tfrac12$ no hay ciclos entre patrones de longitud $\le L$. La longitud mínima de un ciclo
+tiende a infinito cuando $p\to\tfrac12$.
+\end{corolario}
+
+\rot{Idea de la prueba} Con moneda justa la relación es un preorden total (resultado atribuido a Blom
+\cite{Blom1984}, vuelto a probar en la fuente). Dos patrones de la misma clase empatan en $p=\tfrac12$, y
+decide la derivada en $p$. La clave es que esa derivada es un \emph{potencial}: se escribe como
+$g(X)-g(Y)$, con
+\[
+\frac{d}{dp}\mathrm{Win}_p(X>Y)\Big|_{1/2}=\sum_{b}2^b\,q_b\,\bigl(d_b(X)-d_b(Y)\bigr),\qquad q_b>0,
+\]
+donde la suma es sobre los bordes y los $q_b$ son probabilidades asociadas a una suma de tiempos de
+espera. Un potencial no puede generar ciclos. Falta ver que separa los perfiles, y para eso se prueba
+que los pesos $2^bq_b$ crecen lo bastante rápido con $b$ como para que mande el borde más largo (orden
+lexicográfico). Eso pide que la ley de cierta variable sea ``casi plana'', lo que se prueba con la raíz
+dominante de la función generatriz \cite{GuibasOdlyzko1981} y el teorema de Rouché para longitudes
+grandes, y por cálculo exacto para las chicas.
+
+\rot{Verificación} Sin Lean. El resultado pasó por tres versiones en el día: primero longitud $\le12$
+con dos chequeos numéricos, después $\le20$ exacto, después todo $L$. Tres rondas de revisión
+(\arch{revision.md}, \arch{revision_2.md}, \arch{revision_lema_q.md}).
+
+\rot{Estado} Resultado parcial probado y revisado: responde de forma cualitativa la segunda parte de la
+pregunta cerca de $\tfrac12$. Nota y apunte.
+
+\rot{Qué queda abierto} La pregunta principal (¿hay ciclos para todo $p\ne\tfrac12$?) sigue abierta. La
+velocidad con que crece la longitud mínima. Lejos de $\tfrac12$, una familia natural de ciclos cubre
+sólo ``islas'' angostas de valores de $p$ \eN.
+
+\rot{Archivos} \arch{proyectos/23-ciclos-patrones-sesgados/}: \arch{PRUEBA.md}, \arch{LEMA_Q.md}, las
+tres revisiones, \arch{nota/main.tex}, \arch{apunte/apunte_ciclos_patrones.tex}.
+
+% =====================================================================
+\subsection{Proyecto 24 --- Inf-convolución contramonótona de medidas de distorsión}\label{p24}
+% =====================================================================
+
+\rot{Origen} Radar R18. Ghossoub, Ren y Wang, \emph{Counter-monotonic risk sharing with heterogeneous
+distortion risk measures} \cite{GRW2026}, Conclusión: con funciones de distorsión cóncavas, ``finding a
+closed-form characterization of the counter-monotonic inf-convolution becomes challenging, and it is not
+our focus in this paper''. No es un problema abierto formal: es un caso que los autores dejan de lado.
+
+\rot{Por qué} Reparto de riesgo con asignaciones contramonótonas (del tipo ``uno se lleva el premio'' o
+``uno carga con la pérdida''), entre agentes aversos al riesgo y distintos. Antes de probar nada se
+leyó la tesis doctoral de uno de los autores \cite{Ren2026}, que podía contener la respuesta: repite
+que el caso no es su foco.
+
+\rot{Enunciado} Agentes con medidas de distorsión $\rho_{h_i}$, $h_i$ cóncavas. La inf-convolución
+contramonótona $\square^-$ es el ínfimo de $\sum_i\rho_{h_i}(X_i)$ sobre las asignaciones de $X$
+contramonótonas de a pares. Sea $X$ discreta con átomos $x_1<\dots<x_K$.
+
+\begin{teorema}[\eD, revisado]
+\begin{enumerate}
+\item El mejor ``jackpot'' cuesta
+$J=x_1+\min_\sigma\sum_{k=2}^K(x_k-x_{k-1})\sum_ih_i\bigl(\PP(X\ge x_k,\ \sigma(X)=i)\bigr)$, donde $\sigma$
+asigna cada átomo entero a un agente. El mejor ``scapegoat'', $S$, es lo análogo con las distorsiones
+duales.
+\item Con dos agentes, $\square^-$ es el mínimo, sobre los $K!$ órdenes de los átomos, de una expresión
+explícita.
+\item Con $n\ge3$ agentes, $\square^-=\min\{J,\ S,\ \text{el mejor valor de dos agentes para cada par}\}$.
+\end{enumerate}
+\end{teorema}
+\begin{proposicion}[\eD, exacta]
+La fórmula ``de capas'' $\min(J,S)$ no es la respuesta: con $K=4$ átomos y dos agentes hay un ejemplo
+con $\square^-=21{,}46<21{,}478=\min(J,S)$. Tampoco alcanza con pedir que $h_1$ y $h_2$ se crucen una
+sola vez.
+\end{proposicion}
+
+\rot{Idea de la prueba} Para $n\ge3$, la caracterización de Lauzier, Lin y Wang \cite{LLW2023} dice que
+toda asignación contramonótona con al menos tres componentes no degeneradas es de tipo jackpot o
+scapegoat. En esas dos formas el costo es una función cóncava de cómo se reparte la masa de cada átomo,
+así que el mínimo está en un vértice: cada átomo, entero, a un agente. Con dos agentes la
+contramonotonía es más flexible y aparece el mínimo sobre órdenes.
+
+\rot{Verificación} Sin Lean. Cotejo contra fuerza bruta en casos chicos, con aritmética exacta para los
+contraejemplos. Dos rondas de revisión y auditoría de la nota. El mínimo sobre $K!$ órdenes se calcula
+con programación dinámica exacta en tiempo $O(2^KK^2)$.
+
+\rot{Estado} Fórmula exacta para $X$ discreta, revisada. Nota y apunte.
+
+\rot{Qué queda abierto} Una conjetura propia: siempre hay un orden óptimo con a lo sumo dos extremos
+interiores \eC, sin contraejemplo en una búsqueda adversaria hasta $K=14$ \eN. El caso de $X$ no
+discreta con dos agentes está probado sólo condicionado a esa conjetura.
+
+\rot{Archivos} \arch{proyectos/24-contramonotona-distorsiones/}: \arch{PRUEBA.md}, \arch{PRUEBA_2.md},
+\arch{revision.md}, \arch{revision_2.md}, \arch{auditoria_nota.md}, \arch{nota/main.tex},
+\arch{apunte/apunte_contramonotona_distorsiones.tex}.

@@ -1,0 +1,466 @@
+% =====================================================================
+\subsection{Proyecto 02 --- Suma mínima en orden convexo con marginales de conteo}\label{p02}
+% =====================================================================
+
+Es el proyecto más largo y el que organizó el resto. Se cuenta en el orden en que pasó, porque cada
+pieza responde a un obstáculo de la anterior.
+
+\rot{Origen} El problema es el OP11 de Wang, \emph{Current open questions in complete mixability}
+\cite{Wang2015}: dadas marginales $F_1,\dots,F_n$, sea $D_n$ el conjunto de leyes de $X_1+\dots+X_n$ con
+$X_i\sim F_i$ y dependencia arbitraria; no se sabe bajo qué condiciones $D_n$ tiene un elemento mínimo
+en orden convexo. La biblioteca formal-mathfin lo cataloga como problema abierto MF-OP-018. Lo que se
+sabía al 30/11/2026, según lo leído:
+\begin{itemize}
+\item No siempre existe: Bernard, Jiang y Wang \cite{BJW2014} dan un contraejemplo con tres marginales
+uniformes discretas (Ejemplo~3.1), y formal-mathfin tiene uno más chico verificado en Lean. En esos
+ejemplos las marginales tienen huecos: no son unimodales.
+\item Existe en el caso homogéneo con densidades decrecientes \cite{BJW2014}; en su §7 los autores
+esperan que la cota sea alcanzable para densidades unimodales bajo condiciones de suavidad, y declaran
+abierto el caso heterogéneo. Jakobsons, Han y Wang \cite{JHW2016} tratan después el caso de densidades
+decrecientes; la conjetura C3 de este proyecto es la versión discreta de ese problema.
+\item Con marginales Bernoulli siempre existe (Cossette, Marceau, Mutti y Semeraro \cite{Cossette2025}).
+\item Ser mínimo implica ser $\Sigma$-contramonótono (Puccetti y Wang \cite{PuccettiWang2015}).
+\end{itemize}
+El caso de conteos (Poisson, binomial, binomial negativa, o leyes enteras con forma dada) no apareció
+tratado en ninguna de las fuentes leídas.
+
+\rot{Por qué} Fue el candidato elegido el 30/11 al cambiar la prioridad (Sección~\ref{sec:origen}). El
+motivo técnico es la reformulación entera, que vuelve todo calculable:
+
+\begin{idea}[La reformulación entera]
+Para sumas con valores enteros y la misma media, $S_0\cx S$ si y sólo si $\E(S_0-k)_+\le\E(S-k)_+$ para
+todo entero $k$. Sea $m_k=\min_\pi\E_\pi(S-k)_+$, el mínimo sobre los acoplamientos $\pi$. Entonces
+\emph{existe una suma mínima si y sólo si algún acoplamiento alcanza todos los $m_k$ a la vez}. Con
+soporte finito eso es un problema de factibilidad lineal.
+\end{idea}
+
+En términos actuariales: $\E(S-k)_+$ es la prima stop-loss con retención $k$. Una suma mínima en orden
+convexo es una estructura de dependencia que hace mínimas \emph{todas} las primas stop-loss del agregado
+al mismo tiempo. Si no existe, la dependencia ``menos riesgosa'' depende de la retención que se mire.
+
+% ---------------------------------------------------------------------
+\subsubsection*{Parte I (02/12): contraejemplos unimodales y certificados de existencia}
+
+\rot{Enunciado}
+\begin{teorema}[contraejemplos unimodales; \eD\eL]\label{t02:unimodal}
+Sean $f_1,f_2,f_3$ las leyes en $\{0,\dots,6\}$ con pesos
+\[
+\tfrac1{26}(1,1,1,1,1,1,20),\qquad \tfrac1{56}(1,50,1,1,1,1,1),\qquad \tfrac1{56}(1,1,1,1,50,1,1).
+\]
+Son unimodales, y no existe ningún vector $(X_1,X_2,X_3)$ con $X_i\sim f_i$ tal que
+$X_1+X_2+X_3\cx Y_1+Y_2+Y_3$ para todo $(Y_1,Y_2,Y_3)$ con $Y_i\sim f_i$. Lo mismo vale:
+\begin{itemize}
+\item para un ejemplo \emph{estrictamente} unimodal, con pesos $(50,51,52,53,54,55,1000)/1315$,
+$(55,2500,55,54,53,52,51)/2820$ y $(52,53,54,55,2500,55,54)/2823$;
+\item para un ejemplo con soporte $\{0,\dots,5\}$ y pesos $(3,1,1,1,1,1)/8$, $(1,1,20,1,1,1)/25$ y
+$(1,1,1,1,8,1)/13$.
+\end{itemize}
+\end{teorema}
+
+\begin{teorema}[un ejemplo con mínimo; \eD\eL]
+Para $X_1\sim\mathrm{Bin}(2,3/10)$, $X_2\sim\mathrm{Bin}(3,1/2)$ y $X_3\sim\mathrm{Bin}(4,1/5)$ existe un
+acoplamiento cuya suma $S^*$ es mínima en orden convexo, con $\PP(S^*=2)=127/1250$,
+$\PP(S^*=3)=1121/1250$ y $\PP(S^*=4)=1/625$.
+\end{teorema}
+
+\rot{Idea de la prueba} La no existencia se prueba con un \emph{certificado racional}: pesos $w_k\ge0$,
+funciones $u_i$ (potenciales de Kantorovich) con $\sum_iu_i(x_i)\le\sum_kw_k(s-k)_+$ en todos los puntos
+de la grilla ($s=\sum x_i$), y un acoplamiento exacto $\pi_k$ para cada $k$ con $w_k>0$. Si
+\[
+L:=\sum_i\E u_i(X_i)\;>\;U:=\sum_kw_k\,\E_{\pi_k}(S-k)_+ ,
+\]
+ningún acoplamiento es mínimo: un mínimo tendría $\sum_kw_k\E(S-k)_+\le U$ (por estar debajo de cada
+$\pi_k$) y a la vez $\ge L$ (por dualidad débil). En el primer ejemplo los pesos son $\tfrac12$ en $k=8$
+y $k=10$ y el margen $L-U$ es $3/728$; en el ejemplo chico, $\tfrac12$ en $k=7$ y $k=8$, con margen
+$27/2600$; en el estrictamente unimodal, $1.526.237/1.395.804.120$.
+
+La existencia se certifica al revés: un acoplamiento y, para cada $k$, potenciales duales cuyo valor
+iguala la prima stop-loss de ese acoplamiento. Para pasar de ``todas las stop-loss enteras'' a ``toda
+función convexa'' se usa un Taylor discreto: $\varphi(s)=\varphi(0)+s\,\Delta\varphi(0)+\sum_j\Delta^2
+\varphi(j)(s-j-1)_+$, con $\Delta^2\varphi\ge0$ si $\varphi$ es convexa.
+
+\rot{Verificación} \eL\ \arch{RiesgoVerificado/OrdenConvexoMinimo.lean} define acoplamiento y
+\texttt{EsMinimoConvexo} (que compara con \emph{toda} $\varphi:\R\to\R$ convexa, no sólo con las
+stop-loss), la dualidad débil, el lema \texttt{cx\_de\_stoploss} y los dos tipos de certificado.
+\arch{RiesgoVerificado/OrdenConvexoMinimoEjemplos.lean} contiene los cuatro ejemplos (\texttt{PicoMeseta},
+\texttt{Estricta}, \texttt{Chico}, \texttt{Binomiales}). Los datos se escalan a enteros y la cuenta se
+hace dentro del núcleo de Lean. El autor confirmó los enunciados el 02/12. La exploración que llevó a
+los ejemplos: 16.050 ternas de binomiales con $m_i\le5$, todas con mínimo \eN; 126 contraejemplos
+certificados con soporte $\{0,\dots,5\}$ y ninguno con soporte más chico entre los ``picos'' probados
+\eN; ningún contraejemplo en unas 2.400 familias log-cóncavas, 2.700 homogéneas unimodales y 1.600
+decrecientes heterogéneas \eN.
+
+\rot{La forma de la mínima cuando existe} La exploración mostró también \emph{cómo} es la suma mínima
+en los casos regulares, y eso guió todo lo que sigue. En los casos log-cóncavos el mínimo tiene
+\emph{colas mutuamente excluyentes}: para $k$ grande, $\PP(S^*\ge k)=\sum_i\PP(X_i\ge k)$, es decir que
+cuando una coordenada es grande las demás están en su mínimo; abajo pasa lo simétrico; y el cuerpo queda
+en dos enteros consecutivos. A esa ley explícita se la llamó $G_c$.
+
+\begin{lema}[cota inferior $G$; \eD]
+Si $G_c$ es una ley válida (las masas del cuerpo son no negativas), entonces $G_c\cx S$ para toda suma
+$S$ con esas marginales. En particular, si $G_c$ es alcanzable, es la mínima.
+\end{lema}
+La prueba usa la superaditividad de $(\cdot-t)_+$ en los reales no negativos para las retenciones
+altas, y el mismo argumento reflejado para las bajas. Numéricamente \eN, el programa lineal coincide con
+$G_c$ en 373 de 400 ternas binomiales al azar y en 149 de 150 log-cóncavas. Es la versión en enteros de
+la estructura ``cola más cuerpo'' de Jakobsons, Han y Wang, que reaparece en la Parte~V. Otros dos
+hechos de esa etapa: la contramonotonía secuencial (acoplar $X_1$ contra $X_2$ y la suma contra $X_3$)
+casi nunca alcanza el mínimo; y tener soporte completo no garantiza que exista, porque el ``gap'' es
+continuo en las marginales.
+
+De esa exploración salieron tres conjeturas de trabajo:
+\begin{description}[leftmargin=1.1cm,labelwidth=0.9cm]
+\item[C1] \eC\ Con marginales enteras log-cóncavas (incluye binomial, Poisson y binomial negativa con
+$r\ge1$) siempre existe la suma mínima.
+\item[C2] \eC\ Con marginales iguales y unimodales, existe.
+\item[C3] \eC\ Con marginales no crecientes (posiblemente distintas), existe.
+\end{description}
+El resto del proyecto se dedicó a C3.
+
+% ---------------------------------------------------------------------
+\subsubsection*{Parte II (02/12 y 03/12): la conjetura C3 con soporte \texorpdfstring{$\{0,\dots,3\}$}{{0..3}}}
+
+Notación: $p_1,\dots,p_n$ son leyes no crecientes en $\{0,\dots,L\}$, $S=\sum_iX_i$,
+$\mu=\sum_i\E X_i$ y $T=\sum_i\PP(X_i\ge1)$.
+
+\rot{Enunciado}
+\begin{teorema}[Teorema L3; \eD, asistido por computadora, revisado]\label{t02:L3}
+Sean $n\ge1$ y $p_1,\dots,p_n$ leyes en $\{0,1,2,3\}$, cada una no creciente:
+$p_i(0)\ge p_i(1)\ge p_i(2)\ge p_i(3)$. Entonces existe un acoplamiento cuya suma $S^*$ cumple
+$S^*\cx S$ para todo acoplamiento. Más precisamente:
+\begin{enumerate}
+\item si $T\le1$, el acoplamiento \emph{excluyente} (a lo sumo un $X_i\ne0$) es mínimo;
+\item si $T>1$ y $\mu<3$, existe un mínimo con $S^*\in\{1,2,3\}$ casi seguramente (``K3'');
+\item si $\mu\ge3$, existe un acoplamiento con $S^*\in\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$, y esa
+ley de dos puntos consecutivos es la mínima.
+\end{enumerate}
+\end{teorema}
+
+El caso de soporte $\{0,1,2\}$ se probó antes y sin computadora en lo esencial:
+
+\begin{teorema}[Teorema A; \eD, revisado]\label{t02:A}
+Sean $X_1,\dots,X_n$ con valores en $\{0,1,2\}$ y leyes no crecientes. Existe una suma mínima en orden
+convexo. Si $T\le1$ es la del acoplamiento excluyente; si $T>1$ hay un acoplamiento con
+$S\in\{\lfloor\mu\rfloor,\lceil\mu\rceil\}$, y esa suma es la mínima.
+\end{teorema}
+
+\rot{Idea de la prueba} Hay cinco piezas.
+
+\emph{(a) Dos hechos elementales.} Primero, una variable entera con media $\mu$ concentrada en dos
+enteros consecutivos tiene $\E(V-k)_+=(\mu-k)_+$ para todo entero $k$, y por Jensen cualquier otra
+variable entera con esa media tiene primas stop-loss mayores o iguales. Entonces, \emph{si se logra un
+acoplamiento con la suma en dos enteros consecutivos, es el mínimo}. Segundo, si $T\le1$ el acoplamiento
+excluyente existe y alcanza la igualdad en $(\sum x_i-k)_+\ge\sum(x_i-k)_+$, así que es mínimo; este
+argumento no depende del soporte.
+
+\emph{(b) Teorema A: construcción en dos capas.} Con soporte $\{0,1,2\}$ se arma el vector por capas.
+Primero se decide qué coordenadas valen 2: por el teorema clásico para Bernoulli (arcos consecutivos en
+un círculo) hay un conjunto aleatorio $\beta$ con $\PP(i\in\beta)=\PP(X_i=2)$ y cardinal en dos enteros
+consecutivos. Después, condicionalmente a $\beta$, se decide qué coordenadas valen 1, pidiendo que el
+total quede en $\{c,c+1\}$ con $c=\lfloor\mu\rfloor$. La existencia de esa segunda capa es un problema
+de flujo en un grafo bipartito, y por el teorema de Hoffman equivale a una familia de desigualdades de
+corte. Esas desigualdades se cierran con certificados puntuales: nueve familias paramétricas,
+verificadas simbólicamente como polinomios, más casos chicos por enumeración exacta. La monotonía de
+las leyes entra en cotas como $\PP(X_i=1)\le(1-\PP(X_i=2))/2$.
+
+\emph{(c) K3: el óptimo lexicográfico y una búsqueda finita que no depende de $n$.} Para soporte
+$\{0,\dots,3\}$ la construcción por capas deja de funcionar (la capa del medio no puede ser cualquiera).
+La prueba cambia de estrategia: en vez de construir el mínimo, se toma un acoplamiento $\bar\pi$ que
+minimiza $\E(S-2)_+$ y, entre esos, minimiza $\E S^2$, elegido en el interior relativo de la cara de
+óptimos (así su soporte contiene al de cualquier otro óptimo). Se prueba que:
+\begin{itemize}
+\item $\bar\pi$ es $\Sigma$-contramonótono: no hay dos puntos $x,y$ del soporte y un bloque de coordenadas
+$I$ tales que tanto la suma sobre $I$ como la suma sobre el complemento sean mayores en $y$ que en $x$.
+Si los hubiera, intercambiar el bloque bajaría $\E S^2$ sin subir $\E(S-2)_+$.
+\item De ahí sale $S\ge1$ y un \emph{catálogo} finito de pares $(x,y)$ posibles en el soporte.
+\item Para cada clase del catálogo, un motor de prueba explora por \emph{tipos} de puntos (cuántas
+coordenadas valen cada cosa, sin fijar $n$), descarta los tipos que admitirían un intercambio que mejora
+(reglas R1 a R4) y, cuando no puede descartar más, cierra la rama con un certificado de Farkas exacto en
+$\Q$: una combinación de las restricciones de marginales no crecientes y de $\mu<3$ que es
+contradictoria.
+\end{itemize}
+La conclusión es que el soporte de $\bar\pi$ está en $\{S\in\{1,2,3\}\}$. Como todas las primas
+stop-loss con $k\ge3$ valen entonces 0, la de $k\le1$ es automática y la de $k=2$ es mínima por
+construcción, $\bar\pi$ alcanza todos los $m_k$.
+
+\emph{(d) Niveles $c=3,\dots,7$.} Sea $\mathcal N_c$ la afirmación ``si $\mu\in[c,c+1)$, hay un
+acoplamiento con $S\in\{c,c+1\}$''. Para cada $c$ se usa el mismo motor con el óptimo lexicográfico de
+$(\E(S-c)_+,\E S^2)$ y se prueban dos cosas sobre su soporte. Escritas para $c=3$ (los demás niveles
+son análogos): (G) no hay a la vez un punto con $S\le3$ y otro con $S\ge5$; (B) si $S\le4$ en todo el
+soporte, no hay a la vez un punto con $S\le2$ y otro con $S=4$. Juntas dan $S\in\{3,4\}$. Tres clases
+del nivel $c=3$ no cerraban con R1--R4 y pidieron una regla más (R5, incompatibilidad entre tipos) y
+otra forma de ramificar.
+
+\begin{center}\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Nivel $c$ & clases del catálogo & hojas (certificados de Farkas exactos) & nodos internos\\
+\midrule
+3 & 26 & 601 & 568\\
+4 & 47 & 34.908 & 36.344\\
+5 & 75 & 17.701 & 18.466\\
+6 & 116 & 590 & 508\\
+7 & 172 & 714 & 575\\
+\bottomrule
+\end{tabular}
+\end{center}
+Los niveles 4 a 7 suman \textbf{53.913 certificados}. (Para $c=3$ la tabla da la corrida unificada; la
+prueba original, que es la revisada, usa otro árbol con $9+1+2636$ hojas.)
+
+\emph{(e) Teorema R: de cinco niveles a todos.} \eD, en papel. Si valen $\mathcal N_3,\dots,\mathcal N_7$,
+vale $\mathcal N_c$ para todo $c\ge3$. La prueba es una inducción en $n$ con tres lemas elementales:
+\begin{itemize}
+\item \emph{Pegado.} Si $V_1\in\{a,a+1\}$ y $V_2\in\{b,b+1\}$, acopladas de forma contramonótona, la
+suma toma dos enteros consecutivos. Entonces dos grupos de coordenadas, cada uno con su suma en dos
+enteros consecutivos, se pueden pegar manteniendo la propiedad.
+\item \emph{Partición.} Una ley no creciente en $\{0,\dots,3\}$ tiene media a lo sumo $3/2$. Si
+$\mu\ge15/2$, se pueden separar las coordenadas en dos grupos con media total $\ge3$ cada uno.
+\item Si $\mu<15/2$, entonces $\lfloor\mu\rfloor\in\{3,\dots,7\}$ y se usa el nivel correspondiente.
+\end{itemize}
+
+\rot{Verificación}
+\begin{itemize}
+\item \emph{Teorema A.} Las nueve familias de certificados, simbólicamente para todo valor del
+parámetro; todos los certificados, en aritmética exacta para parámetro $\le40$ (unos 4,8 millones de
+desigualdades); 755 casos al azar por programación lineal como control. La revisión independiente
+(\arch{revision_teorema_A.md}) lo encontró correcto con huecos de redacción, que se cerraron, y agregó
+su propio chequeo: 23,9 millones de desigualdades exactas y 1.500 programas lineales adversarios sin
+ningún caso infactible.
+\item \emph{K3 y niveles.} Cada hoja es un certificado exacto que se puede volver a verificar sin el
+motor. Las revisiones (\arch{revision_K3.md}, \arch{revision_c3.md}, \arch{revision_niveles.md},
+\arch{revision_niveles_4_5.md}, \arch{revision_niveles_6_7.md}) re-verificaron hojas y nodos con código
+propio. La revisión de K3 encontró un punto real: las hipótesis de la búsqueda tienen que referirse a un
+óptimo en el \emph{interior relativo} de la cara, no a un óptimo cualquiera; se corrigió. Los registros
+completos, con sus sumas de control, están en \arch{experimentos/}; el del nivel 5 pesa 145~MB y se
+versiona comprimido.
+\item \emph{Nada de esta parte está en Lean.}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsubsection*{Parte III (03/12): la ley de dos puntos \texorpdfstring{$\mathcal D_L$}{DL} y una segunda prueba}
+
+Los árboles de la Parte II no escalan a soportes más grandes. La Parte III encontró un argumento mucho
+más corto para la región de media alta, válido para todo soporte.
+
+\rot{Enunciado}
+\begin{teorema}[$\mathcal D_L$; \eD\ revisado para $L=2,3,4,5$]\label{t02:DL}
+Sean $p_1,\dots,p_n$ leyes no crecientes en $\{0,\dots,L\}$, con $n$ arbitrario y $\mu\ge L$. Entonces
+existe un acoplamiento con $S\in\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$ casi seguramente. En
+particular, esa $S$ es la suma mínima en orden convexo.
+\end{teorema}
+El umbral $\mu\ge L$ es óptimo para $L\ge3$: si $U_k$ es la uniforme en $\{0,\dots,k\}$, la familia
+$(U_{L-2},U_L)$ tiene $\mu=L-1$, pero cuando la segunda coordenada vale 0 la suma es $\le L-2$.
+
+Para $L=6$ y $7$ la verificación finita está hecha y no tiene fallas, pero no tiene revisión. Para todo
+$L$ es conjetura \eC, reducida a una sola familia de casos (ver abajo).
+
+\rot{Idea de la prueba} La reducción es en papel y vale para todo $L$.
+\begin{enumerate}
+\item \emph{El conjunto de leyes no crecientes es un símplex.} Toda ley no creciente en $\{0,\dots,L\}$
+es una mezcla de las uniformes $U_0,\dots,U_L$:
+$p=\sum_k(k+1)\bigl(p(k)-p(k+1)\bigr)U_k$.
+\item \emph{Convexidad.} Fijado $c$, el conjunto de familias $(p_1,\dots,p_n)$ que admiten un
+acoplamiento con $S\in\{c,c+1\}$ es convexo: se mezclan los acoplamientos. (Esto es lo que \emph{no}
+pasa con la propiedad ``tiene mínimo'' en general, y por eso la región $\mu<L$ es más difícil.)
+\item \emph{Vértices.} Entonces alcanza con verificar los vértices del politopo de familias con
+$c\le\mu\le c+1$. Son de dos tipos: (A1) tuplas de uniformes $(U_{k_1},\dots,U_{k_n})$; (A2) tuplas de
+uniformes más \emph{una} componente que es mezcla de dos uniformes, $\lambda U_a+(1-\lambda)U_b$, con
+media total entera.
+\item \emph{Quitar pares.} Si un valor $v$ aparece dos veces y la media sin ese par sigue siendo $\ge L$,
+el par $(U_v,U_v)$ se acopla de forma contramonótona ($X'=v-X$, suma constante $v$) y se saca. Por
+inducción en $n$ quedan sólo las familias \emph{irreducibles}, que son finitas para cada $L$.
+\item \emph{Verificación finita.} Para cada irreducible se exhibe un acoplamiento exacto en $\Q$.
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{@{}crrcl@{}}
+\toprule
+$L$ & irreducibles (A1) & irreducibles (A2) & fallas & estado\\
+\midrule
+2 & 8 & 3 & 0 & \eD\ revisado\\
+3 & 24 & 36 & 0 & \eD\ revisado\\
+4 & 64 & 207 & 0 & \eD\ revisado\\
+5 & 148 & 894 & 0 & \eD\ revisado\\
+6 & 317 & 3.153 & 0 & sin revisión\\
+7 & 639 & 9.696 & 0 & sin revisión\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Con $L=3$ esto da una \textbf{segunda prueba, independiente, de la parte $\mu\ge3$ del Teorema L3}:
+60 acoplamientos exactos, sin óptimos lexicográficos, sin tipos, sin árboles de Farkas y sin el
+Teorema~R. Con $L=4$ y $5$ prueba que para $\mu\ge L$ la mínima existe y es de dos puntos; para tener C3
+entera con esos soportes falta la región $T>1$, $\mu<L$ (conjeturas K4 y K5).
+
+\rot{Verificación} La revisión (\arch{revision_DL.md}) confirmó el lema de vértices por enumeración
+exacta (390 vértices, todos de los dos tipos), obtuvo listas de irreducibles idénticas y volvió a
+verificar los 1.384 acoplamientos exactos de $L=2,\dots,5$ con código propio. Como control negativo, con
+el umbral bajado a $L-1$ el mismo programa encuentra 31 fallas para $L=4$: detecta cuando el enunciado es
+falso.
+
+% ---------------------------------------------------------------------
+\subsubsection*{Parte IV (03/12): hacia todo \texorpdfstring{$L$}{L}. El lema del triángulo y el lema de absorción}
+
+Para probar $\mathcal D_L$ para todo $L$ sin cómputo hay que resolver los vértices (A1) y (A2) a mano.
+
+\rot{El caso (A1): el lema del triángulo}
+Una familia es \emph{mezcla conjunta con suma $s$} si tiene un acoplamiento con suma constante $s$. La
+\emph{condición del polígono} para longitudes $\ell_1,\dots,\ell_n$ es $\max_i\ell_i\le\sum_{j\ne i}\ell_j$.
+
+\begin{teorema}[(T); \eD, revisado]\label{t02:T}
+\emph{Par.} Sean $\ell_1,\dots,\ell_n\ge0$ enteros con $\sum\ell_i$ par. Entonces
+$(U_{\ell_1},\dots,U_{\ell_n})$ es mezcla conjunta con suma $\sum\ell_i/2$ si y sólo si vale la condición
+del polígono.
+
+\emph{Impar.} Sean $0\le A\le B\le C$ con $A+B+C$ impar y $m=(A+B+C)/2$. Hay un acoplamiento de
+$(U_A,U_B,U_C)$ con suma en $\{m-\tfrac12,m+\tfrac12\}$ si y sólo si $C\le A+B+1$.
+\end{teorema}
+
+La historia de este lema ilustra el método. Primero se lo formuló como conjetura propia, con evidencia
+numérica. Después se encontró que el enunciado par ya está en la literatura: es la Proposición~15 de
+Perchet, Rigollet y Le Gouic \cite{PRL2024}. Al revisar la cita, el chequeo independiente
+(\arch{revision_triangulo.md}) leyó la prueba de la versión de arXiv (v2 y v3) y encontró que \emph{no
+está completa}: en el caso de tres longitudes iguales los pesos de la descomposición suman más que~1
+($8/7$ con $\ell=6$; $29/27$ con $\ell=8$), los otros dos casos tienen erratas, y en ninguno se verifican
+las marginales de las piezas. El error parece reparable y el enunciado es correcto; la versión publicada
+en la revista no se pudo leer. Por eso se escribió una \textbf{prueba propia completa}
+(\arch{triangulo_prueba.md}), que sigue la idea general de aquellos autores (pelar los extremos de la
+coordenada más larga) pero con pesos nuevos, deducidos de las marginales, y con construcciones
+distintas para dos subcasos. El crédito del enunciado es de Perchet, Rigollet y Le Gouic.
+
+La herramienta básica es el acoplamiento de Pólya: si $\theta$ es uniforme en $[0,1]$ y, dado $\theta$,
+se hacen $p+q$ ensayos Bernoulli$(\theta)$ independientes, los éxitos en los primeros $p$ y en los
+últimos $q$ son uniformes en $\{0,\dots,p\}$ y $\{0,\dots,q\}$, y su suma es uniforme en
+$\{0,\dots,p+q\}$. De ahí salen las ``piezas de borde'': tres intervalos en los que el más largo es la
+suma de los otros dos forman una mezcla conjunta. El caso general se arma mezclando piezas de borde y
+una instancia más chica, por inducción; para $n\ge4$ se fusionan las dos longitudes menores.
+
+Con (T), el caso (A1) queda \textbf{demostrado para todo $L$, sin cómputo} \eD: una tupla de uniformes
+con media $m\ge L\ge\max k_i$ cumple la condición del polígono.
+
+\rot{El caso (A2): reducción a una sola familia}
+Sea $W=\lambda U_a+(1-\lambda)U_b$ con $a<b$, $d=b-a$ y $t=(1-\lambda)d$. Se distinguen dos bases:
+(A2-3), dos uniformes $U_A,U_B$ más $W$, con media total entera $M$ que cumple
+$\max(A,B,b)\le M\le\min(A+B,A+b,B+b)$; y (A2-4$^*$), tres uniformes más $W$ con una condición análoga.
+Un lema de reducción (``Lema R'', \eD) lleva todo (A2) a esas dos bases.
+
+\begin{lema}[de absorción; \eD, revisado]\label{l02:abs}
+Sea $k\ge0$ con $k+a+t\le b$. Hay un acoplamiento de $X\sim U_k$ y $V\sim W$ tal que
+\[
+X+V\ \sim\ W'=(1-\omega)\,\Unif\{0,\dots,a+k\}+\omega\,\Unif\{a+k+1,\dots,b\},\qquad\omega=\frac{t}{b+1},
+\]
+que es otra vez un escalón no creciente. Si $k+a+t<b$, $W'=\lambda'U_{a+k}+(1-\lambda')U_b$ con el mismo
+$t$; si $k+a+t=b$, $W'=U_b$.
+\end{lema}
+La prueba parte $W$ en dos bloques (el de abajo, uniforme en $\{0,\dots,a\}$, y el de arriba, uniforme
+en $\{a+1,\dots,b\}$) y usa un acoplamiento de Pólya distinto en cada uno. La consecuencia es que una
+uniforme se puede ``absorber'' dentro de la componente mezcla sin salir de la clase, y entonces toda
+familia (A2-4$^*$) se reduce a una (A2-3).
+
+\begin{aviso}[Estado preciso de $\mathcal D_L$ para todo $L$]
+$\mathcal D_L$ para todo $L$ $\Longleftarrow$ (A2-3). La afirmación (A2-3) es \eC: está verificada con
+acoplamientos exactos para $A\le B\le10$ y $0\le a<b\le8$, y tiene cadenas explícitas en 198 de 198
+casos de un rango menor \eN, pero no tiene prueba a mano. Una conjetura más fuerte, ``WW-disc'' (el
+análogo discreto del teorema de mezclabilidad conjunta de Wang y Wang \cite{WW2016} para densidades
+monótonas), la implicaría; está verificada en 22.880 ternas \eN.
+\end{aviso}
+
+\rot{Verificación} La construcción de (T) se verificó en aritmética exacta para todo $A\le B\le C\le40$;
+la revisión (\arch{revision_triangulo_prueba.md}) la reimplementó desde el texto y la verificó para
+ternas pares hasta 40, impares hasta 20, y familias con $n=4$ y $5$. El lema de absorción se verificó
+exacto en 20.150 casos ($b\le25$) y fue revisado y aceptado (\arch{revision_absorcion.md}).
+
+% ---------------------------------------------------------------------
+\subsubsection*{Parte V (03/12): la región \texorpdfstring{$\mu<L$}{mu < L}. Una conjetura refutada y la ruta JHW}
+
+Para C3 con $L\ge4$ falta la región $T>1$, $\mu<L$, donde la mínima no es de dos puntos.
+
+\rot{La conjetura $\Phi$, refutada} La idea era tener una fórmula explícita para
+$\varphi_k=\min_\pi\E(S-k)_+$. Por superaditividad, para toda partición de las componentes en bloques
+vale $\varphi_k\ge\sum_B g_k(B)$, con $g_k$ explícita para bloques de una, dos o más componentes. La
+conjetura $\Phi$ decía que, para leyes no crecientes, el máximo de esas cotas es exactamente
+$\varphi_k$. En más de 1.400 familias al azar no hubo ninguna falla. Una búsqueda adversaria la refutó:
+para $(U_1,U_1,U_6)$ y $k=3$, $\varphi_3=8/7$ (con acoplamiento y dual exactos) y la cota da 1. Dos
+extensiones de la fórmula ($\Phi'$, cerrada por reflexión; $\Phi''$, con una regla de umbral) también
+cayeron, la primera con $(U_2,U_2,U_6)$, $k=5$ ($\varphi_5=4/21$ contra $1/7$).
+
+\rot{La ruta JHW en el retículo \emph{(sin revisión)}} Lo que sigue está en \arch{JHW_discreto.md}. La
+revisión independiente de este archivo quedó a medio hacer el 03/12, así que \textbf{todo este apartado
+está sin revisar}, incluido lo rotulado \eD.
+
+La idea es adaptar a leyes con átomos la cota inferior de la prueba del Teorema~3.1 de Jakobsons, Han y
+Wang \cite{JHW2016}. Para marginales $p_i$ en $\Z_{\ge0}$ con cuantiles $F_i^{-1}$, sean
+\[
+\mathrm{Top}_i(q)=\int_{1-q}^1F_i^{-1}(u)\,du,\qquad\mathrm{Bot}_i(q)=\int_0^qF_i^{-1}(u)\,du,
+\]
+y, para $c\in[0,1]$ y $q=(q_1,\dots,q_n)$ con $0\le q_i\le c$ y $\sum q_i=c$,
+\[
+\Gamma(q,c)=\sum_i\bigl[\mathrm{Top}_i(q_i)+\mathrm{Bot}_i(c-q_i)\bigr],\qquad
+\psi_k=\sup_{c,\,q}\bigl[\Gamma(q,c)-k\,c\bigr].
+\]
+
+\begin{proposicion}[\eD, sin revisión]
+Para cualquier acoplamiento y todo $k$, $\E(S-k)_+\ge\psi_k$. Es decir, $\varphi_k\ge\psi_k$. No usa
+monotonía de las marginales.
+\end{proposicion}
+\begin{proposicion}[\eD, sin revisión]
+Un acoplamiento alcanza $\psi_k$ si y sólo si su evento superior de nivel $k$ es una unión disjunta de
+eventos del tipo ``una coordenada está en su cuantil superior y todas las demás en su cuantil
+inferior''. Es la ``cola'' de Jakobsons--Han--Wang, con una diferencia respecto del caso continuo: los
+átomos se parten.
+\end{proposicion}
+\begin{teorema}[\eD, sin revisión]
+Si $p_1,p_2$ son leyes no crecientes con soporte finito en $\Z_{\ge0}$, entonces $\psi_k=\varphi_k$ para
+todo $k$, y el acoplamiento contramonótono alcanza todos los $\varphi_k$ a la vez.
+\end{teorema}
+La prueba del teorema para $n=2$ usa que, si $p$ es no creciente, su función cuantil es el piso de una
+función convexa (la poligonal de pendientes $1/p(v)$), y entonces la suma contramonótona ``casi no tiene
+jorobas''.
+
+\begin{conjetura}[$\Psi$; \eC, \eN]
+Si $p_1,\dots,p_n$ son leyes no crecientes en $\{0,\dots,L\}$, entonces $\varphi_k=\psi_k$ para todo $k$.
+\end{conjetura}
+Evidencia \eN: ninguna brecha en 650 familias al azar con $L=3,4,6$, ni en los contraejemplos exactos a
+$\Phi$, $\Phi'$ y $\Phi''$, ni en 23 búsquedas adversarias del mismo tipo que rompió a $\Phi''$. Con
+leyes no monótonas falla seguido (78 de 300), así que la monotonía importa. Si $\Psi$ vale, como $\psi_k$
+es afín en las marginales dentro de cada celda de una partición, la existencia de la mínima se reduciría
+a chequear vértices por celda, como en $\mathcal D_L$; falta además una reducción en $n$.
+
+\rot{Estado} Resumen de todo el proyecto:
+\begin{center}\small
+\begin{tabular}{@{}p{8.6cm}p{6.6cm}@{}}
+\toprule
+Afirmación & Estado\\
+\midrule
+Contraejemplos unimodales; ejemplo binomial con mínimo & \eD\eL, enunciados confirmados por el autor\\
+Teorema A (soporte $\{0,1,2\}$) & \eD, revisado\\
+K3; nivel $c=3$; niveles 4--7 & \eD\ asistido por computadora, revisado\\
+Teorema R & \eD\ en papel, revisado\\
+Teorema L3 (soporte $\{0,\dots,3\}$) & \eD\ asistido por computadora, todas las piezas revisadas\\
+$\mathcal D_L$, $L=2,\dots,5$ & \eD, revisado\\
+$\mathcal D_L$, $L=6,7$ & verificación exacta, sin revisión\\
+Lema del triángulo (T); (A1) para todo $L$ & \eD, revisado (enunciado de \cite{PRL2024})\\
+Lema de absorción & \eD, revisado\\
+(A2-3); $\mathcal D_L$ para todo $L$; WW-disc & \eC, con evidencia exacta\\
+Cota de cuantiles, caracterización de la igualdad, caso $n=2$ & \eD, \textbf{sin revisión}\\
+Conjetura $\Psi$ ($n\ge3$); K4, K5 & \eC, \eN\\
+C1 (log-cóncavas) y C2 (iguales unimodales) & \eC, \eN\\
+Conjeturas H, DJM2, $\Phi$, $\Phi'$, $\Phi''$ & refutadas (propias)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\rot{Qué queda abierto} (i) (A2-3), la única pieza que falta para $\mathcal D_L$ con todo $L$. (ii) La
+conjetura $\Psi$ para $n\ge3$ y, con ella, K4 y los $K_L$: C3 con soporte $\{0,\dots,L\}$, $L\ge4$.
+(iii) C1, que es la que cubre las marginales de Panjer y era la pregunta original: sigue sin teoría.
+(iv) C2. (v) Llevar a Lean las partes en papel (Teorema R, caso $T\le1$). (vi) La revisión de la ruta JHW
+y de $L=6,7$.
+
+\rot{Archivos} En \arch{proyectos/02-orden-convexo-minimo/}: \arch{README.md}, \arch{BITACORA.md},
+\arch{INTENTOS.md}; \arch{teorema_L2.md} (Teorema A), \arch{lema_sigma_cm.md} (K3), \arch{teorema_c3.md},
+\arch{reduccion_niveles.md} (Teorema R), \arch{teorema_niveles.md}, \arch{teorema_L3.md}, \arch{DL.md},
+\arch{triangulo_uniformes.md}, \arch{triangulo_prueba.md}, \arch{a2_bases.md}, \arch{hacia_DL_y_KL.md},
+\arch{JHW_discreto.md}; las revisiones \arch{revision_*.md}; las notas
+\arch{nota/orden_convexo_unimodal.tex} (Parte I, cinco páginas) y \arch{nota/c3_soporte3.tex} (Teorema
+L3); el apunte \arch{apunte/apunte_orden_convexo.tex}; y \arch{experimentos/}. En Lean:
+\arch{RiesgoVerificado/OrdenConvexoMinimo.lean} y \arch{RiesgoVerificado/OrdenConvexoMinimoEjemplos.lean}.

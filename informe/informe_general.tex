@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+% ---------------------------------------------------------------- entornos
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[subsection]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+\newtheorem{conjetura}[teorema]{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\theoremstyle{remark}
+\newtheorem{obs}[teorema]{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+\newtcolorbox{aviso}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cx}{\le_{\mathrm{cx}}}
+\newcommand{\st}{\le_{\mathrm{st}}}
+\newcommand{\sm}{\le_{\mathrm{sm}}}
+\newcommand{\sk}{\le_{\mathrm{skew}}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\TVaR}{\mathrm{TVaR}}
+\newcommand{\RVaR}{\mathrm{RVaR}}
+\newcommand{\LVaR}{\Lambda\mathrm{VaR}}
+\newcommand{\Exp}{\mathrm{Exp}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\M}{\mathcal{M}}
+% rótulos de certeza
+\newcommand{\eD}{\textsf{\textbf{[D]}}}
+\newcommand{\eL}{\textsf{\textbf{[L]}}}
+\newcommand{\eN}{\textsf{\textbf{[N]}}}
+\newcommand{\eC}{\textsf{\textbf{[C]}}}
+% subtítulos fijos de cada proyecto
+\newcommand{\rot}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\arch}{\path}
+% las rutas de archivos pueden cortarse también en guiones bajos y estirarse un poco
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-}
+\makeatother
+\Urlmuskip=0mu plus 1mu\relax
+
+\title{\textbf{Teoría del riesgo verificada}\\[4pt]
+\Large Informe general del proyecto: todo lo hecho entre el 30/11/2026 y el 03/12/2026}
+\author{Amadeo Rodríguez Ribas\\[2pt]
+\small Facultad de Ciencias Económicas, Universidad de Buenos Aires, Buenos Aires, Argentina\\
+\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+\date{Versión del 3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{aviso}[Cómo leer este informe]
+\small
+\textbf{Qué es.} Un relato completo, en castellano, de los cuatro primeros días del proyecto: qué se hizo,
+qué se probó, de qué artículo salió cada problema, por qué se eligió y con qué grado de certeza queda cada
+resultado. Está armado a partir de los archivos del repositorio (\arch{PLAN.md}, \arch{CANALES.md},
+\arch{bitacora/}, \arch{proyectos/}, \arch{RiesgoVerificado/}) y del historial de \texttt{git}. No agrega
+resultados: los resume.
+
+\textbf{Rótulos.} Cada afirmación lleva el rótulo que tiene en los archivos del proyecto:
+\eD\ demostrado en papel (a veces con una parte finita hecha por computadora en aritmética exacta, y se dice);
+\eL\ formalizado en Lean~4 con Mathlib, sin \texttt{sorry};
+\eN\ verificado numéricamente, sin prueba;
+\eC\ conjetura. Nunca se sube un rótulo respecto de la fuente. Cuando dos archivos no coinciden, se toma
+la revisión o auditoría más reciente y se avisa.
+
+\textbf{Autoría y uso de IA.} El trabajo es de Amadeo Rodríguez Ribas. Se usó inteligencia artificial
+(Claude, de Anthropic, a través de Claude Code) como herramienta: para explorar y probar ideas, buscar
+literatura, escribir y correr los cálculos, llevar las demostraciones a Lean y hacer chequeos
+independientes con código separado. La IA no es autora de nada.
+
+\textbf{Advertencia central.} Todas las ``revisiones'' que se mencionan son chequeos internos asistidos
+por IA, no arbitrajes humanos. Salvo la nota del Proyecto~01, enviada a una revista, nada de esto pasó
+por revisión de pares. La Sección~\ref{sec:certeza} lo detalla.
+\end{aviso}
+
+\tableofcontents
+\clearpage
+
+\input{secciones/01_resumen}
+\input{secciones/02_origen}
+\input{secciones/03_metodo}
+\input{secciones/04_cronologia}
+
+\clearpage
+\section{Los proyectos, uno por uno}\label{sec:proyectos}
+
+Cada proyecto tiene una carpeta \arch{proyectos/NN-nombre/} y acá una subsección con el mismo número
+(la subsección \thesection.$k$ es el Proyecto~$k$). Todas tienen los mismos apartados: \emph{Origen}
+(el artículo de donde sale la pregunta y el lugar exacto), \emph{Por qué} (motivo de la elección),
+\emph{Enunciado}, \emph{Idea de la prueba}, \emph{Verificación}, \emph{Estado}, \emph{Qué queda abierto}
+y \emph{Archivos}. Los ítems ``R$k$'' son los del radar de problemas (Sección~\ref{sec:metodo}).
+
+\input{secciones/p01}
+\input{secciones/p02}
+\input{secciones/p03_07}
+\input{secciones/p08_14}
+\input{secciones/p15_19}
+\input{secciones/p20_24}
+\input{secciones/p25_29}
+\input{secciones/p30_31}
+
+\clearpage
+\input{secciones/06_tabla}
+\input{secciones/07_nosalio}
+\input{secciones/08_certeza}
+\input{secciones/09_difusion}
+
+\appendix
+\input{secciones/10_glosario}
+\input{secciones/11_lean}
+
+\input{secciones/99_bibliografia}
+
+\end{document}

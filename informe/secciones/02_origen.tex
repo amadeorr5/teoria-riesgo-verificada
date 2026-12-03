@@ -1,0 +1,116 @@
+% =====================================================================
+\section{Origen y objetivos}\label{sec:origen}
+% =====================================================================
+
+\subsection{El plan inicial: formalizar la teoría del riesgo clásica}
+
+El plan se armó el 30/11/2026 y está en \arch{PLAN.md}. La idea era construir, por etapas, una biblioteca
+en Lean~4 con el modelo colectivo de riesgo. Cada etapa debía terminar en algo entregable por separado:
+una contribución a una biblioteca (Mathlib, actlib o formal-mathfin) o una nota técnica.
+
+\begin{center}\small
+\begin{tabular}{@{}clp{7.7cm}@{}}
+\toprule
+Etapa & Tema & Estado al 03/12/2026\\
+\midrule
+0 & Entorno (git, Lean v4.36.0, Mathlib v4.36.0) & Hecha el 30/11.\\
+1 & Teorema de Sundt--Jewell, clase $(a,b,0)$ & Completa en Lean el 30/11; nota enviada a una revista (Proyecto~01).\\
+2 & Binomial negativa con $r>0$ real & En Lean el 02/12 (\arch{RiesgoVerificado/BinomialNegativa.lean}); falta consultar a la comunidad y proponerla a Mathlib.\\
+3 & Recursión de Panjer & En Lean el 02/12 (\arch{RiesgoVerificado/Panjer.lean}): caso $f_0=0$ completo; caso general condicionado a un paso analítico.\\
+4 & Poisson compuesta & Sin empezar.\\
+5 & Prima stop-loss & Sin empezar.\\
+6 & Credibilidad de Bühlmann como proyección & Sin empezar.\\
+7--8 & Desigualdad de Lundberg (discreta y continua) & Sin empezar; ya existen en formal-mathfin.\\
+9 & Un problema abierto & Pasó a ser el centro del proyecto.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Antes de escribir una línea se revisó qué había ya formalizado. Los avisos quedaron anotados en el plan,
+verificados el 30/11/2026:
+\begin{itemize}
+\item \textbf{Mathlib} tiene la Poisson, la binomial y la geométrica, martingalas, esperanza condicional
+y los teoremas de Doob. No tiene la binomial negativa ni la Poisson compuesta.
+\item \textbf{actlib} \cite{actlib} (el proyecto de la Universidad de Hawái presentado en la Actuarial
+Research Conference 2026) cubre teoría del interés, Cramér--Lundberg en forma de ecuación integral y
+algunas distribuciones. No tiene Panjer ni la clase $(a,b,0)$.
+\item \textbf{formal-mathfin} \cite{formalmathfin} (872 archivos al 28/11/2026) ya tiene Lundberg en
+tiempo discreto, la reducción de Cramér--Lundberg a la caminata embebida, la credibilidad de Bühlmann
+sobre un alfabeto finito, la recursión stop-loss en retícula y cotas de VaR con dependencia desconocida.
+Es decir, \emph{pisa las etapas 5 a 8 del plan}. No tiene Sundt--Jewell, ni Panjer, ni la binomial
+negativa como ley.
+\end{itemize}
+De ahí salió la regla de leer, antes de cada etapa, el archivo correspondiente de esas bibliotecas y
+buscar el hueco real.
+
+\subsection{Por qué Lean}
+
+Lean es un asistente de demostración: un programa que verifica, paso por paso, que una demostración
+escrita en su lenguaje es correcta. Mathlib es su biblioteca de matemática. Para un actuario, la ventaja
+es doble.
+\begin{itemize}
+\item \textbf{Certeza sobre el enunciado.} Formalizar obliga a decir exactamente qué se afirma. En el
+teorema de Sundt--Jewell eso corrigió tres cosas del enunciado de partida: la binomial pide $m\ge1$ (con
+$m=0$ se superpone con la degenerada), el caso $a=1$ no sale por el criterio del cociente, y en el
+gráfico diagnóstico la pendiente estima $a$ y la ordenada al origen estima $b$, no al revés.
+\item \textbf{Certificados finitos.} Muchos resultados de este proyecto son de la forma ``no existe un
+acoplamiento con tal propiedad'' o ``este acoplamiento es óptimo''. Con soporte finito eso es un problema
+de programación lineal, y el lema de Farkas da un certificado: unos pocos números racionales cuya
+verificación es una cuenta finita. Lean puede hacer esa cuenta. Así, la parte que hizo una computadora
+deja de depender de la confianza en el programa que encontró el certificado.
+\end{itemize}
+
+La definición de ``terminado'' para un teorema en Lean quedó fijada en el plan: el archivo compila sin
+\texttt{sorry} (la palabra con la que Lean deja pasar un hueco) y la orden \texttt{\#print axioms}
+muestra sólo los tres axiomas estándar (\texttt{propext}, \texttt{Classical.choice} y \texttt{Quot.sound}).
+También se fijaron \emph{puntos de control}: antes de demostrar nada, el enunciado en \LaTeX{} se pone al
+lado del enunciado en Lean y el autor confirma que dicen lo mismo.
+
+Hay un límite que conviene decir desde el principio. En casi todos los proyectos Lean verifica \emph{una
+parte}: el contraejemplo, el certificado o el núcleo algebraico. El paso de un modelo probabilístico a
+esa parte finita (por ejemplo, de ``variable aleatoria'' a ``ley como suma ponderada'') suele quedar en
+papel. En cada proyecto se dice qué cubre Lean y qué no.
+
+\subsection{El giro del 30/11/2026: probar cosas nuevas}
+
+El mismo 30/11, con el teorema de Sundt--Jewell ya cerrado, se hizo un primer relevamiento de problemas
+abiertos (\arch{proyectos/relevamientos/2026-11-30_problemas-abiertos.md}). Tenía once candidatos, entre
+ellos el problema de Milojevi\'c--Sudakov, la desigualdad de Feige, seguimientos de un trabajo sobre
+dividendos y varios problemas de la lista de Wang sobre mezclabilidad completa. Se descartaron los que
+ya estaban cerrados y se eligió el segundo de la lista:
+
+\begin{quote}
+\emph{¿Cuándo tiene el conjunto de sumas $\{X_1+\dots+X_n\}$, con marginales dadas y dependencia libre,
+un elemento mínimo en orden convexo?} (Wang 2015, problema OP11 \cite{Wang2015}; catalogado como
+MF-OP-018 en formal-mathfin).
+\end{quote}
+
+La razón fue práctica. Para sumas enteras con media fija, el orden convexo queda determinado por las
+primas stop-loss en retenciones enteras. Entonces ``existe un mínimo'' equivale a ``un mismo
+acoplamiento minimiza a la vez todas las primas stop-loss'', y eso es un problema de factibilidad lineal
+que se puede explorar con cálculo exacto y certificar en Lean. Además encaja con el resto del plan: las
+marginales naturales son las de conteo de la familia de Panjer.
+
+La decisión quedó escrita así en la bitácora del 30/11: ``Prioridad: resultado nuevo''. Después pasó a
+ser la regla~10 de \arch{CLAUDE.md}: \emph{probar algo nuevo o resolver algo que no estaba probado, más
+que reformalizar resultados conocidos}. El 02/12, al terminar las etapas 2 y 3, el autor observó que
+eran reformalización y no resultados nuevos; desde entonces quedaron como trabajo de fondo.
+
+Una corrección de ese día muestra el tipo de cuidado que hizo falta. El plan original proponía como
+problema abierto la optimalidad de barreras de dividendos dependientes del tiempo, a partir de un
+preprint (Miao, arXiv:2611.00827). Al leerlo se vio que el artículo no deja abierta esa pregunta: la
+resuelve (dentro de la clase IFR, son óptimas si y sólo si los siniestros son exponenciales). Sus
+problemas abiertos reales son otros.
+
+\subsection{Reglas de trabajo}
+
+Las reglas están en \arch{CLAUDE.md} y se cumplieron durante los cuatro días:
+\begin{itemize}
+\item una bitácora por día (\arch{bitacora/AAAA-MM-DD.md}) con qué se hizo, decisiones, pendientes y
+archivos tocados; fechas siempre absolutas;
+\item una carpeta por proyecto, numerada en orden de inicio, con su \arch{README.md} (enunciado, estado,
+fuentes, decisiones) y, en casi todos, un \arch{INTENTOS.md} que registra también lo que no funcionó;
+\item un \emph{commit} al terminar cada tarea; nada se publica ni se envía sin el visto bueno del autor;
+\item la correspondencia es privada y no se versiona;
+\item la autoría es siempre del autor, y el uso de IA se declara.
+\end{itemize}
