@@ -72,7 +72,8 @@
 material de aprendizaje. Las Secciones~\ref{sec:stoploss}--\ref{sec:bernstein} exponen herramientas
 conocidas y las citan. Las Secciones~\ref{sec:n4}--\ref{sec:impar} contienen resultados propios del
 proyecto 07 (el contraejemplo con $n=4$, la familia para todo $n$ par y lo que se sabe del caso
-impar), revisados internamente en cuatro rondas. Uso punto decimal.
+impar), revisados internamente en cuatro rondas, salvo el par con $n=10$, que no pasó ninguna
+ronda y sólo se compiló en Lean. Uso punto decimal.
 \end{minipage}
 \end{center}
 
@@ -269,8 +270,9 @@ Sea $n\ge4$. Si $\Delta>0$, $D(t_0)=0$ y $X$ tiene a lo sumo un átomo en $(-\in
 \begin{proof}[Idea]
 Con $H=G_Z-G_X$: $H$ es no creciente (por el orden $(n-1)$-cx), $0\le H\le D$ (por el orden $n$-cx) y
 $H(-\infty)=\Delta$. Si $D(t_0)=0$, entonces $H=0$ en $[t_0,\infty)$, y $Z$ y $X$ tienen la misma ley
-por encima de $t_0$. Por debajo, $Z$ tiene que reproducir la masa, la media y el segundo momento de
-un solo átomo: entonces es ese átomo. Pero así el momento $d$ no puede subir en $\Delta>0$.
+por encima de $t_0$. Por debajo, si $X$ no tiene masa, $Z$ tampoco puede tenerla; si tiene un
+átomo, $Z$ tiene que reproducir la masa, la media y el segundo momento de
+ese átomo: entonces es ese átomo. En los dos casos $Z$ y $X$ tienen la misma ley. Pero así el momento $d$ no puede subir en $\Delta>0$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -340,7 +342,10 @@ $5,7,9,\dots$ & abierta (conjeturamos que vale) & Teorema~\ref{thm:impar}; evide
 Hay seis archivos, cada uno sobre un par concreto: $n=4$ (dos pares), el par con soporte de $X$
 dentro de $[\min Y,\max Y]$, y $n=6,8,10$. Cada uno prueba que, para toda medida de probabilidad en
 $\R$ con las restricciones, se llega a \texttt{False}. No están en Lean el lema del toque ni la
-familia general, que están probados en papel.
+familia general, que están probados en papel. El archivo de $n=10$ no pasó por las rondas de
+revisión: se compiló el 3 de diciembre de 2026 (Lean~4.36.0, Mathlib \texttt{fc4f59e}), sin errores
+ni \texttt{sorry} y sólo con los axiomas estándar (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}), pero nadie revisó que el enunciado codifique fielmente ese par.
 \end{conexion}
 
 % =====================================================================
