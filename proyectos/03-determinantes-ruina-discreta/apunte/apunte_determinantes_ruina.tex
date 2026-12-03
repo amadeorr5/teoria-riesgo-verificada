@@ -327,6 +327,25 @@ término $j=1$. La convención correcta, que es la que usan la matriz (2.7), la 
 del paper, lo pone en $j=N$. Con la impresa, la identidad falla para las probabilidades verdaderas.
 \end{obs}
 
+\textbf{Una conjetura más que cae: Gervė--Grigutis (2024).} Antes de \cite{GP2026}, Gervė y Grigutis
+\cite{GG2024} estudiaron el modelo $W_u(n)=u+\kappa n-\sum_{i\le n}Y_i$ con $Y_i\ge0$ enteras,
+independientes y $N$-periódicas en distribución, bajo $\E(Y_1+\dots+Y_N)<N\kappa$. Armaron un sistema
+de $N\kappa$ incógnitas cuya matriz es la (16) del paper: una fila por cada raíz $\alpha\ne1$ de
+$s^{N\kappa}=G_{Y_1+\dots+Y_N}(s)$ en el disco cerrado, más una fila final. Su Conjetura~1 dice que esa
+matriz es no singular si $\PP(Y_1+\dots+Y_N=0)>0$ y las raíces son simples.
+
+\begin{proposicion}[corolario del teorema anterior]
+La Conjetura~1 de \cite{GG2024} es verdadera, y no hace falta pedir que las raíces sean simples.
+\estado{derivado; el mapa de notación se chequeó con un cálculo independiente asistido por IA}
+\end{proposicion}
+\emph{Idea.} Se toma $X_j=Y_j-\kappa$, así que $m_j=-\kappa\le0$, y alcanza con la parte de la prueba
+para $m_j\le0$. Como $F_{X_j}(-\kappa+r)=F_{Y_j}(r)$ y los prefijos se multiplican por potencias de
+$s^{-\kappa}$, la fila de Gervė--Grigutis en $\alpha$ es $\alpha^\kappa R(\pi;\alpha)$ y la fila
+final es $R(\pi;1)$. Por eso la matriz (16) es
+$\mathrm{diag}\bigl(\alpha_k^\kappa/(1-\alpha_k),1\bigr)$ por la (2.7), con las columnas en el mismo
+orden. El factor diagonal es invertible porque $\alpha_k\ne0,1$. El chequeo numérico compara las filas
+en aritmética racional exacta: 66 casos al azar, y después otros 40 con código aparte.
+
 % =====================================================================
 \section{Para seguir estudiando}
 % =====================================================================

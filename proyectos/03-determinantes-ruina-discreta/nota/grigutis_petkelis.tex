@@ -30,7 +30,7 @@
 \begin{document}
 
 \begin{abstract}
-Let $X_1,X_2,\dots$ be independent integer-valued random variables, periodic in distribution with period $N$, with $X_j\ge m_j$, $\PP(X_j=m_j)>0$, $D=m_1+\dots+m_N<0$ and $\E S_N<0$. Grigutis and Petkelis express the laws of the maxima $\cM_j=\max\{0,X_j,X_j+X_{j+1},\dots\}$ through a linear recurrence whose $-D$ initial values solve a linear system. The rows of that system are built from the roots of $G_{S_N}(s)=1$ in the closed unit disc. They conjectured that its matrix is always non-singular when $\E S_N<0$. We prove this conjecture. The proof identifies the kernel of the system with the solutions of a harmonic system that vanish at infinity, and shows that these vanish identically. The first step uses Wiener's lemma in $\ell^1(\mathbb N_0)$; the second uses a first-entrance argument for killed chains with bounded upward jumps. A Rouch\'e argument shows independently that the system is square. We also note an index inconsistency in one formula of the paper.
+Let $X_1,X_2,\dots$ be independent integer-valued random variables, periodic in distribution with period $N$, with $X_j\ge m_j$, $\PP(X_j=m_j)>0$, $D=m_1+\dots+m_N<0$ and $\E S_N<0$. Grigutis and Petkelis express the laws of the maxima $\cM_j=\max\{0,X_j,X_j+X_{j+1},\dots\}$ through a linear recurrence whose $-D$ initial values solve a linear system. The rows of that system are built from the roots of $G_{S_N}(s)=1$ in the closed unit disc. They conjectured that its matrix is always non-singular when $\E S_N<0$. We prove this conjecture. The proof identifies the kernel of the system with the solutions of a harmonic system that vanish at infinity, and shows that these vanish identically. The first step uses Wiener's lemma in $\ell^1(\mathbb N_0)$; the second uses a first-entrance argument for killed chains with bounded upward jumps. A Rouch\'e argument shows independently that the system is square. As a corollary, an earlier conjecture of Gerv\.e and Grigutis (2024) also holds: the multi-seasonal ruin matrix with premium $\kappa$ is non-singular. It is the case $m_j=-\kappa$. We also note an index inconsistency in one formula of the paper.
 \end{abstract}
 
 \maketitle
@@ -121,6 +121,23 @@ Let $L_k=\max(0,m_k,m_k+m_{k+1},\dots)$, so that $\pi^{(k)}_i=0$ for $i<L_k$. Th
 \Phi:\ c_j(x)=\sum_{k\ge m_j}p^{(j)}_k\,c_{j+1}(x-k),\qquad L_j\le x<-m_{j-1},
 \]
 is triangular with diagonal $p^{(j)}_{m_j}>0$. Taking the base point at $j-1$, one checks that $R^{\mathrm{fus}}(c;s)=R_{j-1}(\widetilde\Phi c;s)$ identically, where $\widetilde\Phi$ is $\Phi$ on this block and the identity elsewhere. So the kernels correspond. Fusing while some $m>0$ ends, at worst at $N=1$, with all $m\le0$, where Section~\ref{sec:proof} applies. \qed
+
+\section{A consequence: Conjecture~1 of Gerv\.e and Grigutis}\label{sec:gg}
+Gerv\.e and Grigutis \cite{GG2024} consider $W_u(n)=u+\kappa n-\sum_{i\le n}Y_i$, with $\kappa\in\mathbb N$ and $Y_i\ge0$ integer-valued, independent and $N$-periodic in distribution, under $\E(Y_1+\dots+Y_N)<N\kappa$. They build a linear system for the $N\kappa$ initial values of the laws of $\sup_{n\ge j}\bigl(\sum_{i=j}^n(Y_i-\kappa)\bigr)^+$, with matrix \cite[(16)]{GG2024}. That matrix has one row \cite[(13)]{GG2024} for each root $\alpha\ne1$ of $s^{N\kappa}=G_{Y_1+\dots+Y_N}(s)$ in $\overline\D$, plus the row \cite[(11)]{GG2024}. Assuming $\PP(Y_1+\dots+Y_N=0)>0$ and simple roots, they conjecture that this matrix is non-singular \cite[Conjecture~1]{GG2024}. \cite{GP2026} presents (2.7) as a generalisation of this system.
+
+\begin{corollary}\label{cor:gg}
+Under these assumptions, the matrix \cite[(16)]{GG2024} is non-singular, so \cite[Conjecture~1]{GG2024} holds. The same is true without assuming that the roots are simple, with derivative rows for multiple roots as in \cite[Note~1]{GP2026}.
+\end{corollary}
+
+\begin{proof}
+\emph{Change of variables.} Put $X_j=Y_j-\kappa$. Then $m_j=-\kappa\le0$, $p^{(j)}_{m_j}=\PP(Y_j=0)>0$ (equivalent to $\PP(\sum_jY_j=0)>0$ by independence and non-negativity), $D=-N\kappa$, and $\E S_N<0$. The variables $\cM_j$ are the suprema above, and the roots are the same, since $G_{S_N}(s)=s^{-N\kappa}G_{Y_1+\dots+Y_N}(s)$.
+
+\emph{Comparing the rows.} We have $F_{X_j}(-\kappa+r)=F_{Y_j}(r)$, and the prefix $G_{X_N+X_1+\dots+X_{j-1}}(s)$ equals $s^{-j\kappa}G_{Y_N+Y_1+\dots+Y_{j-1}}(s)$. Hence row \cite[(13)]{GG2024} at $\alpha$ is $\alpha^\kappa R(\pi;\alpha)$. Row \cite[(11)]{GG2024} is $R(\pi;1)$, using $\sum_{r<K}F(r)=\sum_jy_j(K-j)$. In both systems the columns are in the same order.
+
+\emph{Conclusion.} The matrix \cite[(16)]{GG2024} is therefore $\mathrm{diag}\bigl(\alpha_k^\kappa/(1-\alpha_k),1\bigr)$ times the matrix of (2.7). Since $\alpha_k\ne0,1$, this diagonal factor is invertible, and Theorem~\ref{thm:main} applies. Only the case $m_j\le0$ (Section~\ref{sec:proof}) is used.
+\end{proof}
+
+\noindent\emph{Status.} This is derived from Theorem~\ref{thm:main}. The row identities were checked in exact rational arithmetic in an independent AI-assisted computation (66 random instances; with mpmath, the roots and the factorisation agree to $10^{-50}$), and again with separate code (40 random instances, all rows equal). As far as OpenAlex and Semantic Scholar show on 3 December 2026, none of the works citing \cite{GG2024} resolves the conjecture.
 
 \section{Remarks}
 \begin{enumerate}[leftmargin=*]
