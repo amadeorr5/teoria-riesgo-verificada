@@ -1,0 +1,44 @@
+### Parte X1: contraejemplo explícito f = x^2 + x_+, n = 4, k = 2, soporte +-{2/5,1/2,3/5}, pesos 1/12 (neg) y 1/4 (pos)
+  soporte ['-3/5', '-1/2', '-2/5', '2/5', '1/2', '3/5'], pesos ['1/12', '1/12', '1/12', '1/4', '1/4', '1/4'], p = -1/2, p' = 1/2
+  x^2 + x_+: optimo 76/75 (cert True), mejor JM 51/50 (cert True), brecha 1/150
+  Paso 2 discreto: marginales = F: True; sumas posibles [Fraction(4, 5), Fraction(1, 1), Fraction(6, 5)] (no es JM: True); S_L = a = 0 para todo L que contiene al lugar 1: True
+### Parte X2: los 8 casos de car05 (soportes enteros, f = x^2 + M x_+)
+  M=1 n=4 k=2 soporte=[-6, -5, -4, 4, 5, 6]: optimo 56 (cert True), mejor JM 56 (cert True), brecha 0
+  M=1 n=5 k=2 soporte=[-6, -5, -4, 4, 5, 6]: optimo 1007/15 (cert True), mejor JM 1007/15 (cert True), brecha 0
+  M=1 n=5 k=3 soporte=[-12, -10, -8, 4, 5, 6]: optimo 489/5 (cert True), mejor JM 489/5 (cert True), brecha 0
+  M=1 n=6 k=3 soporte=[-10, -8, -6, 3, 4, 5]: optimo 2401/30 (cert True), mejor JM 2401/30 (cert True), brecha 0
+  M=10 n=4 k=2 soporte=[-6, -5, -4, 4, 5, 6]: optimo 304/3 (cert True), mejor JM 102 (cert True), brecha 2/3
+  Paso 2 discreto: marginales = F: True; sumas posibles [Fraction(8, 1), Fraction(10, 1), Fraction(12, 1)] (no es JM: True); S_L = a = 0 para todo L que contiene al lugar 1: True
+  M=10 n=5 k=2 soporte=[-6, -5, -4, 4, 5, 6]: optimo 608/5 (cert True), mejor JM 367/3 (cert True), brecha 11/15
+  Paso 2 discreto: marginales = F: True; sumas posibles [Fraction(12, 1), Fraction(15, 1), Fraction(18, 1)] (no es JM: True); S_L = a = 0 para todo L que contiene al lugar 1: True
+  M=10 n=5 k=3 soporte=[-12, -10, -8, 4, 5, 6]: optimo 762/5 (cert True), mejor JM 768/5 (cert True), brecha 6/5
+  Paso 2 discreto: marginales = F: True; sumas posibles [Fraction(8, 1), Fraction(10, 1), Fraction(12, 1)] (no es JM: True); S_L = a = 0 para todo L que contiene al lugar 1: True
+  M=10 n=6 k=3 soporte=[-10, -8, -6, 3, 4, 5]: optimo 135 (cert True), mejor JM 2042/15 (cert True), brecha 17/15
+  Paso 2 discreto: marginales = F: True; sumas posibles [Fraction(9, 1), Fraction(12, 1), Fraction(15, 1)] (no es JM: True); S_L = a = 0 para todo L que contiene al lugar 1: True
+### Parte P: Teorema E' (anchos iguales), casos de car07: k-1 cumulos en p, n-k+1 en p', desplazamientos en {-1,0,1}, a = 0
+  M=20 n=5 k=3 soporte=['-3', '-2', '-1', '3', '4', '5'] pesos=['2/15', '2/15', '2/15', '1/5', '1/5', '1/5']: optimo 669/5 (cert True), mejor JM 403/3 (cert True), brecha 8/15
+  M=20 n=6 k=3 soporte=['-3', '-2', '-1', '3', '4', '5'] pesos=['1/9', '1/9', '1/9', '2/9', '2/9', '2/9']: optimo 862/5 (cert True), mejor JM 2594/15 (cert True), brecha 8/15
+  M=20 n=6 k=4 soporte=['-3', '-2', '-1', '5', '6', '7'] pesos=['1/6', '1/6', '1/6', '1/6', '1/6', '1/6']: optimo 2264/9 (cert True), mejor JM 2264/9 (cert True), brecha 0
+  M=100 n=6 k=4 soporte=['-3', '-2', '-1', '5', '6', '7'] pesos=['1/6', '1/6', '1/6', '1/6', '1/6', '1/6']: optimo 13376/15 (cert True), mejor JM 8056/9 (cert True), brecha 152/45
+### Parte C: continuo, f = x^2 + x_+, a = 0 (quiebre), b = 1; Paso 2 contra la JM esférica del Paso 1
+  n=4 k=2: limite predicho de brecha/h = C(n,k)^-1 sum_(L con 1) r_L/4 = 0.1178511302
+  n=4 k=2: p=-0.5 p'=0.5, h < 0.125
+     h=0.02    (JM esferica) - (Paso 2) =     0.00226813371507   /h = 0.1134066858
+     h=0.01    (JM esferica) - (Paso 2) =     0.00115628907976   /h = 0.115628908
+     h=0.003   (JM esferica) - (Paso 2) =    0.000351553390593   /h = 0.1171844635
+     h=0.001   (JM esferica) - (Paso 2) =    0.000117628907976   /h = 0.117628908
+     h=0.0001  (JM esferica) - (Paso 2) =     1.17828907976e-5   /h = 0.117828908
+  n=5 k=3: limite predicho de brecha/h = C(n,k)^-1 sum_(L con 1) r_L/4 = 0.1914213562
+  n=5 k=3: p=-0.666667 p'=0.333333, h < 0.05
+     h=0.02    (JM esferica) - (Paso 2) =     0.00366842712475   /h = 0.1834213562
+     h=0.01    (JM esferica) - (Paso 2) =     0.00187421356237   /h = 0.1874213562
+     h=0.003   (JM esferica) - (Paso 2) =    0.000570664068712   /h = 0.1902213562
+     h=0.001   (JM esferica) - (Paso 2) =    0.000191021356237   /h = 0.1910213562
+     h=0.0001  (JM esferica) - (Paso 2) =     1.91381356237e-5   /h = 0.1913813562
+  n=5 k=2: limite predicho de brecha/h = C(n,k)^-1 sum_(L con 1) r_L/4 = 0.08660254038
+  n=5 k=2: p=-0.5 p'=0.5, h < 0.1
+     h=0.02    (JM esferica) - (Paso 2) =     0.00161205080757   /h = 0.08060254038
+     h=0.01    (JM esferica) - (Paso 2) =    0.000836025403784   /h = 0.08360254038
+     h=0.003   (JM esferica) - (Paso 2) =    0.000257107621135   /h = 0.08570254038
+     h=0.001   (JM esferica) - (Paso 2) =     8.63025403784e-5   /h = 0.08630254038
+     h=0.0001  (JM esferica) - (Paso 2) =     8.65725403784e-6   /h = 0.08657254038
