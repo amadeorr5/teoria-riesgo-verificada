@@ -59,11 +59,11 @@ Así, toda violación de (G) o (B), con cualquier $n$, cae en una clase del cat�
 ## Resultados (un solo método: `exp77_nivel.py` con `MOTOR_R5=exp83_peso`)
 | $c$ | clases (G + B) | hojas, todas Farkas exacto | nodos internos | tiempo (suma por clase) | registro |
 |---|---|---|---|---|---|
-| 3 (control) | 19 + 7 | 601 | 568 | 16 s | `exp77_c3_registro_exp83.txt` |
+| 3 (control) | 19 + 7 | 601 | 568 | 16 s | `exp77_c3_registro_exp83.txt.gz` |
 | 4 | 32 + 15 | 34 908 | 36 344 | 890 s | `exp77_c4_registro_exp83.txt.gz` |
 | 5 | 48 + 27 | 17 701 | 18 466 | 429 s | `exp77_c5_registro_exp83.txt.gz` |
-| 6 | 75 + 41 | 590 | 508 | 150 s | `exp77_c6_registro_exp83.txt` |
-| 7 | 108 + 64 | 714 | 575 | 729 s | `exp77_c7_registro_exp83.txt` |
+| 6 | 75 + 41 | 590 | 508 | 150 s | `exp77_c6_registro_exp83.txt.gz` |
+| 7 | 108 + 64 | 714 | 575 | 729 s | `exp77_c7_registro_exp83.txt.gz` |
 
 Salidas por clase: `exp83_nivel_c<c>.txt`. Los sha256 de los registros (texto y .gz) están en `exp83_registros_sha256.txt`. Comando: `exp83_niveles.sh`, que corre `MOTOR_R5=exp83_peso SUFIJO=_exp83 python -u exp77_nivel.py c 3 150` para $c=3..7$.
 
