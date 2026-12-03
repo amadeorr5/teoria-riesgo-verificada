@@ -61,3 +61,18 @@
 - 5.1: caso ρ = 0 bien rotulado (el punto de pata sale de p = 0 con exactamente un cero; (l_i,0,0) no es crítico).
 - `exp12`: chequeo de pegado (Krawczyk en la envolvente de cajas vecinas, 576/576) y la caja que cruza ρ = 0 incluida en (d): g(1,1,1) ≥ 1,0413.
 - Valor: M₃ = 0,1845335 (primal = dual en 14 dígitos según la revisión); el dual 0,184542 de `exp09` era error de interpolación.
+
+## Intento 10 (2026-12-02/03): la familia (t, −t, 0) y el mapa de fases
+- **Teorema 6 [D], sin intervalos.** En las coordenadas a = |n₁|, b = p₁, la ecuación del camino factoriza como (a+b)/2 · H con H una elipse. Todo sale de signos de H_a, H_b y de D = f₁(b)(−H_a) − f₁(−a)H_b:
+  - φ creciente, b > a adentro si y sólo si φ'(1) = (4−3t)/(t+2) < 1 ⇔ t > 1/2;
+  - A creciente;
+  - la esquina (−1,1,−1) por comparación punto a punto de las dos partes de ∫φ₁'.
+- Forma cerrada de M₃(t) (racional más arctan √7(2t−1)/5), por la parametrización racional de la elipse desde (1,1). Verificada a 30 dígitos.
+- Corrección menor: M₃(0,99) = 0,2398547335; mi trapecio anterior daba 0,23985476.
+- **Mapa de fases.**
+  - Cambiar el signo de dos coordenadas deja una sola desigualdad del Corolario 4 violada, así que todo depende de σ = Σθ < −1.
+  - [D] Si σ < −2, todo acoplamiento tiene P(X₁X₂X₃ < 0) ≥ (−σ−2)/4 (Bonferroni). Si σ ≥ −2, hay acoplamientos con producto ≥ 0 c.s. (Teorema 1 en los signos).
+  - [D] El β de la fase 2 depende sólo de σ: β = 2/|σ| − 1, porque la ecuación final es simétrica en i.
+  - [N] Fase 2 con θ asimétricas (`exp17`, 6 casos): el camino vuelve a ρ = 1 en (−β,−β,−β); valor contra LP a ≤ 4·10⁻⁵; min g ≥ −2·10⁻⁶.
+  - El LP de `exp16` es demasiado grueso para ver la masa negativa de la fase 3.
+- Tropiezo: en `exp17` la constante del dual tenía el signo cambiado (g = −2 en las esquinas); corregido.

@@ -264,13 +264,13 @@ Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$
   - primal $0{,}2398548$, dual $0{,}2398550$, LP extrapolado $0{,}23984$;
   - $\min g\ge-1{,}2\cdot10^{-6}$ en la grilla, que es error de interpolación, y $>0$ en búsqueda local.
 
-  **$M_3\approx0{,}239855$ [N].** El BRA del paper da ≈ 0,24.
+  **$M_3\approx0{,}239855$ [N].** El BRA del paper da ≈ 0,24. (Valor preciso más abajo: $0{,}2398547335$.)
 - **Corrección (2026-12-02): el camino no termina en $P=0$ sino en un cruce, y después hay un bloque como en el régimen (B).** Por la simetría, $B=C$, $n_2=-p_1$ y $p_2=-n_1$, y el camino principal es **una** ecuación en $(A,B)$, $p_1|n_3|=|n_1|p_3$, o sea
   $$h(A,B)=Q_1(1-A-B)\,(1-2A)+Q_1(B)\,(1-4B)=0,\qquad 0\le B\le B_c .$$
   - La versión anterior (`exp13_cola_paridad.py`) seguía el camino hasta $p_1=0$ y dejaba una "cola" conjetural. Eso estaba mal: antes de llegar ahí, $|n_1|/p_1$ alcanza $1$ y a partir de ese punto el cuarto patrón $(-,+,-)$ tendría producto $(|n_1|/p_1)^2P>P$, así que el dual de ese camino no es factible. El rango "$|n_1|/p_1\le0{,}9995$ para $s<0{,}99$" de arriba era correcto pero cortaba justo antes del cruce, que está en $s_c=98/99$.
   - **El cruce es exacto en racionales:** $B_c=\tfrac{49}{198}$, $A_c=\tfrac{49}{99}$, y ahí $|n_1|=p_1=|n_2|=p_2=|n_3|=p_3=\beta=\tfrac1{99}$. Se verifica con `Fraction`: $F_1(-\tfrac1{99})=\tfrac{49}{198}$, $F_1(\tfrac1{99})=1-A_c-B_c$, $n_3=2A_c-1=-\tfrac1{99}$ y $p_3=1-4B_c=\tfrac1{99}$. De dónde sale: en el cruce todos los módulos valen $\beta$, así que $n_3=-\beta$ y $p_3=\beta$. Con $B=F_1(-\beta)$, la condición $p_3=1-4B=\beta$ es $\theta_1\beta^2-\beta+1-\theta_1=(\beta-1)(\theta_1\beta+\theta_1-1)=0$, de donde $\beta=(1-\theta_1)/\theta_1=\tfrac1{99}$. Las masas cierran solas, porque $F_1(\beta)-F_1(-\beta)=\beta$ (el término en $\theta$ se cancela).
   - **Bloque.** El resto es el cubo $[-\beta,\beta]^3$, de masa $\beta=\tfrac1{99}$ en cada coordenada. Reescalado a $[-1,1]$, las densidades condicionales son $(1+\theta_i\beta u)/2$, con $\theta'=(0{,}01;\,-0{,}01;\,0)$. Esas cumplen el Corolario 4 con mucho margen, así que en el bloque se toman módulos comonótonos con paridad par nivel a nivel, y el bloque aporta $\beta\cdot\beta^3\cdot\tfrac14=\beta^4/4$. Es la misma forma que el régimen (B) del Teorema 3.
-  - **Valor:** $M_3=\int_0^{s_c}P\,ds+\beta^4/4=0{,}23985476$ (cuadratura; coincide con el primal y el dual de `exp10` a $10^{-7}$). Control: el resto desde $B_0=0{,}235$ vale $1{,}51991\cdot10^{-6}$ con la estructura nueva, contra $1{,}5197\cdot10^{-6}$ de la estructura vieja y $1{,}5177\cdot10^{-6}$ del LP fino (cota inferior discretizada). El orden es el esperado.
+  - **Valor:** $M_3=\int_0^{s_c}P\,ds+\beta^4/4=0{,}2398547335$ (cuadratura en dps 30 sobre la elipse del Teorema 6; mi trapecio anterior daba $0{,}23985476$; coincide con el primal y el dual de `exp10` a $10^{-7}$). Control: el resto desde $B_0=0{,}235$ vale $1{,}51991\cdot10^{-6}$ con la estructura nueva, contra $1{,}5197\cdot10^{-6}$ de la estructura vieja y $1{,}5177\cdot10^{-6}$ del LP fino (cota inferior discretizada). El orden es el esperado.
 - **Dual.** $\varphi_i'(x)=P(x)/x$ en los tramos de patas ($|x|\ge\beta$) y $\varphi_i'(x)=x|x|$ en $[-\beta,\beta]$. Es continua en $\pm\beta$ porque en el cruce $P=\beta^3$. En el bloque, $g=\sum|x_i|^3/3-x_1x_2x_3\ge0$ por AM-GM, con igualdad exactamente en los puntos de módulos iguales y paridad par, que es el soporte del bloque. Las constantes se fijan con $g=0$ en el soporte: las tres patas se pegan al bloque, así que alcanza una sola condición.
 - **Optimalidad, todo cualitativo salvo los hechos certificados abajo.**
   - $\psi_i=x\varphi_i'\ge0$ es decreciente en $[-1,0]$ y creciente en $[0,1]$. En las patas eso sale de que $n_1,n_3$ crecen, $p_1,p_3$ decrecen y $P=p_1|n_1|p_3$ decrece (con $n_2=-p_1$, $p_2=-n_1$). En el bloque, $\psi=|x|^3$.
@@ -283,15 +283,107 @@ Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$
   - (c) $|n_1|-p_1<0$ por intervalos en $[10^{-3},B_c-10^{-3}]$, y en los dos tramos extremos (donde la diferencia se anula en los bordes) el signo de su derivada, en sub-cajas por bisección;
   - (d) $g(-1,1,-1)=2I_2$ con $I_2\ge0{,}0970$, una suma inferior por cajas, floja pero positiva (la cuadratura da $0{,}215$).
 
-  Con esto, **$M_3$ para $\theta=(0{,}99;-0{,}99;0)$ es el valor de la estructura "patas más bloque de paridad" [D, N]**: $0{,}2398548$ (numérico por cuadratura; estructura y optimalidad certificadas).
+  Con esto, **$M_3$ para $\theta=(0{,}99;-0{,}99;0)$ es el valor de la estructura "patas más bloque de paridad" [D, N]**: $0{,}2398547335$ (numérico por cuadratura; estructura y optimalidad certificadas). El Teorema 6 lo vuelve a probar sin intervalos, para toda la familia.
 
 **Qué falta:** nada en los dos ejemplos del paper: 5.1 y 5.2 están en [D, N]. Lo abierto es el mapa general de fases (cuál estructura vale para cada $(\theta_1,\theta_2,\theta_3)$), ver abajo.
 
-### Hacia el mapa de fases [C]
-- **Familia $\theta=(t,-t,0)$, $t\in(\tfrac12,1]$.** La cuenta del cruce de 5.2 no usa $t=0{,}99$: en el cruce todos los módulos valen $\beta$, y las tres condiciones ($n_3=-\beta$, $p_3=\beta$ y $p_1=\beta$, con $B=F_1(-\beta)$) se reducen a $t(1+\beta)=1$, o sea $\beta=(1-t)/t$. Se tiene $\beta<1$ si y sólo si $t>\tfrac12$, que es exactamente la condición $\theta_1+\theta_3-\theta_2=2t>1$ del Corolario 4. En $t=\tfrac12$ el bloque es todo el cubo y se recupera $M_3=\tfrac14$. **Conjetura:** para todo $t\in(\tfrac12,1]$ vale la estructura "patas de paridad + bloque $[-\beta,\beta]^3$", con $M_3=\int_0^{s_c}P\,ds+\beta^4/4$. Está probada [D, N] sólo en $t=0{,}99$; el resto pide repetir `exp14` en cajas de $t$, como `exp07` en el Teorema 3.
-- **Conjetura de las tres fases**, coherente con todo lo probado:
-  1. la región del Corolario 4, con un solo bloque y $M_3=\tfrac14$ [D];
-  2. fuera de ella, con $\sum\theta_i$ no demasiado negativo, patas más un bloque **positivo** de paridad, al que se le aplica el Corolario 4 reescalado (régimen (B) del Teorema 3 y 5.2);
-  3. con todas las $\theta_i$ muy negativas, patas más un bloque **negativo** log-mezclable (régimen (A) del Teorema 3 y 5.1).
+### Mapa de fases (ver la sección 7 al final)
+- La familia $\theta=(t,-t,0)$ quedó probada: es el Teorema 6.
+- El mapa completo, con lo probado y lo conjeturado, está en la sección 7.
 
-  La frontera entre 2 y 3 es el punto donde el bloque positivo se achica a $\beta=0$ (en θ idénticas, $\theta=-\tfrac23$). Falta: caracterizar esa frontera para θ distintas, y ver si con violaciones mixtas (las dos condiciones del Corolario 4 violadas a la vez) aparece otra estructura. No está explorado.
+## Teorema 6 (la familia $\theta=(t,-t,0)$, todo $t$) [D]
+**Enunciado.** Sean $X_1,X_2,X_3$ con densidades $(1+tx)/2$, $(1-tx)/2$ y $\tfrac12$ en $[-1,1]$. Entonces:
+- si $|t|\le\tfrac12$, $M_3=\tfrac14$ (Corolario 4);
+- si $\tfrac12<|t|\le1$, con $\beta=(1-|t|)/|t|\in[0,1)$,
+$$M_3=\int_\beta^1 a\,\phi(a)\,p_3(a)\bigl[f_1(\phi(a))\,\phi'(a)+f_1(-a)\bigr]\,da+\frac{\beta^4}{4},$$
+  donde $f_1(x)=(1+|t|x)/2$, $p_3(a)=2a-1+|t|(1-a^2)$ y $b=\phi(a)$ es la rama $b\ge0$ de la **elipse**
+$$H(a,b)=|t|\,(2a^2-ab+b^2)-4a+2b+2-2|t|=0 .$$
+  El óptimo es el plan de 5.2: tres patas de paridad hasta el cruce $a=b=\beta$ y, después, el bloque $[-\beta,\beta]^3$ del Corolario 4 reescalado (vacío si $|t|=1$).
+
+Con $t<0$ se intercambian $X_1$ y $X_2$, así que alcanza con $t\in(\tfrac12,1]$. Valores (`exp15_familia_t.py`, salida en `exp15_salida.txt`): $M_3=0{,}2499752$ ($t=0{,}6$), $0{,}2489918$ ($0{,}75$), $0{,}2447431$ ($0{,}9$), $0{,}2398547$ ($0{,}99$), $0{,}2391874$ ($1$).
+
+**Prueba. No usa nada numérico.** Coordenadas $a=|n_1|=p_2$ y $b=p_1=|n_2|$, con $B=C=F_1(-a)$ y $A=1-F_1(b)-F_1(-a)$. Entonces $p_3=1-4B=p_3(a)$ y $|n_3|=1-2A$.
+1. **El camino es un arco de elipse.** La ecuación del camino $b(1-2A)=a\,p_3$ es, después de expandir, $\tfrac{a+b}2H(a,b)=0$ (comprobado con sympy). Como $a+b>0$, el camino es $H=0$. Sobre la diagonal, $H(a,a)=2(a-1)(ta+t-1)$, con raíces $a=1$ (el comienzo, $(1,1)$) y $a=\beta$ (el cruce).
+2. **Es un gráfico creciente, con $b>a$ adentro.**
+   - $H_b=2+t(2b-a)\ge2-ta>0$ si $b\ge0$. Por lo tanto, para cada $a$ hay a lo sumo una raíz $b\ge0$, y existe si y sólo si $H(a,0)=2ta^2-4a+2-2t\le0$. Esa cuadrática convexa vale $-2$ en $a=1$ y es $<0$ en $a=\beta$, porque $H(\beta,\beta)=0$ y $H$ crece en $b$. Entonces $\phi$ está definida y es suave en $[\beta,1]$.
+   - $-H_a=4-4ta+tb>0$ en $[0,1]^2$, salvo en $(a,b)=(1,0)$ con $t=1$, que no está en el arco. Por lo tanto $\phi'=-H_a/H_b>0$, y $\phi$ crece de $\phi(\beta)=\beta$ a $\phi(1)=1$; en particular $b\in[\beta,1]$.
+   - $\phi(a)\ne a$ en $(\beta,1)$, porque la diagonal sólo corta en $\beta$ y $1$. Además $\phi'(1)=(4-3t)/(t+2)<1\iff t>\tfrac12$, así que $\phi(a)>a$ en $(\beta,1)$. **Es acá donde entra $t>\tfrac12$.**
+3. **Monotonías y masas.** Al recorrer el camino, $a$ baja de $1$ a $\beta$:
+   - $B=F_1(-a)$ sube, así que $p_3$ baja;
+   - $A$ sube, porque $-dA/da=f_1(b)\phi'-f_1(-a)$ tiene el signo de $D=f_1(b)(-H_a)-f_1(-a)H_b$, y
+     $$2D=2-ta+3tb-2t^2ab+t^2(b^2-a^2)>0,$$
+     ya que $2-2t^2ab\ge0$, $3tb-ta\ge2ta\ge0$ y $b\ge a$ (el único caso en que los dos primeros se anulan, $t=a=b=1$, da $2D=2$). Por lo tanto $|n_3|=1-2A$ baja.
+   - $P=ab\,p_3$ baja estrictamente.
+
+   Las masas de las tres patas son $dA$, $dB$ y $dC=dB$, todas $\ge0$. La masa que queda es $1-A-2B=\beta$ en el cruce, igual en las tres coordenadas, porque $F_1(\beta)-F_1(-\beta)=\beta$ y $X_3$ es uniforme.
+4. **Bloque.** Reescalado a $[-1,1]$, las tres densidades condicionales tienen inclinaciones $\theta'=(t\beta,-t\beta,0)=(1-t,\,t-1,\,0)$. El Corolario 4 pide $\sum\theta'=0\ge-1$ y $\theta'_1+\theta'_3-\theta'_2=2(1-t)\le1$, que vale para $t\ge\tfrac12$. Entonces hay un acoplamiento con módulos comonótonos y paridad par, y el bloque aporta $\beta\cdot\beta^3/4$.
+5. **Dual.** Es el de 5.2: $\varphi_i'=P/x$ en las patas y $x|x|$ en el bloque, continuo en $\pm\beta$ porque $P=\beta^3$ en el cruce.
+   - $\psi_i\ge0$ es monótona a cada lado de $0$, por el paso 3.
+   - Los críticos interiores con $P>\beta^3$ son las patas, salvo el cuarto patrón $(-,+,-)$, que tiene producto $(a/b)^2P<P$ por el paso 2. Con $P\le\beta^3$ son puntos del bloque, donde AM-GM da $g\ge0$. Con $P=0$ sólo queda el origen.
+   - En el borde, $\varphi_i'(\pm1)=\pm1$ (en $a=b=1$, $P=1$), así que por KKT sólo quedan las esquinas pares. Tres son comienzos de patas, con $g=0$.
+6. **La esquina $(-1,1,-1)$, sin cuentas.** Por la simetría, $\varphi_2(x)=\varphi_1(-x)+c$, así que $g(-1,1,-1)=-2\int_{-1}^1\varphi_1'$. El bloque no aporta, porque $x|x|$ es impar.
+   - La parte negativa mide $N=\int_\beta^1\phi(y)\,p_3(y)\,dy$.
+   - La parte positiva mide $\int_\beta^1\phi^{-1}(y)\,p_3(\phi^{-1}(y))\,dy$.
+   - Como $\phi^{-1}(y)<y<\phi(y)$ y $y\mapsto y\,p_3(y)$ es creciente y positiva en $(\beta,1]$ (porque $p_3'(y)=2(1-ty)\ge0$ y $p_3(y)\ge p_3(\beta)=\beta$, con $p_3(y)=y(2-y)>0$ si $t=1$), el integrando positivo es $<y\,p_3(y)<\phi(y)\,p_3(y)$ punto a punto.
+
+   Por lo tanto $\int\varphi_1'<0$ y $g(-1,1,-1)>0$.
+7. $g$ es $C^1$ y $\min g=0$ en el soporte del plan, así que el plan es óptimo. Si $t=1$, entonces $\beta=0$ y el bloque se reduce al origen, con $\varphi_i'(x)=P/x\to0$. $\square$
+
+**Valor.** La fórmula es una integral de una función algebraica. Además, la elipse tiene el punto racional $(1,1)$, así que se parametriza con la pendiente $m$ de la cuerda desde $(1,1)$:
+$$a(m)=\frac{tm^2-2tm-2m-t+4}{t(m^2-m+2)},\qquad b(m)=\frac{2(-m^2-2tm+2m+t)}{t(m^2-m+2)},$$
+con $m$ entre $1$ (el cruce, sobre la diagonal) y $(4-3t)/(t+2)$ (la tangente en $(1,1)$). El integrando queda racional en $m$, con denominador $t^4(m^2-m+2)^7$, así que **$M_3(t)$ es elemental** (racional más $\arctan$, con $\sqrt7$ del discriminante de $m^2-m+2$).
+**Forma cerrada** (integración simbólica con sympy, y verificada contra la cuadratura en dps 30 en siete valores de $t$, con diferencia $<10^{-30}$, en `exp15` (5)). Para $\tfrac12\le t\le1$:
+$$M_3(t)=\frac{(1-t)^4}{4t^4}+\frac{(2t-1)\,(287t^4-574t^3+4128t^2-3841t+1937)}{5145\,t^4}-\frac{4\sqrt7\,(t^2-t+1)(7t^2-7t+8)^2}{2401\,t^4}\arctan\frac{\sqrt7\,(2t-1)}{5}.$$
+- En $t=\tfrac12$ da $\tfrac14$.
+- En $t=1$ da $\dfrac{1937}{5145}-\dfrac{256\sqrt7}{2401}\arctan\dfrac{\sqrt7}5=0{,}2391873538\ldots$.
+- Los dos arcotangentes que salen de la primitiva se suman en uno solo, porque $\tan(x+y)=\sqrt7(2t-1)/5$ y $1-\tan x\tan y>0$ en $[\tfrac12,1]$.
+- Rótulo: la fórmula es [D] módulo la integración simbólica, que no está reverificada a mano; la concordancia a 30 dígitos la respalda [N].
+
+**Controles [N]** (`exp15`):
+- el LP multimarginal extrapolado da $0{,}249955$, $0{,}249000$ y $0{,}244734$ en $t=0{,}6$, $0{,}75$ y $0{,}9$, contra $0{,}249975$, $0{,}248992$ y $0{,}244743$;
+- con $t=0{,}75$, el dual en una grilla $41^3$ da $\min g=-4{,}7\cdot10^{-7}$, que es error de interpolación, y $g(-1,1,-1)=0{,}122$.
+
+**Qué cambia.** 5.2 era un ejemplo con certificado por intervalos. Ahora es un caso de una familia probada a mano, y el certificado de `exp14` queda como control independiente. El déficit $\tfrac14-M_3(t)$ es muy chico cerca de $t=\tfrac12$ ($1{,}1\cdot10^{-6}$ en $t=0{,}55$), lo que explica por qué el LP no distinguía los casos "por poco" del Corolario 4.
+
+## 7. Mapa de fases para θ distintas [D en las fronteras, C en las estructuras]
+**Reducción [D].** Cambiar el signo de dos coordenadas no cambia $X_1X_2X_3$ y cambia $(\theta_j,\theta_k)$ por $(-\theta_j,-\theta_k)$. Sea
+$$\sigma(\theta)=\min_{\varepsilon}\ \varepsilon\cdot\theta,\qquad \varepsilon\in\{(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)\}.$$
+- Las cuatro desigualdades del Corolario 4 son exactamente $\varepsilon\cdot\theta\ge-1$ para los cuatro $\varepsilon$. Por ejemplo, $\theta_j+\theta_k-\theta_i\le1$ es $(-\theta_j-\theta_k+\theta_i)\ge-1$, que es el caso $\varepsilon\cdot\theta$ con los signos de $j$ y $k$ cambiados.
+- **A lo sumo una falla.** Si dos fallaran, sumándolas se tendría $2\theta_i<-2$ para algún $i$, lo cual es imposible. Por lo tanto, fuera de la región 1/4 hay un único $\varepsilon$ con $\varepsilon\cdot\theta<-1$, y después de cambiar dos signos se puede suponer $\varepsilon=(1,1,1)$, es decir $\sigma=\sum\theta_i<-1$, con las otras tres sumas $\ge-1$.
+- Ejemplos: 5.2 y el Teorema 6, $(t,-t,0)$, pasan a $(-t,-t,0)$ cambiando los signos de $X_1$ y $X_3$, con $\sigma=-2t$. El Teorema 3 es $\sigma=3\theta$.
+
+**Las tres fases**, en términos de σ solamente:
+
+| fase | σ | estructura | estado |
+|---|---|---|---|
+| 1 | $\sigma\ge-1$ | un bloque, $M_3=\tfrac14$ | [D] (Corolario 4) |
+| 2 | $-2\le\sigma<-1$ | patas $(r_i,l_j,l_k)$ más bloque de paridad $[-\beta,\beta]^3$, con $\beta=\dfrac{2}{\lvert\sigma\rvert}-1$ | [D] en θ idénticas (régimen B) y en $(-t,-t,0)$ (Teorema 6); [C, N] en general |
+| 3 | $\sigma<-2$ | patas más bloque negativo log-mezclable | [D, N] en θ idénticas (régimen A) y en el ejemplo 5.1; [C] en general |
+
+**Lo que está probado sobre las fronteras [D].**
+1. **Frontera 1|2.** Es el Corolario 4.
+2. **Frontera 2|3: el producto negativo es inevitable si $\sigma<-2$.** Con $\sigma=\sum\theta_i$ se tiene $P(X_i<0)=F_i(0)=\tfrac12-\tfrac{\theta_i}4$. Por Bonferroni, en **cualquier** acoplamiento,
+   $$P(X_1,X_2,X_3<0)\ \ge\ \sum_iF_i(0)-2=\frac{-\sigma-2}{4}>0 .$$
+   Por lo tanto, ningún plan, el óptimo incluido, tiene producto $\ge0$ casi seguro.
+3. **Si $\sigma\ge-2$, hay planes con producto $\ge0$ casi seguro.** Por el Teorema 1 aplicado a los signos, con $q_i=F_i(0)$: la condición con $S=\{1,2,3\}$ es $\sum\theta_i\ge-2$, y la condición con $S=\{i\}$ es $\theta_j+\theta_k-\theta_i\le2$, que siempre vale. Se acopla primero los signos con paridad par y después cada $X_i$ con su signo, por cuantiles condicionales.
+   - Entonces σ = −2 es exactamente el umbral en que la paridad par global deja de ser posible. Es el análogo, a nivel de signos, de lo que el Corolario 4 hace a nivel de módulos ($w=1$).
+4. **El β de la fase 2 sólo depende de σ.** El final del camino de patas en $l=(-\beta,-\beta,-\beta)$, $\rho=1$, exige $F_i(-\beta)+F_j(\beta)+F_k(\beta)=2$ para cada $i$. Pero
+   $$F_i(-\beta)+F_j(\beta)+F_k(\beta)=\tfrac32+\tfrac\beta2-\tfrac{(1-\beta^2)\,\sigma}{4}\qquad(\text{con }\sigma=\textstyle\sum\theta_i)$$
+   es simétrico en $i$: sólo entra $\sum\theta=\sigma$. La ecuación es $(1-\beta)\bigl(1+(1+\beta)\sigma/2\bigr)=0$, así que $\beta=2/|\sigma|-1$, que va de $1$ (en σ = −1, todo bloque) a $0$ (en σ = −2, bloque vacío). Los casos particulares son $\tfrac2{3|\theta|}-1$ (régimen B) y $(1-t)/t$ (Teorema 6).
+   - Además, el bloque siempre admite el acoplamiento del Corolario 4. Las inclinaciones reescaladas son $\theta\beta$, con $\sum\theta_i\beta=\sigma\beta=|\sigma|-2\ge-1$ y las otras tres sumas $\ge-\beta\ge-1$.
+
+**Evidencia para la fase 2 con θ asimétricas [N]** (`exp17_fase2.py`, salida en `exp17_salida.txt`). Se hace continuación del sistema de 5.1, $F_i(l_i)+\sum_{j\ne i}F_j(-\rho l_j)=2$, en $l_1\in[-1,-\beta]$. En los seis casos probados:
+- θ = (−0,5; −0,5; −0,5), (−1; −0,6; −0,3), (−0,95; −0,95; 0), (−0,9; −0,9; −0,1), (−0,7; −0,5; −0,1) y (−1; −0,9; −0,05);
+- el camino sale de $(-1,-1,-1)$ con $\rho=1$, baja hasta $\rho_{\min}\in[0{,}62;\,0{,}97]$ y **vuelve a $\rho=1$ exactamente en $l=(-\beta,-\beta,-\beta)$**, con la masa sobrante igual a β;
+- $l_i$ crecen, $M_i$ crecen y $P$ baja;
+- el valor de la estructura coincide con el LP extrapolado a $\le4\cdot10^{-5}$, por ejemplo $0{,}242679$ contra $0{,}24270$ con θ = (−1; −0,6; −0,3);
+- el dual ($\varphi_i'=P/x$ en las patas, $x|x|$ en el bloque) da $\min g\ge-2\cdot10^{-6}$ en una grilla $41^3$, que es error de interpolación, con $g=0$ en las tres esquinas de las patas y $g(1,1,1)>0$.
+
+  A diferencia de 5.1, ρ no es monótono, así que el certificado de `exp12` no se traslada tal cual: hay que parametrizar por $l_1$ (o por $P$).
+
+**Evidencia para la fase 3 [N].** El LP de `exp16_fases.py` es demasiado grueso para ver la masa negativa: con $n=30$, la discretización por cuantiles redondea el exceso de Bonferroni, que es $(-\sigma-2)/4=0{,}025$ con θ = (−1; −1; −0,1). Pero el punto 2 la garantiza sin LP.
+
+**Qué falta.**
+- (i) Probar la fase 2 en general. El esquema de la prueba del Teorema 6 debería extenderse, pero ya no hay elipse: el camino es una curva en $\mathbb R^3$.
+- (ii) Probar que en la fase 3 vale siempre la estructura 5.1, con $\rho_T\in(-1,0)$. El punto 2 da la mitad necesaria: algo de producto negativo es inevitable.
+- (iii) En la fase 2, ¿el óptimo tiene producto $\ge0$ casi seguro? Vale en todos los casos probados, y el punto 3 dice que es posible.

@@ -1,0 +1,25 @@
+(1) camino: G = (a+b)/2 · H, H = t(2a²-ab+b²) - 4a + 2b + 2 - 2t;  H(a,a) = 2(a-1)(ta+t-1)
+    H_a = 4*a*t - b*t - 4   H_b = -a*t + 2*b*t + 2
+    D = f1(b)(-H_a) - f1(-a)H_b, por 2: -a**2*t**2 - 2*a*b*t**2 - a*t + b**2*t**2 + 3*b*t + 2  = 2 - ta + 3tb - 2t²ab + t²(b²-a²)
+    phi'(1) = (4-3t)/(t+2) < 1  <=>  t > 1/2: (4 - 3*t)/(t + 2)
+(2) M3(t) con la estructura:
+    t = 0.5   M3 = 0.25
+    t = 0.55  M3 = 0.249998906262882
+    t = 0.6   M3 = 0.249975225975151
+    t = 0.75  M3 = 0.248991817982131
+    t = 0.9   M3 = 0.244743093775611
+    t = 0.99  M3 = 0.239854733497709
+    t = 1     M3 = 0.239187353840511
+(3) LP multimarginal (n = 30, 45, extrapolado):
+    t = 0.60  LP 0.249050 0.249553  extrap 0.249955   estructura 0.249975
+    t = 0.75  LP 0.247994 0.248553  extrap 0.249000   estructura 0.248992
+    t = 0.90  LP 0.243691 0.244271  extrap 0.244734   estructura 0.244743
+(4) t = 0,75: min g en la grilla 41³ = -4.73e-07 ; g(1,1,1) = -0.0000 ; g(-1,-1,1) = -1.02e-10 ; g(-1,1,-1) = 0.1220
+(5) parametrización racional verificada; forma cerrada contra la cuadratura:
+    t = 0.5   cerrada 0.25  diferencia 0.0e+00
+    t = 0.55  cerrada 0.2499989062628824  diferencia 0.0e+00
+    t = 0.6   cerrada 0.249975225975151  diferencia 2.5e-32
+    t = 0.75  cerrada 0.2489918179821311  diferencia -2.5e-32
+    t = 0.9   cerrada 0.2447430937756112  diferencia -1.5e-31
+    t = 0.99  cerrada 0.2398547334977089  diferencia -2.5e-32
+    t = 1     cerrada 0.239187353840511  diferencia 2.5e-32

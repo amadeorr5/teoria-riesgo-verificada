@@ -1,0 +1,12 @@
+θ = (-0.5, -0.5, -0.5)   Σθ = -1.50 β = 0.33333 | l crece True, M crece True, P baja True, ρ_min = 0.9065, fin l = [-0.333333 -0.333333 -0.333333] ρ = 1.000000, masa bloque 0.33333 (β = 0.33333)
+     M3 estructura = 0.249062 | LP 30, 45: 0.24813 0.24865 extrap 0.24906 | min g grilla 41³ = -4.8e-07 ; g en esquinas pares = [0.     0.     0.     0.1132]
+θ = (-1.0, -0.6, -0.3)   Σθ = -1.90 β = 0.05263 | l crece True, M crece True, P baja True, ρ_min = 0.6727, fin l = [-0.052632 -0.052632 -0.052632] ρ = 1.000000, masa bloque 0.05263 (β = 0.05263)
+     M3 estructura = 0.242679 | LP 30, 45: 0.24178 0.24229 extrap 0.24270 | min g grilla 41³ = -4.4e-08 ; g en esquinas pares = [0.     0.     0.     0.3497]
+θ = (-0.95, -0.95, 0.0)  Σθ = -1.90 β = 0.05263 | l crece True, M crece True, P baja True, ρ_min = 0.6709, fin l = [-0.052632 -0.052632 -0.052632] ρ = 1.000000, masa bloque 0.05263 (β = 0.05263)
+     M3 estructura = 0.242270 | LP 30, 45: 0.24123 0.24179 extrap 0.24224 | min g grilla 41³ = -4.3e-08 ; g en esquinas pares = [ 0.     -0.      0.      0.3714]
+θ = (-0.9, -0.9, -0.1)   Σθ = -1.90 β = 0.05263 | l crece True, M crece True, P baja True, ρ_min = 0.6718, fin l = [-0.052632 -0.052632 -0.052632] ρ = 1.000000, masa bloque 0.05263 (β = 0.05263)
+     M3 estructura = 0.242476 | LP 30, 45: 0.24145 0.24201 extrap 0.24246 | min g grilla 41³ = -4.3e-08 ; g en esquinas pares = [0.     0.     0.     0.3605]
+θ = (-0.7, -0.5, -0.1)   Σθ = -1.30 β = 0.53846 | l crece True, M crece True, P baja True, ρ_min = 0.9651, fin l = [-0.538462 -0.538462 -0.538462] ρ = 1.000000, masa bloque 0.53846 (β = 0.53846)
+     M3 estructura = 0.249866 | LP 30, 45: 0.24897 0.24948 extrap 0.24989 | min g grilla 41³ = -2.0e-06 ; g en esquinas pares = [0.     0.     0.     0.0388]
+θ = (-1.0, -0.9, -0.05)  Σθ = -1.95 β = 0.02564 | l crece True, M crece True, P baja True, ρ_min = 0.6184, fin l = [-0.025641 -0.025641 -0.025641] ρ = 1.000000, masa bloque 0.02564 (β = 0.02564)
+     M3 estructura = 0.240933 | LP 30, 45: 0.24005 0.24052 extrap 0.24089 | min g grilla 41³ = -4.6e-08 ; g en esquinas pares = [0.     0.     0.     0.4016]

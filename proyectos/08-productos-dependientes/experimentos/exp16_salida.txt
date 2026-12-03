@@ -1,0 +1,10 @@
+θ = (-0.5, -0.5, -0.5)     σ = -1.500 (violaciones: 1)  fase conjeturada 2 | n=30: M 0.24813 masa<0 0.0333 aporte -1.50e-07 | n=45: M 0.24865 masa<0 0.0000 aporte 0.00e+00
+θ = (-0.9, -0.9, -0.1)     σ = -1.900 (violaciones: 1)  fase conjeturada 2 | n=30: M 0.24145 masa<0 0.0333 aporte -1.49e-07 | n=45: M 0.24201 masa<0 0.0222 aporte -3.69e-09
+θ = (-1.0, -0.6, -0.3)     σ = -1.900 (violaciones: 1)  fase conjeturada 2 | n=30: M 0.24178 masa<0 0.0000 aporte 0.00e+00 | n=45: M 0.24229 masa<0 0.0000 aporte 0.00e+00
+θ = (-0.95, -0.95, 0.0)    σ = -1.900 (violaciones: 1)  fase conjeturada 2 | n=30: M 0.24123 masa<0 0.0000 aporte 0.00e+00 | n=45: M 0.24179 masa<0 0.0000 aporte 0.00e+00
+θ = (0.9, -0.95, 0.05)     σ = -1.900 (violaciones: 1)  fase conjeturada 2 | n=30: M 0.24143 masa<0 0.0333 aporte -1.16e-07 | n=45: M 0.24196 masa<0 0.0222 aporte -3.33e-08
+θ = (-1.0, -1.0, 0.0)      σ = -2.000 (violaciones: 1)  fase conjeturada 2 | n=30: M 0.23816 masa<0 0.0333 aporte -3.82e-11 | n=45: M 0.23872 masa<0 0.0000 aporte 0.00e+00
+θ = (-1.0, -1.0, -0.1)     σ = -2.100 (violaciones: 1)  fase conjeturada 3 | n=30: M 0.23485 masa<0 0.0000 aporte 0.00e+00 | n=45: M 0.23540 masa<0 0.0444 aporte -4.93e-07
+θ = (-0.8, -0.7, -0.7)     σ = -2.200 (violaciones: 1)  fase conjeturada 3 | n=30: M 0.23199 masa<0 0.0333 aporte -2.63e-06 | n=45: M 0.23247 masa<0 0.0222 aporte -1.42e-06
+θ = (-1.0, -0.9, -0.3)     σ = -2.200 (violaciones: 1)  fase conjeturada 3 | n=30: M 0.23145 masa<0 0.0333 aporte -1.74e-06 | n=45: M 0.23192 masa<0 0.0667 aporte -3.52e-06
+θ = (0.99, -0.99, -0.99)   σ = -0.990 (violaciones: 0)  fase conjeturada 1 | n=30: M 0.24903 masa<0 0.0333 aporte -4.68e-09 | n=45: M 0.24952 masa<0 0.0000 aporte 0.00e+00
