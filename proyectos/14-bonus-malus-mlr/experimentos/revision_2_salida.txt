@@ -1,0 +1,31 @@
+P1. Ecuaciones de corte vs matriz de transición
+  [OK] lambda=0.3: max |pi - w/sum w| = 3.0e-51
+  [OK] lambda=1.7: max |pi - w/sum w| = 7.4e-52
+  [OK] lambda=4.0: max |pi - w/sum w| = 8.1e-53
+P2. w_j como suma sobre composiciones
+  [OK] lambda=0.2, j <= 12: error relativo 1.9e-51
+  [OK] lambda=1, j <= 12: error relativo 2.6e-51
+  [OK] lambda=3.5, j <= 12: error relativo 2.5e-51
+P3. d/dlambda f(s) = f(s-1)
+  [OK] derivada numérica = f(s-1) (incluye s = 1 con f(0) = e^lambda)
+  [OK] identidad en series (índice corrido k -> k-1)  (trivial: sum_{k>=s} k x^{k-1}/k! = sum_{k>=s-1} x^k/k!)
+P4. Score como esperanza bajo Q_j y descomposición por M_t
+  [OK] d/dlambda log w_j = E_{Q_j}[sum rho(s_k)] (j <= 11, 3 valores de lambda)
+  [OK] m_t(j) = sum_{s>=t} f(s)(w*w)_{j-s}/w_j coincide con la enumeración
+  [OK] m_1(j) = (w*w)_j/w_j - 1
+  [OK] sum_k rho(s_k) = sum_t Delta_t M_t
+P5. rho creciente y la cadena lema => MLR
+  [OK] rho(s) no decreciente en s <= 40 y rho(1) = e^l/(e^l - 1)
+  [OK] m_t(j) no decreciente en j (j <= 25, lambda en 0,1..5,8)
+  [OK] w_{j+1}/w_j creciente en lambda en la misma grilla (MLR)
+P6. Descripción combinatoria de b_{j,n}
+  [OK] b_{j,n} = n! a_{j,n} entero (j, n <= 16)
+  [OK] b_{j,n} = 0 si j > n
+  [OK] conteo por fuerza bruta = b_{j,n} para n <= 8
+  [OK] diagonal b_{n,n} = números de Fubini (n <= 16)
+  [OK] recursión de inserción del elemento n+1 (n <= 7)
+  [OK] b TP2 en (j, n) para menores consecutivos (j, n <= 16)
+  [OK] b_n(z) tiene raíces no reales para 3 <= n <= 16
+  [OK] TP2 de a equivale a TP2 de b (cociente por n! no cambia los menores de signo)
+
+RESULTADO: TODO OK (23 chequeos)
