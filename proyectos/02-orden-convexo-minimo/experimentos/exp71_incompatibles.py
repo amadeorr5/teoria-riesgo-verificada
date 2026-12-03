@@ -152,6 +152,8 @@ def bb_(est, T, I, excl, prof, maxprof, ruta):
     if not cand:
         REGISTRO.append((ruta, "ABIERTA (sin incompatible en el soporte)", sorted(sop))); return False
     S = min(cand, key=len)
+    # nodo interno: se registra E (excluidos) y el incompatible I elegido, para certificar el árbol sin re-ejecutar
+    REGISTRO.append((ruta, "nodo interno", sorted(excl), S))
     ok = True
     for t in S:
         ok &= bb(est, T, I, excl | {t}, prof + 1, maxprof, ruta + (t,))
@@ -168,4 +170,5 @@ def probar(c, x, y, maxprof=12):
     I = incompatibles(est, T, True)
     REGISTRO.clear(); VISTOS.clear()
     ok = bb(est, T, I, maxprof=maxprof)
-    return ("CERRADA" if ok else "ABIERTA") + f" (hojas {len(REGISTRO)}, |T|={len(T)}, |I|={len(I)})"
+    nint = sum(1 for r in REGISTRO if r[1] == "nodo interno")
+    return ("CERRADA" if ok else "ABIERTA") + f" (hojas {len(REGISTRO) - nint}, nodos internos {nint}, |T|={len(T)}, |I|={len(I)})"

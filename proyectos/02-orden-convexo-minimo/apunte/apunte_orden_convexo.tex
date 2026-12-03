@@ -1424,7 +1424,7 @@ Sean pmf no crecientes en $\{0,1,2,3\}$, $n$ arbitrario, con $\mu\in[3,4)$. Ento
 acoplamiento con $S\in\{3,4\}$, y su suma es la mínima en orden convexo.
 \end{teorema}
 
-Está \textbf{pendiente de revisión independiente} (\texttt{teorema\_c3.md}). La prueba usa el
+La prueba (\texttt{teorema\_c3.md}) tuvo una revisión independiente, que re-verificó en aritmética exacta las $2\,646$ hojas y los $3\,602$ nodos internos del árbol. Usa el
 lexicográfico de $(\E f_3,\E S^2)$ y dos afirmaciones: no hay a la vez $S\le3$ y $S\ge5$ (19 clases de
 pares), y no hay a la vez $S\le2$ y $S=4$ (7 clases). Tres clases, las que tienen un punto $x=3e_m$, no
 cierran con las reglas de K3: la búsqueda agrega sin fin puntos $3e_j$, $e_m+3e_j$ en coordenadas
@@ -1432,7 +1432,34 @@ nuevas. Se cierran con una regla más, de \emph{incompatibilidad}: dos o tres ti
 sea, forman un ciclo de mejora de hasta $5$ puntos con los supuestos no pueden estar todos en el
 soporte. La clase más difícil necesita $2\,636$ hojas.
 
-Para $\mu\ge4$ el problema sigue abierto: la abstracción por tipos no es uniforme en $c$.
+\begin{idea}[Por qué hace falta $\bar\pi$ también acá]
+La regla de incompatibilidad no usa intercambios neutros, pero los tipos permitidos de partida se
+calculan con la regla R3, que sí los usa, y las hipótesis de las ramas (``ningún punto de tal tipo'')
+son hipótesis sobre un óptimo fijo. Igual que en K3, ese óptimo es $\bar\pi$, en el interior relativo
+de la cara óptima.
+\end{idea}
+
+\subsection{Cómo seguir: pegar leyes de dos puntos}
+
+La abstracción por tipos no es uniforme en $c$, pero hay una reducción elemental
+(\texttt{reduccion\_niveles.md}):
+
+\begin{lema}[Pegado]\nuevo\ \enpapel
+Si $V_1\in\{a,a+1\}$ y $V_2\in\{b,b+1\}$, en el acoplamiento contramonótono $V_1+V_2$ toma dos enteros
+consecutivos. Por lo tanto, si dos grupos disjuntos de riesgos tienen cada uno un acoplamiento con suma
+en dos enteros consecutivos, toda la familia lo tiene: se acoplan las dos sumas de forma contramonótona
+y, dado el valor de cada suma, se sortea cada grupo con su ley condicional.
+\end{lema}
+
+Como cada $\E X_i\le3/2$, una familia con $\mu\ge15/2$ se parte en dos grupos con $\mu_J\ge3$. Por
+inducción en $n$, \textbf{bastan los niveles $c=3,\dots,7$} para tener todos los $c\ge3$. Con $\mu<3$ las
+partes no sirven: ahí la mínima no es en general de dos puntos, aunque exista (K3). El nivel $c=3$ ya
+está; los niveles $c=4,\dots,7$ están en curso.
+
+\begin{ejercicio}
+Mostrá que con $\E X_i=(1.4,1.4,1.4,1.4,0.7)$ no hay ninguna partición en dos grupos con $\mu_J\ge3$
+cada uno. ¿Qué nivel tendría que estar probado para cubrir ese caso?
+\end{ejercicio}
 
 % =====================================================================
 \section{Mapa de conexiones}\label{sec:conexiones}

@@ -67,13 +67,20 @@ def correr(c, parte, maxprof=10, media=False, extremos=False, solo=None):
         ok = M.buscar(M.Estado(len(x), [x, y], []), 0, [], maxprof)
         todas &= ok
         print("   x=%s y=%s: %s nodos %d hojas %d" % (x, y, "CERRADA" if ok else "ABIERTA", M.ESTAD["nodos"], M.ESTAD["hojas"]))
+        if REGISTRO_ARCHIVO:   # hojas con sus lambda exactos (opción registro=archivo)
+            with open(REGISTRO_ARCHIVO, "a", encoding="utf-8") as fh:
+                fh.write("c=%d parte %s x=%s y=%s: %s" % (c, parte, x, y, "CERRADA" if ok else "ABIERTA") + chr(10))
+                for r in M.REG: fh.write("   hoja %s" % (r,) + chr(10))
         if not ok: print("      abiertas:", M.ESTAD["abiertas"][:1])
         sys.stdout.flush()
     print("c=%d parte %s: %s" % (c, parte, "TODAS CERRADAS" if todas else "QUEDAN ABIERTAS"))
+
+REGISTRO_ARCHIVO = None
 
 if __name__ == "__main__":
     c = int(sys.argv[1]); parte = sys.argv[2]; media = "media" in sys.argv[3:]
     otros = sys.argv[3:]
     mp = next((int(a[5:]) for a in otros if a.startswith("prof=")), 10)
+    REGISTRO_ARCHIVO = next((a[9:] for a in otros if a.startswith("registro=")), None)
     solo = next((set(map(int, a[5:].split(","))) for a in otros if a.startswith("solo=")), None)
     correr(c, parte, maxprof=mp, media=media, extremos="extremos" in otros, solo=solo)

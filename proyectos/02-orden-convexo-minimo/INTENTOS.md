@@ -174,3 +174,14 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     - **Resultados.** y = 3e_m+3e_i: cierra en la raíz. y = 2e_m+3e_i: 9 hojas (incompatibles de ≤ 4 puntos). y = 3e_m+2e_i: hace falta ≤ 5 puntos (con ≤ 4 queda una hoja cuya realización tiene un ciclo de mejora de 5 puntos); cierra con 2636 hojas, todas Farkas exacto.
     - Con las 16 clases restantes de (G) (exp67, extremos, sin μ) y las 7 de (B): **para pmf no crecientes en {0..3} con μ ∈ [3,4), el soporte de π̄ está en {3,4} y existe el mínimo convexo.** Pendiente: revisión independiente de R5.
     - Detalle: con extremos + μ, la clase x = 3e_m, y = 3e_i+2e_k quedó abierta a profundidad 10 en el motor de exp65 (heurística de ramificación), pero cierra sin μ (31 nodos); se usa esa variante.
+51. **(03/12) Correcciones de la revisión de c = 3** (`revision_c3.md`, d70ffd8; el teorema se mantiene: 2646 hojas y 3602 nodos internos re-verificados).
+    - `teorema_c3.md`: Lema C (Lema 1 para ciclos de k puntos distintos, ε ≤ min π); R5 con el orden de cuantificadores del código (∃ presentes ∀ ubicaciones); corregida la frase falsa "R5 no depende de π̄" (T usa R3 y las ramas son hipótesis sobre π̄); (G) y (B) se prueban para π̄ y pasan a todo óptimo; cota S(z) − S(x) ≤ 3 escrita.
+    - Reproducibilidad: `exp71_claseB.py` con default prof = 30 y el comando documentado (hace falta prof ≥ 19). `exp71` registra ahora cada nodo interno (E, I); registros regenerados: `exp71_claseB_5.txt` = 2636 hojas + 3602 nodos internos (coincide con la revisión).
+    - λ de G16 y (B) guardados en `exp72_c3_lambdas.txt` (opción `registro=` de exp67): 85 hojas, todas Farkas exacto.
+    - Apunte: c = 3 marcado como revisado; nueva subsección con el lema de pegado.
+52. **(03/12) Reducción de todos los niveles a c = 4..7** (`reduccion_niveles.md`, en papel).
+    - Lema de pegado: dos leyes de dos puntos consecutivos acopladas contramonótonamente dan una ley de dos puntos consecutivos; con condicionales se pegan dos familias.
+    - Como E X_i ≤ 3/2, si μ ≥ 15/2 hay una partición en dos grupos con μ_J ≥ 3. Por inducción en n: N_3, …, N_7 ⇒ N_c para todo c ≥ 3.
+    - Por qué no menos: con μ < 3 la mínima no es de dos puntos (LP: 99 de 547 familias con T > 1 no admiten S ∈ {⌊μ⌋, ⌈μ⌉}), así que las partes deben tener μ ≥ 3; y hay familias con μ ∈ [6, 7.5) sin partición (μ_i = (1.4 ×4, 0.7); 1.45 ×5).
+    - Descartado: partir por T (partes con T_J > 1, μ_J < 5) andaría con c ≤ 4 (búsqueda exhaustiva: 0 familias sin partición en 4000), pero las partes con μ_J < 3 no son de dos puntos.
+    - Control: N_c numérico, 198/198 familias al azar con n = 4..7 y μ ≥ 3 admiten S ∈ {⌊μ⌋, ⌈μ⌉}.
