@@ -1,0 +1,1 @@
+12 juegos (1,m), m = 2..3: error relativo máx |p_opt − θ*^n|/θ*^n (n <= 40) = 5.2e-04; juegos donde la acción elegida no es siempre la de menor raíz: 0
