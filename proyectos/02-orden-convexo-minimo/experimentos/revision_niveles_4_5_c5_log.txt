@@ -1,0 +1,13 @@
+OK  S c=5: sha256 exp77_c5_registro_exp83.txt = ffb99a52f30b8fc66a7039e989ebdf6cfe23560a6f5e3262f7fc23e1dd0277d3
+OK  S c=5: sha256 exp77_c5_registro_exp83.txt.gz = 4eae49db4939682a0eefef08fe034b29215359c39eb97e1a52212c160881ae74
+OK  S c=5: sha256 exp83_nivel_c5.txt = 865fabf85a4eaf27806ed06826303d67741d8d6b3d335790b80b43d697c6bb30
+OK  A c=5 (G): fuerza bruta n <= 9: 48 clases; autor 48; iguales: True (acumulado por n: [0, 0, 9, 29, 43, 48, 48, 48, 48]) [74s]
+OK  A c=5 (G): todas las clases cumplen 2 <= D <= 3, y_j >= D si x_j = 0, |J_x| <= c, coordenadas <= 9
+OK  A c=5 (B): fuerza bruta n <= 9: 27 clases; autor 27; iguales: True (acumulado por n: [0, 2, 13, 23, 27, 27, 27, 27, 27]) [3s]
+OK  A c=5 (B): todas las clases cumplen 2 <= D <= 3, y_j >= D si x_j = 0, |J_x| <= c, coordenadas <= 9
+OK  A c=5: las clases del registro exp83 son exactamente el catálogo (48 G + 27 B)
+OK  X c=5 B17: 16262 hojas, 16981 internos, 443 incompatibles distintos; hojas con mu: 3988  [89s]
+OK  X c=5: 75 clases, 17701 hojas y 18466 nodos internos verificados (todas), 4380 hojas usan los multiplicadores de media [221s]
+RESULTADO c=5: TODO OK  (330s)
+OK  N c=5: certificados alterados rechazados 295/295; sin R3 propagada rechazados 145/216; pares al azar compatibles según R5 propia 50/60
+RESULTADO c=5: TODO OK  (84s)

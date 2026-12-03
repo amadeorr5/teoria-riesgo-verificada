@@ -1,0 +1,15 @@
+OK  S c=4: sha256 exp77_c4_registro_exp83.txt (descomprimido del .gz) = 65b843b53e8bce15f32649d7356e9addf3ce8e5a4dead3b852fd32428918abab
+OK  S c=4: sha256 exp77_c4_registro_exp83.txt.gz = dde0f4a95bb950ab0cc53c9db74252b65e4a2b8b9873e724955df277df487422
+OK  S c=4: sha256 exp83_nivel_c4.txt = c817da8b0d1e26b25e067103739c3f11b666837493ed8571af8c9d2daeb0bb41
+OK  A c=4 (G): fuerza bruta n <= 8: 32 clases; autor 32; iguales: True (acumulado por n: [0, 2, 15, 27, 32, 32, 32, 32]) [14s]
+OK  A c=4 (G): todas las clases cumplen 2 <= D <= 3, y_j >= D si x_j = 0, |J_x| <= c, coordenadas <= 7
+OK  A c=4 (B): fuerza bruta n <= 8: 15 clases; autor 15; iguales: True (acumulado por n: [0, 4, 12, 15, 15, 15, 15, 15]) [1s]
+OK  A c=4 (B): todas las clases cumplen 2 <= D <= 3, y_j >= D si x_j = 0, |J_x| <= c, coordenadas <= 7
+OK  A c=4: las clases del registro exp83 son exactamente el catálogo (32 G + 15 B)
+OK  H: exp80 = original = DP propia en 6000 estados al azar (3448 con mejora); discrepancias 0/0; memo con puntos y columnas permutados: 0 de 2000
+OK  X c=4 G31: 1224 hojas, 1403 internos, 83 incompatibles distintos; hojas con mu: 76  [2s]
+OK  X c=4 G20: 32201 hojas, 33396 internos, 403 incompatibles distintos; hojas con mu: 0  [76s]
+OK  X c=4: 47 clases, 34908 hojas y 36344 nodos internos verificados (todas), 512 hojas usan los multiplicadores de media [123s]
+RESULTADO c=4: TODO OK  (392s)
+OK  N c=4: certificados alterados rechazados 300/300; sin R3 propagada rechazados 152/222; pares al azar compatibles según R5 propia 53/60
+RESULTADO c=4: TODO OK  (118s)
