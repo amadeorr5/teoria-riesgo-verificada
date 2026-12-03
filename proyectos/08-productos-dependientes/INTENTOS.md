@@ -46,3 +46,12 @@
   - Dos tropiezos: (i) sin la forma centrada, la dependencia en F_j(−ρ l_j) cerca de ρ = 1 inflaba G(m, R) y Krawczyk no cerraba; (ii) para el corchete de ρ_T hizo falta Krawczyk en ρ puntual.
 - **5.2 (θ = 0,99; −0,99; 0), cola final (`exp13`).** Por simetría el camino es una sola ecuación y termina exactamente en p1 = n2 = p3 = 0. Queda una cola de masa 0,0025 con signos (−,+,−). Conjetura: módulos comonótonos (el LP fino del resto es consistente).
 - **Trabado:** φ₁' tiene un pliegue cóncavo en n₁* y ψ₁ deja de ser inyectiva cerca de 0, así que la clasificación por niveles no se aplica en la cola. Falta un argumento local.
+
+## Intento 8 (2026-12-02): 5.2 cerrado; la "cola" era un error de estructura
+- Al preparar el Krawczyk del camino de 5.2 (pedido (a)), apareció que |n₁| − p₁ cambia de signo en B ≈ 0,2475, antes del final "en P = 0" de exp13. Pasado ese punto, el cuarto patrón (−,+,−) tendría producto mayor que P, así que el dual del camino largo no era factible. La cola y su pliegue cóncavo eran un artefacto de seguir el camino de más.
+- **Estructura correcta:** patas hasta el cruce exacto B_c = 49/198, A_c = 49/99, donde los seis módulos valen β = 1/99 = (1 − θ₁)/θ₁. Después, bloque [−β, β]³ con módulos comonótonos y paridad par (Corolario 4 reescalado, θ' = (0,01; −0,01; 0)), que aporta β⁴/4. Es el régimen (B) del Teorema 3 con θ distintas.
+- Dual: φ' = P/x en las patas y x|x| en el bloque, continuo, con AM-GM en el bloque. La clasificación de críticos queda cualitativa.
+- `exp14_krawczyk_ej1.py`: Newton por intervalos para A(B) (128 cajas), h_A < 0 y h_B > 0, |n₁| < p₁ en el interior (con bisección del signo de r' en los extremos), g(−1,1,−1) > 0, cruce en `Fraction`. **5.2 pasa a [D, N].** M₃ = 0,23985476, el mismo número que antes: la diferencia con la estructura vieja es ≈ 2·10⁻¹⁰.
+- No hizo falta el argumento de intercambio ni el dual C¹ del pedido (b): con la estructura bien puesta no hay cola.
+- Mapa de fases (pedido (c)): sólo un comienzo [C]. En la familia (t, −t, 0) el cruce da β = (1 − t)/t, y β < 1 si y sólo si t > 1/2, que es justo el borde del Corolario 4. Conjetura de tres fases en TEOREMA.md.
+- Tropiezos: la caja [0, 10⁻³] era demasiado ancha para el signo de r' (Q₁' ≈ 200 cerca de −1), así que pasé a bisección. La cota de g(−1,1,−1) por intervalos es floja (0,194 contra 0,430 por cuadratura), pero alcanza.

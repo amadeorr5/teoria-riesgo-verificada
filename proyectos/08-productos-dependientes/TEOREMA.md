@@ -218,7 +218,7 @@ Por simetría ($X\mapsto-X$), $m_3=-\tfrac14$ si y sólo si $\theta_1+\theta_2+\
 
   Los dos casos que fallan "por poco" no se distinguen de $\tfrac14$ con este LP: el déficit es chico cuando la violación es chica. Con θ idénticas, el régimen (B) lo cuantifica: con θ = −0,4 (suma −1,2) el déficit es $2{,}3\cdot10^{-5}$. No contradicen el corolario, pero tampoco lo confirman: el corolario es [D] por la prueba, no por el LP.
 
-## Teorema 5 (marginales lineales distintas fuera de la región 1/4: dos estructuras) [5.1: D, N; 5.2: N, C]
+## Teorema 5 (marginales lineales distintas fuera de la región 1/4: dos estructuras) [5.1: D, N; 5.2: D, N]
 Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$, donde $P(x)$ es el nivel del punto $x$ en el plan; $\psi_i=x\varphi_i'$ tiene a $P$ como valor común. Las condiciones de cada estructura (monotonía de los caminos, masas no negativas) se verifican numéricamente en cada ejemplo. Por eso los valores son [N] aunque el esquema de la prueba sea el de los Teoremas 2 y 3.
 
 ### 5.1 Patas generales más bloque log-mezclable (tipo A), ej. θ = (−0,99; −0,98; −0,97)
@@ -258,17 +258,39 @@ Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$
   - El producto es común: $p_1|n_2||n_3|=|n_1||n_2|p_3=p_1p_2p_3=P$. Son dos ecuaciones para dos incógnitas en cada $s=A+B+C$.
   - Por la simetría $(x_1,x_2,x_3)\mapsto(-x_2,-x_1,x_3)$ se tiene $B=C$.
 - **Puntos críticos de $g$.** Ahora $\psi_i\ge0$, así que sólo hay críticos con paridad par.
-  - El cuarto patrón $(-,+,-)$ tiene producto $(|n_1|/p_1)^2P$, que es igual a $P$ sólo si $|n_1|=p_1$. Numéricamente $|n_1|/p_1\in[0{,}573;\,0{,}9995]$ para $s<0{,}99$, con $=1$ sólo en la esquina $(-1,1,-1)$, donde $g=0{,}43>0$.
+  - El cuarto patrón $(-,+,-)$ tiene producto $(|n_1|/p_1)^2P$, que es igual a $P$ sólo si $|n_1|=p_1$. Numéricamente $|n_1|/p_1\in[0{,}573;\,0{,}9995]$ para $s<0{,}99$; **ojo:** vuelve a valer $1$ en $s_c=98/99$, donde el camino se corta (ver la corrección abajo). En la esquina $(-1,1,-1)$, $g=0{,}43>0$.
 - **Valor.** `exp10_paridad_desigual.py`, salida en `exp10_salida_ej1.txt`:
   - primal $0{,}2398548$, dual $0{,}2398550$, LP extrapolado $0{,}23984$;
   - $\min g\ge-1{,}2\cdot10^{-6}$ en la grilla, que es error de interpolación, y $>0$ en búsqueda local.
 
   **$M_3\approx0{,}239855$ [N].** El BRA del paper da ≈ 0,24.
-- **Final del camino y cola (`exp13_cola_paridad.py`).** Por la simetría, $B=C$, $n_2=-p_1$ y $p_2=-n_1$, y el camino principal se reduce a **una** ecuación en $(A,B)$: $p_1|n_3|=|n_1|p_3$.
-  - Termina exactamente cuando $p_1=n_2=p_3=0$ (con $P=0$), en $B^*=C^*=(1-F_3(0))/2=\tfrac14$ y $A^*=1-F_1(0)-B^*=0{,}4975$.
-  - Queda una cola de masa $F_1(0)-\tfrac14=0{,}0025$, con $X_1\in[n_1^*,0]$, $X_2\in[0,-n_1^*]$ y $X_3\in[n_3^*,0]$, donde $n_1^*\approx-0{,}00501$ y $n_3^*=-0{,}005$. Todo con signos $(-,+,-)$, así que el producto es $\ge0$.
-  - **Conjetura [C]:** en la cola los módulos son comonótonos. Es el máximo de $E[W_1W_2W_3]$ con módulos dados, porque el producto es supermodular.
-  - Control [N]: un LP fino del resto desde $B_0=0{,}235$ da $1{,}5177\cdot10^{-6}$, y la estructura conjeturada da $1{,}5197\cdot10^{-6}$. Como el LP es una cota inferior discretizada, el control es consistente. La cola aporta $7{,}8\cdot10^{-11}$.
-  - **Obstáculo para pasar a [D]:** en $n_1^*$, $\varphi_1'$ salta de $0^-$ (fin del camino, $P\to0$) a $-p_2^*|n_3^*|$ (cola). Es un pliegue cóncavo, que no puede alojar mínimos de $g$, pero $\psi_1$ deja de ser inyectiva cerca de $0$ y la clasificación por niveles de $P$ no se aplica tal cual. Falta un argumento local para la cola.
+- **Corrección (2026-12-02): el camino no termina en $P=0$ sino en un cruce, y después hay un bloque como en el régimen (B).** Por la simetría, $B=C$, $n_2=-p_1$ y $p_2=-n_1$, y el camino principal es **una** ecuación en $(A,B)$, $p_1|n_3|=|n_1|p_3$, o sea
+  $$h(A,B)=Q_1(1-A-B)\,(1-2A)+Q_1(B)\,(1-4B)=0,\qquad 0\le B\le B_c .$$
+  - La versión anterior (`exp13_cola_paridad.py`) seguía el camino hasta $p_1=0$ y dejaba una "cola" conjetural. Eso estaba mal: antes de llegar ahí, $|n_1|/p_1$ alcanza $1$ y a partir de ese punto el cuarto patrón $(-,+,-)$ tendría producto $(|n_1|/p_1)^2P>P$, así que el dual de ese camino no es factible. El rango "$|n_1|/p_1\le0{,}9995$ para $s<0{,}99$" de arriba era correcto pero cortaba justo antes del cruce, que está en $s_c=98/99$.
+  - **El cruce es exacto en racionales:** $B_c=\tfrac{49}{198}$, $A_c=\tfrac{49}{99}$, y ahí $|n_1|=p_1=|n_2|=p_2=|n_3|=p_3=\beta=\tfrac1{99}$. Se verifica con `Fraction`: $F_1(-\tfrac1{99})=\tfrac{49}{198}$, $F_1(\tfrac1{99})=1-A_c-B_c$, $n_3=2A_c-1=-\tfrac1{99}$ y $p_3=1-4B_c=\tfrac1{99}$. De dónde sale: en el cruce todos los módulos valen $\beta$, así que $n_3=-\beta$ y $p_3=\beta$. Con $B=F_1(-\beta)$, la condición $p_3=1-4B=\beta$ es $\theta_1\beta^2-\beta+1-\theta_1=(\beta-1)(\theta_1\beta+\theta_1-1)=0$, de donde $\beta=(1-\theta_1)/\theta_1=\tfrac1{99}$. Las masas cierran solas, porque $F_1(\beta)-F_1(-\beta)=\beta$ (el término en $\theta$ se cancela).
+  - **Bloque.** El resto es el cubo $[-\beta,\beta]^3$, de masa $\beta=\tfrac1{99}$ en cada coordenada. Reescalado a $[-1,1]$, las densidades condicionales son $(1+\theta_i\beta u)/2$, con $\theta'=(0{,}01;\,-0{,}01;\,0)$. Esas cumplen el Corolario 4 con mucho margen, así que en el bloque se toman módulos comonótonos con paridad par nivel a nivel, y el bloque aporta $\beta\cdot\beta^3\cdot\tfrac14=\beta^4/4$. Es la misma forma que el régimen (B) del Teorema 3.
+  - **Valor:** $M_3=\int_0^{s_c}P\,ds+\beta^4/4=0{,}23985476$ (cuadratura; coincide con el primal y el dual de `exp10` a $10^{-7}$). Control: el resto desde $B_0=0{,}235$ vale $1{,}51991\cdot10^{-6}$ con la estructura nueva, contra $1{,}5197\cdot10^{-6}$ de la estructura vieja y $1{,}5177\cdot10^{-6}$ del LP fino (cota inferior discretizada). El orden es el esperado.
+- **Dual.** $\varphi_i'(x)=P(x)/x$ en los tramos de patas ($|x|\ge\beta$) y $\varphi_i'(x)=x|x|$ en $[-\beta,\beta]$. Es continua en $\pm\beta$ porque en el cruce $P=\beta^3$. En el bloque, $g=\sum|x_i|^3/3-x_1x_2x_3\ge0$ por AM-GM, con igualdad exactamente en los puntos de módulos iguales y paridad par, que es el soporte del bloque. Las constantes se fijan con $g=0$ en el soporte: las tres patas se pegan al bloque, así que alcanza una sola condición.
+- **Optimalidad, todo cualitativo salvo los hechos certificados abajo.**
+  - $\psi_i=x\varphi_i'\ge0$ es decreciente en $[-1,0]$ y creciente en $[0,1]$. En las patas eso sale de que $n_1,n_3$ crecen, $p_1,p_3$ decrecen y $P=p_1|n_1|p_3$ decrece (con $n_2=-p_1$, $p_2=-n_1$). En el bloque, $\psi=|x|^3$.
+  - Por lo tanto, para cada nivel $P>0$ hay un único $l_i<0$ y un único $r_i>0$, y los críticos interiores tienen paridad par. Con $P\le\beta^3$ son los puntos del bloque. Con $P>\beta^3$, los patrones $(+,-,-)$, $(-,-,+)$ y $(+,+,+)$ son las patas, y $(-,+,-)$ tiene producto $(|n_1|/p_1)^2P\ne P$ porque $|n_1|<p_1$ en $(0,B_c)$. Con $P=0$ sólo queda el origen, que está en el bloque.
+  - Borde: $\varphi_i'(\pm1)=\pm1$, así que, por KKT como en el Teorema 2, sólo pueden ser mínimos de borde las esquinas pares. Tres son comienzos de patas ($g=0$), y la cuarta es $(-1,1,-1)$, donde $g=-2\int_{-1}^1\varphi_1'=0{,}430>0$.
+  - $g$ es $C^1$ ($\varphi_i'$ continua), así que $\min g=0$ y el plan es óptimo.
+- **Certificado por intervalos (`exp14_krawczyk_ej1.py`, salida en `exp14_salida.txt`) → [D, N].**
+  - (e) el cruce exacto, en racionales;
+  - (a, b) Newton por intervalos para $A(B)$ en 128 cajas que cubren $[0,\tfrac{49}{198}]$, con $h_A<0$ y $h_B\ge0{,}0318>0$ en cada caja, o sea $A'>0$, de donde salen todas las monotonías;
+  - (c) $|n_1|-p_1<0$ por intervalos en $[10^{-3},B_c-10^{-3}]$, y en los dos tramos extremos (donde la diferencia se anula en los bordes) el signo de su derivada, en sub-cajas por bisección;
+  - (d) $g(-1,1,-1)=2I_2$ con $I_2\ge0{,}0970$, una suma inferior por cajas, floja pero positiva (la cuadratura da $0{,}215$).
 
-**Qué falta:** en 5.2, un argumento para la cola final (ver el obstáculo arriba). Las monotonías del camino principal de 5.2 se reducen a una sola ecuación en $(A,B)$ y se pueden certificar igual que en 5.1. 5.1 está cerrado, con Wang–Wang 2016 ya cotejado.
+  Con esto, **$M_3$ para $\theta=(0{,}99;-0{,}99;0)$ es el valor de la estructura "patas más bloque de paridad" [D, N]**: $0{,}2398548$ (numérico por cuadratura; estructura y optimalidad certificadas).
+
+**Qué falta:** nada en los dos ejemplos del paper: 5.1 y 5.2 están en [D, N]. Lo abierto es el mapa general de fases (cuál estructura vale para cada $(\theta_1,\theta_2,\theta_3)$), ver abajo.
+
+### Hacia el mapa de fases [C]
+- **Familia $\theta=(t,-t,0)$, $t\in(\tfrac12,1]$.** La cuenta del cruce de 5.2 no usa $t=0{,}99$: en el cruce todos los módulos valen $\beta$, y las tres condiciones ($n_3=-\beta$, $p_3=\beta$ y $p_1=\beta$, con $B=F_1(-\beta)$) se reducen a $t(1+\beta)=1$, o sea $\beta=(1-t)/t$. Se tiene $\beta<1$ si y sólo si $t>\tfrac12$, que es exactamente la condición $\theta_1+\theta_3-\theta_2=2t>1$ del Corolario 4. En $t=\tfrac12$ el bloque es todo el cubo y se recupera $M_3=\tfrac14$. **Conjetura:** para todo $t\in(\tfrac12,1]$ vale la estructura "patas de paridad + bloque $[-\beta,\beta]^3$", con $M_3=\int_0^{s_c}P\,ds+\beta^4/4$. Está probada [D, N] sólo en $t=0{,}99$; el resto pide repetir `exp14` en cajas de $t$, como `exp07` en el Teorema 3.
+- **Conjetura de las tres fases**, coherente con todo lo probado:
+  1. la región del Corolario 4, con un solo bloque y $M_3=\tfrac14$ [D];
+  2. fuera de ella, con $\sum\theta_i$ no demasiado negativo, patas más un bloque **positivo** de paridad, al que se le aplica el Corolario 4 reescalado (régimen (B) del Teorema 3 y 5.2);
+  3. con todas las $\theta_i$ muy negativas, patas más un bloque **negativo** log-mezclable (régimen (A) del Teorema 3 y 5.1).
+
+  La frontera entre 2 y 3 es el punto donde el bloque positivo se achica a $\beta=0$ (en θ idénticas, $\theta=-\tfrac23$). Falta: caracterizar esa frontera para θ distintas, y ver si con violaciones mixtas (las dos condiciones del Corolario 4 violadas a la vez) aparece otra estructura. No está explorado.
