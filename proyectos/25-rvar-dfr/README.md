@@ -3,10 +3,15 @@
 **Estado:** En exploración (03/12/2026).
 - **Sólo media:** resuelto en forma cerrada y revisado (`revision.md`, bf19c57: correcto). sup RVaR = κ o e^{κ−1}, con κ = RVaR(Exp(1)); inf = 0 si β < 1. Es la parte de **media** del primer ítem de §6 de la fuente, no el ítem entero.
 - **Convención.** En la convención de Barlow–Proschan (átomo en 0 permitido) el sup es un **máximo**, alcanzado por (1−p)δ₀ + p·Exp(media 1/p). En la lectura literal de la Def. 2.1 de la fuente (con densidad) no se alcanza.
-- **Media y varianza:** Teorema 2 (PRUEBA §3) [D, N], **sin revisión**; cuenta como [C] hasta que se revise.
-  - Estructura: el extremo tiene a lo sumo un quiebre, en c ∈ [κ−2, κ−1], más una pendiente en 0.
-  - Hay tres regímenes, dos de ellos en forma cerrada: V = (m₂/2)(κ − ln(m₂/2)) si 2e^{κ−2} ≤ m₂ ≤ 2e^{κ−1}.
-  - El régimen mixto queda en una ecuación escalar explícita. La unicidad de su raíz es [N].
+- **Media y segundo momento, β < 1: respondido.**
+  - **Sup: Teorema 2 [D, N] revisado** (`revision_2.md`, 63fb513).
+    - Tres regímenes: Teorema 1 si m₂ ≥ 2e^{κ−1}; (m₂/2)(κ − ln(m₂/2)) si 2e^{κ−2} ≤ m₂ ≤ 2e^{κ−1}; y un régimen mixto con tasa de falla de dos escalones, dado por una ecuación escalar.
+    - La unicidad de la raíz se probó después de la revisión (paso 10), sin revisión todavía.
+    - Con "= m₂", en el régimen 1 el sup no se alcanza.
+  - **Inf: Teorema 3** [D para el certificado y para "W = 0 ⟺ m₂ ≥ 2/(1−β)"; N para la cobertura de regímenes; α = 0 abierto], sin revisión.
+- **β = 1 (TVaR) con segundo momento:** corolario del Teorema 2 con κ = 1 + y_α. El inf es TVaR(Exp(1)) y no se alcanza. Sin revisión.
+- **Abierto:** DFRA y otras nociones de envejecimiento; las condiciones de rama del inf (α = 0).
+- **Paquete:** nota en inglés (BORRADOR) y apunte en español en `nota/` y `apunte/`.
 **Inicio:** 2026-12-03
 
 ## Enunciado

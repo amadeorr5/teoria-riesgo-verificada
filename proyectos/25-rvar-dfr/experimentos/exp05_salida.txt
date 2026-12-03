@@ -1,0 +1,10 @@
+== RVaR(0.5,0.9); kappa=1.29079; y_a=0.6931, y_b=2.3026; 2/(1-b)=20.00
+   m2= 2.20: inf~1.23624  E g^2=2.2000  nodos=[(np.float64(0.0), np.float64(0.9533)), (np.float64(1.95), np.float64(0.3284))]
+   m2= 3.00: inf~1.07425  E g^2=3.0000  nodos=[(np.float64(0.0), np.float64(0.8032)), (np.float64(1.85), np.float64(1.2516))]
+   m2= 5.00: inf~0.80513  E g^2=5.0000  nodos=[(np.float64(0.0), np.float64(0.5475)), (np.float64(1.8), np.float64(2.0057)), (np.float64(1.85), np.float64(0.7694))]
+   m2=10.00: inf~0.36937  E g^2=10.0000  nodos=[(np.float64(0.0), np.float64(0.1334)), (np.float64(1.8), np.float64(5.2423))]
+== RVaR(0.8,0.95); kappa=2.14734; y_a=1.6094, y_b=2.9957; 2/(1-b)=40.00
+   m2= 2.20: inf~2.08348  E g^2=2.2000  nodos=[(np.float64(0.0), np.float64(0.9693)), (np.float64(2.85), np.float64(0.53))]
+   m2= 3.00: inf~1.90947  E g^2=3.0000  nodos=[(np.float64(0.0), np.float64(0.8831)), (np.float64(2.8), np.float64(1.922))]
+   m2= 5.00: inf~1.63639  E g^2=5.0000  nodos=[(np.float64(0.0), np.float64(0.7489)), (np.float64(2.8), np.float64(4.1286))]
+   m2=10.00: inf~1.20606  E g^2=10.0000  nodos=[(np.float64(0.0), np.float64(0.5375)), (np.float64(2.8), np.float64(7.6059))]

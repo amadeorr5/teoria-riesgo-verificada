@@ -1,0 +1,57 @@
+(i)-(ii) INF con varianza, beta < 1
+== RVaR(0.5,0.9); kappa=1.29079; y_a=0.6931 y_b=2.3026 y_b-1=1.3026; 2/(1-a)=4.000 2/(1-b)=20.00
+C:\Users\amade\scratch\Personal\Proyecto Lean\proyectos\25-rvar-dfr\experimentos\exp06_inf_y_tvar.py:19: RuntimeWarning: invalid value encountered in scalar divide
+  return min(1.0, (-c + np.sqrt(c * c + 2 * A * (m2 - 2))) / (2 * A))
+   m2=   2.2: inf 1-D=1.23623 c=1.9309 u=0.0472 SLSQP=1.23624 dif=-5.0e-06  min psi=+2.0e-10 eta=0.251  c>=y_b-1: True  c>y_a: True
+   m2=   3.0: inf 1-D=1.07421 c=1.8688 u=0.1945 SLSQP=1.07425 dif=-3.9e-05  min psi=+2.2e-10 eta=0.170  c>=y_b-1: True  c>y_a: True
+   m2=   5.0: inf 1-D=0.80502 c=1.8226 u=0.4496 SLSQP=0.80513 dif=-1.1e-04  min psi=-4.5e-08 eta=0.111  c>=y_b-1: True  c>y_a: True
+   m2=  10.0: inf 1-D=0.36933 c=1.7910 u=0.8722 SLSQP=0.36937 dif=-3.6e-05  min psi=-3.8e-08 eta=0.072  c>=y_b-1: True  c>y_a: True
+   m2=  15.0: inf 1-D=0.08560 c=2.0149 u=1.0000  min psi=+1.7e-10 eta=0.036  c>=y_b-1: True  c>y_a: True
+   m2=  30.0: inf 1-D=0.00000 c=2.3026 u=1.0000
+   m2= 100.0: inf 1-D=0.00000 c=2.3026 u=1.0000
+   m2= 250.0: inf 1-D=0.00000 c=2.3026 u=1.0000
+   rama mixta inf: c en [1.7855, 1.9678] (contigua: True), ubar de 0.999 a 0.000, M de 11.9120 a 2.0001, monotona: True
+== RVaR(0.8,0.95); kappa=2.14734; y_a=1.6094 y_b=2.9957 y_b-1=1.9957; 2/(1-a)=10.000 2/(1-b)=40.00
+   m2=   2.2: inf 1-D=2.08348 c=2.8480 u=0.0307 SLSQP=2.08348 dif=+1.3e-07  min psi=-1.0e-07 eta=0.284  c>=y_b-1: True  c>y_a: True
+   m2=   3.0: inf 1-D=1.90939 c=2.8168 u=0.1159 SLSQP=1.90947 dif=-7.6e-05  min psi=-8.4e-08 eta=0.177  c>=y_b-1: True  c>y_a: True
+   m2=   5.0: inf 1-D=1.63639 c=2.7975 u=0.2514 SLSQP=1.63639 dif=-1.5e-06  min psi=-4.5e-08 eta=0.111  c>=y_b-1: True  c>y_a: True
+   m2=  10.0: inf 1-D=1.20582 c=2.7853 u=0.4664 SLSQP=1.20606 dif=-2.4e-04  min psi=-2.1e-08 eta=0.070  c>=y_b-1: True  c>y_a: True
+   m2=  15.0: inf 1-D=0.89570 c=2.7809 u=0.6215  min psi=-3.8e-08 eta=0.056  c>=y_b-1: True  c>y_a: True
+   m2=  30.0: inf 1-D=0.21808 c=2.7756 u=0.9609  min psi=-3.4e-08 eta=0.038  c>=y_b-1: True  c>y_a: True
+   m2= 100.0: inf 1-D=0.00000 c=2.9957 u=1.0000
+   m2= 250.0: inf 1-D=0.00000 c=2.9957 u=1.0000
+   rama mixta inf: c en [2.7753, 2.8715] (contigua: True), ubar de 0.995 a 0.000, M de 31.8206 a 2.0003, monotona: True
+== RVaR(0.9,0.99); kappa=3.04674; y_a=2.3026 y_b=4.6052 y_b-1=3.6052; 2/(1-a)=20.000 2/(1-b)=200.00
+   m2=   2.2: inf 1-D=2.99630 c=4.5037 u=0.0169  min psi=+2.9e-10 eta=0.203  c>=y_b-1: True  c>y_a: True
+   m2=   3.0: inf 1-D=2.88286 c=4.4756 u=0.0553  min psi=+3.1e-10 eta=0.109  c>=y_b-1: True  c>y_a: True
+   m2=   5.0: inf 1-D=2.71949 c=4.4623 u=0.1112  min psi=-2.9e-07 eta=0.065  c>=y_b-1: True  c>y_a: True
+   m2=  10.0: inf 1-D=2.46934 c=4.4547 u=0.1969  min psi=-1.8e-07 eta=0.041  c>=y_b-1: True  c>y_a: True
+   m2=  15.0: inf 1-D=2.29086 c=4.4521 u=0.2581  min psi=-1.6e-07 eta=0.032  c>=y_b-1: True  c>y_a: True
+   m2=  30.0: inf 1-D=1.90255 c=4.4490 u=0.3912  min psi=-1.9e-07 eta=0.022  c>=y_b-1: True  c>y_a: True
+   m2= 100.0: inf 1-D=0.83898 c=4.4458 u=0.7561  min psi=+4.3e-10 eta=0.012  c>=y_b-1: True  c>y_a: True
+   m2= 250.0: inf 1-D=0.00000 c=4.6052 u=1.0000
+   rama mixta inf: c en [4.4450, 4.5412] (contigua: True), ubar de 0.996 a 0.000, M de 168.9529 a 2.0001, monotona: True
+== RVaR(0.3,0.6); kappa=0.61052; y_a=0.3567 y_b=0.9163 y_b-1=-0.0837; 2/(1-a)=2.857 2/(1-b)=5.00
+   m2=   2.2: inf 1-D=0.53565 c=0.5800 u=0.1630  min psi=-6.3e-09 eta=0.355  c>=y_b-1: True  c>y_a: True
+   m2=   3.0: inf 1-D=0.29255 c=0.5685 u=0.7065  min psi=-5.5e-10 eta=0.266  c>=y_b-1: True  c>y_a: True
+   m2=   5.0: inf 1-D=0.00000 c=0.9163 u=1.0000
+   m2=  10.0: inf 1-D=0.00000 c=0.9163 u=1.0000
+   m2=  15.0: inf 1-D=0.00000 c=0.9163 u=1.0000
+   m2=  30.0: inf 1-D=0.00000 c=0.9163 u=1.0000
+   m2= 100.0: inf 1-D=0.00000 c=0.9163 u=1.0000
+   m2= 250.0: inf 1-D=0.00000 c=0.9163 u=1.0000
+   rama mixta inf: c en [0.5645, 0.5854] (contigua: True), ubar de 0.999 a 0.001, M de 3.5153 a 2.0009, monotona: True
+
+(iv) beta = 1: sup TVaR con varianza; Teorema 2 con kappa = 1 + y_a, contra SLSQP (rayos en [0,10])
+   alpha=0.5, m2=  2.5: formula=1.83750 [u=1]  SLSQP=1.83688  dif=+6.2e-04
+   alpha=0.5, m2=  4.0: formula=2.00000 [solo media]  SLSQP=1.99944  dif=+5.6e-04
+   alpha=0.5, m2=  8.0: formula=2.00000 [solo media]  SLSQP=2.00000  dif=-6.2e-15
+   alpha=0.5, m2= 30.0: formula=2.00000 [solo media]  SLSQP=2.00000  dif=-1.7e-14
+   alpha=0.8, m2=  2.5: formula=2.99653 [mixto c=0.738]  SLSQP=2.99644  dif=+8.8e-05
+   alpha=0.8, m2=  4.0: formula=3.83258 [u=1]  SLSQP=3.83253  dif=+5.2e-05
+   alpha=0.8, m2=  8.0: formula=4.89257 [u=1]  SLSQP=4.89082  dif=+1.8e-03
+   alpha=0.8, m2= 30.0: formula=5.00000 [solo media]  SLSQP=5.00000  dif=-7.1e-15
+   alpha=0.95, m2=  2.5: formula=5.11806 [mixto c=2.360]  SLSQP=5.11770  dif=+3.5e-04
+   alpha=0.95, m2=  4.0: formula=7.24995 [mixto c=2.189]  SLSQP=7.24989  dif=+6.3e-05
+   alpha=0.95, m2=  8.0: formula=10.76961 [mixto c=2.064]  SLSQP=10.76919  dif=+4.2e-04
+   alpha=0.95, m2= 30.0: formula=19.31523 [u=1]  SLSQP=19.31100  dif=+4.2e-03

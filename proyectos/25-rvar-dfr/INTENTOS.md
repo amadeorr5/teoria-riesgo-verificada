@@ -22,3 +22,14 @@
   - mixto si m₂ < 2e^{κ−2} (κ > 2): curva parametrizada por c, con ū(c) cerrada.
 - **exp04 [N]:** fórmulas = 1-D a 1e-8 en 6 pares × 9 valores de m₂; certificado ψ ≤ 1e-5; M monótona en la rama mixta.
 - Abierto: probar la monotonía de M; revisión independiente.
+
+## Intento 3 (2026-12-03): unicidad de la raíz, inf, β = 1
+- **Revisión 2 (63fb513): Teorema 2 correcto.** Se aplicaron R1 ("=" en el régimen 1), R2, R3 y R4.
+- **Unicidad de la raíz [D].** Cada punto de la rama mixta pasa un certificado KKT. En sympy, el contacto en 0 coincide con la condición de Lagrange (también para r general), y Den − N = E(2−s)(E−1−c) > 0. La igualdad en Cauchy–Schwarz da unicidad del maximizador, de donde M es inyectiva y por lo tanto monótona.
+- **Inf (Teorema 3).**
+  - La conjetura "inf = 0" es falsa: W = 0 ⟺ m₂ ≥ 2/(1−β), por la falta de memoria y m₂ ≥ 2μ² en la parte condicional.
+  - El certificado es el espejo del sup: quiebre en [y_β − 1, y_β).
+  - exp05 (SLSQP) y exp06 (1-D más certificado) [N].
+  - exp07: condiciones de rama en 2000 pares (α,β); fallan sólo α = 0 (estructura distinta, abierto) y la grilla en α = 0,02.
+- **β = 1.** El Teorema 2 vale con κ = 1 + y_α (cambios en los pasos 1, 4, 5 y 6). El inf con "=" es TVaR(Exp(1)) y no se alcanza. exp06 (iv) [N].
+- **Espejo con la §4 IFR de la fuente.** 𝒢₂ (dos escalones) ↔ régimen mixto, y 𝒢₁ (demora) ↔ átomo + exponencial. Para TVaR, IFR usa sólo 𝒢₁; DFR usa el mixto si α > 1 − 1/e y m₂ es chico.
