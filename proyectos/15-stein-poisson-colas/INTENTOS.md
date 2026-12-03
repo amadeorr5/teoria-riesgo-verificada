@@ -33,3 +33,8 @@
   - El primer intento (exp09) descartaba −x/(λr) y −c/(λs) y fallaba en la mitad de R.
   - Reagrupado, con los términos en r monótonos (exp10), vale para x ≥ 38 en la grilla y falla para x ≤ 37 cerca de la diagonal.
 - **Pendiente:** intervalos para x ≤ 37 y prueba analítica (o intervalos + asintótica) de S₂ < 0 para x ≥ 38.
+
+## Intento 4 (2026-12-03): correcciones de la revisión (revision.md, 0123f5c)
+- Prop. 3: el contraejemplo sólo usa la convención f(0) = f(1) del paper, no el Lema 4.1(iii). Se cita la convención y se quita la salvedad.
+- Prop. 2: se reescribe la presentación. La prueba de LTX ya da k*; lo nuevo es (⋆) y el contraejemplo. La hipótesis de (⋆) se debilita a c > 0.
+- Novedad: se mencionan los borradores comentados de la fuente LaTeX de LTX v2, que no son una refutación. Novak 2026 queda como riesgo residual para que Amadeo lo confirme.

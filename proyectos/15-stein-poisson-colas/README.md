@@ -3,7 +3,7 @@
 **Estado:** En exploración (03/12/2026).
 - Conjetura refutada en k = ⌈λ⌉, con un contraejemplo de forma cerrada: λ = 3/2, k = 2, G = 2,75E − 12,5E² < 0 con E = e^{−3/2}, lo que equivale a e^{3/2} < 50/11.
 - Reformulación exacta como cota inferior de un cociente de Mills (Lema 1).
-- La versión corregida (k ≥ λ+1) está probada para k ≥ [(λ+1) + √((5λ+1)(λ+1))]/2 (Prop. 2), la mitad del umbral de Lu–Tan–Xia.
+- La versión corregida (k ≥ λ+1) vale para k ≥ [(λ+1) + √((5λ+1)(λ+1))]/2 (Prop. 2). Ese umbral es lo que ya da la prueba de Lu–Tan–Xia (su enunciado pierde un factor 2). Lo nuevo es la reformulación (⋆) y el contraejemplo.
 - Falta la ventana central λ+1 ≤ k < ese umbral.
 - **Contraejemplo certificado en Lean** (`lean/Contraejemplo.lean`, sin `sorry`, axiomas estándar), a partir de las fórmulas cerradas del Lema 4.1(iii).
 - **Fuentes cotejadas el 03/12/2026:** enunciados de Liu–Xia y umbral de LTX confirmados. No se encontró ninguna refutación previa; el survey de Novak (2026) no se pudo leer (ver Novedad).
@@ -23,19 +23,21 @@ Y ~ Poisson(λ), h = 1[k,∞), y f es la solución de Stein λf(j+1) − jf(j) =
   - El Lema 4.1(iii) da C1−(λ,k) = F(k−1)/(kπ_k)·(1 − F(k−2)/F(k−1)·λ/(k−1)) y C1+(λ,k) = F(k−1)/(kπ_k)·(1 − F̄(k+1)/F̄(k)·k/λ), con k ∈ ℤ₊ y h = 1_{[k,∞)}.
   - La Conjetura 4.2 dice textualmente: "We conjecture that C1−(λ,k) > C1+(λ,k) for all k > λ and the gap increases exponentially as a function of k − λ."
   - La versión publicada en JAP no se pudo abrir.
-- **Lu–Tan–Xia, cotejado** (arXiv:1810.04300, §2.4, p. 8): la Prop. 1 dice "When k ≥ (λ+1) + √((λ+1)(5λ+1)), we have C1−(λ,k) > C1+(λ,k)". Sus (22)–(23) coinciden con el Lema 4.1(iii). No hablan de fallas.
+- **Lu–Tan–Xia, cotejado** (arXiv:1810.04300, §2.4, p. 8): la Prop. 1 dice "When k ≥ (λ+1) + √((λ+1)(5λ+1)), we have C1−(λ,k) > C1+(λ,k)". Sus (22)–(23) coinciden con el Lema 4.1(iii).
+  - La prueba de su Apéndice ya da k ≥ [(λ+1) + √((5λ+1)(λ+1))]/2, la mitad del umbral enunciado (revisión, `revision.md` §4).
+  - El PDF no habla de fallas, pero la fuente LaTeX de LTX v2 (arXiv, 14/03/2024) tiene borradores comentados ("On a conjecture in [LX]: Old", "Old2" y una línea de la introducción) que dicen que la conjetura "does NOT hold in general". El argumento está equivocado: confunde el sentido de la conjetura y no da ningún contraejemplo. No es una refutación previa, pero muestra que los autores sospechaban de ella. Si se cita, debe ser como material no publicado.
 - **Citas** (OpenAlex, 03/12/2026): hay 5 trabajos que citan a Liu–Xia.
   - Lu–Tan–Xia (MCAP 2026); Compound Poisson approximation (Probab. Surveys 2022); Birth, death, coincidences… (MCAP 2023).
   - Un artículo de *myresearchgo* (2025): su resumen trata de estadísticos de orden y no menciona la conjetura.
   - Novak, *Methods of Poisson approximation* (Probab. Surveys 23, 2026, 377–427). El texto completo no se pudo leer: Project Euclid devuelve vacío y no hay versión en arXiv. Su resumen menciona problemas abiertos, no la conjetura.
 - La búsqueda web no encontró ningún contraejemplo previo.
-- **Riesgo residual:** que el survey de Novak la discuta. Es poco probable que la refute, pero no está descartado.
+- **Riesgo residual:** que el survey de Novak la discuta. Un revisor lo leyó desde un navegador y no encontró ninguna refutación (confianza moderada); otro no pudo acceder. **Queda para que Amadeo lo confirme** leyéndolo desde un navegador.
 - El contraejemplo y el patrón (falla sólo en k = ⌈λ⌉) son del radar del 02/12/2026 (`relevamientos/radar/r27.md`, `lx*.py`).
 
 ## Plan de la demostración
 1. Reformulación algebraica, G > 0 ⟺ (⋆) [hecho, PRUEBA §1].
 2. Contraejemplo exacto y certificable en Lean (e^{3/2} < 50/11) [en papel, PRUEBA §2; falta Lean].
-3. (⋆) lejos de la media [hecho para k ≥ umbral/2 de LTX, PRUEBA §3]. Siguiente paso: con más términos de la serie, la zona de desvíos moderados x − λ ≫ √λ.
+3. (⋆) lejos de la media [hecho para k ≥ k* = [(λ+1) + √((5λ+1)(λ+1))]/2, que es lo que da la prueba de LTX; PRUEBA §3]. Siguiente paso: con más términos de la serie, la zona de desvíos moderados x − λ ≫ √λ.
 4. La ventana central x − λ = O(√λ), donde el margen absoluto de (⋆) tiende a π/2 − 4/3 ≈ 0,2375. Hacen falta cotas de tipo Ramanujan–Szegő (θ_n ∈ (1/3, 1/2)) para λ real, a partir de la representación integral r = λ∫_{−1}^0 e^{x log(1+u) − λu}du, s = λ∫_0^∞(…).
 
 ## Estado de la formalización

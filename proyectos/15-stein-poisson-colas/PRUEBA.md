@@ -9,14 +9,19 @@ Según Liu–Xia, Lema 4.1(iii) (cotejado en el PDF el 03/12/2026: C1± = F(k−
 
 **Lema 1 [D].** C1− > C1+ ⟺ G > 0, donde
  G := [(x−λ)(x+λ) + x]·ab − λm·[xa − λb].
-Si además x ≥ λ, también ⟺ **(⋆) r > λxs/(λ² + cs)**, con c = x(x+1) − λ² > 0.
+Si además c := x(x+1) − λ² > 0 (en particular si x ≥ λ), también ⟺ **(⋆) r > λxs/(λ² + cs)**. (Revisión: alcanza con c > 0, que es lo que hace falta para despejar.)
 *Prueba.* F(k−2) = a − m y F̄(k+1) = b − π_k, con kπ_k = λm. Multiplicando por k(k−1)ab·λ > 0, la desigualdad queda k(k−1)(b − π_k)a > λ²(a − m)b. Se reordena como (k(k−1) − λ²)ab > λm[(k−1)a − λb], que es G > 0 porque k(k−1) − λ² = (x−λ)(x+λ) + x. Dividiendo por m² queda G/m² = s(cr − λx) + λ²r, y G/m² > 0 se despeja en (⋆). □
 *Chequeos:* el signo de G coincide con la forma de lx.py en 300/300 pares al azar (`exp01`). También coincide con C1− − C1+ calculados resolviendo la ecuación de Stein directamente, en 15/15 pares a ambos lados de la frontera (`exp04`).
 
 ## 2. Contraejemplo
-**Proposición 3 [D, salvo el Lema 4.1(iii) de Liu–Xia].** Con λ = 3/2 y k = 2 (k > λ), C1− < C1+.
+**Proposición 3 [D].** Con λ = 3/2 y k = 2 (k > λ), C1− < C1+.
 *Prueba.* x = 1, E = e^{−3/2}, a = (5/2)E, m = (3/2)E, b = 1 − (5/2)E. Entonces G = −ab/4 − (9/4)E·(a − (3/2)b) = 2,75E − 12,5E². Esto es < 0 ⟺ E > 11/50 ⟺ e³ < (50/11)² = 20,661…, que vale porque e³ = 20,0855…. □
 (Directo: C1− = 0,444444 < C1+ = 0,470663; `exp04`. **En Lean:** `lean/Contraejemplo.lean`, teorema `contraejemplo`, sin `sorry`.) Con k = 2 y λ ∈ (1, 2), G(λ) es explícita en λ y e^{−λ}, y la falla ocurre exactamente para λ > λ₂ ≈ 1,40 [N].
+
+*El contraejemplo no depende del Lema 4.1(iii)* (observación de la revisión, `revision.md` §1). Sólo usa la convención del paper, que dice textualmente "we set f(0) = f(1) and f(j) = 0 for j < 0".
+- Con esa convención, Δf(0) = 0, así que sup_{i≤1}|Δf(i)| = |Δf(1)|. Esto sale de los valores explícitos f(1) y f(2) de la solución de Stein y da C1−(3/2, 2) = 4/9.
+- Por otro lado, sup_{i≥2}|Δf(i)| ≥ Δf(2), y Δf(2)/P(Y ≥ 2) es exactamente la fórmula cerrada de C1+, que vale 0,470663….
+- Por lo tanto C1− < C1+ sin usar las partes (ii) ni (iii) del Lema 4.1. La revisión lo confirmó resolviendo la ecuación de Stein por separado.
 
 ## 3. La versión corregida lejos de la media
 **Proposición 2 [D].** Si λ > 0 y k ≥ [(λ+1) + √((5λ+1)(λ+1))]/2, entonces C1− > C1+.
@@ -24,7 +29,11 @@ Si además x ≥ λ, también ⟺ **(⋆) r > λxs/(λ² + cs)**, con c = x(x+1)
 - r > λ/(x+1) + λ²/((x+1)(x+2)), quedándose con dos términos de una serie positiva.
 - λxs/(λ² + cs) < λx/c.
 Basta entonces (λ/(x+1))(1 + λ/(x+2)) ≥ λx/c, es decir (x+2+λ)c ≥ x(x+1)(x+2), que se reduce a x(x+1) ≥ λ(x+2+λ). La raíz positiva es x* = [(λ−1) + √((5λ+1)(λ+1))]/2, y k = x + 1. □
-*Comparación:* el umbral de Lu–Tan–Xia (según el radar) es (λ+1) + √((λ+1)(5λ+1)), exactamente el doble del de acá. `exp03`: 75.000 pares por encima del umbral, sin fallas.
+*Comparación (corregida tras la revisión):* Lu–Tan–Xia enuncian su Prop. 1 con el umbral (λ+1) + √((λ+1)(5λ+1)).
+- Su propia prueba (Apéndice) usa las mismas dos cotas y termina en k² − (λ+1)k − λ(λ+1) > 0, que da exactamente el umbral de acá.
+- O sea, **la prueba de LTX ya da la mitad del umbral que enuncian**: perdieron un factor 2 al escribir el enunciado. La Prop. 2 no es una mejora propia.
+- Lo nuevo de esta sección es la forma (⋆) del Lema 1.
+`exp03`: 75.000 pares por encima del umbral, sin fallas.
 
 ## 4. Lo que falta: la ventana central [N, C]
 `exp02`: el margen de (⋆) se hace mínimo en x = λ. Ahí r − λxs/(λ²+cs) vale 0,103; 0,146; 0,176; 0,209; 0,228 y 0,232 para λ = 3; 8; 20; 100; 1000 y 3000.
