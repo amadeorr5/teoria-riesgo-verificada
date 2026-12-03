@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem{problema}{Problema abierto}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\newcommand{\st}{\le_{\mathrm{st}}}
+
+\title{Loterías de San Petersburgo: ¿cuándo diversificar empeora?\\[3pt]
+\large Pesos diádicos, umbrales y la fase de un peso\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene resultados del proyecto 05: los Teoremas~\ref{thm:main}, \ref{thm:n2},
+\ref{thm:avg}, \ref{thm:fase} y~\ref{thm:e2} (demostrados en papel; dos instancias del
+Teorema~\ref{thm:n2} certificadas en Lean~4 con Mathlib) y una conjetura que queda abierta. Pasaron
+una ronda de revisión interna, no externa. Las preguntas son de Vincent~\cite{Vincent2026}; la
+dominancia de base es de Chen, Hu, Wang y Zou~\cite{CHWZ2025}. Los números se calcularon en
+aritmética racional exacta. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{El problema}
+% =====================================================================
+
+La lotería de San Petersburgo paga $X=2^j$ con probabilidad $2^{-j}$, $j\ge1$. Su media es infinita:
+$\sum_j2^j2^{-j}=\infty$. Para riesgos así, diversificar puede ser \emph{peor} en el sentido más
+fuerte, el orden estocástico usual: $U\st V$ si $\Prob(U>x)\le\Prob(V>x)$ para todo $x$.
+
+Tomamos copias independientes $X_1,X_2,\dots$ y pesos $\theta$ en el símplex $\Delta_n$, y miramos
+$S_\theta=\sum_i\theta_iX_i$. Chen, Hu, Wang y Zou~\cite{CHWZ2025} probaron que
+\[
+X\ \st\ \frac{X_1+X_2}{2},
+\]
+es decir: repartir en dos mitades da una ganancia estocásticamente \emph{mayor}. También mostraron
+que con tres partes iguales falla. Vincent~\cite{Vincent2026} preguntó (i) para qué pares $(k,\ell)$
+vale $\bar X_k\st\bar X_\ell$, y (ii) cuál es el conjunto
+$\Theta_n=\{\theta\in\Delta_n:X\st S_\theta\}$.
+
+\begin{idea}
+Toda la masa de $X$ vive en potencias de 2. Si los pesos también son potencias de 2, la suma
+``encaja'' en la misma red y las colas se acomodan; si no, la suma cae justo por debajo de las
+potencias de 2 con probabilidad de primer orden y pierde la comparación.
+\end{idea}
+
+% =====================================================================
+\section{Dos herramientas: umbrales y un sumando}
+% =====================================================================
+
+\begin{lema}[criterio en los umbrales]\label{lem:umbral}
+Si $S\ge2$, entonces $X\st S$ si y sólo si $\Prob(S\ge2^{m+1})\ge2^{-m}$ para todo $m\ge1$.
+\end{lema}
+
+La cola de $X$ es escalonada: vale $2^{-m}$ en $[2^m,2^{m+1})$. Alcanza con mirar el borde derecho de
+cada escalón.
+
+\begin{lema}[un sumando]\label{lem:uno}
+Sea $L(\theta)=\log_2(1/\theta)$. Para $m\ge1$, $\Prob(\theta X\ge2^{m+1})=2^{-m}\,d(\theta)$, con
+$d(\theta)=2^{-\lceil L(\theta)\rceil}\le\theta$ e igualdad si y sólo si $\theta$ es \emph{diádico}
+($\theta=2^{-k}$). Además el mayor valor de $\theta X$ debajo de $2^{m+1}$ es $\rho(\theta)2^{m+1}$
+con $\rho(\theta)\in[\tfrac12,1)$ fijo.
+\end{lema}
+
+\begin{ejemplo}
+$\theta=3/4$: $L=0.415$, $\lceil L\rceil=1$, $d=1/2$. Un sumando $\tfrac34X$ supera $2^{m+1}$ con
+probabilidad $2^{-m}\cdot\tfrac12$, no $2^{-m}\cdot\tfrac34$: se ``pierde'' $\tfrac14$ de masa de primer
+orden por no ser diádico. Y $\rho(3/4)=3/4$: el valor $\tfrac34\cdot2^{m+1}$ queda justo debajo del umbral.
+\end{ejemplo}
+
+% =====================================================================
+\section{El teorema principal}
+% =====================================================================
+
+\begin{teorema}\label{thm:main}
+$\Theta_n=\{\theta\in\Delta_n:\text{todo }\theta_i>0\text{ es una potencia }2^{-k}\}$. Es decir, los
+pesos no nulos son las hojas de un árbol binario completo ($\sum2^{-k_i}=1$, igualdad de Kraft). En
+particular $X\st\bar X_n$ si y sólo si $n$ es potencia de 2.
+\end{teorema}
+
+\textbf{($\supseteq$).} Si $\sum2^{-k_i}=1$ y $K=\max k_i$, hay un número par de hojas de profundidad
+$K$. Dos de ellas se juntan: $2^{-K}(X_a+X_b)=2^{1-K}\tfrac{X_a+X_b}2\ge_{\mathrm{st}}2^{1-K}X'$, por
+el resultado de Chen et al.\ y porque $\st$ se conserva al escalar y al sumar algo independiente. Se
+sigue por inducción.
+
+\textbf{($\subseteq$).} Si algún peso no es diádico, el \emph{déficit diádico}
+$D=1-\sum_id(\theta_i)$ es positivo. Separamos el evento $\{S_\theta\ge2^{m+1}\}$ en dos casos:
+\begin{itemize}
+\item algún sumando solo pasa el umbral: probabilidad $\le\sum_i2^{-m}d(\theta_i)=2^{-m}(1-D)$;
+\item ninguno solo lo pasa: entonces al menos \emph{dos} sumandos son grandes (al menos $\eta2^{m+1}$,
+con $\eta=(1-\rho)/(n-1)$), y por independencia eso cuesta $O(4^{-m})$.
+\end{itemize}
+Así $\Prob(S_\theta\ge2^{m+1})\le2^{-m}(1-D)+2^{-2m}/(2\eta^2)<2^{-m}$ para $m$ grande, y el
+Lema~\ref{lem:umbral} dice que el orden falla.
+
+\begin{idea}[: primer orden contra segundo orden]
+A escala $2^{-m}$ sólo cuenta \emph{un} sumando grande; dos sumandos grandes a la vez son un evento de
+orden $4^{-m}$. Entonces la cola de $S_\theta$ es, a primer orden, $\sum_i\Prob(\theta_iX_i\ge x)$,
+y ahí los pesos no diádicos pierden masa.
+\end{idea}
+
+% =====================================================================
+\section{Dos pesos: el umbral exacto}
+% =====================================================================
+
+\begin{teorema}\label{thm:n2}
+Sea $\theta=(\tfrac12+\varepsilon,\tfrac12-\varepsilon)$ con $0<\varepsilon<\tfrac14$. Para todo $m\ge1$,
+\[
+\Prob(S_\theta\ge2^{m+1})=2^{-m}-2^{-m-2}\,\Prob\Big(X<\frac{\varepsilon2^{m+3}}{1+2\varepsilon}\Big).
+\]
+El orden falla exactamente en los $m$ con $2^{m+2}>2+1/\varepsilon$. Si $\varepsilon\ge\tfrac14$ (es
+decir, el peso chico es $\le\tfrac14$), falla ya en $m=1$.
+\end{teorema}
+
+La idea de la prueba: con $X_1=2^a$ y $X_2=2^b$, $S_\theta=S_0+\varepsilon(2^a-2^b)$, donde $S_0$ es la
+suma con pesos $(\tfrac12,\tfrac12)$, cuya cola en los umbrales es exactamente $2^{-m}$. La perturbación
+nunca hace \emph{ganar} un umbral; lo hace perder sólo cuando $X_2=2^{m+2}$ y $X_1$ es chico.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.72\textwidth, height=5.2cm, xlabel={$m$},
+  ylabel={$2^m\,\Prob(S_\theta\ge2^{m+1})$}, ymin=0.45, ymax=1.03, xtick={1,...,8},
+  legend pos=south west]
+\addplot[cuno, thick, mark=*] coordinates {(1,1)(2,0.875)(3,0.8125)(4,0.78125)(5,0.765625)(6,0.7578125)(7,0.75390625)(8,0.751953125)};
+\addlegendentry{$\varepsilon=1/8$ (falla desde $m=2$)}
+\addplot[cdos, thick, mark=square*] coordinates {(1,1)(2,1)(3,1)(4,0.875)(5,0.8125)(6,0.78125)(7,0.765625)(8,0.7578125)};
+\addlegendentry{$\varepsilon=1/32$ (falla desde $m=4$)}
+\addplot[cgris, dashed] coordinates {(1,1)(8,1)};
+\addlegendentry{lo que exige $X\st S_\theta$}
+\end{axis}
+\end{tikzpicture}
+\caption{Cola normalizada de $S_\theta$ con $\theta=(\tfrac12+\varepsilon,\tfrac12-\varepsilon)$, por el
+Teorema~\ref{thm:n2}. La dominancia exige estar en 1 en cada umbral. Cuanto más chico $\varepsilon$, más
+tarde aparece la falla, y converge a $\tfrac34$.}
+\end{figure}
+
+\begin{ejemplo}
+Con $\varepsilon=2^{-k}$ el primer umbral que falla es $m^*=k-1$. Para $\theta=(\tfrac{17}{32},\tfrac{15}{32})$
+($k=5$) falla en $m=4$: $\Prob(S_\theta<32)=\tfrac{121}{128}>\tfrac{15}{16}=\Prob(X<32)$. Esta
+desigualdad está certificada en Lean (\texttt{no\_domina\_17\_32}).
+\end{ejemplo}
+
+% =====================================================================
+\section{Promedios}
+% =====================================================================
+
+\begin{teorema}\label{thm:avg}
+$\bar X_k\st\bar X_\ell$ si y sólo si $\ell/k\in\{1,2,4,8,\dots\}$.
+\end{teorema}
+
+Si $\ell/k=2^a$, es Chen et al. Si $\ell<k$ con cociente potencia de 2, valdrían los dos órdenes y las
+leyes serían iguales, pero $\Prob(\bar X_m=2)=2^{-m}$ las distingue. Si $\log_2(\ell/k)$ no es entero,
+la red de $X/\ell$ queda corrida respecto de la de $X/k$ en una fracción fija $\delta$, y justo debajo de
+los átomos $2^N/k$ la cola de $\bar X_\ell$ es un factor $2^{-\delta}<1$ menor a primer orden.
+
+% =====================================================================
+\section{Comparar dos vectores de pesos: la fase}
+% =====================================================================
+
+La \emph{fase} de un peso es la parte fraccionaria de $L(\theta)$: dos pesos tienen la misma fase si su
+cociente es potencia de 2. Sea $W_\theta(f)$ la masa total de los pesos de fase $f$.
+
+\begin{teorema}\label{thm:fase}
+Si $S_\theta\st S_\varphi$, entonces $W_\theta(f)=W_\varphi(f)$ para toda fase $f$.
+\end{teorema}
+
+\begin{idea}[: integral igual, desigualdad puntual]
+A primer orden, la cola de $S_\theta$ en $2^{N+w}$ es $2^{1-N-w}G_\theta(w)$, con $G_\theta$ una función
+periódica de $w$. La dominancia da $G_\theta\le G_\varphi$ en todo punto, pero las dos tienen la misma
+integral en un período. Entonces son iguales, y los saltos de $G$ leen las masas por fase.
+\end{idea}
+
+El Teorema~\ref{thm:main} ($\subseteq$) sale tomando $\theta=(1)$: toda la masa está en la fase 0.
+
+\begin{conexion}[Conexión: orden estocástico y convolución]
+La herramienta que se usa una y otra vez es que $U\st V$ implica $U+Z\st V+Z$ si $Z$ es independiente
+(Shaked y Shanthikumar~\cite{Shaked2007}, cap.~1). Por eso partir un peso en dos mitades siempre domina:
+se aplica la dominancia de Chen et al.\ a un solo bloque y se convoluciona con el resto.
+\end{conexion}
+
+% =====================================================================
+\section{Segundo orden y lo que queda abierto}
+% =====================================================================
+
+Dentro de pesos diádicos, ¿cuándo $S_\theta\st S_\varphi$? Partir pesos en mitades es suficiente. Lo
+natural es conjeturar que también es necesario:
+
+\begin{problema}[refinamiento por mitades]\label{conj:ref}
+Para $\theta,\varphi$ diádicos, $S_\theta\st S_\varphi$ si y sólo si $\varphi$ sale de $\theta$ partiendo
+pesos en mitades una y otra vez.
+\end{problema}
+
+Probablemente es falsa: con $A=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)$ y
+$B=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)$ ninguno refina al otro, pero $S_A\st S_B$ vale en todos
+los átomos menores que $2^{17}$ (cálculo exacto). No es una prueba: falta la cola. Lo que sí está
+demostrado es una condición necesaria de segundo orden.
+
+\begin{teorema}\label{thm:e2}
+Si $\theta,\varphi$ son diádicos y $S_\theta\st S_\varphi$, entonces $\sum\theta_i^2\ge\sum\varphi_i^2$.
+Si hay igualdad, $e_3(\theta)\le e_3(\varphi)$.
+\end{teorema}
+
+\begin{idea}[: falta de memoria por niveles]
+Mirando sólo los sumandos que superan $2^{m+1}$, cada uno entra con probabilidad $2\theta_i2^{-(m+1)}$,
+de manera independiente, y una vez adentro se reescala a la misma ley $Y$ con $\Prob(Y=2^g)=2^{-(g+1)}$.
+Así la cola de $S_\theta$ es un polinomio en las probabilidades de entrada, y sus coeficientes son las
+funciones simétricas elementales de $\theta$. El primer orden es igual para todos los diádicos; el
+segundo es $e_2$, que mide cuán repartido está el vector.
+\end{idea}
+
+Por qué $e_2$ va en ese sentido: con dos sumandos grandes, la suma puede superar un umbral que ninguno
+supera solo; eso favorece a los vectores más repartidos (con $e_2$ mayor, o sea $\sum\theta_i^2$ menor).
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+
+\begin{itemize}
+\item Shaked y Shanthikumar~\cite{Shaked2007}, cap.~1 (\emph{Univariate Stochastic Orders}): el orden
+usual, su caracterización por acoplamiento y la estabilidad bajo convolución.
+\item Kaas, Goovaerts, Dhaene y Denuit~\cite{Kaas2008}, cap.~7 (\emph{Ordering of risks}): órdenes de
+riesgos en el contexto actuarial.
+\item Chen, Hu, Wang y Zou~\cite{CHWZ2025}: diversificación con medias infinitas, el punto de partida.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:tres}
+Calculá $\Prob(\bar X_3<4)$ y comparalo con $\Prob(X<4)=\tfrac12$. ¿Qué dice esto de $X\st\bar X_3$?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:kraft}
+Mostrá que si $\sum_i2^{-k_i}=1$ y $K=\max k_i$, la cantidad de $i$ con $k_i=K$ es par.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:34}
+Con $\theta=(\tfrac34,\tfrac14)$ verificá $\Prob(S_\theta<4)=\tfrac9{16}$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:e2}
+Calculá $\sum\theta_i^2$ para $A$ y $B$ de la última sección y verificá que es compatible con el
+Teorema~\ref{thm:e2}.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:tres}.} $\bar X_3\ge2$ siempre, y $\bar X_3<4$ si y sólo si la suma es $<12$. Las
+combinaciones (sin orden) con suma $<12$ son $\{2,2,2\}$, $\{2,2,4\}$ y $\{2,4,4\}$:
+$\tfrac18+3\cdot\tfrac1{16}+3\cdot\tfrac1{32}=\tfrac{13}{32}<\tfrac12$. No hay violación en ese
+umbral; la falla de $X\st\bar X_3$ aparece en $\Prob(\bar X_3<8)=\tfrac{195}{256}>\tfrac34$~\cite{CHWZ2025}.
+
+\textbf{\ref{ej:kraft}.} Multiplicando por $2^K$: $\sum_i2^{K-k_i}=2^K$, que es par (si $K\ge1$). Los
+términos con $k_i<K$ son pares, así que la cantidad de términos iguales a 1 también es par.
+
+\textbf{\ref{ej:34}.} Si $X_1=2$: $S<4$ si y sólo si $X_2/4<2.5$, o sea $X_2\le8$: $\tfrac12\cdot\tfrac78$.
+Si $X_1=4$: $S<4$ si y sólo si $X_2<4$: $\tfrac14\cdot\tfrac12$. Si $X_1\ge8$, $S\ge6$. Total
+$\tfrac7{16}+\tfrac18=\tfrac9{16}$.
+
+\textbf{\ref{ej:e2}.} $A$: $\tfrac14+4\cdot\tfrac1{64}=\tfrac5{16}$. $B$: $3\cdot\tfrac1{16}+2\cdot\tfrac1{64}=\tfrac7{32}$.
+Como $\tfrac5{16}\ge\tfrac7{32}$, la condición necesaria para $S_A\st S_B$ se cumple, y falla para
+$S_B\st S_A$, que efectivamente no vale.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Chen et~al.(2025)]{CHWZ2025}
+Yuyu Chen, Taizhong Hu, Ruodu Wang, and Zhenfeng Zou.
+\newblock Diversification for infinite-mean Pareto models without risk aversion.
+\newblock \emph{European Journal of Operational Research}, 323(1):341--350, 2025.
+\newblock \doi{10.1016/j.ejor.2025.01.039}.
+
+\bibitem[Kaas et~al.(2008)]{Kaas2008}
+Rob Kaas, Marc Goovaerts, Jan Dhaene, and Michel Denuit.
+\newblock \emph{Modern Actuarial Risk Theory}.
+\newblock Springer, Berlin, Heidelberg, 2008.
+\newblock \doi{10.1007/978-3-540-70998-5}.
+
+\bibitem[Shaked and Shanthikumar(2007)]{Shaked2007}
+Moshe Shaked and J.~George Shanthikumar.
+\newblock \emph{Stochastic Orders}.
+\newblock Springer, New York, 2007.
+\newblock \doi{10.1007/978-0-387-34675-5}.
+
+\bibitem[Vincent(2026)]{Vincent2026}
+L{\'e}onard Vincent.
+\newblock Diversification and stochastic dominance: when all eggs are better put in one basket.
+\newblock Preprint, arXiv:2507.16265 (v3), 2026.
+
+\end{thebibliography}
+}
+
+\end{document}

@@ -54,6 +54,7 @@ X es una lotería de San Petersburgo (P(X = 2^j) = 2^{-j}, j ≥ 1) y X_i son co
 - Veredicto: estaba **abierto**. Lo nuevo acá es la inclusión ⊆, el Teorema 2 (salvo ese caso), el Teorema 3 y el Teorema 4.
 
 ## Decisiones
+- 2026-12-03: paquete de lectura. `nota/main.tex` (inglés, DRAFT, 5 págs.): Teoremas 1–4 y 6; Teorema 6 en forma de esbozo (prueba completa en TEOREMA.md); Conjetura 5 como abierta, con el par A, B como evidencia numérica (exacta hasta 2^17), sin afirmarlo como contraejemplo. Lean citado en el commit e3e33b8. `apunte/apunte_san_petersburgo.tex` (castellano, 5 págs.). Refs. exportadas de doi.org y arxiv.org el 2026-12-03.
 - 2026-12-02: se prueba ⊆ de manera directa, con asintótica de cola (déficit diádico), en lugar de inducir sobre el árbol: es más corto y da un umbral explícito.
 
 ## Fuentes

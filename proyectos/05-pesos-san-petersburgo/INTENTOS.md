@@ -93,3 +93,6 @@
   Por eso no alcanza con cotas separadas sobre cada G_k. Hace falta una recursión sobre la mezcla combinada H = Σ_k q_k(2ε)^k G_k, con coeficientes que dependen de ε y p, y en cada nivel aparece un parámetro de escala más. Es finita (profundidad ≤ 4), pero multivariada.
 - **Observación [N].** G, G₁ y G₂ alcanzan su mínimo de bloque en el extremo derecho 2^j (j ≤ 16). Si se demuestra para G, todo se reduce a G(2^j) ≥ 0, que es racional y explícito. No encontré la prueba: el mismo acoplamiento aparece en la diferencia de bloque.
 - **Estado.** El núcleo no está demostrado. La refutación de la Conjetura 5 sigue siendo numérica (exacta hasta 2^17).
+
+## 2026-12-03 — Paquete de lectura
+- Nota en inglés (DRAFT) y apunte en castellano. No hay matemática nueva: se reescriben los Teoremas 1–4 y 6 (este último como esbozo) y la Conjetura 5 queda como abierta.
