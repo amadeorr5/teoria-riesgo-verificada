@@ -1,0 +1,6 @@
+alpha=0.5 beta=0.9 kappa=1.2908: min(R - W) sobre 20000 leyes al azar = 2.73e-06; m2=1.05: fórmula 1.05129 SLSQP 1.06518; m2=1.3: fórmula 1.15927 SLSQP 1.15965; m2=1.7: fórmula 1.24329 SLSQP 1.24387
+alpha=0.9 beta=0.99 kappa=3.0467: min(R - W) sobre 20000 leyes al azar = 1.37e-03; m2=1.05: fórmula 1.05129 SLSQP 1.05814; m2=1.3: fórmula 1.35667 SLSQP 1.36847; m2=1.7: fórmula 2.20397 SLSQP 2.21426
+alpha=0.7 beta=0.8 kappa=1.3930: min(R - W) sobre 20000 leyes al azar = 1.22e-06; m2=1.05: fórmula 1.05129 SLSQP 1.05814; m2=1.3: fórmula 1.21528 SLSQP 1.21631; m2=1.7: fórmula 1.32884 SLSQP 1.33043
+alpha=0.3 beta=0.7 kappa=0.7212: min(R - W) sobre 20000 leyes al azar = 8.48e-06; m2=1.05: fórmula 0.92549 SLSQP 0.92602; m2=1.3: fórmula 0.81748 SLSQP 0.81878; m2=1.7: fórmula 0.72120 SLSQP 0.72318
+alpha=0.1 beta=0.5 kappa=0.3706: min(R - W) sobre 20000 leyes al azar = 2.27e-05; m2=1.05: fórmula 0.80097 SLSQP 0.80165; m2=1.3: fórmula 0.51249 SLSQP 0.51415; m2=1.7: fórmula 0.37063 SLSQP 0.37063
+alpha=0.95 beta=0.99 kappa=3.5934: min(R - W) sobre 20000 leyes al azar = 2.20e-03; m2=1.05: fórmula 1.05129 SLSQP 1.05814; m2=1.3: fórmula 1.35667 SLSQP 1.36847; m2=1.7: fórmula 2.20397 SLSQP 2.21426

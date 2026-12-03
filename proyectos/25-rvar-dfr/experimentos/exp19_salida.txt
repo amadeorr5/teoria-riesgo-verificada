@@ -1,0 +1,36 @@
+--- alpha=0.5 beta=0.9: NWUE umbral sup e^a+e^-a=2.5000, inf e^b+e^-b=10.1000
+  NWUE m2=2.2: sup fórmula 1.43316 SLSQP 1.42942 | inf fórmula 1.15758 SLSQP 1.15799
+  NWUE m2=2.6: sup fórmula 1.59764 SLSQP 1.54766 | inf fórmula 0.98797 SLSQP 0.98879
+  NWUE m2=4.0: sup fórmula 1.59764 SLSQP 1.54766 | inf fórmula 0.60292 SLSQP 0.60512
+  DMRL m2=1.2000: sup fórmula 1.43838 SLSQP 1.43582 | inf SLSQP 1.13004
+  DMRL m2=1.5000: sup fórmula 1.69315 SLSQP 1.68908 | inf SLSQP 1.20562
+  DMRL m2=1.7500: sup fórmula 1.51986 SLSQP 1.51813 | inf SLSQP 1.25183
+  DMRL m2=1.9000: sup fórmula 1.34250 SLSQP 1.34245 | inf SLSQP 1.27587
+  azar: NWUE max(R - V) = -3.04e-02, max(W - R) = -4.96e-02; DMRL max(R - V) = -3.11e-03
+--- alpha=0.3 beta=0.7: NWUE umbral sup e^a+e^-a=2.1286, inf e^b+e^-b=3.6333
+  NWUE m2=2.2: sup fórmula 0.79310 SLSQP 0.76232 | inf fórmula 0.55651 SLSQP 0.55731
+  NWUE m2=2.6: sup fórmula 0.79310 SLSQP 0.76232 | inf fórmula 0.32260 SLSQP 0.32631
+  NWUE m2=4.0: sup fórmula 0.79310 SLSQP 0.76232 | inf fórmula 0.00000 SLSQP 0.05161
+  DMRL m2=1.2000: sup fórmula 1.29122 SLSQP 1.26666 | inf SLSQP 0.85223
+  DMRL m2=1.3000: sup fórmula 1.35667 SLSQP 1.31840 | inf SLSQP 0.81902
+  DMRL m2=1.6500: sup fórmula 0.90739 SLSQP 0.90735 | inf SLSQP 0.73361
+  DMRL m2=1.9000: sup fórmula 0.76834 SLSQP 0.76799 | inf SLSQP 0.72120
+  azar: NWUE max(R - V) = -3.08e-02, max(W - R) = -5.16e-02; DMRL max(R - V) = -1.88e-03
+--- alpha=0.9 beta=0.99: NWUE umbral sup e^a+e^-a=10.1000, inf e^b+e^-b=100.0100
+  NWUE m2=2.2: sup fórmula 3.57958 SLSQP nan | inf fórmula 2.73869 SLSQP nan
+  NWUE m2=2.6: sup fórmula 4.25801 SLSQP nan | inf fórmula 2.42703 SLSQP 2.42936
+  NWUE m2=4.0: sup fórmula 5.81921 SLSQP nan | inf fórmula 1.88769 SLSQP 1.89356
+  DMRL m2=1.2000: sup fórmula 2.08545 SLSQP 2.08439 | inf SLSQP 1.24903
+  DMRL m2=1.9000: sup fórmula 3.30259 SLSQP 3.29864 | inf SLSQP 2.89187
+  DMRL m2=1.9500: sup fórmula 3.22557 SLSQP 3.22532 | inf SLSQP 2.97275
+  DMRL m2=1.9000: sup fórmula 3.30259 SLSQP 3.29864 | inf SLSQP 2.89187
+  azar: NWUE max(R - V) = -4.31e-01, max(W - R) = -4.79e-02; DMRL max(R - V) = -4.91e-03
+--- alpha=0.1 beta=0.5: NWUE umbral sup e^a+e^-a=2.0111, inf e^b+e^-b=2.5000
+  NWUE m2=2.2: sup fórmula 0.37638 SLSQP 0.37063 | inf fórmula 0.19266 SLSQP 0.19635
+  NWUE m2=2.6: sup fórmula 0.37638 SLSQP 0.37063 | inf fórmula 0.00000 SLSQP 0.04905
+  NWUE m2=4.0: sup fórmula 0.37638 SLSQP 0.37063 | inf fórmula 0.00000 SLSQP 0.04905
+  DMRL m2=1.2000: sup fórmula 0.95813 SLSQP 0.92577 | inf SLSQP 0.60330
+  DMRL m2=1.1000: sup fórmula 1.10536 SLSQP 1.07323 | inf SLSQP 0.71949
+  DMRL m2=1.5500: sup fórmula 0.58583 SLSQP 0.58288 | inf SLSQP 0.37063
+  DMRL m2=1.9000: sup fórmula 0.41265 SLSQP 0.41211 | inf SLSQP 0.37063
+  azar: NWUE max(R - V) = -5.75e-03, max(W - R) = -4.91e-02; DMRL max(R - V) = -2.68e-04

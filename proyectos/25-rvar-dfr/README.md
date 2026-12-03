@@ -25,7 +25,11 @@
 - **NWU ⟺ g superaditiva [D]** (la recíproca, por la revisión 5). Con un LP (exp13), el sup coincide con el de DFRA en 3 de 4 pares; en (0,9; 0,99) queda 5·10⁻³ por encima, dentro de la relajación de la grilla. Conjetura [C].
 - **NWU: la conjetura sup_NWU = sup_DFRA es falsa [D] (§3.10, 2026-12-03), revisado** (`revision_6.md`, 4a958c8; O1–O6 aplicadas, nota y apunte recompilados). La ley geométrica (g = (α/(1−α))⌊y/a⌋) es NWU y da RVaR = α/(1−α) si b ≤ 2a, por encima de DFRA cuando δ > (1−α)(1+y_α); por ejemplo, 9 > 7,901 en (0,9; 0,95). En (0,9; 0,99), una familia rampa–meseta da 9,2646 > 9,2253. El sup exacto sigue abierto [C]: está en [9,2646; 9,635] según los LP de exp14.
 - **NWU, Teorema 8 [D] (§3.11, 2026-12-03), revisado** (`revision_7.md`, 4c8d173; R1–R5 aplicadas; en la nota es la Proposición `prop:nwu`, y también está en el apunte): sup_NWU RVaR_{α,β} = α/(1−α) (geométrica) si y sólo si β ≤ β* = α + α²(1−α)/(2−α). La prueba de (a) usa un certificado dual explícito (k-tuplas g(ka+Z) ≥ k g(a+Z/k), con pesos (1−q)²q^{k−1}), y la de (b) una perturbación de segundo orden de la escalera. La conjetura C1 de la §3.10 era falsa tal como estaba enunciada: por ejemplo, en (0,9; 0,98) la familia da 9,0306 > 9.
-- **Abierto:** sup exacto de NWU para β > β* (conjetura C2 de la §3.10; en (0,9; 0,95) el sup es exactamente 9), NWUE/IMRL/DMRL con segundo momento, e inf de NBUE. **En pausa desde el 2026-12-03 (el prover pasó a R33, proyecto 31).**
+- **NWUE y DMRL con media y segundo momento: Teorema 9 (§3.12) [D, N], sin revisión** (2026-12-03).
+  - Clave: con M = τ′ (τ(y) = TVaR_{1−e^{−y}}), RVaR = 1 + ∫wM es lineal y **E X² = 1 + ∫M²e^{−y}** (Lema C). NWUE ⟺ M ≥ 1 con Me^{−y} no creciente; DMRL ⟺ M no creciente en [0,1].
+  - NWUE: sup = κ + r − ln(1+r), r = √(e^{a}(m₂−2)), hasta m₂ = e^{a}+e^{−a}; inf = b − ln(1+r_b) o κ − c_b(r_b − ln(1+r_b)), r_b = √(e^{b}(m₂−2)), y 0 desde m₂ = e^{b}+e^{−b}. Formas cerradas, por certificado de Lagrange.
+  - DMRL: sup = 1 + a√((m₂−1)/α) si m₂ ≤ 1+α; después, una minimización escalar (no convexa, reducida por puntos extremos). inf = 1 − √(s/β)(1−κ) si κ ≤ 1; si κ ≥ 1, la misma minimización escalar con otros parámetros.
+- **Abierto:** sup exacto de NWU para β > β* (conjetura C2 de la §3.10; en (0,9; 0,95) el sup es exactamente 9), IMRL con segundo momento, e inf de NBUE.
 - **Paquete:** nota en inglés (BORRADOR) y apunte en español en `nota/` y `apunte/`.
 **Inicio:** 2026-12-03
 

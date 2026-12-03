@@ -111,3 +111,10 @@
 - exp17/17b/18 lo confirman: los umbrales numéricos coinciden con β* con 5 cifras en α = 0,8, 0,9 y 0,95.
 - **C1 como estaba enunciada es falsa** (contraejemplos (0,9; 0,98) y (0,75; 0,9)). Se reemplaza por el Teorema 8, que no tiene revisión.
 - NWUE/DMRL con segundo momento: no empezado en esta sesión.
+
+## Intento 11 (2026-12-03): NWUE y DMRL con segundo momento (Teorema 9, §3.12)
+- Observación clave: E X² = 1 + ∫M²e^{−y} con M = τ′. Con eso RVaR es lineal en M y el segundo momento es cuadrático, sobre clases convexas (NWUE: φ = Me^{−y} no creciente y ≥ e^{−y}; DMRL: M no creciente en [0,1]).
+- NWUE sup e inf, y DMRL sup (m₂ ≤ 1+α) e inf (κ ≤ 1): problemas convexos, certificados de Lagrange con bloques constantes. Formas cerradas.
+- DMRL sup (m₂ ≥ 1+α) e inf (κ ≥ 1): la restricción activa es "Q ≥ s" (no convexa). Se reduce por puntos extremos (Bauer; medidas con dos átomos) a una minimización escalar. Para el inf, la desigualdad W(t) ≥ min(t, κ−1) y la convexidad de φ^{−1} descartan los otros puntos extremos.
+- Tropiezo: al principio numeré los scripts exp15–exp18, que ya existían (exp15_dual_nwu, exp16_dual_tuplas, exp18_teorema_nwu). Sobrescribí `exp18_salida.txt` y lo restauré con git; los scripts nuevos quedaron como exp19–exp21.
+

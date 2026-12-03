@@ -669,6 +669,96 @@ que es > 0 para t chico exactamente cuando β > β*. □
 - Para β > β*, el sup exacto. La conjetura C2 de la §3.10 (máximo de la familia rampa–meseta) sigue en pie, sin prueba.
 - En el límite β → β*⁺ el óptimo de la familia tiende a la escalera (t → 0).
 
+## 3.12 NWUE y DMRL con media y segundo momento: Teorema 9 [D, N] sin revisión (2026-12-03)
+
+**Notación.** Como en la §3.9: a = y_α, b = y_β, δ = (1−β)(b−a)/(β−α), κ = 1 + a − δ, y además c_b := e^{−b}/(β−α) = (1−β)/(β−α) (c_b := 0 si β = 1) y s := m₂ − 1. Usamos τ(y) = TVaR_{1−e^{−y}}(X) y M = τ′ (derivada izquierda; M(y) = τ(y) − g(y)).
+
+**Lema C (RVaR y segundo momento en M) [D].** Para X ≥ 0 con media 1 y E X² < ∞:
+- RVaR_{α,β} = 1 + ∫ w M dy, con w = 1 en [0,a), w = −c_b en [a,b) y w = 0 en [b,∞). (De la §3.9: (β−α)RVaR = e^{−a}τ(a) − e^{−b}τ(b), τ = 1 + ∫M, y e^{−a} − e^{−b} = β − α.)
+- **E X² = 1 + ∫₀^∞ M(y)² e^{−y} dy.** Prueba: g = τ − M en casi todo punto y d(τ²e^{−y}) = (2τM − τ²)e^{−y}dy, así que ∫₀^Y g²e^{−y} = 1 − τ(Y)²e^{−Y} + ∫₀^Y M²e^{−y}. Además τ(Y)²e^{−Y} = P(X > q)·E[X | X > q]² ≤ E[X²; X > q] → 0 (Cauchy–Schwarz). □
+
+**Las clases en M** (Lema B de la §3.9 y g = τ − M):
+- g no decreciente ⟺ dM ≤ M dy como medidas ⟺ φ := M e^{−y} no creciente (M es BV, diferencia de monótonas). g(0+) ≥ 0 ⟺ M(0+) ≤ 1.
+- **NWUE** ⟺ M ≥ 1. En φ: φ no creciente, e^{−y} ≤ φ ≤ 1. (Átomo en 0 admitido, como en el Teorema 6.)
+- **DMRL** ⟺ M no creciente con 0 ≤ M ≤ 1 (con P(X>0) = 1, como en el Teorema 6).
+- Recíprocamente, toda M así con ∫M²e^{−y} < ∞ da una ley de la clase con media 1: τ = 1 + ∫M cumple τ(y) ≤ 1 + C e^{y/2}, así que e^{−y}τ → 0.
+- En particular NWUE ⇒ m₂ ≥ 2 y DMRL ⇒ m₂ ≤ 2 (M ≥ 1, resp. M ≤ 1), con igualdad sólo en Exp(1).
+
+En las dos clases el problema es: optimizar una funcional lineal en M sobre un convexo, con la restricción cuadrática ∫M²e^{−y} = s.
+
+**Teorema 9.** Sean 0 < α < β ≤ 1 y media 1.
+
+**(a) NWUE, sup** (m₂ ≥ 2). Sea r := √(e^{a}(m₂ − 2)).
+- Si m₂ ≤ e^{a} + e^{−a}: **sup RVaR = κ + r − ln(1 + r)**, alcanzado sólo por M* = 1 en [0,c), e^{y−c} en [c,a), 1 después, con c = a − ln(1+r). La ley: X = E si E < c; X = c si c ≤ E < a; X = E + r − ln(1+r) si E ≥ a (E ~ Exp(1)). Es decir, Exp(1) truncada, un átomo en c de masa e^{−a}r, y una exponencial corrida.
+- Si m₂ ≥ e^{a} + e^{−a}: sup = 1/(1−α) − δ (el del Teorema 6(a), r = e^{a} − 1, c = 0). Con "= m₂" se alcanza subiendo M después de b (después de a si β = 1), lo que no cambia RVaR.
+
+**(b) NWUE, inf** (m₂ ≥ 2, β < 1). Sea r_b := √(e^{b}(m₂ − 2)) y c := b − ln(1 + r_b).
+- Si m₂ ≥ e^{b} + e^{−b}: inf = 0 (el del Teorema 6(a)).
+- Si no, y c ≤ a (es decir r_b ≥ e^{b−a} − 1): **inf RVaR = c = b − ln(1 + r_b)**.
+- Si no (c ≥ a): **inf RVaR = κ − c_b (r_b − ln(1 + r_b))**.
+- El minimizador es único: la misma forma que en (a) con b en lugar de a (M* = 1 en [0,c), e^{y−c} en [c,b), 1 después).
+- Con β = 1: inf = κ = 1 + a para todo m₂ ≥ 2 (NWUE ⇒ X ≥_cx Exp(1)).
+
+**(c) DMRL, sup** (1 ≤ m₂ ≤ 2).
+- Si m₂ ≤ 1 + α: **sup RVaR = 1 + a√((m₂ − 1)/α)**, alcanzado sólo por M = K·1{y<a}, K = √((m₂−1)/α): X = (1 − K) + K·L_a, con L_a el rayo DMRL de la §3.9 (en el sentido de los cuantiles).
+- Si 1 + α ≤ m₂ ≤ 2 y β < 1: con L := b − a y ε := e^{a}(2 − m₂) ∈ [0, 1],
+  **sup RVaR = 1 + a − c_b · min_{0 ≤ d ≤ D} [d + (L − d)√(1 − εe^{d})]**, D := min(L, ln(1/ε)).
+  Lo alcanza M = 1 en [0, a+d*), n = √(1 − εe^{d*}) después: X = E si E < a + d*, X = a + d* + (1 − n) + n(E − a − d*) si no. El mínimo puede estar en el interior (exp20), así que es una ecuación escalar, como el régimen mixto del Teorema 2.
+- Con β = 1: sup = 1 + a para m₂ ≥ 1 + α.
+
+**(d) DMRL, inf** (1 ≤ m₂ ≤ 2, β < 1).
+- Si κ ≤ 1: **inf RVaR = 1 − √(s/β)(1 − κ)** si s ≤ β, y **= κ** si s ≥ β. El minimizador para s ≤ β es M = K·1{y<b}, K = √(s/β): X = (1 − K) + K·L_b.
+- Si κ ≥ 1, con k := κ − 1 ∈ [0, a]:
+  **inf RVaR = 1 + min_{0 ≤ t ≤ T} [t + (k − t)√(1 − (1 − s)e^{t})]**, T := min(k, −ln(1 − s)) (T := k si s = 1).
+  Lo alcanza M = 1 en [0,t*), μ = √(1 − (1−s)e^{t*}) después: X = E si E < t*, X = t* + (1 − μ) + μ(E − t*) si no. Casos extremos: t* = 0 da X = (1 − √s) + √s·E, con valor 1 + k√s; μ = 0 da la exponencial truncada en t* = −ln(1−s), con valor 1 + t*.
+- Es la misma función que en (c), con (ε, L) ↦ (1 − s, k).
+
+### Pruebas
+
+*Convexidad.* En (a), (b) y en (d) con κ ≤ 1, el conjunto factible en φ (o en M) es convexo y la funcional es lineal, así que basta un certificado de Lagrange: si φ* es factible con Q(φ*) = s y minimiza L(φ) = ±∫w e^{y}φ + (μ/2)∫φ²e^{y} (μ > 0) sobre el convexo sin la restricción cuadrática, entonces es óptimo para "Q ≤ s", y por lo tanto para "Q = s". La condición de primer orden es ∫G(φ − φ*) ≥ 0 para todo φ factible, con G la derivada de L. L es estrictamente convexa, así que el óptimo es único.
+
+*Bloques.* Para un tramo [u,v) donde φ* es constante, las perturbaciones h = φ − φ* son no crecientes en [u,v). Escribiendo h(y) = h(v−) + ℓ((y,v)) con ℓ ≥ 0, ∫_u^v G h = h(v−)∫_u^v G + ∫ℓ(dt)∫_u^t G. Alcanza entonces ∫_u^v G = 0 y ∫_u^t G ≥ 0 para t ∈ [u,v]. Donde φ* está en la cota inferior (h ≥ 0) alcanza G ≥ 0.
+
+*(a).* Minimizamos −∫we^{y}φ + (μ/2)∫φ²e^{y}, con μ = e^{c}. Entonces G = e^{y}(−w + μφ*):
+- [0,c): φ* = e^{−y} (cota), G = e^{c} − e^{y} ≥ 0;
+- [c,a): G = e^{y}(−1 + e^{c}e^{−c}) = 0;
+- [a,b): φ* = e^{−y}, G = c_b e^{y} + e^{c} > 0; [b,∞): G = e^{c} > 0.
+Valor: 1 + ∫_0^a M* − c_b(b−a) = c + e^{a−c} − δ. Segundo momento: 1 + (1 − e^{−c}) + e^{−2c}(e^{a} − e^{c}) + e^{−a} = 2 + e^{−a}r² con e^{a−c} = 1 + r. □
+
+*(b).* Minimizamos ∫we^{y}φ + (μ/2)∫φ²e^{y}; φ* = e^{−min(y,c)} en [0,b), e^{−y} después. G = e^{y}(w + μφ*).
+- c ≤ a: en [0,c), G = e^{y} + μ > 0 (cota). Bloque [c,b): μ se elige con ∫_c^b G = 0, es decir μe^{−c}(e^{b} − e^{c}) = c_b(e^{b} − e^{a}) − (e^{a} − e^{c}) = e^{c} > 0 (usando c_b(e^{b} − e^{a}) = e^{a}). G > 0 en [c,a) y G < 0 en [a,b) (porque μe^{−c} < c_b), así que las integrales parciales son ≥ 0. En [b,∞), G = μ > 0 (cota).
+- c ≥ a: μ = c_b e^{c}. En [0,a), G = e^{y} + μ > 0; en [a,c), G = c_b(e^{c} − e^{y}) > 0 (cota); en [c,b), G = 0; en [b,∞), G = μ > 0.
+- Valores: con c ≤ a, 1 + (c + e^{a−c} − 1) − c_b(e^{b−c} − e^{a−c}) = c, porque c_b(e^{b} − e^{a}) = e^{a}. Con c ≥ a, 1 + a − c_b(c − a + e^{b−c} − 1) = κ − c_b(r_b − ln(1+r_b)). El segundo momento es 2 + e^{−b}r_b², como en (a). □
+
+*(c), primer régimen.* Minimizamos −∫wM + (μ/2)∫M²e^{−y} sobre M no creciente en [0,1]; M* = K en [0,a), 0 después. G = −w + μM*e^{−y}. Bloque [0,a): G = −1 + μKe^{−y} es decreciente; μ se elige con ∫_0^a G = 0, y entonces las integrales parciales son ≥ 0. En [a,∞), M* = 0 está en la cota inferior (h ≥ 0) y G ≥ 0 (G = c_b en [a,b), 0 después). La cota superior M ≤ 1 no se activa (K ≤ 1). □
+
+*(c), segundo régimen (no convexo).* La restricción activa es "Q ≥ s".
+1. sup sobre {Q = s} = sup sobre {Q ≥ s}: dada M con Q(M) > s, escalar M en [a,∞) hacia 0 sube RVaR (w ≤ 0 ahí) y baja Q continuamente hasta Q(M·1_{[0,a)}) ≤ α ≤ s.
+2. Se puede tomar M = 1 en [0,a): sube RVaR y Q y conserva la monotonía.
+3. Queda: minimizar ∫_0^L N(z)dz sobre N no creciente en [0,1] con ∫_0^∞ N²e^{−z} ≥ θ := e^{a}(s − α) = 1 − ε (N(z) = M(a+z)).
+4. Para cada costo C, el máximo de Q (convexa y continua) sobre la rebanada {∫_0^L N = C} (convexa y compacta en L¹(e^{−z})) se alcanza en un punto extremo (Bauer). Como N(z) = ρ((z,∞]) con ρ una probabilidad en [0,∞] (masa en 0 = déficit), los puntos extremos tienen ρ con a lo sumo dos átomos: N = λ1{z<d₁} + (1−λ)1{z<d₂}, d₁ ≤ d₂.
+5. Si d₂ ≥ L, se pasa d₂ a ∞ (mismo costo, Q mayor): N = 1 en [0,d), n después.
+6. Si d₂ < L: N = 1 en [0,d₁), v en [d₁,d₂), 0 después. Con costo fijo c = v(d₂ − d₁), la contribución a Q es c²(e^{−d₁} − e^{−d₂})/(d₂ − d₁)², que decrece en la longitud ℓ = d₂ − d₁ ≥ c (porque (1 − e^{−ℓ})/ℓ² decrece). El mejor es ℓ = c, v = 1: el caso n = 0 de 5.
+7. En la familia de 5, Q ≥ θ ⟺ n² ≥ 1 − εe^{d}, y el costo es d + n(L − d). □
+
+*(d), κ ≤ 1.* Minimizamos ∫wM + (μ/2)∫M²e^{−y}; M* = K·1{y<b}. G = w + μKe^{−y} en el bloque [0,b), con μ tal que ∫_0^b G = 0, es decir μKβ = 1 − κ (porque ∫_0^b w = a − δ = κ − 1). Las integrales parciales son ≥ 0: en [0,a] crecen, y en [a,b] la función t ↦ ∫_0^t G es cóncava y vale ≥ 0 en los dos extremos. En [b,∞), G = 0 y M* = 0. Con s ≥ β, el valor κ (mínimo de sólo media) se alcanza con M = 1 en [0,b) y una cola no creciente después que lleve Q a s (w = 0 ahí). Con κ = 1 el inf es 1 para todo m₂. □
+
+*(d), κ ≥ 1 (no convexo).* Escribimos M = ∫1{y<t}ρ(dt), con ρ una probabilidad en [0,∞] (masa en 0 = déficit). Entonces RVaR = 1 + ∫W dρ con W(t) = ∫_0^t w, y Q = ∬φ(t∧t′)ρρ con φ(t) = 1 − e^{−t}.
+1. W(t) = t en [0,a], decrece linealmente de a a k en [a,b], y vale k después. Entonces W(t) ≥ min(t,k), con igualdad en [0,k] ∪ [b,∞]. Mover la masa de (k,∞) a ∞ no sube min(t,k) y sube Q. Así el inf es el mismo restringido a ρ en [0,k] ∪ {∞}, con W = min(t,k) ahí.
+2. "= s" contra "≥ s": como W ≥ 0, escalar ρ hacia el déficit baja RVaR y Q. Las dos versiones dan el mismo inf.
+3. Puntos extremos de las rebanadas {∫W dρ = v}: ρ con a lo sumo dos átomos.
+4. Dos átomos finitos t₁ < t₂ ≤ k con pesos λ, 1−λ: Q = (1 − (1−λ)²)φ(t₁) + (1−λ)²φ(t₂) es una combinación convexa. Con ψ = φ^{−1} convexa, el rayo t* = ψ(Q) cumple t* ≤ (1 − (1−λ)²)t₁ + (1−λ)²t₂ ≤ λt₁ + (1−λ)t₂, y tiene el mismo Q. Queda dominado por un rayo.
+5. Quedan ρ = (1−μ)δ_t + μδ_∞ (t = 0 es el déficit): RVaR = 1 + (1−μ)t + μk, Q = φ(t) + μ²(1−φ(t)) = s, es decir μ = √(1 − (1−s)e^{t}). □
+
+### Controles [N]
+- `experimentos/exp19_segundo_momento.py` (salida `exp19_salida.txt`): SLSQP sobre M constante a trozos (paso 0,1) y leyes al azar de cada clase, en (α,β) ∈ {(0,5; 0,9), (0,3; 0,7), (0,9; 0,99), (0,1; 0,5)}.
+  - NWUE sup: SLSQP queda por debajo de la fórmula (error de grilla, ≤ 5·10⁻² cerca de y = 0 donde M = e^{y}); las leyes al azar nunca la superan.
+  - NWUE inf: SLSQP queda por encima, a ≤ 6·10⁻³ salvo donde el inf es 0 (5·10⁻², grilla).
+  - DMRL sup: SLSQP queda por debajo, a ≤ 4·10⁻²; las leyes al azar nunca la superan (exceso máximo −2,7·10⁻⁴).
+  - En (0,9; 0,99) SLSQP no converge en varios casos de NWUE (nan); quedan las leyes al azar.
+- `exp20_dmrl_reduccion.py`: la función d + (L − d)√(1 − εe^{d}) tiene mínimos interiores (por ejemplo L = 2, ε = 0,1: d* ≈ 1,09), así que el segundo régimen de (c) no es siempre un extremo.
+- `exp21_dmrl_inf.py` (salida `exp21_salida.txt`): DMRL inf en 6 pares (tres con κ > 1, dos con κ < 1, y (0,95; 0,99)). En 20000 leyes al azar por par (M constante a trozos, integrales exactas), RVaR − fórmula ≥ 0 siempre (mínimo entre 1·10⁻⁶ y 2·10⁻³). SLSQP (paso 0,05) queda por encima de la fórmula, a ≤ 1,4·10⁻².
+
 ## 4. Novedad
 - arXiv (2026-12-03): no hay nada posterior sobre DFR combinado con RVaR, peor caso o distorsión. Los trabajos posteriores de Zou (2604.10657, 2609.*, 2610.37025) no tratan DFR.
 - OpenAlex y Crossref: no hay versión publicada ni citas. La charla de SUSTech del 27/10/2025 trata sólo IFR.
