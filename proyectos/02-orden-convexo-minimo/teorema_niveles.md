@@ -1,9 +1,9 @@
 # Niveles $c=4,5,6,7$ ($\mathcal N_4,\dots,\mathcal N_7$) y la conjetura C3 para $L=3$
 
-Estado: **verificación por computadora completa, PENDIENTE DE REVISIÓN INDEPENDIENTE.**
+Estado: **verificación por computadora completa.** Niveles $c=4$ y $c=5$: **revisados y aceptados como demostrados, asistidos por computadora** (`revision_niveles_4_5.md`, ee1d768). Niveles $c=6$ y $c=7$: **en revisión**.
 - Las 47 + 75 + 116 + 172 clases de los niveles $c=4..7$ cierran con certificados de Farkas exactos en $\mathbb Q$, y lo mismo las 26 de $c=3$ como control.
-- Si la revisión lo confirma, junto con el Teorema R (`reduccion_niveles.md`, revisado), $c=3$ (`teorema_c3.md`, revisado), K3 y el caso $T\le1$, queda **probada (asistida por computadora) la conjetura C3 para $L=3$**: para toda familia finita de pmf no crecientes en $\{0,1,2,3\}$ existe la suma mínima en orden convexo.
-- Hasta esa revisión, C3 ($L=3$) se informa como **verificada por computadora, no revisada**.
+- Si la revisión de $c=6,7$ lo confirma, junto con el Teorema R (`reduccion_niveles.md`, revisado), $c=3$ (`teorema_c3.md`, revisado), K3 y el caso $T\le1$, queda **probada (asistida por computadora) la conjetura C3 para $L=3$**: para toda familia finita de pmf no crecientes en $\{0,1,2,3\}$ existe la suma mínima en orden convexo.
+- Hasta esa revisión, C3 ($L=3$) se informa como **verificada por computadora, con los niveles 6–7 sin revisar**.
 
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas y para escribir y correr la verificación por computadora.
 
@@ -19,6 +19,13 @@ Es la misma de `teorema_c3.md`, cambiando 3 por $c$:
 - **Catálogo.** Se toman los extremos $x$ (suma mínima) e $y$ (suma máxima) del soporte de $\bar\pi$. Las clases de pares $(x,y)$ salen de `exp67_mu_mayor_3.catalogo`. Cómo se genera y por qué es completo para todo $n$: ver la sección siguiente.
 - **Búsqueda.** Hipótesis sobre $\bar\pi$, con R1–R4 en la raíz (motor de exp65) y R5 (conjuntos incompatibles de 2 o 3 tipos, ∃ presentes ∀ ubicaciones, ciclos de hasta 5 puntos, Lema C). En cada nodo se propaga R3 a las exclusiones de rama, que es la regla de exp78, revisada en `revision_niveles.md`.
 - **Hojas.** Certificado de Farkas exacto con la monotonía (especiales con $v=0,1,2$; genéricas agregadas con $v=1,2$) y $c\le\mu\le c+1$.
+- **Qué usan las reglas de $f_c$.** Las reglas revisadas para $c=3$ (R1–R5, el Lema C y R3 propagada a las exclusiones) no usan la forma particular de $f_c$:
+  - la Σ-CM y las cotas del catálogo usan sólo que $f_c$ es **convexa**;
+  - el Lema C, R1, R2, R4 y R5 usan sólo que $\bar\pi$ minimiza lexicográficamente $(Ef_c,ES^2)$, porque un reordenamiento que mejora ese criterio contradice la optimalidad;
+  - R3 y su propagación usan sólo que $\bar\pi$ está en el interior relativo de la cara óptima;
+  - las hojas de Farkas no usan $f_c$, sólo la monotonía de las pmf y $c\le\mu\le c+1$.
+
+  Por eso las pruebas de $c=3$ valen sin cambios para cada $c$.
 
 ## El catálogo de clases: cómo se genera y por qué es completo para todo $n$
 Supongamos que (G) o (B) falla para $\bar\pi$, y sean $x$ e $y$ puntos del soporte de suma mínima y máxima.
@@ -44,7 +51,12 @@ En los dos casos, $D:=S(y)-S(x)\ge2$.
    - (G): `catalogo(c, 0..c, c+2..c+6)`, que contiene lo necesario, pues basta $S(x)\in[c-1,c]$ y $S(y)\le S(x)+3$;
    - (B): `catalogo(c, 0..c-1, {c+1})`.
 4. **Filtro `par_valido`.** Descarta los pares que admiten un intercambio de bloque que mejora estrictamente $(\sum f_c,\sum S^2)$: dos puntos así no pueden estar juntos en el soporte de un óptimo (Lema 1 / Lema C). Ese filtro incluye la Σ-CM del par.
-   - **Detalle para la revisión.** `exp77_nivel.py` arma el catálogo antes de fijar `M.f2 = fk(c)` (eso pasa dentro de `probar`), así que el filtro corre con $f_2$ en lugar de $f_c$. Comprobé que los catálogos con $f_2$ y con $f_c$ son **idénticos** para $c=3..7$ (19/7, 32/15, 48/27, 75/41 y 108/64 clases G/B, mismas clases). Igual conviene que la revisión reconstruya el catálogo por fuerza bruta con $f_c$.
+   - **El filtro no depende de $f$.** Un intercambio de bloque entre dos puntos conserva la suma total: lleva las sumas $(s_1,s_2)$ a $(s_1',s_2')$ con $s_1'+s_2'=s_1+s_2$. Sea $m=\max(s_1,s_2)$ y $m'=\max(s_1',s_2')$.
+     - Si $m'<m$, el par nuevo está mayorizado estrictamente: $\sum S^2$ baja estrictamente y $\sum f$ no sube, para **toda** $f$ convexa. Hay mejora lexicográfica.
+     - Si $m'>m$, $\sum S^2$ sube y $\sum f$ no baja. No hay mejora.
+     - Si $m'=m$, las dos sumas no cambian y el intercambio es neutro.
+
+     Así, "mejora para $(\sum f,\sum S^2)$" equivale a $m'<m$ para toda $f$ convexa, y `par_valido` es exactamente la Σ-CM del par. El catálogo es el mismo para todo $c$; que `exp77_nivel.py` lo arme con $f_2$, antes de fijar $f_c$, no cambia nada. La revisión de $c=4,5$ lo reconstruyó por fuerza bruta y es idéntico.
 5. **Dentro de cada clase.** La búsqueda acota el soporte por $S\in[S(x),S(y)]$ (extremos) y por $S\in[S(y)-3,S(x)+3]$ (Σ-CM frente a $x$ y a $y$).
 
 Así, toda violación de (G) o (B), con cualquier $n$, cae en una clase del catálogo, y cada clase se refuta con un árbol finito cuyas hojas son certificados exactos que valen para cualquier cantidad de coordenadas genéricas.
@@ -65,7 +77,7 @@ Así, toda violación de (G) o (B), con cualquier $n$, cae en una clase del cat�
 | 6 | 75 + 41 | 590 | 508 | 150 s | `exp77_c6_registro_exp83.txt.gz` |
 | 7 | 108 + 64 | 714 | 575 | 729 s | `exp77_c7_registro_exp83.txt.gz` |
 
-Salidas por clase: `exp83_nivel_c<c>.txt`. Los sha256 de los registros (texto y .gz) están en `exp83_registros_sha256.txt`. Comando: `exp83_niveles.sh`, que corre `MOTOR_R5=exp83_peso SUFIJO=_exp83 python -u exp77_nivel.py c 3 150` para $c=3..7$.
+Salidas por clase: `exp83_nivel_c<c>.txt`. Los sha256 de los registros están en `exp83_registros_sha256.txt`. Ahí la línea "(texto)" es el hash del **contenido descomprimido** del .gz, porque los .txt ya no están en el disco; la otra línea es el hash del .gz. Comando: `exp83_niveles.sh`, que corre `MOTOR_R5=exp83_peso SUFIJO=_exp83 python -u exp77_nivel.py c 3 150` para $c=3..7$.
 
 ## Re-verificación con la `hay_mejora` original (`exp84_verifica_nivel.py`)
 En exp78 y exp83, `hay_mejora` interviene sólo en dos lugares:
@@ -74,7 +86,7 @@ En exp78 y exp83, `hay_mejora` interviene sólo en dos lugares:
 
 Por cada clase se recalculan (a) con la versión original y la acelerada, y se comprueba que todo conjunto elegido en un nodo interno es incompatible con la original. Las hojas no usan `hay_mejora`: son certificados exactos sobre vivos($T$, excl).
 
-Resultado (`exp84_c3a5.txt`): $c=3$: 165 conjuntos; $c=4$: 844; $c=5$: 728. En los tres niveles las raíces son iguales, no hay fallas y todas las hojas son Farkas exacto. Para $c=6$ y $c=7$ la re-verificación se cortó a mano, sin resultado, para dejarles la CPU a los revisores: recalcular $T$ con la versión original es lento en las clases con muchos presentes. Queda a cargo de la revisión independiente, igual que el resto.
+Resultado (`exp84_c3a5.txt`, sobre los árboles **exp83** de la tabla de arriba): $c=3$: 165; $c=4$: 844; $c=5$: 728. Estos números son la **suma sobre las clases** de los incompatibles distintos de cada clase; un mismo conjunto que aparece en dos clases cuenta dos veces. En los tres niveles las raíces son iguales, no hay fallas y todas las hojas son Farkas exacto. Para $c=6$ y $c=7$ la re-verificación se cortó a mano, sin resultado, para dejarles la CPU a los revisores: recalcular $T$ con la versión original es lento en las clases con muchos presentes. Queda a cargo de la revisión independiente, igual que el resto.
 
 ## Otras corridas (concuerdan)
 - **Primera pasada con exp80** (orden de exp78), registros en `exp80_*`, `exp81_*` y `exp77_c{6,7}_registro_exp80.txt.gz`:
@@ -82,9 +94,10 @@ Resultado (`exp84_c3a5.txt`): $c=3$: 165 conjuntos; $c=4$: 844; $c=5$: 728. En l
   - c = 5, B17: 20 179 hojas;
   - c = 6: todas las clases menos G73; por ejemplo G68 con 123 029 hojas y B40 con 59 712;
   - c = 7: todas menos G107 y B63.
-  - G20 y B17 también se re-verificaron con la original (`exp82_*`).
+  - G20 y B17 de **esta** corrida (árboles exp80, con el orden de exp78) también se re-verificaron con la original (`exp82_*`): 491 y 476 incompatibles distintos. Son otros árboles que los de exp83. En los árboles exp83, la revisión de $c=4,5$ cuenta 403 incompatibles distintos en G20 y 443 en B17.
 - **exp83 por separado** cierra las tres que faltaban: c = 6 G73 (270 hojas), c = 7 G107 (182) y c = 7 B63 (310).
 
 ## Qué falta
-- Revisión independiente de `exp80_rapido.py` (argumento de simetría), de `exp83_peso.py` y de los registros, por ejemplo re-verificando hojas en aritmética exacta con código propio, como en `revision_c3.md`.
+- $c=4,5$: revisados (`revision_niveles_4_5.md`). Ahí se reconstruyó el catálogo por fuerza bruta, se re-verificaron todas las hojas y todos los nodos internos con código exacto propio, se confirmó exp80 como equivalencia exacta (0 discrepancias en 8000 estados) y coinciden los sha256.
+- $c=6,7$: revisión independiente en curso.
 - Recién después, pasar C3 ($L=3$) a "demostrado" en el README, el apunte y la nota.

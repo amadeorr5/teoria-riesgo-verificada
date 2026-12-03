@@ -1,6 +1,6 @@
 # Teorema L3: suma mínima en orden convexo para pmf no crecientes en {0,1,2,3}
 
-**Estado: prueba ASISTIDA POR COMPUTADORA. Los niveles 4–7 TODAVÍA NO tienen revisión independiente.**
+**Estado: prueba ASISTIDA POR COMPUTADORA. Los niveles 4–5 están revisados; los niveles 6–7 TODAVÍA están en revisión independiente.**
 
 | Pieza | Estado |
 |---|---|
@@ -8,9 +8,10 @@
 | K3 | asistido por computadora, revisado (`lema_sigma_cm.md`, `revision_K3.md`) |
 | Nivel $c=3$ | asistido por computadora, revisado (`teorema_c3.md`, `revision_c3.md`) |
 | Teorema R | en papel, revisado (`reduccion_niveles.md`, `revision_niveles.md`) |
-| Niveles $c=4,5,6,7$ | asistidos por computadora, **sin revisar** (`teorema_niveles.md`) |
+| Niveles $c=4,5$ | asistidos por computadora, revisados (`teorema_niveles.md`, `revision_niveles_4_5.md`) |
+| Niveles $c=6,7$ | asistidos por computadora, **en revisión** (`teorema_niveles.md`) |
 
-Hasta que se revisen los niveles 4–7, el teorema se informa como "verificado por computadora, no revisado".
+Hasta que se revisen los niveles 6–7, el teorema se informa como "verificado por computadora, con los niveles 6–7 sin revisar".
 
 Autor: Amadeo Rodríguez Ribas (Facultad de Ciencias Económicas, Universidad de Buenos Aires; ORCID 0009-0006-9363-9605). La IA se usó para explorar y probar ideas, y para escribir y correr la verificación por computadora.
 
@@ -43,9 +44,9 @@ Es la conjetura C3 del proyecto para soporte $\{0,..,3\}$ ($L=3$), en su versió
     | 6 | 116 | 590 | 508 |
     | 7 | 172 | 714 | 575 |
 
-    Los registros, con nodos internos y sha256, están en `experimentos/exp83_registros_sha256.txt`.
+    Los registros, con nodos internos, están en `experimentos/exp77_c<c>_registro_exp83.txt.gz`, y sus sha256 en `experimentos/exp83_registros_sha256.txt` (la línea "(texto)" es el hash del contenido descomprimido). Las reglas sólo usan la convexidad de $f_c$ y la optimalidad lexicográfica de $\bar\pi$, y el catálogo no depende de $c$ (ver `teorema_niveles.md`).
   - **Minimalidad.** Toda variable entera con media $\mu$ domina en orden convexo a la ley entera de dos puntos consecutivos con esa media.
 
 ## Qué falta
-- Revisión independiente de los niveles 4–7 (en curso): catálogo, `exp80_rapido.py`, `exp83_peso.py` y re-verificación exacta de hojas y nodos internos.
+- Niveles 4–5: revisados (`revision_niveles_4_5.md`). Niveles 6–7: revisión independiente en curso.
 - Después: apunte, nota y, si es viable, Lean para las partes en papel (Teorema R, caso $T\le1$).
