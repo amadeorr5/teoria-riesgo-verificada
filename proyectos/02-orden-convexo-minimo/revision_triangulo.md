@@ -14,7 +14,7 @@
 | # | Afirmación | Veredicto |
 |---|---|---|
 | 1 | (T) = PRL, Prop. 15 | **Enunciado correcto y bien citado** (Prop. 15 en arXiv v3). La prueba de arXiv v3 es un esbozo con un error verificable en los pesos del caso 1, que se puede reparar. Mi verificación propia: 455/455 ternas con C ≤ 12, y n = 4, 5 en muestra, sin discrepancias |
-| 2 | (T) impar ⟺ C ≤ A+B+1 | **Correcto** |
+| 2 | (T) impar ⟺ C ≤ A+B+1 | **Enunciado correcto.** Suficiencia correcta. La línea de necesidad está mal escrita: tal como está daría C ≤ A+B−1. Se arregla en una línea |
 | 3 | (A1) de D_L para todo L | **Correcto.** El polígono vale automáticamente y el caso impar se resuelve agregando U_1. Lo que falta para D_L con L general es sólo (A2) |
 | 4 | (N), m1, m2, Lema R, bases, estado | **Todo correcto.** Re-verifiqué una muestra de certificados (303 LPs) con 0 discrepancias. "D_L para todo L [C]" es exacto |
 
@@ -80,7 +80,9 @@ En los casos "no" la necesidad está probada a mano (abajo). La infactibilidad d
 - Eso existe: la ley de U_A ∗ U_1 no es U_{A+1}, pero sí hay un acoplamiento de (X, E) con X + E ~ U_{A+1}. Es el caso m1 con (p, q) = (1, A) y j = 0, por (T) par con la terna (1, A, A+1).
 - Entonces S = m + ½ − E ∈ {m−½, m+½}. ✓
 
-**Necesidad.** Con Z = C (probabilidad > 0) hace falta X + Y ∈ {m−½−C, m+½−C}, y alguno de los dos tiene que ser ≥ 0. Eso da m+½−C ≥ 0, es decir C ≤ A+B+1. ✓ El texto escribe sólo la cota con m−½; conviene citar la de m+½, que es la que da exactamente C ≤ A+B+1.
+**Necesidad.** Con Z = C (probabilidad > 0) hace falta X + Y ∈ {m−½−C, m+½−C}, y alguno de los dos tiene que ser ≥ 0. Eso da m+½−C ≥ 0, es decir C ≤ A+B+1. ✓
+
+El texto, en cambio, escribe "X+Y ≥ m−½−C = (A+B−C−1)/2 ≥ 0". Eso exigiría C ≤ A+B−1, y es falso: las ternas con C = A+B y C = A+B+1 son factibles y están certificadas. La cota correcta es X+Y ≥ 0 con X+Y = s − C para algún s ≤ m+½.
 
 ## 3. (A1) para todo L
 
@@ -142,5 +144,5 @@ Para cada L fijo, D_L sigue siendo una verificación finita (Lema 3 de `DL.md`),
 ## Correcciones pedidas
 1. **§2 (atribución).** arXiv:2605.00816 es de Keevash y Lim; Lepsveridze–Sun es la fuente del método que ellos usan.
 2. **§1/§2 (prueba de PRL).** Decir que la prueba de arXiv v3 de la Prop. 15 tiene un error de masa en el caso 1 (reparable: el resto es Unif{1..ℓ−1}) y erratas en los casos 2 y 3. Antes de rotular (T) como [D por cita] en una nota, chequear el apéndice de la versión publicada en OR, o escribir una prueba propia.
-3. **§1, (T) impar, necesidad** (menor). Usar la cota con m+½ (X + Y ≥ m+½−C), que es la que da C ≤ A+B+1.
+3. **§1, (T) impar, necesidad.** La línea tal como está es incorrecta: daría C ≤ A+B−1. Reemplazarla por: "con Z = C, X + Y = s − C para algún s ∈ {m−½, m+½}, así que m+½ ≥ C, es decir C ≤ A+B+1".
 4. **§3** (opcional). Decir que el Lema 3 de `DL.md` ya no hace falta para (A1), y que la reducción de n > 3 a n = 3 de PRL funciona fusionando los dos menores.
