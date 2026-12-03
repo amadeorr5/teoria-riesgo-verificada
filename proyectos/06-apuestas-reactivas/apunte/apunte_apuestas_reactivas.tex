@@ -1,0 +1,298 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+% paleta (Okabe-Ito)
+\definecolor{cizq}{HTML}{0072B2}
+\definecolor{cder}{HTML}{D55E00}
+\definecolor{cver}{HTML}{009E73}
+\definecolor{cros}{HTML}{CC79A7}
+\definecolor{cgris}{HTML}{9E9E9E}
+\definecolor{ctxt}{HTML}{333333}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{Apuestas reactivas y particiones binarias con pesos\\[3pt]
+\large El umbral de $N(z)\le1$: una cota certificada $p^*<0.4993$\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Las Secciones~\ref{sec:juego}--\ref{sec:dicot} exponen el trabajo de Guha
+Roy, Peres, Qin y Zuo y lo citan. Las Secciones~\ref{sec:estructura}--\ref{sec:conj} contienen
+resultados propios del proyecto 06 (la estructura del umbral, la serie $g$ y el certificado entero
+$p^*<0.4993$, revisado internamente en una ronda adversarial) y conjeturas marcadas como tales.
+Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{El juego}\label{sec:juego}
+% =====================================================================
+
+\begin{idea}
+Un jugador empieza con capital $x$ y apuesta $1$. Si gana, duplica la apuesta; si pierde, la divide
+por dos. Pero nunca puede apostar más de lo que tiene. Cada ronda se gana con probabilidad $p$. ¿Con
+qué probabilidad $f(x,p)$ no se arruina nunca? Guha Roy, Peres, Qin y Zuo \cite{GPQZ2025} prueban
+que $f(x,p)>0$ exactamente cuando $x>2$ y $p<1/2$, y que un juego \emph{más favorable} baja la
+probabilidad de sobrevivir.
+\end{idea}
+
+La regularidad de $f(\cdot,p)$ en el capital inicial es singular: $f$ es continua y creciente pero
+no tiene densidad. La pregunta natural es cuán ``Hölder'' es: ¿vale
+$f(x+r,p)-f(x,p)\le C\,r^\beta$, y con qué $\beta$? Cerca de $x=2$ el exponente es
+$a(p)=-\log_2(1-p)$, y el problema es si ese exponente de borde vale en todos lados.
+
+% =====================================================================
+\section{La serie \texorpdfstring{$V$}{V} y la función \texorpdfstring{$N$}{N}}\label{sec:serie}
+% =====================================================================
+
+Sea $q=1-p$ y $t=pq\in(0,1/4)$. Todo depende de $p$ sólo a través de $t$. Definimos
+\[
+V(x)=\frac{1}{1-t\,x\,V(x^2)},\qquad V(0)=1,\qquad
+P(x)=\prod_{j\ge0}V\bigl(x^{2^j}\bigr)=\sum_{z\ge0}N(z)x^z .
+\]
+La ecuación $P(x)=V(x)P(x^2)$ es la que más se usa. Desarmando el producto,
+$N(z)=\sum\prod_jv_{a_j}$ sobre todas las escrituras $z=\sum_ja_j2^j$ con $a_j\ge0$: una
+\emph{función de partición binaria con pesos}. Sin pesos, es la función de Mahler \cite{Mahler1940},
+que crece como $\exp(\Theta(\log^2z))$. Con pesos, la pregunta es si $N$ queda acotada.
+
+\begin{ejemplo}
+$v_0=1$, $v_1=t$, $v_2=t^2$, $v_3=t^2+t^3$. Entonces $N(1)=t$, $N(2)=t+t^2$, $N(3)=2t^2+t^3$ y
+$N(4)=t+t^2+3t^3+t^4$.
+\end{ejemplo}
+
+% =====================================================================
+\section{La dicotomía}\label{sec:dicot}
+% =====================================================================
+
+\begin{teorema}[{\cite[Corolario~5.4]{GPQZ2025}}]
+Ocurre exactamente una de dos cosas:
+\begin{enumerate}
+\item $N(z)\le1$ para todo $z$, y entonces $f(x+r,p)-f(x,p)\le r^{a(p)}$ para todo $x\ge2$, $r>0$;
+\item $N(m_0)>1$ para algún $m_0$, y entonces el exponente global es estrictamente menor que $a(p)$,
+      y $\sup_zN(z)=\infty$.
+\end{enumerate}
+\end{teorema}
+
+\begin{conexion}[Conexión: por qué un solo coeficiente alcanza]
+Si $N(m_0)>1$ con $m_0<2^s$, repitiendo el bloque de $s$ dígitos $k$ veces se obtiene
+$N\bigl(m_0\sum_{i<k}2^{si}\bigr)\ge N(m_0)^k\to\infty$: los $k$ bloques son independientes y cada
+uno aporta un factor $N(m_0)>1$. Un solo coeficiente mayor que $1$ crece geométricamente.
+\end{conexion}
+
+Los autores certifican $N(2^{1300})>1$ para $0.49998\le p<1/2$ y preguntan para qué $p$ vale
+$N\le1$ en todo $z$ \cite[§5]{GPQZ2025}.
+
+% =====================================================================
+\section{Estructura del umbral}\label{sec:estructura}
+% =====================================================================
+
+\paragraph{Acarreos.} Por la fórmula (5.7) de \cite{GPQZ2025},
+$N(m)=\sum_\alpha t^{|\alpha|}\prod_j\binom{\alpha_{j-1}+\alpha_j}{\alpha_j}$ sobre los perfiles
+$\alpha$ con $\sum\alpha_j2^j=m$. Si $b_j$ son los bits de $m$, los acarreos
+$c_{j+1}=(\alpha_j+c_j-b_j)/2$ son enteros $\ge0$ y $|\alpha|=b(m)+\sum c_j$. Un bloque de acarreos
+positivos sólo puede terminar en un bit $1$.
+
+\begin{proposicion}[proyecto 06]
+Cada $N(z)$ es un polinomio en $t$ con coeficientes $\ge0$. Por eso los $p$ buenos forman un
+intervalo $(0,p^*]$. Además $N(z)\le8t/(1-16t)$ para $z\ge1$, de donde
+$p^*\ge(1-\sqrt{5/6})/2\approx0.0436$.
+\end{proposicion}
+
+\begin{proposicion}[proyecto 06]
+$N(2z)\ge N(z)$. Así $N(2^k)$ crece hacia un límite $g(t)=\sum_nc_nt^n$, con
+$c_n=1,1,3,7,23,63,231,729,2595,\dots$, y $p^*$ es a lo sumo la raíz de $g=1$.
+\end{proposicion}
+
+\begin{idea}[: por qué las potencias de 2]
+Para $m=2^r$ hay un solo bit $1$, así que todos los acarreos son cero salvo un único bloque final.
+Eso convierte la suma en una cadena: el bloque, leído de arriba hacia abajo, es una sucesión
+$1=e_0,e_1,\dots$ con $1\le e_{i}\le2e_{i-1}$, y cada paso aporta un binomial. Es una matriz de
+transferencia.
+\end{idea}
+
+% =====================================================================
+\section{El certificado}\label{sec:cert}
+% =====================================================================
+
+Con estados $(e_i,e_{i-1})$, las transiciones llevan $\binom nk2^{-n}(4t)^{e_i}$ (escaladas para
+quedar $\le1$) y el producto de escalas a lo largo de un camino es $2^{-2-e_1}$. Resulta
+\[
+N(2^R)\ \ge\ t+t^2\bigl(1+8D(1,1)+16D(2,1)\bigr),
+\]
+donde $D(e_1,1)$ es la suma escalada de los caminos que salen de $(e_1,1)$. Truncar estados (máximo
+$F$, banda alrededor de la diagonal) sólo saca términos $\ge0$: sigue siendo cota inferior.
+
+\begin{idea}[: cómo se certifica con enteros]
+Toda entrada se redondea \emph{hacia abajo} a un múltiplo entero de $2^{-48}$, y la iteración
+$y\leftarrow s+\lfloor Ty/2^{48}\rfloor$ también usa piso. Como todo es $\ge0$ y el piso es monótono,
+cada paso da una cota inferior de la cuenta exacta. No hace falta ninguna cota superior: si la
+cota inferior pasa de $1$, listo.
+\end{idea}
+
+\begin{teorema}[proyecto 06, asistido por computadora]
+En $p=0.4993$, $N(2^{10301})\ge1.001590407964>1$. Por lo tanto $p^*<0.4993$.
+\end{teorema}
+
+Se usó $F=1280$ ($264{,}984$ estados, $6.09\cdot10^7$ entradas) y $10300$ iteraciones. Un verificador
+independiente reconstruye la matriz, compara el hash, rehace los once tramos entre puntos de
+control y recalcula la cota con racionales exactos. La cota del paper ($0.49998$) pierde mucho
+porque calcula en $p=1/2$ y baja a $p<1/2$ con una cota de grado; acá se itera directamente en el
+$p$ buscado.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.52\textwidth, height=5.2cm, xmin=0.449, xmax=0.501, ymin=0.55, ymax=1.05,
+  xlabel={$p$}, ylabel={cota inferior de $g$},
+  xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+  legend style={at={(1.03,0.5)}, anchor=west}]
+\addplot[cizq, thick, mark=*, mark size=1.6pt] coordinates {(0.45,0.5849) (0.48,0.7029) (0.49,0.7793)
+  (0.495,0.8472) (0.496,0.8679) (0.497,0.8931) (0.498,0.9261) (0.4985,0.9498) (0.499,0.9795) (0.4995,1.0171)};
+\addlegendentry{truncación con el mayor $F$ calculado}
+\addplot[cder, dashed, domain=0.449:0.501] {1};
+\addlegendentry{nivel $1$}
+\addplot[cver, only marks, mark=square*, mark size=2pt] coordinates {(0.4993,1.0016)};
+\addlegendentry{certificado entero ($p=0.4993$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Cotas inferiores numéricas de $g=\lim N(2^k)$ (punto flotante, $F\le1280$) y el valor
+certificado. Cerca de $p=1/2$ las cotas todavía crecen con $F$. La raíz de $g=1$ queda cerca de
+$p\approx0.4992$.}
+\end{figure}
+
+% =====================================================================
+\section{Lo que falta: conjeturas}\label{sec:conj}
+% =====================================================================
+
+\begin{conjetura}[A]
+$\sup_{z\ge1}N(z)=g(t)$ siempre que $g(t)\le1$: el máximo se alcanza en el límite de las potencias
+de $2$. Entonces el umbral es exactamente la raíz de $g=1$, $p^*\approx0.4992$.
+\end{conjetura}
+
+\begin{conjetura}[B]
+Si $g(t)\le1$ y $2^{j+1}\mid z$, entonces $N(z+2^j)\le N(z)$: agregar un bit debajo del bit más bajo
+no aumenta $N$.
+\end{conjetura}
+
+B implica A (se construye $z$ desde el bit más alto). Numéricamente
+$N(z+2^j)/N(z)\le0.85$ para $z<2^{17}$ y $t\le1/4$. El caso $j=0$ se seguiría de
+$v_{2m+2}\le v_{2m+1}$ para todo $m$, que vale numéricamente con un margen del $20\%$ en $t=1/4$,
+pero no está probado.
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:coef}
+Calcular $v_0,\dots,v_3$ y $N(1),\dots,N(4)$ a partir de $V=1+txV(x^2)V(x)$ y $P(x)=V(x)P(x^2)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:doble}
+Probar que $N(2z)\ge N(z)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:umbral}
+Verificar que $8t/(1-16t)\le1$ equivale a $t\le1/24$ y que eso es $p\le(1-\sqrt{5/6})/2$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:piso}
+Sean $T\ge0$ una matriz, $s\ge0$ un vector, $\tilde T\le T$ y $\tilde s\le s$ con entradas enteras
+$\ge0$. Mostrar que $\tilde y_{k+1}=\tilde s+\lfloor\tilde T\tilde y_k\rfloor$, con $\tilde y_0=0$,
+cumple $\tilde y_k\le y_k$, donde $y_{k+1}=s+Ty_k$ e $y_0=0$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:t}
+Calcular $t$ para $p=0.4993$ y explicar por qué alcanza con certificar en ese único $p$.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:coef}.} $v_a=t\,[x^{a-1}]\,V(x^2)V(x)$: $v_1=t$, $v_2=tv_1=t^2$,
+$v_3=t(v_1v_0+v_0v_2)=t^2+t^3$ (el $v_1$ viene de $V(x^2)$ en $x^2$). Luego $N(1)=v_1=t$, $N(2)=N(1)+v_2=t+t^2$,
+$N(3)=v_1N(1)+v_3=2t^2+t^3$, $N(4)=N(2)+v_2N(1)+v_4$ con $v_4=t(v_3+v_1^2)=2t^3+t^4$, así que
+$N(4)=t+t^2+3t^3+t^4$.
+
+\textbf{\ref{ej:doble}.} De $P(x)=V(x)P(x^2)$, $N(2z)=\sum_{a\text{ par}}v_aN(z-a/2)\ge v_0N(z)=N(z)$.
+
+\textbf{\ref{ej:umbral}.} $8t\le1-16t\iff t\le1/24$. Y $p(1-p)=1/24$ tiene raíz menor
+$p=(1-\sqrt{1-1/6})/2$.
+
+\textbf{\ref{ej:piso}.} Inducción: si $\tilde y_k\le y_k$, como todo es $\ge0$,
+$\lfloor\tilde T\tilde y_k\rfloor\le\tilde T\tilde y_k\le Ty_k$, y sumando $\tilde s\le s$ queda
+$\tilde y_{k+1}\le y_{k+1}$.
+
+\textbf{\ref{ej:t}.} $t=0.4993\cdot0.5007=0.24999951$. Como $N(2^{10301})$ es un polinomio en $t$
+con coeficientes $\ge0$ y $t$ crece en $p<1/2$, la desigualdad $N>1$ se mantiene para todo
+$p\in[0.4993,1/2)$.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Guha~Roy et~al.(2025)]{GPQZ2025}
+Aditya Guha~Roy, Yuval Peres, Shuo Qin, and Junchi Zuo.
+\newblock Survival probability in reactive gambling: monotonicity, singularity, and {H}\"older
+  continuity.
+\newblock Preprint, arXiv:2512.10754v2, 2026.
+\newblock \url{https://arxiv.org/abs/2512.10754}.
+
+\bibitem[Mahler(1940)]{Mahler1940}
+Kurt Mahler.
+\newblock On a special functional equation.
+\newblock \emph{Journal of the London Mathematical Society}, s1-15(2):115--123, 1940.
+\newblock \doi{10.1112/jlms/s1-15.2.115}.
+\end{thebibliography}
+}
+
+\end{document}

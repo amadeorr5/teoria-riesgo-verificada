@@ -1,0 +1,155 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+
+\title[Reactive gambling: the threshold $p^*<0.4993$]{DRAFT --- On the threshold for $N(z)\le1$ in reactive gambling: a certified bound $p^*<0.4993$}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Guha Roy, Peres, Qin and Zuo studied a gambler who doubles the bet after a win and halves it after a loss. They showed that the global H\"older exponent of the survival probability equals the boundary exponent, with constant one, exactly when a weighted binary partition function satisfies $N(z)\le1$ for every $z$. They proved that this fails for $0.49998\le p<1/2$ and asked for which $p$ it holds. We show that the set of good $p$ is an interval $(0,p^*]$ with $p^*\ge(1-\sqrt{5/6})/2\approx0.0436$, and we prove $p^*<0.4993$ by a computer-assisted certificate in exact integer arithmetic: $N(2^{10301})\ge1.00159$ at $p=0.4993$. The certificate is checked by an independent verifier. We also show that $N(2^k)$ increases to a limit $g(pq)$ given by an explicit power series with integer coefficients, so that $p^*$ is at most the root of $g=1$. Numerically that root is $p\approx0.4992$, and we state conjectures under which it equals $p^*$.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Theorem~\ref{thm:main}, Lemma~\ref{lem:carry} and the reduction of Section~\ref{sec:cert} were checked in one internal adversarial review round, which rederived the transfer-matrix model by hand, checked it in exact rational arithmetic for small sizes, and reran the full verification (matching hashes, all segments OK). Propositions~\ref{prop:interval} and \ref{prop:double} were not part of that review. Definitions and the open question were checked against the \TeX{} source of arXiv:2512.10754v2 (22 September 2026), the latest version on 3 December 2026. Open items for the author: (i) a new search for later work; (ii) the certificate files (checkpoints, about 15\,MB) are not yet in a public archive; (iii) a rigorous lower bound beyond $0.0436$ and Conjectures~\ref{conj:A}--\ref{conj:B} remain open.}}
+\end{center}
+
+\section{Introduction}
+
+Let $p\in(0,1/2)$, $q=1-p$ and $t=pq\in(0,1/4)$. Let $V$ be the power series with $V(0)=1$ and
+\[
+V(x)=\frac{1}{1-t\,x\,V(x^2)},\qquad \prod_{j\ge0}V\bigl(x^{2^j}\bigr)=\sum_{z\ge0}N(z)x^z .
+\]
+In the reactive gambling model of Guha Roy, Peres, Qin and Zuo \cite{GPQZ2025}, $q^nN(z)$ is the probability that a certain digit sum $Z_n$ equals $z$, for $z<2^n$. Unwinding the product, $N$ is a weighted binary partition function; the unweighted count goes back to Mahler \cite{Mahler1940}. Their dichotomy \cite[Corollary~5.4]{GPQZ2025} reads: either $N(z)\le1$ for all $z$, and then the survival probability $f(\cdot,p)$ satisfies $f(x+r,p)-f(x,p)\le r^{a(p)}$ with the boundary exponent $a(p)$ and constant one; or $N(m_0)>1$ for some $m_0$, and then the global exponent is strictly smaller and $\sup_zN(z)=\infty$. Their Proposition~5.5 certifies $N(2^{1300})>1$ for $0.49998\le p<1/2$. They write that this ``does not locate the parameter at which this gap first occurs'' and ask: \emph{for which $p\in(0,1/2)$ does $N(z)\le1$ hold for every $z$?}
+
+We write $p^*$ for the supremum of the good $p$.
+
+\begin{theorem}\label{thm:main}
+The set $\{p\in(0,1/2):N(z)\le1\ \forall z\}$ is an interval $(0,p^*]$, and
+\[
+\frac{1-\sqrt{5/6}}{2}\ \le\ p^*\ <\ 0.4993 .
+\]
+More precisely, at $p=0.4993$ we have $N(2^{10301})\ge1.001590407964>1$, and the same strict inequality holds for every $p$ in $[0.4993,1/2)$.
+\end{theorem}
+
+The upper bound is computer-assisted (Section~\ref{sec:cert}); the lower bound and the interval structure are elementary (Section~\ref{sec:basic}).
+
+\section{Elementary structure}\label{sec:basic}
+
+By \cite[eq.~(5.7)]{GPQZ2025}, $N(m)=\sum_{\alpha}t^{|\alpha|}\prod_{j\ge1}\binom{\alpha_{j-1}+\alpha_j}{\alpha_j}$, over finitely supported $\alpha\in\N_0^{\N_0}$ with $\sum_j\alpha_j2^j=m$, where $|\alpha|=\sum_j\alpha_j$.
+
+\begin{lemma}[carries]\label{lem:carry}
+Let $b_j$ be the binary digits of $m$. Setting $c_0=0$ and $c_{j+1}=(\alpha_j+c_j-b_j)/2$ gives a bijection between the profiles $\alpha$ and the finitely supported sequences $(c_j)_{j\ge1}$ of non-negative integers with $\alpha_j=b_j+2c_{j+1}-c_j\ge0$. Moreover $|\alpha|=b(m)+\sum_jc_j$, where $b(m)$ is the number of ones of $m$. If $c_{j+1}=0$ then $c_j\le b_j$; so every maximal block $[s,e]$ of positive carries ends at a position $e$ with $b_e=1$ and $c_e=1$.
+\end{lemma}
+
+\begin{proposition}\label{prop:interval}
+Each $N(z)$ is a polynomial in $t$ with non-negative coefficients. Hence the set of good $t$ is an interval $(0,t^*]$, and the good $p$ form $(0,p^*]$. Moreover $N(z)\le 8t/(1-16t)$ for $z\ge1$ and $t<1/16$, so $t^*\ge1/24$, that is, $p^*\ge(1-\sqrt{5/6})/2$.
+\end{proposition}
+
+\begin{proof}
+Monotonicity in $t$ and continuity give the interval, closed on the right; $t=pq$ increases on $(0,1/2)$. For the bound, $\binom{a+b}{b}\le2^{a+b}$ gives $\prod_j\binom{\alpha_{j-1}+\alpha_j}{\alpha_j}\le4^{|\alpha|}$. A carry sequence with $\sum c_j=s$ is determined by the set of block ends (a subset of the ones of $z$, at most $2^{b(z)}$ choices) and by a composition of $s$ cut into consecutive groups (at most $2^{s-1}\cdot2^{s-1}\le4^s$ choices). So $N(z)\le\sum_{s\ge0}2^{b}4^s(4t)^{b+s}=(8t)^b/(1-16t)\le8t/(1-16t)$ for $b=b(z)\ge1$, which is at most $1$ when $t\le1/24$.
+\end{proof}
+
+\begin{proposition}\label{prop:double}
+$N(2z)\ge N(z)$ for every $z$. Hence $N(2^k)$ is non-decreasing in $k$ and $g(t):=\lim_kN(2^k)\in(0,\infty]$ exists. Moreover $g(t)=\sum_{n\ge1}c_nt^n$ with
+\[
+(c_n)_{n\ge1}=1,1,3,7,23,63,231,729,2595,8983,32645,115625,\dots,
+\]
+and the coefficient of $t^n$ in $N(2^r)$ equals $c_n$ for $r\ge n-1$. Consequently $t^*\le t_g:=\sup\{t:g(t)\le1\}$.
+\end{proposition}
+
+\begin{proof}
+From $P(x)=V(x)P(x^2)$, with $P=\sum N(z)x^z$ and $V=\sum v_ax^a$, $v_a\ge0$, $v_0=1$, we get $N(2z)=\sum_{a\text{ even}}v_aN(z-a/2)\ge N(z)$. For $m=2^r$, Lemma~\ref{lem:carry} forces all carries to vanish except possibly one final block $[r-L+1,r]$, with $c_r=1$. A block of degree $n$ has $L\le n-1$, which gives the stabilisation of coefficients. The values of $c_n$ were computed in exact arithmetic and agree with the direct expansion of $1/Q$.
+\end{proof}
+
+\section{The certificate}\label{sec:cert}
+
+\subsection*{Reduction to a transfer matrix}
+Let $m=2^R$ and read the final carry block from the top: $e_i:=c_{R-i}$, with $e_0=1$, $1\le e_i\le2e_{i-1}$ for $1\le i\le L-1$, and $e_L=0$. Then $\alpha_{R-i}=a_i:=2e_{i-1}-e_i$ for $1\le i\le L$, $\alpha_R=0$, and $|\alpha|=2+E$ with $E=\sum_{i\ge1}e_i$. The blocks with $L=0,1$ contribute $t$ and $t^2$. For $L\ge2$ the term is $t^{2+E}\prod_{i=1}^{L-1}\binom{a_i+a_{i+1}}{a_{i+1}}$.
+
+Take states $(f',f)=(e_i,e_{i-1})$. The transition to $(f'',f')$ carries $\binom{n}{k}t^{f'}$ with $n=2f+f'-f''$ and $k=2f'-f''$, and the terminal step ($f''=0$) carries $\binom{2f+f'}{2f'}t^{f'}$. To keep entries at most one, transitions are scaled to $\binom nk2^{-n}(4t)^{f'}$ and the terminal step to $\binom nk2^{-n}t^{f'}$. Since $\sum_{i=1}^{L}a_i=2+E$, the scales along any path multiply to $2^{-2-e_1}$. Writing $D(e_1,1)$ for the scaled sum over paths from $(e_1,1)$,
+\begin{equation}\label{eq:N2R}
+N(2^R)\ \ge\ t+t^2\bigl(1+8D(1,1)+16D(2,1)\bigr),
+\end{equation}
+with equality when $D$ sums all paths with at most $R-1$ states. Restricting to $f\le F$ and to a band $|f'-f|\le\lfloor\sqrt{81f/4}\rfloor+1$ discards non-negative terms, so it keeps a lower bound.
+
+\subsection*{Exact integer arithmetic}
+All entries are rounded down to integer multiples of $2^{-48}$. The binomial table is built by the recursion $B_{n,k}=\lfloor(B_{n-1,k-1}+B_{n-1,k})/2\rfloor\le2^{62}\binom nk2^{-n}$, and $(4t)^{f'}$ is replaced by $\lfloor2^{62}(4t)^{f'}\rfloor$, computed exactly. The iteration $y_{k+1}=s+\lfloor Ty_k/2^{48}\rfloor$ starts at $y_0=0$; since the entries are non-negative lower bounds and the floor is monotone, $y_k\le2^{48}D_k$ by induction, where $D_k$ is the exact sum over paths with at most $k$ states. The products are carried out exactly in 64-bit integers split into 24-bit limbs; the vector stays below $2^{50}$, so there is no overflow. The final combination \eqref{eq:N2R} is done with exact rationals.
+
+\subsection*{The run}
+At $p=0.4993$ (so $t=24999951/10^8$), with $F=1280$ ($264{,}984$ states, $6.09\cdot10^7$ entries) and $10300$ iterations, the bound is
+\[
+N\bigl(2^{10301}\bigr)\ \ge\ \frac{352403295944076532749783541947}{351843720888320000000000000000}=1.001590407964\ldots>1 .
+\]
+An independent verifier, which does not import the generator, rebuilds the matrix with Python integers, checks its hash, recomputes all eleven segments between checkpoints from $y_0=0$, and recomputes the final bound with exact rationals. The independent review also recomputed every binomial-table entry with $n\le194$ and checked the matrix model against the exact value of $N(2^{r+1})$ for $r\le6$ at $t=6/25$ and $t=1/4$, with no shared code.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The bound above shows that $p=0.4993$ is not good. Since $N(2^{10301})$ is a polynomial in $t$ with non-negative coefficients and $t=pq$ increases in $p$, no $p\in[0.4993,1/2)$ is good. The good set is closed in $(0,1/2)$ by Proposition~\ref{prop:interval}, so its supremum $p^*$ belongs to it and $p^*<0.4993$. The lower bound is Proposition~\ref{prop:interval}.
+\end{proof}
+
+\begin{remark}
+\cite[Proposition~5.5]{GPQZ2025} uses a similar transfer matrix at $p=1/2$ with $r=1300$ and $F=1024$, and transfers the bound to $p<1/2$ through a degree bound and Bernoulli's inequality, which costs a factor $1-4D\delta^2$ with $D\approx1.3\cdot10^6$. That is why their interval is so short. We run the iteration at the target $p$ directly, so no transfer loss occurs, at the cost of a longer iteration.
+\end{remark}
+
+\section{Where the threshold should be}\label{sec:conj}
+
+Lower bounds for $g$ from truncated transfer matrices (floating point, $F$ up to $1280$):
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$p$ & $0.45$ & $0.49$ & $0.495$ & $0.4985$ & $0.499$ & $0.4995$\\
+\midrule
+$g\ge$ & $0.5849$ & $0.7793$ & $0.8472$ & $0.9498$ & $0.9795$ & $1.0171$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These values, which still grow with $F$ near $p=1/2$, place the root of $g=1$ at $p\approx0.4992$.
+
+For $b\in\{0,1\}$ and $f:\N_0\to[0,\infty)$ let $(T_bf)(c)=\sum_{a\le c}v_af(2(c-a)+b)$ and $w(c)=v_c$. If $z$ has bits $b_0,\dots,b_{K-1}$ below its leading bit, then $N(z)=(T_{b_{K-1}}\cdots T_{b_0}w)(1)$. Hence any $\varphi\ge w$ with $T_0\varphi\le\varphi$, $T_1\varphi\le\varphi$ and $\varphi(1)\le1$ certifies $N\le1$. The increasing limit $h=\lim_KT_0^Kw$ satisfies $h(1)=g$.
+
+\begin{conjecture}\label{conj:A}
+For $t<t_g$, $T_1h\le h$ pointwise. Then $\sup_{z\ge1}N(z)=g(t)$ and $t^*=t_g$.
+\end{conjecture}
+
+\begin{conjecture}\label{conj:B}
+If $g(t)\le1$, $z\ge0$ and $2^{j+1}\mid z$, then $N(z+2^j)\le N(z)$.
+\end{conjecture}
+
+Conjecture~\ref{conj:B} implies $\sup_{z\ge1}N(z)=g$ by building $z$ from its leading bit down. Numerically the ratio $N(z+2^j)/N(z)$ is at most $0.85$ for $z<2^{17}$ and $t\le1/4$. Its case $j=0$ follows from the coefficient inequality $v_{2m+2}\le v_{2m+1}$ for all $m$, which holds numerically with a $20\%$ margin at $t=1/4$ but is unproved.
+
+\section{Methods and computer-assisted parts}\label{sec:methods}
+Sections~\ref{sec:basic} and the reduction in Section~\ref{sec:cert} are proved on paper. The certificate uses Python with NumPy (generator) and pure Python integers (verifier); the generator takes about 50 minutes and the verifier about 25 minutes with six processes. Nothing here is formalised in Lean. The numerical values in Section~\ref{sec:conj} are evidence only and are not used in any proof. The scripts are in the project repository, which is not yet public. [TO DECIDE: public repository and archive DOI for the scripts and checkpoints.]
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out computations and checks: the numerical experiments, the certificate generator and the independent verifier. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
