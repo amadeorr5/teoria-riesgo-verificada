@@ -1,0 +1,467 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+% paleta (Okabe-Ito)
+\definecolor{cizq}{HTML}{0072B2}
+\definecolor{cder}{HTML}{D55E00}
+\definecolor{cver}{HTML}{009E73}
+\definecolor{cros}{HTML}{CC79A7}
+\definecolor{cgris}{HTML}{9E9E9E}
+\definecolor{ctxt}{HTML}{333333}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\wcx}[1]{\le_{#1\text{-wcx}}}
+\newcommand{\cx}[1]{\le_{#1\text{-cx}}}
+\newcommand{\estado}[1]{\textsf{\small[#1]}}
+
+\title{Órdenes $n$-convexos y teoremas de separación\\[3pt]
+\large La Conjetura 5.1 de Su, Guan, Zou y Hu: falsa para todo $n$ par\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Las Secciones~\ref{sec:stoploss}--\ref{sec:bernstein} exponen herramientas
+conocidas y las citan. Las Secciones~\ref{sec:n4}--\ref{sec:impar} contienen resultados propios del
+proyecto 07 (el contraejemplo con $n=4$, la familia para todo $n$ par y lo que se sabe del caso
+impar), revisados internamente en cuatro rondas. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{Primas stop-loss y el orden convexo}\label{sec:stoploss}
+% =====================================================================
+
+\begin{idea}
+Un reasegurador que cubre el exceso de pérdida por encima de una prioridad $t$ cobra, en el modelo más
+simple, la prima stop-loss $\pi_X(t)=\E(X-t)_+$. Decir que $Y$ es ``más riesgosa'' que $X$ para
+\emph{todo} contrato stop-loss es pedir $\pi_X(t)\le\pi_Y(t)$ para todo $t$. Ese es el orden convexo
+creciente, y su versión de orden superior es el tema de este apunte.
+\end{idea}
+
+\begin{definicion}
+Para $X,Y$ integrables:
+\begin{itemize}
+\item $X\le_{\mathrm{st}}Y$ (orden estocástico usual) si $\Prob(X>t)\le\Prob(Y>t)$ para todo $t$.
+\item $X\le_{\mathrm{icx}}Y$ (convexo creciente, o stop-loss) si $\E(X-t)_+\le\E(Y-t)_+$ para todo $t$.
+\item $X\le_{\mathrm{cx}}Y$ (convexo) si además $\E X=\E Y$.
+\end{itemize}
+\end{definicion}
+
+El orden convexo es ``misma media, más dispersión'' (Rothschild y Stiglitz \cite{RS1970}). Por
+ejemplo, si $X\equiv\mu$ es constante, $X\le_{\mathrm{cx}}Y$ para cualquier $Y$ con media $\mu$: es
+Jensen, porque $(\cdot-t)_+$ es convexa.
+
+\begin{teorema}[separación clásica; ver Shaked y Shanthikumar \cite{SS2007}, sección 4.A]\label{thm:clasico}
+$X\le_{\mathrm{icx}}Y$ si y sólo si existe $Z$ con $X\le_{\mathrm{st}}Z\le_{\mathrm{cx}}Y$.
+\end{teorema}
+
+\begin{conexion}[Conexión: qué dice en seguros]
+Pasar de $X$ a $Y$ ``empeorando todos los stop-loss'' se puede hacer en dos pasos: primero subir las
+pérdidas (orden st) y después dispersarlas sin cambiar la media (orden cx). Es la descomposición
+de un aumento de riesgo en ``más pérdida'' más ``más volatilidad''.
+\end{conexion}
+
+% =====================================================================
+\section{Órdenes \texorpdfstring{$n$}{n}-convexos}\label{sec:nconvexo}
+% =====================================================================
+
+\begin{idea}
+Si se reemplaza $(x-t)_+$ por $(x-t)_+^{n-1}$ se obtiene una familia de órdenes cada vez más finos.
+Igualar los primeros momentos ``apaga'' los efectos de orden bajo (media, varianza, asimetría\ldots)
+y deja comparar sólo lo que pasa en el orden $n-1$: por ejemplo, con $n=4$, la asimetría y la cola
+derecha a igual media y varianza.
+\end{idea}
+
+\begin{definicion}[Denuit, Lefèvre y Shaked \cite{DLS1998}; Su et al.\ \cite{SGZH2026}]
+Sea $n\ge2$ y $X,Y\in L^{n-1}$.
+\begin{itemize}
+\item $X\wcx{n}Y$ (débil $n$-convexo) si $\E X^k=\E Y^k$ para $k=1,\dots,n-2$ y
+      $\E(X-t)_+^{n-1}\le\E(Y-t)_+^{n-1}$ para todo $t$.
+\item $X\cx{n}Y$ ($n$-convexo) si además $\E X^{n-1}=\E Y^{n-1}$.
+\end{itemize}
+\end{definicion}
+Con $n=2$: $\wcx2$ es el icx y $\cx2$ es el cx. Con $n=1$, $\le_{1\text{-cx}}$ se lee como el orden st.
+
+\begin{lema}[la cola izquierda]\label{lem:izq}
+Si $d=n-1$ es impar y $Z\cx{n}Y$, entonces también $\E(t-Z)_+^d\le\E(t-Y)_+^d$ para todo $t$.
+\end{lema}
+\begin{proof}
+$(t-z)_+^d=(z-t)_+^d-(z-t)^d$ si $d$ es impar, y los momentos hasta $d$ coinciden.
+\end{proof}
+Consecuencia: con $n$ par, tomando $t=\min Y$ y $t=\max Y$, $Z$ tiene que vivir en
+$[\min Y,\max Y]$. Con $n$ impar sólo se obtiene $Z\le\max Y$. \textbf{Esta asimetría es toda la
+historia de este apunte.}
+
+\begin{conjetura}[Su, Guan, Zou y Hu \cite{SGZH2026}, Conjetura 5.1]\label{conj:sgzh}
+Para $n>2$: $X\wcx{n}Y$ si y sólo si existe $Z$ con $X\cx{(n-1)}Z\cx{n}Y$.
+\end{conjetura}
+Con $n=3$ ellos la prueban (su Teorema 4.1). La dirección ``$\Leftarrow$'' vale siempre
+(Ejercicio~\ref{ej:facil}).
+
+% =====================================================================
+\section{Herramienta: dualidad de Farkas para problemas de momentos}\label{sec:farkas}
+% =====================================================================
+
+\begin{idea}
+``¿Existe una ley $Z$ que cumpla tales desigualdades?'' es un problema lineal en la ley de $Z$. Si
+\emph{no} existe, el lema de Farkas dice que hay un testigo: una combinación de las restricciones
+que lleva a una contradicción. El testigo es una función $\Psi$ que es $\le0$ en todos lados pero cuya
+esperanza, forzada por las restricciones, tendría que ser $>0$.
+\end{idea}
+
+\begin{lema}[Farkas, versión finita]
+Sea $A\in\R^{m\times N}$ y $b\in\R^m$. El sistema $Ax=b$, $x\ge0$ no tiene solución si y sólo si hay
+$y\in\R^m$ con $A^\top y\le0$ y $b^\top y>0$.
+\end{lema}
+
+Para el problema de $Z$, las ``columnas'' son los puntos $z$ donde $Z$ puede poner masa, y las
+``filas'' son las restricciones. Un certificado tiene la forma
+\[
+\Psi(z)=\sum_k\lambda_kz^k+\sum_j\mu_j(z-t_j)_+^{d-1}-\sum_j\nu_j(z-s_j)_+^d,\qquad\mu_j,\nu_j\ge0,
+\]
+con $\Psi\le0$ en todo $\R$. Si $Z$ cumpliera la cadena, las restricciones darían
+$\E\Psi(Z)\ge\mathrm{val}$, con
+\[
+\mathrm{val}=\sum_k\lambda_k\E Y^k+\sum_j\mu_j\E(X-t_j)_+^{d-1}-\sum_j\nu_j\E(Y-s_j)_+^d .
+\]
+Si $\mathrm{val}>0$, eso contradice $\Psi\le0$. \textbf{Lo bueno:} el certificado vale para \emph{toda}
+$Z$ real, no sólo para las de una grilla, aunque se lo haya encontrado con una grilla. Para conjuntos
+compactos de puntos, la versión infinita es el teorema de Kemperman \cite{Kemperman1968}.
+
+% =====================================================================
+\section{Herramienta: positividad con coeficientes de Bernstein}\label{sec:bernstein}
+% =====================================================================
+
+\begin{idea}
+¿Cómo se prueba, en forma exacta, que un polinomio es $\ge0$ en un intervalo? Se lo escribe en la
+base de Bernstein. Si todos los coeficientes son $\ge0$, el polinomio también lo es, porque es un
+promedio ponderado de ellos.
+\end{idea}
+
+En $[a,a+1]$, con $u=t-a\in[0,1]$, todo polinomio de grado $m$ se escribe
+\[
+p(a+u)=\sum_{j=0}^mb_j\binom mj u^j(1-u)^{m-j}.
+\]
+Los pesos $\binom mju^j(1-u)^{m-j}$ son $\ge0$ y suman $1$, así que $\min_jb_j\le p\le\max_jb_j$. Si
+los $b_j$ son $\ge0$, $p\ge0$ en el intervalo. Si algún $b_j$ es negativo, se parte el intervalo en
+dos y se vuelve a probar: los coeficientes convergen al polinomio. Todo con racionales: es una prueba
+exacta, y en Lean se traduce en desigualdades lineales que \texttt{linarith} verifica.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.66\textwidth, height=5.2cm, xmin=0.95, xmax=2.05, ymin=-0.02, ymax=0.2,
+  xlabel={$t$}, ylabel={$D(t)$}, xtick={1,1.3333,1.6667,2}, xticklabels={$1$,$\tfrac43$,$\tfrac53$,$2$},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}, legend pos=north east]
+\addplot[black, very thick, smooth] coordinates {(1,0.18) (1.125,0.1551) (1.25,0.1271) (1.375,0.0987) (1.5,0.0722) (1.625,0.0503) (1.75,0.0355) (1.875,0.0304) (2,0.0375)};
+\addlegendentry{$D(t)$ en $[1,2]$}
+\addplot[cder, thick, dashed, mark=*, mark size=1.8pt] coordinates {(1,0.18) (1.3333,0.12) (1.6667,0) (2,0.0375)};
+\addlegendentry{coeficientes de Bernstein}
+\end{axis}
+\end{tikzpicture}
+\caption{La brecha $D(t)=\E(Y-t)_+^3-\E(X-t)_+^3$ del contraejemplo de la Sección~\ref{sec:n4} en
+$[1,2]$, con su polígono de control. Los coeficientes son $0.18$, $0.12$, $0$ y $0.0375$, todos
+$\ge0$: eso prueba $D\ge0$ en el intervalo sin evaluar en ningún punto.}\label{fig:bernstein}
+\end{figure}
+
+% =====================================================================
+\section{El contraejemplo con \texorpdfstring{$n=4$}{n = 4}}\label{sec:n4}
+% =====================================================================
+
+\begin{teorema}\label{thm:n4}
+Sean $X$ con $\Prob(X=0,2,3,4)=\tfrac3{50},\tfrac{11}{20},\tfrac1{100},\tfrac{19}{50}$ e $Y$ con
+$\Prob(Y=1,3,4,5)=\tfrac{111}{400},\tfrac{119}{200},\tfrac1{20},\tfrac{31}{400}$. Entonces
+$X\wcx4Y$, pero no existe ninguna $Z$ real con $X\cx3Z\cx4Y$.
+\estado{demostrado; certificado en Lean}
+\end{teorema}
+
+\begin{itemize}
+\item \textbf{Momentos.} $\E X=\E Y=2.65$ y $\E X^2=\E Y^2=8.37$, pero $\E X^3=28.99<\E Y^3=29.23$.
+\item \textbf{Orden débil.} $D\ge0$ por Bernstein en cada $[j,j+1]$ (Figura~\ref{fig:D4}).
+\item \textbf{No hay $Z$.} Por el Lema~\ref{lem:izq}, $Z$ vive en $[1,5]$. Pero $X$ tiene un átomo
+      en $0$, afuera de $[1,5]$. El orden $3$-cx obliga a $Z$ a tener colas de orden 2 a la derecha
+      al menos tan pesadas como las de $X$, y con los tres momentos fijos eso no entra en $[1,5]$. El
+      certificado de Farkas usa sólo los tres momentos y cuatro desigualdades, y da $\mathrm{val}=\tfrac{1467}{2000000}>0$.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.8\textwidth, height=5.2cm, xmin=-1, xmax=5.5, ymin=0, ymax=0.3,
+  xlabel={$t$}, ylabel={$D(t)$},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}]
+\addplot[cizq, very thick, smooth] coordinates {(-1.00,0.2400) (-0.50,0.2400) (0.00,0.2400) (0.12,0.2399) (0.25,0.2391) (0.38,0.2368) (0.50,0.2325) (0.62,0.2254) (0.75,0.2147) (0.88,0.1998) (1.00,0.1800) (1.12,0.1551) (1.25,0.1271) (1.38,0.0987) (1.50,0.0722) (1.62,0.0503) (1.75,0.0355) (1.88,0.0304) (2.00,0.0375) (2.12,0.0583) (2.25,0.0900) (2.38,0.1286) (2.50,0.1703) (2.62,0.2112) (2.75,0.2474) (2.88,0.2749) (3.00,0.2900) (3.12,0.2898) (3.25,0.2761) (3.38,0.2520) (3.50,0.2203) (3.62,0.1841) (3.75,0.1462) (3.88,0.1097) (4.00,0.0775) (4.12,0.0519) (4.25,0.0327) (4.38,0.0189) (4.50,0.0097) (4.62,0.0041) (4.75,0.0012) (4.88,0.0002) (5.00,0.0000) (5.5,0)};
+\node[font=\scriptsize, text=ctxt, anchor=south west] at (axis cs:-0.9,0.245) {$D=\E Y^3-\E X^3=0.24$};
+\end{axis}
+\end{tikzpicture}
+\caption{La brecha $D(t)$ del par del Teorema~\ref{thm:n4}: es $\ge0$ en todo $\R$, así que
+$X\wcx4Y$. Para $t\le0$ vale $0.24$ porque los momentos de orden 1 y 2 coinciden.}\label{fig:D4}
+\end{figure}
+
+\begin{conexion}[Conexión: cómo se encontró]
+Por programación lineal: $X$ racional al azar, $Y$ un vértice exacto del poliedro de leyes que dominan
+a $X$, y después el LP de $Z$. Un detalle que costó un intento: si se impone $D\ge0$ sólo en una
+grilla de $t$, aparecen ``contraejemplos'' falsos, porque $D$ se hace negativa entre puntos de la
+grilla. Con Bernstein, en cambio, la condición es exacta y sigue siendo lineal.
+\end{conexion}
+
+% =====================================================================
+\section{Todo \texorpdfstring{$n$}{n} par: el lema del toque}\label{sec:par}
+% =====================================================================
+
+Notación: $d=n-1$, $G_W(t)=\E(W-t)_+^d$, $D=G_Y-G_X$ y $\Delta=\E Y^d-\E X^d$.
+
+\begin{lema}[del toque]\label{lem:toque}
+Sea $n\ge4$. Si $\Delta>0$, $D(t_0)=0$ y $X$ tiene a lo sumo un átomo en $(-\infty,t_0]$, no existe $Z$.
+\estado{demostrado}
+\end{lema}
+\begin{proof}[Idea]
+Con $H=G_Z-G_X$: $H$ es no creciente (por el orden $(n-1)$-cx), $0\le H\le D$ (por el orden $n$-cx) y
+$H(-\infty)=\Delta$. Si $D(t_0)=0$, entonces $H=0$ en $[t_0,\infty)$, y $Z$ y $X$ tienen la misma ley
+por encima de $t_0$. Por debajo, $Z$ tiene que reproducir la masa, la media y el segundo momento de
+un solo átomo: entonces es ese átomo. Pero así el momento $d$ no puede subir en $\Delta>0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.8\textwidth, height=5.2cm, xmin=-1, xmax=1.8, ymin=0, ymax=14,
+  xlabel={$t$}, ylabel={$1000\,D(t)$}]
+\addplot[cder, very thick, smooth] coordinates {(-1.00,1.95312) (-0.20,1.95312) (0.00,1.95312) (0.20,1.92188) (0.40,1.70312) (0.60,1.12500) (0.80,0.37500) (1.00,0.00000) (1.20,0.56250) (1.40,2.62500) (1.60,6.75000) (1.80,13.50000) (2.00,23.43750) (2.20,36.61458) (2.40,51.04167) (2.60,64.21875) (2.80,73.64583) (3.00,76.82292) (3.20,72.10938) (3.40,61.30208) (3.60,47.05729) (3.80,32.03125) (4.00,18.88021) (4.20,9.66667) (4.40,4.07812) (4.60,1.20833) (4.80,0.15104) (5.00,0) (5.5,0)};
+\draw[-{Stealth[length=5pt]}, black] (axis cs:0.6,6) -- (axis cs:0.98,0.3);
+\node[font=\scriptsize, text=ctxt, anchor=south] at (axis cs:0.6,6) {toque: $D(1)=0$};
+\end{axis}
+\end{tikzpicture}
+\caption{El miembro $n=4$ de la familia del Teorema~\ref{thm:par}: $X$ en $\{0,2,4,6\}$, $Y$ en
+$\{\tfrac12,3,5,6\}$. La brecha $D$ es $\ge0$ y se anula en $t_0=1$, donde $X$ tiene un solo átomo
+por debajo (en $0$). Para $t\le0$, $D=\Delta=\tfrac1{512}$. Se muestra $t\le1.8$; después $D$ sube hasta $0.077$ en $t=3$ y se anula desde $t=5$.}\label{fig:toque}
+\end{figure}
+
+\begin{teorema}\label{thm:par}
+Para todo $n\ge4$ par hay $X,Y$ acotadas y no negativas con $X\wcx{n}Y$ y sin $Z$ intermedia.
+\estado{demostrado; el caso $n=4$ también en Lean}
+\end{teorema}
+La construcción parte de $P(t)=p\bigl[\tfrac12+2^{d-1}(t-\tfrac12)^d-t^d\bigr]$, que cumple $P(1)=0$
+y $P'(1)=0$ (Ejercicio~\ref{ej:P}). Con átomos de $X$ en $0$ y de $Y$ en $\tfrac12$ se fabrica una
+brecha $D$ que en $(-\infty,1]$ es exactamente $P$ (o una constante, o $p(\tfrac12-t^d)$), y se la
+apaga después de $t=2$ con masas en $[2,3]$. Se toca el $0$ en $t=1$ y se aplica el lema.
+
+% =====================================================================
+\section{Por qué \texorpdfstring{$n$}{n} impar es distinto}\label{sec:impar}
+% =====================================================================
+
+\begin{idea}
+Con $n$ impar, $d=n-1$ es par, y $Z$ puede poner una masa chiquita $\varepsilon$ muy lejos a la
+izquierda, en $-M$. Esa masa suma $\varepsilon M^d$ al momento par $d$ y casi nada a los demás.
+Eligiendo $\varepsilon M^d=\Delta$, $Z$ ``compra'' la diferencia de momentos que le falta. Con $n$
+par, el Lema~\ref{lem:izq} le prohíbe salir de $[\min Y,\max Y]$.
+\end{idea}
+
+\begin{teorema}\label{thm:impar}
+Si $n$ es impar, ningún certificado de Farkas de la forma de la Sección~\ref{sec:farkas} tiene
+$\mathrm{val}>0$. \estado{demostrado}
+\end{teorema}
+\begin{proof}[Idea]
+$\mathrm{val}=\E\Psi(X)+\lambda_d\Delta-\sum_j\nu_jD(s_j)$. Muy a la izquierda $\Psi$ es un polinomio
+de grado par $d$; como $\Psi\le0$, $\lambda_d\le0$. Los tres términos son $\le0$.
+\end{proof}
+
+Eso \emph{no} prueba que $Z$ exista: puede haber huecos de dualidad, porque $Z$ no está acotada
+por abajo. \textbf{Para $n$ impar $\ge5$ el problema está abierto.} En búsquedas exactas con
+$n=5$ y $n=7$, sobre unos 2650 pares, no apareció ningún contraejemplo \estado{numérico}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$n$ & Conjetura 5.1 & Fuente\\
+\midrule
+$2$ & vale (separación clásica) & Shaked--Shanthikumar \cite{SS2007}\\
+$3$ & vale & Su et al.\ \cite{SGZH2026}, Teorema 4.1\\
+$4,6,8,\dots$ & \textbf{falsa} & Teorema~\ref{thm:par}; Lean con $n=4,6,8,10$\\
+$5,7,9,\dots$ & abierta (conjeturamos que vale) & Teorema~\ref{thm:impar}; evidencia numérica\\
+\bottomrule
+\end{tabular}
+\caption{Estado de la Conjetura 5.1 según $n$.}
+\end{table}
+
+\begin{conexion}[Conexión: qué está en Lean]
+Hay seis archivos, cada uno sobre un par concreto: $n=4$ (dos pares), el par con soporte de $X$
+dentro de $[\min Y,\max Y]$, y $n=6,8,10$. Cada uno prueba que, para toda medida de probabilidad en
+$\R$ con las restricciones, se llega a \texttt{False}. No están en Lean el lema del toque ni la
+familia general, que están probados en papel.
+\end{conexion}
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+Los datos de cada obra se verificaron con su DOI o en arXiv.
+\begin{itemize}
+\item \textbf{Shaked y Shanthikumar}, \emph{Stochastic Orders} \cite{SS2007}: capítulos 1 a 4. Los
+      órdenes st, cx e icx, y la separación clásica.
+\item \textbf{Denuit, Lefèvre y Shaked} \cite{DLS1998}: el artículo que define los órdenes
+      $s$-convexos.
+\item \textbf{Su, Guan, Zou y Hu} \cite{SGZH2026}: el caso $n=3$ y la conjetura.
+\item \textbf{Kemperman} \cite{Kemperman1968}: el problema de momentos y la dualidad, desde la
+      geometría.
+\item \textbf{Rothschild y Stiglitz} \cite{RS1970}: el orden convexo como ``aumento de riesgo''.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:jensen}
+Probá que si $X\le_{\mathrm{cx}}Y$ entonces $\operatorname{Var}X\le\operatorname{Var}Y$. (Usá
+$\int_{\R}[\E(Y-t)_+-\E(X-t)_+]\,dt=\tfrac12(\operatorname{Var}Y-\operatorname{Var}X)$.)
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:facil}
+Probá la dirección ``$\Leftarrow$'' de la Conjetura~\ref{conj:sgzh}: si $X\cx{(n-1)}Z\cx{n}Y$,
+entonces $X\wcx{n}Y$. (Usá $\E(W-t)_+^{n-1}=(n-1)\int_t^\infty\E(W-s)_+^{n-2}\,ds$.)
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:momentos}
+Verificá los momentos del Teorema~\ref{thm:n4}: $\E X=\E Y=2.65$, $\E X^2=\E Y^2=8.37$,
+$\E X^3=28.99$ y $\E Y^3=29.23$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:soporte}
+Con $n=4$, mostrá que si $Z\cx4Y$ e $Y\in[1,5]$, entonces $Z\in[1,5]$ casi seguramente. (Usá el
+Lema~\ref{lem:izq} con $t=1$ y la definición con $t=5$.)
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:bern}
+Escribí $p(u)=1-3u+3u^2$ en la base de Bernstein de grado 2 en $[0,1]$. ¿Alcanzan los coeficientes
+para probar $p>0$? Partí en $[0,\tfrac12]$ y $[\tfrac12,1]$ y probalo.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:P}
+Sea $d$ impar y $P(t)=\tfrac12+2^{d-1}(t-\tfrac12)^d-t^d$. Verificá $P(1)=0$, $P'(1)=0$ y que
+$P'(t)>0$ para $t>1$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:impar}
+Con $d$ par, una masa $\varepsilon$ en $-M$ con $\varepsilon M^d=\Delta$: ¿cuánto aporta al momento
+$k<d$? Mostrá que tiende a $0$ cuando $M\to\infty$.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:jensen}.} Con $\E X=\E Y=\mu$: $\int_{\R}[\E(W-t)_+-(\mu-t)_+]\,dt=\tfrac12\operatorname{Var}W$
+(Fubini sobre $\tfrac12(W-\mu)^2=\int[(W-t)_+-(\mu-t)_+-\mathbf 1\{t<\mu\}(W-\mu)]\,dt$, y el último
+término tiene esperanza $0$). Restando, la integral de la diferencia es
+$\tfrac12(\operatorname{Var}Y-\operatorname{Var}X)$, y el integrando es $\ge0$.
+
+\textbf{\ref{ej:facil}.} El orden $(n-1)$-cx da $\E(X-s)_+^{n-2}\le\E(Z-s)_+^{n-2}$ para todo $s$.
+Integrando en $[t,\infty)$: $\E(X-t)_+^{n-1}\le\E(Z-t)_+^{n-1}\le\E(Y-t)_+^{n-1}$. Los momentos hasta
+$n-2$ coinciden a lo largo de la cadena.
+
+\textbf{\ref{ej:momentos}.} $\E X=\tfrac{11}{20}\cdot2+\tfrac{3}{100}+\tfrac{19}{50}\cdot4=1.1+0.03+1.52=2.65$;
+$\E X^2=2.2+0.09+6.08=8.37$; $\E X^3=4.4+0.27+24.32=28.99$. Para $Y$:
+$0.2775+1.785+0.2+0.3875=2.65$; $0.2775+5.355+0.8+1.9375=8.37$; $0.2775+16.065+3.2+9.6875=29.23$.
+
+\textbf{\ref{ej:soporte}.} Con $t=5$: $\E(Z-5)_+^3\le\E(Y-5)_+^3=0$, así que $Z\le5$. Con $t=1$ y el
+Lema~\ref{lem:izq} ($d=3$ impar): $\E(1-Z)_+^3\le\E(1-Y)_+^3=0$, así que $Z\ge1$.
+
+\textbf{\ref{ej:bern}.} En grado 2, $b_0=p(0)=1$, $b_1=1+\tfrac12p'(0)=1-\tfrac32=-\tfrac12$ y
+$b_2=p(1)=1$. Hay un coeficiente negativo: no alcanza. En $[0,\tfrac12]$, con $u=v/2$:
+$p=1-\tfrac32v+\tfrac34v^2$, $b=(1,\tfrac14,\tfrac14)$. En $[\tfrac12,1]$, por simetría $p(u)=p(1-u)$,
+lo mismo. Todos positivos: $p>0$. (El mínimo real es $\tfrac14$, en $u=\tfrac12$.)
+
+\textbf{\ref{ej:P}.} $P(1)=\tfrac12+2^{d-1}2^{-d}-1=0$. $P'(t)=d[2^{d-1}(t-\tfrac12)^{d-1}-t^{d-1}]=d[(2t-1)^{d-1}-t^{d-1}]$,
+que en $t=1$ vale $0$. Para $t>1$, $2t-1>t>0$, así que $(2t-1)^{d-1}>t^{d-1}$ y $P'>0$.
+
+\textbf{\ref{ej:impar}.} Aporta $\varepsilon(-M)^k=\Delta(-1)^kM^{k-d}$, que tiende a $0$ porque
+$k<d$. (Además hay que sacar $\varepsilon$ de masa de otro lado, lo que cambia los momentos en
+$O(\varepsilon)$.)
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Denuit et~al.(1998)]{DLS1998}
+Michel Denuit, Claude Lefèvre, and Moshe Shaked.
+\newblock The $s$-convex orders among real random variables, with applications.
+\newblock \emph{Mathematical Inequalities \& Applications}, 1(4):585--613, 1998.
+\newblock \doi{10.7153/mia-01-56}.
+
+\bibitem[Kemperman(1968)]{Kemperman1968}
+J.~H.~B. Kemperman.
+\newblock The general moment problem, a geometric approach.
+\newblock \emph{The Annals of Mathematical Statistics}, 39(1):93--122, 1968.
+\newblock \doi{10.1214/aoms/1177698508}.
+
+\bibitem[Rothschild and Stiglitz(1970)]{RS1970}
+Michael Rothschild and Joseph~E. Stiglitz.
+\newblock Increasing risk: {I}. {A} definition.
+\newblock \emph{Journal of Economic Theory}, 2(3):225--243, 1970.
+\newblock \doi{10.1016/0022-0531(70)90038-4}.
+
+\bibitem[Shaked and Shanthikumar(2007)]{SS2007}
+Moshe Shaked and J.~George Shanthikumar.
+\newblock \emph{Stochastic Orders}.
+\newblock Springer Series in Statistics. Springer, New York, 2007.
+\newblock \doi{10.1007/978-0-387-34675-5}.
+
+\bibitem[Su et~al.(2026)]{SGZH2026}
+Yuting Su, Meng Guan, Zhenfeng Zou, and Taizhong Hu.
+\newblock Separation theorems for increasing convex and weak 3-convex orders on real-valued random
+  variables.
+\newblock Preprint, arXiv:2610.37025, 2026.
+\newblock \url{https://arxiv.org/abs/2610.37025}.
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,0 +1,219 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\wcx}[1]{\le_{#1\text{-wcx}}}
+\newcommand{\cx}[1]{\le_{#1\text{-cx}}}
+
+\title[Separation for weak $n$-convex orders]{DRAFT --- The separation conjecture for weak $n$-convex orders fails for every even $n\ge4$}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Su, Guan, Zou and Hu conjectured that, for $n>2$, $X$ is smaller than $Y$ in the weak $n$-convex order if and only if there is a $Z$ with $X\cx{(n-1)}Z\cx{n}Y$. For $n=2$ this is the classical separation theorem for the increasing convex order, and for $n=3$ they proved it. We show that the conjecture is false for every even $n\ge4$. For $n=4$ we give an explicit pair of random variables on $\{0,\dots,5\}$ with rational probabilities, together with a Farkas-type certificate with small rational coefficients. That certificate rules out every real-valued $Z$, and we check it in Lean~4 with Mathlib; we also give certified instances for $n=6,8,10$. For general even $n$ the obstruction is a ``touching'' phenomenon. If the gap $\E(Y-t)_+^{n-1}-\E(X-t)_+^{n-1}$ vanishes at a point below which $X$ has a single atom, no intermediate $Z$ exists. We construct such pairs for every even $n$. We also show that the natural repair ``$\operatorname{supp}X\subset[\min Y,\max Y]$'' does not save the conjecture. For odd $n$ no certificate of this type can exist, and the case of odd $n\ge5$ remains open.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} The results were checked in four internal review rounds. Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. Definitions and the conjecture were checked against arXiv:2610.37025v1. Open item for the author: the paper of Denuit, Liu and Meyer \cite{DLM2014} could not be read (paywall). According to \cite{SGZH2026}, its Proposition~4.1 extends the separation to weak $n$-convex orders with $n\ge4$ for non-negative random variables. Our counterexamples are non-negative, so, \emph{if} the definitions agree, they also contradict that proposition. This must be checked against the text before any claim is made.}}
+\end{center}
+
+\section{Introduction}
+
+For $X\in L^{n-1}$ let $\bar F_X^{[n]}(t)=\E(X-t)_+^{n-1}/(n-1)!$ be its integrated survival function of order $n$.
+
+\begin{definition}[{\cite[Definitions~2.1--2.2]{SGZH2026}}]
+Let $n\ge2$ and $X,Y\in L^{n-1}$.
+\begin{itemize}
+\item $X\wcx{n}Y$ (weak $n$-convex order) if $\E X^k=\E Y^k$ for $k=1,\dots,n-2$ and $\E(X-t)_+^{n-1}\le\E(Y-t)_+^{n-1}$ for all $t\in\R$.
+\item $X\cx{n}Y$ ($n$-convex order) if moreover $\E X^{n-1}=\E Y^{n-1}$.
+\end{itemize}
+\end{definition}
+These orders go back to Denuit, Lef\`evre and Shaked \cite{DLS1998}. For $n=2$, $\wcx{2}$ is the increasing convex (stop-loss) order and $\cx{2}$ the convex order \cite{SS2007}.
+
+\begin{conjecture}[{\cite[Conjecture~5.1]{SGZH2026}}]\label{conj:sep}
+Given $X,Y\in L^{n-1}$ with $n>2$, $X\wcx{n}Y$ if and only if there exists $Z\in L^{n-1}$ such that $X\cx{(n-1)}Z\cx{n}Y$.
+\end{conjecture}
+
+For $n=2$ the analogous statement (with $\le_{1\text{-cx}}$ read as the usual stochastic order) is the classical separation theorem for the increasing convex order \cite[Section~4.A]{SS2007}. For $n=3$ it is \cite[Theorem~4.1]{SGZH2026}, for all real-valued $X,Y\in L^2$. Denuit, Liu and Meyer \cite{DLM2014} treated $n\ge4$, but according to \cite{SGZH2026} their argument ``contains notable gaps'', and the case $n\ge4$ was left as Conjecture~\ref{conj:sep}.
+
+The ``if'' direction holds for every $n$ (Lemma~\ref{lem:easy}). Our results concern the ``only if'' direction:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{$n=4$} (Theorem~\ref{thm:n4}): an explicit counterexample on $\{0,\dots,5\}$, certified in Lean.
+\item \textbf{Every even $n\ge4$} (Theorem~\ref{thm:even}): an explicit family of counterexamples.
+\item \textbf{Odd $n$} (Theorem~\ref{thm:odd}): no certificate of the kind we use can exist. Odd $n\ge5$ is left open (Problem~\ref{prob:odd}).
+\end{enumerate}
+
+\begin{lemma}\label{lem:easy}
+If $X\cx{(n-1)}Z\cx{n}Y$, then $X\wcx{n}Y$.
+\end{lemma}
+\begin{proof}
+By Fubini, $\bar F_W^{[n]}(t)=\int_t^\infty\bar F_W^{[n-1]}(s)\,ds$ for $W\in L^{n-1}$. The first order gives $\bar F_X^{[n-1]}\le\bar F_Z^{[n-1]}$ pointwise, so $\bar F_X^{[n]}\le\bar F_Z^{[n]}\le\bar F_Y^{[n]}$. The moments of order $\le n-2$ agree along the chain.
+\end{proof}
+
+\section{A counterexample for $n=4$}\label{sec:n4}
+
+\begin{theorem}\label{thm:n4}
+Let $X$ and $Y$ have the laws
+\[
+\Pr(X=0,2,3,4)=\tfrac3{50},\tfrac{11}{20},\tfrac1{100},\tfrac{19}{50},\qquad
+\Pr(Y=1,3,4,5)=\tfrac{111}{400},\tfrac{119}{200},\tfrac1{20},\tfrac{31}{400}.
+\]
+Then $X\wcx4Y$, but there is no real random variable $Z\in L^3$ with $X\cx3Z\cx4Y$.
+\end{theorem}
+
+\begin{proof}
+\emph{The weak order.} We have $\E X=\E Y=\tfrac{53}{20}$, $\E X^2=\E Y^2=\tfrac{837}{100}$ and $\E X^3=\tfrac{2899}{100}<\E Y^3=\tfrac{2923}{100}$. Let $D(t)=\E(Y-t)_+^3-\E(X-t)_+^3$. For $t\le0$, $D(t)=\E Y^3-\E X^3=\tfrac6{25}$, and for $t\ge5$, $D(t)=0$. On each $[j,j+1]$, $j=0,\dots,4$, $D$ is a cubic whose Bernstein coefficients are non-negative, so $D\ge0$.
+
+\emph{Confinement.} If $Z\cx4Y$, then $\E(t-Z)_+^3\le\E(t-Y)_+^3$ for every $t$. Indeed, $(t-z)_+^3=(z-t)_+^3-(z-t)^3$, and the first three moments of $Z$ and $Y$ agree.
+
+\emph{Certificate.} Let $t_1=\tfrac{51}{50}$ and
+\[
+\Psi(z)=\textstyle\sum_{k=0}^3\ell_kz^k+m_1(z-\tfrac52)_+^2+m_2(z-3)_+^2-300\,(t_1-z)_+^3-(z-5)_+^3,
+\]
+with $(\ell_0,\ell_1,\ell_2,\ell_3)=(\tfrac{99}{100},-\tfrac{9379}{5000},\tfrac{10753}{10000},-\tfrac{1947}{10000})$, $m_1=\tfrac{3069}{5000}$ and $m_2=\tfrac{1931}{5000}$. Then $\Psi\le0$ on $\R$: on twelve subintervals of $[0,5]$ the Bernstein coefficients are non-positive, and on the two tails, written as polynomials in $s\ge0$, so are all the coefficients. Suppose $Z$ satisfies $X\cx3Z\cx4Y$. The moments of $Z$ up to order~3 are those of $Y$, and $\E(Z-t)_+^2\ge\E(X-t)_+^2$. By confinement, $\E(t_1-Z)_+^3\le\E(t_1-Y)_+^3$, and $\E(Z-5)_+^3\le\E(Y-5)_+^3=0$. Hence
+\[
+\E\Psi(Z)\ \ge\ \textstyle\sum_k\ell_k\E Y^k+m_1\E(X-\tfrac52)_+^2+m_2\E(X-3)_+^2-300\,\E(t_1-Y)_+^3=\tfrac{1467}{2\,000\,000}>0,
+\]
+which contradicts $\Psi\le0$.
+\end{proof}
+
+The certificate uses only the three moments, two constraints of the $3$-convex order (at $t=\tfrac52$ and $t=3$), and the confinement of $Z$ to $[1,5]$. The atom of $X$ at $0$, below the support of $Y$, is what makes these incompatible.
+
+\begin{remark}[how it was found]
+The pair was found by linear programming. We drew $X$ with rational masses on a grid, took $Y$ as an exact vertex of the polytope of laws that dominate $X$ in $\wcx4$ (with the order imposed through Bernstein coefficients), and solved the feasibility problem for $Z$ on grids. An LP dual was then rounded to the small rationals above and verified exactly. Imposing the order only on a grid of $t$ produced invalid pairs; Bernstein coefficients avoid this.
+\end{remark}
+
+\section{Every even $n\ge4$}\label{sec:even}
+
+Write $d=n-1$, $G_W(t)=\E(W-t)_+^d$, $D=G_Y-G_X\ge0$ and $\Delta=\E Y^d-\E X^d$.
+
+\begin{lemma}[touching lemma]\label{lem:touch}
+Let $n\ge4$ and suppose $Z$ satisfies $X\cx{(n-1)}Z\cx{n}Y$. Put $H=G_Z-G_X$. Then $H$ is non-increasing, $0\le H\le D$, $H(-\infty)=\Delta$ and $H(+\infty)=0$. If $D(t_0)=0$, then $Z$ and $X$ have the same law on $(t_0,\infty)$. Consequently, if $\Delta>0$, $D(t_0)=0$ and $X$ restricted to $(-\infty,t_0]$ is at most one atom, then no such $Z$ exists.
+\end{lemma}
+\begin{proof}
+$-H'/d=\E(Z-t)_+^{d-1}-\E(X-t)_+^{d-1}\ge0$ by the $(n-1)$-convex order. As $t\to-\infty$, $G_W(t)-\E(W-t)^d\to0$ by dominated convergence, and $\E(Z-t)^d-\E(X-t)^d=\Delta$ because the moments of order $1,\dots,d-1$ agree; so $H(-\infty)=\Delta$. $H\le D$ is the $n$-convex order. If $D(t_0)=0$ then $H=0$ on $[t_0,\infty)$; differentiating $d-1$ times and taking the right derivative gives $\Pr(Z>t)=\Pr(X>t)$ for $t>t_0$. Hence $\sigma=P_Z-P_X$ lives on $(-\infty,t_0]$, has vanishing moments of order $0,\dots,d-1$ and $d$-th moment $\Delta$. If $P_X|_{(-\infty,t_0]}=p\,\delta_{x_1}$, then $\rho=P_Z|_{(-\infty,t_0]}\ge0$ has the mass, mean and second moment of $p\,\delta_{x_1}$ (here $d-1\ge2$), so $\int(z-x_1)^2d\rho=0$, $\rho=p\,\delta_{x_1}$ and $\sigma=0$, contradicting $\Delta>0$.
+\end{proof}
+
+\begin{theorem}\label{thm:even}
+For every even $n\ge4$ there are bounded non-negative $X,Y$ with $X\wcx{n}Y$ for which no $Z$ satisfies $X\cx{(n-1)}Z\cx{n}Y$.
+\end{theorem}
+\begin{proof}[Construction]
+Let $d=n-1$ (odd, $\ge3$), $p>0$ small, $q=2^{d-1}p$ and
+\[
+P(t)=p\Bigl[\tfrac12+2^{d-1}\bigl(t-\tfrac12\bigr)^d-t^d\Bigr].
+\]
+Then $P(1)=0$ and $P'(t)=pd\,t^{d-1}\bigl[(2-1/t)^{d-1}-1\bigr]$, so $P'(1)=0$, $P'\le0$ on $[\tfrac12,1]$ and $P>0$ on $(1,\infty)$.
+\begin{enumerate}[leftmargin=*]
+\item Let $\varphi\in C^{d-1}$ be a non-increasing piecewise polynomial cut-off, $\varphi=1$ on $(-\infty,2]$ and $\varphi=0$ on $[3,\infty)$ (a smoothstep of degree $2d-1$). Put $S=P\varphi$ on $[1,\infty)$, so $S\ge0$, $S=P$ on $[1,2]$ and $S=0$ on $[3,\infty)$. Let $\omega=\frac{(-1)^{d+1}}{d!}\,dS^{(d)}$, a signed measure on $[2,3]$. Then $S(t)=\int(z-t)_+^d\,d\omega(z)$ for $t\ge1$, and $\int(z-t)^d\,d\omega=P(t)$ for all $t$.
+\item Set $X=p\,\delta_0+\omega^-+c\,\delta_4$ and $Y=q\,\delta_{1/2}+\omega^++c\,\delta_4$. Comparing coefficients in $\int(z-t)^d\,d\omega=P$ gives $m_k(\omega)=p\,0^k-q\,2^{-k}$ for $k<d$ and $m_d(\omega)=\tfrac p2-q2^{-d}$. Hence both total masses can be completed with the same $c$, the moments of order $1,\dots,d-1$ agree, and $\Delta=\tfrac p2>0$. For $p$ small all masses are valid.
+\item Since $d$ is odd, $D(t)=\Delta+\E(t-Y)_+^d-\E(t-X)_+^d$. For $t\le1$ only the atoms at $0$ and $\tfrac12$ contribute, and $D$ equals $\tfrac p2$, $p(\tfrac12-t^d)$ or $P(t)$ on $(-\infty,0]$, $[0,\tfrac12]$ and $[\tfrac12,1]$, all $\ge0$. For $t\ge1$, $D=S\ge0$. So $X\wcx{n}Y$ and $D(1)=0$.
+\item Below $t_0=1$, $X$ has the single atom $p\,\delta_0$. Lemma~\ref{lem:touch} applies.\qedhere
+\end{enumerate}
+\end{proof}
+
+\emph{Discrete rational members.} Replacing $\varphi$ by knots $k_j=2+j$, $j=0,\dots,d$, and choosing $\omega=\sum_j(-c_j)\delta_{k_j}$ so that $P\equiv\sum_jc_j(t-k_j)^d$, gives pairs with rational masses. Positivity of $D$ is then no longer automatic. We verified it exactly, by counting real roots piece by piece, for $n=4,6,8,10,12$; all hypotheses of Lemma~\ref{lem:touch} hold. For $n=4$, with $p=\tfrac1{256}$:
+\[
+X=\{0:\tfrac1{256},\ 2:\tfrac{49}{768},\ 4:\tfrac{19}{256},\ 6:\tfrac{659}{768}\},\qquad
+Y=\{\tfrac12:\tfrac1{64},\ 3:\tfrac{55}{512},\ 5:\tfrac{29}{1536},\ 6:\tfrac{659}{768}\},
+\]
+with $\Delta=\tfrac1{512}$ and $D(1)=0$.
+
+\begin{proposition}[the support condition does not help]\label{prop:hull}
+There are $X\wcx4Y$ with $\operatorname{supp}X\subset[\min Y,\max Y]$ and no $Z$ with $X\cx3Z\cx4Y$. For example, on $\{0,\dots,6\}$,
+\[
+X=(0,\tfrac{83}{1000},\tfrac{21}{250},\tfrac{537}{1000},\tfrac{7}{100},\tfrac{113}{500},0),\qquad
+Y=(\tfrac1{1000},0,\tfrac{1207}{3000},\tfrac{89}{4500},\tfrac{79}{150},0,\tfrac{113}{2250}).
+\]
+\end{proposition}
+The proof is again a Farkas certificate verified exactly and in Lean. The counterexample we give for $n=6$ also satisfies the support condition.
+
+\begin{remark}[Conjecture~5.2 of \cite{SGZH2026}]
+With the $(n,m)$-convex orders of \cite{SGZH2026}, the pair of Theorem~\ref{thm:n4} also refutes Conjecture~5.2(1) for $(n,m)=(4,2)$ and $(4,1)$, and 5.2(2) for $(n,k,m)=(4,3,2)$ and $(4,3,1)$. For $(4,1)$ one uses that $X\le_{\mathrm{cx}}Z_1$ with $\E Z_1^2=\E X^2$ forces $Z_1\overset d=X$. The case $(4,2,1)$ of 5.2(2) is not refuted: $Z=X$ works.
+\end{remark}
+
+\section{Odd $n$}\label{sec:odd}
+
+All our certificates have the form
+\begin{equation}\label{eq:cert}
+\Psi(z)=\sum_{k=0}^d\lambda_kz^k+\sum_j\mu_j(z-t_j)_+^{d-1}-\sum_j\nu_j(z-s_j)_+^d\le0\ \text{on }\R,\qquad\mu_j,\nu_j\ge0,
+\end{equation}
+with value $\mathrm{val}=\sum_k\lambda_k\E Y^k+\sum_j\mu_j\E(X-t_j)_+^{d-1}-\sum_j\nu_j\E(Y-s_j)_+^d>0$.
+
+\begin{theorem}\label{thm:odd}
+If $n\ge3$ is odd and $X\wcx{n}Y$, every $\Psi$ of the form \eqref{eq:cert} with finitely many terms has $\mathrm{val}\le0$.
+\end{theorem}
+\begin{proof}
+Using the equal moments, $\mathrm{val}=\E\Psi(X)+\lambda_d\Delta-\sum_j\nu_jD(s_j)$. The first and last terms are $\le0$. For $z$ below all nodes $\Psi$ is the polynomial $\sum_k\lambda_kz^k$, whose leading degree $d$ is even. Since $\Psi\le0$, $\lambda_d\le0$, so $\lambda_d\Delta\le0$.
+\end{proof}
+For even $n$, $d$ is odd and the same argument forces $\lambda_d\ge0$. Indeed, all our certificates have $\lambda_d>0$, and that term is the source of $\mathrm{val}>0$. The difference is the confinement: for even $n$, $Z\cx{n}Y$ forces $Z\in[\min Y,\max Y]$, while for odd $n$ it only forces $Z\le\max Y$, and $Z$ may place a little mass far to the left.
+
+\begin{lemma}[touching on the boundary]\label{lem:touch2}
+Let $n\ge4$, $\Delta>0$ and $D(t_0)=0$. Suppose $P_X|_{(-\infty,t_0]}$ has $r$ atoms in $(-\infty,t_0)$, and let $e=1$ if it has an atom at $t_0$ and $e=0$ otherwise. If $2r+e\le d-1$, no $Z$ exists.
+\end{lemma}
+\begin{proof}
+The polynomial $Q(z)=(t_0-z)^e\prod_{x}(z-x)^2$ is $\ge0$ on $(-\infty,t_0]$, has degree $\le d-1$ and vanishes on the support of $\kappa=P_X|_{(-\infty,t_0]}$. With $\rho=P_Z|_{(-\infty,t_0]}$, $\int Q\,d\rho=\int Q\,d\kappa=0$, so $\rho$ lives on the $r+e$ points of $\operatorname{supp}\kappa$, and the moments of order $<d$ fix its weights. Hence $\rho=\kappa$ and $\Delta=0$, a contradiction.
+\end{proof}
+
+\begin{problem}\label{prob:odd}
+Let $n\ge5$ be odd. Does $X\wcx{n}Y$ imply the existence of $Z$ with $X\cx{(n-1)}Z\cx{n}Y$?
+\end{problem}
+What we know:
+\begin{itemize}
+\item By Theorem~\ref{thm:odd}, a negative answer cannot be certified by \eqref{eq:cert}.
+\item On a compact $[-M,b]$ containing both supports, Farkas duality holds without gap (a special case of Kemperman's theorem \cite{Kemperman1968}). A positive answer therefore needs bounds on the certificates uniform in $M$.
+\item By Lemma~\ref{lem:touch2}, a positive answer must exclude touchings with $2r+e\le d-1$ when $d$ is even.
+\item Numerically, exact searches over about $2650$ pairs with $n=5$ and $n=7$ found no counterexample [numerical evidence only].
+\end{itemize}
+We conjecture that Conjecture~\ref{conj:sep} holds for odd $n$.
+
+\section{Methods, computer-assisted parts and Lean}\label{sec:methods}
+All pairs have rational masses. Every claim about a specific pair (moments, $D\ge0$, $\Psi\le0$, the value of the certificate) was verified in exact rational arithmetic in Python, using Bernstein coefficients on subintervals and polynomial tails in $s\ge0$. The general Theorem~\ref{thm:even} and Lemmas~\ref{lem:touch} and \ref{lem:touch2} are proved on paper.
+
+Lean~4 (v4.36.0) with Mathlib. Each file defines the two laws, proves the equal moments and the weak order for every real $t$, proves $\Psi\le0$ for every real $z$, and proves the theorem \texttt{no\_existe\_Z}. That theorem takes a probability measure $\mu$ on $\R$ with $\int|z|^{d}\,d\mu<\infty$, the moments of $Y$, $\int(z-t)_+^{d-1}d\mu\ge\E(X-t)_+^{d-1}$ and $\int(z-t)_+^dd\mu\le\E(Y-t)_+^d$ for all $t$, and derives \texttt{False}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Content\\
+\midrule
+\texttt{Contraejemplo.lean} & Theorem~\ref{thm:n4} ($n=4$)\\
+\texttt{FamiliaN4.lean} & $n=4$ family member, scaled by $2$ (own Farkas certificate)\\
+\texttt{Casco.lean} & Proposition~\ref{prop:hull}\\
+\texttt{ContraejemploN6.lean}, \texttt{N8}, \texttt{N10} & counterexamples for $n=6,8,10$ found by search\\
+\bottomrule
+\end{tabular}
+\end{center}
+All files compile without \texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Not formalised: the passage from a random variable $Z$ to its law $\mu$ (standard), Lemma~\ref{lem:touch}, Theorem~\ref{thm:even} for general $n$, and Section~\ref{sec:odd}. The scripts are in the project repository, which is not yet public. [TO DECIDE: public repository and archive DOI.]
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out computations and checks: the linear-programming searches, the exact verification scripts, and the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
