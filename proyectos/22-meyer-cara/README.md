@@ -1,6 +1,6 @@
 # 22 — ¿Hay medidas de riesgo v-Meyer que no sean γ-SD-consistentes para ningún γ?
 
-**Estado:** Chequeo de novedad / en curso
+**Estado:** Respuesta parcial (03/12/2026) [D]: "none do" es cierta para toda v con Γ(v) > −∞ (lema de ventanas; por ejemplo, liminf R_v > −∞ en alguna cola). Abierto: Γ(v) = −∞. Sin revisión.
 **Inicio:** 2026-12-03 (radar R11)
 
 ## Enunciado
