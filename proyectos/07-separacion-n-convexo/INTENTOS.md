@@ -44,12 +44,12 @@
   - Esto explica la paridad: con n par, λ_d ≥ 0, y los certificados de n = 4, 6 y 8 tienen todos λ_d > 0.
   - Falta la dualidad sin salto para concluir que Z existe [C].
 - **Lema 5 (toque) [D], para cualquier n ≥ 4:** si D(t0) = 0, Z coincide con X en (t0, ∞). Si además X tiene un solo átomo en (−∞, t0], no existe Z.
-  - Busqué esa configuración con `exp10_toque.py` (n = 4, 5, 6) y no apareció: el LP de Y fue siempre infactible.
+  - Busqué esa configuración con `exp10_toque.py` (Bernstein, grilla entera, r = 1, e = 0; n = 4, 5, 6) y no apareció: el LP de Y fue siempre infactible. Con n par eso es un efecto de la grilla (ver Teorema 6).
 - **Familia para n par con Y determinada** (Z forzada a ser Y): no sirve. El LP no encuentra X ≤_{n-wcx} Y que viole el orden (n−1)-cx (n = 4 y 6). No hay familia explícita todavía.
 - **n = 10 [D, L]:** 2 certificados con N = 13, en 54 pares. El índice 0 está en `lean/ContraejemploN10.lean`; sin subir `maxHeartbeats` daba timeouts.
 
 ## Intento 7 (2026-12-02): familia para todo n par y dualidad para n impar
-- **Toque con un solo átomo.** La búsqueda con D ≥ 0 sólo en una grilla de t daba "configuraciones" para n par. **Después vi que eran artefactos de la grilla** (Intento 8). Igual me llevó a la construcción exacta, que es independiente de esa búsqueda.
+- **Toque con un solo átomo (r = 1, e = 0).** La búsqueda `toque2` (ahora `exp15_toque_grilla.py`), con D ≥ 0 sólo en una grilla de t, daba "configuraciones" para n par (120 de 140 con n = 4, 6, 8) y ninguna para n = 5, 7. **Después vi que eran artefactos de la grilla** (Intento 8). Igual me llevó a la construcción exacta, que es independiente de esa búsqueda.
 - **Teorema 6 [D]: la Conj. 5.1 es falsa para todo n par ≥ 4.** La construcción:
   - X tiene un átomo p en 0, e Y un átomo q = 2^{d−1}p en 1/2;
   - P(t) = p[1/2 + 2^{d−1}(t − 1/2)^d − t^d] cumple P(1) = P'(1) = 0 y es creciente en (1, ∞);
@@ -61,6 +61,6 @@
 
 ## Intento 8 (2026-12-02): n impar, toques en la frontera
 - **Lema 5' [D].** Toques con 2r + e ≤ d − 1 (donde r es el número de átomos por debajo de t0 y e indica si hay uno en t0) impiden que exista Z. La prueba usa Q = (t0 − z)^e Π(z − x)² ≥ 0 y Vandermonde.
-- **Búsqueda.** Con D ≥ 0 impuesto sólo en la grilla de t, aparecían "toques" para todo n. En grilla fina D se hace negativa: **eran artefactos**. Corregí TEOREMA §7 y el Intento 7.
+- **Búsqueda (`exp13`, relajación por grilla, varios (r, e)).** Con D ≥ 0 impuesto sólo en la grilla de t, aparecían "toques" para todo n (por ejemplo n = 5 con r = 1, e = 1: 36 de 40). En grilla fina D se hace negativa (`exp15b_artefactos.py`): **eran artefactos**, tanto los de `exp13` como los de `toque2`. Corregí TEOREMA §7 y el Intento 7.
 - **Búsqueda exacta (`exp14`, Bernstein en celdas, n = 5, r = 1, e = 1).** El LP de Y es infactible en 40 de 40 casos. No es concluyente, porque Bernstein es sólo suficiente.
 - **Conclusión.** El caso n impar ≥ 5 queda como **problema abierto**, escrito en TEOREMA §9 con todo lo que sabemos: Teorema 4, Lema 7, Lema 5' y la evidencia numérica.
