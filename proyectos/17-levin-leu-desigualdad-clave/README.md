@@ -5,6 +5,7 @@
 - La lectura literal de la convención de (2.1) da F < 0. La lectura correcta es que las poblaciones de K reciben los exponentes nulos.
 - Reformulación exacta (PRUEBA §1): F·b!(m−b)! = Σ_{T⊇B} P_T/e_b(T) − Σ_T P_T/e_b(C), con P_T un permanente.
 - **Probado [D]:** el caso k = c − b, para todo b (Teorema A), y el caso b = 1, para todo c, k y odds arbitrarios (Teorema B, por transporte explícito).
+- **Probado [D] (intento 3):** Teorema C. Vale para k = c − b − 1 y a = (r, …, r, a_{b+1}, 0, …, 0), para todo b y odds arbitrarias. La prueba usa un lema de inclusión para muestreo condicional de Bernoulli (PRUEBA §7).
 - **Numérico [N]:**
   - Búsqueda adversaria sin contraejemplos para c ≤ 6, y 600 casos al azar sin contraejemplos con c = 7 y 8.
   - Para c ≤ 6 vale una conjetura de dominancia estocástica (D) que implicaría el caso general (PL dual).
