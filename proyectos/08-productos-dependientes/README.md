@@ -1,0 +1,36 @@
+# 08 — Cotas exactas de E[X₁⋯X_d] cuando falla la paridad, y marginales discretas
+
+**Estado:** En curso (02/12/2026). Teorema 1 (marginales de signo ±1) demostrado en papel y verificado por LP. El caso continuo con falla de paridad está en exploración numérica.
+**Inicio:** 2026-12-02 (radar R16)
+
+## Enunciado
+Blier-Wong & Chen, *Sharp bounds for products of dependent random variables*, arXiv:2604.22667 (v2):
+- M_d = sup E[X₁⋯X_d] y m_d = inf E[X₁⋯X_d] sobre los acoplamientos con marginales F_i.
+- La cota universal ±E[∏G_i⁻¹(U)] (donde G_i es la ley de |X_i|) se alcanza si y sólo si el vector de sesgo de signo p_u está en el politopo de paridad par (impar) para casi todo u (Teoremas 1–2, para marginales absolutamente continuas).
+- **Abierto, según la conclusión del paper:** (a) los valores exactos y los acoplamientos óptimos cuando falla la paridad; (b) las marginales discretas.
+
+## Resultados (ver `TEOREMA.md`)
+- **Teorema 1 [D, N]: marginales de signo**, X_i ∈ {−c_i, c_i} con q_i = P(X_i < 0). Con g(S) = Σ_{i∈S}(1−q_i) + Σ_{i∉S} q_i:
+  - M_d = ∏c_i · (1 − 2δ_impar(q)), con δ_impar(q) = max(0, max_{|S| impar} (1 − g(S)));
+  - m_d = −∏c_i · (1 − 2δ_par(q)), con δ_par(q) = max(0, max_{|S| par} (1 − g(S))).
+
+  Los acoplamientos óptimos son explícitos: un átomo en el patrón S violado y el resto en el politopo de paridad. Verificado contra el LP exacto en 3000 casos con d = 2..6 (`exp01`).
+- **[N] Las densidades lineales del Ejemplo 1** del paper, con θ = (−0,99; −0,98; −0,97) y (0,99; −0,99; 0): el LP multimarginal (`exp02`, n = 30) da M₃ ≈ 0,184 y M₃ ≈ 0,239, en línea con sus BRA (0,18 y 0,24).
+  - Optimizar los signos nivel a nivel, dejando los módulos comonótonos, da mucho menos (−0,089 y 0,101). Por lo tanto el óptimo **rompe** la comonotonía de los módulos.
+  - El plan óptimo tiene "patas": en cada pata dos coordenadas son comonótonas y la tercera es antimonótona.
+
+## Novedad / estado del arte
+- El paper es de 2026 (v2 del 06/09/2026) y deja el problema abierto. No encontré trabajos posteriores.
+- El Teorema 1 es, en esencia, la distancia de q al politopo de paridad (Jeroslow, 1975). Su novedad es modesta: sirve como pieza para el caso discreto general.
+
+## Plan
+1. Marginales discretas generales con d = 3 (LP exacto en racionales y certificado dual), buscando estructura.
+2. El caso continuo de las densidades lineales: conjeturar las patas a partir del LP y probarlas por dualidad con potenciales explícitos.
+
+## Decisiones
+- 2026-12-02: empezar por el caso de signos, que es el núcleo combinatorio: cuando los módulos son constantes, el problema es sólo de paridad.
+
+## Fuentes
+- Blier-Wong, Chen, arXiv:2604.22667 (2026).
+- Bernard, Chen, Rüschendorf, Vanduffel, Statist. Probab. Lett. 199 (2023) 109853.
+- Jeroslow, R. G. (1975), Discrete Math. 11, 119–124 (descripción del politopo de paridad).

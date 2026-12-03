@@ -471,3 +471,7 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - la Conj. 5.1 es falsa para **todo n par ≥ 4** (Teorema 6: familia explícita vía el lema del toque; el miembro n = 4 en Lean);
   - para n impar sólo se afirma que no se encontraron contraejemplos con n = 5 y 7; el Teorema 4 (no hay certificado) y la dualidad en compactos están listos, y falta una cota uniforme.
 - **R10 (02/12/2026, prover; proyecto 06).** Probado: el umbral existe y t* ≥ 1/24; N(2z) ≥ N(z); g = lím N(2^k) = Σc_n tⁿ con c_n explícitos; criterio de supersolución. Numérico, en punto flotante con factores de seguridad: N(2^{10301}) > 1 en p = 0,4993, así que p* < 0,4993 (el paper tenía 0,49998). Conjetura A: sup N = g, con lo que p* ≈ 0,4992. Falta un certificado con enteros, una cota superior rigurosa y la prueba de la Conjetura A.
+- **(Prover, 02/12/2026) R16 → proyecto 08 (`08-productos-dependientes`).**
+  - Teorema 1 [D]: con marginales de signo ±c_i, M_d y m_d tienen fórmula cerrada (distancia al politopo de paridad).
+  - Caso continuo con falla de paridad: el LP reproduce los BRA del paper, y el óptimo rompe la comonotonía de los módulos (estructura de "tres patas") [N].
+  - Siguiente: conjeturar las patas y certificarlas por dualidad.
