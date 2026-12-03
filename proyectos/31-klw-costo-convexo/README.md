@@ -1,0 +1,71 @@
+# 31 — KLW, pregunta 4: ¿una mezcla conjunta intercambiable resuelve el transporte con costo convexo bajo incertidumbre sobre K?
+
+**Estado:** Respondida negativamente [D, certificados racionales exactos; caso n = 3 en Lean]. **Sin revisión independiente.** (03/12/2026)
+**Inicio:** 2026-12-03 (radar R33, commit 14fb3e7)
+
+## Enunciado (texto literal de la fuente)
+Fuente: T. Koike, L. Lin, R. Wang, *Joint mixability and notions of negative dependence*, Math. Oper. Res. 49(4) (2024) 2786–2802; arXiv:2204.11438v4 (e-print `JM_final.tex`, 03/01/2024), §6 (Conclusion), ítem 4:
+
+> "Assuming homogeneous marginals, does an exchangeable joint mix solve problem \eqref{eq:mu_uncertainty1} for a general convex cost function $f$? In Theorem \ref{prop:average:var}, we showed that this holds true for quadratic cost. We also know that a joint mix is an optimizer for the general convex cost problem without uncertainty. These observations seem to hint at the possible optimality of some exchangeable joint mix for general convex cost under uncertainty, but we do not have a proof."
+
+Contexto (§4 del TeX, "A multi-marginal optimal transport problem"):
+- Problema (eq:mu_uncertainty1): **minimizar** sup_{μ∈M} C_μ^f(X_1,…,X_n) **sujeto a X_i ~ F_i** (sobre *todos* los acoplamientos con esas marginales, no sólo sobre las JM), con C_μ^f(X) = Σ_{K⊆[n]} E[f(Σ_{i∈K} X_i)] μ(K), f: ℝ → ℝ convexa, F_i con segundo momento finito.
+- M es un conjunto de probabilidades sobre 2^[n] ("uncertainty set"). Dos casos especiales que el paper destaca: M = todas las probabilidades (sup = max_{K⊆[n]} E f(S_K)) y M = las probabilidades soportadas en {|K| = k} (sup = max_{|K|=k} E f(S_K)). M **simétrico**: cerrado por permutaciones de [n].
+- "Homogeneous marginals": F_1 = ⋯ = F_n = F. Que exista una JM exige que F sea n-completamente mixable (n-CM), hipótesis implícita en la pregunta.
+- **Teorema 4** del arXiv v4 (label `prop:average:var`; es el que cita la pregunta): si F es n-CM con varianza finita y M es simétrico, toda JM NCD con matriz de correlación P_n* (en particular toda JM intercambiable) minimiza el problema con f(x) = x². La prueba: simetrizar, y el valor depende sólo de la correlación común ρ, creciente en ρ.
+- **Teorema 5** (label `th:opt`): con n ≥ 3, F n-CM de media 0 y varianza positiva, los minimizantes de max_K E(S_K)² (y de max_{|K|=k} con k ∉ {1, n−1, n}) son exactamente las JM NCD con correlación P_n*. Es el resultado de unicidad; no es el que extiende la pregunta.
+- Proposición 1 (label `prop:r1-1`): con M simétrico, para toda JM X hay una JM intercambiable que no es peor, para toda f medible. Así que "alguna JM intercambiable es óptima" ⟺ "alguna JM es óptima".
+
+**Lectura del radar: correcta.** El caso n = 3 parece trivial, pero responde exactamente a lo preguntado: F n-CM, M simétrico, f convexa, minimización sobre todos los acoplamientos.
+
+## Resultado
+
+**Proposición 1 [D].** La respuesta a la pregunta 4 es **no**, aun con f estrictamente convexa y suave, y aun con M = todas las probabilidades sobre 2^[n].
+
+Reducción [D]: si M es simétrico, el sup es convexo e invariante por permutaciones en la ley de X, así que se puede simetrizar. Además, una JM simetrizada sigue siendo JM. Con M = {|K| = k}, el problema es entonces un transporte multimarginal clásico con costo c_k(x) = promedio sobre |K| = k de f(Σ_K x_i). Lo mismo vale restringido a las JM. Cotas inferiores por dualidad: potencial φ con Σ_i φ(x_i) ≤ c_k(x). Para M = todo, se usa minimax con pesos λ_k sobre los cardinales.
+
+Contraejemplos, con valores exactos. En cada uno hay un acoplamiento intercambiable explícito y certificados duales racionales para los dos valores: el mínimo sobre todos los acoplamientos y el mínimo sobre las JM.
+
+| n | F (uniforme en) | M | f | óptimo | mejor JM |
+|---|---|---|---|---|---|
+| 3 | {0,1,2} | \|K\| = 2 | (x−2)₊ | 2/9 | 1/3 (toda JM) |
+| 3 | {0,1,2} | \|K\| = 2 | (x−2)₊ + x²/4 (estrictamente convexa) | 13/9 | 3/2 |
+| 4 | {0,1,2,3} | \|K\| = 2 | (x−2)₊ | 13/12 | 10/9 |
+| 4 | {0,1,2,3} | \|K\| = 3 | **3^x** | **531/2** | **270** |
+| 3 | {−2,…,2} | \|K\| = 2 | 2^x | 179/120 | 31/20 |
+| 3 | {−2,…,2} | \|K\| = 2 | 3^x | 307/135 | 121/45 |
+| 3 | {−1,0,2} | **todo 2^[n]** | \|x\| | 10/9 | 4/3 |
+| 4 | {−3/2,−1/2,1/2,3/2} (media 0) | **todo 2^[n]** | (x−3/2)₊ | 1/14 | 1/12 |
+
+- Ejemplo mínimo, n = 3, F = U{0,1,2}, k = 2, f = (x−2)₊. En toda JM, X_i + X_j = 3 − X_l ~ U{1,2,3}, así que E f = 1/3 para todo par. El acoplamiento uniforme sobre las permutaciones de (0,0,2), (0,2,2) y (1,1,1), con masa 1/3 por órbita, tiene marginales uniformes y E f(X_i+X_j) = 2/9 para cada par. Es óptimo, con dual φ = (−2/9, 0, 4/9).
+- Con f = x², todos los casos reproducen el Teorema 4: el mínimo coincide con el de las JM (14/3, 32/3 y 43/2, y 2 con M = todo).
+- Con M = todo 2^[n], F ≥ 0 y f creciente, la JM es trivialmente óptima: S_K ≤ S_[n] = c, así que todo E f(S_K) ≤ f(c) ≤ E f(S_[n]). Los contraejemplos con M = todo necesitan soporte con signos mezclados o f no monótona.
+
+**Caracterización, n = 3, F = U{0,1,2}, k = 2 [D, exp02].** Escribimos f (convexa en {0,…,4}) como afín + Σ_j d_j (x−j)₊, con d_j = Δ²f(j) ≥ 0. Entonces una JM es óptima **si y sólo si Δ²f(2) ≤ Δ²f(1) + Δ²f(3)**. El cono tiene rayos extremos (1,0,0), (1,1,0), (0,1,1) y (0,0,1). De los 18 vértices, la única desigualdad que no es redundante viene del acoplamiento de arriba.
+- Por ejemplo, las exponenciales r^x cumplen r² ≤ r + r³ y pasan, mientras que las (x−2)₊ fallan.
+- Con soportes más grandes, la condición es más exigente: 2^x y 3^x fallan con n = 3 y U{−2,…,2}, y 3^x falla con n = 4 y U{0,…,3}.
+
+**Barrido [N] (exp04, exp04b).**
+- Familias probadas: (x−t)₊, |x−t|, e^{tx}, 2^x, 3^x, x⁴ y (x)₊³.
+- Hay brechas en casi todos los casos con |K| = k fijo y 2 ≤ k ≤ n−1.
+- No encontramos brechas con n = 4 y F = U{−1,0,1} (ni con {0,1,2}), ni con n = 5, F en {−1,0,1} con pesos (0,2; 0,6; 0,2) y k = 3.
+
+## Estado de la formalización
+- `lean/KLWPregunta4.lean`, sobre ℚ: el caso n = 3 completo.
+  - `jm_valor`: toda JM da 1/3.
+  - `cota_inferior`: todo acoplamiento cumple promedio ≥ 2/9.
+  - `acoplamiento_wstar`: el acoplamiento explícito da 2/9 en cada par.
+  - `ninguna_jm_optima`: la conclusión.
+- Compila sin `sorry` ni advertencias (`lake env lean`, Mathlib del repo, 2026-12-03; salida en `lean/compila_salida.txt`).
+
+## Abierto
+- La caracterización general: para qué f convexas (dado F) existe una JM óptima. Con n = 3, toda JM da E f(c − X), así que la pregunta es si min sobre acoplamientos intercambiables de E f(X_1+X_2) es igual a E f(c − X).
+- Sospecha [C]: f cuadrática (más afín) es la única que funciona para toda F n-CM con n ≥ 3 y algún 2 ≤ k ≤ n−1. Sin prueba.
+
+## Decisiones
+- 2026-12-03: reclamado por encargo del coordinador (radar R33). Primero se cotejó el enunciado en el TeX, por si había una mala lectura; no la había.
+
+## Fuentes
+- T. Koike, L. Lin, R. Wang, Math. Oper. Res. 49(4) (2024) 2786–2802; arXiv:2204.11438v4.
+- Chequeo en Zenodo (radar): nada. El proyecto 19 trata otra pregunta del mismo paper (la §3, NA).
+- Scripts del radar: `proyectos/relevamientos/radar/klw_q4*.py`.
