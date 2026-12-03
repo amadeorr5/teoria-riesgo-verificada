@@ -20,3 +20,13 @@
 - φ' se arma a trozos (pata, −κ/x, pata) y es continua en α y β. Los mínimos de g = Σφ − xyz son críticos, y con ψ = xφ' el sistema se reduce a ψ(x) = ψ(y) = ψ(z) = xyz. Se clasifican todos los puntos críticos: patas, superficie del bloque y (1,1,1). Entonces g ≥ 0.
 - Verificación por intervalos en `exp05`. Primal = dual con 40 dígitos.
 - θ general (`exp06`): la misma forma coincide con el LP para θ = −0,9 y −0,7. Para θ ≥ −0,5 no hay raíz: cambia el régimen.
+
+## Intento 5 (2026-12-02): correcciones de la revisión, θ general y marginales distintas
+- Revisión (revision.md): Wang–Wang citado como Thm 2.4 y Cor. 2.9 (más la Obs. 2.3); dos coordenadas nulas descartadas explícitamente; `exp05` con encierros de α y β por intervalos; márgenes dependientes de la subdivisión; novedad suavizada.
+- **Tres regímenes con θ idénticas (Teorema 3).**
+  - (C) θ ≥ −1/3: M₃ = 1/4, por Hölder más paridad nivel a nivel.
+  - (B) −2/3 ≤ θ ≤ −1/3: patas más un bloque simétrico [−β, β] con β = 2/(3|θ|) − 1, todo [D] sin cuentas. g(1,1,1) > 0 sale por la diagonal.
+  - (A) θ ≤ −2/3: la forma del Teorema 2, certificada por intervalos en cajas de θ hasta θ₁ = −0,66686 (`exp07`).
+- **Corolario 4 [D].** Los módulos son U[0,1] para todo θ, así que M₃ ≤ 1/4. Vale M₃ = 1/4 si y sólo si Σθ ≥ −1 y θj + θk − θi ≤ 1. Los dos ejemplos del paper quedan fuera.
+- El LP no distingue los casos que violan la condición por poco (déficit de orden 10⁻⁵).
+- Errores propios: (i) una versión de `exp07` quedó corriendo en segundo plano y pisó la salida, así que corté esos procesos; (ii) la cota de g(1,1,1) por suma inferior fallaba cerca de θ = −1/3 (donde g(1,1,1) → 0), y la reemplacé por el argumento analítico de la diagonal.

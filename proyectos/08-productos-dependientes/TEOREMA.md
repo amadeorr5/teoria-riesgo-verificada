@@ -58,7 +58,7 @@ Además, el supremo se alcanza.
 **Plan óptimo (cota inferior).**
 - *Patas.* Con masa $\tfrac32 s^*$: se elige $K$ uniforme en $\{1,2,3\}$ y $U\sim U[0,s^*]$. Las coordenadas $\ne K$ valen $Q(U)$ y $X_K=Q(1-U/2)$.
 - *Bloque.* Con masa $1-\tfrac32 s^*$: un acoplamiento de la ley condicional $X\mid X\in[\alpha,\beta]$ en el que $\log|X_1|+\log|X_2|+\log|X_3|=\log\kappa$, es decir, $X_1X_2X_3=-\kappa$.
-- *El bloque existe.* $L=\log|X|$ condicionada al bloque tiene densidad $\propto e^{l}(1+e^{l})$, creciente, en $[\log|\beta|,\log|\alpha|]$. La ecuación $E(s^*)=0$ dice que su media es exactamente $\log|\alpha|-\tfrac13(\log|\alpha|-\log|\beta|)$, el extremo de la condición de Wang y Wang (2011, *J. Multivariate Anal.* 102, Thm. 2.4): una ley con densidad monótona en un intervalo acotado es 3-completamente mezclable si y sólo si su media está en $[a+\tfrac{b-a}3,\ b-\tfrac{b-a}3]$. **[a verificar el enunciado exacto en la fuente]**
+- *El bloque existe.* $L=\log|X|$ condicionada al bloque tiene densidad $\propto e^{l}(1+e^{l})$, creciente, en $[\log|\beta|,\log|\alpha|]$. La ecuación $E(s^*)=0$ dice que su media es exactamente $\log|\alpha|-\tfrac13(\log|\alpha|-\log|\beta|)$, el extremo de la condición de Wang y Wang (2011, *J. Multivariate Anal.* 102, Thm. 2.4 y Cor. 2.9; numeración cotejada con el preprint de mayo de 2011). El Cor. 2.9 cubre una densidad creciente en $[a,b]$ con media $\le b-\tfrac{b-a}n$ y da que es $n$-completamente mezclable, y la Observación 2.3 agrega la necesidad. Acá $n=3$ y la media está justo en el extremo.
 - *Marginales.* La coordenada $i$ cae en el cuantil bajo $[0,s^*]$ con densidad $\tfrac23\cdot\tfrac32 s^*/s^*=1$ y en el alto $[1-s^*/2,1]$ con densidad $\tfrac13\cdot\tfrac32 s^*\cdot\tfrac2{s^*}=1$. El bloque cubre el resto.
 
 **Potencial dual (cota superior).** $\varphi$ es $C^1$, con
@@ -74,7 +74,7 @@ y la constante se fija con $2\varphi(-1)+\varphi(1)=1$. Aquí $b(x)=Q(1-F(x)/2)$
 
 **Prueba de que $g\ge0$.**
 1. **Los mínimos son críticos.** $g$ es $C^1$ y alcanza su mínimo en el cubo. Si un minimizador tiene $x=1$, entonces $\partial_xg=1-yz\le0$, así que $yz=1$ y vale $\varphi'(x)=yz$. Lo mismo con $x=-1$, donde $\partial_x g=-1-yz\ge0$. Por lo tanto, todo minimizador cumple $\varphi'(x)=yz$, $\varphi'(y)=xz$ y $\varphi'(z)=xy$.
-2. **Una coordenada nula.** Si $x=0$, entonces $\varphi'(y)=\varphi'(z)=0$, así que $y=z=x_0$. Además se cumple $\varphi'(0)=a(0)^2=x_0^2$. Ese punto, $(0,x_0,x_0)$, está en una pata ($u=\tfrac12<s^*$).
+2. **Coordenadas nulas.** Dos coordenadas nulas son imposibles: si $x=y=0$, entonces $\varphi'(x)=yz=0$, pero $\varphi'(0)=x_0^2\neq0$. Si sólo $x=0$, entonces $\varphi'(y)=xz=0$ y $\varphi'(z)=0$, así que $y=z=x_0$, el único cero de $\varphi'$. Se verifica $\varphi'(0)=a(0)^2=x_0^2=yz$. El punto $(0,x_0,x_0)$ está en la pata con $u=\tfrac12<s^*$, porque $Q(\tfrac12)=x_0$ y $Q(\tfrac34)=0$.
 3. **Ninguna coordenada nula.** Con $\psi(x)=x\varphi'(x)$, el sistema equivale a $\psi(x)=\psi(y)=\psi(z)=xyz=:P$. La forma de $\psi$:
    - es estrictamente decreciente de $1$ a $-\kappa$ en $[-1,\alpha]$ (en $[-1,x_0]$ es producto de $x^2$ y $b\ge0$, ambos decrecientes; en $[x_0,\alpha]$, por intervalos);
    - vale $-\kappa$ constante en $[\alpha,\beta]$;
@@ -87,7 +87,7 @@ y la constante se fija con $2\varphi(-1)+\varphi(1)=1$. Aquí $b(x)=Q(1-F(x)/2)$
      - $(l,r,r)$: necesita $lr^2=l^2r$, imposible con $l<r$ no nulos.
      - $(l,l,l)$: necesita $\varphi'(l)=l^2$, es decir $3l^2-6l-1=0$, o sea $l=1-2/\sqrt3>\alpha$. Imposible.
      - $(r,r,r)$: necesita $a(r)^2=r^2$, y como $a(r)\le\alpha<\beta\le r$, $a(r)=-r$, es decir $3r^2-2r-1=0$. La única raíz en $[\beta,1]$ es $r=1$, lo que da el punto $(1,1,1)$.
-4. **Valores.** $g$ tiene gradiente nulo sobre cada pata y sobre $S$. Todas esas piezas son conexas y pasan por $(\alpha,\alpha,\beta)$, y $g(-1,-1,1)=0$. Por lo tanto, $g=0$ en todas ellas. En $(1,1,1)$, $g=2\int_{-1}^1\varphi'>1{,}13$, por una suma inferior rigurosa (`exp05`, (c)).
+4. **Valores.** $g$ tiene gradiente nulo sobre cada pata y sobre $S$. Todas esas piezas son conexas y pasan por $(\alpha,\alpha,\beta)$, y $g(-1,-1,1)=0$. Por lo tanto, $g=0$ en todas ellas. En $(1,1,1)$, $g>0$ por el argumento de la diagonal del Teorema 3 (A), que es analítico. Como control independiente, $g(1,1,1)=2\int_{-1}^1\varphi'\ge1{,}09$ por una suma inferior por intervalos que no usa $\alpha$ ni $\beta$ (`exp05`, (c)).
 
    Entonces $\min g=0$, y $\varphi$ es un certificado dual.
 
@@ -95,17 +95,19 @@ y la constante se fija con $2\varphi(-1)+\varphi(1)=1$. Aquí $b(x)=Q(1-F(x)/2)$
 
 **Verificación [N].** `exp05_certificado_theta_menos1.py`, con salida en `exp05_salida.txt`:
 - el cambio de signo de $E$;
-- los signos por intervalos en $[x_0,\alpha]$ y $[\beta,0]$, que dan cotas inferiores de $0{,}164$, $0{,}038$ y $0{,}060$;
-- $g(1,1,1)\ge1{,}1307$;
+- los signos por intervalos en $[x_0,\alpha]$ y $[\beta,0]$, con encierros por intervalos de $\alpha$ y $\beta$ obtenidos del corchete de $s^*$ (no valores puntuales). Con la subdivisión usada (2000 celdas) las cotas inferiores son $0{,}164$, $0{,}038$ y $0{,}060$; esos márgenes dependen de la subdivisión;
+- $g(1,1,1)\ge1{,}0927$ (control);
 - $V(s^*)=3E\varphi$ con 40 dígitos.
 
 El LP completo extrapola a $\approx0{,}17902$ y la cota de dos fases de `exp04` da $0{,}179024$. Ambos son consistentes con el valor del teorema.
 
-Por qué es [D, N]: la parte lógica es una demostración, pero los signos en dos tramos cortos y la ubicación de $s^*$ se verifican por aritmética de intervalos en Python (mpmath.iv), no en Lean. La referencia de Wang–Wang queda **a verificar**.
+Por qué es [D, N]: la parte lógica es una demostración, pero los signos en dos tramos cortos y la ubicación de $s^*$ se verifican por aritmética de intervalos en Python (mpmath.iv), no en Lean. La referencia de Wang–Wang fue cotejada (ver arriba).
 
-**Comentario.** Lo que ve el paper con su BRA ($M\approx0{,}18$) es este óptimo. La estructura exacta es nueva respecto de lo que conozco: tres patas comonótono-antimonótonas, más un bloque negativo de producto constante. Coincide con la estructura de Wang–Wang para la minimización convexa con densidades monótonas, aplicada a $\log|X|$.
+**Comentario.** Lo que ve el paper con su BRA ($M\approx0{,}18$) es este óptimo. No encontré esta descripción exacta del óptimo (tres patas comonótono-antimonótonas más un bloque negativo de producto constante) en lo que revisé: Blier-Wong y Chen dan el valor por BRA, y el trabajo sobre coskewness bajo incertidumbre de dependencia (arXiv:2303.17266) trata otros casos. No hice una búsqueda exhaustiva, así que la novedad queda como **probable, no confirmada**. La estructura coincide con la estructura de Wang–Wang para la minimización convexa con densidades monótonas, aplicada a $\log|X|$.
 
 ### θ general (marginales idénticas con densidad $(1+\theta x)/2$) [N, C]
+*(Exploración inicial, superada por el Teorema 3 y el Corolario 4. Se deja como registro.)*
+
 `exp06_theta_general.py` busca la misma estructura: patas hasta $s^*$, más un bloque de producto constante con $E(s^*)=0$ y $\beta<0$.
 
 | θ | $s^*$ | $V(s^*)$ | LP $n=30$; $40$ | extrapolación $C/n^2$ |
@@ -116,3 +118,89 @@ Por qué es [D, N]: la parte lógica es una demostración, pero los signos en do
 | −0,3 | no hay raíz | — | 0,24915; 0,24953 | 0,25001 |
 
 **[C]** Para θ cerca de −1 (al menos hasta −0,7) el óptimo tiene la misma forma. La prueba del Teorema 2 se transporta tal cual siempre que valgan los chequeos de signo de ψ y φ' y el de los puntos críticos extra; eso falta hacerlo θ por θ, o en forma uniforme. Para θ ≥ −0,5 la estructura cambia: el bloque deja de existir antes de que $E$ se anule, y el LP extrapola a ≈ 1/4. Falta describir ese régimen y el caso de marginales distintas (las θ del paper).
+
+## Teorema 3 (marginales idénticas con densidad $(1+\theta x)/2$: los tres regímenes) [D, N]
+
+**Notación.** $F_\theta(x)=\tfrac{x+1}2+\tfrac\theta4(x^2-1)$ y $Q_\theta(u)=\bigl(-1+\sqrt{1-\theta(2-\theta-4u)}\bigr)/\theta$. Las patas son $(Q(U),Q(U),Q(1-U/2))$ más sus permutaciones, con $K$ uniforme como en el Teorema 2. Además $E|X|^3=\tfrac14$ para todo θ, porque el término impar se cancela. Por la simetría $X\mapsto-X$ se tiene $m_3(\theta)=-M_3(-\theta)$.
+
+**(C) Si $\theta\ge-\tfrac13$, entonces $M_3=\tfrac14$ [D].**
+- *Cota superior.* Por Hölder con exponentes $(3,3,3)$, $E[XYZ]\le E|X_1X_2X_3|\le\prod_i(E|X_i|^3)^{1/3}=\tfrac14$.
+- *Se alcanza.* Se toman los módulos comonótonos, $|X_i|=W$, y en cada nivel $w$ los signos con paridad par. Por el Teorema 1, la paridad par es posible si y sólo si $q(w)=P(X<0\mid|X|=w)=\tfrac{1-\theta w}2\le\tfrac23$. Eso vale para todo $w\in[0,1]$ si y sólo si $\theta\ge-\tfrac13$.
+- *Uniformes.* Con $\theta=0$ es el caso simétrico. La cota $E|X|^3$ para marginales simétricas parece estar en la literatura de "coskewness under dependence uncertainty" (arXiv:2303.17266) **[a verificar]**.
+
+**(B) [D] Si $-\tfrac23\le\theta\le-\tfrac13$, entonces $M_3=\tfrac32\int_0^{s}Q(u)^2Q(1-u/2)\,du+\tfrac{\beta^4}4$, con $\beta=\tfrac2{3|\theta|}-1$ y $s=F(-\beta)$ [D, N].**
+- *Plan.* Patas para $u\in[0,s]$. El resto es el bloque simétrico $[-\beta,\beta]$. En él los módulos son comonótonos y la paridad es par nivel a nivel, posible porque $q(w)\le\tfrac{1+|\theta|\beta}2\le\tfrac23$. El bloque aporta $\int_{-\beta}^\beta|x|^3f=\beta^4/4$.
+- *De dónde sale β.* Es la raíz $\ne1$ de $3\theta r^2+2r-(2+3\theta)=0$, que equivale a $2F(r)+F(-r)=2$. Es la condición para que la pata termine en $(-\beta,-\beta,\beta)$.
+- *Dual.* $\varphi'=x\,b(x)$ en $[-1,-\beta]$, $x|x|$ en $[-\beta,\beta]$ y $a(x)^2$ en $[\beta,1]$. Es continua, porque $b(-\beta)=\beta$ y $a(\beta)=-\beta$.
+- *Clasificación de puntos críticos, como en el Teorema 2, todo cualitativo.*
+  - $\psi=x\varphi'\ge0$ es decreciente en $[-1,0]$ y creciente en $[0,1]$. Por lo tanto $P=xyz\ge0$.
+  - Para cada $P>0$ hay un único $l<0$ y un único $r>0$. Los tipos posibles son $(l,l,r)$, que dan las patas o los puntos $(-w,-w,w)$ del bloque, y $(r,r,r)$, que da $(w,w,w)$ del bloque o, en el tramo $R$, $a(r)=-r$. Esto último lleva a la misma cuadrática, con raíces $1$ y $\beta$.
+  - Se descartan $(l,r,r)$ y $(l,l,l)$.
+  - Con $P=0$ sólo queda el $(0,0,0)$.
+- *El punto $(1,1,1)$, sin cuentas.* Sobre la diagonal, $\tfrac{d}{dt}g(t,t,t)=3(\varphi'(t)-t^2)=3(a(t)^2-t^2)$ para $t\in[\beta,1]$. Como $a<0$, el signo es el de $-(a(t)+t)$. Además $a(t)+t<0\iff F(-t)>2-2F(t)\iff 3\theta t^2+2t-(2+3\theta)>0$, que vale estrictamente entre las raíces $\beta$ y $1$ porque $\theta<0$. Entonces $g(1,1,1)>g(\beta,\beta,\beta)=0$.
+- **Por lo tanto, (B) no usa nada numérico: es [D].** Las comparaciones con el LP de abajo son sólo un control.
+
+**(A) Si $-1\le\theta\le\theta_1$, vale la forma del Teorema 2 [D, N].** Son las patas hasta $s^*(\theta)$, más el bloque negativo log-mezclable con producto $-\kappa$, donde $E_\theta(s^*)=0$.
+- *Uniformidad en θ.* `exp07_uniforme_theta.py` certifica por intervalos, en cajas de θ:
+  - el corchete de $s^*$ con $\beta<0$;
+  - los signos de $\varphi''$ y $\psi_L'$ en $[x_0,\alpha]$ y de $\psi_R'$ en $[\beta,0]$.
+- *Lo que es cualitativo para todo θ.* Ya no son lemas numéricos:
+  - $(l,l,l)$ es imposible, porque $b(l)\ge\beta>\alpha\ge l$;
+  - $(r,r,r)$ lleva a la cuadrática $3\theta r^2+2r-(2+3\theta)=0$, cuya otra raíz es negativa con $\theta<-\tfrac23$ y no sirve porque $a<0$;
+  - $x_0=Q(1+\theta/2)$ y $a(0)=x_0$;
+  - la densidad de $\log|X|$ en el bloque es creciente para $\theta<0$.
+  - $g(1,1,1)>0$ sale del mismo argumento de la diagonal. Se parte del punto $(c',c',c')\in S$ con $c'=-\kappa^{1/3}\in[\alpha,\beta]$, donde $g=0$:
+    - en $[c',\beta]$, $\tfrac{d}{dt}g(t,t,t)=-3(\kappa+t^3)/t>0$;
+    - en $[\beta,0]$, $|a|\ge|\alpha|>|t|$;
+    - en $(0,1)$, $a(t)+t<0$ por la misma cuadrática.
+
+    Este argumento también reemplaza la suma inferior (c) de `exp05` en el Teorema 2.
+- *Hasta dónde llega.* El bloque negativo existe sólo si $1+\theta/2<s<\tfrac23$, es decir, si $\theta<\theta_0=-\tfrac23$. Cerca de $\theta_0$ el bloque se achica a $\{0\}$ y los corchetes por intervalos se vuelven finos: ver $\theta_1$ en `exp07_salida.txt`.
+
+**Continuidad entre regímenes.**
+- En $\theta=-\tfrac23$, (A) y (B) dan el mismo plan: las tres patas puras, con unión en $c=0$.
+- En $\theta=-\tfrac13$, (B) da $s=0$ y $\beta=1$, que es el plan de (C).
+
+**Comparación con el LP [N].**
+
+| θ | régimen | valor | LP extrapolado |
+|---|---|---|---|
+| −0,9 | A | 0,204135 | 0,20412 |
+| −0,5 | B | 0,2490618 | 0,24907 |
+| −0,3 | C | 0,25 | 0,25001 |
+| 0 | C | 0,25 | 0,24978 ($n=48$) |
+
+El chequeo numérico del dual en B (θ = −0,4, −0,5, −0,6) da gaps $\ge-4\cdot10^{-9}$, que es error de interpolación.
+
+**Por simetría**, $m_3(\theta)=-\tfrac14$ si $\theta\le\tfrac13$, y para $\theta\ge\tfrac23$ (respectivamente $\in[\tfrac13,\tfrac23]$) $m_3$ es menos el valor de A (respectivamente B) en $-\theta$.
+
+## Corolario 4 (cuándo $M_3=\tfrac14$, marginales lineales distintas) [D]
+**Enunciado.** Sean $X_i$ con densidades $(1+\theta_ix)/2$ en $[-1,1]$, $|\theta_i|\le1$. Entonces $M_3\le\tfrac14$ siempre, y
+$$M_3=\tfrac14\iff \theta_1+\theta_2+\theta_3\ge-1\ \text{ y }\ \theta_j+\theta_k-\theta_i\le1\ \text{ para todo } i\text{ (con }\{i,j,k\}=\{1,2,3\}).$$
+Por simetría ($X\mapsto-X$), $m_3=-\tfrac14$ si y sólo si $\theta_1+\theta_2+\theta_3\le1$ y $\theta_i-\theta_j-\theta_k\le1$ para todo $i$.
+
+*Prueba.*
+1. **Los módulos son uniformes.** $|X_i|$ tiene densidad $f_i(w)+f_i(-w)=1$ en $[0,1]$, cualquiera sea $\theta_i$. Por Hölder con exponentes $(3,3,3)$, $E[X_1X_2X_3]\le E[W_1W_2W_3]\le\prod_i(EW_i^3)^{1/3}=\tfrac14$.
+2. **Cuándo hay igualdad.** La igualdad en Hölder exige que los $W_i^3$ sean proporcionales. Como tienen la misma ley, $W_1=W_2=W_3=W$ casi seguro. Además hace falta $X_1X_2X_3\ge0$ casi seguro, es decir, paridad par de los signos.
+3. **Reducción al Teorema 1.** Dado $|X_i|=w$, el signo de $X_i$ es negativo con probabilidad $q_i(w)=f_i(-w)=(1-\theta_iw)/2$, y eso lo fija la marginal. Por lo tanto $M_3=\tfrac14$ si y sólo si, para casi todo $w$, existe una ley de signos con marginales $q(w)$ y paridad par. Por el Teorema 1 eso ocurre si y sólo si $1-g_{q(w)}(S)\le0$ para todo $|S|$ impar. La ley del Teorema 1 se puede elegir medible en $q$, así que el acoplamiento nivel a nivel está bien definido.
+4. **Basta mirar $w=1$.** $g_{q(w)}(S)$ es afín en $w$. En $w=0$ vale $\tfrac32\ge1$ para todo $|S|$ impar, así que la condición vale en $[0,1]$ si y sólo si vale en $w=1$, donde $q_i=(1-\theta_i)/2$:
+   - $S=\{1,2,3\}$: $\sum_i(1+\theta_i)/2\ge1$, o sea $\sum\theta_i\ge-1$;
+   - $S=\{i\}$: $(1+\theta_i)/2+\sum_{j\ne i}(1-\theta_j)/2\ge1$, o sea $\theta_j+\theta_k-\theta_i\le1$. $\square$
+
+**Casos particulares.**
+- Con $\theta_i=\theta$ se recupera el régimen (C) del Teorema 3, $\theta\ge-\tfrac13$.
+- Los dos ejemplos del paper caen fuera de la condición, por eso sus valores son $<\tfrac14$:
+  - $(0{,}99;-0{,}99;0)$: $\theta_1+\theta_3-\theta_2=1{,}98>1$;
+  - $(-0{,}99;-0{,}98;-0{,}97)$: $\sum\theta=-2{,}94<-1$.
+- **Control por LP** (`exp08_cuarto.py`, salida en `exp08_salida.txt`, extrapolación $C/n^2$):
+
+| θ | ¿cumple la condición? | LP extrapolado |
+|---|---|---|
+| (0,4; 0,3; −0,2) | sí | 0,25002 |
+| (−0,3; −0,3; −0,3) | sí | 0,25000 |
+| (0,6; 0,5; 0) | no, por poco | 0,25002 |
+| (−0,5; −0,4; −0,2) | no, por poco | 0,25000 |
+| (0,99; −0,99; 0) | no | 0,23984 |
+| (−0,99; −0,98; −0,97) | no | 0,18456 |
+
+  Los dos casos que fallan "por poco" no se distinguen de $\tfrac14$ con este LP: el déficit es chico cuando la violación es chica. Con θ idénticas, el régimen (B) lo cuantifica: con θ = −0,4 (suma −1,2) el déficit es $2{,}3\cdot10^{-5}$. No contradicen el corolario, pero tampoco lo confirman: el corolario es [D] por la prueba, no por el LP.

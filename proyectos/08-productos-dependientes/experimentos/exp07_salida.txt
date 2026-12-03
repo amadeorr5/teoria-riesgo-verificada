@@ -1,0 +1,12 @@
+A: certificado hasta θ = -0.96 (20 cajas)
+A: certificado hasta θ = -0.92 (40 cajas)
+A: certificado hasta θ = -0.88 (60 cajas)
+A: certificado hasta θ = -0.84 (80 cajas)
+A: certificado hasta θ = -0.8 (100 cajas)
+A: certificado hasta θ = -0.76 (120 cajas)
+A: certificado hasta θ = -0.72 (140 cajas)
+A: certificado hasta θ = -0.683 (160 cajas)
+A: certificado hasta θ = -0.6705 (180 cajas)
+A: certificado hasta θ = -0.6675 (200 cajas)
+A: certificado hasta θ = -0.66694531 (220 cajas)
+A: se detiene en θ = -0.6668652343749999999999991 — ('psiR', mpi('-0.6668652343749999999999990782', '-0.6668632812499999999999990817'), mpi('-0.00004886012891787680025696137172', '-0.00004886012891787680025696137172'), mpi('-0.0000488601230932955445972
