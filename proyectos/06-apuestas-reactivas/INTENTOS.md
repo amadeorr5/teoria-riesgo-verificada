@@ -28,5 +28,12 @@
 | 0,48 | 0,6977 | 0,7027 | 0,7029 | 0,7029 | | |
 | 0,49 | 0,7457 | 0,7732 | 0,7791 | 0,7793 | | |
 | 0,495 | 0,7633 | 0,8130 | 0,8409 | 0,8472 | | |
-| 0,498 | 0,7689 | 0,8290 | 0,8801 | 0,9143 | | |
-| 0,5 | 0,7700 | 0,8324 | 0,8908 | 0,9449 | | |
+| 0,496 | | | | | 0,8679 | |
+| 0,497 | | | 0,8686 | 0,8897 | 0,8931 | |
+| 0,498 | 0,7689 | 0,8290 | 0,8801 | 0,9143 | 0,9261 | |
+| 0,4985 | | | 0,8846 | 0,9260 | 0,9464 | (ver abajo) |
+| 0,499 | | | 0,8880 | 0,9358 | 0,9681 | (ver abajo) |
+| 0,4995 | | | 0,8901 | 0,9425 | | (ver abajo) |
+| 0,5 | 0,7700 | 0,8324 | 0,8908 | 0,9449 | 0,9948 | |
+
+- Lectura. Para p ≤ 0,48 el valor se estabiliza enseguida. Más cerca de 1/2, los incrementos por cada duplicación de F decrecen geométricamente, con un cociente que tiende a 1 cuando p → 1/2: 0,16 en p = 0,497; 0,35 en 0,498; 0,49 en 0,4985; 0,68 en 0,499. En p = 1/2 no se estabilizan: suben ≈ 0,05 por duplicación, lo que es consistente con g(1/4) = ∞. Extrapolando geométricamente: g(0,497) ≈ 0,894, g(0,498) ≈ 0,932, g(0,4985) ≈ 0,966, g(0,499) ≈ 1,03 (esta última, grosera). **Estimación (no rigurosa): t_g corresponde a p ∈ (0,4985; 0,499)**. Con la Conjetura A, ése es p*.
