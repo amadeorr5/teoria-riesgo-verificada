@@ -3,7 +3,7 @@
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar recursiones, escribir y correr las búsquedas exactas y por LP, y buscar literatura.
 
 Archivo nuevo (2026-12-03). Sigue a `triangulo_uniformes.md` §4–§6 y `triangulo_prueba.md`. **Estado:**
-- **Nuevo [D]:** el Lema de absorción (§7). Toda familia (A2-4\*) se reduce a una (A2-3). Por lo tanto **D_L para todo L depende ya sólo de (A2-3).** Pide revisión.
+- **Nuevo [D]:** el Lema de absorción (§7). Toda familia (A2-4\*) se reduce a una (A2-3). Por lo tanto **D_L para todo L depende ya sólo de (A2-3).** Revisado y aceptado (`revision_absorcion.md`).
 - (A2-3) sigue [C]. Hay cadenas explícitas verificadas en rangos [N], pero todavía no hay una regla canónica (§6).
 - WW-disc [C, N] equivale a (A1) + (A2-gen) (§3).
 
@@ -134,7 +134,7 @@ Desglose del caso L ≤ 7, como (n.º de mezclas, condición, JM): cantidad.
   - Pero sólo lleva peso en las coordenadas con L_i = M, el caso justo. Con holgura, Wang–Wang pasan a su caso "D0 > 0", que tratan por aproximación.
   - Queda como idea para (A2-3).
 
-## 7. Lema de absorción y reducción de (A2-4\*) a (A2-3) [D, más verificación exacta]
+## 7. Lema de absorción y reducción de (A2-4\*) a (A2-3) [D, más verificación exacta; revisado y aceptado en `revision_absorcion.md`, a959f7c]
 
 **Lema de absorción (movida m3).** Sean W = λU_a + (1−λ)U_b, d = b−a, t = (1−λ)d ∈ {1,…,d−1}, y k ≥ 0 con k + a + t ≤ b. Hay un acoplamiento de X ~ U_k y V ~ W con
 
