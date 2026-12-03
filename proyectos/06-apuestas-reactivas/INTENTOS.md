@@ -44,3 +44,14 @@
 - Con F = 1280, la suma retenida en p = 0,4995 da 1,0171 > 1 (punto flotante, exp08). Como la suma retenida tras r iteraciones es ≤ N(2^{r+1}) (chequeado contra la FFT) y N(2^k) crece en t, esto daría **N(2^{12086}) > 1 para todo p ∈ [0,4995; 1/2)**, y por lo tanto p* < 0,4995. Mejora 40 veces la distancia a 1/2 del paper: ε = 5·10⁻⁴ contra 2·10⁻⁵.
 - `exp09_cota_inferior_segura.py` rehace la cuenta con factores de seguridad hacia abajo: entradas ×(1 − 10⁻⁹) y cada iteración ×(1 − 10⁻¹²). **No es un certificado formal**, porque depende de la libm. Para que lo sea falta una versión con aritmética entera, como la del paper (redondeo hacia abajo a múltiplos de 2⁻⁴⁸).
 - **Resultados.** `exp09` en p = 0,4995, con F = 1280 y r = 12000: **N(2^{12001}) ≥ 1,017143675**, ya con los factores de seguridad. `exp08` en p = 0,4994 con F = 1280: g ≥ 1,0094 (sin factores de seguridad; se está corriendo la versión segura). Esto corrige la estimación anterior: t_g está por debajo de p = 0,4994, así que el modelo empírico de escala (c ≈ 0,5) subestimaba la saturación incompleta.
+- **Más resultados (F = 1280).** exp08 da g ≥ 0,99393 en p = 0,4992 (sin saturar) y g ≥ 1,00159 en p = 0,4993. La versión segura exp09 da **N(2^{10301}) ≥ 1,001590 en p = 0,4993**, N(2^{11201}) ≥ 1,009402 en p = 0,4994 y N(2^{12001}) ≥ 1,017144 en p = 0,4995. El margen (1,6·10⁻³) es enorme frente a los factores de seguridad (~10⁻⁸).
+- **Conclusión del intento:**
+  - **p* < 0,4993**, con una cota en punto flotante y análisis de error a priori, todavía sin aritmética entera.
+  - Por lo tanto N > 1 en algún z (y sup N = ∞) para todo p ∈ [0,4993; 1/2).
+  - Estimación numérica: t_g en p ≈ 0,4992 (entre 0,4991 y 0,4993; g(0,4992) con F = 1280 todavía no satura).
+  - Con la Conjetura A, p* ≈ 0,4992.
+- **Pendiente.**
+  1. Reescribir exp09 con aritmética entera (redondeo hacia abajo, como el paper) o en un verificador independiente, para que la cota p* < 0,4993 sea un certificado formal.
+  2. Hacer F = 2560 en p = 0,4991–0,4992 para ajustar la estimación.
+  3. Cota superior rigurosa (N ≤ 1) para p cerca de 0,49: hace falta una supersolución φ ≈ h con cola analítica, lo que requiere cotas puntuales de la cola de v_a (v_a ~ a^{−1−s}, s = log₂(q/p)).
+  4. Probar la Conjetura A.
