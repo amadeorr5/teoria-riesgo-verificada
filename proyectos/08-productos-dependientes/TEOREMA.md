@@ -227,7 +227,7 @@ Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$
   - Las $l_i$ resuelven $F_i(l_i)+F_j(-\rho l_j)+F_k(-\rho l_k)=2$.
   - La pata de tipo $i$ es $(r_i$ en la coordenada $i$, $l$ en las otras$)$, con masa acumulada $M_i=1-F_i(r_i)$, y $P=-\rho\,l_1l_2l_3$.
   - Al final hay un bloque $X_i\in[l_i(\rho_T),r_i(\rho_T)]$, todo negativo, con $\sum\log|X_i|=\log\kappa$ y $\kappa=-P(\rho_T)$. Su masa es la misma en las tres coordenadas, $1-\sum M_i$, automáticamente.
-- **Mezclabilidad del bloque.** Los rangos de $\log|X_i|$ tienen todos largo $-\log|\rho_T|$. La condición de media $\sum_iE[\log|X_i|]=\log\kappa$ es el borde de la condición de mezclabilidad conjunta para densidades monótonas de Wang y Wang (2016, *Math. Oper. Res.*, "Joint mixability"), **[a verificar el enunciado exacto]**. Con eso se fija $\rho_T$.
+- **Mezclabilidad del bloque.** Los rangos de $\log|X_i|$ tienen todos largo $\ell=-\log|\rho_T|$, y las densidades de $\log|X_i|$ en el bloque son crecientes ($\theta_i<0$). Wang y Wang (2016, *Math. Oper. Res.* 41, 808–826, \"Joint mixability\"), Teorema 3.2: densidades decrecientes en soportes acotados son conjuntamente mezclables si se cumple la desigualdad de medias (2.2), $\sum a_i+\max_i\ell_i\le\sum\mu_i\le\sum b_i-\max_i\ell_i$. El comentario que sigue al teorema extiende el resultado a densidades crecientes (por $X\mapsto-X$). La necesidad es su Teorema 2.1(a). Numeración cotejada con el preprint de julio de 2015 (math.uwaterloo.ca/~wang). Acá el lado derecho vale con igualdad por la definición de $\rho_T$. El lado izquierdo vale porque, con densidades crecientes, $\mu_i\ge(a_i+b_i)/2$, así que $\sum\mu_i\ge\sum a_i+\tfrac32\ell\ge\sum a_i+\ell$.
 - **Puntos críticos de $g$**, con $\varphi_i'(\pm1)=\pm1$ (en $\rho=1$, $P=1$):
   - $(l,l,r)$ son las patas;
   - $(l,l,l)$ exige $\rho=-1$;
@@ -257,7 +257,12 @@ Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$
   - $\min g\ge-1{,}2\cdot10^{-6}$ en la grilla, que es error de interpolación, y $>0$ en búsqueda local.
 
   **$M_3\approx0{,}239855$ [N].** El BRA del paper da ≈ 0,24.
-- **Pendiente.** Cerca de $0$ ($|x|\lesssim0{,}005$, $s>0{,}9975$), $n_2$ llega a $0$ antes que $n_1$ y $n_3$, y el sistema deja de tener solución. Hace falta otro patrón, probablemente $(-,+,-)$ y $(+,+,+)$, en una cola final. Su aporte al valor es despreciable ($P<10^{-8}$), pero la descripción exacta del óptimo queda **[C]**.
+- **Final del camino y cola (`exp13_cola_paridad.py`).** Por la simetría, $B=C$, $n_2=-p_1$ y $p_2=-n_1$, y el camino principal se reduce a **una** ecuación en $(A,B)$: $p_1|n_3|=|n_1|p_3$.
+  - Termina exactamente cuando $p_1=n_2=p_3=0$ (con $P=0$), en $B^*=C^*=(1-F_3(0))/2=\tfrac14$ y $A^*=1-F_1(0)-B^*=0{,}4975$.
+  - Queda una cola de masa $F_1(0)-\tfrac14=0{,}0025$, con $X_1\in[n_1^*,0]$, $X_2\in[0,-n_1^*]$ y $X_3\in[n_3^*,0]$, donde $n_1^*\approx-0{,}00501$ y $n_3^*=-0{,}005$. Todo con signos $(-,+,-)$, así que el producto es $\ge0$.
+  - **Conjetura [C]:** en la cola los módulos son comonótonos. Es el máximo de $E[W_1W_2W_3]$ con módulos dados, porque el producto es supermodular.
+  - Control [N]: un LP fino del resto desde $B_0=0{,}235$ da $1{,}5177\cdot10^{-6}$, y la estructura conjeturada da $1{,}5197\cdot10^{-6}$. Como el LP es una cota inferior discretizada, el control es consistente. La cola aporta $7{,}8\cdot10^{-11}$.
+  - **Obstáculo para pasar a [D]:** en $n_1^*$, $\varphi_1'$ salta de $0^-$ (fin del camino, $P\to0$) a $-p_2^*|n_3^*|$ (cola). Es un pliegue cóncavo, que no puede alojar mínimos de $g$, pero $\psi_1$ deja de ser inyectiva cerca de $0$ y la clasificación por niveles de $P$ no se aplica tal cual. Falta un argumento local para la cola.
 
 **Qué falta para pasar a [D]:**
 - verificar por intervalos las monotonías de los caminos (son soluciones de sistemas implícitos; habría que usar Newton por intervalos);

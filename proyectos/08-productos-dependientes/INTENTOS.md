@@ -39,3 +39,10 @@
   - (0,99; −0,99; 0): tres patrones de paridad con módulos desiguales, M₃ ≈ 0,239855 (`exp10`). Queda una cola final sin describir (aporte < 10⁻⁸).
   - Primal y dual coinciden con el LP en los dos casos.
 - Error propio: `exp09` en su primera versión rehacía la continuación en cada llamada y no terminaba (timeout). La reescribí con el camino calculado una sola vez.
+
+## Intento 7 (2026-12-02): hacia [D] en el Teorema 5
+- Wang–Wang 2016 cotejado en el preprint (julio de 2015): Thm 3.2 (densidades decrecientes, soportes acotados, mezclables si y sólo si vale (2.2)); el comentario siguiente extiende a densidades crecientes; la necesidad es el Thm 2.1(a). El lado izquierdo de (2.2) vale automáticamente con densidades crecientes.
+- **5.1 (θ = −0,99; −0,98; −0,97) certificado (`exp12`).** Krawczyk con forma centrada en ρ, 577 cajas; monotonías por la función implícita; corchete de ρ_T; g(1,1,1) ≥ 1,041. Pasa a [D, N].
+  - Dos tropiezos: (i) sin la forma centrada, la dependencia en F_j(−ρ l_j) cerca de ρ = 1 inflaba G(m, R) y Krawczyk no cerraba; (ii) para el corchete de ρ_T hizo falta Krawczyk en ρ puntual.
+- **5.2 (θ = 0,99; −0,99; 0), cola final (`exp13`).** Por simetría el camino es una sola ecuación y termina exactamente en p1 = n2 = p3 = 0. Queda una cola de masa 0,0025 con signos (−,+,−). Conjetura: módulos comonótonos (el LP fino del resto es consistente).
+- **Trabado:** φ₁' tiene un pliegue cóncavo en n₁* y ψ₁ deja de ser inyectiva cerca de 0, así que la clasificación por niveles no se aplica en la cola. Falta un argumento local.
