@@ -1,22 +1,35 @@
 # 21 — Mezclas de cuantiles de escalas de una misma ley decreciente (versiones débiles de la conjetura de Chen–Liu–Liu–Wang)
 
-**Estado:** Chequeo de novedad
+**Estado:** (i) y (iii) refutadas con n = 2 (03/12/2026), en papel, con aritmética exacta y el núcleo algebraico en Lean. Falta revisión independiente. n ≥ 3 abierto.
 **Inicio:** 2026-12-03 (radar R4)
 
 ## Enunciado
-Clase M_D: leyes en [0, ∞) con densidad decreciente. D_n(F₁,…,F_n) = leyes de X₁+…+X_n con X_i ~ F_i y dependencia libre. F^a = ley de aX.
-- (ii) D_n(F₁,…,F_n) ⊆ D_n(F̄,…,F̄), con F̄^{−1} = (1/n) Σ F_i^{−1}.
-- (iii) Para F ∈ M_D y λ ∈ Δ_n: D_n(F^{nλ₁},…,F^{nλ_n}) ⊆ D_n(F,…,F).
-La conjetura principal y (ii) con n = 2 están refutadas (He, Zenodo 2026). Quedan (iii) y (ii) con n ≥ 3.
+Clase M_D: leyes con densidad decreciente en su soporte. D_n(F₁,…,F_n) son las leyes de X₁+…+X_n con X_i ~ F_i y dependencia libre. F^a es la ley de aX. Texto exacto de la fuente (arXiv:2007.12338 v2, §7, `conj4`) en `PRUEBA.md` §0.
+- (i) Si γ ≺ λ en ℝ₊ⁿ, D_n(F^{λ₁},…,F^{λ_n}) ⊂ D_n(F^{γ₁},…,F^{γ_n}).
+- (iii) Si λ ∈ Δ_n, D_n(F^{nλ₁},…,F^{nλ_n}) ⊂ D_n(F,…,F).
 
-## Novedad / estado del arte
-Pendiente de chequeo (fuente exacta, arXiv:2007.12338 v2 §7).
+## Resultado (ver `PRUEBA.md`)
+- **Lema 1 [D]:** la masa atómica máxima de X+Y en c es ∫ min(g₁(x), g₂(c−x)) dx, y se alcanza.
+- **Teorema [D, núcleo en L]:** sea F la ley de U² (densidad 1/(2√x), continua y estrictamente decreciente). Para todo a ∈ (0,2) con a ≠ 1 y c ≤ min(a,1), la masa atómica máxima en c es √(2c)(√(1+s)−1)/s en D₂(F^a, F^{2−a}), con s = √(a(2−a)), y es (2−√2)√c en D₂(F,F). La primera es estrictamente mayor. Por lo tanto (iii) falla con n = 2 para **todo** λ ≠ (1/2,1/2), y (i) falla con γ = (1,1).
+- **Ejemplo escalonado [D, exacto]:** f = 2 en [0,1/4) y 2/3 en [1/4,1], a = 1/2, c = 1/2. La masa en c es 5/9 a la izquierda y 1/3 a la derecha.
+- **Uniforme [D, exacto]:** D₂(U[0,2/3], U[0,4/3]) ⊄ D₂(U,U). La izquierda pone masa 15/16 en {2/3, 5/4}; la derecha, a lo sumo 5/6. Responde de manera negativa la pregunta de la fuente para uniformes con n = 2.
+- **Abierto:** n ≥ 3.
 
-## Plan
-1. Fijar el enunciado exacto en la fuente.
-2. Buscar contraejemplo a (iii) con n = 2 mediante obstrucciones explícitas (masa máxima de un átomo de la suma).
+## Novedad / estado del arte (chequeo del 03/12/2026)
+- He, Zenodo doi:10.5281/zenodo.24669508 (30/11/2026), refuta la conjetura principal y (ii) con dos leyes distintas, sin tocar (i) ni (iii). Lo confirma la descripción del registro.
+- Las 14 citas en OpenAlex (radar, 02/12/2026) y una búsqueda web del 03/12/2026 no muestran nada sobre (i) ni (iii). La versión publicada (Math. Finance) no la leí; según He, ahí es la Conjetura 9.1.
+
+## Estado de la formalización
+- `lean/Contraejemplo.lean`:
+  - `nucleo` e `izquierda_gt_derecha`: la desigualdad entre las formas cerradas, para todo a ≠ 1;
+  - `escalonado`: 5/9 > 1/3.
+- La reducción de la medida (Lema 1) no está formalizada.
 
 ## Decisiones
+- 2026-12-03: se elige R4 (entre R4, R6, R11 y R18) porque las versiones restantes admiten un test computable (masas atómicas por LP exacto en celdas) y un contraejemplo sería definitivo.
+- 2026-12-03: el test de un átomo que compara suprema sobre c (`exp01`) era incorrecto, porque el átomo tiene que estar en el mismo c. Corregido en `exp02`–`exp04`.
 
 ## Fuentes
-- Chen, Liu, Liu, Wang, Math. Finance 32 (2022), doi:10.1111/mafi.12323; arXiv:2007.12338.
+- Chen, Liu, Liu, Wang, Math. Finance 32 (2022), doi:10.1111/mafi.12323; arXiv:2007.12338 v2.
+- He, Zenodo, doi:10.5281/zenodo.24669508.
+- Wang & Wang (2016), condición media-longitud (citada en la fuente).
