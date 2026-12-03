@@ -29,3 +29,4 @@
   - Hay una heurística: corrección logarítmica en la cola, que daría β* = 0.
   - Certificados para β = 1/5 y 1/2 (`exp08`). V es creciente para todo β ∈ (0,1], por AM-GM.
   - La fórmula de Nolan con scipy falla para β chico en las colas (x ≈ 10): ahí se usa sólo scipy `levy_stable`.
+- 2026-12-03: β* = 0 probado (`PRUEBA_3.md`). No hizo falta Zolotarev: X =d (1−β)C + βY + s, y la media truncada de Y ~ (2/π) log t da (1−β)/(πy) − T(y) ≳ log y/y². Eso hace D(−y) = K(−y) + y/(1−β) → −∞, cosa que la concavidad prohíbe (D no creciente). Controles: exp09 (segundo orden, coeficiente 2β(1−β)/π² [C]) y exp10 (descomposición y Laplace) [N].

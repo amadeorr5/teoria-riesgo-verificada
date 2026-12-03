@@ -1,0 +1,19 @@
+  D = -1/np.tan(np.pi*T) + y/(1-b)
+beta = 0.2
+  y =    10: T = 2.481269e-02, (lead - T) y^2/log y = 0.0283 (predicho 0.0324), D(-y) = -0.3025, -(2b/(pi(1-b))) log y = -0.3665
+  y =    30: T = 8.380000e-03, (lead - T) y^2/log y = 0.0286 (predicho 0.0324), D(-y) = -0.4757, -(2b/(pi(1-b))) log y = -0.5413
+  y =   100: T = 2.532922e-03, (lead - T) y^2/log y = 0.0294 (predicho 0.0324), D(-y) = -0.6664, -(2b/(pi(1-b))) log y = -0.7329
+  y =   300: T = 0.000000e+00, (lead - T) y^2/log y = 13.3936 (predicho 0.0324), D(-y) = -inf, -(2b/(pi(1-b))) log y = -0.9078
+  y =  1000: T = 0.000000e+00, (lead - T) y^2/log y = 36.8641 (predicho 0.0324), D(-y) = -inf, -(2b/(pi(1-b))) log y = -1.0994
+beta = 0.5
+  y =    10: T = 1.498720e-02, (lead - T) y^2/log y = 0.0403 (predicho 0.0507), D(-y) = -1.2231, -(2b/(pi(1-b))) log y = -1.4659
+  y =    30: T = 5.140883e-03, (lead - T) y^2/log y = 0.0435 (predicho 0.0507), D(-y) = -1.9120, -(2b/(pi(1-b))) log y = -2.1653
+  y =   100: T = 0.000000e+00, (lead - T) y^2/log y = 3.4560 (predicho 0.0507), D(-y) = -inf, -(2b/(pi(1-b))) log y = -2.9317
+  y =   300: T = 0.000000e+00, (lead - T) y^2/log y = 8.3710 (predicho 0.0507), D(-y) = -inf, -(2b/(pi(1-b))) log y = -3.6311
+  y =  1000: T = 0.000000e+00, (lead - T) y^2/log y = 23.0400 (predicho 0.0507), D(-y) = -inf, -(2b/(pi(1-b))) log y = -4.3976
+beta = 0.8
+  y =    10: T = 5.792234e-03, (lead - T) y^2/log y = 0.0249 (predicho 0.0324), D(-y) = -4.9485, -(2b/(pi(1-b))) log y = -5.8635
+  y =    30: T = 2.018619e-03, (lead - T) y^2/log y = 0.0274 (predicho 0.0324), D(-y) = -7.6849, -(2b/(pi(1-b))) log y = -8.6611
+  y =   100: T = 0.000000e+00, (lead - T) y^2/log y = 1.3824 (predicho 0.0324), D(-y) = -inf, -(2b/(pi(1-b))) log y = -11.7270
+  y =   300: T = 0.000000e+00, (lead - T) y^2/log y = 3.3484 (predicho 0.0324), D(-y) = -inf, -(2b/(pi(1-b))) log y = -14.5246
+  y =  1000: T = 0.000000e+00, (lead - T) y^2/log y = 9.2160 (predicho 0.0324), D(-y) = -inf, -(2b/(pi(1-b))) log y = -17.5905

@@ -1,0 +1,12 @@
+(1) beta=0.2, x=-5.0: convolucion 0.048995, scipy F_X 0.049002
+(1) beta=0.2, x=-1.0: convolucion 0.215468, scipy F_X 0.215475
+(1) beta=0.2, x=2.0: convolucion 0.823169, scipy F_X 0.823177
+(1) beta=0.5, x=-5.0: convolucion 0.029434, scipy F_X 0.029436
+(1) beta=0.5, x=-1.0: convolucion 0.165442, scipy F_X 0.165444
+(1) beta=0.5, x=2.0: convolucion 0.778934, scipy F_X 0.778936
+(1) beta=0.8, x=-5.0: convolucion 0.011296, scipy F_X 0.011296
+(1) beta=0.8, x=-1.0: convolucion 0.121577, scipy F_X 0.121577
+(1) beta=0.8, x=2.0: convolucion 0.734201, scipy F_X 0.734201
+(2) g=0.5: E e^(-gY) = 0.802009, formula 0.802009
+(2) g=1.0: E e^(-gY) = 1.000000, formula 1.000000
+(2) g=2.0: E e^(-gY) = 2.417037, formula 2.417037

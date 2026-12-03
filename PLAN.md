@@ -727,3 +727,4 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - Super Cauchy para todo α ≤ 0,4867 sin la hipótesis (M) [D]: la cota del hazard en la cola derecha y f̃ ≤ k/e por Kanter más Gumbel. Esa cota reemplaza la cita de Bobkov–Chistyakov, que no se pudo verificar. α = 1/2 ya estaba (Lévy). El hueco (0,489; 1/2) y el rango (1/2, α*) siguen abiertos.
   - S(1,β) no es super Cauchy para β = 1/5 y 1/2 (certificados) [D]. Numéricamente falla para todo β ∈ [0,02; 0,9]: β* = 0 [C].
 - 2026-12-03: notas 26 y 28, auditoría 3 aplicada (f2cb0df).
+- 2026-12-03: Proyecto 30, PRUEBA_3: ninguna S(1,β) con 0 < β ≤ 1 es super Cauchy (β* = 0) [D, sin revisión].
