@@ -1,0 +1,21 @@
+NOTA: los "infactible" de esta salida son ruido numérico del PL primal; ver exp06_salida.txt (dual).
+c=3 b=1 k=1: transporte infactible en 0/40
+c=4 b=1 k=2: transporte infactible en 0/40
+c=4 b=1 k=1: transporte infactible en 0/40
+c=4 b=2 k=1: transporte infactible en 3/40
+c=5 b=1 k=3: transporte infactible en 0/40
+c=5 b=1 k=2: transporte infactible en 0/40
+c=5 b=1 k=1: transporte infactible en 0/40
+c=5 b=2 k=2: transporte infactible en 5/40
+c=5 b=2 k=1: transporte infactible en 3/40
+c=5 b=3 k=1: transporte infactible en 1/40
+c=6 b=1 k=4: transporte infactible en 1/40
+c=6 b=1 k=3: transporte infactible en 0/40
+c=6 b=1 k=2: transporte infactible en 1/40
+c=6 b=1 k=1: transporte infactible en 0/40
+c=6 b=2 k=3: transporte infactible en 2/40
+c=6 b=2 k=2: transporte infactible en 9/40
+c=6 b=2 k=1: transporte infactible en 8/40
+c=6 b=3 k=2: transporte infactible en 3/40
+c=6 b=3 k=1: transporte infactible en 7/40
+c=6 b=4 k=1: transporte infactible en 4/40

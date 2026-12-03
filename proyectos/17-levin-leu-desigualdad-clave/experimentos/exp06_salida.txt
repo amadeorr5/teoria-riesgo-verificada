@@ -1,0 +1,3 @@
+modelo V: c <= 6, 20 u al azar por (c,b,k): violación dual máx. relativa = 2.91e-16  (5, 3, 1, [4.168, 2.769, 1.355, 0.941, 0.417])
+modelo SV: c <= 6, 20 u al azar por (c,b,k): violación dual máx. relativa = 5.00e-16  (6, 3, 2, [6.08, 5.432, 2.984, 2.668, 1.938, 1.276])
+modelo S'V: c <= 6, 20 u al azar por (c,b,k): violación dual máx. relativa = 9.33e-10  (6, 3, 2, [19.821, 2.846, 2.709, 1.602, 1.373, 0.091])

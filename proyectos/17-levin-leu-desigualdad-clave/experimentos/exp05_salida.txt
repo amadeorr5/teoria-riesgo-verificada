@@ -1,0 +1,22 @@
+NOTA: los "infactible" de esta salida son ruido numérico del PL primal; ver exp06_salida.txt (dual).
+(1) b = 1: error máx. del transporte explícito = 4.44e-16
+(2) c=4 b=2 k=1: infactible en 0/30
+(2) c=5 b=2 k=2: infactible en 0/30
+(2) c=5 b=2 k=1: infactible en 0/30
+(2) c=5 b=3 k=1: infactible en 0/30
+(2) c=6 b=2 k=3: infactible en 0/30
+(2) c=6 b=2 k=2: infactible en 0/30
+(2) c=6 b=2 k=1: infactible en 1/30
+(2) c=6 b=3 k=2: infactible en 0/30
+(2) c=6 b=3 k=1: infactible en 0/30
+(2) c=6 b=4 k=1: infactible en 0/30
+(2) c=7 b=2 k=4: infactible en 0/30
+(2) c=7 b=2 k=3: infactible en 0/30
+(2) c=7 b=2 k=2: infactible en 0/30
+(2) c=7 b=2 k=1: infactible en 3/30
+(2) c=7 b=3 k=3: infactible en 0/30
+(2) c=7 b=3 k=2: infactible en 0/30
+(2) c=7 b=3 k=1: infactible en 3/30
+(2) c=7 b=4 k=2: infactible en 0/30
+(2) c=7 b=4 k=1: infactible en 0/30
+(2) c=7 b=5 k=1: infactible en 0/30
