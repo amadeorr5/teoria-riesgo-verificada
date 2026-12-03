@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{tikz}
+% paleta (Okabe-Ito)
+\definecolor{cizq}{HTML}{0072B2}
+\definecolor{cder}{HTML}{D55E00}
+\definecolor{cver}{HTML}{009E73}
+\definecolor{cgris}{HTML}{9E9E9E}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\LVaR}{\Lambda\mathrm{VaR}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\infc}{\mathbin{\square}}
+
+\title{Lambda Value-at-Risk bajo ambigüedad: la inf-convolución\\[3pt]
+\large Con $\Lambda$ no monótona deja de ser una $\LVaR^w$\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Las Secciones~\ref{sec:defs}--\ref{sec:pregunta} exponen el trabajo de Liu y
+Schied y lo citan. Las Secciones~\ref{sec:mecanismo}--\ref{sec:caract} contienen resultados propios
+del proyecto 20: el contraejemplo (revisado internamente en una ronda adversarial), su variante
+finita (verificada en Lean) y la caracterización en espacios finitos (sin revisión externa todavía).
+Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{Definiciones}\label{sec:defs}
+% =====================================================================
+
+\begin{definicion}
+Una \emph{capacidad} en $(\Omega,\mathcal F)$ es $w:\mathcal F\to[0,1]$ creciente, con $w(\emptyset)=0$ y
+$w(\Omega)=1$. Toda probabilidad es una capacidad; también lo son $\sup_{Q\in\mathcal Q}Q$ (envolvente
+superior de un conjunto de probabilidades) y $g\circ\Prob$ con $g$ creciente, $g(0)=0$, $g(1)=1$.
+\end{definicion}
+
+\begin{definicion}[Liu--Schied \cite{LiuSchied2025}]
+Para $\Lambda:\R\to[0,1]$ y una capacidad $w$,
+\[
+\LVaR^w(X)=\inf\{x\in\R:\ w(X>x)\le\Lambda(x)\},\qquad\inf\emptyset=\infty.
+\]
+$\cH$ es la clase de las $\Lambda:\R\to(0,1)$, sin pedir monotonía ni continuidad, y $\lambda^-=\inf\Lambda$.
+\end{definicion}
+
+Con $w=\Prob$, la condición $\Prob(X>x)\le\Lambda(x)$ es $F_X(x)\ge1-\Lambda(x)$. Si $\Lambda\equiv\alpha$ es
+constante, se recupera el VaR al nivel $1-\alpha$: el primer $x$ donde la cola queda por debajo de $\alpha$.
+Con $\Lambda$ variable, el nivel de tolerancia depende de \emph{dónde} se mire.
+
+\begin{definicion}
+La \emph{inf-convolución} de $\rho_1,\dots,\rho_n$ es
+$(\rho_1\infc\cdots\infc\rho_n)(X)=\inf\{\sum_i\rho_i(X_i):\sum_iX_i=X\}$.
+Es el costo total mínimo de repartir el riesgo $X$ entre $n$ agentes.
+\end{definicion}
+
+\begin{idea}
+Para un agente con $\LVaR^w$, aceptar una pérdida al nivel $x$ significa: el evento ``pierdo más que $x$''
+pesa, según su capacidad, a lo sumo $\Lambda(x)$. Al repartir $X=X_1+X_2$, el evento $\{X>x_1+x_2\}$ queda
+cubierto por $\{X_1>x_1\}\cup\{X_2>x_2\}$: cada agente ``se queda'' con una parte del evento malo.
+\end{idea}
+
+% =====================================================================
+\section{La pregunta}\label{sec:pregunta}
+% =====================================================================
+
+Liu y Schied (arXiv:2511.00717v1, que numera los resultados en forma global) prueban en su
+Teorema~3 que la inf-convolución se escribe con una familia de \emph{downsets} $\cA_x$:
+\[
+\infc_i\LVaR_i^{w_i}(X)=\inf\{x:\ \{X>x\}\in\cA_x\},
+\]
+donde $E\in\cA_x$ si $E=\bigcup_iE_i$ con $w_i(E_i)\le\Lambda_i(y_i)$ y $\sum_iy_i=x$
+(Proposición~8, con $\Lambda_i\in\cH$, $\lambda_i^->0$ y $w_i$ continuas). Si todas las $\Lambda_i$ son
+monótonas en el mismo sentido, eso vuelve a ser una $\LVaR^w$. Después de la Proposición~8 escriben:
+``it is not clear whether the inf-convolution of $\LVaR^w$ for general $\Lambda$ functions is still of the
+form $\LVaR^w$ or not''; y en la conclusión la dejan como pregunta abierta.
+
+\begin{conexion}{Conexión con Liu--Tsanakas--Wei}
+Con creencias probabilísticas heterogéneas ($w_i=\Prob_i$), Liu, Tsanakas y Wei \cite[\S3.1]{LTW2026}
+escriben que ``it is unclear what the inf-convolution of multiple $\LVaR$ under general heterogeneous
+beliefs is''. Su pregunta es qué es la inf-convolución, no literalmente si es una $\LVaR$. El
+contraejemplo de este apunte da una respuesta negativa en la lectura de Liu--Schied. Con creencias
+homogéneas, la inf-convolución para $\Lambda$ generales está en Liu \cite{Liu2025} y en
+\cite[Teorema~3.4]{LTW2026}.
+\end{conexion}
+
+% =====================================================================
+\section{El mecanismo: conjuntos de aceptación}\label{sec:mecanismo}
+% =====================================================================
+
+Para un evento $E$ sea $S_E=\{x:E\in\cA_x\}$: los niveles donde $E$ es aceptable.
+
+\begin{itemize}
+\item Para una $\LVaR^w$, $S_E=\{x:w(E)\le\Lambda(x)\}$ es un conjunto de nivel superior de \emph{una sola}
+función $\Lambda$. Si $w(E)\le w(F)$, entonces $S_F\subseteq S_E$. Los $S_E$ están \textbf{anidados}.
+\item Para la inf-convolución, con $L^i_u=\{y:\Lambda_i(y)\ge u\}$,
+\[
+S_E=\bigcup_{E_1\cup\cdots\cup E_n=E}\bigl(L^1_{w_1(E_1)}+\cdots+L^n_{w_n(E_n)}\bigr),
+\]
+una unión de sumas de Minkowski.
+\end{itemize}
+
+Si las $\Lambda_i$ son crecientes, cada $L^i_u$ es una semirrecta $[t,\infty)$, las sumas y uniones
+también, y semirrectas del mismo lado siempre están anidadas. Si las $\Lambda_i$ tienen \emph{jorobas} en
+lugares distintos, dos eventos pueden ser aceptables en rangos de $x$ disjuntos.
+
+Para leer $S_E$ desde $\rho$ se usan los riesgos de prueba
+\[
+X_E^c=c+\tfrac12\1_E,\qquad\{X_E^c>x\}=\begin{cases}\Omega,&x<c,\\E,&c\le x<c+\tfrac12,\\\emptyset,&x\ge c+\tfrac12.\end{cases}
+\]
+Si $\Omega$ nunca es aceptable, $\rho(X_E^c)=c$ dice que $E$ es aceptable cerca de $c$ (por derecha), y
+$\rho(X_E^c)=c+\frac12$ dice que no lo es en ningún punto de $[c,c+\frac12)$.
+
+% =====================================================================
+\section{El contraejemplo}\label{sec:contra}
+% =====================================================================
+
+\subsection{Versión finita, con agentes idénticos}
+
+Es la más fácil de seguir. $\Omega=\{0,1,2,3\}$ y los dos agentes tienen la misma $\Lambda$ y la misma $w$:
+\begin{itemize}
+\item $\Lambda=\frac12$ en $[0,1]$, $\frac3{10}$ en $[10,11]$, $\frac15$ en $[100,101]$ y $\frac1{10}$ en el resto;
+\item $w(\{0\})=\frac12$, $w(\{1\})=\frac15$, $w(\{2\})=w(\{3\})=\frac3{10}$, $w=1$ en conjuntos de dos o más puntos.
+\end{itemize}
+Como $w=1>\max\Lambda$ en conjuntos de dos puntos, cada agente sólo puede quedarse con un punto del evento
+malo. Por eso $\Omega$ (cuatro puntos) nunca se cubre, y con $A=\{0,1\}$ y $B=\{2,3\}$:
+\[
+S_A=L_{1/2}+L_{1/5}=[0,2]\cup[10,12]\cup[100,102],\qquad S_B=L_{3/10}+L_{3/10}=[0,2]\cup[10,12]\cup[20,22].
+\]
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.11cm,y=0.6cm]
+\draw[->,cgris] (-2,0) -- (108,0) node[right,black]{\small $x$};
+\foreach \t in {0,10,20,100} \draw[cgris] (\t,0.1)--(\t,-0.1) node[below,black]{\scriptsize \t};
+\foreach \a in {0,10,100} \draw[line width=3pt,cizq] (\a,1.2) -- ++(2,0);
+\foreach \a in {0,10,20} \draw[line width=3pt,cder] (\a,0.6) -- ++(2,0);
+\node[left,cizq] at (-2,1.2) {\small $S_A$};
+\node[left,cder] at (-2,0.6) {\small $S_B$};
+\draw[dashed,cver] (20.5,-0.3)--(20.5,1.6) node[above]{\scriptsize $20.5$};
+\draw[dashed,cver] (100.5,-0.3)--(100.5,1.6) node[above]{\scriptsize $100.5$};
+\end{tikzpicture}
+\caption{Conjuntos de aceptación de la variante finita. En $20.5$ es aceptable $B$ y no $A$; en $100.5$, al revés.}
+\end{figure}
+
+\begin{teorema}\label{teo:finita}
+$\rho\infc\rho$, con $\rho=\LVaR^w$, no es $\LVaR^{w'}$ para ninguna $w'$ creciente ni ninguna
+$\Lambda':\R\to\R$. Está verificado en Lean~4 con Mathlib (\texttt{VarianteFinita.lean}, teorema
+\texttt{no\_es\_lambdaVaR}).
+\end{teorema}
+
+\begin{proof}[Idea de la prueba]
+Supongamos $\rho\infc\rho=\LVaR^{w'}$. En la ventana $[20.5,21)$: $A$ no es aceptable, así que
+$w'(A)>\Lambda'(x)$ para todo $x$ ahí; $B$ sí lo es en algún $x$, así que $w'(B)\le\Lambda'(x)$. Luego
+$w'(B)<w'(A)$. En la ventana $[100.5,101)$ pasa lo contrario: $w'(A)<w'(B)$. Absurdo. Hay un detalle: hay
+que descartar que $\Omega$ sea aceptable para $\Lambda'$ por debajo de la ventana, y eso sale de que
+$\rho\infc\rho(X_A^{x+1})\ge x+1$.
+\end{proof}
+
+\subsection{Versión con probabilidades equivalentes no atómicas}
+
+La $w$ de arriba no es subaditiva. ¿Hace falta algo raro? No: sirve con dos probabilidades.
+$\Omega=[0,1)$ en tres celdas $A,B,C$ de largo $1/3$, con densidades constantes por celda:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+celda & $A$ & $B$ & $C$\\
+\midrule
+$\Prob_1$ & $1/4$ & $2/5$ & $7/20$\\
+$\Prob_2$ & $1/2$ & $1/4$ & $1/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+y $\Lambda_1=\frac15$ en $[0,1]$, $\frac1{10}$ en $[10,11]$, $\frac1{100}$ en el resto;
+$\Lambda_2=\frac15$ en $[0,1]$, $\frac1{10}$ en $[100,101]$, $\frac1{100}$ en el resto.
+
+\begin{definicion}
+El \emph{costo de cubrir} $E$ es $c_E(u)=\inf\{\Prob_2(E\setminus F):F\subseteq E,\ \Prob_1(F)\le u\}$:
+lo mínimo que tiene que absorber el agente 2 si el agente 1 se queda con $\Prob_1$-masa $u$ de $E$.
+\end{definicion}
+
+Para una celda con masas $p,q$: $c_E(u)=q(1-u/p)_+$. Para $\Omega$, el agente 1 elige primero donde
+$d\Prob_2/d\Prob_1$ es mayor. Valores:
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$u$ & $c_A(u)$ & $c_B(u)$ & $c_\Omega(u)$\\
+\midrule
+$1/5$ & $1/10$ & $1/8$ & $3/5$\\
+$1/10$ & $3/10$ & $3/16$ & $4/5$\\
+$1/100$ & $12/25$ & $39/160$ & $49/50$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lema}\label{lema:clave}
+Si $X_1+X_2=X$, $\Prob_i(X_i>x_i)\le\Lambda_i(x_i)$ y $E=\{X>x_1+x_2\}$, entonces $c_E(\Lambda_1(x_1))\le\Lambda_2(x_2)$.
+\end{lema}
+
+\begin{proof}
+$E\subseteq\{X_1>x_1\}\cup\{X_2>x_2\}$. Con $F=E\cap\{X_1>x_1\}$, $\Prob_1(F)\le\Lambda_1(x_1)$ y
+$E\setminus F\subseteq\{X_2>x_2\}$, así que $\Lambda_2(x_2)\ge\Prob_2(E\setminus F)\ge c_E(\Lambda_1(x_1))$.
+\end{proof}
+
+Leyendo la tabla: $\Omega$ nunca se cubre; $A$ sólo con $\Lambda_1=\frac15$ y $\Lambda_2\in\{\frac15,\frac1{10}\}$,
+así que $S_A=[0,2]\cup[100,102]$; $B$ sólo con $\Lambda_2=\frac15$ y $\Lambda_1\in\{\frac15,\frac1{10}\}$, así que
+$S_B=[0,2]\cup[10,12]$. Los valores de prueba son exactos:
+\[
+\rho(X_A^{10.5})=11,\quad\rho(X_B^{10.5})=10.5,\quad\rho(X_A^{100.5})=100.5,\quad\rho(X_B^{100.5})=101.
+\]
+
+\begin{teorema}\label{teo:principal}
+$\rho=\LVaR_1^{\Prob_1}\infc\LVaR_2^{\Prob_2}$ no es $\LVaR^w$ para ninguna $\Lambda:\R\to[0,1]$ ni
+ninguna capacidad $w$. Tampoco es $\LVaR^{+,w}(X)=\sup\{x:w(X>x)\ge\Lambda(x)\}$, ni de la forma con
+desigualdad estricta, ni con $\{X\ge x\}$.
+\end{teorema}
+
+La prueba es la de la versión finita, con las ventanas $[10.5,11)$ y $[100.5,101)$.
+
+\begin{obs}
+Se cumplen todas las hipótesis de la Proposición~8 de Liu--Schied salvo la monotonía:
+$\Lambda_i\in\cH$, $\lambda_i^-=1/100>0$, y las $\Prob_i$ son continuas, no atómicas y equivalentes.
+\end{obs}
+
+% =====================================================================
+\section{¿Cuándo sí? Caracterización en espacios finitos}\label{sec:caract}
+% =====================================================================
+
+El contraejemplo muestra que el anidamiento es \emph{necesario}. En $\Omega$ finito también es
+\emph{suficiente}, con un ajuste: $\rho$ no ve los puntos de $S_E$ que no se acumulan por derecha. Se
+usa el regularizado
+\[
+S^*_E=\{x:\ S_E\cap[x,x+\varepsilon)\ne\emptyset\ \text{para todo }\varepsilon>0\}.
+\]
+
+\begin{teorema}\label{teo:caract}
+Sea $\Omega$ finito y $\rho(X)=\inf\{x:\{X>x\}\in\cA_x\}$ con $\cA_x$ downsets, $\emptyset\in\cA_x$ y
+$\Omega\notin\cA_x$ para todo $x$. Son equivalentes:
+\begin{enumerate}
+\item $\rho=\LVaR^w$ con $w$ capacidad y $\Lambda\in\cH$;
+\item $\rho=\LVaR^w$ con $w$ creciente y $\Lambda$ cualquiera;
+\item los $S^*_E$ están totalmente ordenados por inclusión.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}[Esquema]
+\emph{(a) $\rho$ sólo ve $S^*$:} $x\mapsto\{X>x\}$ es constante en finitos intervalos $[a,b)$, y para
+un intervalo semiabierto $\inf(S\cap[a,b))=\inf(S^*\cap[a,b))$.
+\emph{(b) $\rho$ determina $S^*$:} $x\in S^*_E$ si y sólo si $\rho(x+k\1_E)=x$ para todo $k>0$.
+Con (a) y (b), si $\rho=\LVaR^w$ los $S^*_E$ coinciden con los de $\LVaR^w$, que están anidados.
+Recíprocamente, si $\R=C_0\supsetneq\cdots\supsetneq C_m=\emptyset$ es la cadena de los $S^*_E$, se toma
+$w(E)=k/m$ si $S^*_E=C_k$ y $\Lambda(x)=$ el mayor $k/m$ con $x\in C_k$ (o $1/(2m)$ si sólo está en $C_0$).
+\end{proof}
+
+\begin{corolario}
+En $\Omega$ finito, si $\Omega$ nunca se puede cubrir, $\infc_i\LVaR_i^{w_i}$ es una $\LVaR^w$ si y sólo si
+los regularizados de los $S_E=\bigcup(L^1_{w_1(E_1)}+\cdots+L^n_{w_n(E_n)})$ están totalmente ordenados.
+\end{corolario}
+
+Queda abierto: $\Omega$ infinito (sólo se tiene la necesidad) y el caso en que $\Omega$ es aceptable en
+algún nivel.
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:var}
+Mostrar que si $\Lambda\equiv\alpha$ y $w=\Prob$, $\LVaR^w(X)=\inf\{x:\Prob(X>x)\le\alpha\}$ es el cuantil
+superior de $X$ al nivel $1-\alpha$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:celda}
+Verificar $c_E(u)=q(1-u/p)_+$ para una celda con densidades constantes, y calcular $c_A(1/5)$ y $c_B(1/10)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:mink}
+En la versión finita, calcular $L_{1/2}$, $L_{3/10}$ y $L_{1/5}$, y verificar $S_A$ y $S_B$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:mono}
+Probar que si $\Lambda_1,\Lambda_2$ son crecientes, todos los $S_E$ de la inf-convolución están anidados.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:aislado}
+Sea $\Omega=\{1,2\}$, $E=\{1\}$ y dos familias que sólo difieren en que $S_E=(0,1]$ en una y $S'_E=[0,1]$
+en la otra. Mostrar que $S^*_E=S'^*_E=[0,1]$ y que $\rho(x+k\1_E)$ es igual para ambas, para todo $x$ y $k>0$.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:var}.} Es la definición de cuantil superior: el menor $x$ con $F_X(x)\ge1-\alpha$.
+
+\textbf{\ref{ej:celda}.} Con densidad constante, si el agente 1 toma $F\subseteq E$ con $\Prob_1(F)=u\le p$,
+toma la fracción $u/p$ de $E$, y queda $\Prob_2(E\setminus F)=q(1-u/p)$. $c_A(1/5)=\frac12(1-\frac45)=\frac1{10}$;
+$c_B(1/10)=\frac14(1-\frac14)=\frac3{16}$.
+
+\textbf{\ref{ej:mink}.} $L_{1/2}=[0,1]$; $L_{3/10}=[0,1]\cup[10,11]$; $L_{1/5}=[0,1]\cup[10,11]\cup[100,101]$.
+Para $A$ un agente toma $\{0\}$ (nivel $\frac12$) y el otro $\{1\}$ (nivel $\frac15$); para $B$ los dos
+toman nivel $\frac3{10}$.
+
+\textbf{\ref{ej:mono}.} Si $\Lambda_i$ es creciente, $L^i_u$ es $[t,\infty)$ o $(t,\infty)$; la suma de
+semirrectas derechas es una semirrecta derecha, y una unión de semirrectas derechas también. Dos
+semirrectas derechas siempre están una dentro de la otra.
+
+\textbf{\ref{ej:aislado}.} En $0$: $(0,1]\cap[0,\varepsilon)\ne\emptyset$ para todo $\varepsilon$, así que
+$0\in S^*_E$; los demás puntos de $[0,1]$ ya están en $S_E$, y fuera de $[0,1]$ no hay puntos de $S_E$ cerca
+por derecha. Para el riesgo, el único caso dudoso es $x=0$: $\inf((0,1]\cap[0,k))=0=\inf([0,1]\cap[0,k))$.
+Moraleja: el punto $0$ no está en $S_E$ pero $\rho$ se comporta como si estuviera.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{LiuSchied2025} P. Liu y A. Schied, \emph{Lambda Value-at-Risk under ambiguity and risk sharing},
+arXiv:2511.00717v1 (2025).
+\bibitem{LTW2026} P. Liu, A. Tsanakas y Y. Wei, \emph{Risk sharing with lambda value-at-risk under
+heterogeneous beliefs}, Finance Stoch. 30(4) (2026) 1179--1223, doi:10.1007/s00780-026-00604-9.
+\bibitem{Liu2025} P. Liu, \emph{Risk sharing with Lambda Value at Risk}, Math. Oper. Res. 50(1) (2025)
+313--333, doi:10.1287/moor.2023.0246.
+\end{thebibliography}
+}
+
+\end{document}

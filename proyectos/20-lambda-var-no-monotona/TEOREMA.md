@@ -93,7 +93,7 @@ Luego x ≥ 11 y ρ₁(X₁) + ρ₂(X₂) > 11 − 2η. El caso de B es igual: 
 
 ## 4. Observaciones
 
-- **Ω finito y agentes idénticos [D].** Con Ω = {1,2,3,4} el mismo mecanismo funciona incluso con agentes idénticos: la misma Λ y la misma capacidad w.
+- **Ω finito y agentes idénticos [D, L].** Con Ω = {1,2,3,4} (en Lean, `Fin 4` = {0,1,2,3}; ver `lean/VarianteFinita.lean`) el mismo mecanismo funciona incluso con agentes idénticos: la misma Λ y la misma capacidad w.
   - Λ = 1/2 en [0,1], 3/10 en [10,11], 1/5 en [100,101] y 1/10 fuera de esos intervalos.
   - w({1}) = 1/2, w({2}) = 1/5, w({3}) = w({4}) = 3/10, y w = 1 en todo conjunto de dos o más puntos.
   - Con A = {1,2} y B = {3,4}: S_A = L_{1/2} + L_{1/5} = [0,2] ∪ [10,12] ∪ [100,102], mientras que S_B = L_{3/10} + L_{3/10} = [0,2] ∪ [10,12] ∪ [20,22]. Las pruebas en c = 20,5 y c = 100,5 son las mismas.
@@ -103,5 +103,5 @@ Luego x ≥ 11 y ρ₁(X₁) + ρ₂(X₂) > 11 − 2η. El caso de B es igual: 
   - Por su fórmula, ρ es una medida "inducida por downsets", pero no una ΛVaR^w.
   - El problema de Liu–Tsanakas–Wei pregunta qué es la inf-convolución, no literalmente si es una ΛVaR. El ejemplo da **una respuesta negativa en la lectura de Liu–Schied**: con creencias heterogéneas generales, la inf-convolución no tiene por qué ser una ΛVaR bajo ninguna capacidad, ni siquiera con ℙ₁ ~ ℙ₂ no atómicas.
 - **Qué falta.**
-  - Caracterizar cuándo la inf-convolución sí es una ΛVaR^w. Una condición necesaria es que los S_E observables estén anidados; queda por ver si también es suficiente.
+  - Caracterizar cuándo la inf-convolución sí es una ΛVaR^w: hecho en Ω finito en `CARACTERIZACION.md` (iff con los S*_E regularizados por derecha). Falta Ω infinito.
   - Ver si con Λ₁ = Λ₂ y ℙ₁ = ℙ₂ (creencias homogéneas) siempre vale; Liu–Tsanakas–Wei, Teorema 3.4, lo prueban con un supuesto de atingibilidad.

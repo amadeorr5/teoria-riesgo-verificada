@@ -1,0 +1,267 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\LVaR}{\Lambda\mathrm{VaR}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\infc}{\mathbin{\square}}
+
+\title[Inf-convolution of $\Lambda$VaR with non-monotone $\Lambda$]{DRAFT --- The inf-convolution of Lambda Value-at-Risk under ambiguity is not closed for non-monotone $\Lambda$}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Liu and Schied showed that the inf-convolution of Lambda Value-at-Risk functionals $\LVaR^{w_i}$ defined with capacities $w_i$ is again of the form $\LVaR^w$ when all the $\Lambda_i$ are monotone in the same direction, and asked whether this holds for non-monotone $\Lambda$. We show that it does not. With two agents whose beliefs are atomless, mutually equivalent probabilities and whose $\Lambda_i$ are step functions with values in $(0,1)$, the inf-convolution is not $\LVaR^w$ for any function $\Lambda$ and any capacity $w$, nor of the supremum form $\LVaR^{+,w}$. On a four-point space the same happens with two identical agents; this finite version is formalised in Lean~4 with Mathlib. The obstruction is that the sets of levels at which an event is acceptable must be nested for a $\LVaR^w$, while for an inf-convolution they are unions of Minkowski sums of level sets of the $\Lambda_i$. On a finite space we prove the converse: a functional induced by a family of downsets, with the whole space never acceptable, is a $\LVaR^w$ if and only if these sets, after right regularisation, are totally ordered by inclusion.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Theorem~\ref{thm:main} and Proposition~\ref{prop:robust} were checked in one internal adversarial review round, which reread the definitions in the \TeX{} source of arXiv:2511.00717v1 (the only version on 3 December 2026), tested every alternative convention for the endpoints of the intervals and for the form of the functional, and recomputed the four test values in exact rational arithmetic. Theorem~\ref{thm:finite} is checked in Lean. Theorem~\ref{thm:char} and Corollary~\ref{cor:infconv} were not part of that review. Open items for the author: (i) a new literature search; (ii) the case of infinite $\Omega$ in Theorem~\ref{thm:char}; (iii) the Lean file is in the project repository, which is not yet public.}}
+\end{center}
+
+\section{Introduction}
+
+Let $(\Omega,\mathcal F)$ be a measurable space. A \emph{capacity} is a set function $w:\mathcal F\to[0,1]$ that is increasing, with $w(\emptyset)=0$ and $w(\Omega)=1$. For $\Lambda:\R\to[0,1]$ and a capacity $w$, Liu and Schied \cite{LiuSchied2025} define, for a random variable $X$,
+\[
+\LVaR^w(X)=\inf\{x\in\R:\ w(X>x)\le\Lambda(x)\},\qquad \inf\emptyset=\infty,
+\]
+and also the supremum form $\LVaR^{+,w}(X)=\sup\{x\in\R: w(X>x)\ge\Lambda(x)\}$. When $w=\Prob$ is a probability, $\Prob(X>x)\le\Lambda(x)$ reads $F_X(x)\ge1-\Lambda(x)$, the Lambda Value-at-Risk studied in \cite{Liu2025,LTW2026}. Let $\cH$ be the class of all $\Lambda:\R\to(0,1)$, with no monotonicity or continuity requirement, and $\lambda^-=\inf\Lambda$. The inf-convolution of $\rho_1,\dots,\rho_n$ is
+\[
+(\rho_1\infc\cdots\infc\rho_n)(X)=\inf\Bigl\{\textstyle\sum_i\rho_i(X_i):\ \sum_iX_i=X\Bigr\},
+\]
+over all allocations, with no comonotonicity restriction.
+
+In the numbering of arXiv:2511.00717v1, which is global, Proposition~8 of \cite{LiuSchied2025} says: for $\Lambda_i\in\cH$ with $\lambda_i^->0$ and continuous capacities $w_i$, the inf-convolution $\infc_i\LVaR^{w_i}$ is the functional induced by an explicit family of downsets (their Theorem~3), and if all $\Lambda_i$ are monotone in the same direction it is again of the form $\LVaR^w$. Right after Proposition~8 they write that ``it is not clear whether the inf-convolution of $\LVaR^w$ for general $\Lambda$ functions is still of the form $\LVaR^w$ or not'', and in their conclusion that ``whether this property holds for non-monotone $\Lambda$ remains an open question''.
+
+We answer the question negatively.
+
+\begin{theorem}\label{thm:intro}
+There are two atomless, mutually equivalent probabilities $\Prob_1,\Prob_2$ on $[0,1)$ and step functions $\Lambda_1,\Lambda_2\in\cH$ with $\lambda_i^-=1/100$ such that $\LVaR_1^{\Prob_1}\infc\LVaR_2^{\Prob_2}$ is neither $\LVaR^w$ nor $\LVaR^{+,w}$ for any $\Lambda:\R\to[0,1]$ and any capacity $w$.
+\end{theorem}
+
+This is Theorem~\ref{thm:main} with Proposition~\ref{prop:robust}. All hypotheses of Proposition~8 of \cite{LiuSchied2025} hold except monotonicity. For heterogeneous probabilistic beliefs, Liu, Tsanakas and Wei \cite[\S3.1]{LTW2026} write that ``it is unclear what the inf-convolution of multiple $\LVaR$ under general heterogeneous beliefs is''. Their question asks what the inf-convolution is, not literally whether it is a $\LVaR$; in the reading of Liu and Schied, Theorem~\ref{thm:intro} gives a negative answer, even for equivalent atomless beliefs. For homogeneous beliefs and general $\Lambda$ the inf-convolution was described by Liu \cite{Liu2025} and by \cite[Theorem~3.4]{LTW2026}. Bellini and Liebrich \cite{BelliniLiebrich2026} study non-monotone $\Lambda$-quantiles, but not this inf-convolution.
+
+Section~\ref{sec:mech} explains the obstruction. Section~\ref{sec:main} gives the example, Section~\ref{sec:finite} the four-point version with identical agents and its formalisation, and Section~\ref{sec:char} the characterisation on finite spaces.
+
+\section{The obstruction}\label{sec:mech}
+
+For a functional of the form $\rho(X)=\inf\{x: \{X>x\}\in\cA_x\}$, where each $\cA_x\subseteq\mathcal F$ is a downset, let
+\[
+S_E=\{x\in\R:\ E\in\cA_x\}
+\]
+be the set of levels at which the event $E$ is acceptable. For $\rho=\LVaR^w$ we have $S_E=\{x: w(E)\le\Lambda(x)\}$, a superlevel set of the single function $\Lambda$. Hence \emph{the sets $S_E$ are nested}: $w(E)\le w(F)$ implies $S_F\subseteq S_E$.
+
+For the inf-convolution, by Proposition~8 of \cite{LiuSchied2025}, $E$ is acceptable at $x$ when $E$ can be split as $E_1\cup\cdots\cup E_n$ with $w_i(E_i)\le\Lambda_i(y_i)$ and $\sum_iy_i=x$. Writing $L^i_u=\{y:\Lambda_i(y)\ge u\}$,
+\[
+S_E=\bigcup_{E_1\cup\cdots\cup E_n=E}\bigl(L^1_{w_1(E_1)}+\cdots+L^n_{w_n(E_n)}\bigr),
+\]
+a union of Minkowski sums. If all $\Lambda_i$ are increasing, every $L^i_u$ is a half-line $[t,\infty)$ or $(t,\infty)$, so is every $S_E$, and half-lines in one direction are nested. If the $\Lambda_i$ have ``bumps'' in different places, two events can be acceptable on disjoint ranges of $x$, and nestedness fails. The test variables
+\[
+X_E^c=c+\tfrac12\1_E,\qquad \{X_E^c>x\}=\begin{cases}\Omega,&x<c,\\ E,&c\le x<c+\frac12,\\ \emptyset,&x\ge c+\frac12,\end{cases}
+\]
+read off $S_E$ on the window $[c,c+\frac12)$.
+
+\section{The example with equivalent atomless beliefs}\label{sec:main}
+
+Let $\Omega=[0,1)$ with its Borel sets, split into the cells $A=[0,\frac13)$, $B=[\frac13,\frac23)$ and $C=[\frac23,1)$. Let $\Prob_1,\Prob_2$ have constant density on each cell, with masses
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+cell & $A$ & $B$ & $C$\\
+\midrule
+$\Prob_1$ & $1/4$ & $2/5$ & $7/20$\\
+$\Prob_2$ & $1/2$ & $1/4$ & $1/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+They are atomless and mutually equivalent. Let
+\[
+\Lambda_1=\tfrac15\1_{[0,1]}+\tfrac1{10}\1_{[10,11]}+\tfrac1{100}\1_{\R\setminus([0,1]\cup[10,11])},\qquad
+\Lambda_2=\tfrac15\1_{[0,1]}+\tfrac1{10}\1_{[100,101]}+\tfrac1{100}\1_{\R\setminus([0,1]\cup[100,101])}.
+\]
+Both lie in $\cH$ with $\lambda_i^-=1/100$. Let $\rho_i=\LVaR_i^{\Prob_i}$ and $\rho=\rho_1\infc\rho_2$.
+
+\begin{theorem}\label{thm:main}
+$\rho$ is not of the form $\LVaR^w$ for any $\Lambda:\R\to[0,1]$ and any capacity $w$ on $(\Omega,\mathcal F)$.
+\end{theorem}
+
+\subsection*{Covering cost}
+For an event $E$ and $u\ge0$ let $c_E(u)=\inf\{\Prob_2(E\setminus F): F\subseteq E,\ \Prob_1(F)\le u\}$, the cheapest $\Prob_2$-mass that agent~2 must take when agent~1 takes a part of $E$ of $\Prob_1$-mass at most $u$. It is decreasing in $u$. For a cell with masses $p=\Prob_1(E)$ and $q=\Prob_2(E)$, $c_E(u)=q(1-u/p)_+$. For $\Omega$ the optimal $F$ is filled by decreasing ratio $d\Prob_2/d\Prob_1$, and $c_\Omega(1/5)=3/5$. The values needed are:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$u$ & $c_A(u)$ & $c_B(u)$ & $c_\Omega(u)$\\
+\midrule
+$1/5$ & $1/10$ & $1/8$ & $3/5$\\
+$1/10$ & $3/10$ & $3/16$ & $4/5$\\
+$1/100$ & $12/25$ & $39/160$ & $49/50$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:key}
+Let $X_1+X_2=X$ and let $x_1,x_2$ satisfy $\Prob_i(X_i>x_i)\le\Lambda_i(x_i)$. If $E=\{X>x_1+x_2\}$, then $c_E(\Lambda_1(x_1))\le\Lambda_2(x_2)$.
+\end{lemma}
+
+\begin{proof}
+Let $E_i=\{X_i>x_i\}$. Then $E\subseteq E_1\cup E_2$, so $E\setminus E_1\subseteq E_2$. With $F=E\cap E_1$, $\Prob_1(F)\le\Prob_1(E_1)\le\Lambda_1(x_1)$, hence $\Lambda_2(x_2)\ge\Prob_2(E_2)\ge\Prob_2(E\setminus F)\ge c_E(\Lambda_1(x_1))$.
+\end{proof}
+
+Since the $\Lambda_i$ take only the values $1/5$, $1/10$ and $1/100$, the table says exactly when $c_E(\Lambda_1(x_1))\le\Lambda_2(x_2)$ can hold:
+\begin{itemize}
+\item $E=\Omega$: never;
+\item $E=A$: only for $(\Lambda_1,\Lambda_2)\in\{(\frac15,\frac15),(\frac15,\frac1{10})\}$, so $x_1+x_2\in S_A:=[0,2]\cup[100,102]$;
+\item $E=B$: only for $(\frac15,\frac15)$ or $(\frac1{10},\frac15)$, so $x_1+x_2\in S_B:=[0,2]\cup[10,12]$.
+\end{itemize}
+
+\begin{lemma}\label{lem:values}
+$\rho(X_A^{10.5})=11$, $\rho(X_B^{100.5})=101$, $\rho(X_A^{100.5})=100.5$ and $\rho(X_B^{10.5})=10.5$.
+\end{lemma}
+
+\begin{proof}
+\emph{Finiteness.} Since $\Lambda_i\le1/5<1$ and $\Prob_i(X_i>x)\to1$ as $x\to-\infty$, each $\rho_i(X_i)>-\infty$.
+
+\emph{Lower bounds.} Let $X_1+X_2=X_A^{10.5}$ with $\rho_1(X_1),\rho_2(X_2)<\infty$, let $\eta>0$ and choose feasible $x_i<\rho_i(X_i)+\eta$; put $x=x_1+x_2$. If $x<10.5$, then $\{X>x\}=\Omega$, which Lemma~\ref{lem:key} excludes. If $10.5\le x<11$, then $\{X>x\}=A$ and $x\in S_A$, which does not meet $[10.5,11)$. So $x\ge11$ and $\rho_1(X_1)+\rho_2(X_2)>11-2\eta$. The same argument with $S_B\cap[100.5,101)=\emptyset$ gives $\rho(X_B^{100.5})\ge101$. In the same way $\rho(X_E^c)\ge c$ for all $c$, because $\Omega$ can never be covered.
+
+\emph{Upper bounds.} For $X_A^{100.5}$: take $E_1\subseteq A$ with $\Prob_1(E_1)=1/5$ and $E_2=A\setminus E_1$, so $\Prob_2(E_2)=1/10$. With $X_1=\frac12+\frac12\1_{E_1}$ and $X_2=100+\frac12\1_{E_2}$ we get $X_1+X_2=X_A^{100.5}$, $\Prob_1(X_1>\frac12)=\frac15\le\Lambda_1(\frac12)$ and $\Prob_2(X_2>100)=\frac1{10}\le\Lambda_2(100)$, so $\rho\le100.5$. For $X_B^{10.5}$: take $E_1\subseteq B$ with $\Prob_1(E_1)=1/10$, so $\Prob_2(B\setminus E_1)=3/16\le1/5$, and $X_1=10+\frac12\1_{E_1}$, $X_2=\frac12+\frac12\1_{B\setminus E_1}$; then $\rho\le10.5$. For $X_A^{10.5}$ the allocation $(X_A^{10.5},0)$ gives $\rho\le11+0$, and likewise $\rho(X_B^{100.5})\le101$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $\rho=\LVaR^w$.
+\begin{enumerate}
+\item $\Lambda<1$ everywhere: if $\Lambda(x_0)=1$, then $w(X>x_0)\le\Lambda(x_0)$ for every $X$, so $\rho\le x_0$ everywhere, against $\rho(X_A^c)\ge c$.
+\item By $\rho(X_A^{10.5})=11$, $w(A)>\Lambda(x)$ for every $x\in[10.5,11)$.
+\item By $\rho(X_B^{10.5})=10.5$ there is $x\in[10.5,11)$ with $w(B)\le\Lambda(x)$: for $x<10.5$ the condition would read $1=w(\Omega)\le\Lambda(x)$, excluded by step~1.
+\item Steps 2 and 3 give $w(B)<w(A)$. The same argument on the window $[100.5,101)$, with the roles of $A$ and $B$ exchanged, gives $w(A)<w(B)$, a contradiction.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}\label{prop:robust}
+In the setting of Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item $\rho$ is not $\LVaR^{+,w}$ for any $\Lambda:\R\to[0,1]$ and any capacity $w$;
+\item $\rho$ is not of the form $\inf\{x: w(X>x)<\Lambda(x)\}$, nor of the forms obtained by replacing $\{X>x\}$ by $\{X\ge x\}$;
+\item the conclusion is unchanged if the intervals in $\Lambda_1,\Lambda_2$ are taken open or half-open.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Suppose $\rho=\LVaR^{+,w}$. Since $\rho(X_B^{10.5})=10.5$, no $x>10.5$ lies in $\{x:w(X_B^{10.5}>x)\ge\Lambda(x)\}$; on $(10.5,11)$ the tail event is $B$, so $w(B)<\Lambda(x)$ there, and $\Lambda>0=w(\emptyset)$ on $[11,\infty)$. Since $\rho(X_A^{10.5})=11$ and no $x\ge11$ belongs to the set for $X_A^{10.5}$ (the tail event is $\emptyset$), there are $x\in(10.5,11)$ with $w(A)\ge\Lambda(x)$. Hence $w(B)<w(A)$. The window $(100.5,101)$ gives $w(A)<w(B)$.
+\par (2) With the strict inequality the acceptance sets are still superlevel sets of one function. By $\rho(X_A^{10.5})=11$, $w(A)\ge\Lambda(x)$ on $[10.5,11)$; by $\rho(X_B^{10.5})=10.5$ there is $x\in[10.5,11)$ with $w(B)<\Lambda(x)$ (below $10.5$ the tail event is $\Omega$ and $1<\Lambda$ is impossible). So $w(B)<w(A)$, and the window $[100.5,101)$ gives the reverse. With $\{X\ge x\}$ the tail of $X_E^c$ is $\Omega$ for $x\le c$, $E$ for $c<x\le c+\frac12$ and $\emptyset$ beyond, and the same argument runs on the windows $(10.5,11)$ and $(100.5,101)$; step~1 of the proof of Theorem~\ref{thm:main} is unchanged.
+\par (3) The proofs above use only the four values of Lemma~\ref{lem:values} and the fact that $\Omega$ can never be covered. The internal review recomputed the four values for every choice of open, closed and half-open intervals and found them unchanged; $\Omega$ is never covered because $c_\Omega(1/5)=3/5>1/5$.
+\end{proof}
+
+\section{A finite version with identical agents}\label{sec:finite}
+
+\begin{theorem}\label{thm:finite}
+Let $\Omega=\{0,1,2,3\}$ with $\mathcal F=2^\Omega$, and let $w(\{0\})=\frac12$, $w(\{1\})=\frac15$, $w(\{2\})=w(\{3\})=\frac3{10}$, $w(E)=1$ if $|E|\ge2$, $w(\emptyset)=0$. Let $\Lambda=\frac12$ on $[0,1]$, $\frac3{10}$ on $[10,11]$, $\frac15$ on $[100,101]$ and $\frac1{10}$ elsewhere, and $\rho=\LVaR^w$. Then $\rho\infc\rho$ is not $\LVaR^{w'}$ for any increasing $w':2^\Omega\to\R$ and any $\Lambda':\R\to\R$.
+\end{theorem}
+
+\begin{proof}
+A set with two or more points has $w=1>\max\Lambda$, so it must be split between the agents point by point. With $A=\{0,1\}$ and $B=\{2,3\}$,
+\[
+S_A=L_{1/2}+L_{1/5}=[0,2]\cup[10,12]\cup[100,102],\qquad S_B=L_{3/10}+L_{3/10}=[0,2]\cup[10,12]\cup[20,22],
+\]
+and $\Omega$ is never acceptable. As in Lemma~\ref{lem:values}, $\rho\infc\rho(X_A^{20.5})\ge21$, $\rho\infc\rho(X_B^{20.5})\le20.5$, $\rho\infc\rho(X_A^{100.5})\le100.5$ and $\rho\infc\rho(X_B^{100.5})\ge101$, and the proof of Theorem~\ref{thm:main} applies on the windows $[20.5,21)$ and $[100.5,101)$.
+\end{proof}
+
+Here $w$ is not subadditive. With identical maxitive capacities one agent can take the whole event at the cost of its largest point, so this mechanism needs heterogeneity there.
+
+\emph{Formalisation.} Theorem~\ref{thm:finite} is proved in Lean~4 with Mathlib, without \texttt{sorry}; \texttt{\#print axioms} shows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The functional is \texttt{lvar w $\Lambda$ X} $=\inf\{x:w(\{\omega:x<X\omega\})\le\Lambda(x)\}$ in the extended reals, with $\inf\emptyset=+\infty$ as in the definition; the inf-convolution is the infimum over all real allocations $(X_1,X-X_1)$; the file also proves that $w$ is a capacity and that $\Lambda$ takes values in $[\frac1{10},\frac12]\subset(0,1)$. The Lean statement is slightly stronger than Theorem~\ref{thm:finite} needs: $w'$ need not be normalised and $\Lambda'$ may take any real value.
+
+\section{When is the inf-convolution a \texorpdfstring{$\LVaR^w$}{LambdaVaR}? Finite spaces}\label{sec:char}
+
+Let $\Omega$ be finite and $\mathcal F=2^\Omega$. Let $(\cA_x)_{x\in\R}$ be downsets of $2^\Omega$ and $\rho_\cA(X)=\inf\{x:\{X>x\}\in\cA_x\}$. Assume
+\begin{enumerate}[label=(N\arabic*)]
+\item $\emptyset\in\cA_x$ for all $x$;
+\item $\Omega\notin\cA_x$ for all $x$; equivalently, $\rho_\cA(c)=c$ for all constants $c$.
+\end{enumerate}
+For $\LVaR^w$ with $\Lambda\in\cH$ both hold. The functional $\rho_\cA$ cannot see isolated points of $S_E$ from the right, so we use the \emph{right regularisation}
+\[
+S^*_E=\{x:\ S_E\cap[x,x+\varepsilon)\neq\emptyset\text{ for every }\varepsilon>0\}\supseteq S_E .
+\]
+
+\begin{lemma}\label{lem:A}
+$\rho_\cA=\rho_{\cA^*}$, where $\cA^*_x=\{E:x\in S^*_E\}$ is again a family of downsets satisfying (N1)--(N2).
+\end{lemma}
+
+\begin{proof}
+For $X:\Omega\to\R$, $x\mapsto\{X>x\}$ is constant on the finitely many intervals $[a_j,a_{j+1})$ between consecutive values of $X$, so $\rho_\cA(X)$ is the minimum over $j$ of $\inf(S_{E_j}\cap[a_j,a_{j+1}))$. For a half-open interval $I=[a,b)$ and any $S\subseteq\R$, $\inf(S\cap I)=\inf(S^*\cap I)$: the infimum of $S\cap I$, if finite, lies in $S^*$, and every $y\in S^*\cap I$ has points of $S$ in $[y,y+\varepsilon)\subseteq I$. The downset property passes to $S^*$ because $E\subseteq F$ implies $S_F\subseteq S_E$.
+\end{proof}
+
+\begin{lemma}\label{lem:B}
+Under (N2), for $E\subseteq\Omega$, $x\in\R$ and $k>0$, the value $\rho_\cA(x+k\1_E)$ equals $x$ if and only if $\inf(S_E\cap[x,x+k))=x$. Hence $x\in S^*_E$ if and only if $\rho_\cA(x+k\1_E)=x$ for every $k>0$.
+\end{lemma}
+
+\begin{proof}
+$\{x+k\1_E>t\}$ is $\Omega$ for $t<x$, which is never acceptable; it is $E$ on $[x,x+k)$, and $\emptyset$ for $t\ge x+k$, where only values $\ge x+k$ can arise.
+\end{proof}
+
+\begin{theorem}\label{thm:char}
+Under (N1)--(N2), with $\Omega$ finite, the following are equivalent:
+\begin{enumerate}
+\item $\rho_\cA=\LVaR^w$ for a capacity $w$ and some $\Lambda\in\cH$;
+\item $\rho_\cA=\LVaR^w$ for an increasing $w:2^\Omega\to\R$ and some $\Lambda:\R\to\R$;
+\item the sets $\{S^*_E:E\subseteq\Omega\}$ are totally ordered by inclusion.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)$\Rightarrow$(2) is trivial.
+
+(2)$\Rightarrow$(3). Let $S'_E=\{x:w(E)\le\Lambda(x)\}$ be the sets of $\LVaR^w$. If $x_0\in S'_\Omega$, then $\LVaR^w(c)\le x_0<c$ for $c>x_0$, against (N2); so the family of $\LVaR^w$ also satisfies (N2). Lemma~\ref{lem:B} applies to both families (for the second one $S'_\emptyset$ may differ from $\R$, but it only contributes values $\ge x+k$), so $S^*_E=S'^*_E$ for every $E$. The $S'_E$ are superlevel sets of $\Lambda$, hence nested, and right regularisation preserves inclusion.
+
+(3)$\Rightarrow$(1). Let $\R=C_0\supsetneq C_1\supsetneq\cdots\supsetneq C_m=\emptyset$ be the distinct sets $S^*_E$; $C_0=S^*_\emptyset$ and $C_m=S^*_\Omega$ by (N1)--(N2), so $m\ge1$. Put $w(E)=k/m$ if $S^*_E=C_k$; it is increasing, $w(\emptyset)=0$ and $w(\Omega)=1$. Put $\Lambda(x)=\max\{k/m:x\in C_k\}$ if this is at least $1/m$, and $\Lambda(x)=1/(2m)$ otherwise; then $\Lambda\in\cH$ because $C_m=\emptyset$. By construction $x\in S^*_E$ if and only if $w(E)\le\Lambda(x)$, so $\cA^*$ is the family of $\LVaR^w$, and $\rho_\cA=\rho_{\cA^*}=\LVaR^w$ by Lemma~\ref{lem:A}.
+\end{proof}
+
+\begin{corollary}\label{cor:infconv}
+Let $\Omega$ be finite, $w_1,\dots,w_n$ capacities and $\Lambda_i\in\cH$ with $\lambda_i^->0$. Assume that $\Omega$ admits no split $\Omega=\bigcup_iE_i$ with $w_i(E_i)\le\Lambda_i(y_i)$ for some $y_i$. Then $\infc_i\LVaR_i^{w_i}$ is a $\LVaR^w$ (with $\Lambda\in\cH$, or with any $\Lambda$) if and only if the right regularisations of the sets
+\[
+S_E=\bigcup_{E_1\cup\cdots\cup E_n=E}\bigl(L^1_{w_1(E_1)}+\cdots+L^n_{w_n(E_n)}\bigr)
+\]
+are totally ordered by inclusion.
+\end{corollary}
+
+\begin{proof}
+On a finite space every capacity is continuous, so Proposition~8 of \cite{LiuSchied2025} represents the inf-convolution as $\rho_\cA$ with these $S_E$. (N1) holds because $w_i(\emptyset)=0<\Lambda_i$, and (N2) is the assumption. Apply Theorem~\ref{thm:char}.
+\end{proof}
+
+\begin{remark}
+If all $\Lambda_i$ are increasing (or all decreasing), every $S_E$ is a half-line in the same direction, and Corollary~\ref{cor:infconv} recovers the finite-space case of Proposition~8 of \cite{LiuSchied2025} when $\Omega$ is never acceptable. In Theorem~\ref{thm:finite} the sets $S_A$ and $S_B$ are finite unions of closed intervals, so $S^*=S$, and they are not nested. The necessity direction (2)$\Rightarrow$(3) does not use finiteness of $\Omega$ and is the mechanism behind Theorem~\ref{thm:main}. Sufficiency for infinite $\Omega$, and the case where $\Omega$ is acceptable at some level, are left open.
+\end{remark}
+
+\section{Methods}\label{sec:methods}
+All proofs are on paper. The covering costs and the four values in Lemma~\ref{lem:values} were recomputed in exact rational arithmetic by a Python script, and independently in the internal review. Theorem~\ref{thm:finite} is formalised in Lean~4 with Mathlib, as described in Section~\ref{sec:finite}; Theorems~\ref{thm:main} and \ref{thm:char} are not formalised. The scripts and the Lean file are in the project repository, which is not yet public. [TO DECIDE: public repository.]
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the exact-arithmetic checks and to write the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

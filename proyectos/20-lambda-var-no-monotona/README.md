@@ -34,6 +34,10 @@ Liu & Schied, *Lambda Value-at-Risk under ambiguity and risk sharing*, arXiv:251
     - Ω = Fin 4 con 𝓕 = 2^Ω.
   - Sin formalizar: la versión no atómica (Teorema 1 con Ω = [0,1)) y la caracterización.
 
+## Paquete
+- `nota/main.tex` (+ `main.pdf`, `refs.bib`): nota en inglés, BORRADOR pendiente de lectura de Amadeo. Teorema 1, refuerzos, variante finita con Lean y caracterización.
+- `apunte/apunte_lambda_var_no_monotona.tex` (+ `.pdf`): apunte de estudio en castellano, con ejercicios.
+
 ## Decisiones
 - 2026-12-03: se eligió R19 frente a 07 impar y 08 por la probabilidad de un resultado definitivo (ver INTENTOS, intento 1).
 
