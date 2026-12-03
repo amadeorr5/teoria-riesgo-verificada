@@ -35,3 +35,10 @@
 - Teorema E [D, sin revisión]: si f'' tiene parte singular no nula, hay F = (1/n)Unif[p ± (k−1)h] + ((n−1)/n)Unif[p′ ± h], n-CM, en la que ninguna JM es óptima, para todo 2 ≤ k ≤ n−1. Clave: en el acoplamiento comonótono los grupos con el cúmulo de p suman exactamente el punto singular a; toda JM tiene ahí E|W_L| ≥ c* > 0 por compacidad, y la masa singular (ν(B(a,r))/r → ∞, Rudin 7.15) le gana al orden h².
 - Con (D1) da la caracterización completa en 𝓕_U′ (anchos libres): válida ⟺ cuadrática, para todo 2 ≤ k ≤ n−1. En 𝓕_U (anchos iguales) queda abierto con 3 ≤ k ≤ n−2 y parte singular; con k = 2 está cerrado.
 - Descartado: el argumento por "blow-up" a x₊ (cierre de la validez por límites) funciona para átomos, pero no para parte singular continua; la prueba directa lo hace innecesario.
+
+## Intento 4 (2026-12-03): anchos iguales (Teorema E′, `caracterizacion/ANCHOS_IGUALES.md`)
+- Elegí esto antes que el proyecto 25 (NWUE/DMRL con segundo momento) porque la construcción estaba al alcance.
+- Idea: poner k−1 cúmulos en p (no uno). Los grupos A ∪ {j} suman exactamente el punto singular a si los k−1 desplazamientos de A suman −Y (acoplamiento esférico, |w| = 1) y todos los de B valen Y. Todos los anchos son iguales, así que F ∈ 𝓕_U.
+- La cota para toda JM: c* = min Σ_j E|W_j| > 0, porque W_j ≡ 0 obliga a U_B constante = Y y (n−k)Y = 0.
+- Teorema E′ [D, sin revisión]: en 𝓕_U, para todo 2 ≤ k ≤ n−1, válida ⟺ cuadrática. Prueba la conjetura de la §4 de la nota en 𝓕_U.
+- car07 (LP exacto, certificados): brechas 8/15 (n = 5, k = 3 y n = 6, k = 3, M = 20); n = 6, k = 4 necesita M = 100 (152/45).
