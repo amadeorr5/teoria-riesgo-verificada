@@ -1,0 +1,5 @@
+mu=4 mu~=2 beta=0.3  a=0.560739 a~=0.610527  min_t [pi~-pi] part1=-6.31089e-30 part2=1.9393e-177
+mu=4 mu~=0.5 beta=0.3  a=0.560739 a~=0.941541  min_t [pi~-pi] part1=-1.18329e-30 part2=1.38051e-30
+mu=2 mu~=0.5 beta=0.7  a=4.28239 a~=7.51523  min_t [pi~-pi] part1=-6.40949e-30 part2=6.5081e-30
+mu=10 mu~=1 beta=0.5  a=5.22642 a~=7.49096  min_t [pi~-pi] part1=3.9443e-30 part2=-3.9443e-30
+mu=1 mu~=0.2 beta=0.2  a=0.067473 a~=0.148542  min_t [pi~-pi] part1=-7.32968e-17 part2=1.57772e-30

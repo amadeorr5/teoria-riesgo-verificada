@@ -1,0 +1,2 @@
+N=4: las 60 corridas convergieron a r casi constante (dispersion <= 0.1)
+N=5: las 60 corridas convergieron a r casi constante (dispersion <= 0.1)

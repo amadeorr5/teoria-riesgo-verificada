@@ -1,0 +1,79 @@
+# Proyecto 10 — La Conjetura 2.9 de Lorek–Markowski es verdadera
+
+Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar y probar ideas, buscar literatura y llevar la demostración a Lean.
+
+Etiquetas: **[D]** demostrado en papel · **[L]** verificado en Lean · **[N]** numérico · **[C]** conjetura.
+
+## 1. Marco exacto (versión publicada, MCAP 27:54, 2025, §2)
+
+- N ≥ 2. Cadena de Markov X en E = {0, …, N} con P(i, i+1) = p(i), P(i, i−1) = q(i), P(i, i) = 1 − p(i) − q(i). Para 1 ≤ i ≤ N−1: p(i), q(i) > 0 y p(i) + q(i) ≤ 1. Además p(0) = q(0) = p(N) = q(N) = 0, así que 0 y N son absorbentes.
+- r(i) = q(i)/p(i). T_{0:i:N} = tiempo de absorción partiendo de i. W_{0:i:N} = T_{0:i:N} condicionado a X_T = N, y B_{0:i:N} = condicionado a X_T = 0.
+- "p ↔ q": la cadena con p' = q, q' = p. R es *simétrica en p y q* si R =d R(p ↔ q).
+- **Teorema (de los autores):** si r es constante, E W_{0:i:N} es simétrica.
+- **Conjetura 2.9.** Si r(i) = r es constante, la **ley** de W_{0:i:N} es simétrica en p y q. Antecedentes: Beyer–Waterman (1977) con p + q = 1 constantes, y Lengyel (2009) con p + q < 1 constantes.
+
+## 2. Teorema 1 [D] [L]
+
+Sea w(n, i) = P_i(T = n, X_T = N), y w'(n, i) la misma probabilidad para la cadena con p y q intercambiados. Si q(i) = r·p(i) para 1 ≤ i ≤ N−1, entonces
+
+  r^i · w'(n, i) = r^N · w(n, i)  para todo n ≥ 0 y 0 ≤ i ≤ N.
+
+*Prueba (por trayectorias).* Una trayectoria de i a N, que no toca 0 ni N antes del paso n, tiene U pasos hacia arriba, D hacia abajo y algunos en el lugar, con U − D = N − i. Al intercambiar p con q:
+- cada paso hacia arriba desde x pasa de p(x) a q(x) = r·p(x);
+- cada paso hacia abajo pasa de q(x) a p(x) = q(x)/r;
+- los pasos en el lugar no cambian.
+
+El peso de la trayectoria queda multiplicado por r^{U−D} = r^{N−i}. Se suma sobre trayectorias. ∎
+
+*Prueba (por inducción, la de Lean).* w(0, i) = [i = N], y para 1 ≤ i ≤ N−1,
+
+  w(n+1, i) = p(i) w(n, i+1) + q(i) w(n, i−1) + (1 − p(i) − q(i)) w(n, i).
+
+Con la hipótesis inductiva:
+- r^i q(i) w'(n, i+1) = p(i) · r^{i+1} w'(n, i+1) = p(i) r^N w(n, i+1);
+- r^i p(i) w'(n, i−1) = q(i) · r^{i−1} w'(n, i−1) = q(i) r^N w(n, i−1);
+- el término de quedarse es igual. ∎
+
+No hacen falta ni r ≠ 0 ni p + q ≤ 1: es una identidad algebraica.
+
+**Corolario (Conjetura 2.9) [D] [L].** Si r > 0, sumando en n queda ρ'(i) = r^{N−i} ρ(i), donde ρ(i) = P_i(τ_N < τ_0). Entonces
+
+  P(W'_{0:i:N} = n) = w'(n, i)/ρ'(i) = w(n, i)/ρ(i) = P(W_{0:i:N} = n)  para todo n.
+
+La ley de W_{0:i:N} es simétrica en p y q.
+
+**Lo mismo para B [D].** Las trayectorias perdedoras tienen U − D = −i, así que el factor es r^{−i} y la ley de B_{0:i:N} también es simétrica. Más en general vale para cualquier subjuego G(p, q, j, i, k) con r constante en j < x < k. La ley de T sin condicionar **no** es simétrica en general: es una mezcla de W y B con pesos ρ(i) y 1 − ρ(i), que sí cambian.
+
+## 3. Lectura por la transformada h de Doob [D] [L]
+
+Sea ρ(i) = (1 − r^i)/(1 − r^N) con r ≠ 1, y sea ρ' la misma fórmula con 1/r. La cadena condicionada a ganar es la transformada h de Doob con h = ρ. Sus probabilidades son
+- de subir: p̃(i) = p(i) ρ(i+1)/ρ(i);
+- de bajar: q̃(i) = q(i) ρ(i−1)/ρ(i);
+- de quedarse: 1 − p(i) − q(i), porque ρ es armónica.
+
+Como ρ'(i) = r^{N−i} ρ(i):
+- p̃'(i) = q(i) ρ'(i+1)/ρ'(i) = r p(i) · r^{−1} ρ(i+1)/ρ(i) = p̃(i);
+- q̃'(i) = q̃(i).
+
+**Las dos cadenas condicionadas son idénticas.** Coincide la ley de toda la trayectoria condicionada, no sólo la de W. Lean: `nucleo_h_transformada`. Con r = 1 la conjetura es trivial, porque p = q.
+
+**Recíproca para las cadenas [D].** Con N ≥ 3, las cadenas condicionadas de (p, q) y de (q, p) coinciden ⇔ r es constante.
+
+*Prueba.* Sea g = ρ'/ρ.
+- Igualar las probabilidades de subir en i da g(i+1)/g(i) = 1/r(i).
+- Igualar las de bajar en i+1 da g(i+1)/g(i) = 1/r(i+1).
+- Entonces r(i) = r(i+1) para 1 ≤ i ≤ N−2. ∎
+
+**Recíproca para la ley de W: falla si se mira un solo arranque.**
+- Con N = 3 [D]: la ley de W_{0:i:3} es simétrica, para i = 1 o para i = 2, ⇔ p(1)q(2) = p(2)q(1) ⇔ r(1) = r(2). Lo da un cálculo simbólico exacto de las funciones generadoras (`exp01`): el numerador de la diferencia es z^k (z−1)(p_1 q_2 − p_2 q_1)·(factores que no se anulan para z ∈ (0, 1)).
+- Con N = 4 y arranque i = 1 [D]: la ley es simétrica ⇔ r(1) = r(3) y [r(2) = r(1) o p(1) = p(3)] (`exp03`, coeficientes exactos). **Hay leyes simétricas con r no constante:** p = (1/5, 1/7, 1/5), r = (2, 1/3, 2).
+- En ese ejemplo, la ley también es simétrica desde i = 2 [D] y **no** lo es desde i = 3 (`exp04`, exacto). La justificación de i = 2: w(·, 2) y w'(·, 2) satisfacen recurrencias lineales de orden ≤ 3 (hay 3 estados transitorios). Si w(n, 2) = c·w'(n, 2) para n ≤ 40 (exacto), la diferencia, que satisface una recurrencia de orden ≤ 6, es idénticamente nula.
+- Conjetura [C]: la ley de W_{0:i:N} es simétrica **para todo** arranque i ⇔ r es constante. Respaldo:
+  - N = 3 [D];
+  - para N = 4 y 5, mínimos cuadrados conjuntos desde 60 arranques al azar terminan siempre en r casi constante [N] (`exp05`).
+
+## 4. Novedad
+
+- La versión publicada (Methodol. Comput. Appl. Probab. 27:54, online 26/06/2025, acceso abierto CC-BY) enuncia la Conjetura 2.9 como abierta (texto verificado en el PDF el 02/12/2026).
+- Trabajos que citan el paper (OpenAlex, 02/12/2026): ninguno la resuelve.
+- No leímos Beyer–Waterman (1977) ni Lengyel (2009). Es probable que, para p y q constantes, usen este mismo conteo de trayectorias; hay que verificarlo antes de afirmar originalidad del método. La extensión a p(i), q(i) variables con r constante es corta: el aporte es cerrar una conjetura publicada en 2025, con la ley de la trayectoria completa y la recíproca para las cadenas.

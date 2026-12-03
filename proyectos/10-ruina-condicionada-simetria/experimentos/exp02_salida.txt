@@ -1,0 +1,7 @@
+N=4 i=1: residuo minimo (cualquier r) = 1.22e-11 ; lejos de r constante = 8.97e-04
+N=4 i=2: residuo minimo (cualquier r) = 3.61e-12 ; lejos de r constante = 2.26e-03
+N=4 i=3: residuo minimo (cualquier r) = 2.62e-11 ; lejos de r constante = inf
+N=5 i=1: residuo minimo (cualquier r) = 3.18e-10 ; lejos de r constante = 2.05e-07
+N=5 i=2: residuo minimo (cualquier r) = 4.40e-09 ; lejos de r constante = 2.51e-06
+N=5 i=3: residuo minimo (cualquier r) = 1.11e-09 ; lejos de r constante = 5.35e-06
+N=5 i=4: residuo minimo (cualquier r) = 2.84e-10 ; lejos de r constante = 4.26e-06

@@ -1,0 +1,3 @@
+(a) 200 casos al azar, N<=8, n<=40: r^i w'(n,i) = r^N w(n,i) exacto en todos
+i=1 numerador de la diferencia de f.g.p. condicionales: z**2*(z - 1)*(p1*q2 - p2*q1)*(p1*z + p2*z + q1*z + q2*z - z + 1)
+i=2 numerador de la diferencia de f.g.p. condicionales: z*(z - 1)*(p1*q2 - p2*q1)*(p1*z + q1*z - z + 1)*(p1*z + p2*z + q1*z + q2*z - z + 1)

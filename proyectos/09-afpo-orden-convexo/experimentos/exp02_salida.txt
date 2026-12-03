@@ -1,0 +1,4 @@
+participante 2: E g(h2(S)) = 1/16  E g(h2~(S~)) = 0
+participante 1: E g(h1(S)) = 13/80  E g(h1~(S~)) = 0
+h1(S) en ['1', '9', '64']  h1~(S~) en ['3/4', '243/4']
+OK: todas las comprobaciones exactas pasan
