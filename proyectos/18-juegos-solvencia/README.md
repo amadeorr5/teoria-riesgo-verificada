@@ -1,6 +1,6 @@
 # 18 — Juegos de solvencia con saltos hacia arriba ≥ 2
 
-**Estado:** En exploración (03/12/2026).
+**Estado:** Cerrado (03/12/2026, decisión del coordinador): la subpregunta es trivial y ya está en BKSV 2008; el caso general (ℓ, m ≥ 2) queda fuera del alcance actuarial y no se explora.
 - **La subpregunta del radar (ℓ = 1, m ≥ 2) es trivial** y ya está en sustancia en Berger–Kapur–Schulman–Vazirani (2008).
   - Con pérdidas de a lo sumo 1, la acción de menor raíz primaria es óptima en toda fortuna: p_opt(n) = θ*^n.
   - Las óptimas son exactamente las estrategias que usan sólo acciones con φ_A(θ*) = 1. La óptima es computable y la unicidad es decidible (PRUEBA, Prop. 1).
