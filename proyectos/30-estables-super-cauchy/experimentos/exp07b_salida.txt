@@ -1,0 +1,10 @@
+beta 0.02: r baja 3.397e-03 relativo entre x = -12.00 (G = 0.0259) y x = -1.70 (G = 0.1661); scipy r = 0.978973 -> 0.975648; Nolan r = nan -> nan
+beta 0.05: r baja 8.826e-03 relativo entre x = -12.00 (G = 0.0250) y x = -1.70 (G = 0.1614); scipy r = 0.947515 -> 0.939153; Nolan r = 1522581274252901118115545764148730733547723928782514733421157918179328.000000 -> 0.939153
+beta 0.1: r baja 1.887e-02 relativo entre x = -12.00 (G = 0.0236) y x = -1.60 (G = 0.1617); scipy r = 0.895305 -> 0.878414; Nolan r = 1197290012340414246666895360.000000 -> 0.878414
+beta 0.2: r baja 4.327e-02 relativo entre x = -12.00 (G = 0.0207) y x = -1.50 (G = 0.1541); scipy r = 0.791699 -> 0.757439; Nolan r = 0.791699 -> 0.757439
+beta 0.3: r baja 7.488e-02 relativo entre x = -12.00 (G = 0.0180) y x = -1.40 (G = 0.1467); scipy r = 0.689167 -> 0.637561; Nolan r = 0.689167 -> 0.637561
+beta 0.5: r baja 1.686e-01 relativo entre x = -12.00 (G = 0.0126) y x = -1.40 (G = 0.1124); scipy r = 0.487259 -> 0.405085; Nolan r = 173196292629986.843750 -> 0.405085
+beta 0.7: r baja 3.167e-01 relativo entre x = -12.00 (G = 0.0074) y x = -1.50 (G = 0.0694); scipy r = 0.289436 -> 0.197778; Nolan r = 116666267943776.437500 -> 0.197778
+beta 0.9: r baja 5.511e-01 relativo entre x = -12.00 (G = 0.0024) y x = -1.70 (G = 0.0236); scipy r = 0.095535 -> 0.042882; Nolan r = 73304560831988145071111979139072.000000 -> 0.042882
+  r = np.sin(np.pi*Gs)**2/(np.pi*gs)
+beta 1.0: r no decreciente en la grilla

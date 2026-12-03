@@ -18,3 +18,14 @@
   - Certificado riguroso: V es creciente, así que alcanzan cotas de Riemann monótonas con `mpmath.iv` y n = 20000. Margen 0,07.
 - **`exp05`/`exp05b`** ((M) para α ≤ 1/2). mpmath es lento; scipy dio la grilla completa. F̃(moda de log Z) ∈ [0,317; 0,368] ≤ 1/2.
   - Corrección mía: había escrito 2Φ̄(√2) para α = 1/2, pero lo correcto es 2Φ̄(1) = 0,317 (s g(s) = xφ(x)).
+
+## 2026-12-03, segunda tanda (`PRUEBA_2.md`)
+- **La cita de Bobkov–Chistyakov (sup f ≤ 1/σ):** no la pude verificar (arXiv no devolvió el texto). La reemplacé por una cota directa: con la representación de Kanter, k·log Z = log A(U) + Gumbel, así que f̃ ≤ k/e (Lema 5).
+- **(M):** no la probé en general. Intenté reducirla a t_m·A(0) ≥ 0,47 con el truco E[(X − X²)e^{−X}] = 0; con α = 1/2 el margen es casi nulo (0,5).
+- **El rango positivo sin (M):** con la cota del hazard h ≤ α y f̃ = hS̃ en la región F̃ > 1/2, salen todos los α ≤ 1/c ≈ 0,4867 (analítico; el método da hasta 0,48892) [D, sin revisión]. Más α = 1/2 (Lévy). El hueco (0,489; 1/2) queda abierto.
+- **(1/2, α*):** no logré un α₀ explícito. Sin MSU para α > 1/2 se pierden las tres herramientas. La alternativa es computacional (cajas con intervalos).
+- **S(1,β):**
+  - Numérica con scipy y Nolan: r baja en la cola izquierda para todo β ∈ [0,02; 0,9].
+  - Hay una heurística: corrección logarítmica en la cola, que daría β* = 0.
+  - Certificados para β = 1/5 y 1/2 (`exp08`). V es creciente para todo β ∈ (0,1], por AM-GM.
+  - La fórmula de Nolan con scipy falla para β chico en las colas (x ≈ 10): ahí se usa sólo scipy `levy_stable`.

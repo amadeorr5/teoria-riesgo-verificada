@@ -1,0 +1,8 @@
+beta 0.050: min salto relativo de r en la grilla = -1.000e+00 en x = 9.75 (G = 0.9656)
+beta 0.100: min salto relativo de r en la grilla = -1.000e+00 en x = 10.15 (G = 0.9652)
+beta 0.200: min salto relativo de r en la grilla = -2.653e-04 en x = 3.15 (G = 0.8805)
+beta 0.300: min salto relativo de r en la grilla = -1.294e-03 en x = -1.90 (G = 0.1094)
+beta 0.400: min salto relativo de r en la grilla = -2.479e-03 en x = -1.90 (G = 0.0944)
+beta 0.500: min salto relativo de r en la grilla = -4.546e-03 en x = -1.80 (G = 0.0843)
+beta 0.700: min salto relativo de r en la grilla = -1.516e-02 en x = -1.75 (G = 0.0548)
+beta 1.000: min salto relativo de r en la grilla = -4.374e-04 en x = 5.65 (G = 0.8743)
