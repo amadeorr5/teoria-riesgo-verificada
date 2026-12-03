@@ -236,7 +236,7 @@ $$m_k(\omega)=p\,0^k-q\,2^{-k}\quad(k=0,\dots,d-1),\qquad m_d(\omega)=\tfrac p2-
 **Versión discreta con racionales [D, verificada en forma exacta, `exp11_familia_par.py`].** En lugar de $\varphi$ se usan nodos $k_j=2+j$, $j=0,\dots,d$. Se toma $S=P-\sum_jc_j(t-k_j)_+^d$, con los $c_j$ que hacen $S\equiv0$ para $t\ge k_d$, y $\omega=\sum_j(-c_j)\,\delta_{k_j}$. La positividad de $S$ ya no es automática, así que la verifiqué en forma exacta (mínimo de $D$ por tramos, con raíces reales) para $n=4,6,8,10,12$, y en todos los casos se cumplen todas las hipótesis del Lema 5. Para $n=4$:
 $$X=\{0:\tfrac1{256},\ 2:\tfrac{49}{768},\ 4:\tfrac{19}{256},\ 6:\tfrac{659}{768}\},\qquad Y=\{\tfrac12:\tfrac1{64},\ 3:\tfrac{55}{512},\ 5:\tfrac{29}{1536},\ 6:\tfrac{659}{768}\}.$$
 
-Este miembro de la familia, escalado por 2 (soporte $\{0,4,8,12\}$ y $\{1,6,10,12\}$), también está certificado en Lean, independientemente del Lema 5, con un certificado de Farkas global: `exp12_cert_familia.py` y `lean/FamiliaN4.lean` (sin `sorry`, axiomas estándar, $\mathrm{val}pprox6\cdot10^{-4}$).
+Este miembro de la familia, escalado por 2 (soporte $\{0,4,8,12\}$ y $\{1,6,10,12\}$), también está certificado en Lean, independientemente del Lema 5, con un certificado de Farkas global: `exp12_cert_familia.py` y `lean/FamiliaN4.lean` (sin `sorry`, axiomas estándar, $\mathrm{val}\approx6\cdot10^{-4}$).
 
 **Comentarios.**
 - La obstrucción para $n$ par es de "toque": $D$ se anula en $t_0=1$, donde $X$ tiene un solo átomo por debajo. El Lema 5 fuerza entonces $Z=X$ por encima de $t_0$, y una sola masa por debajo no deja lugar para subir el momento $d$.
