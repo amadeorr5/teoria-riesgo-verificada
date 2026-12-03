@@ -1,0 +1,25 @@
+== L: lema de la masa atómica ==
+OK    LP de un átomo = ∫min(g1(x), g2(c-x))dx en 200 casos escalonados decrecientes al azar (error 2.2e-16)
+== T: F = ley de U² ==
+OK    forma cerrada izquierda = cuadratura con c <= min(a, 2-a) (6 casos; error 9.72e-18)
+OK    derecha (2-√2)√c = cuadratura (c = 0,64)
+OK    OJO: con a = 1,5, c = 0,8 (c <= min(a,1) pero c > b = 0,5) la forma cerrada da 0.53461432 y la integral 0.28308315: la hipótesis correcta es c <= min(a, b)
+OK       y en ese c la desigualdad SE INVIERTE: izquierda 0.283083 < derecha 0.523943 (el enunciado con c <= min(a,1) es falso para a > 1; el contraejemplo no se afecta)
+OK    m/√c = 1/√b - √a/(√2√b) + 1/√a - √b/(√2√a) = (√2(u+v) - (u²+v²))/(√2 uv)
+OK    = √2(√(1+s)-1)/s con s = uv
+OK    (√(1+s)-1)/s = 1/(t+1) con t = √(1+s); y 1/(t+1) > 1/(√2+1) = √2-1 si t < √2
+OK    izquierda - derecha > 0 en a = 0,001..1,999 (a ≠ 1); mínimo 4.29e-8 (cerca de a = 1, como debe ser)
+== E: ejemplo escalonado ==
+OK    densidades escaladas bien normalizadas (celdas de 1/8; 3/8 es borde de celda)
+OK    masa máxima en c = 1/2: izquierda 5/9, derecha 1/3 (exacto)
+OK    LP de celdas: 5/9 y 1/3
+OK    las dos escaladas son decrecientes (M_D)
+== U: uniformes, dos átomos ==
+OK    N = 12: máx P(X+Y in {2/3, 5/4}) izquierda 0.937500000000 (15/16), derecha 0.833333333333 (5/6)
+OK    N = 24: máx P(X+Y in {2/3, 5/4}) izquierda 0.937500000000 (15/16), derecha 0.833333333333 (5/6)
+OK    N = 48: máx P(X+Y in {2/3, 5/4}) izquierda 0.937500000000 (15/16), derecha 0.833333333333 (5/6)
+OK    N = 96: máx P(X+Y in {2/3, 5/4}) izquierda 0.937500000000 (15/16), derecha 0.833333333333 (5/6)
+OK    control: con un átomo la derecha llega a 1 (V = 1 - U), por eso hacen falta dos
+OK    construcción de §3b: 1/2 + 7/16 = 15/16
+OK    cota de §3b: P(U>2/3)+P(U<1/4) - P(V in [1/4,2/3]) = 1/6
+RESULTADO: TODO OK
