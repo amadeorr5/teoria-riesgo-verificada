@@ -1,0 +1,8 @@
+653b1c24c7d7b92c91e6164f97558fd549e813aecc00d6dcc22e9ed44ff22fff *proyectos/26-poudyal-media-truncada/lean/ConjeturaCompleta.lean
+== (1) original
+compila sin errores ni advertencias de sorry
+== (2) copia + extra
+'PoudyalCompleta.borde_constante' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoudyalCompleta.conjetura_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoudyalCompleta.num_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoudyalCompleta.den_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
