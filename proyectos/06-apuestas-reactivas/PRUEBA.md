@@ -75,7 +75,24 @@ Ahora 2p/q > 1 y 2^m ≤ 1/u, así que la suma es ≤ (2p/q)^m/(2p/q − 1) y (p
 ## 7. Certificado: p* < 0,4993
 **Teorema 11 (asistido por computadora, aritmética entera exacta).** Para p = 0,4993, N(2^{10301}) ≥ 1,00159 > 1. Por lo tanto p* < 0,4993.
 *Prueba.* §3 (cadena de acarreos) y la construcción de `certificado/comun.py` dan una cota inferior de N(2^{r+1}): todas las entradas y la fuente son cotas inferiores enteras en escala 2⁻⁴⁸, la iteración usa pisos monótonos y la banda sólo descarta términos ≥ 0. `genera.py` calcula esa cota en forma exacta y `verifica.py` la recalcula de forma independiente (ver INTENTOS, intento 7). □
-*Estado:* certificado por cómputo, no formalizado en Lean.
+**Modelo matricial (deducción).** Sea m = 2^R. Por la estructura de bloques de §1, los acarreos son nulos salvo un bloque final [R−L+1, R] con c_R = 1. Leído de arriba hacia abajo:
+- e_i := c_{R−i}, con e_0 = 1, 1 ≤ e_i ≤ 2e_{i−1} para 1 ≤ i ≤ L−1, y e_L = 0.
+- α_{R−i} = a_i := 2e_{i−1} − e_i para 1 ≤ i ≤ L, y α_R = 0. En particular a_L = 2e_{L−1}.
+- |α| = 1 + Σ_{i≥0} e_i = 2 + E, con E = Σ_{i≥1} e_i.
+- El producto de binomiales es Π_{i=1}^{L−1} C(a_i + a_{i+1}, a_{i+1}).
+
+Los casos L = 0 (sin acarreo) y L = 1 dan los términos t y t². Para L ≥ 2 el término es t²·t^E·Π_{i=1}^{L−1}C(a_i + a_{i+1}, a_{i+1}).
+- **Estados y transiciones.** El estado es (f′, f) = (e_i, e_{i−1}). La transición a (f″, f′) = (e_{i+1}, e_i) lleva el binomial C(n, k), con n = a_i + a_{i+1} = 2f + f′ − f″ y k = a_{i+1} = 2f′ − f″, y el factor t^{f′}.
+- **Fuente.** El último estado (e_{L−1}, e_{L−2}) termina con f″ = e_L = 0. Lleva C(2f + f′, 2f′)·t^{f′}, porque a_{L−1} + a_L = 2f + f′.
+- **Escalas.** Para que las entradas queden ≤ 1, la matriz usa C(n,k)2^{−n}(4t)^{f′} en las transiciones y C(n,k)2^{−n}t^{f′} en la fuente.
+  - A lo largo de un camino que empieza en (e_1, 1), el factor 4^{f′} aparece en todos los estados salvo el último: 2^{2E − 2e_{L−1}}.
+  - Como Σ_{i=1}^{L} a_i = 2Σ_{i=0}^{L−1}e_i − Σ_{i=1}^{L}e_i = 2 + E, la suma de los n es Σ_{i=1}^{L−1}(a_i + a_{i+1}) = 2(2 + E) − a_1 − a_L = 2 + 2E + e_1 − 2e_{L−1}.
+  - El producto de escalas es entonces 2^{2E−2e_{L−1}}·2^{−(2+2E+e_1−2e_{L−1})} = **2^{−2−e_1}**.
+- **Fórmula final.** Sea D(e_1, 1) la suma escalada de los caminos que salen de (e_1, 1), con e_1 ∈ {1, 2} porque e_1 ≤ 2e_0. Entonces la contribución de L ≥ 2 es t²Σ_{e_1}2^{2+e_1}D(e_1,1) = t²(8D(1,1) + 16D(2,1)), y por lo tanto **N(2^R) ≥ t + t²(1 + 8D(1,1) + 16D(2,1))**.
+- **Truncación.** Si D se reemplaza por la suma de los caminos con ≤ r estados (L ≤ r + 1 = R), restringidos a f ≤ F y a la banda, se descartan términos ≥ 0 y queda cota inferior de N(2^{r+1}).
+- **Chequeo independiente.** La revisión (`revision.md`, C1–C2) comprobó la igualdad exacta en Fractions para r ≤ 6.
+
+*Estado:* certificado por cómputo y revisado (`revision.md`, a50447a); no formalizado en Lean. `verifica.py` comprueba además que el vector se mantenga < 2⁵⁰ en cada paso, que es la condición de exactitud de la aritmética int64 por limbs.
 
 ## 8. Conjetura B para todo j: reformulación y condición suficiente
 Notación: para una serie f, f(x) = f_e(x²) + x f_o(x²). Sean π_0 = 1, E_j = (π_j V)_e, O_j = (π_j V)_o, π_{j+1} = E_j (son series ≥ 0), y D_j = E_j − O_j.

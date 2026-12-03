@@ -60,10 +60,14 @@ def tramo(args):
     A0 = sp.csr_matrix((np.asarray(data) & 0xFFFFFF, np.asarray(indices), np.asarray(indptr)), shape=(n, n))
     srco = src.astype(object)
     y = ya.copy()
+    # Los productos parciales en int64 son exactos sólo si 0 <= y < 2^50 (limbs y1 < 2^26, y0 < 2^24,
+    # entradas < 2^48 partidas en limbs de 24 bits, filas de largo <= 330).
+    assert y.min() >= 0 and y.max() < 2 ** 50
     for _ in range(a, b):
         y1, y0 = y >> 24, y & 0xFFFFFF
         tot = ((A1 @ y1).astype(object) << 48) + ((A1 @ y0 + A0 @ y1).astype(object) << 24) + (A0 @ y0).astype(object)
         y = np.array(srco + (tot >> 48), dtype=np.int64)
+        assert y.min() >= 0 and y.max() < 2 ** 50, "el vector supera 2^50"
     return a, b, y
 
 if __name__ == "__main__":
