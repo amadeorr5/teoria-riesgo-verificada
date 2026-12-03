@@ -1,0 +1,103 @@
+lemma pp_refl3 (z t : ℝ) : pp (t - z)^3 = pp (z - t)^3 - (z - t)^3 := by
+  rcases le_total z t with h | h
+  · rw [pp_of_ge (by linarith), pp_of_le (by linarith)]; ring
+  · rw [pp_of_le (by linarith), pp_of_ge (by linarith)]; ring
+
+lemma cont_pp : Continuous pp := continuous_id.max continuous_const
+
+lemma int_pp2 (μ : Measure ℝ) [IsProbabilityMeasure μ] (t : ℝ)
+    (i1 : Integrable (fun z : ℝ => z) μ) (i2 : Integrable (fun z : ℝ => z^2) μ) :
+    Integrable (fun z => pp (z - t)^2) μ := by
+  have hg : Integrable (fun z : ℝ => z^2 - 2*t*z + t^2) μ :=
+    ((i2.sub (i1.const_mul (2*t))).add (integrable_const _))
+  refine hg.mono' ((cont_pp.comp (continuous_id.sub continuous_const)).pow 2).aestronglyMeasurable ?_
+  refine Filter.Eventually.of_forall (fun z => ?_)
+  rw [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (pp_nonneg _) 2)]
+  rcases le_total z t with h | h
+  · rw [pp_of_le (by linarith)]; nlinarith [sq_nonneg (z - t)]
+  · rw [pp_of_ge (by linarith)]; nlinarith [sq_nonneg (z - t)]
+
+lemma int_pp3 (μ : Measure ℝ) [IsProbabilityMeasure μ] (t : ℝ)
+    (i1 : Integrable (fun z : ℝ => z) μ) (i2 : Integrable (fun z : ℝ => z^2) μ)
+    (i3a : Integrable (fun z : ℝ => |z|^3) μ) :
+    Integrable (fun z => pp (z - t)^3) μ := by
+  set c := |t|
+  have hg : Integrable (fun z : ℝ => |z|^3 + 3*c*z^2 + 3*c^2*|z| + c^3) μ :=
+    ((i3a.add (i2.const_mul (3*c))).add (i1.abs.const_mul (3*c^2))).add (integrable_const _)
+  refine hg.mono' ((cont_pp.comp (continuous_id.sub continuous_const)).pow 3).aestronglyMeasurable ?_
+  refine Filter.Eventually.of_forall (fun z => ?_)
+  rw [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (pp_nonneg _) 3)]
+  have hz : 0 ≤ |z| := abs_nonneg z
+  have hc : 0 ≤ c := abs_nonneg t
+  have hle : pp (z - t) ≤ |z| + c := by
+    unfold pp; apply max_le
+    · have := le_abs_self z; have := neg_abs_le t; linarith
+    · linarith
+  have h3 : pp (z - t)^3 ≤ (|z| + c)^3 := pow_le_pow_left₀ (pp_nonneg _) hle 3
+  have hsq : |z|^2 = z^2 := sq_abs z
+  nlinarith [h3, hsq]
+
+/-- E(X − t)₊² -/
+noncomputable def AX (t : ℝ) : ℝ :=
+  (3/50:ℝ) * pp (0 - t)^2 + (11/20:ℝ) * pp (2 - t)^2 + (1/100:ℝ) * pp (3 - t)^2 + (19/50:ℝ) * pp (4 - t)^2
+-- `SY` (E(Y − t)₊³) es la misma definición de arriba.
+
+/-- Ψ escrito con un polinomio y partes positivas hacia la derecha -/
+lemma psi_eq (z : ℝ) : Psi z =
+    (((((((-793431/2500:ℝ) + (4672421/5000:ℝ) * z) + (-9169247/10000:ℝ) * z^2) + (2998053/10000:ℝ) * z^3)
+      + (3069/5000:ℝ) * pp (z - 5/2)^2) + (1931/5000:ℝ) * pp (z - 3)^2)
+      - (300:ℝ) * pp (z - 51/50)^3) - pp (z - 5)^3 := by
+  unfold Psi; rw [pp_refl3 z (51/50)]; ring
+
+/-- **No existe Z.** Si la ley μ de Z tiene los momentos 1–3 de Y, domina a X en el orden 3-cx
+(colas integradas de orden 2) y queda debajo de Y en el orden 4-cx (colas de orden 3), hay contradicción. -/
+theorem no_existe_Z (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    (i1 : Integrable (fun z : ℝ => z) μ) (i2 : Integrable (fun z : ℝ => z^2) μ)
+    (i3 : Integrable (fun z : ℝ => z^3) μ) (i3a : Integrable (fun z : ℝ => |z|^3) μ)
+    (hm1 : ∫ z, z ∂μ = 53/20) (hm2 : ∫ z, z^2 ∂μ = 837/100) (hm3 : ∫ z, z^3 ∂μ = 2923/100)
+    (h3cx : ∀ t : ℝ, AX t ≤ ∫ z, pp (z - t)^2 ∂μ)
+    (h4cx : ∀ t : ℝ, ∫ z, pp (z - t)^3 ∂μ ≤ SY t) : False := by
+  have ha := h3cx (5/2)
+  have hb := h3cx 3
+  have hc := h4cx (51/50)
+  have hd := h4cx 5
+  have eA1 : AX (5/2) = 343/400 := by
+    unfold AX pp; norm_num [max_def]
+  have eA2 : AX 3 = 19/50 := by
+    unfold AX pp; norm_num [max_def]
+  have eS1 : SY (51/50) = 541388711/50000000 := by
+    unfold SY pp; norm_num [max_def]
+  have eS2 : SY 5 = 0 := by
+    unfold SY pp; norm_num [max_def]
+  have p2a := int_pp2 μ (5/2) i1 i2
+  have p2b := int_pp2 μ 3 i1 i2
+  have p3a := int_pp3 μ (51/50) i1 i2 i3a
+  have p3b := int_pp3 μ 5 i1 i2 i3a
+  have j1 : Integrable (fun z : ℝ => (-793431/2500:ℝ) + (4672421/5000:ℝ) * z) μ :=
+    (integrable_const _).add (i1.const_mul _)
+  have j2 : Integrable (fun z : ℝ => ((-793431/2500:ℝ) + (4672421/5000:ℝ) * z) + (-9169247/10000:ℝ) * z^2) μ :=
+    j1.add (i2.const_mul _)
+  have j3 : Integrable (fun z : ℝ => (((-793431/2500:ℝ) + (4672421/5000:ℝ) * z) + (-9169247/10000:ℝ) * z^2)
+      + (2998053/10000:ℝ) * z^3) μ := j2.add (i3.const_mul _)
+  have j4 : Integrable (fun z : ℝ => ((((-793431/2500:ℝ) + (4672421/5000:ℝ) * z) + (-9169247/10000:ℝ) * z^2)
+      + (2998053/10000:ℝ) * z^3) + (3069/5000:ℝ) * pp (z - 5/2)^2) μ := j3.add (p2a.const_mul _)
+  have j5 : Integrable (fun z : ℝ => (((((-793431/2500:ℝ) + (4672421/5000:ℝ) * z) + (-9169247/10000:ℝ) * z^2)
+      + (2998053/10000:ℝ) * z^3) + (3069/5000:ℝ) * pp (z - 5/2)^2) + (1931/5000:ℝ) * pp (z - 3)^2) μ :=
+    j4.add (p2b.const_mul _)
+  have j6 : Integrable (fun z : ℝ => ((((((-793431/2500:ℝ) + (4672421/5000:ℝ) * z) + (-9169247/10000:ℝ) * z^2)
+      + (2998053/10000:ℝ) * z^3) + (3069/5000:ℝ) * pp (z - 5/2)^2) + (1931/5000:ℝ) * pp (z - 3)^2)
+      - (300:ℝ) * pp (z - 51/50)^3) μ := j5.sub (p3a.const_mul _)
+  have key : ∫ z, Psi z ∂μ ≤ 0 := integral_nonpos psi_nopos
+  have e : ∫ z, Psi z ∂μ = (-793431/2500:ℝ) + (4672421/5000:ℝ) * ∫ z, z ∂μ + (-9169247/10000:ℝ) * ∫ z, z^2 ∂μ
+      + (2998053/10000:ℝ) * ∫ z, z^3 ∂μ + (3069/5000:ℝ) * ∫ z, pp (z - 5/2)^2 ∂μ
+      + (1931/5000:ℝ) * ∫ z, pp (z - 3)^2 ∂μ - 300 * ∫ z, pp (z - 51/50)^3 ∂μ - ∫ z, pp (z - 5)^3 ∂μ := by
+    simp_rw [psi_eq]
+    rw [integral_sub j6 p3b, integral_sub j5 (p3a.const_mul _), integral_add j4 (p2b.const_mul _),
+      integral_add j3 (p2a.const_mul _), integral_add j2 (i3.const_mul _), integral_add j1 (i2.const_mul _),
+      integral_add (integrable_const _) (i1.const_mul _)]
+    simp only [integral_const, integral_const_mul, smul_eq_mul, one_mul, probReal_univ]
+    rw [integral_const_mul]
+  rw [eA1] at ha; rw [eA2] at hb; rw [eS1] at hc; rw [eS2] at hd
+  rw [e, hm1, hm2, hm3] at key
+  nlinarith [ha, hb, hc, hd, key]
+

@@ -458,3 +458,7 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 - **Por qué nos sirve.** Es una desigualdad discreta con sabor a LP: para p fijo es un LP, así que una cota inferior global se puede buscar como certificado dual parametrizado en p, o con una relajación de momentos o SOS de grado 2 del problema bilineal. Para n chico, el certificado exacto en racionales se verifica en Lean. Es lejana a lo actuarial (es convolución de leyes discretas, como en Panjer), pero buena para la línea de certificados.
 - **Primer ataque.** (1) n = 3: resolver el problema bilineal exacto por ramificación sobre los signos de (p∗q − u)_k y en cada rama un problema polinomial chico. (2) Conjeturar el certificado dual (pesos y_k ∈ [−1,1] con Σ y_k(p∗q − u)_k ≥ 1/(2n−1)) a partir de los óptimos numéricos y probarlo en general.
 - **Prioridad.** Baja-media: preciso, discreto, certificable y sin competencia visible, pero lejos del núcleo actuarial.
+- **(Prover R13, 02/12/2026) Proyecto 07: Conjetura 5.1 de Su–Guan–Zou–Hu refutada para n = 4.**
+  - Contraejemplo: X = (3/50, 0, 11/20, 1/100, 19/50, 0) e Y = (0, 111/400, 0, 119/200, 1/20, 31/400) en {0,…,5}. Vale X ≤_{4-wcx} Y, pero no existe Z con X ≤_{3-cx} Z ≤_{4-cx} Y.
+  - Certificado de Farkas con racionales chicos, válido en todo ℝ. Lean `proyectos/07-separacion-n-convexo/lean/Contraejemplo.lean`: sin `sorry` y con axiomas estándar, para toda medida de probabilidad en ℝ.
+  - Pendiente: n ≥ 5, la Conj. 5.2, cotejar el enunciado de Denuit–Liu–Meyer 2014 y una revisión independiente.
