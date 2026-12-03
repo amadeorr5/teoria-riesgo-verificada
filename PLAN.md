@@ -475,3 +475,42 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - Teorema 1 [D]: con marginales de signo ±c_i, M_d y m_d tienen fórmula cerrada (distancia al politopo de paridad).
   - Caso continuo con falla de paridad: el LP reproduce los BRA del paper, y el óptimo rompe la comonotonía de los módulos (estructura de "tres patas") [N].
   - Siguiente: conjeturar las patas y certificarlas por dualidad.
+
+### R24. Ruina del jugador condicionada: simetría en p y q de la duración condicional (2026-12-02)
+- **Enunciado.** Lorek y Markowski estudian una cadena de nacimiento y muerte en {0,…,N}, absorbente en 0 y en N, con probabilidades p(i) de subir y q(i) de bajar, donde p(i)+q(i) ≤ 1 y el cociente r = q(i)/p(i) es constante.
+  - Llaman W_{0:i:N} al tiempo que se tarda en llegar a N partiendo de i, condicionado a que se llegue a N antes que a 0.
+  - Su Conjetura 2.9 dice que la **distribución** de W_{0:i:N} no cambia al intercambiar p con q.
+  - Ellos prueban sólo que la esperanza no cambia. Beyer–Waterman (1977) lo probaron para p y q constantes con p+q = 1, y Lengyel (2009) para p+q < 1.
+- **Fuente.** P. Lorek, P. Markowski, "Conditional Gambler's Ruin Problem with Arbitrary Winning and Losing Probabilities with Applications", *Methodology and Computing in Applied Probability* 27(3) (2025), doi:10.1007/s11009-025-10181-7 (acceso abierto), arXiv:1812.00687.
+  - El 02/12/2026 se verificó en la página de Springer que la versión publicada sigue enunciando la Conjetura 2.9 como abierta.
+  - En arXiv no aparece ningún trabajo posterior que la resuelva.
+- **Estado.** **La resolvimos nosotros (afirmativamente) con una transformada h de Doob.** El argumento:
+  - Sea ρ = q/p. Condicionar a llegar a N antes que a 0 da otra cadena, con p̃(i) = p(i)h(i+1)/h(i) y q̃(i) = q(i)h(i−1)/h(i). Acá h(i) ∝ 1−ρ^i es la probabilidad de llegar a N antes que a 0; vale porque ρ no depende de i.
+  - Intercambiar p con q cambia ρ por 1/ρ, y entonces h'(i) ∝ 1−ρ^{−i} ∝ ρ^{−i}h(i).
+  - Con eso, p̃'(i) = q(i)ρ^{−1}h(i+1)/h(i) = p̃(i), y de la misma forma q̃'(i) = q̃(i). La probabilidad de quedarse quieto es 1−p(i)−q(i) en los dos casos, así que tampoco cambia.
+  - Las dos cadenas condicionadas son **idénticas**. Por lo tanto coincide la ley de toda la trayectoria condicionada, no sólo la de W_{0:i:N}.
+  - Control numérico: 200 casos al azar, con N ≤ 8 y p(i), q(i) que varían con i, dan una diferencia máxima de 2·10⁻¹⁶ entre las dos distribuciones (`gr.py` en el scratch).
+- **Por qué nos sirve.** Es una conjetura publicada en 2025 que cae en pocas líneas, y es ruina discreta, que es nuestro terreno.
+  - La prueba es corta de formalizar en Lean: alcanza con álgebra de cadenas finitas y la identidad de la transformada h.
+  - Sirve como "victoria rápida" para un comentario o una nota breve. También alcanza con un mail a los autores (borrador en `correspondencia/`, lo manda Amadeo).
+- **Primer ataque.** Escribir la prueba con cuidado, en particular los bordes i = 1 e i = N−1 y el caso ρ = 1, donde h(i) ∝ i.
+  - Mirar si el argumento dice algo cuando r(i) varía con i: la condición es que h'/h sea geométrica.
+  - Buscar en Beyer–Waterman y Lengyel si ya usan la transformada h, que es posible para p constante.
+  - Decidir entre una nota de dos páginas, con la generalización si sale, o sólo el aviso a los autores.
+- **Prioridad.** Media: es un resultado nuevo con poco esfuerzo, pero es casi trivial y conviene presentarlo como observación corta.
+
+### R25. Bienestar de los reaseguradores en el juego de reaseguro de dos capas: monotonía en el grado de competencia (2026-12-02)
+- **Enunciado.** Liang–Xia–Zou plantean un mercado con una aseguradora y dos reaseguradores. Hay un juego de Stackelberg entre la aseguradora y cada reasegurador, y un juego de Nash entre los dos reaseguradores, que tienen preferencias por desempeño relativo con grados de competencia λ1, λ2.
+  - El equilibrio es único y constante, en forma semicerrada.
+  - Los autores **conjeturan** que la función de valor de equilibrio de cada reasegurador es decreciente en λ1 y en λ2, es decir que la competencia baja el bienestar de ambos.
+  - Prueban la afirmación análoga para la aseguradora (Corolario 3.7). La de los reaseguradores **sólo la confirman numéricamente** (Sección 4, ecs. (4.1)–(4.3), Figs. 12–13).
+- **Fuente.** Z. Liang, Y. Xia, B. Zou, "A two-layer stochastic game approach to reinsurance contracting and competition", *Insurance: Mathematics and Economics* 119 (2024), doi:10.1016/j.insmatheco.2024.09.002, arXiv:2405.06235. La frase está en la Sección 3: "we conjecture that … the reinsurers' welfare decreases when competition intensifies. We analytically prove the former conjecture below and numerically confirm the latter".
+- **Estado.** Abierta según el paper. En arXiv no aparece un trabajo posterior de los autores que la pruebe; no se revisaron las citas en Crossref.
+- **Por qué nos sirve.** Es una desigualdad entre funciones explícitas: los exponentes f_i(t) son lineales en (T−t), con coeficientes algebraicos en los parámetros.
+  - Probarla es álgebra y análisis de signos. Puede salir con reducción a polinomios y certificados SOS, o directamente.
+  - Es formalizable y tiene audiencia en IME.
+- **Primer ataque.**
+  - Bajar la versión publicada y transcribir los coeficientes de f_1 y f_2: la extracción del PDF de arXiv quedó ilegible en las fórmulas.
+  - Derivar respecto de λ_j y reducir el signo a una desigualdad polinomial en el dominio de existencia (condición del Teorema 3.4).
+  - Explorar numéricamente en todo el dominio antes de intentar la prueba, por si hay contraejemplos fuera de los parámetros de las figuras.
+- **Prioridad.** Baja-media: es concreta y probablemente accesible, pero el interés es acotado a un modelo puntual.
