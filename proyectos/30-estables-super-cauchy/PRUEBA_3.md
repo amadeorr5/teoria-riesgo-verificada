@@ -2,6 +2,12 @@
 
 Este archivo cierra la Conjetura de PRUEBA_2 §4 (β* = 0). PRUEBA.md y PRUEBA_2.md están en revisión y no se tocan.
 
+> **Nota de prioridad (2026-12-03).** El enunciado del Teorema 7 **no es nuevo**: lo prueba G. C. de M. Paiva, zenodo.24467497 v2 (23/11/2026), Prop. 3.6, punto (b), con α = 1 y β₁ = 0.
+> - Paiva usa la cola derecha: el término (β₂ − β₁) log y/y² de la cola de S(1,β) hace que φ − Lx ~ c·log x → +∞.
+> - Lo de este archivo es una **prueba alternativa**. Usa la cola izquierda y una descomposición exacta, X = (1−β)C + βY + s.
+> - Cita sólo hechos de primer orden y la transformada de Laplace de S(1,1). En cambio, Paiva usa una expansión de segundo orden de la cola, que deduce de la estabilidad.
+> - Hay que citar a Paiva como fuente del resultado. Ver la nota de prioridad de PRUEBA.md.
+
 Al final no hizo falta la expansión de Zolotarev. Alcanzó con una descomposición exacta de S(1,β) como Cauchy más S(1,1) independientes. Lo único que se cita es la cola de primer orden y la transformada de Laplace de S(1,1), que son estándar.
 
 ## Enunciado

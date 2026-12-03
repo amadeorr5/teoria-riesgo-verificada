@@ -2,6 +2,8 @@
 
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para facilitar la exploración, la verificación con intervalos y la redacción.
 
+> **Nota de prioridad (2026-12-03).** El caso α = 1/2 (Lévy) lo prueba analíticamente G. C. de M. Paiva, zenodo.24467497 v2 (23/11/2026), Prop. 3.6, punto (a). Para α < 1/2 no se encontró antecedente: Paiva no compara la Cauchy con Z_α.
+
 Este archivo cierra el hueco (0,4889; 1/2) del Teorema 6 (PRUEBA_2). PRUEBA.md, PRUEBA_2.md y PRUEBA_3.md están en revisión y no se tocan. La notación es la de PRUEBA_2:
 - Y = log Z_α tiene densidad f̃, cdf F̃ y supervivencia S̃ = 1 − F̃;
 - ℓ = (log f̃)′ y h = f̃/S̃ es el hazard;

@@ -2,6 +2,24 @@
 
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para facilitar la búsqueda, la exploración numérica, la verificación con aritmética de intervalos y la redacción.
 
+> **Nota de prioridad (2026-12-03, agregada después de escribir este archivo; no cambia la matemática en revisión).** Hay un antecedente: G. C. de M. Paiva, zenodo.24467497 v2 (23/11/2026), Prop. 3.6. Cita a Müller, Sec. 4, y usa la parametrización 0, S(α,β,0). Para α = 1 difiere de la parametrización 1 sólo en una traslación, y ≤_skew es invariante por traslaciones.
+> - (a) Prueba analíticamente que la Lévy S_{1/2}(1,1,0) es super Cauchy.
+> - (b) Prueba que S(α,β₁,0) ≰_skew S(α,β₂,0) para todo α ∈ (0,2) y todo −1 < β₁ < β₂ ≤ 1. La prueba es asintótica y usa la cola derecha. Con α = 1 y β₁ = 0 sale que ninguna S(1,β), β ∈ (0,1], es super Cauchy.
+>
+> Por eso, **ya no son nuevos**: la Proposición 2 (Lévy), el Teorema 4 (S(1,1)), los certificados de S(1,1/5) y S(1,1/2) de PRUEBA_2 §4 y el Teorema 7 de PRUEBA_3. Quedan como **pruebas alternativas**:
+> - el Teorema 4, con un certificado por intervalos en tres puntos;
+> - el Teorema 7, con la cola izquierda y una descomposición exacta;
+> - la Proposición 2, por el criterio (6) con la forma cerrada.
+>
+> Hay que citar a Paiva. También es suya la refutación de la conjetura de que S(1,β) crece en ≤_skew con β.
+>
+> **Sin antecedente encontrado** (a re-chequear antes de cualquier envío):
+> - el Teorema 1 (Z_{24/25} y Z_{97/100} no son super Cauchy, dentro de la familia positiva α < 1);
+> - el umbral α* ≈ 0,95534 [N];
+> - el Teorema 8 de PRUEBA_4 (super Cauchy para todo α ≤ 1/2).
+>
+> El punto (b) de Paiva compara estables del **mismo** α, así que no dice nada sobre la Cauchy (α = 1) frente a Z_α con α < 1. Lo leí en el PDF de la v2. Ver `proyectos/relevamientos/prior_art_zenodo.md`.
+
 ## 0. Enunciado y verificación de la fuente
 
 Fuente: A. Müller, "Some remarks on the effect of risk sharing and diversification for infinite mean risks", ASTIN Bulletin (2025), doi:10.1017/asb.2025.10054; arXiv:2411.10139v2. Leímos el texto.

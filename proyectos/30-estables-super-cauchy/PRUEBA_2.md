@@ -59,6 +59,8 @@ Entonces x/(1−x) + 2πx cot(πx) ≤ 2 + x − (2π²/3 − 2)x² ≤ 2 + 1/(4
 
 ## 4. ¿Qué S(1,β) son super Cauchy? Parece que sólo β = 0 [D para β ∈ {1/5, 1/2, 1}; C para todo β > 0]
 
+> **Nota de prioridad (2026-12-03).** G. C. de M. Paiva, zenodo.24467497 v2 (23/11/2026), Prop. 3.6, punto (b), ya prueba que ninguna S(1,β), β ∈ (0,1], es super Cauchy. Los certificados de esta sección quedan como verificación independiente, no como resultado nuevo. Ver la nota de PRUEBA.md.
+
 **Numérica [N]** (`exp07b`, scipy `levy_stable` S1, comparada con la fórmula de Nolan donde ésta converge). r = sin²(πG)/(πg) **no** es monótona para ningún β ∈ {0,02; 0,05; 0,1; 0,2; 0,3; 0,5; 0,7; 0,9}. Baja entre x = −12 y x ≈ −1,5, en la cola izquierda: la caída relativa va de 0,34 % (β = 0,02) a 55 % (β = 0,9). Con β = 1 la caída está en la cola derecha (PRUEBA, Teorema 4).
 
 **Explicación [heurística, sin prueba].** Para −1 < β < 1, las dos colas son de tipo Pareto(1): G(x) ~ (1−β)/(π|x|) cuando x → −∞ y 1 − G ~ (1+β)/(πx) cuando x → +∞. Entonces K′ → 1/(1−β) en −∞ y K′ → 1/(1+β) en +∞. Si K es cóncava, K′ ≤ 1/(1−β) en todas partes, así que K(x) − x/(1−β) es no creciente.

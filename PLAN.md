@@ -731,3 +731,4 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 - 2026-12-03: Proyecto 30, PRUEBA_3: ninguna S(1,β) con 0 < β ≤ 1 es super Cauchy (β* = 0) [D, sin revisión].
 - 2026-12-03: Proyecto 30, PRUEBA_4: Z_α es super Cauchy para todo α ≤ 1/2, con lo que se cierra el hueco (0,4889; 1/2) [D, sin revisión].
 - 2026-12-03: Proyecto 26: ConjeturaCompleta.lean chequeado de forma independiente (revision_lean.md); `borde_constante` agregado; nota con numeración de arXiv v4 (Conj. 3.1, Prop. 3.2).
+- 2026-12-03: Proyecto 30: antecedente de Paiva (zenodo.24467497, Prop. 3.6) leído y verificado. Lévy y la familia S(1,β) quedan como pruebas alternativas. Lo nuevo: Z_{24/25}, α* y α ≤ 1/2. El paquete se arma alrededor de eso.
