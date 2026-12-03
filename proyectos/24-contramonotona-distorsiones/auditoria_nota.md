@@ -45,3 +45,15 @@
 5. **(5)** Precisar: "On 12 instances with $K=6$ relocating one block always suffices; on 8 instances with $K=7$ each family fails alone for some orderings, but their union never does."
 6. **(6)** Agregar a la Prop. 6 el cruce en $c=16/79$, $\rho_{h_2}(X)=5657/450$ y $S=\rho_{h_1}(X)=2983/240$.
 7. **(7)** Agregar a la caja la lectura pendiente de los cuatro trabajos que citan a GRW2026 (arXiv:2510.18236, 2601.04067, 2512.09208, 2611.09452).
+
+## Correcciones aplicadas (2026-12-03)
+
+Aplicadas con el OK de Amadeo, con IA como herramienta. La nota recompila (`latexmk -pdf`) sin referencias indefinidas.
+
+1. **Hecho (primera opción).** Abstract: se sacó "none of the terms can be dropped"; ahora dice que jackpot y scapegoat solos no son óptimos ya con n = 2 y K = 4 (también con un solo cruce) y que el término de pares hace falta con n = 3. No se agregaron ejemplos nuevos para n ≥ 3.
+2. **Hecho.** §7: "Conjecture 7, together with the lifting lemma (only sketched, not proved), would therefore give …".
+3. **Hecho.** Caja, Métodos y declaración: los chequeos internos fueron verificación independiente asistida por IA, no árbitros humanos. Se sacó "Independent reviewers".
+4. **Hecho.** La declaración dice que el autor va a revisar todo antes de cualquier envío; la caja DRAFT queda.
+5. **Hecho.** Evidencia de la conjetura: 12 instancias con K = 6 (mover un bloque alcanza siempre) y 8 con K = 7 (cada familia falla sola, la unión nunca), según `PRUEBA_2.md`:126–128.
+6. **Hecho.** Prop. 6: cruce en c = 16/79, S = ρ_{h₁}(X) = 2983/240 y ρ_{h₂}(X) = 5657/450. Los números están en `revision_2.md`:37 y :40 y S en `PRUEBA_2.md`:42; se recalcularon a mano antes de ponerlos (15c/8 = 3/10 + 7(c − 1/10)/9 da c = 16/79; ρ_h(X) = 10h(49/50) + 2h(29/50) + 23h(1/50) da 2983/240 y 5657/450).
+7. **Hecho.** La caja lista como pendiente la lectura de los cuatro trabajos que citan a GRW2026 (arXiv:2510.18236, 2601.04067, 2512.09208, 2611.09452), descartados sólo por título y resumen.
