@@ -1,0 +1,73 @@
+# revision_niveles_6_7.py — salidas (2026-12-03; a lo sumo 2 procesos)
+## c=6: python revision_niveles_6_7.py 6 1 CTRL X80 ; 6 1 SHA CAT ; 6 2 ARB (ARB leyó el .txt, idéntico byte a byte al .gz: cmp) ; 6 1 MUT
+OK  CTRL: DP de mejoras (estados ordenados) y test de pares por bitset = fuerza bruta en 3000 casos
+OK  CTRL: productos neutros (genéricas agrupadas) = enumeración directa de bloques en 400 casos
+OK  CTRL: catálogo c=3 por multiconjuntos = 19 (G) + 7 (B) (revisado: 19 + 7)
+OK  X80 c=6: hay_mejora acelerada (exp80) y original (exp65) = referencia propia en 4000 casos (977 con 5 puntos, contra la DP propia; el resto contra fuerza bruta)
+    X80: en 3000 casos al azar la respuesta de 'hay mejora' cambia entre f_3 y f_6 en 0 (la clave de caché de exp80 no incluye c: relevante sólo si un proceso mezcla niveles)
+RESULTADO c=6: TODO OK  (82s)
+OK  SHA exp77_c6_registro_exp83.txt.gz: b5e5de9469a4a8cdfac2ef4f3ef2817edcb104773dae3f26b76ef6cf81e3653e (coincide con exp83_registros_sha256.txt: True)
+OK  SHA exp83_nivel_c6.txt: 84b156d01497ad762624397215ea780f98d9605a0f7abaecd9ac4ceaeb78d9e3 (coincide con exp83_registros_sha256.txt: True)
+OK  CAT c=6: el registro trae 75 (G) + 41 (B) clases, sin repetidas
+OK  CAT c=6: catálogo (G) propio = 75 clases; registro 75; faltan en el registro 0, sobran 0
+OK  CAT c=6: catálogo (B) propio = 41 clases; registro 41; faltan en el registro 0, sobran 0
+OK  CAT c=6: D <= 3 en todas las clases (máx 3); en coordenadas con x_i = 0 vale y_i >= D; a lo sumo 7 coordenadas no nulas
+OK  CAT c=6 G: fuerza bruta en {0..3}^6 = clases propias con <= 6 coordenadas (69)
+OK  CAT c=6 B: fuerza bruta en {0..3}^6 = clases propias con <= 6 coordenadas (41)
+    (CAT 1s)
+RESULTADO c=6: TODO OK  (1s)
+    B20   x=(2, 2, 1) y=(2, 2, 3): |T|=68 P=2 hojas=9 internos=8 incompatibles=7 prof=7 [0s]
+    B37   x=(3, 1, 1) y=(3, 3, 1): |T|=72 P=2 hojas=90 internos=97 incompatibles=28 prof=10 [0s]
+    B40   x=(3, 2, 0) y=(3, 2, 2): |T|=77 P=2 hojas=62 internos=62 incompatibles=31 prof=11 [0s]
+    G66   x=(3, 2, 1, 0) y=(3, 2, 1, 2): |T|=146 P=2 hojas=9 internos=8 incompatibles=6 prof=6 [0s]
+    G68   x=(3, 2, 1) y=(3, 2, 3): |T|=90 P=2 hojas=40 internos=45 incompatibles=26 prof=8 [1s]
+    G73   x=(3, 3, 0) y=(3, 3, 2): |T|=106 P=2 hojas=270 internos=288 incompatibles=76 prof=15 [1s]
+OK  ARB c=6: 116 clases; presentes y |T| propios = registro; 590 hojas con Farkas verificado en Q sobre vivos(T,E) propios; 508 nodos internos con incompatible confirmado por R5 propia, hijos registrados y exclusiones crecientes; fallas 0
+    hojas que usan mu >= 6: 25; que usan mu <= 7: 59 (de 590)   (ARB 1042s)
+RESULTADO c=6: TODO OK  (1043s)
+OK  MUT c=6 G73: 270/270 hojas con lambda adulterado rechazadas; 270/270 certificados fallan si se ignoran las exclusiones; 24/40 pares al azar no elegidos no son incompatibles
+OK  MUT c=6 B37: 90/90 hojas con lambda adulterado rechazadas; 90/90 certificados fallan si se ignoran las exclusiones; 27/40 pares al azar no elegidos no son incompatibles
+OK  MUT c=6 B40: 62/62 hojas con lambda adulterado rechazadas; 62/62 certificados fallan si se ignoran las exclusiones; 24/40 pares al azar no elegidos no son incompatibles
+RESULTADO c=6: TODO OK  (1s)
+
+## c=7: python revision_niveles_6_7.py 7 2 SHA CAT ARB ; 7 1 X80 MUT (registro .gz)
+OK  SHA exp77_c7_registro_exp83.txt.gz: 67c166d572845bc3847f3fb6ad4542b122d9d70b4ef03a6ed87eefcabdd3309c (coincide con exp83_registros_sha256.txt: True)
+OK  SHA exp83_nivel_c7.txt: aafbd16b1050b83c638f9b05ea3431045d6a865178df86d6f1537e89c83354fc (coincide con exp83_registros_sha256.txt: True)
+OK  CAT c=7: el registro trae 108 (G) + 64 (B) clases, sin repetidas
+OK  CAT c=7: catálogo (G) propio = 108 clases; registro 108; faltan en el registro 0, sobran 0
+OK  CAT c=7: catálogo (B) propio = 64 clases; registro 64; faltan en el registro 0, sobran 0
+OK  CAT c=7: D <= 3 en todas las clases (máx 3); en coordenadas con x_i = 0 vale y_i >= D; a lo sumo 8 coordenadas no nulas
+OK  CAT c=7 G: fuerza bruta en {0..3}^5 = clases propias con <= 5 coordenadas (54)
+OK  CAT c=7 B: fuerza bruta en {0..3}^5 = clases propias con <= 5 coordenadas (46)
+    (CAT 2s)
+    B58   x=(3, 2, 1, 0) y=(3, 2, 1, 2): |T|=146 P=2 hojas=14 internos=13 incompatibles=12 prof=6 [0s]
+    B59   x=(3, 2, 1) y=(3, 2, 3): |T|=90 P=2 hojas=40 internos=43 incompatibles=23 prof=9 [1s]
+    B63   x=(3, 3, 0) y=(3, 3, 2): |T|=106 P=2 hojas=310 internos=320 incompatibles=77 prof=15 [2s]
+    G107  x=(3, 3, 1) y=(3, 3, 3): |T|=116 P=2 hojas=182 internos=199 incompatibles=66 prof=12 [4s]
+OK  ARB c=7: 172 clases; presentes y |T| propios = registro; 714 hojas con Farkas verificado en Q sobre vivos(T,E) propios; 575 nodos internos con incompatible confirmado por R5 propia, hijos registrados y exclusiones crecientes; fallas 0
+    hojas que usan mu >= 7: 25; que usan mu <= 8: 12 (de 714)   (ARB 2418s)
+RESULTADO c=7: TODO OK  (2420s)
+OK  X80 c=7: hay_mejora acelerada (exp80) y original (exp65) = referencia propia en 4000 casos (1031 con 5 puntos, contra la DP propia; el resto contra fuerza bruta)
+    X80: en 3000 casos al azar la respuesta de 'hay mejora' cambia entre f_3 y f_7 en 0 (la clave de caché de exp80 no incluye c: relevante sólo si un proceso mezcla niveles)
+OK  MUT c=7 B63: 310/310 hojas con lambda adulterado rechazadas; 310/310 certificados fallan si se ignoran las exclusiones; 24/40 pares al azar no elegidos no son incompatibles
+OK  MUT c=7 G107: 182/182 hojas con lambda adulterado rechazadas; 182/182 certificados fallan si se ignoran las exclusiones; 26/39 pares al azar no elegidos no son incompatibles
+OK  MUT c=7 B59: 40/40 hojas con lambda adulterado rechazadas; 40/40 certificados fallan si se ignoran las exclusiones; 29/40 pares al azar no elegidos no son incompatibles
+RESULTADO c=7: TODO OK  (41s)
+
+## CAT con fuerza bruta en n = c+1 (7 y 8 coordenadas): python revision_niveles_6_7.py 6 1 CAT ; 7 1 CAT
+OK  CAT c=6: el registro trae 75 (G) + 41 (B) clases, sin repetidas
+OK  CAT c=6: catálogo (G) propio = 75 clases; registro 75; faltan en el registro 0, sobran 0
+OK  CAT c=6: catálogo (B) propio = 41 clases; registro 41; faltan en el registro 0, sobran 0
+OK  CAT c=6: D <= 3 en todas las clases (máx 3); en coordenadas con x_i = 0 vale y_i >= D; a lo sumo 7 coordenadas no nulas
+OK  CAT c=6 G: fuerza bruta en {0..3}^7 = clases propias con <= 7 coordenadas (75)
+OK  CAT c=6 B: fuerza bruta en {0..3}^7 = clases propias con <= 7 coordenadas (41)
+    (CAT 3s)
+RESULTADO c=6: TODO OK  (3s)
+OK  CAT c=7: el registro trae 108 (G) + 64 (B) clases, sin repetidas
+OK  CAT c=7: catálogo (G) propio = 108 clases; registro 108; faltan en el registro 0, sobran 0
+OK  CAT c=7: catálogo (B) propio = 64 clases; registro 64; faltan en el registro 0, sobran 0
+OK  CAT c=7: D <= 3 en todas las clases (máx 3); en coordenadas con x_i = 0 vale y_i >= D; a lo sumo 8 coordenadas no nulas
+OK  CAT c=7 G: fuerza bruta en {0..3}^8 = clases propias con <= 8 coordenadas (108)
+OK  CAT c=7 B: fuerza bruta en {0..3}^8 = clases propias con <= 8 coordenadas (64)
+    (CAT 8s)
+RESULTADO c=7: TODO OK  (8s)
