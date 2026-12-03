@@ -1,0 +1,90 @@
+== S: álgebra simbólica ==
+OK    paso 10: N = E c s − E c − E s + c + s
+OK    paso 10: Den − N = E (2 − s)(E − 1 − c)
+OK    N(s=2) = E(c−2)+c+2 y N(s=1) = c+1−E
+OK    E(c−2)+c+2: vale 0 y derivada 0 en 0, segunda derivada c e^c > 0  ⇒ > 0 para c > 0
+OK    sup: con esos multiplicadores, Ψ(0) = 0 en u = ū(c) (r general)
+OK      y Ψ(0)·(θ0+θ1) es lineal en u: la raíz es única (⟺)
+OK    inf: Ψ₋(0) es la MISMA expresión que Ψ(0) ⇒ ū₋ = ū con D = r − κ, D' = r' (igual a D₋ = κ − r con D₋' = −r'; NO con D₋' = +r')
+OK      con la lectura literal (D₋' = +r') Ψ₋(0) ≠ 0: hay que aclarar la notación
+OK    inf, u = 1: Ψ₋(0) = e^{−c} Γ(c) (el factor positivo es e^{−c})
+OK    (e^x K(x,c))'' → 0 en x = c⁻: Ψ'' continua en c y Ψ''(c) = r''(c)
+OK    §3.6: r = [1 − (1+t)e^{−t}]/ρ con t = y_β − c
+OK    §3.6 (i): ρ Γ / e^c = F(t)
+OK    §3.6, α = 0: F(t) = (1 − t) b (e^c − 1 − c)
+== P: programa convexo propio para el inf (Teorema 3) ==
+      (0.3,0.6) m2=2.759: régimen 1 (mixto), fórmula 0.358956, programa [0.358957, 0.358957], (c,u)=(0.5710,0.5564), soporte del programa ≈ [0.0, 0.57]
+      (0.3,0.6) m2=4.259: régimen 2 (u=1), fórmula 0.038601, programa [0.038630, 0.038630], (c,u)=(0.7558,1.0000), soporte del programa ≈ [0.75, 0.76]
+      (0.3,0.6) m2=7.500: régimen 3 (cero), fórmula 0.000000, programa [0.000000, 0.000000], soporte del programa ≈ [0.92]
+      (0.5,0.9) m2=6.963: régimen 1 (mixto), fórmula 0.610573, programa [0.610579, 0.610579], (c,u)=(1.8051,0.6374), soporte del programa ≈ [0.0, 1.8, 1.81]
+      (0.5,0.9) m2=15.963: régimen 2 (u=1), fórmula 0.054762, programa [0.054778, 0.054778], (c,u)=(2.0771,1.0000), soporte del programa ≈ [2.07, 2.08]
+      (0.5,0.9) m2=30.000: régimen 3 (cero), fórmula 0.000000, programa [0.000000, 0.000000], soporte del programa ≈ [2.35]
+      (0.8,0.95) m2=17.042: régimen 1 (mixto), fórmula 0.786341, programa [0.786341, 0.786341], (c,u)=(2.7797,0.6763), soporte del programa ≈ [0.0, 2.78]
+      (0.8,0.95) m2=36.042: régimen 2 (u=1), fórmula 0.033764, programa [0.033799, 0.033799], (c,u)=(2.8915,1.0000), soporte del programa ≈ [2.89, 2.9]
+      (0.8,0.95) m2=60.000: régimen 3 (cero), fórmula 0.000000, programa [0.000000, 0.000000], soporte del programa ≈ [3.01]
+      (0.9,0.99) m2=86.196: régimen 1 (mixto), fórmula 1.006092, programa [1.006138, 1.006138], (c,u)=(4.4461,0.6988), soporte del programa ≈ [0.0, 4.45]
+      (0.9,0.99) m2=185.196: régimen 2 (u=1), fórmula 0.031218, programa [0.031285, 0.031285], (c,u)=(4.5283,1.0000), soporte del programa ≈ [4.52, 4.53]
+      (0.9,0.99) m2=300.000: régimen 3 (cero), fórmula 0.000000, programa [0.000000, 0.000000], soporte del programa ≈ [4.91]
+OK    inf: fórmula <= valor factible del programa (que convergió: cota LP = valor factible) y la brecha es de grilla, en los tres regímenes
+== P: α = 0 (abierto en f9ca0d6) ==
+      (0,0.5) m2=2.200: c1⁻ calculado 0.0000 vs (y_β−1)_+ = 0.0000; régimen 2 (u=1), fórmula 0.242379, programa [0.242385, 0.242385]
+      (0,0.5) m2=3.000: c1⁻ calculado 0.0000 vs (y_β−1)_+ = 0.0000; régimen 2 (u=1), fórmula 0.068477, programa [0.068490, 0.068490]
+      (0,0.5) m2=3.000: c1⁻ calculado 0.0000 vs (y_β−1)_+ = 0.0000; régimen 2 (u=1), fórmula 0.068477, programa [0.068490, 0.068490]
+      (0,0.6) m2=2.200: c1⁻ calculado 0.0000 vs (y_β−1)_+ = 0.0000; régimen 2 (u=1), fórmula 0.331281, programa [0.331283, 0.331283]
+      (0,0.6) m2=3.000: c1⁻ calculado 0.0000 vs (y_β−1)_+ = 0.0000; régimen 2 (u=1), fórmula 0.155841, programa [0.155847, 0.155847]
+      (0,0.6) m2=3.500: c1⁻ calculado 0.0000 vs (y_β−1)_+ = 0.0000; régimen 2 (u=1), fórmula 0.083879, programa [0.083881, 0.083881]
+      (0,0.9) m2=2.200: c1⁻ calculado 1.3026 vs (y_β−1)_+ = 1.3026; régimen 1 (mixto), fórmula 0.711292, programa [0.711292, 0.711292]
+      (0,0.9) m2=4.679: c1⁻ calculado 1.3026 vs (y_β−1)_+ = 1.3026; régimen 1 (mixto), fórmula 0.464131, programa [0.464131, 0.464131]
+      (0,0.9) m2=13.679: c1⁻ calculado 1.3026 vs (y_β−1)_+ = 1.3026; régimen 2 (u=1), fórmula 0.062491, programa [0.062495, 0.062495]
+      (0,0.99) m2=2.200: c1⁻ calculado 3.6052 vs (y_β−1)_+ = 3.6052; régimen 1 (mixto), fórmula 0.936826, programa [0.936826, 0.936826]
+      (0,0.99) m2=37.788: c1⁻ calculado 3.6052 vs (y_β−1)_+ = 3.6052; régimen 1 (mixto), fórmula 0.478511, programa [0.478511, 0.478511]
+      (0,0.99) m2=136.788: c1⁻ calculado 3.6052 vs (y_β−1)_+ = 3.6052; régimen 2 (u=1), fórmula 0.056810, programa [0.056815, 0.056815]
+OK    α = 0: las mismas fórmulas (con c1⁻ = (y_β − 1)_+, como dice §3.6) coinciden con el programa
+== C: certificados por cuadratura ==
+OK    paso 10: en 8 puntos de la rama mixta del sup, η > 0, ū ∈ (0,1) y Ψ <= 0 en [0, y_β+6] (h por cuadratura)
+      (0.3,0.6): c1⁻=0.5645, c0⁻=0.5855; min Ψ₋ = -4.4e-16 en 6 puntos
+      (0.5,0.9): c1⁻=1.7855, c0⁻=1.9678; min Ψ₋ = 2.2e-16 en 6 puntos
+      (0.8,0.95): c1⁻=2.7752, c0⁻=2.8715; min Ψ₋ = -1.1e-16 en 6 puntos
+      (0.9,0.99): c1⁻=4.4450, c0⁻=4.5413; min Ψ₋ = -6.1e-16 en 6 puntos
+      (0.0,0.9): c1⁻=1.3026, c0⁻=1.7347; min Ψ₋ = -5.6e-16 en 6 puntos
+      (0.0,0.99): c1⁻=3.6052, c0⁻=4.3268; min Ψ₋ = -4.9e-16 en 6 puntos
+OK    Teorema 3(b): Ψ₋ >= 0 en la rama mixta y en la rama u = 1 (incluido α = 0)
+== T: β = 1 (TVaR) ==
+      α=0.5 m2=2.5: régimen 2, fórmula 1.837505, programa [1.837497, 1.837497]
+      α=0.5 m2=4.0: régimen 1, fórmula 2.000000, programa [2.000000, 2.000000]
+      α=0.5 m2=8.0: régimen 1, fórmula 2.000000, programa [2.000000, 2.000000]
+      α=0.5 m2=30.0: régimen 1, fórmula 2.000000, programa [2.000000, 2.000000]
+      α=0.8 m2=2.5: régimen 3, fórmula 2.996527, programa [2.996527, 2.996527]
+      α=0.8 m2=4.0: régimen 2, fórmula 3.832581, programa [3.832580, 3.832580]
+      α=0.8 m2=8.0: régimen 2, fórmula 4.892574, programa [4.892538, 4.892538]
+      α=0.8 m2=30.0: régimen 1, fórmula 5.000000, programa [5.000000, 5.000000]
+      α=0.95 m2=2.5: régimen 3, fórmula 5.118055, programa [5.118055, 5.118055]
+      α=0.95 m2=4.0: régimen 3, fórmula 7.249954, programa [7.249953, 7.249953]
+      α=0.95 m2=8.0: régimen 3, fórmula 10.769614, programa [10.769610, 10.769610]
+      α=0.95 m2=30.0: régimen 2, fórmula 19.315231, programa [19.315148, 19.315148]
+OK    sup TVaR con segundo momento = Teorema 2 con κ = 1 + y_α (12 casos)
+OK    β = 1, régimen 1: e^C (Y−C)_+ con C = ln(m2/2) = 2.708 > y_α tiene E X² = m2 y TVaR = 1/(1−α) = 5.0000: el sup SE ALCANZA con '=' y el maximizador NO es g_(c,u) con c < y_α (el Teorema 2(a) y (c)1 no valen 'tal cual')
+OK    β = 1, α = 0: TVaR_0 = E X = 1 para toda g (r ≡ 1): el inf 1 + y_0 = 1 SÍ se alcanza (excepción a 'no se alcanza')
+== G: pares de exp07 con α = 0,02 ==
+      (0.02,0.0300): y_α=0.02020, y_β=0.03046; c1⁻=0.0204087, c0⁻=0.0204094; ancho de la rama = 6.98e-07; paso de la grilla de exp07 = 1.71e-06
+      (0.02,0.0797): y_α=0.02020, y_β=0.08305; c1⁻=0.0215155, c0⁻=0.0215205; ancho de la rama = 5.00e-06; paso de la grilla de exp07 = 1.05e-05
+      (0.02,0.1045): y_α=0.02020, y_β=0.11042; c1⁻=0.0221274, c0⁻=0.0221352; ancho de la rama = 7.81e-06; paso de la grilla de exp07 = 1.50e-05
+      (0.02,0.2040): y_α=0.02020, y_β=0.22816; c1⁻=0.0250900, c0⁻=0.0251163; ancho de la rama = 2.64e-05; paso de la grilla de exp07 = 3.47e-05
+      (0.02,0.2290): y_α=0.02020, y_β=0.26007; c1⁻=0.0260003, c0⁻=0.0260343; ancho de la rama = 3.40e-05; paso de la grilla de exp07 = 4.00e-05
+== S36: §3.6, condiciones de régimen del inf para todo α >= 0 ==
+OK    F(0) = ρκ > 0
+OK    F(1) = e^{−y_α}(1 + y_α − e^{y_α}) (< 0 si y_α > 0)
+OK    F(y_β − y_α) = ρ(d − 2)(e^{y_α} − 1 − y_α), d = κ − y_α ∈ [0,1] (< 0 si y_α > 0)
+OK    Den − N = E·D − D'(2E − 2 − c) para D general
+OK      con D₋ = κ − r y D₋' = −r' es exactamente Γ
+OK    en Γ = 0: N₋ = D₋'(E(c−2)+c+2)/E > 0
+      (0.3,0.6): c1⁻ por F = 0.564532, por Γ = 0.564532; N₋(y_β⁻) = -0.61052 vs −κ = -0.61052
+      (0.5,0.9): c1⁻ por F = 1.785503, por Γ = 1.785503; N₋(y_β⁻) = -1.29079 vs −κ = -1.29079
+      (0.8,0.95): c1⁻ por F = 2.775233, por Γ = 2.775233; N₋(y_β⁻) = -2.14734 vs −κ = -2.14734
+      (0.9,0.99): c1⁻ por F = 4.444958, por Γ = 4.444958; N₋(y_β⁻) = -3.04674 vs −κ = -3.04674
+      (0.02,0.03): c1⁻ por F = 0.020409, por Γ = 0.020409; N₋(y_β⁻) = -0.02532 vs −κ = -0.02532
+      (0.0,0.5): c1⁻ por F = 0.000000, por Γ = 0.000000; N₋(y_β⁻) = -0.30685 vs −κ = -0.30685
+      (0.0,0.9): c1⁻ por F = 1.302585, por Γ = 1.302585; N₋(y_β⁻) = -0.74416 vs −κ = -0.74416
+      (0.0,0.99): c1⁻ por F = 3.605170, por Γ = 3.605170; N₋(y_β⁻) = -0.95348 vs −κ = -0.95348
+OK    umbral c1⁻ = y_β − t1 coincide con el cambio de signo de Γ; α = 0 da (y_β − 1)_+; N₋ → −κ en y_β
+RESULTADO: TODO OK
