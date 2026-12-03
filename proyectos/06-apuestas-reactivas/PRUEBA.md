@@ -43,3 +43,23 @@ Para f : ℕ₀ → [0, ∞] y b ∈ {0,1} sea (T_b f)(c) = Σ_{a=0}^{c} v_a f(2
 **Conjetura A.** Para t < t_g, (T_1h)(c) ≤ h(c) para todo c ≥ 0.
 Con el Corolario 6 (φ = h), la Conjetura A da **sup_{z≥1} N(z) = g(t)**, con el máximo en el límite de las potencias de 2. Entonces **t* = t_g**: el umbral es la única solución de g(t) = 1.
 *Evidencia:* `exp05` (h truncada en c ≤ 600; t = 0,15, 0,2, 0,24, 0,249) da T_1h − h < 0 para todo c < 150. El máximo es −7·10⁻⁸ a −1,2·10⁻⁴, y se alcanza cerca del borde de la truncación. Además, en `exp04` el máximo de N sobre 1 ≤ z ≤ 2^16 se alcanza siempre en z = 2^16 para todos los t probados. Ojo: h **no** es monótona (h(7) > h(6) para t chico), así que la desigualdad no sale término a término.
+
+**Conjetura B (más fuerte y local).** Sea t ≤ t_g, es decir g(t) ≤ 1. Si z ≥ 0 y 2^{j+1} | z, entonces N(z + 2^j) ≤ N(z): agregar un bit por debajo del bit más bajo no aumenta N. Para z = 0 esto dice N(2^j) ≤ 1, que vale porque N(2^j) ≤ g.
+- *Consecuencia:* construyendo z desde su bit más alto hacia abajo, N(z) ≤ N(2^{bit alto}) ≤ g. Así **sup_{z≥1} N(z) = g** y t* = t_g.
+- *Forma de operadores (B′).* Para f_j = T_0^j w, vale T_1 f_j ≤ T_0 f_j en todo punto y para todo j ≥ 0. B′ implica B porque N(z) = (U T_0 f_j)(1) y N(z + 2^j) = (U T_1 f_j)(1), con U ≥ 0 (Prop. 5). Cuando j → ∞, B′ se convierte en la Conjetura A.
+- *Evidencia.*
+  - B: el máximo de N(z+2^j)/N(z) sobre z < 2^17 da 0,107 en t = 0,05; 0,350 en 0,15; 0,524 en 0,2; 0,756 en 0,24; 0,839 en 0,249; 0,850 en 0,25.
+  - B′: el máximo de (T_1f_j − T_0f_j)/T_0f_j sobre j < 60 y c < 125 es −0,69, −0,32, −0,12 y −0,072 en t = 0,1, 0,2, 0,24 y 0,249.
+- *Por qué no sale término a término.* Ni v_{2b+1} ≤ v_{2b} (falla con v_3 > v_2) ni f(2m+1) ≤ f(2m) son ciertas en general, así que la desigualdad depende de cancelaciones en la suma. La versión más general, N(y + 2^i) ≤ N(y) siempre que el bit i de y sea 0, también vale numéricamente para t ≤ 0,249 (máximo 0,90). En t = 1/4 falla por el efecto de agregar un bit arriba (factor g > 1), como era de esperar.
+
+## 5. Colas de v (para la cota superior)
+Sean s = log₂(q/p) > 0 y τ(A) = Σ_{a≥A} v_a.
+
+**Lema 7.** Si 1/3 < p < 1/2, entonces τ(A) ≤ C′ A^{−s} para todo A ≥ 1, con C′ = C/(1 − e^{−1}) y C = 2^s [ (p/q)/(q(2p/q − 1)) + p/q ].
+*Prueba.* Sea δ(u) = V(1) − V(1−u) para u ∈ [0, 1]. Es creciente y δ(1) = V(1) − 1 = p/q, porque V(1) = 1/q. De 1/V(x) = 1 − t x V(x²), con x = 1 − u, sale
+ 1/V(x) − 1/V(1) = t[(1−x)V(1) + x(V(1) − V(x²))] ≤ t[u/q + δ(2u)],
+porque 1 − x² ≤ 2u. El lado izquierdo es δ(u)/(V(x)V(1)) ≥ q²δ(u). Como t/q² = p/q, queda δ(u) ≤ (p/q)[u/q + δ(2u)] (con δ(v) := δ(1) si v > 1). Iterando m veces, con 2^m u ∈ (1/2, 1]:
+ δ(u) ≤ (u/q)(p/q) Σ_{i<m}(2p/q)^i + (p/q)^m δ(1).
+Ahora 2p/q > 1 y 2^m ≤ 1/u, así que la suma es ≤ (2p/q)^m/(2p/q − 1) y (p/q)^m = 2^{−sm} ≤ (2u)^s. Esto da δ(u) ≤ C u^s. Por último, τ(A)(1 − (1−u)^A) ≤ Σ_a v_a(1 − (1−u)^a) = δ(u); con u = 1/A, 1 − (1 − 1/A)^A ≥ 1 − 1/e. □
+
+*Numérico* (`exp10`): τ(A)A^s se mantiene entre 0,18 y 0,76 hasta A = 4·10⁴ (p = 0,4; 0,45; 0,49), contra C′ ≈ 5 a 9,5. Puntualmente, v_a a^{1+s} (promediando paridades) es de orden 0,02 a 0,4 y se estabiliza lento, lo que es consistente con v_a ~ a^{−1−s}. Heurística: los términos dominantes de v_a = tΣ_{2i+j=a−1}v_iv_j dan v_a ≈ (p/(2q))·v_{a/2}·(1 + o(1)) en promedio de paridad, de donde sale el exponente 1 + s. Una cota puntual rigurosa queda pendiente; es lo que hace falta para una supersolución con cola analítica en el Corolario 6.
