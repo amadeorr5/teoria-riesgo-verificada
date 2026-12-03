@@ -1,6 +1,6 @@
 # 23 — Ciclos no transitivos de patrones con moneda sesgada (carreras independientes)
 
-**Estado:** En exploración (03/12/2026). Resultado parcial: sin ciclos cerca de 1/2 para longitudes ≤ 20 [D] (`PRUEBA.md`); para todo L, condicionado al Lema Q [C, exacto L ≤ 18]. La familia (C, 1ⁿ, 1^a01^b) no cubre un intervalo hacia 1 [N].
+**Estado:** En exploración (03/12/2026). Resultado parcial: sin ciclos cerca de 1/2 para longitudes ≤ 20 [D] (`PRUEBA.md`); para todo L [D] con el Lema Q débil probado en `LEMA_Q.md` (en revisión): la longitud mínima de un ciclo tiende a ∞ cuando p → 1/2. La familia (C, 1ⁿ, 1^a01^b) no cubre un intervalo hacia 1 [N].
 **Inicio:** 2026-12-03 (radar R17)
 
 ## Enunciado
@@ -20,7 +20,7 @@ Riis & Paterson, *Coin flipping and waiting times paradoxes: why fair coins are 
 3. Analizar el régimen cerca de p = 1/2 (perturbación) y cerca de p = 1.
 
 ## Resultados (ver `PRUEBA.md`; `INTENTOS.md`, intentos 2 y 3)
-- **Teorema [D, L ≤ 20].** Cerca de 1/2, "gana" es un orden débil estricto: primero E[W] en 1/2; dentro de cada clase de bordes, el orden lexicográfico de (d_L, d_{b_k}, …, d_{b_1}), con d_b = 2·(unos del prefijo b) − b. No hay ciclos. Para todo L, condicionado al Lema Q [C], la longitud mínima de un ciclo tiende a ∞ cuando p → 1/2.
+- **Teorema [D, L ≤ 20].** Cerca de 1/2, "gana" es un orden débil estricto: primero E[W] en 1/2; dentro de cada clase de bordes, el orden lexicográfico de (d_L, d_{b_k}, …, d_{b_1}), con d_b = 2·(unos del prefijo b) − b. No hay ciclos. Para todo L [D] con `LEMA_Q.md` (Lema Q débil: raíz dominante, Rouché, contorno): la longitud mínima de un ciclo tiende a ∞ cuando p → 1/2.
 - Versión anterior (intento 2, reemplazada):
 - **Proposición [D + N].** Para L ≤ 12 existe η_L > 0 tal que, para p ∈ (1/2 − η_L, 1/2 + η_L), la relación "gana" sobre los patrones de longitud ≤ L es un orden débil estricto (clave lexicográfica: rango en 1/2, después la derivada g dentro de cada clase de bordes). Por lo tanto no hay ciclos. Los dos chequeos numéricos están en `exp04`/`exp06`; η_L no es explícito; la familia #6 del paper da η_6 ≤ 0,0074.
 - **Conjetura [C].** Lo mismo vale para todo L, así que la longitud mínima de un ciclo tiende a ∞ cuando p → 1/2.

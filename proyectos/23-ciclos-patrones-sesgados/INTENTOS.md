@@ -63,3 +63,10 @@
 - **Lema C [D].** Si κ_b/κ_m ≤ ρ 2^{b−m} con ρ < 2,46, el orden es lexicográfico desde arriba. La prueba separa casos periódico y no periódico (Fine–Wilf).
 - **Lema Q [C, exacto L ≤ 18].** P(V = v) es creciente en [0, L]. Es lo único que falta para todo L, y con él ℓ(p) → ∞ cuando p → 1/2.
 - Estancado en la prueba general del Lema Q. Rutas: raíces de D al estilo Guibas–Odlyzko, o la identidad de solapamiento promediada.
+
+## Intento 4 (2026-12-03): Lema Q débil probado para todo L (ver `LEMA_Q.md`)
+- **Método.** Raíz dominante y contorno. Sea R = 1 + 1/L.
+  - Por Rouché, D tiene un único cero ζ_0 ∈ (1, 1 + 2/μ) en |x| < R. Se usa |c(w)| > 0,415 en |w| ≤ 0,5264, porque los períodos no nulos son ≥ 2 salvo para a^L.
+  - Moviendo el contorno de |z| = 1 a |z| = 1/R: P(V = v) = K ζ_0^{v+1} + E_v, con |E_v| ≤ 264 L⁵ 4^{−L} K para L ≥ 19.
+- **Resultado [D].** Para L ≥ 19, max/min de P(V = v) en [0, L] es < 1,01. Para L ≤ 18 vale por el cálculo exacto (exp08). Con el Lema C, el teorema de `PRUEBA.md` vale para todo L, y ℓ(p) → ∞ cuando p → 1/2.
+- **Validación [N] (`exp10`).** La descomposición coincide con los valores exactos hasta 2·10⁻⁷ (L = 12).
