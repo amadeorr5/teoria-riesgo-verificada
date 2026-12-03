@@ -218,7 +218,7 @@ Por simetría ($X\mapsto-X$), $m_3=-\tfrac14$ si y sólo si $\theta_1+\theta_2+\
 
   Los dos casos que fallan "por poco" no se distinguen de $\tfrac14$ con este LP: el déficit es chico cuando la violación es chica. Con θ idénticas, el régimen (B) lo cuantifica: con θ = −0,4 (suma −1,2) el déficit es $2{,}3\cdot10^{-5}$. No contradicen el corolario, pero tampoco lo confirman: el corolario es [D] por la prueba, no por el LP.
 
-## Teorema 5 (marginales lineales distintas fuera de la región 1/4: dos estructuras) [D condicional, N]
+## Teorema 5 (marginales lineales distintas fuera de la región 1/4: dos estructuras) [5.1: D, N; 5.2: N, C]
 Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$, donde $P(x)$ es el nivel del punto $x$ en el plan; $\psi_i=x\varphi_i'$ tiene a $P$ como valor común. Las condiciones de cada estructura (monotonía de los caminos, masas no negativas) se verifican numéricamente en cada ejemplo. Por eso los valores son [N] aunque el esquema de la prueba sea el de los Teoremas 2 y 3.
 
 ### 5.1 Patas generales más bloque log-mezclable (tipo A), ej. θ = (−0,99; −0,98; −0,97)
@@ -243,7 +243,14 @@ Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$
   - $\min g\approx-8\cdot10^{-7}$, que es error de interpolación;
   - valor primal $\approx0{,}184534$, dual $\approx0{,}184542$, LP extrapolado $0{,}18456$.
   
-  **$M_3\approx0{,}18454$ [N].** El BRA del paper da ≈ 0,18.
+  **$M_3\approx0{,}18454$.** El BRA del paper da ≈ 0,18.
+- **Certificado por intervalos (`exp12_krawczyk_ej2.py`, salida en `exp12_salida.txt`) → [D, N].** En 577 cajas de $\rho$ que cubren $[-0{,}1511,\,1]$:
+  - Krawczyk con forma centrada en $\rho$: existe una única solución $l(\rho)$ en cada caja;
+  - por la función implícita (Cramer por intervalos): $dl_i/d\rho<0$, $dr_i/d\rho>0$ y $dP/d\rho>0$, que son todas las monotonías que usa la clasificación;
+  - $E(-0{,}148101)>0>E(-0{,}150101)$, así que $\rho_T\in[-0{,}1501,-0{,}1481]\subset(-1,0)$;
+  - $g(1,1,1)=I_1+I_2\ge1{,}041$, sumando por cajas los tramos con $\rho\in[0,1]$ y descartando los tramos donde $\varphi_i'>0$.
+
+  Con esto, $M_3$ para este ejemplo es **el valor de la estructura 5.1 [D, N]**. El número $0{,}18454$ es numérico (cuadratura); la estructura y la optimalidad están certificadas.
 
 ### 5.2 Régimen de paridad con módulos desiguales, ej. θ = (0,99; −0,99; 0)
 - **Estructura.** Tres patrones de signo pares, $(+,-,-)$, $(-,-,+)$ y $(+,+,+)$, con masas acumuladas $A$, $B$, $C$ desde los extremos.
@@ -264,7 +271,4 @@ Las dos estructuras usan el mismo esquema de certificado: $\varphi_i'(x)=P(x)/x$
   - Control [N]: un LP fino del resto desde $B_0=0{,}235$ da $1{,}5177\cdot10^{-6}$, y la estructura conjeturada da $1{,}5197\cdot10^{-6}$. Como el LP es una cota inferior discretizada, el control es consistente. La cola aporta $7{,}8\cdot10^{-11}$.
   - **Obstáculo para pasar a [D]:** en $n_1^*$, $\varphi_1'$ salta de $0^-$ (fin del camino, $P\to0$) a $-p_2^*|n_3^*|$ (cola). Es un pliegue cóncavo, que no puede alojar mínimos de $g$, pero $\psi_1$ deja de ser inyectiva cerca de $0$ y la clasificación por niveles de $P$ no se aplica tal cual. Falta un argumento local para la cola.
 
-**Qué falta para pasar a [D]:**
-- verificar por intervalos las monotonías de los caminos (son soluciones de sistemas implícitos; habría que usar Newton por intervalos);
-- describir la cola final de 5.2;
-- cotejar Wang–Wang (2016) para 5.1.
+**Qué falta:** en 5.2, un argumento para la cola final (ver el obstáculo arriba). Las monotonías del camino principal de 5.2 se reducen a una sola ecuación en $(A,B)$ y se pueden certificar igual que en 5.1. 5.1 está cerrado, con Wang–Wang 2016 ya cotejado.
