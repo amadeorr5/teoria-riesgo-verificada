@@ -1,6 +1,6 @@
 # 14 — MLR de las probabilidades estacionarias en bonus-malus (Ágoston–Papp)
 
-**Estado:** Pregunta abierta respondida en parte: (a) con un siniestro efectivo vale [D][L]; (a)+(b) es falsa (contraejemplo con K = 4) [D][L]; (b) uniforme queda como conjetura [N]. Revisada (96892d6), sin errores; agregados de la revisión incorporados. El Ej. 7 del paper ya tiene una falla, pero con una ley de siniestros no MLR; la nuestra es con Poisson.
+**Estado:** Pregunta abierta respondida en parte: (a) con un siniestro efectivo vale [D][L]; (a)+(b) es falsa (contraejemplo con K = 4) [D][L]; (b) uniforme queda como conjetura [N]. Revisada (96892d6), sin errores; agregados de la revisión incorporados. La reducción h = 1 (REDUCCION_h1.md, prop:red de la nota) también revisada (revision_2.md, 83836b0), sin errores. Las revisiones las hicieron agentes de IA independientes; el autor revisará todo antes de cualquier envío. El Ej. 7 del paper ya tiene una falla, pero con una ley de siniestros no MLR; la nuestra es con Poisson.
 **Inicio:** 2026-12-02
 
 ## Enunciado
@@ -23,4 +23,5 @@
 
 ## Decisiones
 - 2026-12-03: nota en inglés (`nota/`, DRAFT) y apunte de estudio (`apunte/`). La reducción h = 1 figura como problema abierto.
+- 2026-12-03 (tarde): revision_2.md (83836b0) aplicada: prop:red pasa a "revisada"; se aclara que alcanza con 1 ≤ t ≤ j+1 (y j ≤ K−1 con K fijo) y que t = 1 es la pregunta de (w∗w)_j/w_j creciente. Nota y apunte recompilados.
 - 2026-12-02: no se redacta mail a los autores; lo decide Amadeo.

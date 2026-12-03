@@ -159,7 +159,7 @@ con $e_k$ las simétricas elementales y la constante de $O$ dependiente sólo de
 *Prueba.* Separamos los términos del Lema 5 por $k=|A'|$:
 - $k\ge4$: $P(|\mathcal A|\ge4)\le\sum_{k\ge4}e_k(a)=O(\varepsilon^4)$.
 - $k=1,2,3$: $P(|\mathcal A|=k)=\sum_{j\ge k}(-1)^{j-k}\binom jk e_j(a)$, truncado en $e_3$ con error $O(\varepsilon^4)$.
-- Acarreo $c\ge1$: necesita dos sumandos colocados iguales a $2^m$, o uno igual a $2^m$ y dos a $2^{m-1}$. Su probabilidad es $O(\varepsilon^2)$ condicional a $\mathcal A$. Si $k\ge2$, el término es $O(\varepsilon^4)$. Si $k=1$ y $c=1$, el término vale $3e_3(a)\,[Q_1(v)-Q_1(v+1)]+O(\varepsilon^4)$, y el corchete es 0 porque $v$ no es potencia de 2.
+- Acarreo $c\ge1$: necesita, por ejemplo, dos sumandos colocados iguales a $2^m$, o uno igual a $2^m$ y dos a $2^{m-1}$. La lista no es exhaustiva (también sirven, por ejemplo, cuatro sumandos iguales a $2^{m-1}$; observación de `revision_2.md`), pero igual vale $P(c\ge1\mid\mathcal A)=O(\varepsilon^2)$, con constante que depende sólo de $n$, que es lo único que se usa: los colocados son $\le2^m$, así que si suman $\ge2^{m+1}$ hay al menos dos $\ge2^m/(n-1)$, y cada uno lo es con probabilidad $\le2(n-1)\theta_i2^{-m}$. Si $k\ge2$, el término es $O(\varepsilon^4)$. Si $k=1$ y $c=1$, el término vale $3e_3(a)\,[Q_1(v)-Q_1(v+1)]+O(\varepsilon^4)$, y el corchete es 0 porque $v$ no es potencia de 2.
 - Banderas con $k\le3$: no hay, por hipótesis. $\square$
 
 Si $\theta$ y $\varphi$ son diádicos, $e_1(a)=2\varepsilon$ en los dos. Con $g:=Q_2-2Q_1$ y $h_3:=3Q_1-3Q_2+Q_3$, evaluadas en $t=v+1$,
@@ -173,13 +173,17 @@ En términos de $x=f\,2^N$ (fase genérica, sin bandera), esto da
 $$D\,x^2\to\Delta e_2\,f^2\gamma(f),\qquad\text{y en }f\in(\tfrac32,2]:\quad D\,x^3\to\Delta e_3\,f^3\big(24\cdot2^{-\lceil\log_2(f-3/2)\rceil}-40\big).$$
 **Verificado [N]** (`exp10`, `exp11`) contra el cómputo exacto para $A,B$ con $N+3=15,17,18$. Por ejemplo, en la fase 1,45 el exacto da 0,3949 y la predicción 0,3948. En la fase 1,9 el exacto da 1,0730 y la predicción 1,0719.
 
-**Teorema 6 (condición necesaria de segundo y tercer orden) [D].** Sean $\theta,\varphi$ diádicos. Si $S_\theta\le_{st}S_\varphi$, entonces $e_2(\theta)\le e_2(\varphi)$, es decir, $\sum\theta_i^2\ge\sum\varphi_i^2$. Si además $e_2(\theta)=e_2(\varphi)$, entonces $e_3(\theta)\le e_3(\varphi)$.
+**Teorema 6 (condición necesaria de segundo y tercer orden) [D].** Sean $\theta,\varphi$ diádicos. Si $S_\theta\le_{st}S_\varphi$, entonces $e_2(\theta)\le e_2(\varphi)$, es decir, $\sum\theta_i^2\ge\sum\varphi_i^2$, **y además** $e_3(\theta)\le e_3(\varphi)$, sin ninguna hipótesis sobre $e_2$.
+
+*Historia del enunciado.* La versión anterior pedía $e_2(\theta)=e_2(\varphi)$ para la parte de orden 3. `revision_2.md` (32ec1cf) observó que en el umbral de orden 3 vale $g(t)=0$ **exactamente**, así que esa hipótesis sobra. El fortalecimiento fue verificado por una computación independiente asistida por IA: `revision_2.py`, de la revisión, y `exp16`, propio, ambos en aritmética exacta. Los chequeos internos los hicieron agentes de IA independientes; el autor revisará todo antes de cualquier envío.
 
 *Prueba.* Sea $s$ con $2^s>n$.
 - **Orden 2.** Tomamos $L=s+6$ y $v=2^{L-1}+2^{L-3}+2^{L-4}+2^s$. Restarle $c\le n<2^s$ no toca los bits $L-1$, $L-3$ y $L-4$, así que $v-c$ tiene al menos 4 unos y la Proposición 7 aplica. Además, $t=v+1\le2^{L-1}+2^{L-2}$, así que $g(t)\ge4p^2$. Si $\Delta e_2<0$, entonces $D\le-16|\Delta e_2|p^2\varepsilon^2+O(\varepsilon^3)<0$ para $m$ grande, y eso contradice la dominancia.
-- **Orden 3.** Tomamos $v=2^{L-1}+2^{L-2}+2^{L-3}+2^{L-4}+2^s$: fase en $(\tfrac32,2]$ y al menos 4 unos altos. Entonces $g(t)=0$ y $h_3(t)\ge8p^3$. Si $\Delta e_3<0$, $D<0$ para $m$ grande. $\square$
+- **Orden 3.** Tomamos $v=2^{L-1}+2^{L-2}+2^{L-3}+2^{L-4}+2^s$: fase en $(\tfrac32,2]$ y al menos 4 unos altos. Entonces $g(t)=0$ **exactamente**, así que $D=8\varepsilon^3\Delta e_3h_3(t)+O(\varepsilon^4)$ cualquiera sea $\Delta e_2$, y $h_3(t)\ge8p^3$. Si $\Delta e_3<0$, $D<0$ para $m$ grande. $\square$
 
-Como las $e_k$ son Schur-cóncavas, el Teorema 6 es una **consecuencia demostrada de la Conjetura 6**: si $\theta\succ\varphi$, entonces $e_k(\theta)\le e_k(\varphi)$. `exp10`: en los 168 pares que dominan ($k\le5$, largo $\le7$), la condición $e_2$ se cumple siempre. No es suficiente: $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ frente a $(\tfrac14)^4$ cumple $\Delta e_k\ge0$ para todo $k$ y falla en un umbral finito.
+**La versión fuerte no es vacía [D, aritmética exacta].** $\theta=(\tfrac12,\tfrac18,(\tfrac1{16})^6)$ y $\varphi=(\tfrac14)^4$ tienen $\Delta e_2=\tfrac5{256}>0$ y $\Delta e_3=-\tfrac5{2048}<0$. La condición de orden 2 no descarta $S_\theta\le_{st}S_\varphi$, pero la de orden 3 sí. `exp16` da $D<0$ exacto en $u=976\cdot2^{m+1}$ (unidades de $\tfrac1{16}$), para $m=3,4,5$, con $D/\varepsilon^3$ igual a $-1{,}62$, $-1{,}52$ y $-1{,}49$ (en unidades de $10^{-10}$), que se acerca a la predicción $8\Delta e_3h_3=-1{,}455$. **Corrección a la revisión:** `revision_2.md` dice que $\theta\succ\varphi$, y no es así. En el lugar 1 de las sumas parciales, $\tfrac14<\tfrac12$; en el lugar 4, $\tfrac34<1$. Los dos vectores son incomparables por mayorización (`exp16`). Eso no afecta el ejemplo.
+
+Como las $e_k$ son Schur-cóncavas (si $\theta\succ\varphi$, entonces $e_k(\theta)\le e_k(\varphi)$), el Teorema 6 **demuestra una consecuencia de la Conjetura 6**. `exp10`: en los 168 pares que dominan ($k\le5$, largo $\le7$), la condición $e_2$ se cumple siempre. No es suficiente: $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ frente a $(\tfrac14)^4$ cumple $\Delta e_k\ge0$ para todo $k$ y falla en un umbral finito.
 
 **Estado de la cola de $A\le_{st}B$.**
 - **Demostrado:** $\Delta e_2=\tfrac3{64}$, $\Delta e_3=\tfrac5{256}$, $\Delta e_4=\tfrac{11}{4096}$ y $\Delta e_5=\tfrac1{8192}$, todos $>0$. Por la Proposición 7, $D>0$ para $N$ grande en toda fase sin bandera: con margen de orden 2 en $(1,\tfrac32]$, y de orden 3 en $(\tfrac32,2]$ con $D\,x^3\ge0{,}837$.
@@ -214,13 +218,17 @@ Después se chequea en forma exacta hasta el $N$ que pidan las constantes. Es me
 
 ### 5.3 Identidad de redondeo y el obstáculo del acoplamiento (intento 12)
 
-**Lema 9 (redondeo) [D].** Sea $G=\sum_j\beta_jf_{M_j}$ una mezcla con signo. Tomamos un corte $m$ con $2^{m+1}\ge2\max w$, $u=v2^{m+1}+u_0$, $0<u_0<2^{m+1}$ y $v\ge2^{L-1}>n$. Entonces
+**Lema 9 (redondeo) [D, con la hipótesis corregida].** Sea $G=\sum_j\beta_jf_{M_j}$ una mezcla con signo, **con $|M_j|\le4$ para todo $j$**. El núcleo cumple esa hipótesis. Tomamos un corte $m$ con $2^{m+1}\ge2\max w$, $u=v2^{m+1}+u_0$, $0<u_0<2^{m+1}$ y $v\ge2^{L-1}>n$. Entonces
 $$G(u)=G\big((v+1)2^{m+1}\big)+\sum_{k\ge1}q_k(v)\,(2\varepsilon)^k\big[G_k(u_0)-G_k(2^{m+1})\big]+\sum_{k\ge1}q_k(v-1)\,F_{k,1}(u_0),$$
 donde $G_k=\sum_j\beta_j\sum_{|T|=k}w^Tf_{M_j\setminus T}$ y
 $$F_{k,1}(u_0)=\sum_j\beta_j\sum_{|T|=k}\Big(\prod_{T}a\Big)\,P\big(\text{todos los }R\le2^m,\ S_R\ge2^{m+1}+u_0\big),\qquad R=M_j\setminus T .$$
 *Prueba.* Restamos las dos versiones del Lema 5. Los términos con $Q$ coinciden, porque $Q_k(v-c+1)$ es lo mismo en $u$ y en el punto redondo con bandera verdadera. Para la bandera con $c=0$:
 $$P(\text{todos los }R\le2^m,\ u_0\le S_R<2^{m+1})=f_R(u_0)-f_R(2^{m+1}),$$
-porque si algún sumando es $\ge2^{m+1}$, los dos eventos $\{S_R\ge u_0\}$ y $\{S_R\ge2^{m+1}\}$ ocurren. El término con $k=0$ se anula porque $v>c$. $\square$ (Verificado en forma exacta, con diferencia 0, en 40 casos al azar del núcleo: `exp15`.)
+porque si algún sumando es $\ge2^{m+1}$, los dos eventos $\{S_R\ge u_0\}$ y $\{S_R\ge2^{m+1}\}$ ocurren. El término con $k=0$ se anula porque $v>c$. Si $k\ge1$, quedan $|R|\le3$ sumandos colocados, todos $\le2^m$, así que $S_R<2^{m+2}$ y sólo hay acarreo $c\in\{0,1\}$; por eso basta el término $c=1$ sin cota superior. $\square$ (Verificado en forma exacta, con diferencia 0, en 40 casos al azar del núcleo: `exp15`.)
+
+*Corrección (`revision_2.md`, 32ec1cf).* Sin la hipótesis $|M_j|\le4$, el enunciado anterior es **falso**: con $|R|\ge4$ puede haber $c\ge2$. Contraejemplo: la mezcla $(2,2,1,1,1,1)-(4,1,1,1,1)$ con $m=3$, $v=11$ y $u_0=4$ da una diferencia de $-\tfrac{15}{2097152}$. La forma general correcta reemplaza el último sumando por
+$$\sum_{k\ge1}\sum_{c\ge1}q_k(v-c)\,F_{k,c}(u_0),\qquad F_{k,c}(u_0)=\sum_j\beta_j\sum_{|T|=k}\Big(\prod_Ta\Big)P\big(\text{todos los }R\le2^m,\ c\,2^{m+1}+u_0\le S_R<(c+1)2^{m+1}\big).$$
+`exp16` (propio) reproduce el contraejemplo en forma exacta. La forma corregida da diferencia 0 en ese caso y en una grilla de 24 casos con $|M|=5,6$; la literal falla en los 24. El núcleo con $|M|=4$ da 0. El Teorema 6 no usa el Lema 9: sólo usa la Proposición 7 y el Lema 5.
 
 Los valores en puntos redondos $G(v'2^{m+1})$ son **funciones racionales exactas de $\varepsilon$** para cada $v'$ fijo. Así, la cola se reduce a las banderas.
 
@@ -236,7 +244,7 @@ Es finita, pero no es la verificación univariada que suponía el plan.
 
 **Observación que podría simplificar todo [N].** En $j\le16$, $G$, $G_1$ y $G_2$ alcanzan su mínimo de cada bloque $(2^{j-1},2^j]$ exactamente en el extremo derecho $2^j$. Si eso se demuestra para $G$ ("mínimo en el borde del bloque"), la dominancia del núcleo se reduce a $G(2^j)\ge0$, que es una función racional explícita de $2^{-j}$ más un chequeo finito. No encontré una prueba: el primer orden de la diferencia de bloque es $\varepsilon[G_1(r)-G_1(2^N)]$, y es negativo para $r$ chico, con el mismo acoplamiento.
 
-**Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización, y tampoco en 420 pares más ($k\le5$, largo $\le7$, umbrales $\le2^9$; `exp08_conj6_salida.txt`). En ese rango hay 50 pares con dominancia sin refinamiento. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan. El Teorema 6 (§5.1) prueba la parte de segundo y tercer orden de esta conjetura.
+**Conjetura 6 [C].** Dentro de la clase diádica, $S_\theta\le_{st}S_\varphi\Rightarrow\theta\succ\varphi$ (mayorización). En los 132 pares no apareció dominancia sin mayorización, y tampoco en 420 pares más ($k\le5$, largo $\le7$, umbrales $\le2^9$; `exp08_conj6_salida.txt`). En ese rango hay 50 pares con dominancia sin refinamiento. La recíproca es falsa: hay 3 pares con $\theta\succ\varphi$ sin dominancia, por ejemplo $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)$ contra $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, que falla en un umbral finito y es por lo tanto un hecho exacto. La caracterización completa sigue abierta: ni el refinamiento ni la mayorización la dan. El Teorema 6 (§5.1) demuestra una consecuencia de esta conjetura a segundo y tercer orden.
 
 ## 6. Qué sigue
 

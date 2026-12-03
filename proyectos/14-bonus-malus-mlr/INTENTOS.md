@@ -27,3 +27,9 @@
 - Nota en inglés `nota/main.tex` (DRAFT) con el Teorema A, el contraejemplo K = 4 y la reducción h = 1 presentada como problema abierto. Apunte de estudio `apunte/apunte_bonus_malus_mlr.tex`.
 - Se rechequeó con sympy que los pesos del contraejemplo salen de las ecuaciones de corte, y la serie 1 − 2λ + (67/6)λ².
 - La descripción combinatoria de b_{j,n} = n! a_{j,n} queda probada en una línea, desarrollando Π f(s_k). La TP2 sigue siendo numérica (n ≤ 26).
+
+## 2026-12-03 — Aplicación de revision_2.md (83836b0)
+- La reducción h = 1 (REDUCCION_h1.md, prop:red) quedó revisada, sin errores.
+- O1: alcanza con 1 ≤ t ≤ j+1 (t > j da m_t(j) = 0), y con j ≤ K−1 para K fijo. Incorporado en REDUCCION, nota y apunte.
+- O2: t = 1 es la pregunta de (w∗w)_j/w_j no decreciente; enlazado con §4.
+- Nota: prop:red pasa a "reviewed"; nada nuevo demostrado.

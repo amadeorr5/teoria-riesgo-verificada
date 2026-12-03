@@ -1,6 +1,6 @@
 # 05 — Pesos para los que una combinación de loterías de San Petersburgo domina a una sola
 
-**Estado:** Teoremas 1–4 y 6 y Lema 9 demostrados en papel; casos concretos en Lean; revisión independiente hecha (revision.md). Refutación de la Conjetura 5 estacionada (ver abajo) (02/12/2026).
+**Estado:** Teoremas 1–4 y 6 y Lema 9 (este último con la hipótesis |M_j| ≤ 4, corregida el 2026-12-03) demostrados en papel; casos concretos en Lean; revisiones independientes hechas (revision.md, revision_2.md), por agentes de IA; el autor revisará todo antes de cualquier envío. Refutación de la Conjetura 5 estacionada (ver abajo) (02/12/2026).
 **Inicio:** 2026-12-02 (radar R2)
 
 ## Enunciado
@@ -14,16 +14,16 @@ X es una lotería de San Petersburgo (P(X = 2^j) = 2^{-j}, j ≥ 1) y X_i son co
 - **Lean:** `lean/Contraejemplos.lean` modela la ley producto en ℕ×ℕ con `tsum` y certifica que (3/4, 1/4) y (17/32, 15/32) no dominan. El segundo cae en el umbral exacto m* = 4. Compila sin `sorry` y con axiomas estándar.
 - **Teorema 4 [demostrado]:** S_θ ≤_st S_φ ⇒ para cada clase de fase diádica (pesos cuyo cociente es potencia de 2), la masa total de θ y la de φ coinciden. De él salen la inclusión ⊆ del Teorema 1 y el caso ℓ > k del Teorema 3, no los teoremas enteros.
 - **Conjetura 5 (refinamiento por mitades): probablemente falsa.** Hay 9 pares diádicos que dominan sin refinamiento, en verificación exacta hasta y ≤ 2^{10} (exp07), por ejemplo (1/2, 1/8⁴) ≤_st (1/4³, 1/8²). No está demostrado: falta la cola. **Conjetura 6:** dominancia ⇒ mayorización (sin contraejemplos en 132 pares). La recíproca es falsa. La caracterización general sigue abierta.
-- **Proposición 7 y Teorema 6 [demostrados]:** desarrollo exacto de la cola por niveles. Para θ, φ diádicos, D·x² → Δe₂·f²·γ(f), con γ = 0 en las fases (3/2, 2]; ahí D·x³ → Δe₃·f³·(24·2^{−⌈log₂(f−3/2)⌉} − 40). Consecuencia: **S_θ ≤_st S_φ ⇒ Σθᵢ² ≥ Σφᵢ²**, y si hay igualdad, e₃(θ) ≤ e₃(φ). Es la parte de orden 2 y 3 de la Conjetura 6. Para el par A ≤ B de la Conjetura 5 da la cola en todas las fases sin "bandera". Faltan las fases con bandera y las constantes explícitas, así que la refutación todavía no está cerrada.
+- **Proposición 7 y Teorema 6 [demostrados]:** desarrollo exacto de la cola por niveles. Para θ, φ diádicos, D·x² → Δe₂·f²·γ(f), con γ = 0 en las fases (3/2, 2]; ahí D·x³ → Δe₃·f³·(24·2^{−⌈log₂(f−3/2)⌉} − 40). Consecuencia: **S_θ ≤_st S_φ ⇒ Σθᵢ² ≥ Σφᵢ² y e₃(θ) ≤ e₃(φ)**, sin pedir igualdad en e₂ (fortalecimiento sugerido por revision_2.md y verificado en `exp16`). Demuestra una consecuencia de la Conjetura 6 a orden 2 y 3. Para el par A ≤ B de la Conjetura 5 da la cola en todas las fases sin "bandera". Faltan las fases con bandera y las constantes explícitas, así que la refutación todavía no está cerrada.
 
 ## Estado al estacionar (2026-12-02): qué está demostrado, qué es numérico y cómo seguir
 **Demostrado (en papel, TEOREMA.md):**
 - Teoremas 1–4.
 - Lema 5 (identidad exacta por niveles).
 - Proposición 7 (desarrollo a tercer orden en fases sin bandera).
-- Teorema 6 (dominancia ⇒ e₂(θ) ≤ e₂(φ); si hay igualdad, e₃(θ) ≤ e₃(φ)).
+- Teorema 6 (dominancia ⇒ e₂(θ) ≤ e₂(φ) y e₃(θ) ≤ e₃(φ)).
 - Lema 8 (convolución, estándar).
-- Lema 9 (identidad de redondeo).
+- Lema 9 (identidad de redondeo), con |M_j| ≤ 4; para mezclas más grandes, la forma corregida con suma sobre el acarreo c ≥ 1.
 - G₃ ≥ 0 para el núcleo (forma cerrada).
 
 **Certificado en Lean:** los contraejemplos (3/4, 1/4) y (17/32, 15/32) (`lean/Contraejemplos.lean`).
@@ -55,6 +55,7 @@ X es una lotería de San Petersburgo (P(X = 2^j) = 2^{-j}, j ≥ 1) y X_i son co
 
 ## Decisiones
 - 2026-12-03: paquete de lectura. `nota/main.tex` (inglés, DRAFT, 5 págs.): Teoremas 1–4 y 6; Teorema 6 en forma de esbozo (prueba completa en TEOREMA.md); Conjetura 5 como abierta, con el par A, B como evidencia numérica (exacta hasta 2^17), sin afirmarlo como contraejemplo. Lean citado en el commit e3e33b8. `apunte/apunte_san_petersburgo.tex` (castellano, 5 págs.). Refs. exportadas de doi.org y arxiv.org el 2026-12-03.
+- 2026-12-03 (tarde): revision_2.md (32ec1cf) aplicada. Lema 9 corregido (era falso sin |M_j| ≤ 4; contraejemplo (2,2,1,1,1,1) − (4,1,1,1,1), diferencia −15/2097152, reproducido en `exp16`). Teorema 6 fortalecido: e₃(θ) ≤ e₃(φ) sin pedir Δe₂ = 0; no vacío por el par (1/2, 1/8, (1/16)⁶) contra (1/4)⁴, con D < 0 exacto (`exp16`). La revisión dice que ese par cumple θ ≻ φ; no es así, son incomparables, y eso no afecta el ejemplo. Nota y apunte recompilados.
 - 2026-12-02: se prueba ⊆ de manera directa, con asintótica de cola (déficit diádico), en lugar de inducir sobre el árbol: es más corto y da un umbral explícito.
 
 ## Fuentes

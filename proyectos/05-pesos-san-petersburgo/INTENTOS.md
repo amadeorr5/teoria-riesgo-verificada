@@ -96,3 +96,10 @@
 
 ## 2026-12-03 — Paquete de lectura
 - Nota en inglés (DRAFT) y apunte en castellano. No hay matemática nueva: se reescriben los Teoremas 1–4 y 6 (este último como esbozo) y la Conjetura 5 queda como abierta.
+
+## 2026-12-03 — Aplicación de revision_2.md (32ec1cf)
+- `exp16` (propio, no importa `revision_2.py`): reproduce en aritmética exacta el contraejemplo al Lema 9 literal ((2,2,1,1,1,1) − (4,1,1,1,1), m=3, v=11, u0=4: −15/2097152). La forma corregida (suma sobre c ≥ 1 con ventana [c2^{m+1}+u0, (c+1)2^{m+1})) da 0 ahí y en una grilla de 24 casos; la literal falla en los 24; el núcleo |M| = 4 da 0.
+- Lema 9 queda con la hipótesis |M_j| ≤ 4 (con k ≥ 1 quedan ≤ 3 colocados, suma < 2^{m+2}, sólo c ∈ {0,1}); la forma general corregida queda escrita debajo.
+- Teorema 6 fortalecido: e₃(θ) ≤ e₃(φ) sin pedir Δe₂ = 0 (g(t) = 0 exacto en el umbral de orden 3). `exp16`: par (1/2, 1/8, (1/16)⁶) contra (1/4)⁴, Δe₂ = 5/256, Δe₃ = −5/2048, g(977) = 0, h₃ = 8p³, D < 0 exacto en 16u = 976·2^{m+1}, m = 3, 4, 5, con D/ε³ → 8Δe₃h₃.
+- Hallazgo: la revisión dice que ese par cumple θ ≻ φ; no es así (incomparables por mayorización). No cambia el ejemplo.
+- Redacción: lista de acarreos no exhaustiva, pero P(c ≥ 1 | 𝒜) = O(ε²) igual (argumento de dos colocados ≥ 2^m/(n−1)); "demuestra una consecuencia de la Conjetura 6".

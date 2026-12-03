@@ -72,7 +72,8 @@ Teoremas~\ref{thm:main}, \ref{thm:n2}, \ref{thm:avg} y~\ref{thm:fase} pasaron un
 interna, no externa; el Teorema~\ref{thm:e2} es posterior (acá su prueba está esbozada) y pasó una
 segunda ronda del mismo tipo. Las rondas de revisión interna fueron chequeos independientes asistidos
 por IA (instancias de IA separadas que rehicieron las pruebas y las cuentas con su propio código), no
-arbitrajes humanos. Las preguntas son de Vincent~\cite{Vincent2026}; la
+arbitrajes humanos: los chequeos internos los hicieron agentes de IA independientes, y el autor va a
+revisar todo antes de cualquier envío. Las preguntas son de Vincent~\cite{Vincent2026}; la
 dominancia de base es de Chen, Hu, Wang y Zou~\cite{CHWZ2025}. Los números se calcularon en
 aritmética racional exacta. Uso punto decimal.
 \end{minipage}
@@ -255,11 +256,13 @@ Probablemente es falsa: con $A=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)$ y
 $B=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)$ ninguno refina al otro, pero $S_A\st S_B$ vale en todos
 los átomos menores que $2^{17}$ (cálculo exacto). No es una prueba: falta la cola. Lo que sí está
 demostrado (acá en esbozo; la prueba completa está en los archivos del proyecto) es una condición
-necesaria de segundo orden.
+necesaria de segundo y tercer orden.
 
 \begin{teorema}\label{thm:e2}
-Si $\theta,\varphi$ son diádicos y $S_\theta\st S_\varphi$, entonces $\sum\theta_i^2\ge\sum\varphi_i^2$.
-Si hay igualdad, $e_3(\theta)\le e_3(\varphi)$.
+Si $\theta,\varphi$ son diádicos y $S_\theta\st S_\varphi$, entonces $\sum\theta_i^2\ge\sum\varphi_i^2$
+y $e_3(\theta)\le e_3(\varphi)$.
+(Una versión anterior pedía igualdad en $e_2$ para la parte de $e_3$; la segunda revisión notó que sobra,
+porque en el umbral que se usa el término de segundo orden vale exactamente 0.)
 \end{teorema}
 
 \begin{idea}[: falta de memoria por niveles]

@@ -1,0 +1,13 @@
+(a) Lema 9
+  mezcla (2,2,1,1,1,1)-(4,1,1,1,1), m=3, v=11, u0=4: literal -15/2097152  corregida 0
+  grilla de 24 casos: literal != 0 en 24 (|M|=5,6); corregida != 0 en 0; nucleo |M|=4 literal != 0 en 0
+(b) Teorema 6, version fuerte
+  Delta e2 = 5/256  Delta e3 = -5/2048
+  sumas parciales theta: ['1/2', '5/8', '11/16', '3/4', '13/16', '7/8', '15/16', '1']
+  sumas parciales phi:   ['1/4', '1/2', '3/4', '1', '1', '1', '1', '1']
+  theta mayoriza a phi: False   phi mayoriza a theta: False (incomparables)
+  t=977: fase 1.908203125  g(t) = 0  h3/p^3 = 8
+  m=3 u=15616 (1/16): D = -1.619121e-10  D/eps^3 = -1.619121e-10  pred 8*De3*h3 = -1.455192e-10  D<0: True
+  m=4 u=31232 (1/16): D = -1.905488e-11  D/eps^3 = -1.524391e-10  pred 8*De3*h3 = -1.455192e-10  D<0: True
+  m=5 u=62464 (1/16): D = -2.322850e-12  D/eps^3 = -1.486624e-10  pred 8*De3*h3 = -1.455192e-10  D<0: True
+TODO OK

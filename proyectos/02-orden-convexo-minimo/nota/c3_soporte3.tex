@@ -43,7 +43,7 @@ Given integer-valued marginals $f_1,\dots,f_n$, we ask whether the set of sums $
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Labels used throughout: \lab{proved on paper}; \lab{computer-assisted, reviewed}; \lab{in progress}; \lab{open}. Each result labelled ``reviewed'' passed one round of internal independent review on 2--3 December 2026 (Section~\ref{sec:reviews}), with the reviewer's own code; the corrections those reviews asked for are included here. Nothing in this note is formalised in Lean except the reduction from convex functions to stop-loss transforms, for three marginals. All file names refer to the project directory \file{proyectos/02-orden-convexo-minimo/}.}}
+\textbf{DRAFT pending the author's reading.} Labels used throughout: \lab{proved on paper}; \lab{computer-assisted, reviewed}; \lab{in progress}; \lab{open}. Each result labelled ``reviewed'' passed one round of internal independent review on 2--3 December 2026 (Section~\ref{sec:reviews}), with the reviewer's own code; the corrections those reviews asked for are included here. The internal reviews were independent checks carried out by AI agents (separate AI instances that re-derived the arguments and re-computed the results with their own code), not human referees; the author will review everything before any submission. Nothing in this note is formalised in Lean except the reduction from convex functions to stop-loss transforms, for three marginals. All file names refer to the project directory \file{proyectos/02-orden-convexo-minimo/}.}}
 \end{center}
 
 \section{The problem}\label{sec:problem}
@@ -239,7 +239,7 @@ Review & Object & Verdict and main points \\
 Exact linear programming and certificate checks were done in Python with rational arithmetic (\texttt{fractions}); the floating-point LPs mentioned are controls only. Every computer-assisted claim labelled ``reviewed'' was re-verified by a reviewer with independently written code (scripts \file{revision_*.py}).
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to write and run the exact-arithmetic searches and checks described in Section~\ref{sec:computer}, and to draft text. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to write and run the exact-arithmetic searches and checks described in Section~\ref{sec:computer}, and to draft text. Separate AI instances carried out the internal reviews of Section~\ref{sec:reviews}, as independent AI-assisted checks; they are not peer review. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{c3_refs}

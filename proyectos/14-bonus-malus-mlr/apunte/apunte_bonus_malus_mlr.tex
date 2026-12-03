@@ -67,10 +67,11 @@ material de aprendizaje. Contiene resultados del proyecto 14: el Teorema~\ref{th
 contraejemplo del Teorema~\ref{thm:contra} (en Lean~4 con Mathlib están la recursión central del
 primero y el certificado del segundo; el paso de la cadena a la recursión está en papel) y la
 reducción del caso uniforme, que queda como problema abierto. Los dos teoremas pasaron una ronda de
-revisión interna, no externa; la reducción del caso uniforme es posterior y no tuvo revisión
-independiente. La ronda de revisión interna fue un chequeo independiente asistido por IA (una
-instancia de IA separada que rehizo las pruebas y las cuentas con su propio código), no un arbitraje
-humano. El marco y la pregunta son de Ágoston y Papp~\cite{AgostonPapp2025}. Los números se
+revisión interna, no externa; la reducción del caso uniforme es posterior y pasó una segunda ronda
+del mismo tipo, sin errores. Las rondas de revisión interna fueron chequeos independientes asistidos
+por IA (instancias de IA separadas que rehicieron las pruebas y las cuentas con su propio código), no
+arbitrajes humanos: los chequeos internos los hicieron agentes de IA independientes, y el autor va a
+revisar todo antes de cualquier envío. El marco y la pregunta son de Ágoston y Papp~\cite{AgostonPapp2025}. Los números se
 calcularon con mpmath y sympy. Uso punto decimal.
 \end{minipage}
 \end{center}
@@ -234,7 +235,10 @@ En 20\,000 casos al azar no aparece ninguna falla (búsqueda en doble precisión
 numérica más débil que los chequeos con 50--60 dígitos). Para $h=1$ hay una reformulación:
 $w_j=\sum\prod_kf(s_k)$ sobre composiciones $(s_1,\dots,s_r)$ de $j$, con pesos $f(s)=e^\lambda\Prob(N\ge s)$,
 y $\partial_\lambda\log w_j$ es el valor esperado de $\sum_k\varrho(s_k)$ con $\varrho(s)=f(s-1)/f(s)$
-creciente. Alcanzaría con probar que el número esperado de partes $\ge t$ crece con $j$, para todo $t$.
+creciente. Alcanzaría con probar que el número esperado de partes $\ge t$ crece con $j$, para
+$1\le t\le j+1$ (para $t>j$ ese número es 0); con $K$ fijo, alcanza con $j\le K-1$. El caso $t=1$ es
+la pregunta de si $(w*w)_j/w_j$ es no decreciente, porque el número esperado de partes es
+$(w*w)_j/w_j-1$.
 Numéricamente es cierto; para núcleos log-cóncavos genéricos es falso, así que la prueba tiene que usar
 la forma de las colas de Poisson.
 
