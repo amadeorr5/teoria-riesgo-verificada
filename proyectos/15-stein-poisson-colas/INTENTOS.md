@@ -11,3 +11,13 @@
   - (iii) Lean del contraejemplo.
   - (iv) Cotejar el umbral de LTX en el paper y leer el survey de Probab. Surveys 2026.
   - (v) No redactar mails a los autores sin el OK de Amadeo.
+
+## Intento 2 (2026-12-03): cotejo de fuentes y contraejemplo en Lean
+- **Fuentes:**
+  - Liu–Xia: Lema 4.1(iii) y Conj. 4.2 leídos en el PDF de arXiv; coinciden con lo que usamos.
+  - Lu–Tan–Xia: la Prop. 1 confirma el umbral (λ+1) + √((λ+1)(5λ+1)).
+  - Citas en OpenAlex: 5, sin refutación. Novak 2026 no se pudo leer.
+  - Ver README, Novedad.
+- **Lean:** `lean/Contraejemplo.lean`, sin `sorry` y con axiomas estándar.
+  - Hubo un tropiezo: `field_simp` dejó una disyunción `A = 10/9 ∨ (…) = 0` y se resolvió con `left`. Lo demás compiló al primer intento.
+  - C1−(3/2, 2) = 4/9, y C1+(3/2, 2) = (10/9)(1 − (4/3)(1 − 29E/8)/(1 − 5E/2)) con E = e^{−3/2} ∈ (11/50, 2/5).

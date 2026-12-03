@@ -5,7 +5,7 @@ Además r = b/m = Σ_{j≥1} λ^j x!/(x+j)! y s = a/m = Σ_{j=0}^{x} x!/((x−j)
 Marcas: [D] demostrado, [N] numérico, [C] conjetura.
 
 ## 1. Reformulación
-Según Liu–Xia, Lema 4.1(iii), en la forma del radar (`relevamientos/radar/lx.py`), C1− > C1+ ⟺ λF(k−2)/((k−1)F(k−1)) < kF̄(k+1)/(λF̄(k)), con F(n) = P(Y ≤ n) y F̄(n) = P(Y ≥ n).
+Según Liu–Xia, Lema 4.1(iii) (cotejado en el PDF el 03/12/2026: C1± = F(k−1)/(kπ_k)·(1 − ·), con F(k−2)λ/(F(k−1)(k−1)) en C1− y F̄(k+1)k/(F̄(k)λ) en C1+), C1− > C1+ ⟺ λF(k−2)/((k−1)F(k−1)) < kF̄(k+1)/(λF̄(k)), con F(n) = P(Y ≤ n) y F̄(n) = P(Y ≥ n).
 
 **Lema 1 [D].** C1− > C1+ ⟺ G > 0, donde
  G := [(x−λ)(x+λ) + x]·ab − λm·[xa − λb].
@@ -16,7 +16,7 @@ Si además x ≥ λ, también ⟺ **(⋆) r > λxs/(λ² + cs)**, con c = x(x+1)
 ## 2. Contraejemplo
 **Proposición 3 [D, salvo el Lema 4.1(iii) de Liu–Xia].** Con λ = 3/2 y k = 2 (k > λ), C1− < C1+.
 *Prueba.* x = 1, E = e^{−3/2}, a = (5/2)E, m = (3/2)E, b = 1 − (5/2)E. Entonces G = −ab/4 − (9/4)E·(a − (3/2)b) = 2,75E − 12,5E². Esto es < 0 ⟺ E > 11/50 ⟺ e³ < (50/11)² = 20,661…, que vale porque e³ = 20,0855…. □
-(Directo: C1− = 0,444444 < C1+ = 0,470663; `exp04`.) Con k = 2 y λ ∈ (1, 2), G(λ) es explícita en λ y e^{−λ}, y la falla ocurre exactamente para λ > λ₂ ≈ 1,40 [N].
+(Directo: C1− = 0,444444 < C1+ = 0,470663; `exp04`. **En Lean:** `lean/Contraejemplo.lean`, teorema `contraejemplo`, sin `sorry`.) Con k = 2 y λ ∈ (1, 2), G(λ) es explícita en λ y e^{−λ}, y la falla ocurre exactamente para λ > λ₂ ≈ 1,40 [N].
 
 ## 3. La versión corregida lejos de la media
 **Proposición 2 [D].** Si λ > 0 y k ≥ [(λ+1) + √((5λ+1)(λ+1))]/2, entonces C1− > C1+.

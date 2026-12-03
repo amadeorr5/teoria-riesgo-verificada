@@ -5,6 +5,8 @@
 - Reformulación exacta como cota inferior de un cociente de Mills (Lema 1).
 - La versión corregida (k ≥ λ+1) está probada para k ≥ [(λ+1) + √((5λ+1)(λ+1))]/2 (Prop. 2), la mitad del umbral de Lu–Tan–Xia.
 - Falta la ventana central λ+1 ≤ k < ese umbral.
+- **Contraejemplo certificado en Lean** (`lean/Contraejemplo.lean`, sin `sorry`, axiomas estándar), a partir de las fórmulas cerradas del Lema 4.1(iii).
+- **Fuentes cotejadas el 03/12/2026:** enunciados de Liu–Xia y umbral de LTX confirmados. No se encontró ninguna refutación previa; el survey de Novak (2026) no se pudo leer (ver Novedad).
 
 **Inicio:** 2026-12-03 (radar R27)
 
@@ -17,8 +19,17 @@ Y ~ Poisson(λ), h = 1[k,∞), y f es la solución de Stein λf(j+1) − jf(j) =
   - (c) La frontera en k = ⌈λ⌉: c_k → 3/4.
 
 ## Novedad / estado del arte
-- Lu–Tan–Xia (MCAP 2026, Prop. 1) la prueban para k ≥ (λ+1) + √((λ+1)(5λ+1)). Lo tomo del radar; falta cotejarlo con el paper.
-- Según OpenAlex, nadie más la trata. El survey *Methods of Poisson approximation* (Probab. Surveys 2026) no se pudo leer: hay que confirmar que no la refuta.
+- **Liu–Xia, cotejado** (arXiv:1906.10016, p. 17–18, versión descargada el 03/12/2026):
+  - El Lema 4.1(iii) da C1−(λ,k) = F(k−1)/(kπ_k)·(1 − F(k−2)/F(k−1)·λ/(k−1)) y C1+(λ,k) = F(k−1)/(kπ_k)·(1 − F̄(k+1)/F̄(k)·k/λ), con k ∈ ℤ₊ y h = 1_{[k,∞)}.
+  - La Conjetura 4.2 dice textualmente: "We conjecture that C1−(λ,k) > C1+(λ,k) for all k > λ and the gap increases exponentially as a function of k − λ."
+  - La versión publicada en JAP no se pudo abrir.
+- **Lu–Tan–Xia, cotejado** (arXiv:1810.04300, §2.4, p. 8): la Prop. 1 dice "When k ≥ (λ+1) + √((λ+1)(5λ+1)), we have C1−(λ,k) > C1+(λ,k)". Sus (22)–(23) coinciden con el Lema 4.1(iii). No hablan de fallas.
+- **Citas** (OpenAlex, 03/12/2026): hay 5 trabajos que citan a Liu–Xia.
+  - Lu–Tan–Xia (MCAP 2026); Compound Poisson approximation (Probab. Surveys 2022); Birth, death, coincidences… (MCAP 2023).
+  - Un artículo de *myresearchgo* (2025): su resumen trata de estadísticos de orden y no menciona la conjetura.
+  - Novak, *Methods of Poisson approximation* (Probab. Surveys 23, 2026, 377–427). El texto completo no se pudo leer: Project Euclid devuelve vacío y no hay versión en arXiv. Su resumen menciona problemas abiertos, no la conjetura.
+- La búsqueda web no encontró ningún contraejemplo previo.
+- **Riesgo residual:** que el survey de Novak la discuta. Es poco probable que la refute, pero no está descartado.
 - El contraejemplo y el patrón (falla sólo en k = ⌈λ⌉) son del radar del 02/12/2026 (`relevamientos/radar/r27.md`, `lx*.py`).
 
 ## Plan de la demostración
@@ -28,7 +39,12 @@ Y ~ Poisson(λ), h = 1[k,∞), y f es la solución de Stein λf(j+1) − jf(j) =
 4. La ventana central x − λ = O(√λ), donde el margen absoluto de (⋆) tiende a π/2 − 4/3 ≈ 0,2375. Hacen falta cotas de tipo Ramanujan–Szegő (θ_n ∈ (1/3, 1/2)) para λ real, a partir de la representación integral r = λ∫_{−1}^0 e^{x log(1+u) − λu}du, s = λ∫_0^∞(…).
 
 ## Estado de la formalización
-- Todavía nada en Lean. El primer objetivo es el contraejemplo: G(3/2, 2) < 0 a partir de e³ < (50/11)².
+- `lean/Contraejemplo.lean` compila sin `sorry` (`lake env lean`, ≈ 1 min). `#print axioms` da `propext`, `Classical.choice` y `Quot.sound`.
+  - Se define F̄ como `tsum` y se prueba F(n) + F̄(n+1) = 1 a partir de la serie de exp.
+  - C1± se definen exactamente como en el Lema 4.1(iii) de Liu–Xia.
+  - `contraejemplo` dice: 3/2 < 2 ∧ C1−(3/2, 2) < C1+(3/2, 2), y se prueba C1− = 4/9.
+  - La única cota numérica es `Real.exp_one_lt_d9`, de la que sale e^{−3/2} > 11/50.
+- Fuera de Lean queda la identificación de C1± con sup|Δf|/P(Y≥k), que es el Lema 4.1(iii) del paper. Está chequeada numéricamente resolviendo la ecuación de Stein (`exp04`).
 
 ## Decisiones
 - 2026-12-03: se abre como proyecto 15 (prover R10, por indicación del coordinador). Primero refutación + versión corregida; nota corta.
