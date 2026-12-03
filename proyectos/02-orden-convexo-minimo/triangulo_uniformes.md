@@ -156,8 +156,8 @@ Las hay para todos los tamaños.
 
 | Afirmación | Estado |
 |---|---|
-| (T) par: JM ⇔ C ≤ A+B | enunciado **conocido** (Perchet–Rigollet–Le Gouic 2024, Prop. 15, para todo n), con la prueba de arXiv incompleta pero reparable; **[D] prueba propia en `triangulo_prueba.md`**, construcción verificada exacta para C ≤ 40 |
-| (T) impar: suma en dos enteros ⇔ C ≤ A+B+1 | [D] a partir del caso par; certificado para C ≤ 12 |
+| (T) par: JM ⇔ C ≤ A+B | **[D] revisado** (de35131); enunciado **conocido** (Perchet–Rigollet–Le Gouic 2024, Prop. 15, para todo n), con la prueba de arXiv incompleta pero reparable; **[D] prueba propia en `triangulo_prueba.md`**, construcción verificada exacta para C ≤ 40 |
+| (T) impar: suma en dos enteros ⇔ C ≤ A+B+1 | **[D]**, probado en `triangulo_prueba.md` §3 y §6 (revisado, de35131) |
 | (A1) de D_L para todo L | [D] por la cita y por `triangulo_prueba.md` |
 | Movidas m1, m2 y Lema R (≥ 4 uniformes → 3) | [D]; chequeo combinatorio coincide |
 | (A2-3), (A2-4\*) | [C], con verificación exacta en los rangos de §5 |

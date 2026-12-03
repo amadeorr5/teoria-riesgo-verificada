@@ -2,7 +2,7 @@
 
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para buscar literatura, revisar la prueba de arXiv, ajustar los pesos y escribir la verificación exacta.
 
-Archivo nuevo (2026-12-03). Complementa `triangulo_uniformes.md` §1–§2. **Estado: [D] con verificación exacta [N] de la construcción para todo A ≤ B ≤ C ≤ 40.** Falta revisión independiente.
+Archivo nuevo (2026-12-03). Complementa `triangulo_uniformes.md` §1–§2. **Estado: [D] con verificación exacta [N] de la construcción para todo A ≤ B ≤ C ≤ 40. Revisado:** chequeo independiente asistido por IA (`revision_triangulo_prueba.md`, de35131). La revisión re-implementó la construcción desde el texto y la verificó exactamente: ternas pares hasta C ≤ 40, impares hasta 20, y familias con n = 4 y n = 5. Las cuatro correcciones de redacción se aplicaron el 2026-12-03.
 
 ## 0. Por qué hace falta
 
@@ -92,7 +92,11 @@ Inducción en A+B+C. En cada paso, A ≤ B ≤ C son las longitudes ordenadas; u
 | E1 | b = c = 1 < a | identidad y emparejamientos |
 | E | 2 ≤ b = c < a | picos de Y y Z, pieza X ≡ c, dos piezas de Pólya, instancia (2c, n−2, n−2) |
 
-Si c ≥ 1, o c < b (caso S), o c = b; en ese caso, o a = c (Cic) o a > c, y entonces c = 1 (E1) o c ≥ 2 (E).
+Los casos forman un árbol de decisión. Como c ≤ b ≤ a, cada terna cae en exactamente una hoja:
+- si c = 0, caso 0;
+- si c ≥ 1 y c < b, caso S;
+- si c ≥ 1 y c = b, y además a = c, caso Cic;
+- si c ≥ 1, c = b y a > c, caso E1 cuando c = 1 y caso E cuando c ≥ 2.
 
 ### 4.0 Caso c = 0
 
@@ -171,7 +175,7 @@ Y y Z son uniformes porque σ es biyección. Falta que d = σ(Y) − Y tome los 
 
 todos ≥ 0 porque n ≥ 3. Entonces:
 - P(d = +1) = 2 · (n+1)/(3n) · (n/2)/(n+1) = 1/3, y lo mismo para d = −1;
-- P(d = 0) = [(n−2)(n+1)/(3n) + 2(n+1)/(3n)]/(n+1) = 1/3.
+- P(d = 0) = (peso de Id)·1 + (peso de M1 + peso de M2)·1/(n+1). La identidad fija los n+1 puntos y cada M_i fija uno. Queda (n−2)/(3n) + 2·(n+1)/(3n)·1/(n+1) = (n−2)/(3n) + 2/(3n) = 1/3.
 
 Así X ~ U_2. ∎
 
@@ -199,6 +203,7 @@ Sea e = 1/(c(n+1) + 2). Las piezas, todas con suma s, son:
 - R es (X, Y′+1, Z′+1), con (X, Y′, Z′) un acoplamiento de (T) para (2c, n−2, n−2) con suma s−2.
   - Sus parámetros son (a−2, c, c), todos ≥ 0 porque a ≥ c+1 ≥ 3.
   - La longitud total baja en 4.
+  - La terna (2c, n−2, n−2) puede salir desordenada: si a−2 < c, entonces 2c > n−2. Igual que las demás instancias menores (también R en el caso S), se trata permutando las coordenadas; la hipótesis inductiva vale para cualquier orden.
 
 **Pesos.**
 - q ≥ 0 porque a ≥ c+1.
