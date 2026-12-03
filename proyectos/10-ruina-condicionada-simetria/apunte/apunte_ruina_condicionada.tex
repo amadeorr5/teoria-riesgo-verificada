@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{La ruina del jugador condicionada y su simetría\\[3pt]
+\large Reponderar trayectorias, la transformada $h$ de Doob y la Conjetura~2.9 de Lorek--Markowski\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene resultados del proyecto 10: la prueba de la Conjetura~2.9 de
+Lorek y Markowski~\cite{LorekMarkowski2025} y las observaciones sobre la recíproca. \emph{El método
+es de Beyer y Waterman (1977)}~\cite{BeyerWaterman1977}; lo propio es notar que cubre la conjetura,
+la formalización en Lean y las observaciones sobre la recíproca. Pasó una ronda de revisión interna,
+no externa. Los números se calcularon con fracciones exactas en Python. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{La ruina del jugador con lazos}
+% =====================================================================
+
+Un jugador tiene $i$ fichas, $0\le i\le N$. En cada ronda gana una ficha con probabilidad $p(i)$, pierde
+una con probabilidad $q(i)$ o empata con probabilidad $1-p(i)-q(i)$. El juego termina en $0$ (ruina) o
+en $N$ (gana). Las probabilidades dependen de cuántas fichas tiene: por eso $p(i)$ y no $p$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[st/.style={circle,draw,minimum size=7mm,font=\small}, >=Stealth]
+\node[st,fill=black!10] (0) at (0,0) {$0$};
+\node[st] (1) at (2,0) {$1$};
+\node[st] (2) at (4,0) {$2$};
+\node (d) at (6,0) {$\cdots$};
+\node[st,fill=black!10] (N) at (8,0) {$N$};
+\draw[->,cuno,thick] (1) to[bend left=30] node[above,font=\scriptsize]{$p(1)$} (2);
+\draw[->,ctres,thick] (1) to[bend left=30] node[below,font=\scriptsize]{$q(1)$} (0);
+\draw[->,ctres,thick] (2) to[bend left=30] node[below,font=\scriptsize]{$q(2)$} (1);
+\draw[->,cuno,thick] (2) to[bend left=30] node[above,font=\scriptsize]{$p(2)$} (d);
+\draw[->,cuno,thick] (d) to[bend left=30] (N);
+\draw[->,cgris] (1) to[loop above] node[above,font=\scriptsize]{empate} (1);
+\draw[->,cgris] (2) to[loop above] (2);
+\end{tikzpicture}
+\caption{La cadena: $0$ y $N$ absorben; en el interior se sube, se baja o se queda.}
+\label{fig:cadena}
+\end{figure}
+
+\begin{proposicion}[Probabilidad de ganar]\label{prop:rho}
+Si $r(i)=q(i)/p(i)=r\ne1$ es constante, la probabilidad de llegar a $N$ antes que a $0$ desde $i$ es
+\[
+\rho(i)=\frac{1-r^i}{1-r^N}.
+\]
+\end{proposicion}
+
+\begin{proof}
+$\rho$ cumple $\rho(i)=p(i)\rho(i+1)+q(i)\rho(i-1)+(1-p-q)\rho(i)$, o sea
+$\rho(i+1)-\rho(i)=r\,(\rho(i)-\rho(i-1))$: las diferencias son geométricas, con $\rho(0)=0$ y $\rho(N)=1$.
+Los empates no importan para \emph{quién} gana, sólo para \emph{cuándo}.
+\end{proof}
+
+% =====================================================================
+\section{La pregunta}
+% =====================================================================
+
+Sea $T$ la duración del juego y $W$ la duración \emph{condicionada a ganar}. ¿Qué pasa si
+intercambiamos $p$ y $q$ (el jugador favorecido pasa a ser desfavorecido)? Obviamente cambia la
+probabilidad de ganar. Lorek y Markowski~\cite{LorekMarkowski2025} probaron que, si $r$ es constante,
+$\E W$ no cambia, y conjeturaron (Conjetura~2.9) que \emph{toda la ley} de $W$ no cambia.
+
+\begin{idea}
+Si me dicen ``ganó'', ¿puedo saber si la moneda estaba a favor o en contra? Con $r$ constante, no: los
+caminos ganadores tienen las mismas probabilidades relativas en los dos juegos.
+\end{idea}
+
+% =====================================================================
+\section{La prueba: reponderar trayectorias}
+% =====================================================================
+
+\begin{teorema}\label{thm:escala}
+Sea $w(n,i)=\Prob_i(T=n,\ X_T=N)$ y $w'$ lo mismo con $p$ y $q$ intercambiados. Si $q(i)=r\,p(i)$ en el
+interior, $r^i\,w'(n,i)=r^N\,w(n,i)$ para todo $n$.
+\end{teorema}
+
+\begin{proof}
+Un camino ganador de $i$ a $N$ sube $U$ veces y baja $D$ veces, con $U-D=N-i$. Al intercambiar,
+cada subida desde $x$ pasa de pesar $p(x)$ a pesar $q(x)=r\,p(x)$; cada bajada pasa de $q(x)$ a
+$p(x)=q(x)/r$; los empates no cambian. El peso del camino queda multiplicado por
+$r^{U-D}=r^{N-i}$, \emph{el mismo factor para todos los caminos ganadores}.
+\end{proof}
+
+\begin{corolario}[Conjetura~2.9]
+$\Prob(W'=n)=\dfrac{w'(n,i)}{\rho'(i)}=\dfrac{r^{N-i}w(n,i)}{r^{N-i}\rho(i)}=\Prob(W=n)$.
+\end{corolario}
+
+\begin{ejemplo}\label{ej:N5}
+$N=5$, $p=(0.2,\,0.3,\,0.25,\,0.15)$, $r=1.5$, arranque $i=2$. Ganar tiene probabilidad
+$\rho(2)=0.18957$; con $p$ y $q$ intercambiados, $\rho'(2)=0.63981=1.5^3\,\rho(2)$. La ley de $W$
+coincide exactamente en los dos juegos; la de $T$ no (Figura~\ref{fig:leyes}).
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.78\textwidth, height=5.6cm, xmin=2, xmax=31, ymin=0, ymax=0.12,
+  xlabel={$n$}, ylabel={probabilidad}, legend pos=north east]
+\addplot[cuno, very thick, mark=*, mark size=1.2pt] coordinates {(3,0.05934) (4,0.07418) (5,0.07934) (6,0.07823) (7,0.07426) (8,0.06888) (9,0.06296) (10,0.05697) (11,0.05119) (12,0.04576) (13,0.04075) (14,0.03619) (15,0.03207) (16,0.02837) (17,0.02508) (18,0.02214) (19,0.01954) (20,0.01723) (21,0.01519) (22,0.01339) (23,0.0118) (24,0.0104) (25,0.00916) (26,0.00807) (27,0.0071) (28,0.00626) (29,0.00551) (30,0.00485)};
+\addlegendentry{$\Prob(W=n)$, juego $(p,q)$}
+\addplot[ctres, thick, dashed, mark=o, mark size=1.8pt] coordinates {(3,0.05934) (4,0.07418) (5,0.07934) (6,0.07823) (7,0.07426) (8,0.06888) (9,0.06296) (10,0.05697) (11,0.05119) (12,0.04576) (13,0.04075) (14,0.03619) (15,0.03207) (16,0.02837) (17,0.02508) (18,0.02214) (19,0.01954) (20,0.01723) (21,0.01519) (22,0.01339) (23,0.0118) (24,0.0104) (25,0.00916) (26,0.00807) (27,0.0071) (28,0.00626) (29,0.00551) (30,0.00485)};
+\addlegendentry{$\Prob(W'=n)$, juego $(q,p)$}
+\addplot[cdos, thick] coordinates {(3,0.1125) (4,0.10046) (5,0.08579) (6,0.07331) (7,0.06279) (8,0.05404) (9,0.04672) (10,0.04055) (11,0.03531) (12,0.03082) (13,0.02696) (14,0.02362) (15,0.02072) (16,0.01819) (17,0.01598) (18,0.01405) (19,0.01236) (20,0.01087) (21,0.00956) (22,0.00842) (23,0.00741) (24,0.00652) (25,0.00574) (26,0.00506) (27,0.00445) (28,0.00392) (29,0.00345) (30,0.00304)};
+\addlegendentry{$\Prob(T=n)$, juego $(p,q)$}
+\addplot[cdos, thick, dotted] coordinates {(3,0.08297) (4,0.08586) (5,0.0822) (6,0.07604) (7,0.06916) (8,0.06228) (9,0.05574) (10,0.04967) (11,0.04413) (12,0.03912) (13,0.03462) (14,0.0306) (15,0.02703) (16,0.02385) (17,0.02104) (18,0.01855) (19,0.01635) (20,0.01441) (21,0.01269) (22,0.01118) (23,0.00985) (24,0.00867) (25,0.00764) (26,0.00673) (27,0.00593) (28,0.00522) (29,0.00460) (30,0.00405)};
+\addlegendentry{$\Prob(T'=n)$, juego $(q,p)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Ejemplo~\ref{ej:N5}. La duración condicionada a ganar tiene la misma ley en los dos juegos
+(las curvas azul y naranja se superponen); la duración sin condicionar, no.}
+\label{fig:leyes}
+\end{figure}
+
+% =====================================================================
+\section{La transformada $h$: las cadenas condicionadas son la misma}
+% =====================================================================
+
+Condicionar a ganar es cambiar las probabilidades de transición:
+\[
+\tilde p(i)=p(i)\frac{\rho(i+1)}{\rho(i)},\qquad \tilde q(i)=q(i)\frac{\rho(i-1)}{\rho(i)},\qquad
+\text{empate: }1-p(i)-q(i).
+\]
+Es la \emph{transformada $h$ de Doob} con $h=\rho$ (\cite{LevinPeres2017}). Como $\rho'(i)=r^{N-i}\rho(i)$,
+\[
+\tilde p'(i)=q(i)\frac{\rho'(i+1)}{\rho'(i)}=r\,p(i)\cdot\frac1r\frac{\rho(i+1)}{\rho(i)}=\tilde p(i),
+\]
+y lo mismo para $\tilde q$. \emph{Condicionado a ganar, los dos juegos son la misma cadena.}
+
+\begin{conexion}[Conexión: Beyer y Waterman (1977)]
+Este argumento está en Beyer y Waterman~\cite{BeyerWaterman1977}, con probabilidades que dependen de
+la posición y sin empates. Funciona igual con empates y con $p(i)$, $q(i)$ variables de cociente
+constante, que es el caso de la conjetura. Lengyel~\cite{Lengyel2009} tiene la identidad del
+Teorema~\ref{thm:escala} en funciones generadoras para $p$ y $q$ constantes con empates.
+\end{conexion}
+
+% =====================================================================
+\section{¿Y al revés?}
+% =====================================================================
+
+\begin{proposicion}
+Si $N\ge3$, las dos cadenas condicionadas coinciden sólo si $r$ es constante.
+\end{proposicion}
+
+Pero la ley de $W$ desde \emph{un} arranque es una información más pobre que toda la cadena:
+
+\begin{ejemplo}
+$N=4$, $p=(\tfrac15,\tfrac17,\tfrac15)$, $r=(2,\tfrac13,2)$. Desde $i=1$, $w(n,1)=\tfrac34w'(n,1)$ para
+todo $n$; desde $i=2$, $w(n,2)=\tfrac32w'(n,2)$. Así que la ley de $W$ es simétrica desde $1$ y desde $2$,
+con $r$ \emph{no} constante. Desde $i=3$ deja de serlo: el cociente vale $\tfrac12,\tfrac12,\tfrac{57}{89},\dots$
+\end{ejemplo}
+
+\begin{conjetura}
+Si la ley de $W$ es simétrica desde \emph{todos} los arranques, $r$ es constante. (Vale con $N=3$; con
+$N=4,5$ hay evidencia numérica.)
+\end{conjetura}
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+
+\begin{itemize}
+\item Norris~\cite{Norris1997}: cadenas de Markov en tiempo discreto, probabilidades de absorción y la
+ruina del jugador.
+\item Levin y Peres~\cite{LevinPeres2017}: cadenas de Markov, incluida la transformada $h$ de Doob.
+\item Beyer y Waterman~\cite{BeyerWaterman1977}: cuatro páginas, muy legibles.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:rho}
+Verificá la fórmula de $\rho$ para $N=2$: $\rho(1)=p(1)/(p(1)+q(1))$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:N2}
+Con $N=2$, calculá la ley de $W$ desde $i=1$ y mostrá que es geométrica con parámetro $p(1)+q(1)$,
+igual en los dos juegos. (Con $N=2$ hay un solo estado interior, así que $r$ es constante sin más.)
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:B}
+Mostrá que la ley de la duración condicionada a \emph{perder} también es simétrica. ¿Cuál es el factor?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:T}
+En el Ejemplo~\ref{ej:N5}, ¿por qué la ley de $T$ no es simétrica, si es una mezcla de $W$ y de la
+duración condicionada a perder, que sí lo son?
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:rho}.} Con $N=2$: $\rho(1)=p(1)\cdot1+q(1)\cdot0+(1-p-q)\rho(1)$, o sea
+$\rho(1)=p/(p+q)=1/(1+r)=(1-r)/(1-r^2)$.
+
+\textbf{\ref{ej:N2}.} Desde $1$ se termina en cada ronda con probabilidad $p+q$; condicionado a ganar,
+$\Prob(W=n)=\frac{(1-p-q)^{n-1}p}{p/(p+q)}=(1-p-q)^{n-1}(p+q)$, que no depende de cómo se reparte $p+q$.
+
+\textbf{\ref{ej:B}.} Los caminos perdedores tienen $U-D=-i$: el factor es $r^{-i}$, el mismo para todos.
+
+\textbf{\ref{ej:T}.} $\Prob(T=n)=\rho\,\Prob(W=n)+(1-\rho)\Prob(B=n)$, y los pesos $\rho(2)=0.190$ y
+$\rho'(2)=0.640$ son distintos.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Beyer and Waterman(1977)]{BeyerWaterman1977}
+W.~A. Beyer and M.~S. Waterman.
+\newblock Symmetries for conditioned ruin problems.
+\newblock \emph{Mathematics Magazine}, 50(1):42--45, 1977.
+\newblock \doi{10.1080/0025570x.1977.11976613}.
+
+\bibitem[Lengyel(2009)]{Lengyel2009}
+Tam{\'a}s Lengyel.
+\newblock The conditional gambler's ruin problem with ties allowed.
+\newblock \emph{Applied Mathematics Letters}, 22(3):351--355, 2009.
+\newblock \doi{10.1016/j.aml.2008.04.007}.
+
+\bibitem[Levin and Peres(2017)]{LevinPeres2017}
+David Levin and Yuval Peres.
+\newblock \emph{Markov Chains and Mixing Times}.
+\newblock American Mathematical Society, 2017.
+\newblock \doi{10.1090/mbk/107}.
+
+\bibitem[Lorek and Markowski(2025)]{LorekMarkowski2025}
+Pawe{\l} Lorek and Piotr Markowski.
+\newblock Conditional gambler's ruin problem with arbitrary winning and losing probabilities with applications.
+\newblock \emph{Methodology and Computing in Applied Probability}, 27(3), artículo 54, 2025.
+\newblock \doi{10.1007/s11009-025-10181-7}. Preprint arXiv:1812.00687.
+
+\bibitem[Norris(1997)]{Norris1997}
+J.~R. Norris.
+\newblock \emph{Markov Chains}.
+\newblock Cambridge University Press, 1997.
+\newblock \doi{10.1017/cbo9780511810633}.
+
+\end{thebibliography}
+}
+
+\end{document}

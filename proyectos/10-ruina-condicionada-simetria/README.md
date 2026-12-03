@@ -46,6 +46,7 @@ P. Lorek, P. Markowski, *Conditional Gambler's Ruin Problem with Arbitrary Winni
 - `exp05_todos_los_arranques.py`: búsqueda conjunta en todos los arranques (N = 4, 5).
 
 ## Decisiones
+- 2026-12-03: nota corta en inglés (`nota/`, DRAFT) y apunte de estudio (`apunte/`).
 - 2026-12-02: se formaliza la recursión del primer paso en lugar de construir la medida de la cadena. Es la definición estándar de P_i(T = n, X_T = N) y evita teoría de la medida.
 - 2026-12-02: no se redacta mail a los autores; lo decide Amadeo.
 

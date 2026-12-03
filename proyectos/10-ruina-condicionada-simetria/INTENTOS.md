@@ -33,3 +33,7 @@
 ## Intento 7 (2026-12-02): correcciones de la revisión (`revision.md`, c3cd387)
 - Atribución: el argumento de la transformada h y la afirmación de la recíproca para las cadenas son de Beyer–Waterman (1977). La identidad en funciones generadoras (p y q constantes) es de Lengyel (2009, Teo. 6). TEOREMA §3 y §4 y el README quedan reescritos con lo que es nuestro.
 - Lean: dejé documentadas en comentarios las dos salvedades: `rho` sin sumabilidad ni positividad, y `rhoF` no ligada a `rho`. No cambia ningún enunciado.
+
+## Intento (2026-12-03): empaquetado
+- Nota corta en inglés `nota/main.tex` (DRAFT), con el método atribuido a Beyer–Waterman (1977) y la identidad en funciones generadoras a Lengyel (2009, Teo. 6). Apunte de estudio `apunte/apunte_ruina_condicionada.tex`.
+- Se rechequeó el ejemplo con N = 4 con fracciones exactas: los cocientes w/w' valen 3/4 desde i = 1, 3/2 desde i = 2, y 1/2, 1/2, 57/89, … desde i = 3.
