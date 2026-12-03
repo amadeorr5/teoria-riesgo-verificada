@@ -217,7 +217,7 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
       | 7 | 172/172 | 714 | 575 |
 
       Registros con nodos internos en `exp77_c<c>_registro_exp83.txt.gz`, sha256 en `exp83_registros_sha256.txt` (commit 79ae3e1).
-    - **Re-verificación con la `hay_mejora` original** (`exp84_verifica_nivel.py`): raíz (presentes y T) igual con las dos versiones, todo incompatible elegido confirmado con la original, y todas las hojas Farkas. c = 3: 165 conjuntos, 0 fallas; c = 4: 844, 0 fallas; c = 5: 728, 0 fallas; c = 6 y 7: ver `exp84_c3a6.txt` y `exp84_c7.txt`.
+    - **Re-verificación con la `hay_mejora` original** (`exp84_verifica_nivel.py`): raíz (presentes y T) igual con las dos versiones, todo incompatible elegido confirmado con la original, y todas las hojas Farkas. c = 3: 165 conjuntos, 0 fallas; c = 4: 844, 0 fallas; c = 5: 728, 0 fallas; salida en `exp84_c3a5.txt`. Para c = 6 y 7 la re-verificación se cortó sin resultado, para dejarles la CPU a los revisores; queda a cargo de la revisión independiente.
     - **Catálogo.** `exp77` arma el catálogo con el filtro `par_valido` bajo f_2 (todavía no fijó f_c). Comprobé que con f_c el catálogo es idéntico para c = 3..7. La completitud para todo n está escrita en `teorema_niveles.md`.
     - Consecuencia: con el Teorema R, K3, c = 3 y el caso T ≤ 1, **C3 para L = 3 queda verificada por computadora** (`teorema_L3.md`). **Los niveles 4–7 no tienen revisión independiente todavía**; hasta entonces no se informa como demostrada.
     - Descartado: un híbrido (rama "t presente" del motor de exp65 + R5), probado antes de acelerar `hay_mejora`, que no avanzó.
