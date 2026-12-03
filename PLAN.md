@@ -630,3 +630,25 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 - 2026-12-03: **R18 (Proyecto 24), intento 4.** Conjetura 3.2 (≤ 2 extremos interiores en el orden óptimo): búsqueda adversarial hasta K = 14 sin contraejemplo [N]; ningún tipo de movida de intercambio alcanza solo (con K = 7 la unión de tres sí) [N]; sin prueba [C]. Revisiones aplicadas. Paquete: nota DRAFT en inglés y apunte en castellano.
 - 2026-12-03: **R29 → Proyecto 26** (`26-poudyal-media-truncada`), reclamado.
 - 2026-12-03: **R29 (Proyecto 26) resuelta [D].** Conjetura 1 de Poudyal (Risks 2024) cierta: g_{tT} es media de una mezcla de uniformes por trozos con pesos TP2 (MLR ⇒ TP2 de grupos ordenados), estricta si la ventana corta ≥ 2 grupos; vale para toda familia MLR, falla para lognormal en σ [N]. Teorema 1 del paper queda incondicional; L_∞ = (t+T)/2. Núcleo en Lean sin `sorry`. Pendiente revisión.
+
+### R30. Coleccionista de cupones con n jugadores: ¿la sucesión π²/6 + n w_n − n² c_n² es decreciente? (conjetura de Doumas) (2026-12-03)
+- **Enunciado.** Sean c_n = −(1/n) Σ_{j=1}^{n} (−1)^j C(n,j) ln j y w_n = −(1/n) Σ_{j=1}^{n} (−1)^j C(n,j) (ln j)².
+  - Doumas (SPL 2022) conjeturó que s_n := π²/6 + n w_n − n² c_n² es **decreciente en n**.
+  - s_n es el coeficiente principal de la varianza del mínimo de n procesos de coleccionista independientes: V[M_N(n)] ~ s_n N² cuando N → ∞.
+  - Según Doumas (2026), s_n = Var(ln M_n), donde M_n es el máximo de n exponenciales iid. Lo comprobamos sólo para n = 1, donde s_1 = π²/6 = Var(ln E).
+- **Fuente.**
+  - A. V. Doumas, "On the minimum of independent collecting processes via the Stirling numbers of the second kind", *Statist. Probab. Lett.* 185 (2022) 109426, doi:10.1016/j.spl.2022.109426.
+  - A. V. Doumas, "An inequality involving alternating binomial sums", *Statist. Probab. Lett.* (2026), doi:10.1016/j.spl.2026.110735, arXiv:2603.11129. Este paper prueba s_n > 0, que era la otra pregunta abierta de 2022, y cierra diciendo: "it was conjectured that the sequence π²/6 + n w_n − n² c_n² is decreasing in n. This question remains open."
+- **Estado.** Abierta según el paper de 2026; en arXiv no aparece nada posterior. Cálculo nuestro del 03/12/2026 (`doumas2.py` y `doumas3.py` en `proyectos/relevamientos/radar/`):
+  - Con sumas alternadas exactas a 120 dígitos, s_n decrece para n = 1,…,150. Los primeros valores son 1,6449; 0,6840; 0,4485; 0,3440; 0,2849, y s_150 = 0,0469.
+  - **Camino de prueba:** se puede probar que ln M_{n+1} ≤_disp ln M_n (orden dispersivo, que implica el orden de varianzas). Con F(y) = 1 − exp(−e^y), la función de distribución de ln E, se escribe ln M_{n+1} = ψ(ln M_n) con ψ(y) = F^{−1}(F(y)^{n/(n+1)}).
+  - La condición ψ' ≤ 1 equivale a r(v)/r(u) ≥ n/(n+1) para todo u > 0, donde r(x) = x/(eˣ − 1) y v está definido por 1 − e^{−v} = (1 − e^{−u})^{n/(n+1)}.
+  - Numéricamente, a 300 dígitos, para n ∈ {1, 2, 3, 5, 10, 30, 100, 1000} y u ∈ (e^{−12}, e^{6}), la condición vale. El mínimo del margen es 2,6·10⁻⁶ y tiende a 0 cuando u → ∞, como predice el desarrollo asintótico v = u + ln((n+1)/n) + o(1).
+  - Un cálculo a 30 dígitos daba violaciones falsas por cancelación numérica, así que conviene trabajar con alta precisión.
+- **Por qué nos sirve.** Es una pregunta sí/no explícita con estructura calculable, del perfil que mejor rindió (R27, R29). Se reduce a una desigualdad de una variable por cada n, demostrable a mano y formalizable.
+  - El coleccionista de cupones es tema clásico de probabilidad aplicada, y la herramienta, el orden dispersivo, es la de nuestros proyectos de órdenes estocásticos.
+- **Primer ataque.**
+  - Confirmar la identidad s_n = Var(ln M_n) para n general, con Doumas (2026), Sección 2.
+  - Probar r(v)/r(u) ≥ n/(n+1). Sale con t = n/(n+1) ∈ [1/2, 1) y la convexidad de x ↦ ln(x/(eˣ−1)), o mostrando que h(u) = ln r(v(u)) − ln r(u) es decreciente con límite ln t.
+  - Concluir el orden dispersivo y de ahí la monotonía de la varianza. Formalizar en Lean la desigualdad escalar.
+- **Prioridad.** Alta: conjetura explícita, sin competencia visible, con un camino de prueba identificado y verificado numéricamente.
