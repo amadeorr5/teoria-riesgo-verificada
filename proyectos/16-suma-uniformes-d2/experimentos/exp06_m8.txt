@@ -1,0 +1,12 @@
+m=8 K=4 H=2: 120 escaleras r>=2; sin certificado de 1 bisagra: 10
+  [3, 7]/8: 1 bisagra -0.06250; 2 bisagras 0.00608 en [5, 27]/16 OK
+  [4, 7]/8: 1 bisagra -0.02946; 2 bisagras 0.00433 en [11, 26]/16 OK
+  [2, 5, 7]/8: 1 bisagra -0.01690; 2 bisagras 0.00758 en [2, 19]/16 OK
+  [3, 6, 7]/8: 1 bisagra -0.10079; 2 bisagras 0.00862 en [6, 23]/16 OK
+  [2, 3, 6, 7]/8: 1 bisagra -0.00071; 2 bisagras 0.00329 en [1, 22]/16 OK
+  [4, 6, 7]/8: 1 bisagra -0.03409; 2 bisagras 0.00164 en [12, 22]/16 OK
+  [2, 4, 6, 7]/8: 1 bisagra -0.08714; 2 bisagras 0.00537 en [3, 23]/16 OK
+  [3, 5, 6, 7]/8: 1 bisagra -0.08232; 2 bisagras 0.01172 en [7, 19]/16 OK
+  [2, 3, 5, 6, 7]/8: 1 bisagra -0.00160; 2 bisagras 0.00000 en [3, 7]/16 OK
+  [2, 4, 5, 6, 7]/8: 1 bisagra -0.03125; 2 bisagras 0.00719 en [2, 15]/16 OK
+RESUMEN m=8: sin certificado de 2 bisagras: 0

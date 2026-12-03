@@ -1,0 +1,136 @@
+m=12 K=3 H=2: 2036 escaleras r>=2; sin certificado de 1 bisagra: 134
+  [4, 10]/12: 1 bisagra -0.03260; 2 bisagras 0.00003 en [4, 38]/24 OK
+  [5, 10]/12: 1 bisagra -0.01329; 2 bisagras 0.00105 en [10, 38]/24 OK
+  [4, 8, 10]/12: 1 bisagra -0.04280; 2 bisagras 0.00527 en [7, 29]/24 OK
+  [4, 9, 10]/12: 1 bisagra -0.03009; 2 bisagras 0.00866 en [4, 34]/24 OK
+  [5, 9, 10]/12: 1 bisagra -0.08284; 2 bisagras 0.00746 en [10, 34]/24 OK
+  [6, 9, 10]/12: 1 bisagra -0.00532; 2 bisagras 0.00166 en [16, 29]/24 OK
+  [3, 6, 9, 10]/12: 1 bisagra -0.06586; 2 bisagras 0.00176 en [4, 29]/24 OK
+  [4, 7, 9, 10]/12: 1 bisagra -0.05614; 2 bisagras 0.00397 en [7, 27]/24 OK
+  [4, 8, 9, 10]/12: 1 bisagra -0.03083; 2 bisagras 0.00707 en [3, 30]/24 OK
+  [5, 8, 9, 10]/12: 1 bisagra -0.04444; 2 bisagras 0.00439 en [10, 29]/24 OK
+  [3, 5, 8, 9, 10]/12: 1 bisagra -0.03574; 2 bisagras 0.00263 en [2, 29]/24 OK
+  [3, 6, 8, 9, 10]/12: 1 bisagra -0.01294; 2 bisagras 0.00051 en [1, 24]/24 OK
+  [4, 7, 8, 9, 10]/12: 1 bisagra -0.02999; 2 bisagras 0.00042 en [4, 24]/24 OK
+  [3, 5, 7, 8, 9, 10]/12: 1 bisagra -0.02009; 2 bisagras 0.00660 en [3, 20]/24 OK
+  [4, 11]/12: 1 bisagra -0.02412; 2 bisagras 0.00528 en [5, 43]/24 OK
+  [5, 11]/12: 1 bisagra -0.07083; 2 bisagras 0.00253 en [10, 43]/24 OK
+  [6, 11]/12: 1 bisagra -0.06139; 2 bisagras 0.00592 en [16, 43]/24 OK
+  [7, 11]/12: 1 bisagra -0.04405; 2 bisagras 0.00201 en [21, 43]/24 OK
+  [3, 7, 11]/12: 1 bisagra -0.02415; 2 bisagras 0.00694 en [3, 42]/24 OK
+  [8, 11]/12: 1 bisagra -0.02030; 2 bisagras 0.00089 en [27, 42]/24 OK
+  [3, 8, 11]/12: 1 bisagra -0.02635; 2 bisagras 0.00365 en [3, 36]/24 OK
+  [4, 8, 11]/12: 1 bisagra -0.04978; 2 bisagras 0.00690 en [9, 36]/24 OK
+  [5, 8, 11]/12: 1 bisagra -0.01368; 2 bisagras 0.00633 en [14, 41]/24 OK
+  [4, 9, 11]/12: 1 bisagra -0.06123; 2 bisagras 0.00325 en [7, 35]/24 OK
+  [5, 9, 11]/12: 1 bisagra -0.11060; 2 bisagras 0.00653 en [13, 35]/24 OK
+  [3, 5, 9, 11]/12: 1 bisagra -0.00347; 2 bisagras 0.00023 en [2, 35]/24 OK
+  [6, 9, 11]/12: 1 bisagra -0.04350; 2 bisagras 0.00384 en [18, 35]/24 OK
+  [3, 6, 9, 11]/12: 1 bisagra -0.06800; 2 bisagras 0.00515 en [5, 35]/24 OK
+  [3, 7, 9, 11]/12: 1 bisagra -0.02826; 2 bisagras 0.00036 en [3, 27]/24 OK
+  [4, 7, 9, 11]/12: 1 bisagra -0.05213; 2 bisagras 0.00834 en [10, 26]/24 OK
+  [4, 8, 9, 11]/12: 1 bisagra -0.05636; 2 bisagras 0.00416 en [5, 30]/24 OK
+  [3, 4, 8, 9, 11]/12: 1 bisagra -0.00637; 2 bisagras 0.01021 en [1, 30]/24 OK
+  [5, 8, 9, 11]/12: 1 bisagra -0.05114; 2 bisagras 0.00056 en [11, 30]/24 OK
+  [3, 5, 8, 9, 11]/12: 1 bisagra -0.04426; 2 bisagras 0.00772 en [3, 30]/24 OK
+  [3, 6, 8, 9, 11]/12: 1 bisagra -0.02431; 2 bisagras 0.01046 en [3, 23]/24 OK
+  [2, 4, 6, 8, 9, 11]/12: 1 bisagra -0.00391; 2 bisagras 0.00139 en [1, 22]/24 OK
+  [4, 7, 8, 9, 11]/12: 1 bisagra -0.03889; 2 bisagras 0.00535 en [5, 25]/24 OK
+  [4, 10, 11]/12: 1 bisagra -0.03670; 2 bisagras 0.00005 en [5, 39]/24 OK
+  [5, 10, 11]/12: 1 bisagra -0.12203; 2 bisagras 0.00339 en [11, 39]/24 OK
+  [4, 5, 10, 11]/12: 1 bisagra -0.08444; 2 bisagras 0.00580 en [6, 39]/24 OK
+  [6, 10, 11]/12: 1 bisagra -0.19071; 2 bisagras 0.00666 en [17, 39]/24 OK
+  [3, 6, 10, 11]/12: 1 bisagra -0.02383; 2 bisagras 0.00878 en [2, 39]/24 OK
+  [4, 6, 10, 11]/12: 1 bisagra -0.11806; 2 bisagras 0.00855 en [7, 39]/24 OK
+  [5, 6, 10, 11]/12: 1 bisagra -0.04777; 2 bisagras 0.00139 en [12, 38]/24 OK
+  [7, 10, 11]/12: 1 bisagra -0.10600; 2 bisagras 0.00307 en [22, 39]/24 OK
+  [3, 7, 10, 11]/12: 1 bisagra -0.06305; 2 bisagras 0.00941 en [4, 39]/24 OK
+  [4, 7, 10, 11]/12: 1 bisagra -0.20566; 2 bisagras 0.01361 en [10, 38]/24 OK
+  [3, 4, 7, 10, 11]/12: 1 bisagra -0.01423; 2 bisagras 0.00394 en [1, 40]/24 OK
+  [5, 7, 10, 11]/12: 1 bisagra -0.09062; 2 bisagras 0.00376 en [13, 39]/24 OK
+  [3, 5, 7, 10, 11]/12: 1 bisagra -0.05208; 2 bisagras 0.00437 en [4, 39]/24 OK
+  [6, 7, 10, 11]/12: 1 bisagra -0.00797; 2 bisagras 0.01121 en [18, 38]/24 OK
+  [3, 6, 7, 10, 11]/12: 1 bisagra -0.07871; 2 bisagras 0.00525 en [7, 22]/24 OK
+  [8, 10, 11]/12: 1 bisagra -0.02456; 2 bisagras 0.00664 en [28, 39]/24 OK
+  [3, 8, 10, 11]/12: 1 bisagra -0.03420; 2 bisagras 0.00587 en [4, 35]/24 OK
+  [4, 8, 10, 11]/12: 1 bisagra -0.12896; 2 bisagras 0.00133 en [9, 35]/24 OK
+  [5, 8, 10, 11]/12: 1 bisagra -0.19717; 2 bisagras 0.00009 en [15, 34]/24 OK
+  [2, 5, 8, 10, 11]/12: 1 bisagra -0.00267; 2 bisagras 0.00683 en [1, 34]/24 OK
+  [3, 5, 8, 10, 11]/12: 1 bisagra -0.12564; 2 bisagras 0.00319 en [5, 35]/24 OK
+  [4, 5, 8, 10, 11]/12: 1 bisagra -0.03704; 2 bisagras 0.00095 en [8, 29]/24 OK
+  [6, 8, 10, 11]/12: 1 bisagra -0.06778; 2 bisagras 0.00319 en [20, 37]/24 OK
+  [1, 6, 8, 10, 11]/12: 1 bisagra -0.01711; 2 bisagras 0.00229 en [18, 35]/24 OK
+  [2, 6, 8, 10, 11]/12: 1 bisagra -0.04314; 2 bisagras 0.00427 en [18, 39]/24 OK
+  [3, 6, 8, 10, 11]/12: 1 bisagra -0.14641; 2 bisagras 0.00560 en [8, 35]/24 OK
+  [4, 6, 8, 10, 11]/12: 1 bisagra -0.10234; 2 bisagras 0.00184 en [12, 34]/24 OK
+  [2, 4, 6, 8, 10, 11]/12: 1 bisagra -0.06387; 2 bisagras 0.00302 en [3, 35]/24 OK
+  [3, 7, 8, 10, 11]/12: 1 bisagra -0.00678; 2 bisagras 0.00447 en [1, 27]/24 OK
+  [4, 7, 8, 10, 11]/12: 1 bisagra -0.11203; 2 bisagras 0.00405 en [8, 27]/24 OK
+  [3, 4, 7, 8, 10, 11]/12: 1 bisagra -0.05811; 2 bisagras 0.00301 en [4, 27]/24 OK
+  [5, 7, 8, 10, 11]/12: 1 bisagra -0.00527; 2 bisagras 0.00174 en [14, 24]/24 OK
+  [3, 5, 7, 8, 10, 11]/12: 1 bisagra -0.08699; 2 bisagras 0.00488 en [7, 23]/24 OK
+  [4, 9, 10, 11]/12: 1 bisagra -0.05411; 2 bisagras 0.00158 en [6, 35]/24 OK
+  [5, 9, 10, 11]/12: 1 bisagra -0.15313; 2 bisagras 0.00541 en [12, 35]/24 OK
+  [3, 5, 9, 10, 11]/12: 1 bisagra -0.02116; 2 bisagras 0.00589 en [2, 35]/24 OK
+  [4, 5, 9, 10, 11]/12: 1 bisagra -0.16427; 2 bisagras 0.00407 en [7, 36]/24 OK
+  [3, 4, 5, 9, 10, 11]/12: 1 bisagra -0.04304; 2 bisagras 0.00796 en [2, 37]/24 OK
+  [6, 9, 10, 11]/12: 1 bisagra -0.19753; 2 bisagras 0.01041 en [18, 35]/24 OK
+  [3, 6, 9, 10, 11]/12: 1 bisagra -0.08785; 2 bisagras 0.01156 en [5, 35]/24 OK
+  [4, 6, 9, 10, 11]/12: 1 bisagra -0.22496; 2 bisagras 0.01012 en [9, 35]/24 OK
+  [3, 4, 6, 9, 10, 11]/12: 1 bisagra -0.07099; 2 bisagras 0.00143 en [3, 34]/24 OK
+  [5, 6, 9, 10, 11]/12: 1 bisagra -0.09976; 2 bisagras 0.00664 en [13, 36]/24 OK
+  [2, 5, 6, 9, 10, 11]/12: 1 bisagra -0.04874; 2 bisagras 0.00278 en [2, 35]/24 OK
+  [3, 5, 6, 9, 10, 11]/12: 1 bisagra -0.08406; 2 bisagras 0.00343 en [5, 36]/24 OK
+  [7, 9, 10, 11]/12: 1 bisagra -0.05920; 2 bisagras 0.00407 en [23, 35]/24 OK
+  [3, 7, 9, 10, 11]/12: 1 bisagra -0.07336; 2 bisagras 0.00278 en [6, 31]/24 OK
+  [4, 7, 9, 10, 11]/12: 1 bisagra -0.19918; 2 bisagras 0.00484 en [11, 32]/24 OK
+  [3, 4, 7, 9, 10, 11]/12: 1 bisagra -0.07859; 2 bisagras 0.00202 en [3, 32]/24 OK
+  [5, 7, 9, 10, 11]/12: 1 bisagra -0.16043; 2 bisagras 0.00424 en [15, 35]/24 OK
+  [1, 5, 7, 9, 10, 11]/12: 1 bisagra -0.02778; 2 bisagras 0.00081 en [9, 34]/24 OK
+  [2, 5, 7, 9, 10, 11]/12: 1 bisagra -0.08333; 2 bisagras 0.00043 en [4, 32]/24 OK
+  [3, 5, 7, 9, 10, 11]/12: 1 bisagra -0.24306; 2 bisagras 0.00756 en [7, 35]/24 OK
+  [4, 5, 7, 9, 10, 11]/12: 1 bisagra -0.05717; 2 bisagras 0.00304 en [10, 34]/24 OK
+  [2, 4, 5, 7, 9, 10, 11]/12: 1 bisagra -0.07312; 2 bisagras 0.00311 en [2, 36]/24 OK
+  [6, 7, 9, 10, 11]/12: 1 bisagra -0.00476; 2 bisagras 0.00376 en [19, 35]/24 OK
+  [2, 6, 7, 9, 10, 11]/12: 1 bisagra -0.00295; 2 bisagras 0.00264 en [1, 24]/24 OK
+  [3, 6, 7, 9, 10, 11]/12: 1 bisagra -0.07731; 2 bisagras 0.00353 en [7, 24]/24 OK
+  [4, 6, 7, 9, 10, 11]/12: 1 bisagra -0.07639; 2 bisagras 0.00500 en [12, 29]/24 OK
+  [2, 4, 6, 7, 9, 10, 11]/12: 1 bisagra -0.07048; 2 bisagras 0.00954 en [4, 23]/24 OK
+  [3, 4, 6, 7, 9, 10, 11]/12: 1 bisagra -0.02023; 2 bisagras 0.00261 en [7, 29]/24 OK
+  [3, 5, 6, 7, 9, 10, 11]/12: 1 bisagra -0.01667; 2 bisagras 0.00289 en [4, 16]/24 OK
+  [3, 8, 9, 10, 11]/12: 1 bisagra -0.00216; 2 bisagras 0.00432 en [1, 31]/24 OK
+  [4, 8, 9, 10, 11]/12: 1 bisagra -0.07653; 2 bisagras 0.00267 en [7, 31]/24 OK
+  [3, 4, 8, 9, 10, 11]/12: 1 bisagra -0.03157; 2 bisagras 0.00237 en [2, 32]/24 OK
+  [5, 8, 9, 10, 11]/12: 1 bisagra -0.19222; 2 bisagras 0.00692 en [13, 31]/24 OK
+  [3, 5, 8, 9, 10, 11]/12: 1 bisagra -0.08336; 2 bisagras 0.00231 en [4, 32]/24 OK
+  [4, 5, 8, 9, 10, 11]/12: 1 bisagra -0.19132; 2 bisagras 0.00700 en [9, 31]/24 OK
+  [3, 4, 5, 8, 9, 10, 11]/12: 1 bisagra -0.08163; 2 bisagras 0.01427 en [5, 31]/24 OK
+  [6, 8, 9, 10, 11]/12: 1 bisagra -0.07540; 2 bisagras 0.01313 en [19, 31]/24 OK
+  [2, 6, 8, 9, 10, 11]/12: 1 bisagra -0.00502; 2 bisagras 0.00319 en [1, 28]/24 OK
+  [3, 6, 8, 9, 10, 11]/12: 1 bisagra -0.11787; 2 bisagras 0.00400 en [6, 31]/24 OK
+  [4, 6, 8, 9, 10, 11]/12: 1 bisagra -0.23611; 2 bisagras 0.01325 en [11, 31]/24 OK
+  [2, 4, 6, 8, 9, 10, 11]/12: 1 bisagra -0.05009; 2 bisagras 0.00091 en [2, 31]/24 OK
+  [3, 4, 6, 8, 9, 10, 11]/12: 1 bisagra -0.14354; 2 bisagras 0.00967 en [6, 30]/24 OK
+  [5, 6, 8, 9, 10, 11]/12: 1 bisagra -0.03071; 2 bisagras 0.01292 en [15, 31]/24 OK
+  [1, 5, 6, 8, 9, 10, 11]/12: 1 bisagra -0.00298; 2 bisagras 0.00038 en [8, 25]/24 OK
+  [2, 5, 6, 8, 9, 10, 11]/12: 1 bisagra -0.05060; 2 bisagras 0.00269 en [4, 25]/24 OK
+  [3, 5, 6, 8, 9, 10, 11]/12: 1 bisagra -0.14398; 2 bisagras 0.01248 en [8, 31]/24 OK
+  [2, 3, 5, 6, 8, 9, 10, 11]/12: 1 bisagra -0.05803; 2 bisagras 0.00095 en [2, 30]/24 OK
+  [2, 4, 5, 6, 8, 9, 10, 11]/12: 1 bisagra -0.02254; 2 bisagras 0.00099 en [2, 15]/24 OK
+  [3, 7, 8, 9, 10, 11]/12: 1 bisagra -0.01242; 2 bisagras 0.00311 en [2, 27]/24 OK
+  [4, 7, 8, 9, 10, 11]/12: 1 bisagra -0.10932; 2 bisagras 0.00443 en [8, 27]/24 OK
+  [3, 4, 7, 8, 9, 10, 11]/12: 1 bisagra -0.09184; 2 bisagras 0.00185 en [4, 28]/24 OK
+  [5, 7, 8, 9, 10, 11]/12: 1 bisagra -0.09824; 2 bisagras 0.00772 en [14, 27]/24 OK
+  [2, 5, 7, 8, 9, 10, 11]/12: 1 bisagra -0.00799; 2 bisagras 0.00192 en [1, 26]/24 OK
+  [3, 5, 7, 8, 9, 10, 11]/12: 1 bisagra -0.16524; 2 bisagras 0.00240 en [7, 26]/24 OK
+  [4, 5, 7, 8, 9, 10, 11]/12: 1 bisagra -0.06429; 2 bisagras 0.00573 en [11, 26]/24 OK
+  [2, 4, 5, 7, 8, 9, 10, 11]/12: 1 bisagra -0.10241; 2 bisagras 0.00003 en [3, 27]/24 OK
+  [3, 4, 5, 7, 8, 9, 10, 11]/12: 1 bisagra -0.00841; 2 bisagras 0.00066 en [7, 21]/24 OK
+  [3, 6, 7, 8, 9, 10, 11]/12: 1 bisagra -0.03065; 2 bisagras 0.00309 en [3, 23]/24 OK
+  [4, 6, 7, 8, 9, 10, 11]/12: 1 bisagra -0.10389; 2 bisagras 0.01698 en [10, 23]/24 OK
+  [2, 4, 6, 7, 8, 9, 10, 11]/12: 1 bisagra -0.02360; 2 bisagras 0.00014 en [1, 23]/24 OK
+  [3, 4, 6, 7, 8, 9, 10, 11]/12: 1 bisagra -0.09933; 2 bisagras 0.00131 en [7, 21]/24 OK
+  [2, 3, 4, 6, 7, 8, 9, 10, 11]/12: 1 bisagra -0.03733; 2 bisagras 0.00711 en [2, 23]/24 OK
+  [3, 5, 6, 7, 8, 9, 10, 11]/12: 1 bisagra -0.06471; 2 bisagras 0.00821 en [5, 19]/24 OK
+  [2, 3, 5, 6, 7, 8, 9, 10, 11]/12: 1 bisagra -0.02147; 2 bisagras 0.00345 en [1, 19]/24 OK
+RESUMEN m=12: sin certificado de 2 bisagras: 0

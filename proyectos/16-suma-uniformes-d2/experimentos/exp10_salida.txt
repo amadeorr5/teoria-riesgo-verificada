@@ -1,0 +1,1 @@
+tres bisagras: margen certificado (conservador, malla 1/64) 0.010586 con bisagras [24, 63, 87]/64, coef [-0.     -0.      4.5714  2.1769  7.5018]

@@ -1,0 +1,3 @@
+general (todas las bisagras en nodos 1/128): cota sup. del margen 0.066002
+una bisagra: max cota sup. -0.231654
+dos bisagras en 1/64: max cota sup. del margen -0.004319 en [28, 93]

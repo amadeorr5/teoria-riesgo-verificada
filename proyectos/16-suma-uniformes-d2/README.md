@@ -39,9 +39,23 @@ Forma equivalente que usamos: con f = π_S (la función stop-loss), la cota pide
   - El optimizador es Nelder–Mead, así que esto es una cota inferior de lo que se puede certificar.
 - [N] `exp05_bisagras_muestra.py`, con 60 escaleras al azar en 1/20: el optimizador no encontró certificado de dos bisagras para [14,19]/20. Esa escalera tiene saltos no crecientes, y el Thm "gaps" del paper le da un certificado de dos bisagras con margen 0,0057 > 0, así que el fallo es del optimizador. La conjetura "dos bisagras bastan" **no** queda bien testeada.
 
+- [N] `exp06_bisagras_lp.py` reemplaza a Nelder–Mead por un LP exacto y conservador. Las bisagras van en la grilla 1/(2m); los nodos están en 1/(Km) y contienen los umbrales ξ y las bisagras. En cada celda (N − φ)⁺ es convexa, así que el trapecio la acota por arriba, y un margen ≥ 0 del LP es un certificado válido de la escalera (salvo redondeo de punto flotante, del orden de 10⁻⁹).
+  - Primero se prueba con una bisagra; las escaleras que no se certifican así pasan al LP con dos.
+  - **m = 8** (K = 4): 120 escaleras con r ≥ 2. Una bisagra certifica 110; las 10 restantes se certifican con dos (`exp06_m8.txt`).
+  - **m = 12** (K = 3), enumeración completa: 2036 escaleras con r ≥ 2. Una bisagra certifica 1902; las 134 restantes se certifican todas con dos (`exp06_m12.txt`).
+  - **m = 16** (K = 3), muestras al azar: en 400 escaleras, una bisagra certifica 380 y las 20 restantes se certifican con dos (`exp06_m16_muestra.txt`).
+  - En otra muestra de 1998 escaleras, una bisagra certifica 1905, dos certifican 92 de las 93 restantes, y **una no se certifica**: [4, 8, 10, 12, 13, 14, 15]/16 (`exp06_m16_muestra2.txt`).
+- **La escalera [4,8,10,12,13,14,15]/16 no admite certificado de dos bisagras [N]** (`exp07`–`exp10`).
+  - **La cota vale.** El margen verdadero es ≈ 0,066 (LP primal con malla 1/128). Un certificado convexo general da 0,063 (conservador) y ≤ 0,066 (cota superior).
+  - **Dos bisagras no alcanzan.** Para φ con bisagras fijas en nodos, la regla del punto medio da, por Jensen, una **cota superior** del margen. Con todos los pares de bisagras en 1/64 (malla 1/128) el máximo es −0,0043. Refinando en 1/256 alrededor de los seis mejores pares, el máximo es −0,0049, en (112, 372)/256.
+  - La cota superior es rigurosa para bisagras en la grilla 1/256 (salvo punto flotante). Para posiciones fuera de la grilla sólo se apoya en la continuidad, que no está demostrada.
+  - **Tres bisagras sí alcanzan.** Con bisagras en (24, 63, 87)/64 el LP conservador da un margen de +0,0106, que es un certificado válido.
+  - Las posiciones de las bisagras no siguen una fórmula visible. Además, el script se detiene en el primer par que certifica, así que las posiciones listadas no son canónicas.
+
 ## Conjeturas
 - [C] La respuesta al Problema 5.1 es sí. Sólo hay evidencia numérica, la misma dirección que el paper.
-- [C] Para cada escalera hay un certificado convexo con a lo sumo dos bisagras. Lo apoya m = 8 (120/120). Si fuera cierto, reduciría el problema a una familia de 4 parámetros por escalera.
+- ~~[C] Alcanzan dos bisagras.~~ **Refutada numéricamente [N]** por [4,8,10,12,13,14,15]/16, que necesita tres. Vale en todas las escaleras de 1/8 y 1/12 (enumeración completa con el LP exacto).
+- [C] Pregunta abierta: ¿crece con r el número de bisagras necesario? Si fuera así, un certificado uniforme tendría que tener tantas bisagras como escalones, como el del Thm "gaps" del paper.
 
 ## Decisiones
 - 2026-12-03: elegido R5 porque R23 y R26 se trabaron (ver INTENTOS) y R5 era el ítem del PLAN sin proyecto con mejor prioridad. No se escribe nada a los autores; eso lo decide Amadeo.

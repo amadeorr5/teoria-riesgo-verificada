@@ -1,0 +1,4 @@
+primal (malla 1/64): max = 4.432308, B = 4.500000, margen = 0.067692
+primal (malla 1/128): max = 4.433998, B = 4.500000, margen = 0.066002
+certificado con todas las bisagras de la malla 1/64: margen 0.063032
+k=2, K=4, H=4: mejor margen -0.006505 con bisagras [28, 93]/64, coef [-0.      0.      5.9077 10.0923]

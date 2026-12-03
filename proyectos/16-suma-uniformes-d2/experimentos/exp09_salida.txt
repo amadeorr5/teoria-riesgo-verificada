@@ -1,0 +1,6 @@
+candidato [28, 91]/64 (cota -0.00155) -> refinado: cota sup. -0.004940 en (112, 372)/256
+candidato [28, 94]/64 (cota -0.00346) -> refinado: cota sup. -0.004940 en (112, 372)/256
+candidato [27, 88]/64 (cota -0.00448) -> refinado: cota sup. -0.005446 en (108, 360)/256
+candidato [25, 91]/64 (cota -0.01256) -> refinado: cota sup. -0.005236 en (108, 363)/256
+candidato [24, 88]/64 (cota -0.01377) -> refinado: cota sup. -0.007270 en (104, 357)/256
+candidato [31, 94]/64 (cota -0.01774) -> refinado: cota sup. -0.006068 en (116, 373)/256
