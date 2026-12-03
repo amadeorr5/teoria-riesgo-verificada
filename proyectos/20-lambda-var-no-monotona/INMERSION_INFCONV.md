@@ -12,6 +12,13 @@ Responde la pregunta [C] de `CARACTERIZACION_GENERAL.md` §4. Ese archivo no se 
 
 Se cumplen todas las hipótesis de la Proposición 8 de Liu–Schied salvo la monotonía de Λ₂, que falla en un único punto.
 
+> **Advertencia sobre convenciones** (revisión 4).
+> - La muesca de un punto importa sólo porque los agentes usan la convención débil "≤" de la definición del paper: ΛᵢVaR(X) = inf{x : ℙᵢ(X > x) ≤ Λᵢ(x)}.
+> - Si los agentes usan desigualdad estricta, los conjuntos {Λ₂ > v} sólo pierden y₀ cuando es interior. La muesca se vuelve invisible y el ejemplo se reduce al caso monótono Λ₂ ≡ Λ₁.
+> - Con la forma sup en los agentes no está analizado.
+> - Por eso el Teorema 6 es un enunciado sobre la convención del paper. El Teorema 1 (jorobas) es el robusto.
+> - Del lado de la representación, en cambio, el Teorema 6 sí es robusto: ver §4.
+
 Consecuencias:
 - La respuesta a la pregunta abierta es **no**: el anidamiento no alcanza en el marco no atómico del paper.
 - La obstrucción lexicográfica de la Proposición 4 aparece en una inf-convolución concreta.
@@ -47,7 +54,7 @@ Decimos que E es **aceptable en x** si existen F ⊆ E y x₁ con ℙ₁(F) ≤ 
   - Si E es aceptable en x ∈ [c, c+k) con (F, x₁) y x₂ = x − x₁, se toma X₁ = x₁ − (x − c) + (k + x − c)·1_F y X₂ = X − X₁.
   - Fuera de E, X₂ = x₂. En F, X₂ = x₂ − (x − c) ≤ x₂. En E∖F, X₂ = x₂ + k. Por lo tanto {X₂ > x₂} = E∖F.
   - Además {X₁ > x₁} = F, porque k > x − c. Entonces ρ₁(X₁) + ρ₂(X₂) ≤ x₁ + x₂ = x.
-  - La asignación (X, 0) da ρ ≤ c + k. □
+  - La asignación (X, 0) da ρ ≤ c + k. En efecto, ρ₂(0) = 0: para y < 0 la cola es Ω y ℙ₂(Ω) = 1 > M ≥ Λ₂(y), y para y ≥ 0 la cola es ∅. Y ρ₁(X) ≤ c + k, porque en c + k la cola es ∅ y 0 ≤ δ ≤ Λ₁. □
 
 **Ω nunca es aceptable.** Si ℙ₁(F) ≤ M, entonces ℙ₂(F) ≤ (3/2)M = 21/40, así que ℙ₂(Ω∖F) ≥ 19/40 > M ≥ Λ₂.
 
@@ -70,7 +77,7 @@ Sea E = L' ∪ R' con L' ⊆ L, R' ⊆ R, l = |L'|, r = |R'| (medida de Lebesgue
 - Por lo tanto todo aporte con F ≠ R' (en medida) está en (−∞, a_E).
 - El aporte de F = R' es (−∞, −r] + L²_v. Esto es (−∞, a_E] si −v ∈ L²_v, es decir si v ≠ v₀, y (−∞, a_E) si v = v₀. Para v = v₀, L²_{v₀} = (−∞, −v₀) acumula en −v₀ por izquierda. □
 
-Así **todos** los S_E son semirrectas izquierdas, abiertas o cerradas, o ℝ, o ∅. Para los E que no cumplen (H) se aplica el mismo análisis, sin la forma exacta. En particular los S_E están anidados, y sus regularizados también.
+**Todo S_E, también fuera de (H), es ℝ, ∅ o una semirrecta izquierda.** Cada aporte L¹_u + L²_{v'} es ℝ, ∅ o una semirrecta izquierda: L¹_u es ℝ, ∅ o (−∞, −u]; L²_{v'} es ℝ, ∅ o una semirrecta izquierda menos a lo sumo el punto y₀; y el punto faltante, o es interior (y desaparece en la suma con una semirrecta), o el otro sumando es ℝ. Una unión de semirrectas izquierdas es ℝ, ∅ o una semirrecta izquierda. Por eso los S_E están anidados, y sus regularizados también.
 
 ## 4. Prueba del Teorema 6
 
@@ -86,7 +93,7 @@ Así **todos** los S_E son semirrectas izquierdas, abiertas o cerradas, o ℝ, o
   - ρ(a + k·1_{C_a}) = a;
   - ρ(a + k·1_{O_a}) = a + k;
   - para c < a y c + k ≤ a, ρ(c + k·1_{O_a}) = c y ρ(c + k·1_{C_a}) = c;
-  - para c ∈ (a, a + k) cualquiera, ρ(c + k'·1_{C_a}) = c + k', porque S_{C_a} ∩ [c, ∞) = ∅.
+  - para todo c > a y todo k > 0, ρ(c + k·1_{C_a}) = c + k, porque S_{C_a} ∩ [c, ∞) = ∅. Esto se usa abajo con a' en lugar de a.
 - **Supongamos ρ = ΛVaR^w.**
   - Como ρ(c) = c, nunca vale w(Ω) ≤ Λ(y): si valiera en y, entonces ΛVaR^w(X) ≤ y para todo X.
   - De ρ(a + k·1_{O_a}) = a + k: w(O_a) > Λ(y) para todo y ∈ [a, a+k).
@@ -96,6 +103,15 @@ Así **todos** los S_E son semirrectas izquierdas, abiertas o cerradas, o ℝ, o
     - ρ(c + k·1_{C_{a'}}) = c + k da w(C_{a'}) > Λ(y).
     - Entonces **w(O_a) < w(C_{a'})**.
 - **Conclusión.** Los intervalos (w(C_a), w(O_a)), con a ∈ [−1/2, −9/20], son no vacíos y disjuntos dos a dos: hay incontables. Absurdo. □
+
+**Robustez del lado de la representación** (revisión 4). Con ρ fijo, tampoco es representable en las otras tres formas. Es la misma cadena incontable, con ventanas semiabiertas distintas.
+- **inf con desigualdad estricta**, inf{x : w(X > x) < Λ(x)}: w(O_a) ≥ Λ en [a, a+k), y w(C_a) < Λ(y) para algún y. Lo análogo vale con a'.
+- **Con {X ≥ x}:** las ventanas pasan a (a, a+k].
+- **ΛVaR^{+,w}:**
+  - ρ(c) = c da Λ > w(∅) en todo punto;
+  - ρ(a + k·1_{C_a}) = a da w(C_a) < Λ en (a, a+k);
+  - ρ(a + k·1_{O_a}) = a + k da yₙ ↑ a + k con w(O_a) ≥ Λ(yₙ);
+  - entonces w(C_a) < w(O_a), y lo análogo con a' < a.
 
 ## 5. Comentarios
 
@@ -108,4 +124,5 @@ Así **todos** los S_E son semirrectas izquierdas, abiertas o cerradas, o ℝ, o
   - El Teorema 6 conserva el anidamiento y rompe la inmersión, con una muesca de un punto.
   - Por el Teorema 5 (con Ω nunca aceptable), son las dos únicas formas de fallar.
 - **Creencias homogéneas.** Si ℙ₁ = ℙ₂, el costo ∫_E min(1, g) no permite intercambiar r por v con la misma suma, y este mecanismo desaparece. Es consistente con Liu (2025) y con el Teorema 3.4 de Liu–Tsanakas–Wei.
-- **Rótulos.** Teorema 6 y Lemas 7 y 8 son [D], sin revisión independiente.
+- **Rótulos.** Teorema 6 y Lemas 7 y 8 son [D] y [N]: chequeo propio en `experimentos/exp02_teorema6.py`, y revisión independiente 4 (`revision_4.md`), exacta en 563 eventos y 21 valores de a.
+- **Alcance.** El "casi en todas partes" de esta sección depende de la convención débil de los agentes (ver la advertencia del §0).

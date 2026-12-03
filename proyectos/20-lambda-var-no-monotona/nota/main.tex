@@ -34,14 +34,14 @@
 \begin{document}
 
 \begin{abstract}
-Liu and Schied showed that the inf-convolution of Lambda Value-at-Risk functionals $\LVaR^{w_i}$ defined with capacities $w_i$ is again of the form $\LVaR^w$ when all the $\Lambda_i$ are monotone in the same direction, and asked whether this holds for non-monotone $\Lambda$. We show that it does not. With two agents whose beliefs are atomless, mutually equivalent probabilities and whose $\Lambda_i$ are step functions with values in $(0,1)$, the inf-convolution is not $\LVaR^w$ for any function $\Lambda$ and any capacity $w$, nor of the supremum form $\LVaR^{+,w}$. On a four-point space the same happens with two identical agents; this finite version is formalised in Lean~4 with Mathlib. The obstruction is that the sets of levels at which an event is acceptable must be nested for a $\LVaR^w$, while for an inf-convolution they are unions of Minkowski sums of level sets of the $\Lambda_i$. On a finite space we prove the converse: a functional induced by a family of downsets, with the whole space never acceptable, is a $\LVaR^w$ if and only if these sets, after right regularisation, are totally ordered by inclusion.
+Liu and Schied showed that the inf-convolution of Lambda Value-at-Risk functionals $\LVaR^{w_i}$ defined with capacities $w_i$ is again of the form $\LVaR^w$ when all the $\Lambda_i$ are monotone in the same direction, and asked whether this holds for non-monotone $\Lambda$. We show that it does not. With two agents whose beliefs are atomless, mutually equivalent probabilities and whose $\Lambda_i$ are step functions with values in $(0,1)$, the inf-convolution is not $\LVaR^w$ for any function $\Lambda$ and any capacity $w$, nor of the supremum form $\LVaR^{+,w}$. On a four-point space the same happens with two identical agents; this finite version is formalised in Lean~4 with Mathlib. The obstruction is that the sets of levels at which an event is acceptable must be nested for a $\LVaR^w$, while for an inf-convolution they are unions of Minkowski sums of level sets of the $\Lambda_i$. On a finite space we prove the converse: a functional induced by a family of downsets, with the whole space never acceptable, is a $\LVaR^w$ if and only if these sets, after right regularisation, are totally ordered by inclusion. On general spaces total order is not enough. The correct condition is that the chain embeds in $\R$, and we show that this can fail for an inf-convolution whose acceptance sets are nested half-lines. In that example one agent's $\Lambda$ is decreasing and the other's differs from it at a single point.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Theorem~\ref{thm:main} and Proposition~\ref{prop:robust} were checked in one internal adversarial review round, which reread the definitions in the \TeX{} source of arXiv:2511.00717v1 (the only version on 3 December 2026), tested every alternative convention for the endpoints of the intervals and for the form of the functional, and recomputed the four test values in exact rational arithmetic. Theorem~\ref{thm:finite} is checked in Lean. Theorem~\ref{thm:char} and Corollary~\ref{cor:infconv} were not part of that review. Open items for the author: (i) a new literature search; (ii) the case of infinite $\Omega$ in Theorem~\ref{thm:char}; (iii) the Lean file is in the project repository, which is not yet public.}}
+\textbf{DRAFT pending the author's reading.} Theorem~\ref{thm:main} and Proposition~\ref{prop:robust} were checked in one internal adversarial review round, which reread the definitions in the \TeX{} source of arXiv:2511.00717v1 (the only version on 3 December 2026), tested every alternative convention for the endpoints of the intervals and for the form of the functional, and recomputed the four test values in exact rational arithmetic. Theorem~\ref{thm:finite} is checked in Lean. Three further independent rounds reviewed the rest. Round~2 covered Theorem~\ref{thm:char}, Corollary~\ref{cor:infconv} and the Lean file, with an exhaustive check of the equivalence on all 5832 downset families over three points. Round~3 covered Lemma~\ref{lem:Agen}, Proposition~\ref{prop:lex} and Theorem~\ref{thm:emb}, executing the construction on chains of several order types. Round~4 covered Theorem~\ref{thm:notch}, checked exactly on 563 events and 21 values of $a$. Open items for the author: (i) a new literature search; (ii) whether the representation of Proposition~8 of \cite{LiuSchied2025} holds on infinite $\Omega$; (iii) the Lean file and scripts are in the project repository, which is not yet public.}}
 \end{center}
 
 \section{Introduction}
@@ -66,7 +66,7 @@ There are two atomless, mutually equivalent probabilities $\Prob_1,\Prob_2$ on $
 
 This is Theorem~\ref{thm:main} with Proposition~\ref{prop:robust}. All hypotheses of Proposition~8 of \cite{LiuSchied2025} hold except monotonicity. For heterogeneous probabilistic beliefs, Liu, Tsanakas and Wei \cite[\S3.1]{LTW2026} write that ``it is unclear what the inf-convolution of multiple $\LVaR$ under general heterogeneous beliefs is''. Their question asks what the inf-convolution is, not literally whether it is a $\LVaR$; in the reading of Liu and Schied, Theorem~\ref{thm:intro} gives a negative answer, even for equivalent atomless beliefs. For homogeneous beliefs and general $\Lambda$ the inf-convolution was described by Liu \cite{Liu2025} and by \cite[Theorem~3.4]{LTW2026}. Bellini and Liebrich \cite{BelliniLiebrich2026} study non-monotone $\Lambda$-quantiles, but not this inf-convolution.
 
-Section~\ref{sec:mech} explains the obstruction. Section~\ref{sec:main} gives the example, Section~\ref{sec:finite} the four-point version with identical agents and its formalisation, and Section~\ref{sec:char} the characterisation on finite spaces.
+Section~\ref{sec:mech} explains the obstruction. Section~\ref{sec:main} gives the example, Section~\ref{sec:finite} the four-point version with identical agents and its formalisation, Section~\ref{sec:char} the characterisation on finite spaces, Section~\ref{sec:general} the general case, and Section~\ref{sec:notch} an inf-convolution with nested acceptance sets that is still not a $\LVaR^w$.
 
 \section{The obstruction}\label{sec:mech}
 
@@ -80,7 +80,7 @@ For the inf-convolution, by Proposition~8 of \cite{LiuSchied2025}, $E$ is accept
 \[
 S_E=\bigcup_{E_1\cup\cdots\cup E_n=E}\bigl(L^1_{w_1(E_1)}+\cdots+L^n_{w_n(E_n)}\bigr),
 \]
-a union of Minkowski sums. If all $\Lambda_i$ are increasing, every $L^i_u$ is a half-line $[t,\infty)$ or $(t,\infty)$, so is every $S_E$, and half-lines in one direction are nested. If the $\Lambda_i$ have ``bumps'' in different places, two events can be acceptable on disjoint ranges of $x$, and nestedness fails. The test variables
+a union of Minkowski sums. If all $\Lambda_i$ are increasing, every $L^i_u$ is a half-line $[t,\infty)$ or $(t,\infty)$, $\emptyset$ or $\R$, so is every $S_E$, and such sets are nested. If the $\Lambda_i$ have ``bumps'' in different places, two events can be acceptable on disjoint ranges of $x$, and nestedness fails. The test variables
 \[
 X_E^c=c+\tfrac12\1_E,\qquad \{X_E^c>x\}=\begin{cases}\Omega,&x<c,\\ E,&c\le x<c+\frac12,\\ \emptyset,&x\ge c+\frac12,\end{cases}
 \]
@@ -173,7 +173,7 @@ In the setting of Theorem~\ref{thm:main}:
 \begin{proof}
 (1) Suppose $\rho=\LVaR^{+,w}$. Since $\rho(X_B^{10.5})=10.5$, no $x>10.5$ lies in $\{x:w(X_B^{10.5}>x)\ge\Lambda(x)\}$; on $(10.5,11)$ the tail event is $B$, so $w(B)<\Lambda(x)$ there, and $\Lambda>0=w(\emptyset)$ on $[11,\infty)$. Since $\rho(X_A^{10.5})=11$ and no $x\ge11$ belongs to the set for $X_A^{10.5}$ (the tail event is $\emptyset$), there are $x\in(10.5,11)$ with $w(A)\ge\Lambda(x)$. Hence $w(B)<w(A)$. The window $(100.5,101)$ gives $w(A)<w(B)$.
 \par (2) With the strict inequality the acceptance sets are still superlevel sets of one function. By $\rho(X_A^{10.5})=11$, $w(A)\ge\Lambda(x)$ on $[10.5,11)$; by $\rho(X_B^{10.5})=10.5$ there is $x\in[10.5,11)$ with $w(B)<\Lambda(x)$ (below $10.5$ the tail event is $\Omega$ and $1<\Lambda$ is impossible). So $w(B)<w(A)$, and the window $[100.5,101)$ gives the reverse. With $\{X\ge x\}$ the tail of $X_E^c$ is $\Omega$ for $x\le c$, $E$ for $c<x\le c+\frac12$ and $\emptyset$ beyond, and the same argument runs on the windows $(10.5,11)$ and $(100.5,101)$; step~1 of the proof of Theorem~\ref{thm:main} is unchanged.
-\par (3) The proofs above use only the four values of Lemma~\ref{lem:values} and the fact that $\Omega$ can never be covered. The internal review recomputed the four values for every choice of open, closed and half-open intervals and found them unchanged; $\Omega$ is never covered because $c_\Omega(1/5)=3/5>1/5$.
+\par (3) The proofs above use only the four values of Lemma~\ref{lem:values} and the fact that $\Omega$ can never be covered. The internal review recomputed the four values for the four uniform conventions (all intervals closed, all open, all half-open of either kind) and found them unchanged; mixed conventions follow by a sandwich argument, since the acceptance sets for a mixed choice lie between those of two uniform ones; $\Omega$ is never covered because $c_\Omega(1/5)=3/5>1/5$.
 \end{proof}
 
 \section{A finite version with identical agents}\label{sec:finite}
@@ -195,6 +195,8 @@ Here $w$ is not subadditive. With identical maxitive capacities one agent can ta
 \emph{Formalisation.} Theorem~\ref{thm:finite} is proved in Lean~4 with Mathlib, without \texttt{sorry}; \texttt{\#print axioms} shows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The functional is \texttt{lvar w $\Lambda$ X} $=\inf\{x:w(\{\omega:x<X\omega\})\le\Lambda(x)\}$ in the extended reals, with $\inf\emptyset=+\infty$ as in the definition; the inf-convolution is the infimum over all real allocations $(X_1,X-X_1)$; the file also proves that $w$ is a capacity and that $\Lambda$ takes values in $[\frac1{10},\frac12]\subset(0,1)$. The Lean statement is slightly stronger than Theorem~\ref{thm:finite} needs: $w'$ need not be normalised and $\Lambda'$ may take any real value.
 
 \section{When is the inf-convolution a \texorpdfstring{$\LVaR^w$}{LambdaVaR}? Finite spaces}\label{sec:char}
+
+Liu and Schied also ask whether ``an induced risk measure is always of the form $\LVaR^w$ for some $\Lambda\in\cH$ and a capacity $w$'' (line~369 of the \TeX{} source), and then treat only monotone families. Theorem~\ref{thm:char} answers this on finite spaces under (N2), and Theorem~\ref{thm:emb} on general spaces.
 
 Let $\Omega$ be finite and $\mathcal F=2^\Omega$. Let $(\cA_x)_{x\in\R}$ be downsets of $2^\Omega$ and $\rho_\cA(X)=\inf\{x:\{X>x\}\in\cA_x\}$. Assume
 \begin{enumerate}[label=(N\arabic*)]
@@ -252,11 +254,86 @@ On a finite space every capacity is continuous, so Proposition~8 of \cite{LiuSch
 \end{proof}
 
 \begin{remark}
-If all $\Lambda_i$ are increasing (or all decreasing), every $S_E$ is a half-line in the same direction, and Corollary~\ref{cor:infconv} recovers the finite-space case of Proposition~8 of \cite{LiuSchied2025} when $\Omega$ is never acceptable. In Theorem~\ref{thm:finite} the sets $S_A$ and $S_B$ are finite unions of closed intervals, so $S^*=S$, and they are not nested. The necessity direction (2)$\Rightarrow$(3) does not use finiteness of $\Omega$ and is the mechanism behind Theorem~\ref{thm:main}. Sufficiency for infinite $\Omega$, and the case where $\Omega$ is acceptable at some level, are left open.
+If all $\Lambda_i$ are increasing (or all decreasing), every $S_E$ is a half-line in the same direction, $\emptyset$ or $\R$. Corollary~\ref{cor:infconv} then recovers Proposition~8 of \cite{LiuSchied2025}, restricted to finite $\Omega$ and under (N2). Since $L^i_0=\R$, every event that a single agent can absorb at some level has $S_E=\R$; a failure of the chain needs events that are acceptable only when split. This explains why random instances almost never break it: the round~2 review found no failure among 288 random pairs satisfying (N2) on four points. In Theorem~\ref{thm:finite} the sets $S_A$ and $S_B$ are finite unions of closed intervals, so $S^*=S$, and they are not nested. The necessity direction (2)$\Rightarrow$(3) does not use finiteness of $\Omega$ and is the mechanism behind Theorem~\ref{thm:main}. The case where $\Omega$ is acceptable at some level is left open.
 \end{remark}
 
+\section{General spaces: nestedness is not enough}\label{sec:general}
+
+Now let $(\Omega,\mathcal F)$ be arbitrary, and let $(\cA_x)$ be downsets of $\mathcal F$ satisfying (N1)--(N2). Lemma~\ref{lem:B} holds verbatim, since it only uses two-valued variables, and Lemma~\ref{lem:A} survives with a different proof.
+
+\begin{lemma}\label{lem:Agen}
+$\rho_\cA=\rho_{\cA^*}$ on all random variables.
+\end{lemma}
+
+\begin{proof}
+$S_E\subseteq S^*_E$ gives $\rho_{\cA^*}\le\rho_\cA$. If $x\in S^*_{E}$ with $E=\{X>x\}$, there is $y\in S_E\cap[x,x+\varepsilon)$; since $\{X>y\}\subseteq E\in\cA_y$ and $\cA_y$ is a downset, $y$ is feasible for $\rho_\cA$, so $\rho_\cA(X)\le y<x+\varepsilon$.
+\end{proof}
+
+\begin{proposition}\label{prop:lex}
+Let $\Omega=[0,1)$ with its Borel sets and Lebesgue measure $m$, and rank events lexicographically by $r(E)=(m(E),\1_{0\in E})\in[0,1]\times\{0,1\}$, which is increasing under inclusion. Let $a:[0,1]\to[-\infty,\infty]$ be strictly decreasing with $a(0)=\infty$ and $a(1)=-\infty$, and put $S_E=(-\infty,a(s)]$ if $r(E)=(s,0)$ and $S_E=(-\infty,a(s))$ if $r(E)=(s,1)$. The induced $\rho_\cA$ satisfies (N1)--(N2) and its sets $S^*_E=S_E$ are totally ordered, but $\rho_\cA$ is not $\LVaR^w$ for any $w:\mathcal F\to\R$ and any $\Lambda:\R\to\R$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\rho_\cA=\LVaR^w$ with sets $S'_E=\{x:w(E)\le\Lambda(x)\}$. From $\rho_\cA(c)=c$ we get $S'_\Omega=\emptyset$ and $S'^*_\emptyset=\R$ (for $y<c$ the tail event is $\Omega$, so $S'_\emptyset$ must meet every $[c,c+\varepsilon)$); the latter is needed because $w$ is not assumed monotone. Lemma~\ref{lem:B} applied to both families gives $S'^*_E=S^*_E$. If $w(F)\le w(E)$ then $S'_E\subseteq S'_F$, hence $S^*_E\subseteq S^*_F$; so $S^*_F\subsetneq S^*_E$ forces $w(E)<w(F)$. With $E_s=(0,s]$ and $F_s=[0,s)$ we get $w(E_s)<w(F_s)<w(E_{s'})$ for $s<s'$, so the intervals $(w(E_s),w(F_s))$, $s\in(0,1)$, are uncountably many disjoint nonempty open intervals, which is impossible.
+\end{proof}
+
+The obstruction is order-theoretic. Say that (Emb) holds if $\mathcal C=\{S^*_E:E\in\mathcal F\}$ is totally ordered by inclusion and there is a strictly decreasing map $\varphi:\mathcal C\to\R$. By the classical representation theorem for total orders (Debreu; see \cite{BridgesMehta1995}), this holds if and only if $\mathcal C$ has a countable subset $\mathcal D$ such that $C\subsetneq C'$ in $\mathcal C$ implies $C\subseteq D\subseteq C'$ for some $D\in\mathcal D$.
+
+\begin{theorem}\label{thm:emb}
+Under (N1)--(N2), on any measurable space, the following are equivalent: (1) $\rho_\cA=\LVaR^w$ for a capacity $w$ and some $\Lambda\in\cH$; (2) $\rho_\cA=\LVaR^w$ for some $w:\mathcal F\to\R$ and $\Lambda:\R\to\R$; (3) (Emb) holds.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(2)$\Rightarrow$(3) is the argument of Proposition~\ref{prop:lex}: choosing one event per class, $\varphi(S^*_E)=w(E)$ is strictly decreasing.
+
+(3)$\Rightarrow$(1). Write $U_x=\{C\in\mathcal C:x\in C\}$, $V_x=\mathcal C\setminus U_x$, and $\lambda(x)=\sup\varphi(U_x)$. A point $x$ is \emph{problematic} if $U_x$ has no smallest element, $V_x$ has a largest element $C_0$, and $\varphi(C_0)=\lambda(x)$. It is of \emph{type~I} if some $D\in U_x$ leaves $x$ isolated from the right ($D\cap(x,x+\delta)=\emptyset$), and of type~II otherwise.
+
+\emph{Step 1.} The cuts $C_0$ produced by type~I candidates are countable. To each one assign a witness $x$, an isolating set $D\in\mathcal D\cap U_x$ (which exists by order density), and a rational $r\in(x,x+\delta)$. Two different cuts with the same pair $(D,r)$ would give two points of $D$ isolated from the right by intervals containing $r$, which is impossible.
+
+\emph{Step 2.} Adding $\sum_k2^{-k}\1[C\subseteq C_0^k]+\1[C\ne\R]$ to $\varphi$ and normalising affinely gives $\varphi_2:\mathcal C\to[0,1]$, strictly decreasing, with $\varphi_2(\R)=0$, $\varphi_2(\emptyset)=1$, a gap below every type~I cut, and $m_0=\inf_{C\ne\R}\varphi_2(C)>0$. With $\varphi_2$ there are no problematic points of type~I.
+
+\emph{Step 3.} Let $w(E)=\varphi_2(S^*_E)$, a capacity. Choose, for each $D\in\mathcal D$, a countable set $Z_D\subseteq D$ dense in $D$; enumerate $\bigcup_DZ_D=\{z_1,z_2,\dots\}$ and put $h(z_k)=1/k$ and $h=1$ elsewhere. Let $\Lambda(x)=\lambda(x)$ at non-problematic points, $\Lambda(x)=\lambda(x)-h(x)$ at problematic points, and finally $\Lambda:=\max(\Lambda,m_0/2)$. Then $\Lambda\in\cH$.
+
+\emph{Step 4.} With $S'_C=\{x:\varphi_2(C)\le\Lambda(x)\}$ one checks $S'^*_C=C$ for every $C\in\mathcal C$. First, $S'_C\subseteq C$, by cases on $U_x$ and $V_x$. Second, $C\subseteq S'^*_C$: this is immediate at non-problematic points. At a type~II point, take $D'\in U_x$ strictly inside $C$ and $D\in\mathcal D\cap U_x$ inside $D'$. The points of $Z_D$ accumulating at $x$ from the right have $\lambda\ge\varphi_2(D')$ and $h\to0$, so they eventually lie in $S'_C$. Lemma~\ref{lem:Agen} then gives $\LVaR^w=\rho_\cA$.
+
+The full proof is in the project file \texttt{CARACTERIZACION\_GENERAL.md}.
+\end{proof}
+
+On a finite space $\mathcal C$ is finite, so (Emb) reduces to total order and Theorem~\ref{thm:emb} contains Theorem~\ref{thm:char}. For the inf-convolution, Theorem~\ref{thm:emb} gives the analogue of Corollary~\ref{cor:infconv} on general spaces, \emph{provided} the representation of Proposition~8 of \cite{LiuSchied2025} as a downset-induced functional holds on that space. We checked that representation only on finite spaces.
+
+\section{The embedding can fail for inf-convolutions}\label{sec:notch}
+
+One might hope that (Emb) is automatic for inf-convolutions under the hypotheses of Proposition~8 of \cite{LiuSchied2025}, so that nestedness alone would characterise them. It is not.
+
+\begin{theorem}\label{thm:notch}
+Let $\Omega=[0,1)$, $L=[0,\frac12)$, $R=[\frac12,1)$, $\Prob_1$ Lebesgue measure, and $\Prob_2$ with density $\frac12$ on $L$ and $\frac32$ on $R$. Let $\delta=\frac1{100}$ and $M=\frac7{20}$, and let
+\[
+\Lambda_1(y)=\begin{cases}M,&y\le-M,\\-y,&-M\le y\le-\delta,\\\delta,&y\ge-\delta,\end{cases}
+\]
+which is decreasing. Let $\Lambda_2=\Lambda_1$ except at the single point $y_0=-\frac9{40}$, where $\Lambda_2(y_0)=\frac9{80}$. Then every acceptance set $S_E$ of $\rho=\LVaR_1^{\Prob_1}\infc\LVaR_2^{\Prob_2}$ is $\R$, $\emptyset$ or a left half-line, so the $S_E$ are nested. Nevertheless $\rho$ is not $\LVaR^w$, nor $\LVaR^{+,w}$, nor of the strict-inequality or $\{X\ge x\}$ forms, for any real $w$ and $\Lambda$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Write $L^i_u=\{\Lambda_i\ge u\}$. Then $L^1_u=(-\infty,-u]$ for $\delta<u\le M$, while $L^2_{v_0}=(-\infty,-v_0)$ with $v_0=\frac9{40}$. This is the only level at which the supremum of $L^2_v$ is not attained.
+
+\emph{(a) The test risks.} Call $E$ acceptable at $x$ if some $F\subseteq E$ and $x_1$ satisfy $\Prob_1(F)\le\Lambda_1(x_1)$ and $\Prob_2(E\setminus F)\le\Lambda_2(x-x_1)$. Since $\Omega$ is never acceptable, $\rho(c+k\1_E)=\inf\bigl((S_E\cap[c,c+k))\cup\{c+k\}\bigr)$, by the covering argument of Lemma~\ref{lem:values} and an explicit allocation. The allocation $(X,0)$ gives $\rho\le c+k$, because $\rho_2(0)=0$ and $\rho_1(X)\le c+k$ as $\Lambda_1\ge\delta>0$.
+
+\emph{(b) The acceptance sets.} For $E=L'\cup R'$ with $L'\subseteq L$, $R'\subseteq R$, $r=m(R')$ and $v=m(L')/2$ in suitable ranges, the cost of a split is $\Prob_1(F)+\Prob_2(E\setminus F)\ge r+v$. Equality holds only for $F=R'$, since agent~1 is cheaper on $R$ and agent~2 on $L$. Hence $S_E=(-\infty,-(r+v)]$ if $v\ne v_0$ and $S_E=(-\infty,-(r+v))$ if $v=v_0$. In general every contribution $L^1_u+L^2_{v'}$ is $\R$, $\emptyset$ or a left half-line: the one missing point of $L^2_{v'}$ is either interior or added to $\R$. So every $S_E$ is too.
+
+\emph{(c) The contradiction.} Trading $r$ against $v$ at a fixed sum produces, for every $a\in[-\frac12,-\frac9{20}]$, an event $C_a$ with $S=(-\infty,a]$ and an event $O_a$ with $S=(-\infty,a)$. As in Proposition~\ref{prop:lex}, a representation would force $w(C_a)<w(O_a)<w(C_{a'})$ for $a'<a$, which is impossible. The same chain arises for the other three forms, with half-open windows shifted.
+\end{proof}
+
+\begin{remark}[Conventions]\label{rem:conv}
+Theorem~\ref{thm:notch} relies on the weak inequality ``$\le$'' in the agents' functionals, as in the paper's definition. If the agents used $\Prob_i(X>x)<\Lambda_i(x)$, the sets $\{\Lambda_2>v\}$ would lose $y_0$ only when it is interior. The notch would then be invisible and the example would reduce to the monotone case $\Lambda_2=\Lambda_1$. With the supremum form for the agents we have not analysed it.
+
+So Theorem~\ref{thm:notch} is a statement about the paper's convention, while Theorem~\ref{thm:main} is robust to all of them (Proposition~\ref{prop:robust}). On the side of the representing functional, Theorem~\ref{thm:notch} is robust as stated.
+\end{remark}
+
+Together with Theorem~\ref{thm:emb}, Theorems~\ref{thm:main} and \ref{thm:notch} exhibit the only two ways in which the inf-convolution can fail to be a $\LVaR^w$ when $\Omega$ is never acceptable: the acceptance sets are not nested (bumps), or they are nested but do not embed in $\R$ (a one-point notch). Under the paper's convention, Proposition~8 of \cite{LiuSchied2025} cannot be extended to $\Lambda_2$ that is monotone except at one point.
+
+
 \section{Methods}\label{sec:methods}
-All proofs are on paper. The covering costs and the four values in Lemma~\ref{lem:values} were recomputed in exact rational arithmetic by a Python script, and independently in the internal review. Theorem~\ref{thm:finite} is formalised in Lean~4 with Mathlib, as described in Section~\ref{sec:finite}; Theorems~\ref{thm:main} and \ref{thm:char} are not formalised. The scripts and the Lean file are in the project repository, which is not yet public. [TO DECIDE: public repository.]
+All proofs are on paper. The covering costs, the case analysis after Lemma~\ref{lem:key} and the upper bounds of Lemma~\ref{lem:values} were checked in exact rational arithmetic by a Python script. The four values of Lemma~\ref{lem:values} were recomputed independently in the internal review. Theorem~\ref{thm:notch} was checked with exact integer arithmetic on a discretisation that enumerates all splits, at $a=-0.475$ and $a=-0.5$, with a control run without the notch. Theorem~\ref{thm:finite} is formalised in Lean~4 with Mathlib, as described in Section~\ref{sec:finite}. The other results are not formalised. The scripts and the Lean file are in the project repository, which is not yet public. [TO DECIDE: public repository.]
 
 \section*{AI use declaration}
 The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the exact-arithmetic checks and to write the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.

@@ -1,6 +1,6 @@
 # 20 — Inf-convolución de ΛVaR bajo capacidades con Λ no monótona
 
-**Estado:** Respondida negativamente (03/12/2026), con prueba en papel [D], chequeo exacto [N], revisión independiente aprobada (`revision.md`) y variante finita en Lean [L]. Caracterización por anidamiento en `CARACTERIZACION.md` [D]. Con Ω infinito el anidamiento no alcanza; el iff correcto pide además que la cadena de los S*_E se sumerja en ℝ (`CARACTERIZACION_GENERAL.md` [D]). Y esa inmersión no es automática para la inf-convolución: con Λ₁ decreciente y Λ₂ = Λ₁ salvo una muesca en un punto, todos los S_E son semirrectas anidadas pero ρ no es ΛVaR^w (`INMERSION_INFCONV.md`, Teorema 6 [D]). Falta la lectura de Amadeo.
+**Estado:** Resuelto (03/12/2026) y revisado en cuatro rondas independientes (`revision.md`, `revision_2.md`, `revision_3.md`, `revision_4.md`). Teorema 1 [D, N]; variante finita [D, L]; Teoremas 2 y 5 (caracterización en Ω finito y general) [D]; Teorema 6 (muesca de un punto) [D, N]. Falta la lectura de Amadeo.
 **Inicio:** 2026-12-03 (radar R19)
 
 ## Enunciado
@@ -35,8 +35,8 @@ Liu & Schied, *Lambda Value-at-Risk under ambiguity and risk sharing*, arXiv:251
   - Sin formalizar: la versión no atómica (Teorema 1 con Ω = [0,1)) y la caracterización.
 
 ## Paquete
-- `nota/main.tex` (+ `main.pdf`, `refs.bib`): nota en inglés, BORRADOR pendiente de lectura de Amadeo. Teorema 1, refuerzos, variante finita con Lean y caracterización.
-- `apunte/apunte_lambda_var_no_monotona.tex` (+ `.pdf`): apunte de estudio en castellano, con ejercicios.
+- `nota/main.tex` (+ `main.pdf`, `refs.bib`): nota en inglés, BORRADOR pendiente de lectura de Amadeo, 8 páginas. Contiene el Teorema 1 con sus refuerzos, la variante finita con Lean, los Teoremas 2 y 5 (caracterización) y el Teorema 6, con la advertencia de convenciones. Incluye los arreglos de las rondas 2–4.
+- `apunte/apunte_lambda_var_no_monotona.tex` (+ `.pdf`): apunte de estudio en castellano, con ejercicios. Actualizado con los Teoremas 5 y 6.
 
 ## Decisiones
 - 2026-12-03: se eligió R19 frente a 07 impar y 08 por la probabilidad de un resultado definitivo (ver INTENTOS, intento 1).
@@ -44,3 +44,6 @@ Liu & Schied, *Lambda Value-at-Risk under ambiguity and risk sharing*, arXiv:251
 ## Fuentes
 - Liu, Schied, arXiv:2511.00717v1 (fuente TeX leída: §2, §5, §7). arXiv v1 numera en forma global: Proposición 8 (monótona) y Teorema 3 (downsets).
 - Liu, Tsanakas, Wei, *Risk sharing with lambda value-at-risk under heterogeneous beliefs*, Finance Stoch. 30(4) (2026) 1179–1223, doi:10.1007/s00780-026-00604-9 (versión de City Research Online).
+
+## Advertencia
+- El Teorema 6 depende de la convención débil "≤" de los agentes, que es la del paper. Con desigualdad estricta la muesca es invisible. El Teorema 1 es robusto a todas las convenciones.

@@ -62,9 +62,10 @@
 \begin{minipage}{0.88\textwidth}
 \small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
 material de aprendizaje. Las Secciones~\ref{sec:defs}--\ref{sec:pregunta} exponen el trabajo de Liu y
-Schied y lo citan. Las Secciones~\ref{sec:mecanismo}--\ref{sec:caract} contienen resultados propios
-del proyecto 20: el contraejemplo (revisado internamente en una ronda adversarial), su variante
-finita (verificada en Lean) y la caracterización en espacios finitos (sin revisión externa todavía).
+Schied y lo citan. Las Secciones~\ref{sec:mecanismo}--\ref{sec:muesca} contienen resultados propios
+del proyecto 20: el contraejemplo, su variante finita (verificada en Lean), la caracterización en
+espacios finitos y generales, y una inf-convolución con conjuntos anidados que no es $\LVaR^w$. Cada
+parte pasó por una revisión interna independiente.
 Uso punto decimal.
 \end{minipage}
 \end{center}
@@ -304,8 +305,57 @@ En $\Omega$ finito, si $\Omega$ nunca se puede cubrir, $\infc_i\LVaR_i^{w_i}$ es
 los regularizados de los $S_E=\bigcup(L^1_{w_1(E_1)}+\cdots+L^n_{w_n(E_n)})$ están totalmente ordenados.
 \end{corolario}
 
-Queda abierto: $\Omega$ infinito (sólo se tiene la necesidad) y el caso en que $\Omega$ es aceptable en
-algún nivel.
+Liu y Schied también preguntan (l.~369 del \TeX) si toda medida inducida es una $\LVaR^w$ con
+$\Lambda\in\cH$. El Teorema~\ref{teo:caract} lo responde en $\Omega$ finito bajo (N2).
+
+\begin{obs}
+Como $L^i_0=\R$, un evento que un solo agente puede absorber tiene $S_E=\R$. La cadena sólo se rompe
+con eventos que se aceptan \emph{repartidos}; por eso, en ejemplos al azar, casi nunca se rompe.
+\end{obs}
+
+\subsection{\texorpdfstring{$\Omega$}{Omega} general: hace falta algo más}
+
+En $\Omega=[0,1)$ se puede ordenar los eventos en forma lexicográfica por (medida de Lebesgue, ¿contiene
+al $0$?) y poner $S_E=(-\infty,a(s)]$ o $(-\infty,a(s))$ según la segunda coordenada. Los $S_E$ forman una
+cadena, pero hay un ``salto'' $(-\infty,a]\supsetneq(-\infty,a)$ para \emph{cada} $a$. Una $\LVaR^w$
+necesitaría $w(E_s)<w(F_s)<w(E_{s'})$: incontables intervalos disjuntos en $\R$, lo que es imposible.
+
+\begin{teorema}\label{teo:inm}
+En cualquier $(\Omega,\mathcal F)$, bajo (N1) y (N2), $\rho_\cA$ es una $\LVaR^w$ si y sólo si los
+$S^*_E$ forman una cadena que se puede sumergir en $\R$ en forma estrictamente monótona.
+\end{teorema}
+
+La suficiencia es la parte delicada. Los cortes donde un punto queda aislado por derecha son a lo sumo
+numerables, y en ellos se abre un hueco. En los demás, se usa una $\Lambda$ ``tipo Thomae'',
+$\lambda(x)-h(x)$, con $h$ chica en un conjunto numerable denso.
+
+% =====================================================================
+\section{Una muesca de un punto alcanza}\label{sec:muesca}
+% =====================================================================
+
+¿Será automática la inmersión para las inf-convoluciones? No. Sea $\Omega=[0,1)$, con
+$\Prob_1=$ Lebesgue y $\Prob_2$ de densidad $\frac12$ en $L=[0,\frac12)$ y $\frac32$ en $R=[\frac12,1)$.
+Sea $\Lambda_1$ decreciente: $\frac7{20}$ hasta $-\frac7{20}$, después $-y$, y $\frac1{100}$ desde
+$-\frac1{100}$. Sea $\Lambda_2=\Lambda_1$ salvo en el punto $y_0=-\frac9{40}$, donde vale $\frac9{80}$.
+
+\begin{teorema}\label{teo:muesca}
+Todos los $S_E$ de $\rho=\Lambda_1\mathrm{VaR}^{\Prob_1}\infc\Lambda_2\mathrm{VaR}^{\Prob_2}$ son $\R$,
+$\emptyset$ o semirrectas izquierdas (anidados), pero $\rho$ no es $\LVaR^w$ para ningún par $(w,\Lambda)$.
+\end{teorema}
+
+\begin{idea}
+El agente 1 es más barato en $R$ y el 2 en $L$, así que el reparto óptimo de $E=L'\cup R'$ es único y
+su ``costo'' es $r+v$, con $r=|R'|$ y $v=|L'|/2$. La muesca hace que el extremo $-v$ de
+$\{\Lambda_2\ge v\}$ no se alcance \emph{sólo} en $v_0=\frac9{40}$. Intercambiando $r$ por $v$ con suma
+fija, en cada nivel $a$ de un intervalo hay un evento con $S=(-\infty,a]$ y otro con $S=(-\infty,a)$: es
+el mismo salto lexicográfico de antes, ahora dentro de una inf-convolución.
+\end{idea}
+
+\begin{conexion}{Cuidado con las convenciones}
+La muesca importa sólo porque los agentes usan ``$\le$'', como en la definición del paper. Con
+desigualdad estricta en los agentes la muesca es invisible y el ejemplo se reduce al caso monótono. Con
+la forma sup no está analizado. El Teorema~\ref{teo:principal} (jorobas) es el robusto.
+\end{conexion}
 
 % =====================================================================
 \section{Ejercicios}
