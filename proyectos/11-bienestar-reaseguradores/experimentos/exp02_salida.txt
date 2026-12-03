@@ -1,0 +1,6 @@
+casos al azar: 20000  (delta en [0.05, 50] log-uniforme, lambda en (0,3) con l1 l2 < 0.99)
+d f_1*/d lambda_1 < 0 (formula correcta): 0 casos;  con (4.1) del paper: 6146
+d f_1*/d lambda_2 < 0 (formula correcta): 0 casos;  con (4.1) del paper: 6146
+d f_2*/d lambda_1 < 0 (formula correcta): 0 casos;  con (4.1) del paper: 6079
+d f_2*/d lambda_2 < 0 (formula correcta): 0 casos;  con (4.1) del paper: 6079
+default (5,4,6,0.3,0.7): f* correcta = [-0.45718168 -0.47098486]  (4.1) = [-0.68493568 -0.74400888]

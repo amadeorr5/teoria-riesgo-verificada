@@ -1,0 +1,31 @@
+== dm/dx
+  denominador: (delta0*k + delta0 + 2*x)**2*(delta0*delta_i*k + delta0*delta_i + 2*delta0*x + 2*delta_i*x)**2
+  numerador, factores:
+    const -1
+    grado 1  #coef 1  signos: +  : delta_i
+    grado 1  #coef 1  signos: +  : x
+    grado 1  #coef 2  signos: +  : k + 1
+    grado 1  #coef 1  signos: +  : delta0
+    grado 3  #coef 4  signos: +  : delta0*delta_i*k + delta0*delta_i + delta0*x + 2*delta_i*x
+== dm/dk
+  denominador: (delta0*k + delta0 + 2*x)**2*(delta0*delta_i*k + delta0*delta_i + 2*delta0*x + 2*delta_i*x)**2
+  numerador, factores:
+    const 1
+    grado 1  #coef 1  signos: +  : delta_i
+    grado 1  #coef 1  signos: +  : x
+    grado 1  #coef 1  signos: +  : delta0
+    grado 3  #coef 4  signos: +  : delta0*delta_i*k + delta0*delta_i + delta0*x + 2*delta_i*x
+== m (valor)
+  denominador: 2*(delta0*k + delta0 + 2*x)*(delta0*delta_i*k + delta0*delta_i + 2*delta0*x + 2*delta_i*x)
+  numerador, factores:
+    const -1
+    grado 1  #coef 1  signos: +  : delta_i
+    grado 1  #coef 1  signos: +  : delta0
+    grado 1  #coef 1  signos: +  : x
+
+Expresiones completas:
+m   = -delta0**2*delta_i*x**2/(2*(delta0*k + delta0 + 2*x)*(delta0*delta_i*k + delta0*delta_i + 2*delta0*x + 2*delta_i*x))
+m_x = -delta0**3*delta_i*x*(k + 1)*(delta0*delta_i*k + delta0*delta_i + delta0*x + 2*delta_i*x)/((delta0*k + delta0 + 2*x)**2*(delta0*delta_i*k + delta0*delta_i + 2*delta0*x + 2*delta_i*x)**2)
+m_k = delta0**3*delta_i*x**2*(delta0*delta_i*k + delta0*delta_i + delta0*x + 2*delta_i*x)/((delta0*k + delta0 + 2*x)**2*(delta0*delta_i*k + delta0*delta_i + 2*delta0*x + 2*delta_i*x)**2)
+m_x coincide con d/dx de m cerrada: True
+m_k coincide con d/dk de m cerrada: True

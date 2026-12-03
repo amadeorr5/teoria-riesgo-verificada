@@ -1,0 +1,2 @@
+phi(x+h)-phi(x): numerador coef todos > 0
+tasa - m = delta0**2*delta_i*(delta0*delta_i*k**2*t + delta0*delta_i*k*t - delta0*delta_i*k*x - delta0*delta_i*x + 2*delta0*k*t*x + delta0*t*x - delta0*x**2 + 2*delta_i*k*t*x - 2*delta_i*x**2 + 2*t*x**2)**2/(2*(delta0*k + delta0 + 2*x)*(delta0*t + delta0*x + 2*t*x)**2*(delta0*delta_i*k + delta0*delta_i + 2*delta0*x + 2*delta_i*x))

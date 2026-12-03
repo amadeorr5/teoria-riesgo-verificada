@@ -1,0 +1,5 @@
+numerador de d(tasa)/d(theta_i): -delta0**2*delta_i*sigma**2*x*(-delta0*delta_i*k**2*theta_i - delta0*delta_i*k*theta_i + delta0*delta_i*k*x + delta0*delta_i*x - 2*delta0*k*theta_i*x - delta0*theta_i*x + delta0*x**2 - 2*delta_i*k*theta_i*x + 2*delta_i*x**2 - 2*theta_i*x**2)
+phi_i anula la derivada? True
+tasa == formula derivada aca? True
+tasa == formula (4.1) del paper? False
+diferencia tasa - (4.1): delta0*delta_i**2*sigma**2*(delta0 - 1)*(-k*theta_i + x)**2/(2*(delta0*theta_i + delta0*x + 2*theta_i*x)**2)
