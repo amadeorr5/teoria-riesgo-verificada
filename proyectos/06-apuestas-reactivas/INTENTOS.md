@@ -31,9 +31,16 @@
 | 0,496 | | | | | 0,8679 | |
 | 0,497 | | | 0,8686 | 0,8897 | 0,8931 | |
 | 0,498 | 0,7689 | 0,8290 | 0,8801 | 0,9143 | 0,9261 | |
-| 0,4985 | | | 0,8846 | 0,9260 | 0,9464 | (ver abajo) |
-| 0,499 | | | 0,8880 | 0,9358 | 0,9681 | (ver abajo) |
-| 0,4995 | | | 0,8901 | 0,9425 | | (ver abajo) |
+| 0,4985 | | | 0,8846 | 0,9260 | 0,9464 | 0,9498 |
+| 0,499 | | | 0,8880 | 0,9358 | 0,9681 | 0,9795 |
+| 0,4995 | | | 0,8901 | 0,9425 | | **1,0171** |
 | 0,5 | 0,7700 | 0,8324 | 0,8908 | 0,9449 | 0,9948 | |
 
-- Lectura. Para p ≤ 0,48 el valor se estabiliza enseguida. Más cerca de 1/2, los incrementos por cada duplicación de F decrecen geométricamente, con un cociente que tiende a 1 cuando p → 1/2: 0,16 en p = 0,497; 0,35 en 0,498; 0,49 en 0,4985; 0,68 en 0,499. En p = 1/2 no se estabilizan: suben ≈ 0,05 por duplicación, lo que es consistente con g(1/4) = ∞. Extrapolando geométricamente: g(0,497) ≈ 0,894, g(0,498) ≈ 0,932, g(0,4985) ≈ 0,966, g(0,499) ≈ 1,03 (esta última, grosera). **Estimación (no rigurosa): t_g corresponde a p ∈ (0,4985; 0,499)**. Con la Conjetura A, ése es p*.
+- Lectura (corregida con F = 1280). Para p ≤ 0,48 el valor se estabiliza enseguida. Más cerca de 1/2, los incrementos por cada duplicación de F decrecen. En p = 0,4985, el incremento de 640 a 1280 fue de sólo 0,0034 (cociente 0,17): la saturación llega antes de lo que daba mi primera extrapolación geométrica, que sobreestimaba. En p = 1/2 no se estabiliza: sube ≈ 0,05 por duplicación, lo que es consistente con g(1/4) = ∞.
+- **Modelo empírico de escala:** g(p) ≈ g_crit(F ≈ 0,5/ε), con ε = 1/2 − p y g_crit(F) = el valor en p = 1/2 con acarreos ≤ F. Ajusta p = 0,497, 0,498, 0,4985 y 0,499 con c ≈ 0,5. Con g_crit(640) ≈ 0,995 y +0,05 por duplicación, g = 1 da F ≈ 690 y ε ≈ 7·10⁻⁴.
+- **Estimación (numérica, no rigurosa):** g(0,4985) ≈ 0,950, g(0,499) ≈ 0,986 y g(0,4995) > 1,017. **t_g corresponde a p ≈ 0,4993 (entre 0,499 y 0,4995).** Con la Conjetura A, ése es p*.
+
+## Intento 6 (2026-12-02): cota inferior segura en p = 0,4995
+- Con F = 1280, la suma retenida en p = 0,4995 da 1,0171 > 1 (punto flotante, exp08). Como la suma retenida tras r iteraciones es ≤ N(2^{r+1}) (chequeado contra la FFT) y N(2^k) crece en t, esto daría **N(2^{12086}) > 1 para todo p ∈ [0,4995; 1/2)**, y por lo tanto p* < 0,4995. Mejora 40 veces la distancia a 1/2 del paper: ε = 5·10⁻⁴ contra 2·10⁻⁵.
+- `exp09_cota_inferior_segura.py` rehace la cuenta con factores de seguridad hacia abajo: entradas ×(1 − 10⁻⁹) y cada iteración ×(1 − 10⁻¹²). **No es un certificado formal**, porque depende de la libm. Para que lo sea falta una versión con aritmética entera, como la del paper (redondeo hacia abajo a múltiplos de 2⁻⁴⁸).
+- **Resultados.** `exp09` en p = 0,4995, con F = 1280 y r = 12000: **N(2^{12001}) ≥ 1,017143675**, ya con los factores de seguridad. `exp08` en p = 0,4994 con F = 1280: g ≥ 1,0094 (sin factores de seguridad; se está corriendo la versión segura). Esto corrige la estimación anterior: t_g está por debajo de p = 0,4994, así que el modelo empírico de escala (c ≈ 0,5) subestimaba la saturación incompleta.
