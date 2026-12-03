@@ -1,0 +1,3 @@
+c=4 x=(3, 1, 0) y=(3, 1, 2) maxpts=5 -> CERRADA (hojas 162597, nodos internos 318839, |T|=61, presentes 2)
+162597
+30c5a0d747d9c6c22364dbc472f9e008f372b5cee52cb58e48910d2bace9cc05 *exp76_c4_G29.txt.gz

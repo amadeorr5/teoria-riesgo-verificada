@@ -288,3 +288,8 @@ En consecuencia, **C3 vale con $L_i\le2$, para todo $n$**. Antes estaba probado 
 - Correcciones de la revisión (`revision_K3.md`) aplicadas en `lema_sigma_cm.md`: π̄ en el interior relativo de la cara óptima (cierra la laguna de R3), ε < min, caso s = 0, registro de exp65 regenerado. K3 queda en pie.
 - **Teorema C3 con c = 3** (`teorema_c3.md`): pmf no crecientes en {0..3} con μ ∈ [3,4) ⇒ existe un acoplamiento con S ∈ {3,4}, que es el mínimo convexo. Prueba asistida por computadora: 16 + 7 clases con el motor de exp65; las 3 clases con x = 3e_m, con la regla nueva R5 (tipos incompatibles por ciclos de hasta 5 puntos, `exp71_incompatibles.py`), 2646 hojas de Farkas exactas en total entre las tres.
 - Pendiente: revisión independiente de R5; c ≥ 4 sigue abierto (no uniforme en c). El apunte se actualiza ahora que la revisión de K3 volvió.
+
+## Revisión de c = 3 aplicada; reducción a c = 4..7; niveles 4–6 (intentos 51–53; 2026-12-03)
+- c = 3 revisado (`revision_c3.md`): el teorema se mantiene; correcciones de redacción y de registros aplicadas.
+- Teorema R (`reduccion_niveles.md`, en papel): pegando leyes de dos puntos, N_3..N_7 ⇒ N_c para todo c ≥ 3. Con K3, C3 para L = 3 queda reducida a los niveles 4, 5, 6 y 7.
+- R5 perezosa (`exp76`, `exp77`) cierra niveles enteros: c = 3 26/26; c = 4 casi completo; c = 5 74/75. La clase difícil se repite: x = 3e_1+e_2, y = 3e_3+3e_4 (|T| = 112).
