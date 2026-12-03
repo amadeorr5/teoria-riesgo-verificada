@@ -1,0 +1,619 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{patterns,arrows.meta}
+% paleta (Okabe-Ito)
+\definecolor{cizq}{HTML}{0072B2}   % lado izquierdo (C1-)
+\definecolor{cder}{HTML}{D55E00}   % lado derecho (C1+)
+\definecolor{cver}{HTML}{009E73}   % cotas, certificados
+\definecolor{cros}{HTML}{CC79A7}
+\definecolor{cgris}{HTML}{9E9E9E}
+\definecolor{ctxt}{HTML}{333333}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\estado}[1]{\textsf{\small[#1]}}
+
+\title{El método de Stein para colas de la Poisson\\[3pt]
+\large Una conjetura de Liu y Xia: contraejemplo, versión corregida y frontera exacta\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Las Secciones~\ref{sec:stein}--\ref{sec:intervalos} exponen herramientas
+conocidas y las citan. Las Secciones~\ref{sec:conjetura} y \ref{sec:frontera} contienen resultados
+propios del proyecto 15 (el contraejemplo, la versión corregida y la frontera exacta), revisados
+internamente en tres rondas. Los números se calcularon en Python (mpmath) y uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{El problema actuarial}\label{sec:motivacion}
+% =====================================================================
+
+\begin{idea}
+La cantidad de siniestros de una cartera es una suma de muchos eventos raros: $N=\sum_iI_i$, con
+$I_i$ indicadoras de probabilidad chica. La Poisson aproxima bien a $N$ \emph{en el centro}. Pero lo
+que le importa a un reasegurador o a un regulador es la \emph{cola}, $\Prob(N\ge k)$ con $k$ bastante
+más grande que la media, y ahí lo que importa es el error \emph{relativo}. El método de Stein es la
+herramienta que da cotas explícitas de ese error, y la calidad de las cotas depende de unas
+constantes, los factores de Stein. Este apunte es sobre esas constantes.
+\end{idea}
+
+Pensá en una cartera de seguros de vida colectivo con $n=2000$ asegurados, cada uno con probabilidad
+$p_i\approx0.002$ de morir en el año. La cantidad de muertes $N$ tiene media $\lambda=\sum p_i\approx4$.
+Para tarifar una cobertura de exceso de siniestralidad que paga si hay $7$ o más muertes, necesitás
+$\Prob(N\ge7)$. La aproximación de Poisson da $\Prob(Y\ge7)$ con $Y\sim\mathrm{Poisson}(4)$, que vale
+$0.1107$. La pregunta es cuánto te podés equivocar, \emph{relativamente}, al reemplazar $N$ por $Y$.
+
+% =====================================================================
+\section{Herramienta 1: el método de Stein--Chen}\label{sec:stein}
+% =====================================================================
+
+\begin{lema}[caracterización de la Poisson]\label{lem:caract}
+Una variable $W$ con valores en $\{0,1,2,\dots\}$ es $\mathrm{Poisson}(\lambda)$ si y sólo si
+\[
+\E\bigl[\lambda f(W+1)-Wf(W)\bigr]=0\qquad\text{para toda $f$ acotada.}
+\]
+\end{lema}
+\begin{proof}[Idea]
+Si $W\sim\mathrm{Poisson}(\lambda)$, $\E[Wf(W)]=\sum_jj\,e^{-\lambda}\frac{\lambda^j}{j!}f(j)
+=\lambda\sum_j e^{-\lambda}\frac{\lambda^{j-1}}{(j-1)!}f(j)=\lambda\E f(W+1)$. Para la recíproca,
+tomá $f=\mathbf 1_{\{j\}}$: sale $\lambda\Prob(W=j-1)=j\Prob(W=j)$, que es la recursión de la
+Poisson (la misma que la clase $(a,b,0)$ con $a=0$, $b=\lambda$).
+\end{proof}
+
+\begin{idea}[: de la caracterización a una cota]
+Si $W$ \emph{casi} cumple la identidad, debería estar cerca de la Poisson. Para medir cuán cerca
+con respecto a una función de prueba $h$, se resuelve la \emph{ecuación de Stein}
+\begin{equation}\label{eq:stein}
+\lambda f(j+1)-jf(j)=h(j)-\E h(Y),\qquad Y\sim\mathrm{Poisson}(\lambda),
+\end{equation}
+y se toma esperanza en $j=W$: $\E h(W)-\E h(Y)=\E[\lambda f(W+1)-Wf(W)]$. El lado izquierdo es lo
+que querés acotar; el derecho se puede acotar con la estructura de $W$.
+\end{idea}
+
+La ecuación \eqref{eq:stein} se resuelve hacia adelante. Para $j\ge0$,
+\[
+f(j+1)=\frac{\E\bigl[h(Y)\mathbf 1\{Y\le j\}\bigr]-\E h(Y)\,\Prob(Y\le j)}{\lambda\,\Prob(Y=j)} ,
+\]
+y $f(0)$ no interviene (Liu y Xia fijan $f(0)=f(1)$).
+
+\begin{ejemplo}[la suma de Bernoulli independientes]\label{ej:lecam}
+Sea $W=\sum_iI_i$ con $I_i\sim\mathrm{Bernoulli}(p_i)$ independientes y $\lambda=\sum p_i$. Con
+$W_i=W-I_i$,
+\begin{gather*}
+\E[Wf(W)]=\sum_ip_i\E f(W_i+1),\\
+\E[\lambda f(W+1)-Wf(W)]=\sum_ip_i\E\bigl[f(W+1)-f(W_i+1)\bigr]=\sum_ip_i^2\,\E\,\Delta f(W_i+1),
+\end{gather*}
+porque $W+1\ne W_i+1$ sólo si $I_i=1$. Así que $|\E h(W)-\E h(Y)|\le\|\Delta f\|_\infty\sum_ip_i^2$.
+Para indicadoras $h=\mathbf 1_A$ se sabe que $\|\Delta f\|\le(1-e^{-\lambda})/\lambda$ (Barbour, Holst
+y Janson \cite{BHJ1992}, capítulo 1), lo que da
+\[
+d_{TV}(W,\mathrm{Poisson}(\lambda))\le\frac{1-e^{-\lambda}}{\lambda}\sum_ip_i^2 .
+\]
+En la cartera de vida: $\sum p_i^2=2000\cdot0.002^2=0.008$, y la cota es $0.98\cdot0.008/4\approx0.0020$.
+Le Cam \cite{LeCam1960} ya tenía una cota del orden de $\sum p_i^2$; el método de Stein, introducido
+para la Poisson por Chen \cite{Chen1975}, da la constante $(1-e^{-\lambda})/\lambda$, que se achica
+cuando $\lambda$ crece.
+\end{ejemplo}
+
+\begin{conexion}[Conexión con lo que ya sabés: Panjer]
+La identidad $\lambda\Prob(W=j-1)=j\Prob(W=j)$ es la recursión $(a,b,0)$ con $a=0$ y $b=\lambda$: la
+Poisson es el único miembro de la clase de Panjer con $a=0$. El método de Stein para la binomial
+negativa usa la recursión con $a\ne0$, y por eso el teorema de Sundt--Jewell reaparece cuando se
+buscan ``operadores de Stein'' para frecuencias.
+\end{conexion}
+
+% =====================================================================
+\section{Herramienta 2: factores de Stein para la cola}\label{sec:factores}
+% =====================================================================
+
+Para la cola tomamos $h=\mathbf 1_{[k,\infty)}$, de modo que $\E h(Y)=\Prob(Y\ge k)$. Para el error
+\emph{relativo} conviene dividir por $\Prob(Y\ge k)$. Liu y Xia \cite{LiuXia2020} separan los
+incrementos de la solución a los dos lados de $k$:
+\[
+C_1^-(\lambda,k)=\frac{\sup_{i\le k-1}|\Delta f(i)|}{\Prob(Y\ge k)},\qquad
+C_1^+(\lambda,k)=\frac{\sup_{i\ge k}|\Delta f(i)|}{\Prob(Y\ge k)} .
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[apunte, group style={group size=2 by 1, horizontal sep=1.4cm},
+  width=0.47\textwidth, height=5.2cm, ymin=0, xlabel={$i$},
+  every axis plot/.append style={ybar, bar width=6pt, bar shift=0pt}]
+\nextgroupplot[title={\footnotesize $\lambda=4$, $k=7$: la conjetura vale}, ylabel={$|\Delta f(i)|/\Prob(Y\ge k)$}, xmin=-0.7, xmax=13.7, ymax=1]
+\addplot[fill=cizq, draw=none] coordinates {(0,0) (1,0.0625) (2,0.09375) (3,0.14844) (4,0.25) (5,0.45117) (6,0.87793)};
+\addplot[fill=cder, draw=none] coordinates {(7,0.40855) (8,0.28364) (9,0.20689) (10,0.15681) (11,0.12256) (12,0.0982) (13,0.08032)};
+\draw[black, dashed] (axis cs:6.5,0) -- (axis cs:6.5,1);
+\node[font=\scriptsize, cizq, anchor=east] at (axis cs:6.2,0.93) {$C_1^-=0.878$};
+\node[font=\scriptsize, cder, anchor=west] at (axis cs:7.3,0.5) {$C_1^+=0.409$};
+\nextgroupplot[title={\footnotesize $\lambda=3/2$, $k=2$: contraejemplo}, xmin=-0.7, xmax=7.7, ymax=0.55]
+\addplot[fill=cizq, draw=none] coordinates {(0,0) (1,0.44444)};
+\addplot[fill=cder, draw=none] coordinates {(2,0.47066) (3,0.20059) (4,0.10793) (5,0.06652) (6,0.04479) (7,0.03209)};
+\draw[black, dashed] (axis cs:1.5,0) -- (axis cs:1.5,0.55);
+\node[font=\scriptsize, cizq, anchor=south] at (axis cs:0.7,0.455) {$4/9$};
+\node[font=\scriptsize, cder, anchor=west] at (axis cs:2.4,0.49) {$0.4707$};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Incrementos de la solución de Stein con $h=\mathbf 1_{[k,\infty)}$, normalizados por
+$\Prob(Y\ge k)$. En azul, $i\le k-1$ (su máximo es $C_1^-$); en anaranjado, $i\ge k$ (su máximo es
+$C_1^+$). A la izquierda los incrementos son negativos y a la derecha positivos; se grafica el valor
+absoluto. El pico está siempre al lado del corte $k$.}\label{fig:deltaf}
+\end{figure}
+
+\begin{conjetura}[Liu y Xia \cite{LiuXia2020}, Conjetura 4.2]\label{conj:lx}
+$C_1^-(\lambda,k)>C_1^+(\lambda,k)$ para todo $k>\lambda$, y la diferencia crece exponencialmente
+con $k-\lambda$.
+\end{conjetura}
+
+¿Por qué importa? Si $C_1^-$ domina, la cota del error relativo se puede escribir sólo con la parte
+izquierda, que es más fácil de controlar. Liu y Xia dan fórmulas cerradas (su Lema 4.1(iii)): con
+$F(n)=\Prob(Y\le n)$, $\bar F(n)=\Prob(Y\ge n)$ y $\pi_n=\Prob(Y=n)$,
+\[
+C_1^-=\frac{F(k-1)}{k\pi_k}\Bigl(1-\frac{F(k-2)}{F(k-1)}\frac{\lambda}{k-1}\Bigr),\qquad
+C_1^+=\frac{F(k-1)}{k\pi_k}\Bigl(1-\frac{\bar F(k+1)}{\bar F(k)}\frac{k}{\lambda}\Bigr).
+\]
+
+% =====================================================================
+\section{Herramienta 3: cocientes de Mills}\label{sec:mills}
+% =====================================================================
+
+\begin{idea}
+El cociente de Mills de la normal, $R(x)=\frac{1-\Phi(x)}{\varphi(x)}$, compara la cola con la
+densidad en el punto. Es la forma correcta de medir colas: $R(x)\approx1/x$ para $x$ grande, y las
+buenas cotas de $R$ son exactamente las que hacen falta para errores relativos.
+\end{idea}
+
+Birnbaum \cite{Birnbaum1942} probó la cota inferior clásica
+\[
+R(x)>\frac{\sqrt{x^2+4}-x}{2}.
+\]
+Para la Poisson hay dos cocientes: con $x=k-1$ y $m=\pi_x$,
+\[
+r=\frac{\Prob(Y\ge x+1)}{\Prob(Y=x)}=\sum_{j\ge1}\frac{\lambda^jx!}{(x+j)!},\qquad
+s=\frac{\Prob(Y\le x)}{\Prob(Y=x)}=\sum_{j=0}^x\frac{x!}{(x-j)!\,\lambda^j}.
+\]
+$s$ es una suma \emph{finita}, que se calcula exactamente; $r$ es una serie.
+
+\begin{lema}[la conjetura es una desigualdad de Mills]\label{lem:mills}
+Con $c=x(x+1)-\lambda^2>0$:
+\[
+C_1^->C_1^+\iff r>\frac{\lambda x\,s}{\lambda^2+c\,s}.
+\]
+\end{lema}
+Se demuestra reemplazando las fórmulas cerradas y despejando (Ejercicio~\ref{ej:mills}). La
+conjetura pasa a ser: \emph{el cociente de Mills de arriba no puede ser demasiado chico comparado con
+el de abajo}.
+
+\begin{lema}[versión Poisson de Birnbaum]\label{lem:birnbaum}
+Con $d=x+1-\lambda$, $r\ge L(d):=\frac{\sqrt{d^2+4\lambda}-d}{2}$.
+\end{lema}
+\begin{proof}[Idea]
+$r$ cumple la recursión $r_x=\lambda(1+r_{x+1})/(x+1)$, y $L$ es la raíz positiva de
+$L(d+L)=\lambda$, un ``punto fijo'' aproximado de esa recursión. Se muestra que $L$ es una
+\emph{subsolución}: $(x+1)L(d)\le\lambda(1+L(d+1))$, usando la convexidad de $L$. Iterando, la
+diferencia $r-L$ queda acotada por un producto que tiende a $0$.
+\end{proof}
+
+\begin{conexion}[Conexión: la normal como límite]
+Si $\lambda\to\infty$ y $x=\lambda+z\sqrt\lambda$, entonces $r/\sqrt\lambda\to R(z)$ y
+$L(d)/\sqrt\lambda\to(\sqrt{z^2+4}-z)/2$: el Lema~\ref{lem:birnbaum} es la versión discreta de
+Birnbaum.
+\end{conexion}
+
+% =====================================================================
+\section{Herramienta 4: el \texorpdfstring{$\theta_n$}{theta n} de Ramanujan}\label{sec:theta}
+% =====================================================================
+
+\begin{idea}
+La mediana de la Poisson$(n)$ está muy cerca de $n$. ¿Cuánto vale exactamente $\Prob(Y\le n)$?
+Ramanujan escribió la respuesta como $\tfrac12$ más una corrección proporcional a $\Prob(Y=n)$, con
+un coeficiente que tiende a $\tfrac23$.
+\end{idea}
+
+Ramanujan definió $\theta_n$ por
+\[
+\frac12e^n=1+\frac{n}{1!}+\dots+\frac{n^{n-1}}{(n-1)!}+\theta_n\frac{n^n}{n!},
+\qquad\text{o sea}\qquad \Prob(Y\le n-1)+\theta_n\Prob(Y=n)=\frac12,\quad Y\sim\mathrm{Poisson}(n).
+\]
+\begin{itemize}
+\item Szegő \cite{Szego1928} y Watson \cite{Watson1929} probaron que $\tfrac13<\theta_n<\tfrac12$.
+\item Flajolet, Grabner, Kirschenhofer y Prodinger \cite{FGKP1995} (Teorema 2) probaron la forma
+      fina que había enunciado Ramanujan:
+      \[
+      \theta_n=\frac13+\frac{4}{135(n+k_n)},\qquad k_n\ \text{entre}\ \tfrac{2}{21}\ \text{y}\ \tfrac{8}{45}.
+      \]
+      En particular $\theta_n\to\tfrac13$ y $\theta_n-\tfrac13=O(1/n)$.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.78\textwidth, height=5.4cm, xmode=log, xmin=0.9, xmax=60, ymin=0.325, ymax=0.37,
+  xlabel={$n$}, ylabel={$\theta_n$}, xtick={1,2,5,10,20,50}, xticklabels={1,2,5,10,20,50},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3}, legend pos=north east]
+\addplot[cizq, very thick, mark=*, mark size=1.4pt] coordinates {(1,0.35914) (2,0.34726) (3,0.34284) (4,0.34054) (5,0.33913) (6,0.33819) (8,0.33699) (10,0.33627) (12,0.33578) (15,0.33530) (20,0.33481) (25,0.33451) (30,0.33432) (40,0.33407) (50,0.33392)};
+\addlegendentry{$\theta_n$ exacto}
+\addplot[cder, thick, dashed] coordinates {(1,0.36039) (2,0.34747) (3,0.34291) (4,0.34057) (5,0.33915) (6,0.33819) (8,0.33699) (10,0.33627) (12,0.33578) (15,0.33530) (20,0.33481) (25,0.33451) (30,0.33432) (40,0.33407) (50,0.33392)};
+\addlegendentry{$\frac13+\frac{4}{135(n+2/21)}$ (cota de FGKP)}
+\addplot[cver, thick, domain=0.9:60] {1/3};
+\addlegendentry{$\frac13$ (Szegő--Watson, cota inferior)}
+\end{axis}
+\end{tikzpicture}
+\caption{El $\theta_n$ de Ramanujan. Szegő y Watson lo encierran en $(\tfrac13,\tfrac12)$ (la cota
+$\tfrac12$ queda fuera del gráfico). La forma de FGKP lo atrapa entre dos curvas que, desde $n\approx5$,
+no se distinguen a esta escala.}\label{fig:theta}
+\end{figure}
+
+\begin{ejemplo}
+Con $n=1$: $\tfrac e2=1+\theta_1$, así que $\theta_1=\tfrac e2-1=0.35914$. Con $n=2$:
+$\tfrac{e^2}2=1+2+2\theta_2$, así que $\theta_2=\frac{e^2/2-3}{2}=0.34726$.
+\end{ejemplo}
+
+% =====================================================================
+\section{Herramienta 5: cómo la aritmética de intervalos prueba desigualdades}\label{sec:intervalos}
+% =====================================================================
+
+\begin{idea}
+Una computadora no puede probar que $f(x)>0$ evaluando $f$ en muchos puntos: entre dos puntos podría
+pasar cualquier cosa. Pero si en vez de números operás con \emph{intervalos}, y cada operación
+devuelve un intervalo que seguro contiene todos los resultados posibles, entonces ``la cota inferior
+del intervalo es positiva'' es una \emph{prueba} de que $f>0$ en toda la caja.
+\end{idea}
+
+Las reglas: $[a,b]+[c,d]=[a+c,\,b+d]$; $[a,b]-[c,d]=[a-d,\,b-c]$; el producto es el intervalo entre
+el mínimo y el máximo de $\{ac,ad,bc,bd\}$. La librería redondea \emph{hacia afuera} (el extremo
+inferior hacia abajo y el superior hacia arriba), así que los errores de redondeo nunca juegan en
+contra.
+
+\begin{ejemplo}[el problema de dependencia y la bisección]\label{ej:intervalos}
+Queremos probar $p(x)=x(x-1)+0.4>0$ en $[0,1]$ (el mínimo real es $0.15$, en $x=\tfrac12$).
+\begin{itemize}
+\item En una sola caja: $x\in[0,1]$ y $x-1\in[-1,0]$, así que $x(x-1)\in[-1,0]$ y $p\in[-0.6,0.4]$.
+      \emph{No decide}: la aritmética de intervalos trata las dos apariciones de $x$ como si fueran
+      independientes (problema de dependencia).
+\item En dos cajas: en $[0,\tfrac12]$, $x(x-1)\in[0,\tfrac12]\cdot[-1,-\tfrac12]=[-\tfrac12,0]$, y
+      $p\in[-0.1,0.4]$. Tampoco.
+\item En cuatro cajas de ancho $\tfrac14$: en $[\tfrac14,\tfrac12]$,
+      $x(x-1)\in[\tfrac14,\tfrac12]\cdot[-\tfrac34,-\tfrac12]=[-0.375,-0.125]$, así que
+      $p\in[0.025,0.275]$. Las otras tres cajas dan lo mismo o algo mejor. \textbf{Probado.}
+\end{itemize}
+El error de sobreestimación es proporcional al ancho de la caja: al partir, la cota mejora hasta que
+alcanza al margen real.
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.7\textwidth, height=5.2cm, xmin=0, xmax=1, ymin=-0.65, ymax=0.45,
+  xlabel={$x$}, ylabel={$p(x)$}, xtick={0,0.25,0.5,0.75,1}]
+\fill[cgris, opacity=0.18] (axis cs:0,-0.6) rectangle (axis cs:1,0.4);
+\fill[cros, opacity=0.25] (axis cs:0,-0.1) rectangle (axis cs:0.5,0.4);
+\fill[cros, opacity=0.25] (axis cs:0.5,-0.1) rectangle (axis cs:1,0.4);
+\foreach \a/\lo/\hi in {0/0.15/0.4, 0.25/0.025/0.275, 0.5/0.025/0.275, 0.75/0.15/0.4}
+  {\edef\tmp{\noexpand\fill[cver, opacity=0.35] (axis cs:\a,\lo) rectangle (axis cs:\a+0.25,\hi);}\tmp}
+\addplot[black, very thick, domain=0:1, samples=80] {x*(x-1)+0.4};
+\draw[black, dashed] (axis cs:0,0) -- (axis cs:1,0);
+\node[font=\scriptsize, text=ctxt, anchor=west] at (axis cs:0.02,-0.5) {1 caja: $[-0.6,\,0.4]$};
+\node[font=\scriptsize, text=ctxt, anchor=west] at (axis cs:0.52,-0.2) {2 cajas: $[-0.1,\,0.4]$};
+\end{axis}
+\end{tikzpicture}
+\caption{Encierros por intervalos de $p(x)=x(x-1)+0.4$. Gris: una caja; rosa: dos cajas (todavía
+cruzan el $0$); verde: cuatro cajas, todas por encima de $0$. Eso prueba $p>0$ en $[0,1]$.}\label{fig:cajas}
+\end{figure}
+
+\textbf{El truco de la monotonía.} Si sabés que $s$ decrece y $r$ crece en $\lambda$, en una caja
+$[u,v]$ alcanza con evaluar en los extremos: $r(\lambda)\ge r(u)$ y $s(\lambda)\ge s(v)$. Así se
+evita el problema de dependencia con funciones complicadas. El certificado del proyecto para
+$x\le95$ usa exactamente esto, en 7241 cajas.
+
+\begin{conexion}[Conexión: qué prueba y qué no]
+Un certificado por intervalos es una prueba \emph{si} la librería y el script son correctos. Es
+más que ``lo verifiqué numéricamente'', pero menos que una prueba formal en Lean. Para estudiar el
+tema, ver Moore, Kearfott y Cloud \cite{MKC2009}.
+\end{conexion}
+
+% =====================================================================
+\section{La conjetura de Liu y Xia: qué pasa de verdad}\label{sec:conjetura}
+% =====================================================================
+
+\subsection{Falla en \texorpdfstring{$k=\lceil\lambda\rceil$}{k = techo de lambda}}
+\begin{proposicion}[contraejemplo]\label{prop:contra}
+Con $\lambda=\tfrac32$ y $k=2$, $C_1^-=\tfrac49<C_1^+=0.4707$.
+\end{proposicion}
+La cuenta: con $E=e^{-3/2}$, el signo de $C_1^--C_1^+$ es el de $G=2.75E-12.5E^2$, que es negativo
+si y sólo si $E>\tfrac{11}{50}$, o sea $e^3<(50/11)^2=20.66$. Y $e^3=20.09$. En Lean, la única
+desigualdad numérica que hace falta es una cota de $e$ que ya está en Mathlib.
+
+\subsection{La versión corregida}
+\begin{teorema}\label{thm:corregida}
+$C_1^->C_1^+$ para todo $\lambda>0$ y todo entero $k\ge\lambda+1$.
+\estado{demostrado; usa Szegő--Watson y dos certificados por intervalos}
+\end{teorema}
+La prueba, en tres zonas:
+\begin{enumerate}
+\item \textbf{Lejos de la media} ($k\gtrsim\tfrac{\lambda+1+\sqrt{(5\lambda+1)(\lambda+1)}}{2}$): dos
+      términos de la serie de $r$ alcanzan. Es lo que ya da la prueba de Lu, Tan y Xia
+      \cite{LTX2026}, aunque ellos enuncian el doble del umbral.
+\item \textbf{La diagonal} $\lambda=n$, $k=n+1$: con $x=\lambda$, la condición es
+      $\tfrac14>m^2\tau(\tau+2n)$ con $\tau=1-\theta_n$. Szegő--Watson da $\tau<\tfrac23$ y Stirling da
+      $m^2\le\frac{1}{2\pi n}$, y eso alcanza para $n\ge2$ (Ejercicio~\ref{ej:borde}).
+\item \textbf{En el medio}: se prueba que $H=G/(mb)$ decrece en $\lambda$ (con los Lemas de Mills y
+      dos certificados por intervalos), así que $H(\lambda)\ge H(x)>0$.
+\end{enumerate}
+
+% =====================================================================
+\section{La frontera exacta}\label{sec:frontera}
+% =====================================================================
+
+En la franja $k-1<\lambda<k$ la conjetura vale a veces sí y a veces no. Para $2\le k\le200$, un
+certificado por intervalos prueba que hay un único $c_k$ con
+\[
+C_1^->C_1^+\iff k-\lambda>c_k .
+\]
+Y cuando $k\to\infty$,
+\[
+c_k\longrightarrow c_\infty=\frac{3\pi-4}{6\pi-12}=0.79199,\qquad c_k\approx c_\infty-\frac{0.2284}{\sqrt k}.
+\]
+La prueba del límite usa Stirling y la forma fina de $\theta_n$ (FGKP): con $t=x-\lambda$,
+\[
+\frac{G}{\lambda}\approx f(t)=\frac{2t+1}{4}-\frac{t+2/3}{\pi},
+\]
+una función lineal cuyo cero da $c_\infty$ (Ejercicio~\ref{ej:cinf}). El $\tfrac23$ es el límite de
+$1-\theta_n$; por eso Szegő--Watson solo (que sólo dice $\theta_n\in(\tfrac13,\tfrac12)$) no alcanza.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.8\textwidth, height=5.6cm, xmode=log, xmin=1.8, xmax=1100, ymin=0.58, ymax=0.82,
+  xlabel={$k$}, ylabel={$c_k$}, xtick={2,5,10,20,50,100,200,500,1000}, xticklabels={2,5,10,20,50,100,200,500,1000},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}, legend pos=south east]
+\addplot[cizq, very thick, mark=*, mark size=1.6pt] coordinates {(2,0.60245) (3,0.64233) (5,0.67991) (10,0.71524) (20,0.73883) (40,0.75489) (100,0.76878) (200,0.77566)};
+\addlegendentry{$c_k$ (certificado, $k\le200$)}
+\addplot[cder, thick, dashed] coordinates {(2,0.63051) (3,0.66014) (5,0.68986) (10,0.71977) (20,0.74093) (40,0.75588) (100,0.76915) (200,0.77584) (500,0.78178) (1000,0.78477)};
+\addlegendentry{$c_\infty-0.2284/\sqrt k$}
+\addplot[cver, thick, domain=1.8:1100] {0.791990};
+\addlegendentry{$c_\infty=(3\pi-4)/(6\pi-12)$}
+\end{axis}
+\end{tikzpicture}
+\caption{La frontera de la conjetura en $k=\lceil\lambda\rceil$. Si $k-\lambda$ está por encima de la
+curva azul, $C_1^->C_1^+$; por debajo, la conjetura falla. Con $k=2$ falla para
+$\lambda\in(1.3975,\,2)$, y $\lambda=\tfrac32$ es el contraejemplo.}\label{fig:ck}
+\end{figure}
+
+% =====================================================================
+\section{Qué está en Lean y qué no}\label{sec:lean}
+% =====================================================================
+\begin{itemize}
+\item \textbf{El contraejemplo, incondicional.} Se definen $\pi_n$, $F$, $\bar F$ (como serie) y
+      $C_1^\pm$ con las fórmulas de Liu y Xia, y se prueba $C_1^-(\tfrac32,2)=\tfrac49<C_1^+(\tfrac32,2)$.
+\item \textbf{La diagonal, condicional.} Para $n=1$ es incondicional. Para $n\ge2$ el teorema tiene
+      la forma ``si vale Szegő--Watson, entonces $C_1^+(n,n+1)<C_1^-(n,n+1)$''. Es una manera honesta
+      de formalizar: la hipótesis queda escrita y a la vista, en vez de esconderse como axioma.
+\item \textbf{Fuera de Lean:} los certificados por intervalos, la reducción por monotonía, la
+      frontera, y que las fórmulas cerradas sean de verdad los supremos de $|\Delta f|$ (eso es el
+      Lema 4.1(iii) de Liu y Xia).
+\end{itemize}
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+Los datos de cada obra se verificaron con su DOI; los capítulos, en el índice de Crossref.
+\begin{itemize}
+\item \textbf{Barbour, Holst y Janson}, \emph{Poisson Approximation} \cite{BHJ1992}. El capítulo 1,
+      ``Introduction'', presenta el método de Stein--Chen y los factores de Stein; el capítulo 2,
+      ``Upper bounds'', las cotas generales. Es el libro de referencia.
+\item \textbf{Ross}, ``Fundamentals of Stein's method'' \cite{Ross2011}. Un survey largo y muy
+      didáctico, con una sección sobre la Poisson.
+\item \textbf{Moore, Kearfott y Cloud}, \emph{Introduction to Interval Analysis} \cite{MKC2009}.
+      Aritmética de intervalos desde cero.
+\item \textbf{Artículos.} Chen \cite{Chen1975} (el método para la Poisson); Le Cam \cite{LeCam1960}
+      (la cota clásica); Liu y Xia \cite{LiuXia2020} (los factores de la cola y la conjetura); Lu,
+      Tan y Xia \cite{LTX2026}; Birnbaum \cite{Birnbaum1942} (Mills); Szegő \cite{Szego1928}, Watson
+      \cite{Watson1929} y Flajolet et al.\ \cite{FGKP1995} ($\theta_n$).
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:caract}
+Probá que si $Y\sim\mathrm{Poisson}(\lambda)$, entonces $\E[Yf(Y)]=\lambda\E f(Y+1)$. Usalo con
+$f(j)=j$ para obtener $\E Y^2=\lambda^2+\lambda$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:lecam2}
+Una cartera tiene $100$ pólizas con $p_i=0.01$. Acotá $d_{TV}(N,\mathrm{Poisson}(1))$ con el
+Ejemplo~\ref{ej:lecam}.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:theta}
+Calculá $\theta_3$ a mano y compará con la fórmula de FGKP con $k_n=\tfrac2{21}$ y con
+$k_n=\tfrac8{45}$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:contra}
+Con $\lambda=\tfrac32$, $k=2$ y $E=e^{-3/2}$: verificá $a=\Prob(Y\le1)=\tfrac52E$, $m=\Prob(Y=1)=\tfrac32E$
+y que $G=-\tfrac14ab-\tfrac94E(a-\tfrac32b)$ es igual a $2.75E-12.5E^2$ (usá $b=1-a$).
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:mills}
+Probá el Lema~\ref{lem:mills} a partir de $G=[(x-\lambda)(x+\lambda)+x]ab-\lambda m[xa-\lambda b]$,
+dividiendo por $m^2$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:interv}
+Probá con intervalos que $q(x)=x^2-2x+1.2>0$ en $[0,2]$. ¿Cuántas cajas hacen falta si escribís
+$q=x(x-2)+1.2$?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:cinf}
+Encontrá el cero de $f(t)=\frac{2t+1}{4}-\frac{t+2/3}{\pi}$ y verificá que $1+t=\frac{3\pi-4}{6\pi-12}$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:borde}
+En la diagonal, la condición es $\tfrac14>m^2\tau(\tau+2n)$. Con $\tau<\tfrac23$ y
+$m^2\le\frac{1}{2\pi n}$, mostrá que alcanza $16/9\le n(2\pi-16/3)$, y que vale para $n\ge2$. Para
+$n=1$ verificá directamente $ab-m(a-b)=(3e-8)/e^2>0$.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:caract}.} $\E[Yf(Y)]=\sum_{j\ge1}j e^{-\lambda}\frac{\lambda^j}{j!}f(j)=\lambda\sum_{j\ge1}e^{-\lambda}\frac{\lambda^{j-1}}{(j-1)!}f(j)=\lambda\E f(Y+1)$.
+Con $f(j)=j$: $\E Y^2=\lambda\E(Y+1)=\lambda^2+\lambda$.
+
+\textbf{\ref{ej:lecam2}.} $\lambda=1$ y $\sum p_i^2=100\cdot10^{-4}=0.01$, así que la cota es
+$(1-e^{-1})\cdot0.01=0.0063$.
+
+\textbf{\ref{ej:theta}.} $\tfrac{e^3}{2}=1+3+\tfrac92+\tfrac92\theta_3$, así que
+$\theta_3=\frac{e^3/2-8.5}{4.5}=0.34284$. FGKP: con $k_n=\tfrac2{21}$ da $0.34291$ y con
+$k_n=\tfrac8{45}$ da $0.34266$: $\theta_3$ queda en el medio.
+
+\textbf{\ref{ej:contra}.} $a=e^{-3/2}(1+\tfrac32)=\tfrac52E$ y $m=\tfrac32E$. Expandiendo,
+$-\tfrac14a(1-a)-\tfrac94E\bigl(a-\tfrac32(1-a)\bigr)=-\tfrac58E+\tfrac{25}{16}E^2-\tfrac94E\bigl(\tfrac{25}4E-\tfrac32\bigr)
+=\bigl(-\tfrac58+\tfrac{27}8\bigr)E+\bigl(\tfrac{25}{16}-\tfrac{225}{16}\bigr)E^2=2.75E-12.5E^2$.
+
+\textbf{\ref{ej:mills}.} Con $a=ms$ y $b=mr$: $G/m^2=[(x^2-\lambda^2)+x]sr-\lambda(xs-\lambda r)=s(cr-\lambda x)+\lambda^2r$.
+Eso es $>0$ si y sólo si $r(\lambda^2+cs)>\lambda xs$.
+
+\textbf{\ref{ej:interv}.} En $[0,2]$: $x(x-2)\in[0,2]\cdot[-2,0]=[-4,0]$, no decide. En cajas de ancho
+$\tfrac12$, la peor es $[\tfrac12,1]$ (o $[1,\tfrac32]$): $[\tfrac12,1]\cdot[-\tfrac32,-1]=[-1.5,-0.5]$, y
+$q\in[-0.3,0.7]$: tampoco. En cajas de ancho $\tfrac14$, la peor es $[\tfrac34,1]$:
+$[\tfrac34,1]\cdot[-\tfrac54,-1]=[-1.25,-0.75]$, y $q\in[-0.05,0.45]$: casi. Con ancho $\tfrac18$, la
+peor es $[\tfrac78,1]$: $[-1.125,-0.875]$ y $q\in[0.075,0.325]$. Alcanzan $16$ cajas (el mínimo real
+es $0.2$, en $x=1$).
+
+\textbf{\ref{ej:cinf}.} $f(t)=0\iff t\bigl(\tfrac12-\tfrac1\pi\bigr)=\tfrac{2}{3\pi}-\tfrac14\iff
+t=\frac{8-3\pi}{6(\pi-2)}$. Entonces $1+t=\frac{6\pi-12+8-3\pi}{6\pi-12}=\frac{3\pi-4}{6\pi-12}$.
+
+\textbf{\ref{ej:borde}.} $m^2\tau(\tau+2n)<\frac{1}{2\pi n}\cdot\frac23\bigl(\frac23+2n\bigr)$, y eso es
+$\le\tfrac14$ si y sólo si $\tfrac83\bigl(\tfrac23+2n\bigr)\le2\pi n$, o sea $\tfrac{16}9\le n(2\pi-\tfrac{16}3)$.
+Como $2\pi-\tfrac{16}{3}=0.950$, vale para $n\ge2$ ($1.90>1.78$) pero no para $n=1$. Con $n=1$:
+$a=2/e$, $b=1-2/e$, $m=1/e$, y $ab-m(a-b)=\frac2e-\frac4{e^2}-\frac1e\bigl(\frac4e-1\bigr)=\frac{3e-8}{e^2}>0$
+porque $e>\tfrac83$.
+
+{\small
+\begin{thebibliography}{13}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Barbour et~al.(1992)]{BHJ1992}
+A.~D. Barbour, Lars Holst, and Svante Janson.
+\newblock \emph{Poisson Approximation}.
+\newblock Oxford University Press, Oxford, 1992.
+\newblock \doi{10.1093/oso/9780198522355.001.0001}.
+
+\bibitem[Birnbaum(1942)]{Birnbaum1942}
+Z.~W. Birnbaum.
+\newblock An inequality for {Mill}'s ratio.
+\newblock \emph{The Annals of Mathematical Statistics}, 13(2):245--246, 1942.
+\newblock \doi{10.1214/aoms/1177731611}.
+
+\bibitem[Chen(1975)]{Chen1975}
+Louis H.~Y. Chen.
+\newblock Poisson approximation for dependent trials.
+\newblock \emph{The Annals of Probability}, 3(3):534--545, 1975.
+\newblock \doi{10.1214/aop/1176996359}.
+
+\bibitem[Flajolet et~al.(1995)]{FGKP1995}
+Philippe Flajolet, Peter~J. Grabner, Peter Kirschenhofer, and Helmut Prodinger.
+\newblock On {Ramanujan}'s {Q}-function.
+\newblock \emph{Journal of Computational and Applied Mathematics}, 58(1):103--116, 1995.
+\newblock \doi{10.1016/0377-0427(93)E0258-N}.
+
+\bibitem[Le~Cam(1960)]{LeCam1960}
+Lucien Le~Cam.
+\newblock An approximation theorem for the {Poisson} binomial distribution.
+\newblock \emph{Pacific Journal of Mathematics}, 10(4):1181--1197, 1960.
+\newblock \doi{10.2140/pjm.1960.10.1181}.
+
+\bibitem[Liu and Xia(2020)]{LiuXia2020}
+Qingwei Liu and Aihua Xia.
+\newblock On moderate deviations in {Poisson} approximation.
+\newblock \emph{Journal of Applied Probability}, 57(3):1005--1027, 2020.
+\newblock \doi{10.1017/jpr.2020.47}. Preprint arXiv:1906.10016.
+
+\bibitem[Lu et~al.(2026)]{LTX2026}
+Yingdong Lu, Yue Tan, and Cathy~H. Xia.
+\newblock Relative error of scaled {Poisson} approximation for tail distributions via {Stein}'s method.
+\newblock \emph{Methodology and Computing in Applied Probability}, 28(2):34, 2026.
+\newblock \doi{10.1007/s11009-026-10265-y}. Preprint arXiv:1810.04300.
+
+\bibitem[Moore et~al.(2009)]{MKC2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock SIAM, Philadelphia, 2009.
+\newblock \doi{10.1137/1.9780898717716}.
+
+\bibitem[Ross(2011)]{Ross2011}
+Nathan Ross.
+\newblock Fundamentals of {Stein}'s method.
+\newblock \emph{Probability Surveys}, 8:210--293, 2011.
+\newblock \doi{10.1214/11-PS182}.
+
+\bibitem[Szeg{\H o}(1928)]{Szego1928}
+G.~Szeg{\H o}.
+\newblock {\"U}ber einige von {S}. {Ramanujan} gestellte {A}ufgaben.
+\newblock \emph{Journal of the London Mathematical Society}, s1-3(3):225--232, 1928.
+\newblock \doi{10.1112/jlms/s1-3.3.225}.
+
+\bibitem[Watson(1929)]{Watson1929}
+G.~N. Watson.
+\newblock Theorems stated by {Ramanujan} ({V}): approximations connected with $e^x$.
+\newblock \emph{Proceedings of the London Mathematical Society} (2), 29:293--308, 1929.
+\newblock \doi{10.1112/plms/s2-29.1.293}.
+\end{thebibliography}
+}
+
+\end{document}

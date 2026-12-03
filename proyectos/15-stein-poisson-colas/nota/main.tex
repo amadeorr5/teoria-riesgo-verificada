@@ -1,0 +1,231 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\title[A conjecture of Liu and Xia on Stein constants]{DRAFT --- On a conjecture of Liu and Xia on Stein constants for Poisson tails: a counterexample, the corrected statement, and the exact boundary}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For $Y\sim\mathrm{Poisson}(\lambda)$ and the tail indicator $h=\mathbf 1_{[k,\infty)}$, Liu and Xia compared the increments of the Stein solution to the left and to the right of $k$, through two constants $C_1^-(\lambda,k)$ and $C_1^+(\lambda,k)$. They conjectured that $C_1^->C_1^+$ for all $k>\lambda$, with a gap that grows exponentially in $k-\lambda$. We show that the first part fails: for $\lambda=3/2$ and $k=2$, $C_1^-=4/9<C_1^+$. The inequality reduces to $e^{3}<(50/11)^2$, and we certify the counterexample in Lean~4 with Mathlib. We then prove the corrected statement $C_1^->C_1^+$ for every $\lambda>0$ and every integer $k\ge\lambda+1$. In the remaining strip $k=\lceil\lambda\rceil$ we locate the failure exactly. For $2\le k\le200$ the inequality holds if and only if $k-\lambda>c_k$, where $c_k$ is a unique zero certified by interval arithmetic. As $k\to\infty$, $c_k\to(3\pi-4)/(6\pi-12)\approx0.79199$, with first-order correction $-0.22837/\sqrt k$. The proofs combine a reformulation as a lower bound on a Poisson Mills ratio, the classical bounds of Szeg\H{o} and Watson on Ramanujan's $\theta_n$, the refinement of Flajolet, Grabner, Kirschenhofer and Prodinger, and interval-arithmetic certificates computed in Python. We do not address the exponential-gap part of the conjecture.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} The results were checked in three internal review rounds. Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. The statements of Liu and Xia and of Lu, Tan and Xia were checked against their arXiv versions (arXiv:1906.10016 and arXiv:1810.04300), not against the journal versions. The statement of Flajolet et al.\ was checked against the authors' \TeX{} source. Open items for the author: (i) confirm that the survey by Novak (Probab.\ Surveys 23, 2026) does not already discuss the conjecture; (ii) decide whether to mention that commented-out drafts in the \LaTeX{} source of arXiv:1810.04300v2 already suspected the conjecture (they contain no counterexample and are unpublished material).}}
+\end{center}
+
+\section{Introduction}
+
+Stein's method for Poisson approximation, introduced by Chen \cite{Chen1975} and developed in Barbour, Holst and Janson \cite{BHJ1992}, rests on the Stein equation
+\begin{equation}\label{eq:stein}
+\lambda f(j+1)-jf(j)=h(j)-\E h(Y),\qquad j\ge0,\qquad Y\sim\mathrm{Poisson}(\lambda).
+\end{equation}
+Error bounds are driven by the size of the increments $\Delta f(i)=f(i+1)-f(i)$ (the ``Stein factors''). For relative errors in the tail, Liu and Xia \cite{LiuXia2020} take $h=\mathbf 1_{[k,\infty)}$, with the convention $f(0)=f(1)$, and separate the increments on the two sides of $k$:
+\[
+C_1^-(\lambda,k)=\frac{\sup_{i\le k-1}|\Delta f(i)|}{\Prob(Y\ge k)},\qquad
+C_1^+(\lambda,k)=\frac{\sup_{i\ge k}|\Delta f(i)|}{\Prob(Y\ge k)} .
+\]
+Their Lemma~4.1(iii) gives closed forms. With $F(n)=\Prob(Y\le n)$, $\bar F(n)=\Prob(Y\ge n)$ and $\pi_n=\Prob(Y=n)$,
+\begin{equation}\label{eq:closed}
+C_1^-=\frac{F(k-1)}{k\pi_k}\Bigl(1-\frac{F(k-2)}{F(k-1)}\cdot\frac{\lambda}{k-1}\Bigr),\qquad
+C_1^+=\frac{F(k-1)}{k\pi_k}\Bigl(1-\frac{\bar F(k+1)}{\bar F(k)}\cdot\frac{k}{\lambda}\Bigr).
+\end{equation}
+
+\begin{conjecture}[Liu and Xia {\cite[Conjecture~4.2]{LiuXia2020}}]\label{conj:LX}
+``We conjecture that $C_1^-(\lambda,k)>C_1^+(\lambda,k)$ for all $k>\lambda$ and the gap increases exponentially as a function of $k-\lambda$.''
+\end{conjecture}
+
+Lu, Tan and Xia \cite{LTX2026} proved the inequality for $k\ge(\lambda+1)+\sqrt{(\lambda+1)(5\lambda+1)}$ (their Proposition~1). As we explain in Section~\ref{sec:far}, the argument in their appendix actually gives the threshold $[(\lambda+1)+\sqrt{(5\lambda+1)(\lambda+1)}]/2$, half the stated one.
+
+\subsection*{Results}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Counterexample} (Proposition~\ref{prop:counter}): $\lambda=3/2$, $k=2$, with $C_1^-=4/9<C_1^+=0.4706\ldots$. It is certified in Lean.
+\item \textbf{Corrected conjecture} (Theorem~\ref{thm:corrected}): $C_1^->C_1^+$ for all $\lambda>0$ and all integers $k\ge\lambda+1$.
+\item \textbf{Exact boundary in the strip $k=\lceil\lambda\rceil$} (Proposition~\ref{prop:boundary} and Theorem~\ref{thm:limit}). For $2\le k\le200$, $C_1^->C_1^+$ if and only if $k-\lambda>c_k$. Moreover $c_k\to c_\infty=(3\pi-4)/(6\pi-12)$ and $c_k=c_\infty-A/\sqrt k+O(1/k)$ with $A=0.228367\ldots$.
+\end{enumerate}
+To our knowledge no counterexample to Conjecture~\ref{conj:LX} has been published. We found none in the papers citing \cite{LiuXia2020}, but see the box above.
+
+\section{Reformulation}\label{sec:reform}
+Fix $k\ge2$ and put $x=k-1$, $a=\Prob(Y\le x)$, $b=\Prob(Y\ge x+1)=1-a$, $m=\pi_x$, and the two Mills-type ratios
+\[
+r=\frac bm=\sum_{j\ge1}\frac{\lambda^j\,x!}{(x+j)!},\qquad s=\frac am=\sum_{j=0}^{x}\frac{x!}{(x-j)!\,\lambda^j}.
+\]
+\begin{lemma}\label{lem:G}
+$C_1^->C_1^+$ if and only if $G>0$, where
+\[
+G=\bigl[(x-\lambda)(x+\lambda)+x\bigr]\,ab-\lambda m\,\bigl[xa-\lambda b\bigr].
+\]
+If moreover $c:=x(x+1)-\lambda^2>0$, this is equivalent to
+\begin{equation}\label{eq:star}
+r>\frac{\lambda xs}{\lambda^2+cs}. \tag{$\star$}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $F(k-2)=a-m$, $\bar F(k+1)=b-\pi_k$ and $k\pi_k=\lambda m$ in \eqref{eq:closed}, and multiply by $k(k-1)ab\lambda>0$. Dividing $G$ by $m^2$ gives $G/m^2=s(cr-\lambda x)+\lambda^2r$, and \eqref{eq:star} follows.
+\end{proof}
+So the conjecture is a lower bound on the upper Mills ratio $r$ in terms of the lower one $s$, which is a finite sum.
+
+\section{The counterexample}\label{sec:counter}
+\begin{proposition}\label{prop:counter}
+For $\lambda=3/2$ and $k=2$ (so $k>\lambda$), $C_1^-(\lambda,k)<C_1^+(\lambda,k)$.
+\end{proposition}
+\begin{proof}
+Here $x=1$. With $E=e^{-3/2}$ we have $a=\tfrac52E$, $m=\tfrac32E$ and $b=1-\tfrac52E$, so
+\[
+G=-\tfrac14ab-\tfrac94E\bigl(a-\tfrac32b\bigr)=2.75E-12.5E^2 .
+\]
+This is negative if and only if $E>11/50$, i.e.\ $e^3<(50/11)^2=20.661\ldots$, which holds since $e^3=20.0855\ldots$.
+\end{proof}
+
+\begin{remark}
+The counterexample does not depend on the closed forms \eqref{eq:closed} beyond $k=2$. With the convention $f(0)=f(1)$ of \cite{LiuXia2020}, $\Delta f(0)=0$, so $\sup_{i\le1}|\Delta f(i)|=|\Delta f(1)|$, and the explicit values of $f(1)$, $f(2)$ give $C_1^-=4/9$. On the other side, $\sup_{i\ge2}|\Delta f(i)|\ge\Delta f(2)$, and $\Delta f(2)/\Prob(Y\ge2)=0.470663\ldots$. We also solved \eqref{eq:stein} directly and obtained the same numbers. For $k=2$ the inequality fails exactly for $\lambda\in(1.3975\ldots,2)$; see Proposition~\ref{prop:boundary}.
+\end{remark}
+
+\emph{Lean certificate.} The file \texttt{Contraejemplo.lean} defines $\pi_n$, $F$, $\bar F$ (as a \texttt{tsum}) and $C_1^\pm$ exactly as in \eqref{eq:closed}. Its theorem \texttt{contraejemplo} states $3/2<2$ and $C_1^-(3/2,2)<C_1^+(3/2,2)$, and the proof establishes $C_1^-(3/2,2)=4/9$. The only numerical input is Mathlib's bound \texttt{Real.exp\_one\_lt\_d9}, from which $e^{-3/2}>11/50$ follows. The file has no \texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section{The corrected conjecture}\label{sec:corrected}
+
+\begin{theorem}\label{thm:corrected}
+For every $\lambda>0$ and every integer $k\ge\lambda+1$, $C_1^-(\lambda,k)>C_1^+(\lambda,k)$.
+\end{theorem}
+
+The proof has three regimes. Throughout, $x=k-1\ge\lambda$.
+
+\subsection{Far from the mean}\label{sec:far}
+\begin{proposition}[essentially Lu, Tan and Xia]\label{prop:far}
+If $k\ge\bigl[(\lambda+1)+\sqrt{(5\lambda+1)(\lambda+1)}\bigr]/2$, then $C_1^->C_1^+$.
+\end{proposition}
+\begin{proof}
+Keep two terms of the positive series, $r>\frac{\lambda}{x+1}+\frac{\lambda^2}{(x+1)(x+2)}$, and use $\frac{\lambda xs}{\lambda^2+cs}<\frac{\lambda x}{c}$. Then \eqref{eq:star} follows from $x(x+1)\ge\lambda(x+2+\lambda)$, whose positive root gives the threshold.
+\end{proof}
+The appendix of \cite{LTX2026} uses the same two bounds and arrives at $k^2-(\lambda+1)k-\lambda(\lambda+1)>0$, which is exactly this threshold. Their Proposition~1 states twice that value. So their proof already yields half of their stated threshold, and Proposition~\ref{prop:far} is not an improvement of ours.
+
+\subsection{The diagonal $\lambda=x$: Ramanujan's $\theta_n$}
+Ramanujan defined $\theta_n$ by $\tfrac12e^n=\sum_{j=0}^{n-1}\frac{n^j}{j!}+\theta_n\frac{n^n}{n!}$, i.e.\ $\Prob(Y\le n-1)+\theta_n\pi_n=\tfrac12$ for $Y\sim\mathrm{Poisson}(n)$. Szeg\H{o} \cite{Szego1928} and Watson \cite{Watson1929} proved $\tfrac13<\theta_n<\tfrac12$.
+
+\begin{proposition}\label{prop:edge}
+For every integer $n\ge1$, $C_1^-(n,n+1)>C_1^+(n,n+1)$.
+\end{proposition}
+\begin{proof}
+With $\tau=1-\theta_n\in(\tfrac12,\tfrac23)$, $a=\tfrac12+\tau m$ and $b=\tfrac12-\tau m$. Then $G=n\bigl[\tfrac14-m^2\tau(\tau+2n)\bigr]$. By Stirling, $m^2\le1/(2\pi n)$. Since $\tau<\tfrac23$, $G>0$ as soon as $16/9\le n(2\pi-16/3)$, which holds for $n\ge2$. For $n=1$, $ab-m(a-b)=(3e-8)/e^2>0$.
+\end{proof}
+This is formalised in Lean (\texttt{Borde.lean}): unconditionally for $n=1$, and for $n\ge2$ conditionally on the Szeg\H{o}--Watson inequality (Section~\ref{sec:lean}).
+
+\subsection{Reduction to the diagonal}
+Fix $x$ and move $\lambda\in(0,x]$. Then $a'=-m$, $b'=m$ and $m'=m\delta$ with $\delta=(x-\lambda)/\lambda$. Let $H=G/(mb)=cs+\lambda^2-\lambda xs/r$. If $H$ is decreasing on $R_x=\{\lambda\le x:\lambda(x+2+\lambda)>x(x+1)\}=[\lambda_0(x),x]$, where $\lambda_0(x)=[-(x+2)+\sqrt{5x^2+8x+4}]/2$, then $G=mb\,H(\lambda)\ge mb\,H(x)>0$ on $R_x$ by Proposition~\ref{prop:edge}. Outside $R_x$, Proposition~\ref{prop:far} applies. Two analytic bounds control $H'$:
+\begin{itemize}
+\item a Birnbaum-type lower bound for the Poisson Mills ratio, $r\ge L(d):=(\sqrt{d^2+4\lambda}-d)/2$ with $d=x+1-\lambda$ (proved by a subsolution argument for the recursion $r_x=\lambda(1+r_{x+1})/(x+1)$);
+\item $s\ge\max\bigl(1+x/\lambda,\ \lambda\sqrt{\pi/(2x)}\bigr)$ for $x\ge\lambda$.
+\end{itemize}
+Together they give an explicit majorant $S_2$ of $H'/(\lambda s)$.
+
+\subsection{Completion}
+\begin{enumerate}[leftmargin=*]
+\item For $x\le95$ and $\lambda\in[\lambda_0(x),x]$, $G/m^2=r(\lambda^2+cs)-\lambda xs>0$ is verified directly by interval arithmetic (7241 boxes). On each box $[u,v]$ we use that $s$ decreases, $r$ increases and $c$ decreases in $\lambda$, so $G/m^2\ge r(u)(u^2+c(v)s(v))-v\,x\,s(u)$. Here $s$ is a finite sum and $r=e^\lambda x!/\lambda^x-s$.
+\item For $x\ge96$, $\lambda\ge\lambda_0(96)=59.22\ldots$, so $\varepsilon:=\lambda^{-1/2}\le0.12994$. With $w=(x-\lambda)/\sqrt\lambda$ and $\rho=1+w\varepsilon$, the majorant becomes
+\[
+\Phi(w,\varepsilon)=-2-w^2+\rho\bigl(1+w\ell(w+\varepsilon)\bigr)+\sqrt{2\rho/\pi}\,\max\bigl(0,\,2\varepsilon-w+\rho\ell(w+\varepsilon)\bigr),
+\]
+with $\ell(v)=(\sqrt{v^2+4}-v)/2$. An interval certificate gives $\Phi<0$ on $[0,8]\times[0,0.13]$ (2427 boxes, largest upper bound $-3.3\cdot10^{-4}$). For $w\ge8$, the maximum vanishes and $\Phi<-2-w^2+2\rho<0$ by hand.
+\end{enumerate}
+Hence $H'<0$ on $R_x$ for all $x$, which proves Theorem~\ref{thm:corrected}.
+
+\section{The exact boundary for $k=\lceil\lambda\rceil$}\label{sec:boundary}
+Let $\lambda\in(k-1,k)$ and write $t=x-\lambda\in(-1,0)$, so $k-\lambda=1+t$.
+
+\begin{proposition}\label{prop:boundary}
+For each integer $2\le k\le200$, $G(\cdot,k)$ has exactly one zero $\lambda_k^*$ in $(k-1,k)$, with $G>0$ to its left and $G<0$ to its right. Hence, with $c_k:=k-\lambda_k^*$,
+\[
+C_1^-(\lambda,k)>C_1^+(\lambda,k)\iff k-\lambda>c_k .
+\]
+\end{proposition}
+The proof is an interval certificate: 199 values of $k$, about $2\cdot10^5$ boxes. It encloses $G/m^2$ and its $\lambda$-derivative and checks the sign of $G$ outside a $10^{-25}$-neighbourhood of $\lambda_k^*$ and $\partial_\lambda(G/m^2)<0$ inside it. Values, rounded to five digits: $c_2=0.60245$, $c_3=0.64233$, $c_5=0.67991$, $c_{10}=0.71524$, $c_{20}=0.73883$, $c_{40}=0.75489$, $c_{100}=0.76878$, $c_{200}=0.77566$.
+
+\begin{theorem}\label{thm:limit}
+Let $c_\infty=(3\pi-4)/(6\pi-12)=0.791989\ldots$. For every $\epsilon>0$ there is $K$ such that, for $k\ge K$ and $\lambda\in(k-1,k)$: if $k-\lambda\ge c_\infty+\epsilon$ then $C_1^->C_1^+$, and if $k-\lambda\le c_\infty-\epsilon$ then $C_1^-<C_1^+$. In particular $c_k\to c_\infty$.
+\end{theorem}
+\begin{proof}[Outline]
+By Stirling, $\lambda m^2=1/(2\pi)+O(1/\lambda)$, uniformly in $t\in[-1,0]$. Writing $a=\tfrac12+m\alpha$, the refinement of Flajolet, Grabner, Kirschenhofer and Prodinger \cite[Theorem~2]{FGKP1995},
+\[
+\theta_n=\frac13+\frac{4}{135(n+k_n)},\qquad k_n\ \text{between}\ \tfrac2{21}\ \text{and}\ \tfrac8{45},
+\]
+gives $\alpha=\tfrac23+t+o(1)$. The Szeg\H{o}--Watson bounds alone are not enough here. Then
+\[
+\frac G\lambda=f(t)+O(\lambda^{-1/2}),\qquad f(t)=\frac{2t+1}{4}-\frac{t+2/3}{\pi},
+\]
+and $f$ is increasing with its zero at $1+t=c_\infty$.
+\end{proof}
+
+\emph{First-order term.} Since $\theta_n-\tfrac13=O(1/n)$, the next term shifts the zero:
+\[
+c_k=c_\infty-\frac{A}{\sqrt k}+O\Bigl(\frac1k\Bigr),\qquad A=\frac{\pi(3\pi-8)}{6\sqrt{2\pi}\,(\pi-2)^2}=0.228367\ldots .
+\]
+Numerically, $\sqrt k\,(c_\infty-c_k)=0.2680$, $0.2427$, $0.2346$, $0.2321$, $0.2295$, $0.2287$ and $0.22840$ for $k=2$, $10$, $40$, $100$, $10^3$, $10^4$ and $10^6$.
+
+\begin{remark}
+Uniqueness of the zero and $c_k<c_\infty$ for $k>200$ are supported numerically but not proved. If they hold, Conjecture~\ref{conj:LX} holds whenever $k-\lambda\ge c_\infty$ and fails whenever $k-\lambda\le c_2=0.6024\ldots$ with $k=\lceil\lambda\rceil$.
+\end{remark}
+
+\section{Methods and computer-assisted parts}\label{sec:methods}
+All proofs were written on paper; symbolic identities were cross-checked with finite differences at 38 digits. Interval certificates use \texttt{mpmath.iv} (mpmath~1.3.0, Python~3.12) with adaptive bisection. They are rigorous only up to the correctness of that library and of our scripts, and none is formalised in Lean.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.12\textwidth}p{0.55\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Script & What it certifies & Used in\\
+\midrule
+\texttt{exp12} & $G/m^2>0$ for $x\le95$, $\lambda\in[\lambda_0(x),x]$; 7241 boxes, 60 digits & Theorem~\ref{thm:corrected}\\
+\texttt{exp11} & $\Phi<0$ on $[0,8]\times[0,0.13]$; 2427 boxes, 30 digits & Theorem~\ref{thm:corrected}\\
+\texttt{exp14} & unique zero of $G(\cdot,k)$ in $(k-1,k)$ for $2\le k\le200$; about $2\cdot10^5$ boxes, 60 digits & Proposition~\ref{prop:boundary}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counterexample, Propositions~\ref{prop:far} and \ref{prop:edge}, Lemma~\ref{lem:G}, the reduction and the tail $w\ge8$ are analytic. Theorem~\ref{thm:limit} is analytic given \cite{FGKP1995}. The scripts are in the project repository, which is not yet public. [TO DECIDE: public repository and archive DOI.]
+
+\section{What is formalised in Lean}\label{sec:lean}
+Lean~4 (v4.36.0) with Mathlib (commit \texttt{fc4f59e}).
+\begin{itemize}[leftmargin=*]
+\item \texttt{Contraejemplo.lean}: Proposition~\ref{prop:counter}, \textbf{unconditional}.
+\item \texttt{Borde.lean}: Proposition~\ref{prop:edge}. The case $n=1$ (\texttt{borde\_uno}) is \textbf{unconditional}. For $n\ge2$ (\texttt{borde\_condicional}) it is \textbf{conditional}: the hypothesis is the Szeg\H{o}--Watson inequality $\tfrac13<\theta_n<\tfrac12$ for the given $n$, stated literally through Ramanujan's definition of $\theta_n$, which determines $\theta_n$ uniquely. The packaged form is the theorem \texttt{borde}: the proposition \texttt{SzegoWatson} implies $C_1^+(n,n+1)<C_1^-(n,n+1)$ for all $n\ge1$. Stirling's lower bound comes from Mathlib (\texttt{Stirling.le\_factorial\_stirling}).
+\item Not formalised: the identification of $C_1^\pm$ with the suprema of $|\Delta f|$ (Lemma~4.1(iii) of \cite{LiuXia2020}; checked numerically by solving \eqref{eq:stein}), the Szeg\H{o}--Watson inequality, the reduction to the diagonal, the interval certificates, and Section~\ref{sec:boundary}.
+\end{itemize}
+Both files compile without \texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section{Open points}
+\begin{enumerate}[leftmargin=*]
+\item The exponential growth of the gap $C_1^--C_1^+$ in $k-\lambda$ (second half of Conjecture~\ref{conj:LX}) is not addressed.
+\item Uniqueness of the zero and monotonicity of $c_k$ for $k>200$.
+\item Formalising the Szeg\H{o}--Watson inequality and the interval certificates.
+\end{enumerate}
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out computations and checks: symbolic manipulations, numerical exploration, the interval-arithmetic scripts listed in Section~\ref{sec:methods}, and the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
