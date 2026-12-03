@@ -1,0 +1,1 @@
+UMBRAL=1 Φ' modo=azar L=5: 150 familias, 0 candidatas; peor brecha 5.329e-15 (k=4)

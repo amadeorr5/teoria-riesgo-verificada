@@ -308,3 +308,4 @@ En consecuencia, **C3 vale con $L_i\le2$, para todo $n$**. Antes estaba probado 
 - A mano (`hacia_DL_y_KL.md`): fusión de Pólya, partición en grupos de igual suma y reducción de (A1) al lema del triángulo, todo probado. Siguen abiertos el triángulo y (A2).
 - K_L: formulación convexa por celdas y conjetura Φ (fórmula de particiones para φ_k), sin fallas para pmf no crecientes y con fallas para pmf cualesquiera.
 - Teorema L3, README y apunte actualizados con D_3 como segunda prueba; el apunte compila.
+- **Intento 63.** Φ refutada, con contraejemplos exactos; Φ′ y Φ″ también, por ascenso adversario. Los barridos al azar engañaban. K_L es la versión en el retículo de Jakobsons–Han–Wang 2016; ruta JHW discreta. El triángulo ya es conocido (Perchet–Rigollet–Le Gouic 2024, Prop. 15) y lo toma otro probador.

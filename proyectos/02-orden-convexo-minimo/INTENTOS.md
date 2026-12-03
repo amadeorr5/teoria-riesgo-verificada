@@ -293,3 +293,12 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     - **Conjetura Φ:** para pmf no crecientes, φ_k = max sobre particiones de Σ g_k(B), con: singletons E(X_i−k)_+; pares, el valor contramonótono; bloques ≥ 3, μ_B − k. La cota es válida siempre, por superaditividad.
     - Evidencia: igualdad en todos los k en 200 familias por L = 3..6 (T > 1, μ < L, n = 2..5, consola), 300/300 con L = 5 y 500/500 con L = 4 sin filtro (n = 3..5).
     - **Control:** con pmf no monótonas falla (2/400).
+63. **(03/12) Conjetura Φ REFUTADA, y también sus extensiones Φ′ (reflexión) y Φ″ (umbrales)** (`hacia_DL_y_KL.md` §2.2–2.4, `exp90_*`).
+    - Contraejemplos con φ_k exacto en Q (acoplamiento racional y dual racional verificado en toda la grilla; `exp90_exacto.txt`):
+      - Φ: U1,U1,U6, k = 3, con φ = 8/7 > 1;
+      - Φ′: U2,U2,U6, k = 5, con φ = 4/21 > 1/7;
+      - Φ″: L = 4, k = 2, brecha 0,067 en la región de K4; y L = 6, k = 3, brecha 0,085.
+    - Los barridos al azar y de vértices no fallaban. El ascenso adversario falla con L = 3, 4, 6 (236, 72 y 73 candidatas). El dual de L = 4 es de tipo Bonferroni: 1[x=0] + 1[y=0] − 1.
+    - **Conclusión:** no hay fórmula cerrada de particiones para φ_k, y la ruta "celdas + vértices" para K4 queda descartada.
+    - Literatura: K_L es el análogo en el retículo de Jakobsons–Han–Wang (SAJ 2016, Teorema 3.1): cola "uno grande, los demás bajo umbrales" más un cuerpo con mezcla conjunta (condición D), probado por cuantiles y no por una fórmula de E(S−k)_+.
+    - Ruta recomendada: JHW discreta. Próximo chequeo barato: ver si las mínimas por LP de L = 4 tienen la estructura cola + cuerpo.

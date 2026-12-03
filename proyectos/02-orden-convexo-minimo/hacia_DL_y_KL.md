@@ -1,10 +1,11 @@
-# Hacia D_L para todo L y hacia K_L (intentos 61–62)
+# Hacia D_L para todo L y hacia K_L (intentos 61–63)
 
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas, buscar literatura y correr los experimentos.
 
 Estado:
 - **Partes 1.1–1.4: probadas en papel, sin revisión independiente.**
-- **Lema del triángulo, caso (A2) y fórmula Φ: conjeturas**, con evidencia numérica.
+- **Lema del triángulo y caso (A2):** conjeturas aquí, con evidencia numérica. El triángulo ya es conocido (Perchet–Rigollet–Le Gouic 2024, Prop. 15, según el otro probador, `triangulo_uniformes.md`), que también toma (A2).
+- **Fórmula Φ y sus extensiones Φ′, Φ″: REFUTADAS** (§2.2), con $\varphi_k$ exacto en $\mathbb Q$ en los contraejemplos.
 
 ## 1. D_L a mano: familias (A1)
 
@@ -92,7 +93,7 @@ donde:
 
 La cota es válida siempre (está probado).
 
-**Conjetura Φ.** Para pmf **no crecientes**, $\varphi_k=\Psi_k$ para todo $k$.
+**Conjetura Φ (REFUTADA, ver §2.2).** Para pmf **no crecientes**, $\varphi_k=\Psi_k$ para todo $k$.
 
 Evidencia (`experimentos/exp89_cotas_phi.py`, LP en flotante, tolerancia $10^{-9}$):
 - $T>1$, $\mu<L$, $n=2..5$: igualdad en todos los $k$ en 200 familias para cada $L=3,4,5,6$ (corridas de consola, sin archivo de salida);
@@ -104,4 +105,78 @@ Si Φ vale:
 - K$_L$ queda como el enunciado convexo de arriba, verificable en vértices por celda;
 - falta, como en $\mathcal D_L$, una reducción que no dependa de $n$, del tipo de quitar pares.
 
-Próximo paso: probar Φ, empezando por bloques de tamaño $\ge3$ con $\mu_B\ge$ algo, donde la cota $\mu_B-k$ es la de dos puntos de $\mathcal D_L$. Después, el chequeo exacto por vértices de celdas para $L=4$.
+(Este plan quedó descartado: ver §2.2.)
+
+### 2.2 Φ es FALSA, y también sus dos extensiones (intento 63)
+Todo esto se calcula con `experimentos/exp90_phi_adversario.py`, `exp90_psi_reflejada.py` y `exp90_exacto.py`, con salida en `exp90_exacto.txt`.
+
+**Lección.** Los chequeos al azar de §2.1 (más de 1400 familias sin fallas) eran engañosos: el generador produce familias "fáciles". El ascenso adversario (modo `sube`) encuentra fallas enseguida.
+
+**(a) Contraejemplo exacto a Φ.** $U_1,U_1,U_6$ y $k=3$. Está en la región de K$_6$: $\mu=4$, $T>1$.
+- $\varphi_3=8/7$ exacto: un acoplamiento racional da $\le$, y los potenciales $u_1=u_2=-\mathbf 1[x=0]$, $u_3(z)=(z-1)_+$ (verificados en toda la grilla) dan $\ge$.
+- $\Psi_3=1$.
+
+Con ascenso, Φ también falla con $L=4$: brecha hasta $0{,}097$ (`exp90_phi_sube_L4_n3.txt`).
+
+**(b) Φ′: Φ cerrada por reflexión**, $(s-k)_+=s-k+(k-s)_+$ aplicado a bloques con $X'=M-X$. Arregla (a), pero falla de forma exacta en $U_2,U_2,U_6$, $k=5$:
+- $\varphi_5=4/21$ y $\Lambda=1/7$;
+- el dual es $u_1=u_2=-\mathbf 1[x=0]$, $u_3=(z-3)_+$.
+
+**(c) Φ″: Φ′ más la regla de umbral**
+$$(\textstyle\sum x-k)_+\ \ge\ \Lambda\big(B_1,\,k-\sum_{B_2}t_j\big)-\sum_{B_2}E(t_j-X_j)_+ ,$$
+válida porque $x_j\ge t_j-(t_j-x_j)_+$. Es el análogo de la "cola izquierda" de JHW (§2.3).
+
+Los barridos al azar no encuentran fallas:
+
+| prueba | familias | fallas | salida |
+|---|---|---|---|
+| vértices, $L=6$, $n\le4$ | 203 | 0 | consola |
+| vértices, $L=7$, $n\le4$ | 322 | 0 | `exp90_umbral_vert_L7.txt` |
+| al azar, $L=6$, $n=4$ | 300 | 0 | `exp90_umbral_azar_L6_n4.txt` |
+| al azar, $L=5$, $n=5$ | 150 | 0 | `exp90_umbral_azar_L5_n5.txt` |
+| control con pmf cualesquiera | 300 | 80 | `exp90_umbral_gen_control.txt` |
+
+**Pero el ascenso la refuta con $L=3$, $4$ y $6$:**
+
+| $L$ | familias | fallas | brecha máxima | salida |
+|---|---|---|---|---|
+| 3 | 2440 | 236 | $0{,}062$ ($k=2$) | `exp90_phi2_sube_L3_n3.txt` |
+| 4 | 2440 | 72 | $0{,}067$ ($k=2$) | `exp90_phi2_sube_L4_n3.txt` |
+| 6 | — | 73 | $0{,}085$ ($k=3$) | `exp90_phi2_sube_L6_n3.txt` (corrida cortada a mano) |
+
+Las tres corridas son con $n=3$.
+
+Dos casos tienen $\varphi_k$ **exacto en $\mathbb Q$** (acoplamiento racional y dual racional verificado en toda la grilla), con $\Lambda$ en flotante:
+- **$L=4$, $k=2$:** $\varphi_2=0{,}45141\ldots$, $\Lambda_2=0{,}38424\ldots$, brecha $0{,}067$, con $T=1{,}27$ y $\mu=2{,}38$ (región de K4).
+  - El dual óptimo es $(s-2)_+\ge(x-1)_++(y-1)_++(z-1)_++\mathbf 1[z\ge1]-1$, equivalente a $s-3+\mathbf 1[x=0]+\mathbf 1[y=0]$.
+  - Es una cota de tipo Bonferroni: el déficit $(2-s)_+$ es al menos $\mathbf 1[x=0]+\mathbf 1[y=0]-1$.
+- **$L=6$, $k=3$:** brecha $0{,}085$, con $T=1{,}72$ y $\mu=3{,}39$.
+
+**Conclusión.** $\varphi_k$ no tiene una fórmula cerrada de particiones con estas reglas, ni siquiera con $L=3$. Los duales óptimos combinan reflexión, umbrales e indicadores de tipo Bonferroni de manera no acotada a priori. **La ruta "fórmula explícita de $\varphi_k$ + vértices por celda" para K$_L$ queda descartada.**
+
+Que K3 sea cierto (Teorema L3) no se contradice con esto: la mínima existe aunque su stop-loss no tenga esa fórmula.
+
+### 2.3 Literatura: Jakobsons–Han–Wang
+Jakobsons, Han y Wang, *General convex order on risk aggregation*, Scand. Actuar. J. 2016(8), 713–740, Teorema 3.1.
+
+Para leyes continuas en $\mathbb R_+$ con densidad decreciente, construyen la mínima convexa explícita $R_{s_n}$ con dos partes:
+- **cola:** con probabilidad $s_n$, exactamente un $X_i$ está en su cola derecha ($X_i>y_i$) y los demás en su cola izquierda ($X_j<y_j-y$), contramonótonos; los umbrales salen de las ecuaciones funcionales (E1)–(E2);
+- **cuerpo:** con probabilidad $1-s_n$, el vector es una mezcla conjunta en el hipercubo $\prod[y_i-y,y_i]$, condición (D), que vale por Wang–Wang (2016), Teorema 3.2.
+
+La cota inferior se prueba con la función cuantil de $S$ sobre los conjuntos $A_S(u)=\bigcup_i\{X_i>y_i(u)\}$, no con una fórmula para $E(S-k)_+$.
+
+Bernard, Jiang y Wang (2014, IME) dan el caso homogéneo y muestran que la mínima puede no existir en general.
+
+No encontré versión discreta (en el retículo) de ninguno de los dos. **K$_L$ es el análogo en el retículo del Teorema 3.1 de JHW.** C3 entero, es decir $\mathcal D_L$ más K$_L$, es la versión discreta de JHW más Wang–Wang.
+
+### 2.4 K4: qué queda y la ruta recomendada
+Sin fórmula cerrada para $\varphi_k$, el chequeo por celdas no tiene celdas explícitas. **No lo monté.**
+
+Ruta recomendada: la **JHW discreta**.
+1. Definir la cola discreta: el análogo en el retículo de (E1)–(E2), con un $X_i$ grande y los demás bajo umbrales.
+2. Probar la cota inferior a la manera de JHW (i): un argumento de cuantiles sobre los conjuntos $A_S(u)$, sin fórmula para $\varphi_k$.
+3. Reducir la existencia a una mezcla conjunta discreta del cuerpo: pmf no crecientes truncadas a intervalos, con suma en dos valores consecutivos. Es del tipo $\mathcal D$ / (A2), que está atacando el otro probador.
+
+Lo verificable desde ya, que propongo como próximo paso:
+- para $L=4$ y $n\le4$, ¿la mínima calculada por LP tiene la estructura cola + cuerpo de JHW?
+- ¿el soporte de $S^*$ coincide con $\{\text{valores de }h\}\cup\{\text{dos puntos del cuerpo}\}$?
