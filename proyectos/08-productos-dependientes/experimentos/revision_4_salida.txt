@@ -1,0 +1,101 @@
+== R1: Teorema 6, álgebra ==
+OK   p3 = 1-4B = 2a-1+t(1-a^2)
+OK   b(1-2A) - a p3 = (a+b)/2 * H  (paso 1)
+OK   H(a,a) = 2(a-1)(ta+t-1)
+OK   H_b = 2 + t(2b-a)
+OK   -H_a = 4 - 4ta + tb
+OK   phi'(1) = (4-3t)/(t+2)
+OK   H(a,0) = 2ta^2-4a+2-2t
+OK   2D = 2 - ta + 3tb - 2t^2ab + t^2(b^2-a^2)
+OK   -dA/da = f1(b) phi' - f1(-a)
+OK   p3(beta) = beta
+OK   F1(beta) - F1(-beta) = beta (masa del bloque)
+OK   p3' = 2(1-ta) >= 0
+OK   a(m), b(m) están sobre la elipse
+OK   (a(m), b(m)) está en la recta de pendiente m por (1,1)
+OK   m = 1 da el cruce (beta,beta)
+OK   m = (4-3t)/(t+2) da (1,1)
+OK   2D > 0 en 2e5 puntos al azar con beta<=a<=b<=1 (min 2.0269)
+== R2: M3(t), dos cuadraturas propias contra la forma cerrada ==
+   t=0.5     cuadratura(a) = 0.25  cerrada = 0.25  dif = 0.0
+   t=0.51    cuadratura(a) = 0.2499999995269752850231  cerrada = 0.2499999995269752850231  dif = 0.0
+   t=0.55    cuadratura(a) = 0.2499989062628824020967  cerrada = 0.2499989062628824020967  dif = -2.87e-42
+   t=0.6     cuadratura(a) = 0.2499752259751509896477  cerrada = 0.2499752259751509896477  dif = 2.87e-42
+   t=0.65    cuadratura(a) = 0.2498628465086986043511  cerrada = 0.2498628465086986043511  dif = 0.0
+   t=0.7     cuadratura(a) = 0.2495678215928162223233  cerrada = 0.2495678215928162223233  dif = -5.74e-42
+   t=0.75    cuadratura(a) = 0.2489918179821311104505  cerrada = 0.2489918179821311104505  dif = 0.0
+   t=0.8     cuadratura(a) = 0.2480449400594908304998  cerrada = 0.2480449400594908304998  dif = -5.74e-42
+   t=0.85    cuadratura(a) = 0.2466501260967870697808  cerrada = 0.2466501260967870697808  dif = 5.74e-42
+   t=0.9     cuadratura(a) = 0.2447430937756111697143  cerrada = 0.2447430937756111697143  dif = -2.87e-42
+   t=0.95    cuadratura(a) = 0.2422704522974544095143  cerrada = 0.2422704522974544095143  dif = 0.0
+   t=0.99    cuadratura(a) = 0.2398547334977089313866  cerrada = 0.2398547334977089313866  dif = 2.87e-42
+   t=0.999   cuadratura(a) = 0.239255255834402485551  cerrada = 0.239255255834402485551  dif = 1.15e-41
+   t=1       cuadratura(a) = 0.239187353840510999387  cerrada = 0.239187353840510999387  dif = 0.0
+   t=0.523   cuadratura(a) = 0.2499999724666275897983  cerrada = 0.2499999724666275897983  dif = 2.87e-42
+   t=0.6789  cuadratura(a) = 0.249721006420224438152  cerrada = 0.249721006420224438152  dif = 5.74e-42
+   t=0.8123  cuadratura(a) = 0.2477460393284701390988  cerrada = 0.2477460393284701390988  dif = 2.87e-42
+   t=0.9371  cuadratura(a) = 0.2429651525584275570171  cerrada = 0.2429651525584275570171  dif = -5.74e-42
+OK   cuadratura en a = forma cerrada en 18 valores de t (peor 1.15e-41)
+OK   t=0.6: cuadratura en m = 0.2499752259751509896477
+OK   t=0.99: cuadratura en m = 0.2398547334977089313866
+OK   M3(0.99) = 0.239854733497709 (redondeo a 10 cifras: 0.2398547335)
+OK   t=1: 1937/5145 - 256 sqrt7/2401 atan(sqrt7/5) = 0.239187353841
+OK   t=1/2 da 1/4
+OK   déficit 1/4 - M3(0.55) = 1.094e-6
+OK   tabla del enunciado t=0.6: 0.2499752
+OK   tabla del enunciado t=0.75: 0.2489918
+OK   tabla del enunciado t=0.9: 0.2447431
+OK   tabla del enunciado t=0.99: 0.2398547
+OK   tabla del enunciado t=1: 0.2391874
+== R3: Teorema 6, esquina (-1,1,-1) ==
+OK   t=0.51: N = 0.037706966, positiva = 0.037694904, g(-1,1,-1) = 2.41246e-5
+OK   t=0.6: N = 0.24015343, positiva = 0.23271131, g(-1,1,-1) = 0.0148842
+OK   t=0.75: N = 0.36691693, positiva = 0.30593726, g(-1,1,-1) = 0.121959
+OK   t=0.9: N = 0.44709021, positiva = 0.29634337, g(-1,1,-1) = 0.301494
+OK   t=0.99: N = 0.49697226, positiva = 0.28192015, g(-1,1,-1) = 0.430104
+OK   t=1: N = 0.50277439, positiva = 0.2802096, g(-1,1,-1) = 0.44513
+== R4: §7 ==
+OK   la suma de dos eps distintos es ±2 e_i: [(-2, 0, 0), (0, -2, 0), (0, 0, -2), (0, 0, 2), (0, 2, 0), (2, 0, 0)]
+OK   F_1(-b)+sum_j F_j(b) = 3/2 + b/2 - (1-b^2) sigma/4
+OK   F_2(-b)+sum_j F_j(b) = 3/2 + b/2 - (1-b^2) sigma/4
+OK   F_3(-b)+sum_j F_j(b) = 3/2 + b/2 - (1-b^2) sigma/4
+OK   = 2  <=>  (1-b)(1+(1+b)sigma/2) = 0
+OK   raíces 1 y -2/sigma - 1 = 2/|sigma| - 1
+OK   Bonferroni / Teorema 1, S={1,2,3}: 1-g = (-sigma-2)/4
+OK   Teorema 1, S={1}: 1-g <= 0  <=>  th_j+th_k-th_i <= 2
+OK   Teorema 1, S={2}: 1-g <= 0  <=>  th_j+th_k-th_i <= 2
+OK   Teorema 1, S={3}: 1-g <= 0  <=>  th_j+th_k-th_i <= 2
+OK   inclinaciones del bloque: sigma*beta = |sigma| - 2
+OK   OJO: theta=(-1,1,1) tiene th2+th3-th1 = 3 > 2; 'siempre vale' necesita el marco normalizado
+== R5: §8, Lemas A y B ==
+OK   Lema A: F(r)-F(l) = K
+OK   alpha a = kappa - D
+OK   gamma r = rho (kappa + D)
+OK   d kappa/da = 1/2 - theta(1-rho)a/2 > 0 si |theta|<1, a<=1, rho in (0,1]
+OK   u = (1+rho)/(1-rho)(a/(2kappa)-1)
+OK   Lema B: el sistema lineal 7x7 tiene solución única
+OK   m_i = (mu+y_i)/(x_i+y_i)
+OK   a_i' = -(1-m_i)/alpha_i
+OK   (log rho)' = -mu
+OK   r_i' = -m_i/gamma_i  (de ahí P = r_i a_j a_k decrece si 0<m<1)
+OK   f(u;v) = (x_i+y_j)/(x_i+y_i), las dos formas
+OK   1 - f < 1/4 si v < u <= 0, rho in (0,1]: max muestreado 0.2451
+OK   S=0: sum x_i h_i = 3/2 - sigma/2
+== R6: §8, EDO del Lema B ==
+OK   theta=(-0.99999, -0.6, -0.3): sigma=-1.90 llega al cruce S=0.9473628809 (1-beta=0.9473628809), rho_min=0.6727, m en [0.0000,0.6142], P y r_i,a_i decrecen, I=0.17486 (partes 0.17486), M3=0.2426791
+OK   theta=(-0.5, -0.5, -0.5): sigma=-1.50 llega al cruce S=0.6666666667 (1-beta=0.6666666667), rho_min=0.9065, m en [0.3333,0.3333], P y r_i,a_i decrecen, I=0.05658 (partes 0.05658), M3=0.2490618
+OK   theta=(-0.95, -0.95, 0): sigma=-1.90 llega al cruce S=0.9473684211 (1-beta=0.9473684211), rho_min=0.6709, m en [0.0617,0.8766], P y r_i,a_i decrecen, I=0.18570 (partes 0.18570), M3=0.2422705
+OK   theta=(-0.9, -0.9, -0.1): sigma=-1.90 llega al cruce S=0.9473684211 (1-beta=0.9473684211), rho_min=0.6718, m en [0.1124,0.7752], P y r_i,a_i decrecen, I=0.18023 (partes 0.18023), M3=0.2424763
+OK   theta=(-0.7, -0.5, -0.1): sigma=-1.30 llega al cruce S=0.4615384615 (1-beta=0.4615384615), rho_min=0.9651, m en [0.1840,0.5160], P y r_i,a_i decrecen, I=0.01940 (partes 0.01940), M3=0.2498660
+OK   theta=(-0.99999, -0.9, -0.05): sigma=-1.95 llega al cruce S=0.9743537146 (1-beta=0.9743537146), rho_min=0.6184, m en [0.0000,0.8740], P y r_i,a_i decrecen, I=0.20080 (partes 0.20080), M3=0.2409331
+OK   theta=(-0.8, -0.8, 0.3): sigma=-1.30 llega al cruce S=0.4615384615 (1-beta=0.4615384615), rho_min=0.9599, m en [0.1331,0.7337], P y r_i,a_i decrecen, I=0.02296 (partes 0.02296), M3=0.2498420
+OK   theta=(-0.6, -0.6, 0.15): sigma=-1.05 llega al cruce S=0.0952380952 (1-beta=0.0952380952), rho_min=0.9989, m en [0.2071,0.5858], P y r_i,a_i decrecen, I=0.00019 (partes 0.00019), M3=0.2500000
+OK   theta=(-0.99999,-0.6,-0.3): M3 = 0.24267908 contra 0.242679 de exp17
+OK   theta=(-0.95, -0.95, 0): EDO general da 0.2422704513, Teorema 6 con t=0.95 (forma cerrada) 0.2422704523
+OK   theta=(-0.5, -0.5, -0.5): EDO general da 0.2490617997, régimen B del Teorema 3 (tabla) 0.2490618000
+   fase 3 (Proposición 8): el camino debe llegar a rho -> 0 sin volver a 1
+OK   theta=(-0.99999, -0.9, -0.3): sigma=-2.20, rho -> 1e-7 en S=0.950002, K=0.049998 (-1/2-sigma/4=0.049998), a_fin=[0.0954 0.0959 0.0985], m en [0.0000,0.8464]
+OK   theta=(-0.99, -0.98, -0.97): sigma=-2.94, rho -> 1e-7 en S=0.765000, K=0.235000 (-1/2-sigma/4=0.235000), a_fin=[0.3934 0.394  0.3945], m en [0.1678,0.4984]
+OK   theta=(-0.9, -0.9, -0.5): sigma=-2.30, rho -> 1e-7 en S=0.925000, K=0.075000 (-1/2-sigma/4=0.075000), a_fin=[0.141  0.141  0.1448], m en [0.1593,0.6814]
+OK   theta=(-0.8, -0.8, -0.5): sigma=-2.10, rho -> 1e-7 en S=0.975000, K=0.025000 (-1/2-sigma/4=0.025000), a_fin=[0.049  0.049  0.0494], m en [0.2347,0.5306]
+RESULTADO: TODO OK
