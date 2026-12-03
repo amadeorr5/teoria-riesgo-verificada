@@ -1,0 +1,11 @@
+L=2: clases con >=2 perfiles hasta ahora 1, empates 0, min |dg| 2.144e+00
+L=3: clases con >=2 perfiles hasta ahora 4, empates 0, min |dg| 1.273e+00
+L=4: clases con >=2 perfiles hasta ahora 7, empates 0, min |dg| 1.119e-01
+L=5: clases con >=2 perfiles hasta ahora 13, empates 0, min |dg| 5.917e-02
+L=6: clases con >=2 perfiles hasta ahora 20, empates 0, min |dg| 3.043e-02
+L=7: clases con >=2 perfiles hasta ahora 30, empates 0, min |dg| 1.543e-02
+L=8: clases con >=2 perfiles hasta ahora 42, empates 0, min |dg| 7.310e-03
+L=9: clases con >=2 perfiles hasta ahora 59, empates 0, min |dg| 3.777e-03
+L=10: clases con >=2 perfiles hasta ahora 79, empates 0, min |dg| 1.891e-03
+L=11: clases con >=2 perfiles hasta ahora 106, empates 0, min |dg| 9.608e-04
+L=12: clases con >=2 perfiles hasta ahora 135, empates 0, min |dg| 4.577e-04

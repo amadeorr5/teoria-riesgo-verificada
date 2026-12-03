@@ -19,3 +19,39 @@
   - Buscar clases de patrones empatadas a órdenes 0 y 1 (misma correlación en p = 1/2 y mismo g) y evaluar la forma ω: si hay ciclos ahí, valen para todo p ∈ (1/2, 1/2+η).
   - Si no, construir familias con longitud ∼ log(1/ε) para cada ε.
   - En paralelo, buscar ventanas por pares (cruces de Win = 1/2) en las familias (C, 1ⁿ, 1^a 0 1^b) para ver si cubren un intervalo hacia p → 1.
+
+## Intento 2 (2026-12-03): ventanas de la familia (C, 1ⁿ, 1^a 0 1^b) y acíclicidad cerca de 1/2 (longitudes ≤ 12)
+
+### Ventanas hacia p → 1 [N, negativo para esta familia]
+- `experimentos/exp03_familia.py` (salida `exp03_n14.txt`): A = 1ⁿ (n ≤ 14), B = 1ⁿ con un 0 en cualquier posición, C cualquier patrón de longitud ≤ 5. Grilla p ∈ [0,65; 0,95], paso 5·10⁻⁴, T0 = 4000.
+- Reproduce las ventanas del paper: (00, 11111, 01111) en 0,7210–0,7225 (#1) y (001, 111111, 011111) en 0,7430–0,7440 (#2). Aparecen otras hasta p ≈ 0,8465 (n = 14).
+- **No cubren un intervalo.** Las ventanas son islas de ancho ≲ 2·10⁻³, con huecos de ancho ≥ 5·10⁻³ entre ellas. Por ejemplo, ningún punto de la grilla tiene ciclo en (0,7225; 0,7295), (0,7305; 0,7355), (0,7445; 0,7600) ni (0,8470; 0,95).
+- Las ventanas se corren hacia 1 al crecer n, pero no se solapan. Con C de longitud ≤ 5 y n ≤ 14, esta familia no da "ciclos para todo p en un intervalo".
+- Queda abierto si C más largo (o n más grande) llena los huecos. Los huecos de 10⁻² no parecen achicarse con n.
+
+### Cerca de 1/2: el torneo es acíclico en un entorno, para longitudes ≤ 12 [D + N]
+**Proposición.** Sea 𝒫_L el conjunto de patrones binarios de longitud entre 1 y L, con L ≤ 12. Existe η_L > 0 tal que, para todo p ∈ (1/2 − η_L, 1/2 + η_L), la relación "A le gana a B" es un orden débil estricto en 𝒫_L. En particular, no hay ciclos (de ninguna longitud) entre patrones de longitud ≤ L.
+
+**Prueba.**
+1. **Analiticidad.** Para un par (A, B), Win_AB(p) es una función racional de p sin polos en (0,1): es la probabilidad de absorción de una cadena finita, (I − Q(p))⁻¹ r(p), con I − Q invertible para p ∈ (0,1). Por lo tanto es continua y derivable en 1/2.
+2. **Orden 0.**
+   - En p = 1/2 el paper prueba que la relación es un preorden total. Además, la ley de W_X depende sólo de la longitud y del conjunto de bordes de X. Llamamos *clase* a cada par (longitud, conjunto de bordes).
+   - Chequeo [N] (`exp06_salida.txt`, `exp06_salida_L11.txt`, `exp06_salida_L12.txt`; longitudes ≤ 10, ≤ 11, ≤ 12): todo par de clases distintas cumple |Win − 1/2| ≥ 1,07·10⁻⁴ (≥ 4,6·10⁻⁴ con L ≤ 10; ≥ 2,1·10⁻⁴ con L ≤ 11). El error numérico es ≤ 4·10⁻¹⁵, medido como |M + Mᵀ − 1|. Por lo tanto los empates en 1/2 son exactamente los pares de la misma clase.
+   - Para A y B de clases distintas, el signo de Win_AB − 1/2 es constante en un entorno de 1/2 (por continuidad) e igual al de p = 1/2.
+3. **Orden 1.**
+   - Para A y B de la misma clase, sea f⁰ la ley común en p = 1/2. Win = 𝔅(f_A, f_B), con 𝔅(x,y) = Σ_{s<t} x_s y_t + ½ Σ_t x_t y_t, y 𝔅(x,y) + 𝔅(y,x) = (Σx)(Σy).
+   - Derivando en p = 1/2, y usando que Σ f'_X = 0 porque la masa total es 1: d/dp Win_AB = 𝔅(f'_A, f⁰) + 𝔅(f⁰, f'_B) = g(A) − g(B), con g(X) := 𝔅(f'_X, f⁰). Derivar término a término está justificado porque las colas son geométricas, uniformemente en un entorno de 1/2.
+4. **Perfiles.**
+   - El *perfil* de X es (longitud, bordes, cantidad de unos de X y de cada borde). Determina la ley de W_X para todo p (Prop. de equivalencia por bordes del paper). Patrones con el mismo perfil empatan para todo p, lo que no es una arista estricta.
+   - Chequeo [N] (`exp04_salida.txt`): dentro de cada clase, perfiles distintos tienen g distinto, con |g(A) − g(B)| ≥ 4,6·10⁻⁴ para longitudes ≤ 12 (135 clases con ≥ 2 perfiles). La derivada se resuelve exactamente en la cadena producto (sistema lineal y su derivada, float64), y en p = 1/2 se cumple |Win − 1/2| < 10⁻⁹.
+5. **Conclusión.**
+   - Hay finitos pares, así que tomamos η_L como el mínimo de los η de cada par. En (1/2, 1/2 + η_L), A le gana a B si y sólo si: (A ≻ B en p = 1/2), o (A y B son de la misma clase y g(A) > g(B)).
+   - Es el orden lexicográfico de la clave (rango en 1/2, g), que es un orden débil estricto, así que no tiene ciclos.
+   - El lado (1/2 − η_L, 1/2) sale por la simetría 0 ↔ 1, que manda p en 1 − p.
+
+**Alcance y límites.**
+- η_L no es explícito: la prueba da existencia. La familia #6 del paper (longitudes 6, 5, 6, con ventana en p ≈ 0,50739) muestra que η_6 ≤ 0,0074.
+- Los pasos 2 y 4 son verificaciones en punto flotante con márgenes ≥ 10¹⁰ veces el error, no aritmética de intervalos. Para un enunciado [D] completo habría que repetirlas en aritmética exacta (racional) o de intervalos.
+- **Conjetura [C].** Las dos condiciones valen para todo L: los empates en 1/2 sólo ocurren dentro de una clase, y g es inyectivo sobre los perfiles de cada clase. Si es así, ninguna longitud acotada da ciclos cerca de 1/2. Respecto de la pregunta 44, la longitud mínima de un ciclo en p tendería a ∞ cuando p → 1/2.
+- El margen mínimo de g se reduce a la mitad con cada unidad de longitud: 3,8·10⁻³ (L = 9), 1,9·10⁻³ (L = 10), 9,6·10⁻⁴ (L = 11), 4,6·10⁻⁴ (L = 12). Sugiere que g separa los perfiles con una escala ∼ 2^{−L}, sin empates.
+- **Observación [N]** (`exp05_media.py`). Dentro de cada clase, g es casi proporcional a la derivada de E[W] = Σ_{b ∈ bordes ∪ {L}} 1/P(prefijo de largo b), pero no exactamente: el residuo relativo va de 5·10⁻³ (L = 4) a 4·10⁻⁵ (L = 9). No sirve como prueba de la inyectividad, aunque explica por qué no hay empates. Una prueba de la conjetura podría salir de acotar g − c·dE[W].

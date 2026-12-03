@@ -1,0 +1,2 @@
+error max |M+M^T-1| = 3.552713678800501e-15
+L<=11: 4094 patrones; pares misma clase max|Win-1/2| = 3.55e-15; pares de clases distintas: min|Win-1/2| = 2.136e-04; empates entre clases = 0

@@ -1,6 +1,6 @@
 # 23 — Ciclos no transitivos de patrones con moneda sesgada (carreras independientes)
 
-**Estado:** En exploración (03/12/2026)
+**Estado:** En exploración (03/12/2026). Resultado parcial: acíclicidad cerca de 1/2 para longitudes ≤ 12 [D + N]; la familia (C, 1ⁿ, 1^a01^b) no cubre un intervalo hacia 1 [N].
 **Inicio:** 2026-12-03 (radar R17)
 
 ## Enunciado
@@ -18,6 +18,11 @@ Riis & Paterson, *Coin flipping and waiting times paradoxes: why fair coins are 
 1. Calculadora de Win para muchos patrones a la vez (autómata KMP más cola geométrica) y censo en una grilla de p.
 2. Mirar la cobertura de (1/2, 1) por longitud y buscar familias paramétricas.
 3. Analizar el régimen cerca de p = 1/2 (perturbación) y cerca de p = 1.
+
+## Resultados (ver `INTENTOS.md`, intento 2)
+- **Proposición [D + N].** Para L ≤ 12 existe η_L > 0 tal que, para p ∈ (1/2 − η_L, 1/2 + η_L), la relación "gana" sobre los patrones de longitud ≤ L es un orden débil estricto (clave lexicográfica: rango en 1/2, después la derivada g dentro de cada clase de bordes). Por lo tanto no hay ciclos. Los dos chequeos numéricos están en `exp04`/`exp06`; η_L no es explícito; la familia #6 del paper da η_6 ≤ 0,0074.
+- **Conjetura [C].** Lo mismo vale para todo L, así que la longitud mínima de un ciclo tiende a ∞ cuando p → 1/2.
+- **[N]** Las ventanas de (C, 1ⁿ, 1^a01^b) con |C| ≤ 5 y n ≤ 14 son islas de ancho ≲ 2·10⁻³ en [0,72; 0,85], con huecos ≥ 5·10⁻³. No cubren un intervalo.
 
 ## Estado de la formalización
 - Sin Lean por ahora.
