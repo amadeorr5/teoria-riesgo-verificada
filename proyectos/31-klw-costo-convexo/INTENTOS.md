@@ -14,3 +14,18 @@
   - Valen con M = todo 2^[n]: |x| con n = 3 en U{−1,0,2}, y (x−3/2)₊ con n = 4 centrada.
 - exp04 y exp04b: barrido numérico. Con F ≥ 0 y f creciente, M = todo es trivial (la JM es óptima).
 - Lean: el caso n = 3 en `lean/KLWPregunta4.lean`.
+
+## Intento 2 (2026-12-03): caracterización general
+- car01: cono de las f válidas sobre toda F en la grilla {0..m−1} (n = 3), por dualidad de LP.
+  - Aparecen artefactos de la red: d periódico, por ejemplo (1,0,1,0,…) o (1,1,2,1,1,2,…), que corresponden a cuadráticas más funciones periódicas en ℤ.
+  - Hacen falta soportes no reticulares.
+- Familia de 3 puntos (p,p,r)+(p,r,r)+(q,q,q) contra (p,q,r): la condición es Φ(p,q,r) ≥ 0. e^x la cumple siempre (el mínimo en q da sinh² s), así que no alcanza.
+- Clave: cúmulos chicos más un acoplamiento esférico (Arquímedes) y un desarrollo de segundo orden.
+  - Con k = n−1, toda JM da E f(c−X), y rotar el polígono regular da Δ < 0 si f'' no es constante (car03).
+  - Para todo 2 ≤ k ≤ n−1, con dos centros: Q(r) = −W₁r + W₂(r² − (n−1))/2, y Q′(1) = C(n−3,k−2)(B − A) por Pascal (car04).
+- Teorema D:
+  - (a) válida ⇒ la parte absolutamente continua de f'' es constante, con puntos de Alexandrov;
+  - (b) con k = n−1, válida ⇔ cuadrática, molificando, porque ahí la condición es lineal.
+  - Abierto con 2 ≤ k ≤ n−2: f'' con parte singular.
+- La exploración numérica del eliptopo (car02) se descartó: la construcción con dos centros la vuelve innecesaria.
+

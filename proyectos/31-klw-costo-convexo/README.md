@@ -1,6 +1,6 @@
 # 31 — KLW, pregunta 4: ¿una mezcla conjunta intercambiable resuelve el transporte con costo convexo bajo incertidumbre sobre K?
 
-**Estado:** Respondida negativamente [D, certificados racionales exactos; caso n = 3 en Lean]. **Sin revisión independiente.** (03/12/2026)
+**Estado:** Respondida negativamente [D, certificados racionales exactos; caso n = 3 en Lean], **revisado** (verificación independiente asistida por IA, `revision.md`, 079975e: las 8 filas reproducidas con LP exactos propios sin imponer simetría, 16/16 certificados; caracterización n = 3 probada; Lean fiel). Caracterización general: Teorema D en `caracterizacion/CARACTERIZACION.md` [D, sin revisión]. (03/12/2026)
 **Inicio:** 2026-12-03 (radar R33, commit 14fb3e7)
 
 ## Enunciado (texto literal de la fuente)
@@ -8,19 +8,19 @@ Fuente: T. Koike, L. Lin, R. Wang, *Joint mixability and notions of negative dep
 
 > "Assuming homogeneous marginals, does an exchangeable joint mix solve problem \eqref{eq:mu_uncertainty1} for a general convex cost function $f$? In Theorem \ref{prop:average:var}, we showed that this holds true for quadratic cost. We also know that a joint mix is an optimizer for the general convex cost problem without uncertainty. These observations seem to hint at the possible optimality of some exchangeable joint mix for general convex cost under uncertainty, but we do not have a proof."
 
-Contexto (§4 del TeX, "A multi-marginal optimal transport problem"):
+Contexto (§4 del TeX, "A multi-marginal optimal transport problem"). Todos los números de teoremas y proposiciones siguen la numeración del arXiv v4; la de la versión de MOR no está chequeada:
 - Problema (eq:mu_uncertainty1): **minimizar** sup_{μ∈M} C_μ^f(X_1,…,X_n) **sujeto a X_i ~ F_i** (sobre *todos* los acoplamientos con esas marginales, no sólo sobre las JM), con C_μ^f(X) = Σ_{K⊆[n]} E[f(Σ_{i∈K} X_i)] μ(K), f: ℝ → ℝ convexa, F_i con segundo momento finito.
 - M es un conjunto de probabilidades sobre 2^[n] ("uncertainty set"). Dos casos especiales que el paper destaca: M = todas las probabilidades (sup = max_{K⊆[n]} E f(S_K)) y M = las probabilidades soportadas en {|K| = k} (sup = max_{|K|=k} E f(S_K)). M **simétrico**: cerrado por permutaciones de [n].
 - "Homogeneous marginals": F_1 = ⋯ = F_n = F. Que exista una JM exige que F sea n-completamente mixable (n-CM), hipótesis implícita en la pregunta.
 - **Teorema 4** del arXiv v4 (label `prop:average:var`; es el que cita la pregunta): si F es n-CM con varianza finita y M es simétrico, toda JM NCD con matriz de correlación P_n* (en particular toda JM intercambiable) minimiza el problema con f(x) = x². La prueba: simetrizar, y el valor depende sólo de la correlación común ρ, creciente en ρ.
 - **Teorema 5** (label `th:opt`): con n ≥ 3, F n-CM de media 0 y varianza positiva, los minimizantes de max_K E(S_K)² (y de max_{|K|=k} con k ∉ {1, n−1, n}) son exactamente las JM NCD con correlación P_n*. Es el resultado de unicidad; no es el que extiende la pregunta.
-- Proposición 1 (label `prop:r1-1`): con M simétrico, para toda JM X hay una JM intercambiable que no es peor, para toda f medible. Así que "alguna JM intercambiable es óptima" ⟺ "alguna JM es óptima".
+- Proposición 5 del arXiv v4 (label `prop:r1-1`): con M simétrico, para toda JM X hay una JM intercambiable que no es peor, para toda f medible. Así que "alguna JM intercambiable es óptima" ⟺ "alguna JM es óptima".
 
 **Lectura del radar: correcta.** El caso n = 3 parece trivial, pero responde exactamente a lo preguntado: F n-CM, M simétrico, f convexa, minimización sobre todos los acoplamientos.
 
 ## Resultado
 
-**Proposición 1 [D].** La respuesta a la pregunta 4 es **no**, aun con f estrictamente convexa y suave, y aun con M = todas las probabilidades sobre 2^[n].
+**Resultado principal [D].** La respuesta a la pregunta 4 es **no**, aun con f estrictamente convexa y suave, y aun con M = todas las probabilidades sobre 2^[n].
 
 Reducción [D]: si M es simétrico, el sup es convexo e invariante por permutaciones en la ley de X, así que se puede simetrizar. Además, una JM simetrizada sigue siendo JM. Con M = {|K| = k}, el problema es entonces un transporte multimarginal clásico con costo c_k(x) = promedio sobre |K| = k de f(Σ_K x_i). Lo mismo vale restringido a las JM. Cotas inferiores por dualidad: potencial φ con Σ_i φ(x_i) ≤ c_k(x). Para M = todo, se usa minimax con pesos λ_k sobre los cardinales.
 
@@ -50,6 +50,11 @@ Contraejemplos, con valores exactos. En cada uno hay un acoplamiento intercambia
 - Hay brechas en casi todos los casos con |K| = k fijo y 2 ≤ k ≤ n−1.
 - No encontramos brechas con n = 4 y F = U{−1,0,1} (ni con {0,1,2}), ni con n = 5, F en {−1,0,1} con pesos (0,2; 0,6; 0,2) y k = 3.
 
+## Paquete (2026-12-03)
+- `nota/main.tex` (inglés, DRAFT). Las Secciones 2–3 están revisadas; la Sección 4 (Teorema D) no.
+- `apunte/apunte_klw_costo_convexo.tex` (castellano).
+- **Retenido**: no se manda nada hasta que vuelva la revisión del Teorema D.
+
 ## Estado de la formalización
 - `lean/KLWPregunta4.lean`, sobre ℚ: el caso n = 3 completo.
   - `jm_valor`: toda JM da 1/3.
@@ -58,9 +63,13 @@ Contraejemplos, con valores exactos. En cada uno hay un acoplamiento intercambia
   - `ninguna_jm_optima`: la conclusión.
 - Compila sin `sorry` ni advertencias (`lake env lean`, Mathlib del repo, 2026-12-03; salida en `lean/compila_salida.txt`).
 
+## Caracterización (`caracterizacion/CARACTERIZACION.md`) [D, sin revisión]
+- **Teorema D.** Sean n ≥ 3, 2 ≤ k ≤ n−1 y M = {|K| = k}. Para f convexa, alguna JM es óptima para toda F n-CM de la clase 𝓕_U (mezclas de n uniformes de igual ancho) ⟺ f es cuadrática (αx² + βx + γ, α ≥ 0). La implicación ⟸ vale para toda F n-CM de varianza finita: es el Teorema 4 de KLW. Con k = 1 o k = n, toda f convexa sirve.
+- Prueba: cúmulos chicos alrededor de dos centros, un acoplamiento esférico (Arquímedes) y un desarrollo de segundo orden. Controles numéricos: car03 y car04.
+
 ## Abierto
-- La caracterización general: para qué f convexas (dado F) existe una JM óptima. Con n = 3, toda JM da E f(c − X), así que la pregunta es si min sobre acoplamientos intercambiables de E f(X_1+X_2) es igual a E f(c − X).
-- Sospecha [C]: f cuadrática (más afín) es la única que funciona para toda F n-CM con n ≥ 3 y algún 2 ≤ k ≤ n−1. Sin prueba.
+- M = todo 2^[n] y otros M simétricos: la caracterización no está hecha.
+- Para una f fija (no cuadrática), describir las F para las que alguna JM es óptima. Para n = 3, U{0,1,2} y k = 2 está hecho (Δ²f(2) ≤ Δ²f(1) + Δ²f(3)).
 
 ## Decisiones
 - 2026-12-03: reclamado por encargo del coordinador (radar R33). Primero se cotejó el enunciado en el TeX, por si había una mala lectura; no la había.

@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\lab}[1]{\textup{[\emph{#1}]}}
+
+\title{Mezclas conjuntas y costos convexos con incertidumbre sobre el grupo\\[3pt]
+\large Respuesta negativa a una pregunta de Koike, Lin y Wang\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como material de aprendizaje. Contiene el resultado del proyecto 31.
+
+Koike, Lin y Wang probaron que, con costo cuadrático, una mezcla conjunta intercambiable es óptima en un problema de transporte con incertidumbre sobre qué componentes participan. Preguntaron si pasa lo mismo con cualquier costo convexo. Acá se muestra que no, y se caracteriza cuándo sí.
+
+Revisión. Las Secciones 2 y 3 pasaron una ronda de revisión interna hecha por un agente de IA independiente (una instancia separada, con código propio). La Sección 4 todavía no tiene revisión. No hubo árbitros humanos, y el autor todavía no leyó este material. Uso punto decimal. La numeración de los resultados de Koike--Lin--Wang es la de arXiv v4; la de la revista no está chequeada.
+\end{minipage}
+\end{center}
+
+% =====================================================================
+\section{El problema}
+% =====================================================================
+
+Sean $X_1,\dots,X_n$ variables con la misma ley $F$ y dependencia libre, y sea $f$ convexa. Para un grupo $K\subseteq[n]$, el costo es $f(S_K)$, con $S_K=\sum_{i\in K}X_i$.
+
+Si no se sabe qué grupo va a participar, se toma un conjunto $\M$ de probabilidades $\mu$ sobre los grupos y se minimiza el peor caso:
+\[
+\min_{X_i\sim F}\ \sup_{\mu\in\M}\ \sum_{K}\E f(S_K)\,\mu(K).
+\]
+La minimización es sobre \emph{todos} los acoplamientos. Dos casos importantes:
+\begin{itemize}
+\item $\M_k$: los grupos de tamaño $k$ fijo. El objetivo es $\max_{|K|=k}\E f(S_K)$.
+\item $\M_{\rm all}$: cualquier grupo. El objetivo es $\max_K\E f(S_K)$.
+\end{itemize}
+
+Una \emph{mezcla conjunta} (JM) es un acoplamiento con $S_{[n]}$ constante. $F$ es \emph{$n$-completamente mezclable} ($n$-CM) si existe alguna.
+
+Sin incertidumbre ($K=[n]$), toda JM es óptima por Jensen. Con incertidumbre, los subgrupos de una JM pueden estar muy correlacionados. Por ejemplo, con gaussianas y $X_i=(-1)^iZ$, los índices pares son comonótonos.
+
+\begin{conexion}{Lo que probaron Koike--Lin--Wang (Teorema 4 de arXiv v4)}
+Si $F$ es $n$-CM con varianza finita y $\M$ es simétrico (cerrado por permutaciones), toda JM intercambiable es óptima para $f(x)=x^2$. La idea es que, después de simetrizar, el objetivo depende sólo de la correlación común $\rho$ y crece con $\rho$. Una JM tiene la mínima posible, $\rho=-1/(n-1)$.
+\end{conexion}
+
+\textbf{La pregunta} (Sección 6, ítem 4): ¿una JM intercambiable resuelve el problema para cualquier $f$ convexa?
+
+\begin{idea}
+Por la Proposición~5 de Koike--Lin--Wang, con $\M$ simétrico se puede simetrizar sin empeorar, y una JM simetrizada sigue siendo JM. Por eso alcanza con mirar acoplamientos intercambiables. Para $\M_k$ el objetivo pasa a ser el promedio sobre los $|K|=k$, que es lineal en la ley.
+\end{idea}
+
+% =====================================================================
+\section{La respuesta es no}
+% =====================================================================
+
+\begin{teorema}[contraejemplo mínimo]\lab{probado en papel; certificado en Lean; revisado}
+Sean $n=3$, $F$ uniforme en $\{0,1,2\}$, $k=2$ y $f(x)=(x-2)_+$.
+\begin{itemize}
+\item Toda JM da $\E f(X_i+X_j)=1/3$ en cada par.
+\item El acoplamiento que elige con probabilidad $1/3$ cada una de las ternas $(0,0,2)$, $(0,2,2)$ y $(1,1,1)$, y la permuta al azar, da $2/9$ en cada par.
+\end{itemize}
+\end{teorema}
+
+\begin{proof}
+En una JM la suma es $3$, así que $X_i+X_j=3-X_l$ es uniforme en $\{1,2,3\}$, y $\E(X_i+X_j-2)_+=1/3$.
+
+En el otro acoplamiento cada coordenada es uniforme. La suma de un par vale $0$, $2$ y $4$ con probabilidades $1/9$, $7/9$ y $1/9$, así que $\E f=2\cdot\tfrac19=2/9$.
+
+Además $2/9$ es óptimo. Con $\varphi=(-2/9,0,4/9)$ se cumple $\tfrac13\sum_{i<j}f(x_i+x_j)\ge\sum_i\varphi(x_i)$ en los 27 puntos, y $3\E\varphi(X)=2/9$.
+\end{proof}
+
+\begin{idea}
+La JM obliga a que los pares sumen $3-X_l$, que tiene colas en $1$ y en $3$. El otro acoplamiento junta casi toda la masa de los pares en $2$, justo en el quiebre de $f$. A cambio, la varianza de los pares es más grande, que es lo que mira $x^2$.
+\end{idea}
+
+Más contraejemplos exactos, con certificados racionales primal y dual \lab{computacional exacto; revisado}:
+\begin{center}\small
+\begin{tabular}{@{}cllccc@{}}
+\toprule
+$n$ & $F$ uniforme en & $\M$ & $f$ & óptimo & mejor JM\\
+\midrule
+3 & $\{0,1,2\}$ & $\M_2$ & $(x-2)_++x^2/4$ & $13/9$ & $3/2$\\
+4 & $\{0,1,2,3\}$ & $\M_2$ & $(x-2)_+$ & $13/12$ & $10/9$\\
+4 & $\{0,1,2,3\}$ & $\M_3$ & $3^x$ & $531/2$ & $270$\\
+3 & $\{-2,\dots,2\}$ & $\M_2$ & $2^x$ & $179/120$ & $31/20$\\
+3 & $\{-1,0,2\}$ & $\M_{\rm all}$ & $|x|$ & $10/9$ & $4/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+O sea que la respuesta es negativa incluso para $f$ estrictamente convexa y suave, y también con $\M_{\rm all}$. Con $f=x^2$, las mismas cuentas devuelven el valor de la JM, como dice el Teorema~4.
+
+\begin{obs}
+Con $\M_{\rm all}$, $F\ge0$ y $f$ creciente, la JM es óptima por una razón trivial: $S_K\le S_{[n]}=c$, así que $\E f(S_K)\le f(c)\le\E f(S_{[n]})$ para cualquier acoplamiento. Por eso los contraejemplos con $\M_{\rm all}$ necesitan valores de los dos signos.
+\end{obs}
+
+% =====================================================================
+\section{El caso más chico, entero}
+% =====================================================================
+
+\begin{proposicion}\lab{computacional exacto; revisado}
+Sean $n=3$, $F$ uniforme en $\{0,1,2\}$, $\M_2$ y $f$ convexa. Alguna JM es óptima si y sólo si
+\[
+\Delta^2f(2)\le\Delta^2f(1)+\Delta^2f(3).
+\]
+\end{proposicion}
+
+Se escribe $f=$ afín $+\sum_jd_j(x-j)_+$, con $d_j=\Delta^2f(j)\ge0$. Los acoplamientos intercambiables forman un politopo con 22 vértices. Cada vértice da una desigualdad $g\cdot d\ge0$, y todas tienen coeficientes no negativos salvo una, $(1/9,-1/9,1/9)$: la del acoplamiento del teorema. Por ejemplo, $x^2$ cumple $2\le4$, y $r^x$ cumple $r^2\le r+r^3$.
+
+% =====================================================================
+\section{¿Qué $f$ sirven para toda $F$?}
+% =====================================================================
+
+\emph{Todo lo de esta sección es} \lab{probado en papel; sin revisión}.
+
+Sea $\mathcal F_U$ la clase de las mezclas $\frac1n\sum_l\mathrm{Unif}[x_l-h,x_l+h]$. Decimos que $f$ es \emph{válida} para $(n,k)$ si para toda $F\in\mathcal F_U$ que sea $n$-CM alguna JM es óptima con $\M_k$.
+
+Con $k=1$ o $k=n$ cualquier $f$ convexa sirve. Escribimos $f''=g\,dx+\nu_s$ (parte absolutamente continua más parte singular).
+
+\begin{teorema}
+Sean $n\ge3$ y $2\le k\le n-1$.
+\begin{enumerate}[label=(\alph*)]
+\item Si $f$ es válida, $g$ es constante en casi todo punto. En particular, si $f\in C^2$ es válida, es cuadrática.
+\item Si $k=n-1$, $f$ es válida si y sólo si $f(x)=\alpha x^2+\beta x+\gamma$ con $\alpha\ge0$.
+\end{enumerate}
+\end{teorema}
+
+\textbf{Idea de la prueba.}
+\begin{enumerate}
+\item \emph{Acoplamiento esférico.} Si $\xi$ es uniforme en la esfera $S^2$, por Arquímedes $\langle u,\xi\rangle$ es uniforme en $[-|u|,|u|]$. Con vectores unitarios $u_1,\dots,u_n$ en el plano y una permutación al azar $\sigma$, el vector $X_i=x_{\sigma(i)}+h\langle u_{\sigma(i)},\xi\rangle$ tiene marginal $F$. Si $\sum u_l=0$, es una JM.
+\item \emph{Dos cúmulos.} Se toma $x_1=p$ y los demás en $p'$. Con $h$ chico, toda JM toma un punto de cada lugar y sus desplazamientos suman $0$. Su covarianza $G$ (escalada) tiene diagonal $1$ y $G\mathbf1=0$.
+\item \emph{Segundo orden.} Por Alexandrov, $f(y+z)=f(y)+f'(y)z+\tfrac12g(y)z^2+o(z^2)$ en casi todo $y$. Los grupos tienen centro $a=p+(k-1)p'$ si contienen el lugar $1$, o $b=kp'$ si no. El término de $h^2$ queda $Q(r)=-W_1r+\tfrac12W_2(r^2-(n-1))$, donde:
+  \begin{itemize}
+  \item $r=|\sum_{l\ge2}u_l|$, y las JM tienen $r=1$;
+  \item $W_1=\binom{n-2}{k-2}g(a)$;
+  \item $W_2=\binom{n-3}{k-3}g(a)+\binom{n-3}{k-2}g(b)$.
+  \end{itemize}
+\item \emph{Pascal.} $Q'(1)=\binom{n-3}{k-2}\big(g(b)-g(a)\big)$. Si $g(a)\ne g(b)$, mover $r$ un poco desde $1$ baja el costo por debajo del de \emph{toda} JM.
+\item \emph{(b).} Con $k=n-1$, toda JM da $\E f(c-X)$ y la condición es lineal en $f$. Se puede molificar $f$ (la clase es invariante por traslaciones), y (a) da que $f$ es cuadrática. La recíproca es el Teorema~4 de Koike--Lin--Wang.
+\end{enumerate}
+
+\begin{conexion}{Lo que queda abierto}
+Con $2\le k\le n-2$, el caso en que $f''$ tiene parte singular y parte absolutamente continua constante, por ejemplo $x^2+(x)_+$. \textbf{Conjetura:} también ahí, válida $\iff$ cuadrática. Tampoco está hecha la caracterización con $\M_{\rm all}$.
+\end{conexion}
+
+\begin{ejercicio}
+Verificar que con $f=x^2$ el término de segundo orden del acoplamiento esférico es $(n-2)|T|^2\ge0$, con $T=\sum_lu_l$ (caso $k=n-1$). Por eso la construcción nunca le gana a la JM con costo cuadrático.
+\end{ejercicio}
+
+\begin{thebibliography}{1}
+\bibitem{KLW} T.~Koike, L.~Lin y R.~Wang, \emph{Joint mixability and notions of negative dependence}, Math.\ Oper.\ Res.\ \textbf{49}(4) (2024) 2786--2802. \href{https://doi.org/10.1287/moor.2022.0121}{doi:10.1287/moor.2022.0121}. arXiv:2204.11438.
+\end{thebibliography}
+
+\end{document}

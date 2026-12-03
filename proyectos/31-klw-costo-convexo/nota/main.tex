@@ -1,0 +1,209 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\lab}[1]{\textup{[\emph{#1}]}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+
+\title[Joint mixes and convex costs under uncertainty]{DRAFT --- Joint mixes need not be optimal for convex costs under uncertainty on the set of components: an answer to a question of Koike, Lin and Wang}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Koike, Lin and Wang (Math.\ Oper.\ Res.\ 2024) showed that, for identical $n$-completely mixable marginals and a symmetric uncertainty set $\M$ over subsets $K\subseteq[n]$, an exchangeable joint mix minimises $\sup_{\mu\in\M}\sum_K\E f(\sum_{i\in K}X_i)\,\mu(K)$ when $f(x)=x^2$, and asked whether the same holds for a general convex $f$. We show that it does not. With $\M$ the laws on the subsets of a fixed size $k$, the smallest counterexample has $n=3$, $k=2$, $F$ uniform on $\{0,1,2\}$ and $f(x)=(x-2)_+$: every joint mix gives $1/3$, while an exchangeable coupling gives $2/9$. Exact rational certificates give further counterexamples with strictly convex $f$, with $f(x)=3^x$, and with $\M$ the set of all laws on $2^{[n]}$. For $n=3$, $k=2$ and $F$ uniform on $\{0,1,2\}$, a joint mix is optimal if and only if $\Delta^2f(2)\le\Delta^2f(1)+\Delta^2f(3)$. Finally, for every $n\ge3$ and $2\le k\le n-1$, a second-order argument with small clusters shows that if some joint mix is optimal for every marginal in a class of mixtures of uniforms, then the absolutely continuous part of $f''$ is constant. For $k=n-1$ this means that $f$ is quadratic. The characterisation is not yet independently checked.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Labels: \lab{proved on paper}; \lab{computer-assisted, exact}; \lab{reviewed}; \lab{not yet reviewed}; \lab{conjecture}.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Sections~\ref{sec:counter} and~\ref{sec:n3} passed one round of internal independent review on 3 December 2026 (file \file{revision.md}). That review reproduced every row of Table~\ref{tab:counter} with its own exact linear programmes, without imposing symmetry, and proved the characterisation of Proposition~\ref{prop:n3}. It also found the Lean file faithful.
+\item Section~\ref{sec:char} has \emph{not} been reviewed.
+\end{itemize}
+The internal reviews were independent checks carried out by AI agents (separate AI instances that re-derived the arguments and re-computed the results with their own code), not human referees; the author will review everything before any submission. Theorem and proposition numbers of \cite{KLW} follow arXiv:2204.11438v4; the numbering of the journal version was not checked. File names refer to the project directory \file{proyectos/31-klw-costo-convexo/}.}}
+\end{center}
+
+\section{The question}\label{sec:question}
+
+We follow \cite[Section~4]{KLW}. Let $F_1,\dots,F_n$ be distributions on $\R$ with finite second moments and let $f:\R\to\R$ be convex. For a probability $\mu$ on $2^{[n]}$, put
+\[
+C_\mu^f(X_1,\dots,X_n)=\sum_{K\subseteq[n]}\E\Big[f\Big(\sum_{i\in K}X_i\Big)\Big]\mu(K),
+\]
+with the empty sum equal to $0$. Given a set $\M$ of probabilities on $2^{[n]}$, the problem is
+\begin{equation}\label{eq:P}
+\text{minimise }\ \sup_{\mu\in\M}C_\mu^f(X_1,\dots,X_n)\quad\text{subject to }X_i\sim F_i,\ i\in[n],
+\end{equation}
+over \emph{all} couplings with the given marginals. $\M$ is \emph{symmetric} if it is closed under permutations of $[n]$. Two special cases are singled out in \cite{KLW}:
+\begin{itemize}
+\item $\M_{\rm all}$, all probabilities on $2^{[n]}$, for which the objective is $\max_{K\subseteq[n]}\E f(S_K)$;
+\item $\M_k$, the probabilities supported on $\{K:|K|=k\}$, for which it is $\max_{|K|=k}\E f(S_K)$.
+\end{itemize}
+Here $S_K=\sum_{i\in K}X_i$. A \emph{joint mix} (JM) is a coupling with $S_{[n]}$ constant; $F$ is \emph{$n$-completely mixable} ($n$-CM) if $(F,\dots,F)$ admits a JM.
+
+\begin{theorem}[{\cite[Theorem~4]{KLW}}]\label{thm:KLW}
+Let $F_1=\dots=F_n=F$ be $n$-CM with finite variance, and let $\M$ be symmetric. Then every NCD joint mix with marginals $F$ and correlation matrix $P_n^*$ (off-diagonal entries $-1/(n-1)$), in particular every exchangeable joint mix, minimises \eqref{eq:P} for $f(x)=x^2$.
+\end{theorem}
+
+The question we answer is item~4 of the list of open questions in \cite[Section~6]{KLW}, quoted verbatim:
+\begin{quote}\small
+``Assuming homogeneous marginals, does an exchangeable joint mix solve problem \eqref{eq:P} for a general convex cost function $f$? In Theorem~[\ref{thm:KLW}], we showed that this holds true for quadratic cost. We also know that a joint mix is an optimizer for the general convex cost problem without uncertainty. These observations seem to hint at the possible optimality of some exchangeable joint mix for general convex cost under uncertainty, but we do not have a proof.''
+\end{quote}
+
+The question is about $F$ that is $n$-CM (otherwise there is no joint mix), and Theorem~\ref{thm:KLW} assumes $\M$ symmetric; all our examples satisfy both. By \cite[Proposition~5]{KLW}, if $\M$ is symmetric, for every joint mix there is an exchangeable one that is not worse, for every measurable $f$; so ``some exchangeable joint mix is optimal'' is the same as ``some joint mix is optimal''.
+
+\begin{lemma}[symmetrisation]\lab{proved on paper; reviewed}\label{lem:sym}
+Let $\M$ be symmetric and $F_1=\dots=F_n$. Let $\Pi$ be a uniform random permutation of $[n]$, independent of $X$, and $X^\Pi=(X_{\Pi(1)},\dots,X_{\Pi(n)})$. Then $\sup_{\mu\in\M}C^f_\mu(X^\Pi)\le\sup_{\mu\in\M}C^f_\mu(X)$, and $X^\Pi$ is a JM if $X$ is. For $\M=\M_k$ and exchangeable $X$, the objective equals $\binom nk^{-1}\sum_{|K|=k}\E f(S_K)$, which is linear in the law of $X$.
+\end{lemma}
+
+\begin{proof}
+$C^f_\mu(X^\Pi)$ is the average over permutations $\pi$ of $C^f_{\mu_\pi}(X)$, each bounded by the supremum over the symmetric set $\M$. The last claim holds because all $\E f(S_K)$ with $|K|=k$ coincide for exchangeable $X$.
+\end{proof}
+
+\section{Counterexamples}\label{sec:counter}
+
+\begin{theorem}\lab{proved on paper (first case); computer-assisted, exact (all cases); reviewed}\label{thm:main}
+The answer to the question is negative. In each row of Table~\ref{tab:counter}, $F$ is $n$-CM, $\M$ is symmetric and $f$ is convex. The minimum of \eqref{eq:P} over all couplings is strictly smaller than its minimum over joint mixes.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cllccc@{}}
+\toprule
+$n$ & $F$ uniform on & $\M$ & $f(x)$ & min over all couplings & min over JMs \\
+\midrule
+3 & $\{0,1,2\}$ & $\M_2$ & $(x-2)_+$ & $2/9$ & $1/3$ \\
+3 & $\{0,1,2\}$ & $\M_2$ & $(x-2)_++x^2/4$ & $13/9$ & $3/2$ \\
+4 & $\{0,1,2,3\}$ & $\M_2$ & $(x-2)_+$ & $13/12$ & $10/9$ \\
+4 & $\{0,1,2,3\}$ & $\M_3$ & $3^x$ & $531/2$ & $270$ \\
+3 & $\{-2,\dots,2\}$ & $\M_2$ & $2^x$ & $179/120$ & $31/20$ \\
+3 & $\{-2,\dots,2\}$ & $\M_2$ & $3^x$ & $307/135$ & $121/45$ \\
+3 & $\{-1,0,2\}$ & $\M_{\rm all}$ & $|x|$ & $10/9$ & $4/3$ \\
+4 & $\{-\tfrac32,-\tfrac12,\tfrac12,\tfrac32\}$ & $\M_{\rm all}$ & $(x-\tfrac32)_+$ & $1/14$ & $1/12$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact values. Each entry comes with an explicit exchangeable coupling (an upper bound) and a rational dual certificate (a matching lower bound).}\label{tab:counter}
+\end{table}
+
+\begin{proof}[Proof of the first row]
+Let $n=3$, $F$ uniform on $\{0,1,2\}$, $k=2$ and $f(x)=(x-2)_+$. In any JM the sum is $3$, so $X_i+X_j=3-X_l\sim$ uniform on $\{1,2,3\}$ for every pair, and $\E f(X_i+X_j)=1/3$. Now let $X$ be uniform on the permutations of each of the triples $(0,0,2)$, $(0,2,2)$, $(1,1,1)$, chosen with probability $1/3$ each. Each coordinate is uniform on $\{0,1,2\}$, and $X_i+X_j$ takes the values $0,2,4$ with probabilities $1/9,7/9,1/9$, so $\E f(X_i+X_j)=2/9$ for every pair. This value is optimal: with $\varphi=(-2/9,0,4/9)$ one checks on the $27$ points of $\{0,1,2\}^3$ that $\tfrac13\sum_{i<j}f(x_i+x_j)\ge\sum_i\varphi(x_i)$, and $3\,\E\varphi(X_1)=2/9$.
+\end{proof}
+
+\emph{The other rows.} By Lemma~\ref{lem:sym} it suffices to consider exchangeable couplings, which are mixtures of the uniform laws on the orbits $\{x\in\mathrm{supp}(F)^n\}/\mathfrak S_n$. For $\M_k$ the problem is a linear programme over the orbit weights; for $\M_{\rm all}$ it is a min--max that becomes a linear programme with weights $\lambda_k$ on the cardinalities. For each row we give:
+\begin{itemize}
+\item an exchangeable coupling, as rational orbit weights, whose value is computed exactly;
+\item a rational potential $\varphi$ (and weights $\lambda$ for $\M_{\rm all}$) such that
+\[\sum_i\varphi(x_i)\le\sum_k\lambda_k\binom nk^{-1}\sum_{|K|=k}f\Big(\sum_{i\in K}x_i\Big)\]
+on the whole grid, so that $n\E\varphi(X_1)$ is a lower bound over all couplings;
+\item the same over joint mixes, with the inequality required only on the grid points with $\sum_ix_i=n\E X_1$.
+\end{itemize}
+The bounds match in every row. All checks are in rational arithmetic. Scripts and outputs: \file{exp03_*} and \file{exp05_*} in \file{experimentos/}.
+
+\begin{remark}
+\begin{enumerate}[label=(\alph*)]
+\item With $f(x)=x^2$ the same computations return the joint-mix value in every case ($14/3$, $32/3$, $43/2$, and $2$ for $\M_{\rm all}$), as Theorem~\ref{thm:KLW} requires.
+\item If $F$ is supported on $[0,\infty)$ and $f$ is nondecreasing, the question has a positive answer for $\M_{\rm all}$, for a trivial reason: $S_K\le S_{[n]}=c$ for a JM, so $\E f(S_K)\le f(c)\le\E f(S_{[n]})$ for every coupling. Counterexamples for $\M_{\rm all}$ therefore need values of both signs or a nonmonotone $f$.
+\item The first row is formalised in Lean~4 with Mathlib over $\mathbb Q$ (\file{lean/KLWPregunta4.lean}): every JM gives $1/3$, every coupling gives at least $2/9$ on average over pairs, and the coupling above gives $2/9$ on each pair. The file has no \texttt{sorry}.
+\end{enumerate}
+\end{remark}
+
+\section{The smallest case: a characterisation}\label{sec:n3}
+
+\begin{proposition}\lab{computer-assisted, exact; reviewed}\label{prop:n3}
+Let $n=3$, $F$ uniform on $\{0,1,2\}$, $\M=\M_2$, and let $f$ be convex. Some JM minimises \eqref{eq:P} if and only if
+\[
+\Delta^2f(2)\le\Delta^2f(1)+\Delta^2f(3),\qquad \Delta^2f(j)=f(j+1)-2f(j)+f(j-1).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $f$ on $\{0,\dots,4\}$ as an affine function plus $\sum_{j=1}^3d_j(x-j)_+$ with $d_j=\Delta^2f(j)\ge0$. The affine part is the same for all couplings, since $\E(X_1+X_2)=2$. Every JM gives the law of $3-X$ for each pair. The exchangeable couplings form a polytope with $22$ vertices, which we enumerate exactly. For each vertex $v$, the difference between its value and the JM value is $g_v\cdot d$ with an explicit rational vector $g_v$. All these vectors have nonnegative entries except one, $(1/9,-1/9,1/9)$, which comes from the coupling in the proof of Theorem~\ref{thm:main} (\file{experimentos/exp02_cono.py}).
+\end{proof}
+
+For instance, $f(x)=r^x$ satisfies the condition on this support, because $r^2\le r+r^3$. It fails on the larger supports of Table~\ref{tab:counter}.
+
+\section{Which convex costs work for every marginal?}\label{sec:char}
+
+All results in this section are \lab{proved on paper; not yet reviewed}. Fix $n\ge3$ and $2\le k\le n-1$; for $k\in\{1,n\}$ every convex $f$ works (with $k=1$ the objective does not depend on the coupling, and with $k=n$ use Jensen's inequality). Let $\mathcal F_U$ be the class of mixtures
+\[
+F=\frac1n\sum_{l=1}^n\mathrm{Unif}[x_l-h,x_l+h],\qquad x_1,\dots,x_n\in\R\ (\text{repetitions allowed}),\ h>0.
+\]
+Call $f$ \emph{valid for $(n,k)$} if, for every $n$-CM $F\in\mathcal F_U$, some JM minimises \eqref{eq:P} with $\M=\M_k$. Write $f''=g\,dx+\nu_s$ for the Lebesgue decomposition of the second-derivative measure.
+
+\begin{theorem}\label{thm:char}
+\begin{enumerate}[label=(\alph*)]
+\item If $f$ is valid for $(n,k)$, then $g$ is constant almost everywhere. In particular, a valid $f\in C^2$ is quadratic.
+\item For $k=n-1$, $f$ is valid for $(n,n-1)$ if and only if $f(x)=\alpha x^2+\beta x+\gamma$ with $\alpha\ge0$. In that case some JM is optimal for every $n$-CM $F$ with finite variance (Theorem~\ref{thm:KLW}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Spherical couplings.} Let $\xi$ be uniform on the sphere $S^2\subset\R^3$. By Archimedes' theorem, $\langle u,\xi\rangle$ is uniform on $[-|u|,|u|]$ for every $u\in\R^3$, and $\mathrm{Cov}(\langle u,\xi\rangle,\langle v,\xi\rangle)=u\cdot v/3$. Given unit vectors $u_1,\dots,u_n$ in a plane and a uniform random permutation $\sigma$ independent of $\xi$, put $X_i=x_{\sigma(i)}+h\langle u_{\sigma(i)},\xi\rangle$. Each $X_i$ has law $F$. If $\sum_lu_l=0$ this is a JM, so $F$ is $n$-CM. The coupling is exchangeable, so its objective is the average of $\E f(S_K)$ over $|K|=k$.
+
+\emph{Two clusters.} Take $x_1=p$ and $x_2=\dots=x_n=p'$ with $p\ne p'$, and $h<|p-p'|/(2n)$. A JM with $m$ points near $p$ has sum $mp+(n-m)p'+O(nh)=p+(n-1)p'$, so $m=1$. Hence every JM takes exactly one point near $p$ (slot $1$) and $n-1$ points near $p'$, which we assign to slots $2,\dots,n$ in uniformly random order. Since $\sum_i P(X_i\text{ near }p')=n-1$ and each $X_i$ is uniform given its cluster, every slot offset is uniform. The offsets $U_l\in[-1,1]$, in units of $h$, satisfy $\sum_lU_l=0$, and have $G=3\,\mathrm{Cov}(U)$ with unit diagonal and $G\mathbf 1=0$. A $k$-subset $L$ of cluster slots has centre $a=p+(k-1)p'$ if it contains slot $1$, and $b=kp'$ otherwise. The values $a\ne b$ are arbitrary.
+
+\emph{Second-order expansion.} By Alexandrov's theorem, for almost every $y$ we have $f(y+z)=f(y)+f'(y)z+\tfrac12g(y)z^2+o(z^2)$. Choose such points $a\ne b$, write $A=g(a)$ and $B=g(b)$, and let $W$ be a centred random variable bounded by $C$. Then $\E f(y+hW)=f(y)+\tfrac{h^2}2g(y)\E W^2+o(h^2)$ for $y\in\{a,b\}$, uniformly in the law of $W$. Averaging over $L$, the objective of any JM, or of any coupling of the form above, equals
+\[
+A_0+\frac{h^2}{3\binom nk}\Big(c_0+W_1R_1+W_2R_2\Big)+o(h^2),
+\]
+uniformly in the coupling. Here $R_1=\sum_{j\ge2}G_{1j}$ and $R_2=\sum_{2\le i<j}G_{ij}$, the constants $A_0$ and $c_0$ do not depend on the coupling, and
+\[
+W_1=\tbinom{n-2}{k-2}A,\qquad W_2=\tbinom{n-3}{k-3}A+\tbinom{n-3}{k-2}B.
+\]
+For any JM, $G\mathbf 1=0$ gives $R_1=-1$ and $R_2=-(n-2)/2$. So every JM has the same second-order term. Since a JM's objective is a maximum over $K$, which is at least the average, this term is a lower bound for every JM.
+
+\emph{A better coupling.} For $r\in(0,n-1]$ choose unit vectors $u_2,\dots,u_n$ in the plane with sum $w$, $|w|=r$, and put $u_1=-w/r$. Then $R_1=-r$ and $R_2=(r^2-(n-1))/2$, and the second-order term is a constant plus
+\[
+Q(r)=-W_1r+\tfrac12W_2(r^2-(n-1)),
+\]
+with $r=1$ for the JMs. By Pascal's rule, $Q'(1)=W_2-W_1=\binom{n-3}{k-2}(B-A)$, and $\binom{n-3}{k-2}>0$ for $2\le k\le n-1$. If $A\ne B$, there is an $r\in(0,n-1]$ near $1$ with $Q(r)<Q(1)$. For small $h$ the corresponding coupling then beats every JM by a margin of order $h^2$, so $f$ is not valid. This proves (a).
+
+For (b), every JM gives $\E f(S_{[n]\setminus\{j\}})=\E f(c-X)$. By Lemma~\ref{lem:sym}, validity is equivalent to the family of inequalities $\binom nk^{-1}\sum_{|K|=k}\E_\pi f(S_K)\ge\E_Ff(c-X)$ over exchangeable $\pi$, which is linear in $f$. The class $\mathcal F_U$ is invariant under translations, and translating $F$ by $t$ translates $S_K$ by $kt$. So if $f$ is valid, so is the mollification $f*\rho_\varepsilon$, which is $C^\infty$ and hence quadratic by (a). Letting $\varepsilon\to0$, $f$ is quadratic. The converse is Theorem~\ref{thm:KLW}.
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}[label=(\alph*)]
+\item The counterexamples of Theorem~\ref{thm:char} have densities and compact support. Their exact values, computed by quadrature (\file{caracterizacion/car03_construccion.py} and \file{car04_dos_centros.py}), are negative and of order $h^2$ for $f\in\{e^x,\cosh x,x^4,x_+^3\}$, $3\le n\le6$ and $2\le k\le n-1$. They are positive for $f(x)=x^2$. \lab{numerical}
+\item For $2\le k\le n-2$ the joint mixes do not all have the same value, validity is not linear in $f$, and the mollification step of (b) does not apply. The case in which $f''$ has a nonzero singular part and constant absolutely continuous part (for instance $f(x)=x^2+(x)_+$) is left open.
+\end{enumerate}
+\end{remark}
+
+\begin{conjecture}\lab{conjecture}
+For every $n\ge3$ and $2\le k\le n-1$, a convex $f$ is valid for $(n,k)$ if and only if it is quadratic.
+\end{conjecture}
+
+\section{Methods}\label{sec:methods}
+Exact computations used Python with rational arithmetic (\texttt{fractions}). Floating-point linear programmes (HiGHS) only propose supports and potentials, which are then rounded to rationals and checked exactly. The independent review used its own code, with a different formulation (no symmetry imposed and no grouping by cardinality), and reproduced all eight rows. The Lean file was compiled against the Mathlib version pinned in the repository and uses only the standard axioms.
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research: to explore ideas, to search the literature, to write and run the exact computations, to write the Lean proof, and to draft text. Separate AI instances carried out the internal review described in the box above, as an independent AI-assisted check; it is not peer review. All results, proofs and references will be reviewed by the author before any submission, and the author takes full responsibility for the content. The AI is not an author of this work.
+
+\begin{thebibliography}{1}
+\bibitem{KLW}
+T.~Koike, L.~Lin and R.~Wang, \emph{Joint mixability and notions of negative dependence}, Math.\ Oper.\ Res.\ \textbf{49}(4) (2024), 2786--2802. \href{https://doi.org/10.1287/moor.2022.0121}{doi:10.1287/moor.2022.0121}. Also arXiv:2204.11438.
+\end{thebibliography}
+
+\end{document}
