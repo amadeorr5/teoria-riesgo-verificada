@@ -10,7 +10,8 @@
     - Con "= m₂", en el régimen 1 el sup no se alcanza.
   - **Inf: Teorema 3**, sin revisión. El certificado y "W = 0 ⟺ m₂ ≥ 2/(1−β)" son [D]. Los regímenes, antes [N], están probados en la PRUEBA §3.6 para todo α ≥ 0 [D], con c₁⁻ dado por el primer cero de una F explícita (c₁⁻ = (y_β−1)_+ si α = 0).
 - **β = 1 (TVaR) con segundo momento:** corolario del Teorema 2 con κ = 1 + y_α. El inf es TVaR(Exp(1)) y no se alcanza. Sin revisión.
-- **Abierto:** DFRA y otras nociones de envejecimiento.
+- **En curso (2026-12-03):** DFRA (falla promedio decreciente) con el método de rayos y·1{y > c}.
+- **Abierto:** otras nociones de envejecimiento (NWU, NWUE, DMRL).
 - **Paquete:** nota en inglés (BORRADOR) y apunte en español en `nota/` y `apunte/`.
 **Inicio:** 2026-12-03
 
