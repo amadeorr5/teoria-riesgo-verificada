@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem{problema}{Problema abierto}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Bonus-malus y cociente de verosimilitud monótono\\[3pt]
+\large Ecuaciones de corte, el argumento de ventanas y un contraejemplo Poisson\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene resultados del proyecto 14: el Teorema~\ref{thm:A}, el
+contraejemplo del Teorema~\ref{thm:contra} (ambos verificados en Lean~4 con Mathlib) y la reducción
+del caso uniforme, que queda como problema abierto. Pasaron una ronda de revisión interna, no
+externa. El marco y la pregunta son de Ágoston y Papp~\cite{AgostonPapp2025}. Los números se
+calcularon con mpmath y sympy. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{Sistemas bonus-malus como cadenas de Markov}
+% =====================================================================
+
+Un asegurado está en una clase $j\in\{0,\dots,K\}$; la prima crece con $j$. Cada año:
+\begin{itemize}
+\item sin siniestros, baja una clase ($j\mapsto\max(j-1,0)$);
+\item con $n\ge1$ siniestros, va a $T(j,n)\ge j$, con $T$ no decreciente en $j$ y en $n$.
+\end{itemize}
+Si $N$, el número de siniestros por año, tiene ley Poisson$(\lambda)$, la clase es una cadena de
+Markov y tiene una distribución estacionaria $\pi_\lambda$: la proporción de tiempo, a largo plazo, en
+cada clase.
+
+\begin{definicion}
+$\pi_\lambda$ es \emph{MLR creciente} en $\lambda$ si, para $\lambda<\lambda'$, el cociente
+$\pi_{\lambda'}(j)/\pi_\lambda(j)$ es no decreciente en $j$.
+\end{definicion}
+
+\begin{idea}
+MLR es la forma fuerte de decir ``el que siniestra más termina en clases peores''. Implica, por
+ejemplo, que la prima estacionaria esperada es creciente en $\lambda$ para \emph{cualquier} escala de
+primas creciente. Es lo que uno espera de un sistema bonus-malus razonable.
+\end{idea}
+
+\begin{conexion}[Conexión: el paper]
+Ágoston y Papp~\cite{AgostonPapp2025} prueban la MLR para la regla ``$+1$ sin siniestros, $-d$ con
+siniestro'' (en su convención la mejor clase está arriba; acá está abajo). Dejan abiertas (a) las reglas
+no uniformes y (b) varios siniestros por año. Su Ejemplo~7 muestra una falla, pero con una ley de
+siniestros que no es MLR en su parámetro.
+\end{conexion}
+
+% =====================================================================
+\section{Ecuaciones de corte}
+% =====================================================================
+
+\begin{lema}\label{lem:corte}
+Con $T(j,n)\ge j$, $\pi_\lambda\propto w$ con $w_0=1$ y
+\[
+w_{j+1}=\frac1{\Prob(N=0)}\sum_{i\le j}w_i\,\Prob\big(T(i,N)>j\big).
+\]
+\end{lema}
+
+\begin{proof}
+En el estado estacionario, lo que cruza el corte entre $\{0,\dots,j\}$ y $\{j+1,\dots,K\}$ hacia arriba
+es igual a lo que cruza hacia abajo. Hacia abajo sólo se baja de a una clase y sin siniestros:
+$\Prob(N=0)\pi(j+1)$. Hacia arriba sólo se sube con siniestros, desde $i\le j$ hasta más allá de $j$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[st/.style={circle,draw,minimum size=7mm,font=\small},>=Stealth]
+\foreach \x/\l in {0/0,1.6/1,3.2/2,4.8/3,6.4/4} \node[st] (n\l) at (\x,0) {$\l$};
+\draw[dashed,ctres,thick] (4,-1.3) node[below,font=\scriptsize]{corte $2\,|\,3$} -- (4,1.9);
+\draw[->,cuno,thick] (n2) to[bend left=40] node[pos=0.5,above=1pt,font=\scriptsize,fill=white,inner sep=1pt]{1 siniestro} (n3);
+\draw[->,cuno,thick] (n1) to[out=70,in=110,looseness=0.9] node[pos=0.5,above,font=\scriptsize]{$\ge2$ siniestros} (n4);
+\draw[->,cdos,thick] (n3) to[bend left=40] node[pos=0.5,below=1pt,font=\scriptsize,fill=white,inner sep=1pt]{sin siniestros} (n2);
+\end{tikzpicture}
+\caption{El corte entre las clases 2 y 3 en el contraejemplo: hacia abajo sólo se cruza sin siniestros
+desde la clase 3; hacia arriba, con un siniestro desde la 2 o con dos o más desde cualquier clase.}
+\label{fig:corte}
+\end{figure}
+
+% =====================================================================
+\section{Un siniestro efectivo: la MLR vale}
+% =====================================================================
+
+\begin{teorema}\label{thm:A}
+Si con al menos un siniestro se va a $T(j)$ (sin importar cuántos), con $T$ no decreciente y $T(j)>j$
+para $j<K$, y $\Prob_\lambda(N=0)$ es no creciente en $\lambda$, entonces $\pi_\lambda$ es MLR creciente.
+Vale para cualquier ley de siniestros.
+\end{teorema}
+
+\begin{proof}
+Sea $\rho=\Prob(N\ge1)/\Prob(N=0)$, creciente en $\lambda$. Las clases $i\le j$ con $T(i)>j$ forman una
+\emph{ventana} $[L_j,j]$, y $L_j$ se corre a la derecha cuando $j$ crece. El corte da
+$w_{j+1}=\rho\sum_{i=L_j}^jw_i$. El cociente $x_j=w_j(\rho')/w_j(\rho)$ cumple
+\[
+x_{j+1}=\frac{\rho'}{\rho}\times\big(\text{promedio ponderado de }x_i\text{ en la ventana }[L_j,j]\big).
+\]
+Si $x$ es no decreciente hasta $j$, al pasar a la ventana siguiente se agregan puntos a la derecha (más
+grandes) y se sacan a la izquierda (más chicos): el promedio no baja. Por inducción, $x$ es no decreciente.
+\end{proof}
+
+\begin{idea}[: ventanas]
+El cociente en la clase siguiente es un promedio de los cocientes anteriores sobre una ventana que sólo
+avanza. Un promedio móvil de una sucesión creciente es creciente. Eso es todo.
+\end{idea}
+
+% =====================================================================
+\section{Varios siniestros: la MLR puede fallar}
+% =====================================================================
+
+\begin{teorema}\label{thm:contra}
+$K=4$; un siniestro sube una clase; dos o más van a la clase 4; $N\sim$ Poisson$(\lambda)$. Con $E=e^\lambda$:
+\[
+\pi_\lambda\propto\big(1,\ E-1,\ E^2-E-\lambda,\ E^3-E^2-2E\lambda+\lambda,\ E^4-E^3-3E^2\lambda+2E\lambda+\lambda^2\big),
+\]
+y $\pi_\lambda(4)/\pi_\lambda(3)=1-2\lambda+\frac{67}6\lambda^2+O(\lambda^3)$ \emph{decrece} cerca de $0$.
+La MLR falla.
+\end{teorema}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.68\textwidth, height=5.4cm, xmin=0, xmax=0.6, ymin=0.85, ymax=1.4,
+  xlabel={$\lambda$}, ylabel={$\pi_\lambda(4)/\pi_\lambda(3)$}]
+\addplot[cuno, very thick, smooth] coordinates {(0.000,1.00000) (0.005,0.99028) (0.025,0.95650) (0.050,0.92434) (0.075,0.90151) (0.100,0.88647) (0.125,0.87803) (0.150,0.87526) (0.175,0.87742) (0.200,0.88391) (0.225,0.89426) (0.250,0.90805) (0.275,0.92498) (0.300,0.94476) (0.325,0.96718) (0.350,0.99205) (0.375,1.01920) (0.400,1.04852) (0.425,1.07989) (0.450,1.11321) (0.475,1.14841) (0.500,1.18543) (0.525,1.22421) (0.550,1.26470) (0.575,1.30689) (0.600,1.35072)};
+\fill[ctres,opacity=0.12] (axis cs:0,0.85) rectangle (axis cs:0.155,1.4);
+\node[font=\scriptsize,ctres] at (axis cs:0.08,1.3) {la MLR falla};
+\end{axis}
+\end{tikzpicture}
+\caption{En el contraejemplo, el cociente entre las dos clases más altas baja hasta $\lambda\approx0.155$:
+ahí, más siniestralidad hace \emph{relativamente} menos probable la peor clase.}
+\label{fig:cociente}
+\end{figure}
+
+\begin{ejemplo}\label{ej:comparacion}
+Con $\lambda=1/20$ y $\lambda'=1/10$, los cocientes $w_j(\lambda')/w_j(\lambda)$ son:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+clase $j$ & 0 & 1 & 2 & 3 & 4\\
+\midrule
+un siniestro efectivo ($T(j)=j+1$) & 1 & 2.051 & 4.208 & 8.631 & 17.705\\
+contraejemplo (dos o más $\to4$) & 1 & 2.051 & 4.162 & 4.831 & 4.633\\
+\bottomrule
+\end{tabular}
+\end{center}
+En la primera fila crecen (Teorema~\ref{thm:A}); en la segunda bajan de la clase 3 a la 4. En Lean está
+probada la desigualdad estricta $4.633<4.831$, con cotas racionales de $e^{1/20}$.
+\end{ejemplo}
+
+\begin{idea}[: por qué falla]
+La clase 4 se llena sobre todo con saltos dobles desde clases bajas, de probabilidad $\approx\lambda^2/2$;
+la clase 3, con saltos simples, de probabilidad $\approx\lambda$. Al crecer $\lambda$ la clase 4 se
+``diluye'' en relación a la 3 hasta que la masa general se corre hacia arriba.
+\end{idea}
+
+\begin{obs}
+Con la ley $N\sim$ Bin$(2,q)$ del Ejemplo~6 del paper (también MLR), la misma regla viola la MLR en
+8 de 98 pares consecutivos de $q$ (numérico). La responsable es la regla, no la ley.
+\end{obs}
+
+% =====================================================================
+\section{Lo que queda abierto}
+% =====================================================================
+
+\begin{problema}
+Regla uniforme $T(j,n)=\min(j+nh,K)$ con $N$ Poisson: ¿vale la MLR?
+\end{problema}
+
+En 20\,000 casos al azar no aparece ninguna falla. Para $h=1$ hay una reformulación:
+$w_j=\sum\prod_kf(s_k)$ sobre composiciones $(s_1,\dots,s_r)$ de $j$, con pesos $f(s)=e^\lambda\Prob(N\ge s)$,
+y $\partial_\lambda\log w_j$ es el valor esperado de $\sum_k\varrho(s_k)$ con $\varrho(s)=f(s-1)/f(s)$
+creciente. Alcanzaría con probar que el número esperado de partes $\ge t$ crece con $j$, para todo $t$.
+Numéricamente es cierto; para núcleos log-cóncavos genéricos es falso, así que la prueba tiene que usar
+la forma de las colas de Poisson.
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+
+\begin{itemize}
+\item Lemaire~\cite{Lemaire1995}, cap.~4 (\emph{Tool 1: The Relative Stationary Average Level}) y en
+general los capítulos de herramientas: el análisis clásico de sistemas bonus-malus con la estacionaria.
+\item Denuit, Maréchal, Pitrebois y Walhin~\cite{Denuit2007}, cap.~4 (\emph{Bonus-Malus Scales}):
+escalas bonus-malus como cadenas de Markov.
+\item Kaas, Goovaerts, Dhaene y Denuit~\cite{Kaas2008}, cap.~6 (\emph{Bonus-malus systems}).
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:dos}
+Con $K=1$ (dos clases) y una ley de siniestros cualquiera, calculá $\pi_\lambda$ y verificá la MLR si
+$\Prob(N=0)$ decrece.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:pesos}
+Deducí $w_1=E-1$ y $w_2=E^2-E-\lambda$ en el contraejemplo, con las ecuaciones de corte.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:ventana}
+Sea $x_0\le x_1\le x_2\le x_3$ y pesos positivos. Mostrá que el promedio ponderado sobre $\{1,2,3\}$ es
+$\ge$ que sobre $\{0,1,2\}$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:hipotesis}
+¿Por qué las ecuaciones de corte necesitan $T(j,n)\ge j$? Dibujá un caso con $K=2$ en el que un
+siniestro baje de clase y explicá qué término falta.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:dos}.} Corte $0|1$: $\Prob(N=0)\pi(1)=\Prob(N\ge1)\pi(0)$, así que $\pi(1)/\pi(0)=\rho$,
+creciente. Con dos clases, MLR es exactamente eso.
+
+\textbf{\ref{ej:pesos}.} $\Prob(N=0)=e^{-\lambda}$. Corte $0|1$: $w_1=\Prob(N\ge1)/e^{-\lambda}=E-1$.
+Corte $1|2$: desde $0$ sólo cruzan los saltos dobles, $\Prob(N\ge2)=1-e^{-\lambda}-\lambda e^{-\lambda}$;
+desde $1$, cualquier siniestro. Así $w_2=E\big[(1-E^{-1}-\lambda E^{-1})+(E-1)(1-E^{-1})\big]=E^2-E-\lambda$.
+
+\textbf{\ref{ej:ventana}.} Pasar de $\{0,1,2\}$ a $\{1,2\}$ saca el valor más chico: el promedio no baja.
+Pasar de $\{1,2\}$ a $\{1,2,3\}$ agrega un valor $\ge$ que todos: el promedio no baja.
+
+\textbf{\ref{ej:hipotesis}.} Si desde la clase 2 un siniestro pudiera llevar a la 0, el corte $0|1$ tendría
+un flujo hacia abajo extra, $\pi(2)\Prob(T(2,N)=0)$, que no está en la fórmula: la ecuación ya no es
+``bajadas sin siniestros $=$ subidas''.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[{\'A}goston and Papp(2025)]{AgostonPapp2025}
+Kolos Csaba {\'A}goston and D{\'a}vid Papp.
+\newblock Stationary probabilities and the monotone likelihood ratio in bonus-malus systems.
+\newblock \emph{ASTIN Bulletin}, 56(1):89--100, 2025.
+\newblock \doi{10.1017/asb.2025.10059}.
+
+\bibitem[Denuit et~al.(2007)]{Denuit2007}
+Michel Denuit, Xavier Mar{\'e}chal, Sandra Pitrebois, and Jean-Fran{\c{c}}ois Walhin.
+\newblock \emph{Actuarial Modelling of Claim Counts: Risk Classification, Credibility and Bonus-Malus Systems}.
+\newblock Wiley, 2007.
+\newblock \doi{10.1002/9780470517420}.
+
+\bibitem[Kaas et~al.(2008)]{Kaas2008}
+Rob Kaas, Marc Goovaerts, Jan Dhaene, and Michel Denuit.
+\newblock \emph{Modern Actuarial Risk Theory}.
+\newblock Springer, Berlin, Heidelberg, 2008.
+\newblock \doi{10.1007/978-3-540-70998-5}.
+
+\bibitem[Lemaire(1995)]{Lemaire1995}
+Jean Lemaire.
+\newblock \emph{Bonus-Malus Systems in Automobile Insurance}.
+\newblock Springer Netherlands, 1995.
+\newblock \doi{10.1007/978-94-011-0631-3}.
+
+\end{thebibliography}
+}
+
+\end{document}

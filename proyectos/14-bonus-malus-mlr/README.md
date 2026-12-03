@@ -1,6 +1,6 @@
 # 14 — MLR de las probabilidades estacionarias en bonus-malus (Ágoston–Papp)
 
-**Estado:** Pregunta abierta respondida en parte: (a) con un siniestro efectivo vale [D][L]; (a)+(b) es falsa (contraejemplo con K = 4) [D][L]; (b) uniforme queda como conjetura [N]. Falta revisión independiente. El Ej. 7 del paper ya tiene una falla, pero con una ley de siniestros no MLR; la nuestra es con Poisson.
+**Estado:** Pregunta abierta respondida en parte: (a) con un siniestro efectivo vale [D][L]; (a)+(b) es falsa (contraejemplo con K = 4) [D][L]; (b) uniforme queda como conjetura [N]. Revisada (96892d6), sin errores; agregados de la revisión incorporados. El Ej. 7 del paper ya tiene una falla, pero con una ley de siniestros no MLR; la nuestra es con Poisson.
 **Inicio:** 2026-12-02
 
 ## Enunciado
@@ -22,4 +22,5 @@
 - `exp03_teoremaA.py`: control del Teorema A a 60 dígitos.
 
 ## Decisiones
+- 2026-12-03: nota en inglés (`nota/`, DRAFT) y apunte de estudio (`apunte/`). La reducción h = 1 figura como problema abierto.
 - 2026-12-02: no se redacta mail a los autores; lo decide Amadeo.

@@ -22,3 +22,8 @@
 
 ## Intento 5 (2026-12-02): caso (b) uniforme
 - Reducción a la TP2 de los coeficientes a_{j,n}. Los menores consecutivos son ≥ 0 para h = 1, 2, 3 (`exp04`). Falta la prueba.
+
+## Empaquetado (2026-12-03)
+- Nota en inglés `nota/main.tex` (DRAFT) con el Teorema A, el contraejemplo K = 4 y la reducción h = 1 presentada como problema abierto. Apunte de estudio `apunte/apunte_bonus_malus_mlr.tex`.
+- Se rechequeó con sympy que los pesos del contraejemplo salen de las ecuaciones de corte, y la serie 1 − 2λ + (67/6)λ².
+- La descripción combinatoria de b_{j,n} = n! a_{j,n} queda probada en una línea, desarrollando Π f(s_k). La TP2 sigue siendo numérica (n ≤ 26).
