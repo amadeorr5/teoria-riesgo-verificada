@@ -85,3 +85,14 @@
 - exp13 (2): el chequeo con leyes discretas equiprobables estaba mal diseñado, porque esas leyes tienen huecos. Lo rehice con leyes continuas (exp13b): IMRL sin violaciones.
 - NWU: LP sobre g superaditiva. El óptimo es el rayo DFRA en 3 de 4 pares; en (0,9; 0,99) la diferencia es de 5·10⁻³, del orden de la grilla. Conjetura: sup_NWU = sup_DFRA.
 - Pausado: el coordinador asignó R30.
+
+## Intento 8 (2026-12-03): revisión 5 aplicada
+- La revisión 5 (f40dc81) encontró correcto el Teorema 6. Apliqué O1–O5:
+  - recíproca de NWU (Λ subaditiva ⇒ g superaditiva), así que NWU ⟺ g superaditiva;
+  - encabezado "NWU [N, C]", con la advertencia de que en (0,9; 0,99) el LP queda por encima de DFRA;
+  - convención de IMRL (átomo en 0; sin él, el sup con κ > 1 y el inf 0 no se alcanzan);
+  - ν({0}) = 1 − τ′(0+), con el rayo τ₀ = δ₁;
+  - en el abstract de la nota, los umbrales q y "cone of functions"; DOI único para Sengupta (10.2307/3215155).
+- El Teorema 6 está agregado a la nota (7 páginas) y al apunte (6 páginas).
+- La declaración de IA de la nota sigue ahora la convención de borrador: "will be reviewed by the author".
+

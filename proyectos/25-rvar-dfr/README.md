@@ -16,13 +16,13 @@
   - Media y segundo momento: Teorema 5 (§3.8) [D, N], en forma cerrada.
     - sup: Exp(1) mezclada con una cola desde y_α;
     - inf: lo mismo con una cola desde y_β; vale 0 si m₂ ≥ (y_β²+2y_β+2)/((1−β)(1+y_β)²).
-- **NWUE, IMRL y DMRL con sólo la media: Teorema 6 (§3.9) [D, sin revisión].**
+- **NWUE, IMRL y DMRL con sólo la media: Teorema 6 (§3.9) [D], revisado** (`revision_5.md`, f40dc81). Las correcciones O1–O5 están aplicadas, y la nota y el apunte incluyen el Teorema 6.
   - El método usa τ(y) = TVaR_{1−e^{−y}}. NWUE ⟺ τ′ ≥ 1, DMRL ⟺ τ cóncava, IMRL ⟹ τ′ no decreciente con τ′(0) = 1.
   - NWUE: sup = 1/(1−α) − δ.
   - IMRL: el mismo sup que DFR.
   - DMRL: sup = 1 + y_α, inf = min(1, κ).
   - Chequeos en exp13 y exp13b.
-- **NWU:** con un LP (exp13), el sup coincide con el de DFRA [N]; queda como conjetura [C].
+- **NWU ⟺ g superaditiva [D]** (la recíproca, por la revisión 5). Con un LP (exp13), el sup coincide con el de DFRA en 3 de 4 pares; en (0,9; 0,99) queda 5·10⁻³ por encima, dentro de la relajación de la grilla. Conjetura [C].
 - **Abierto:** NWU (prueba), NWUE/IMRL/DMRL con segundo momento, e inf de NBUE. **En pausa desde el 2026-12-03, porque el prover pasó a R30.**
 - **Paquete:** nota en inglés (BORRADOR) y apunte en español en `nota/` y `apunte/`.
 **Inicio:** 2026-12-03

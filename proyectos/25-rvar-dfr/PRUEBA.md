@@ -3,7 +3,7 @@
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas y buscar literatura.
 Fecha: 2026-12-03. Marcas: **[D]** demostrado en papel, **[N]** chequeo numérico, **[C]** conjetura o abierto.
 
-**Alcance.** El Teorema 1 resuelve sólo la parte de **media** del primer ítem de la §6 de la fuente. El caso de media y segundo momento para β < 1 queda respondido en la §3: el sup es el Teorema 2, revisado (`revision_2.md`, 63fb513), y el inf es el Teorema 3 con la §3.6, revisado (`revision_3.md`, 7918034). La §3.4 extiende el sup a β = 1 (TVaR) y está revisada, con la restricción del régimen 1. DFRA con media dada (Teorema 4, §3.7) y con media y segundo momento (Teorema 5, §3.8) están revisados (`revision_4.md`, 033b840). NWUE, IMRL y DMRL con sólo la media son el Teorema 6 (§3.9, sin revisión). NWU queda abierto, con un LP en la §3.9. El Teorema 1 fue revisado el 2026-12-03 (`revision.md`, commit bf19c57: correcto); esta versión incorpora sus precisiones de encuadre.
+**Alcance.** El Teorema 1 resuelve sólo la parte de **media** del primer ítem de la §6 de la fuente. El caso de media y segundo momento para β < 1 queda respondido en la §3: el sup es el Teorema 2, revisado (`revision_2.md`, 63fb513), y el inf es el Teorema 3 con la §3.6, revisado (`revision_3.md`, 7918034). La §3.4 extiende el sup a β = 1 (TVaR) y está revisada, con la restricción del régimen 1. DFRA con media dada (Teorema 4, §3.7) y con media y segundo momento (Teorema 5, §3.8) están revisados (`revision_4.md`, 033b840). NWUE, IMRL y DMRL con sólo la media son el Teorema 6 (§3.9), revisado (`revision_5.md`, f40dc81). NWU queda como conjetura, con un LP en la §3.9. El Teorema 1 fue revisado el 2026-12-03 (`revision.md`, commit bf19c57: correcto); esta versión incorpora sus precisiones de encuadre.
 
 ## 0. Fuente y enunciado
 
@@ -459,7 +459,7 @@ Como T(b')/e₁' = (b'²+2b'+2)/(1+b') > 2, η > 0. La cadena RVaR(g) ≥ λ −
 
 Los dos regímenes de cada lado tienen forma cerrada, a diferencia de DFR, donde el régimen mixto queda como una ecuación escalar. La razón es que los rayos DFRA tienen salto, y ψ resulta cuasi-convexa en lugar de convexa-cóncava.
 
-## 3.9 Sólo media bajo NWUE, IMRL y DMRL: Teorema 6 [D, sin revisión]; NWU [N]
+## 3.9 Sólo media bajo NWUE, IMRL y DMRL: Teorema 6 [D] revisado (revisión 5, `revision_5.md`, f40dc81); NWU [N, C]
 
 **Notación.** Sean a := y_α, b := y_β y δ := (1−β)(b−a)/(β−α), con δ := 0 si β = 1. Con esto κ = 1 + a − δ.
 
@@ -492,7 +492,10 @@ En consecuencia:
   - Sin huecos, m(g(y)) = M(y) en los puntos de la imagen de Λ, y en los tramos planos M = τ − x₀ es creciente.
   - En particular M(0+) = 1.
 
-Sobre la convención: si en DMRL se admite un átomo en 0, la clase contiene las leyes {0, 1/p} y el sup es la cota trivial 1/(1−α). Por eso la convención importa y la fijamos como arriba.
+Sobre la convención:
+- En DMRL no se admite átomo en 0. Si se admitiera, la clase contendría las leyes {0, 1/p}, y el sup sería la cota trivial 1/(1−α). Por eso la convención importa.
+- En NWUE y en IMRL sí se admite átomo en 0, con m(0) = E[X | X > 0]. Es la convención de variable no negativa de Shaked–Shanthikumar, y es la que usan las leyes extremas.
+- **(Revisión 5, O3.)** Si en IMRL se exige P(X > 0) = 1, los valores no cambian, pero el sup con κ > 1 y el inf 0 se aproximan sin alcanzarse, igual que para DFR en el Teorema 1.
 
 **Teorema 6.** Sea 0 ≤ α < β ≤ 1, con media 1.
 
@@ -508,7 +511,7 @@ Sobre la convención: si en DMRL se admite un átomo en 0, la clase contiene las
   - Si se exige densidad, el sup se aproxima pero no se alcanza: el átomo en 0 se reemplaza por F̄(t) = 1 − αt/ε en [0, ε], que cumple m ≥ 1.
   - Para el inf con β = 1: τ(a) ≥ 1 + a. Es la conocida NWUE ⇒ X ≥_cx Exp(1). □
 
-**(b) IMRL.** sup RVaR_{α,β} = κ si κ ≤ 1, y = e^{κ−1} si κ ≥ 1. **Es el mismo valor que para DFR (Teorema 1), con la misma ley extrema**, que es DFR ⊂ IMRL. inf = 0 si β < 1, e inf = 1 + a si β = 1.
+**(b) IMRL.** sup RVaR_{α,β} = κ si κ ≤ 1, y = e^{κ−1} si κ ≥ 1. **Es el mismo valor que para DFR (Teorema 1), con la misma ley extrema**, que es DFR ⊂ IMRL. Esa ley tiene un átomo en 0, y con ese átomo m es constante. inf = 0 si β < 1, e inf = 1 + a si β = 1. Con P(X>0) = 1, el sup con κ > 1 y el inf 0 no se alcanzan (ver la convención arriba).
 - *Prueba.* Sea W := M(a) ∈ [1, e^{a}]. Por (iii), M es no decreciente con M(0+) = 1, y además M ≤ τ ≤ e^{y}. Entonces:
   - ∫_0^a M ≤ ∫_0^a min(W, e^{y}) dy = W(1 + a − ln W) − 1;
   - ∫_a^b M ≥ (b−a)W.
@@ -516,7 +519,7 @@ Sobre la convención: si en DMRL se admite un átomo en 0, la clase contiene las
 - El máximo en W ∈ [1, e^{a}] está en W = max(1, e^{κ−1}), porque κ − 1 ≤ a. Es exactamente la función e^{c}(κ − c) del Teorema 1 con W = e^{c}. □
 
 **(c) DMRL** (con P(X>0) = 1). Por (ii), la clase es {τ cóncava, no decreciente, τ(0) = 1, τ'(0+) ≤ 1}.
-- **Cono.** τ' = ∫ 1{y < c} ν(dc), con ν una probabilidad en [0, ∞]. Entonces τ = ∫ τ_c ν(dc), con **rayos τ_c = 1 + min(y, c)**.
+- **Cono.** τ' = ∫ 1{y < c} ν(dc), con ν una probabilidad en [0, ∞] y ν({0}) = 1 − τ'(0+) = g(0+). Entonces τ = ∫ τ_c ν(dc), con **rayos τ_c = 1 + min(y, c)**. Los extremos son τ₀ ≡ 1, que es δ₁, y c = ∞, que da τ = 1 + y, o sea Exp(1).
 - **Ley del rayo L_c:** g_c(y) = y si y < c, y g_c(y) = 1 + c si y > c. Es decir, la exponencial truncada en c, con la masa e^{−c} restante puesta en c + 1. En L_c, m ≡ 1 en [0, c) y m = c + 1 − t después.
 - **Valores:** RVaR(L_c) = 1 + c si c ≤ a. Si a ≤ c ≤ b, vale [e^{−a}(1+a) − e^{−b}(1+c)]/(β−α), que es estrictamente decreciente si β < 1. Si c ≥ b, vale κ.
 - Por lo tanto:
@@ -527,7 +530,12 @@ Sobre la convención: si en DMRL se admite un átomo en 0, la clase contiene las
 
 **Observación (NBUE).** NBUE ⟺ M ≤ 1, con la misma prueba que (i). Entonces RVaR ≤ TVaR_α = τ(a) ≤ 1 + a, y el sup sobre NBUE es el mismo que sobre DMRL. El inf NBUE no está hecho.
 
-**NWU (Λ subaditiva).** Si g es superaditiva, la ley es NWU [D]: si y > Λ(x₁) + Λ(x₂), se parte y = y₁ + y₂ con g(y_i) > x_i. No probé la recíproca. Las g superaditivas no forman un cono con rayos simples: los rayos DFRA y·1{y>c} y los DFR sí están adentro, pero el extremo NWUE no, porque viola NWU. Por las inclusiones, sup_DFRA ≤ sup_NWU ≤ sup_NWUE. Los LP sobre g superaditiva están en `exp13` (salida en `exp13_salida.txt`); ver abajo.
+**NWU (Λ subaditiva).** Si g es superaditiva, la ley es NWU [D]: si y > Λ(x₁) + Λ(x₂), se parte y = y₁ + y₂ con g(y_i) > x_i. **Recíproca [D]** (revisión 5, O1): si Λ es subaditiva, g(y) = inf{x : Λ(x) ≥ y} es superaditiva.
+  - Sea x < g(y₁) + g(y₂). Se parte x = x₁ + x₂ con x_i < g(y_i), y entonces Λ(x_i) < y_i.
+  - Por subaditividad, Λ(x) ≤ Λ(x₁) + Λ(x₂) < y₁ + y₂, así que x < g(y₁+y₂). Esto usa que Λ es continua por derecha, de modo que Λ(g(y)) ≥ y.
+  - Por lo tanto **NWU ⟺ g superaditiva**, y el LP recorre la clase correcta, salvo por la grilla.
+
+Las g superaditivas no forman un cono con rayos simples: los rayos DFRA y·1{y>c} y los DFR sí están adentro, pero el extremo NWUE no, porque viola NWU. Por las inclusiones, sup_DFRA ≤ sup_NWU ≤ sup_NWUE. Los LP sobre g superaditiva están en `exp13` (salida en `exp13_salida.txt`); ver abajo.
 
 **Controles numéricos [N]** (`experimentos/exp13_nwue_dmrl.py`, `exp13_salida.txt`; `exp13b_imrl_continuo.py`, `exp13b_salida.txt`):
 - **NWUE.** Un LP independiente en el dominio t usa leyes en una grilla de paso 0,05 más una cola xmax + Exp(1), sin la cola ninguna ley de soporte acotado es NWUE. La restricción es π(x_{k+1}) ≥ F̄(x_k), y el RVaR se calcula como H(α) − H(β), con un barrido en t. En 6 pares da entre 0,6 y 1,8·10⁻² por debajo de la forma cerrada, por la grilla. **La estructura óptima es la predicha:** un átomo de masa exactamente α en 0 y la cola arrancando en α/(1−α).
@@ -535,7 +543,7 @@ Sobre la convención: si en DMRL se admite un átomo en 0, la clase contiene las
   - La parte (2) de exp13 usaba leyes discretas equiprobables. Esas leyes tienen huecos y átomos, así que no son DMRL ni IMRL, y las "violaciones" que reporta son artefactos de ese diseño. Las cotas DMRL igual se cumplieron allí, con exceso ≤ −3,6·10⁻³.
 - **NWU [N, C].** Un LP sobre g superaditiva, con g lineal a trozos en una grilla de paso 0,06 hasta y = 12 y cola lineal, en 4 pares:
   - en (0,5; 0,9), (0,3; 0,7) y (0,1; 0,5), el óptimo es **el rayo DFRA k_{y_α}** (g = 0 hasta ≈ y_α, después g/y constante), con valor a ≤ 10⁻² por debajo de sup_DFRA, por la grilla;
-  - en (0,9; 0,99), el LP da 9,2300, contra 9,2253 de DFRA, con un g en escalera. La diferencia (5·10⁻³) es del orden del error de discretización: la interpolación lineal de una g superaditiva en la grilla no es superaditiva.
+  - en (0,9; 0,99), el LP da 9,2300, contra 9,2253 de DFRA, con un g en escalera. Ese valor está **por encima** de sup_DFRA. No es un contraejemplo: el LP en la grilla relaja la superaditividad (la interpolación lineal de una g superaditiva en la grilla no es superaditiva), y la diferencia (5·10⁻³) es del orden de ese error. **Pero en ese par el LP tampoco apoya la conjetura.**
   - **Conjetura [C]: sup_NWU RVaR = sup_DFRA RVaR = κ/((1−α)(1+y_α)).** No está probada, y el caso (0,9; 0,99) necesita un LP más fino.
 
 ## 4. Novedad
@@ -552,4 +560,4 @@ Sobre la convención: si en DMRL se admite un átomo en 0, la clase contiene las
 ## Referencias
 - Y. Su, T. Hu, Z. Zou, *Extreme-case Range Value-at-Risk under Increasing Failure Rate*, arXiv:2506.23073 (2025).
 - R. E. Barlow, A. W. Marshall, Bounds for distributions with monotone hazard rate, I y II, *Ann. Math. Statist.* 35 (1964), doi:10.1214/aoms/1177703281 y doi:10.1214/aoms/1177703282.
-- D. Sengupta, Another look at the moment bounds on reliability, *J. Appl. Probab.* 31 (1994) 777–787, doi:10.1017/s0021900200045332 (leído completo en la revisión 4).
+- D. Sengupta, Another look at the moment bounds on reliability, *J. Appl. Probab.* 31 (1994) 777–787, doi:10.2307/3215155 (leído completo en la revisión 4).

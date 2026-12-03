@@ -68,7 +68,7 @@
 
 \begin{center}
 \begin{minipage}{0.88\textwidth}
-\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como material de aprendizaje. Contiene el resultado del proyecto 25, que responde la parte DFR de la primera pregunta abierta de Su, Hu y Zou~\cite{SHZ2025}. Cada resultado pasó una ronda de revisión interna independiente: el Teorema~\ref{t:media} en la primera, el Teorema~\ref{t:mv} en la segunda, la Proposición~\ref{p:unica}, el Teorema~\ref{t:inf} y el caso TVaR en la tercera, y los dos teoremas DFRA (Teoremas~\ref{t:dfra} y~\ref{t:dfra2}) en la cuarta. No está formalizado en Lean. Uso punto decimal.
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como material de aprendizaje. Contiene el resultado del proyecto 25, que responde la parte DFR de la primera pregunta abierta de Su, Hu y Zou~\cite{SHZ2025}. Cada resultado pasó una ronda de revisión interna independiente: el Teorema~\ref{t:media} en la primera, el Teorema~\ref{t:mv} en la segunda, la Proposición~\ref{p:unica}, el Teorema~\ref{t:inf} y el caso TVaR en la tercera, los dos teoremas DFRA (Teoremas~\ref{t:dfra} y~\ref{t:dfra2}) en la cuarta, y el teorema de vida residual media (Teorema~\ref{t:mrl}) en la quinta. No está formalizado en Lean. Uso punto decimal.
 \end{minipage}
 \end{center}
 
@@ -251,6 +251,36 @@ Bajo DFRA el peor caso le agrega a $\Exp(1)$ una cola que arranca justo en $\VaR
 \end{idea}
 
 % =====================================================================
+\section{Vida residual media: NWUE, IMRL y DMRL con sólo la media}
+% =====================================================================
+
+\begin{idea}[: un cambio de variable que deja RVaR en dos puntos]
+Sea $\tau(y)=e^y\int_y^\infty g(z)e^{-z}dz=\TVaR_{1-e^{-y}}(X)$, con $\tau(0)=1$ y derivada (izquierda) $M=\tau-g\ge0$. Entonces $(\beta-\alpha)\RVaR_{\alpha,\beta}=e^{-a}\tau(a)-e^{-b}\tau(b)$, con $a=y_\alpha$ y $b=y_\beta$. Y la vida residual media es $m(t)=\tau(\Lambda(t))-t$, de modo que cada clase se vuelve una condición simple sobre $\tau$:
+\begin{itemize}
+\item NWUE ($m\ge\mu$) $\iff$ $M\ge1$;
+\item DMRL ($m$ no creciente, sin átomo en $0$) $\iff$ $\tau$ cóncava;
+\item IMRL ($m$ no decreciente) $\implies$ sin huecos, $g(0+)=0$ y $M$ no decreciente.
+\end{itemize}
+\end{idea}
+
+\begin{teorema}[revisado]\label{t:mrl}
+Con media $1$, $0\le\alpha<\beta\le1$ y $\delta=(1-\beta)(y_\beta-y_\alpha)/(\beta-\alpha)$ (así $\kappa=1+y_\alpha-\delta$):
+\begin{itemize}
+\item \textbf{NWUE:} $\sup\RVaR=\frac1{1-\alpha}-\delta$, con átomo $\alpha$ en $0$, un hueco y después $\frac{\alpha}{1-\alpha}+\Exp(1)$. El inf es $0$ si $\beta<1$.
+\item \textbf{IMRL:} el sup es el mismo que para DFR (Teorema~\ref{t:media}), con la misma ley extrema, que tiene átomo en $0$. Sin átomo en $0$ no se alcanza.
+\item \textbf{DMRL:} $\sup\RVaR=1+y_\alpha=\TVaR_\alpha(\Exp(1))$, con la exponencial truncada en $y_\alpha$ y la masa restante en $1+y_\alpha$. $\inf\RVaR=\min(1,\kappa)$, con $\delta_1$ o $\Exp(1)$.
+\end{itemize}
+\end{teorema}
+
+\begin{proof}[Idea]
+NWUE: $\tau(b)-\tau(a)\ge b-a$ y $\tau(a)\le e^a$. IMRL: con $W=M(a)$ la cota queda $W(\kappa-\ln W)$, la misma función que para DFR. DMRL: las $\tau$ cóncavas son mezclas de los rayos $1+\min(y,c)$, donde $c=0$ es $\delta_1$ y $c=\infty$ es $\Exp(1)$.
+\end{proof}
+
+\begin{obs}
+La convención importa. En DMRL, si se admitiera un átomo en $0$, las leyes $\{0,1/p\}$ serían DMRL y el sup sería la cota trivial $1/(1-\alpha)$. Para NWU ($g$ superaditiva) un LP sugiere que el sup es el de DFRA, pero en $(0.9,0.99)$ la grilla da un poco más: queda como conjetura.
+\end{obs}
+
+% =====================================================================
 \section{Espejo con IFR y lo que queda abierto}
 % =====================================================================
 
@@ -259,7 +289,7 @@ Para IFR, Su, Hu y Zou reducen todo a dos familias de un parámetro: tasas de fa
 \end{conexion}
 
 \begin{problema}
-Las demás nociones de envejecimiento (NWU, NWUE, IMRL, DMRL) y DFRA con $\beta=1$ y segundo momento. NWUE, IMRL y DMRL con sólo la media ya están en \texttt{PRUEBA.md} (§3.9), sin revisión todavía.
+NWU (conjetura: el mismo sup que DFRA); NWUE, IMRL y DMRL con segundo momento; el inf de NBUE; y DFRA con $\beta=1$ y segundo momento.
 \end{problema}
 
 \begin{ejercicio}

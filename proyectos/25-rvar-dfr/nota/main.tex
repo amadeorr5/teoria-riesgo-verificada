@@ -32,19 +32,19 @@
 \begin{document}
 
 \begin{abstract}
-Su, Hu and Zou reduced the extreme-case Range Value-at-Risk problem for distributions with increasing failure rate (IFR) and given mean, or given mean and second moment, to one-parameter families. They asked how to do the same for decreasing failure rate (DFR) distributions. We answer this for $0\le\alpha<\beta<1$. Write $\kappa=\RVaR_{\alpha,\beta}(\Exp(1))$ and normalise the mean to $1$. With the mean alone, the supremum is $\max(\kappa,e^{\kappa-1})$ and the infimum is $0$. With second moment $m_2$ and $\kappa>1$, the supremum has three regimes: it equals $e^{\kappa-1}$ for $m_2\ge 2e^{\kappa-1}$, and $\tfrac{m_2}{2}(\kappa-\ln\tfrac{m_2}{2})$ for $\max(2,2e^{\kappa-2})\le m_2\le 2e^{\kappa-1}$. For smaller $m_2$ it is attained by a law with a two-step failure rate, and its value is given by an explicit scalar equation with a unique root. If $\kappa\le1$ it equals $\kappa$ for every $m_2$. The infimum is $0$ exactly when $m_2\ge 2/(1-\beta)$; below that threshold it has the mirror structure, also in closed form or through a scalar equation. For distributions that are decreasing in failure rate average (DFRA), with an atom at $0$ and gaps allowed, both extrema are in closed form: with the mean alone the supremum is $\kappa/((1-\alpha)(1+y_\alpha))$, where $y_\alpha=-\ln(1-\alpha)$, and with a second moment each extremum mixes $\Exp(1)$ with a single shifted exponential tail starting at $\VaR_\alpha$ or $\VaR_\beta$. The tools are classical: the cumulative-hazard transform, the extreme rays of a cone of convex functions, and a Kuhn--Tucker certificate. What is new is the closed-form answer.
+Su, Hu and Zou reduced the extreme-case Range Value-at-Risk problem for distributions with increasing failure rate (IFR) and given mean, or given mean and second moment, to one-parameter families. They asked how to do the same for decreasing failure rate (DFR) distributions. We answer this for $0\le\alpha<\beta<1$. Write $\kappa=\RVaR_{\alpha,\beta}(\Exp(1))$ and normalise the mean to $1$. With the mean alone, the supremum is $\max(\kappa,e^{\kappa-1})$ and the infimum is $0$. With second moment $m_2$ and $\kappa>1$, the supremum has three regimes: it equals $e^{\kappa-1}$ for $m_2\ge 2e^{\kappa-1}$, and $\tfrac{m_2}{2}(\kappa-\ln\tfrac{m_2}{2})$ for $\max(2,2e^{\kappa-2})\le m_2\le 2e^{\kappa-1}$. For smaller $m_2$ it is attained by a law with a two-step failure rate, and its value is given by an explicit scalar equation with a unique root. If $\kappa\le1$ it equals $\kappa$ for every $m_2$. The infimum is $0$ exactly when $m_2\ge 2/(1-\beta)$; below that threshold it has the mirror structure, also in closed form or through a scalar equation. For distributions that are decreasing in failure rate average (DFRA), with an atom at $0$ and gaps allowed, both extrema are in closed form: with the mean alone the supremum is $\kappa/((1-\alpha)(1+y_\alpha))$, where $y_\alpha=-\ln(1-\alpha)$, and with a second moment, below the thresholds $q(y_\alpha)$ and $q(y_\beta)$ of Theorem~\ref{thm:dfra2}, each extremum mixes $\Exp(1)$ with a single shifted exponential tail starting at $y_\alpha$ (resp.\ $y_\beta$) on the scale of $Y\sim\Exp(1)$. With the mean alone, the suprema for new worse than used in expectation (NWUE), increasing mean residual life (IMRL) and decreasing mean residual life (DMRL) are $1/(1-\alpha)-\delta$, the DFR value, and $1+y_\alpha$, where $\delta=(1-\beta)(y_\beta-y_\alpha)/(\beta-\alpha)$. The tools are classical: the cumulative-hazard transform, the extreme rays of a cone of functions, and a Kuhn--Tucker certificate. What is new is the closed-form answer.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Each result passed one round of internal independent review (3 December 2026): Theorem~\ref{thm:mean} in round 1, Theorem~\ref{thm:mv} in round 2, and Proposition~\ref{prop:unique}, Theorem~\ref{thm:inf} (including the proof of its part (c)) and Corollary~\ref{cor:tvar} in round 3, and Theorems~\ref{thm:dfra} and~\ref{thm:dfra2} (DFRA) in round 4. The corrections of all four rounds are included. Statements of \cite{SHZ2025} refer to arXiv:2506.23073 v1. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\textbf{DRAFT pending the author's reading.} Each result passed one round of internal independent review (3 December 2026): Theorem~\ref{thm:mean} in round 1, Theorem~\ref{thm:mv} in round 2, and Proposition~\ref{prop:unique}, Theorem~\ref{thm:inf} (including the proof of its part (c)) and Corollary~\ref{cor:tvar} in round 3, Theorems~\ref{thm:dfra} and~\ref{thm:dfra2} (DFRA) in round 4, and Theorem~\ref{thm:mrl} (NWUE, IMRL, DMRL) in round 5. The corrections of all five rounds are included. Statements of \cite{SHZ2025} refer to arXiv:2506.23073 v1. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
 \end{center}
 
 \section{The question}
 
-Let $\mathcal M$ be the laws on $\R_+$. Write $\VaR_u(F)=F^{-1}(u)$ (left quantile) and $\RVaR_{\alpha,\beta}(F)=(\beta-\alpha)^{-1}\int_\alpha^\beta\VaR_u(F)\,du$. Su, Hu and Zou \cite{SHZ2025} computed $\sup$ and $\inf$ of $\RVaR_{\alpha,\beta}$ over IFR laws with a given mean, or a given mean and second moment. They reduced each problem to one-parameter families of truncated or two-phase exponentials. The first item of their concluding section reads: ``How to find the extreme-case RVaR under the mean/variance ambiguity sets of distributions with DFR property or other ageing notions?'' This note answers the DFR part for $\beta<1$, and the supremum also for $\beta=1$. Among the other ageing notions it treats DFRA (Section~\ref{sec:dfra}).
+Let $\mathcal M$ be the laws on $\R_+$. Write $\VaR_u(F)=F^{-1}(u)$ (left quantile) and $\RVaR_{\alpha,\beta}(F)=(\beta-\alpha)^{-1}\int_\alpha^\beta\VaR_u(F)\,du$. Su, Hu and Zou \cite{SHZ2025} computed $\sup$ and $\inf$ of $\RVaR_{\alpha,\beta}$ over IFR laws with a given mean, or a given mean and second moment. They reduced each problem to one-parameter families of truncated or two-phase exponentials. The first item of their concluding section reads: ``How to find the extreme-case RVaR under the mean/variance ambiguity sets of distributions with DFR property or other ageing notions?'' This note answers the DFR part for $\beta<1$, and the supremum also for $\beta=1$. Among the other ageing notions it treats DFRA (Section~\ref{sec:dfra}) and, with the mean alone, NWUE, IMRL and DMRL (Section~\ref{sec:mrl}).
 
 By positive homogeneity the mean is $1$. Put $y_u=-\ln(1-u)$ and
 \[
@@ -205,17 +205,50 @@ For $\alpha=0$ the supremum is $\kappa$ for every $m_2$ and (b) is unchanged.
 As in Theorem~\ref{thm:mv}, a Kuhn--Tucker certificate: with multipliers $\lambda$ and $\eta>0$, explicit from the two contact conditions, $\psi(c)=S(c)-\lambda\E k_c-2\eta\E[k_cg^*]$ satisfies $\psi'(c)=ce^{-c}B(c)$ with $B$ monotone on each piece, so $\psi$ is quasi-convex there and $\psi\le0$; Cauchy--Schwarz with $\eta>0$ gives the value and uniqueness. The threshold $q(y_\beta)$ is below the DFR threshold $2/(1-\beta)$, as it must be.
 \end{proof}
 
+\section{Mean residual life classes, mean only}\label{sec:mrl}
+
+Let $g$ be the left-continuous quantile in the scale of $Y$, as in Lemma~\ref{lem:dfra}, and
+\[
+\tau(y)=e^{y}\int_y^\infty g(z)e^{-z}\,dz=\TVaR_{1-e^{-y}}(X),\qquad \tau(0)=1 .
+\]
+$\tau$ is absolutely continuous with left derivative $M=\tau-g\ge0$, and $\tau\le e^y$. With $a=y_\alpha$, $b=y_\beta$,
+\[
+(\beta-\alpha)\RVaR_{\alpha,\beta}=e^{-a}\tau(a)-e^{-b}\tau(b)\qquad(e^{-b}\tau(b):=0\text{ if }\beta=1),
+\]
+so $\RVaR$ is linear in $\tau$ and sees it at two points. Put $\delta=(1-\beta)(b-a)/(\beta-\alpha)$; then $\kappa=1+a-\delta$.
+
+\begin{lemma}\label{lem:mrl}
+Let $m(t)=\E[X-t\mid X>t]$ and $\Lambda(t)=\sup\{y:g(y)\le t\}$. Then $m(t)=\tau(\Lambda(t))-t$. Consequently: NWUE ($m\ge\mu$, atom at $0$ allowed) $\iff M\ge1$; DMRL ($m$ nonincreasing, with $P(X>0)=1$) $\iff\tau$ concave; IMRL ($m$ nondecreasing) $\implies$ no gaps in the support, $g(0+)=0$ and $M$ nondecreasing.
+\end{lemma}
+
+The convention matters for DMRL: with an atom at $0$ allowed, the laws on $\{0,1/p\}$ are DMRL and the supremum is the trivial $1/(1-\alpha)$. For NWUE and IMRL an atom at $0$ is allowed (nonnegative random variables, with $m(0)=\E[X\mid X>0]$); if $P(X>0)=1$ is required, the values below are unchanged but the IMRL supremum with $\kappa>1$ and the infima $0$ are approached and not attained.
+
+\begin{theorem}\label{thm:mrl}
+Let $0\le\alpha<\beta\le1$ and mean $1$.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{NWUE:} $\sup\RVaR_{\alpha,\beta}=\dfrac1{1-\alpha}-\delta=\kappa+e^{y_\alpha}-1-y_\alpha$, attained by $\alpha\delta_0+(1-\alpha)\cdot\mathcal L\big(\tfrac{\alpha}{1-\alpha}+E\big)$, $E\sim\Exp(1)$ (not uniquely if $\beta<1$: the law beyond $y_\beta$ is free). The infimum is $0$ if $\beta<1$ and $1+y_\alpha$ if $\beta=1$.
+\item \textbf{IMRL:} the supremum equals the DFR supremum of Theorem~\ref{thm:mean}, $\kappa$ or $e^{\kappa-1}$, with the same extremal law. The infimum is $0$ if $\beta<1$ and $1+y_\alpha$ if $\beta=1$.
+\item \textbf{DMRL} (with $P(X>0)=1$): $\sup\RVaR_{\alpha,\beta}=1+y_\alpha=\TVaR_\alpha(\Exp(1))$, attained for $\beta<1$ only by $\min(Y,y_\alpha)+\mathbf 1\{Y>y_\alpha\}$; $\inf\RVaR_{\alpha,\beta}=\min(1,\kappa)$, attained by $\delta_1$ or $\Exp(1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Sketch]
+(a) $\tau(b)-\tau(a)\ge b-a$ and $\tau(a)\le e^a$ give $(\beta-\alpha)\RVaR\le(\beta-\alpha)e^a-(1-\beta)(b-a)$, with equality iff $g=0$ on $(0,a]$ and $M=1$ on $(a,b)$. (b) With $W=M(a)\in[1,e^a]$, $\int_0^aM\le\int_0^a\min(W,e^y)\,dy$ and $\int_a^bM\ge(b-a)W$, so $\RVaR\le W(\kappa-\ln W)$, which is the function $e^c(\kappa-c)$ of Theorem~\ref{thm:mean} with $W=e^c$. (c) Concave $\tau$ with $\tau(0)=1$ and $0\le\tau'\le1$ is a mixture over $\nu$ (a probability on $[0,\infty]$, $\nu(\{0\})=1-\tau'(0+)$) of the rays $1+\min(y,c)$; the ray $c=0$ is $\delta_1$ and $c=\infty$ is $\Exp(1)$. The ray's $\RVaR$ is $1+c$ up to $c=a$, decreasing on $[a,b]$ and $\kappa$ beyond.
+\end{proof}
+
+For new better than used in expectation, $M\le1$ gives $\RVaR\le\TVaR_\alpha\le1+y_\alpha$, so its supremum equals the DMRL one. For new worse than used (NWU), the class is exactly that of superadditive $g$; a linear programme over superadditive $g$ on a grid suggests that its supremum equals the DFRA one, but at $(\alpha,\beta)=(0.9,0.99)$ the grid value lies slightly above it (by $5\cdot10^{-3}$, within the grid's relaxation of superadditivity), so this remains a conjecture.
+
 \section{Comparison with the IFR case and open points}
 
 For IFR with given mean and second moment, \cite[Thms.~4.5--4.6]{SHZ2025} reduce both extrema to two one-parameter families: two-phase constant failure rates, and delayed truncated exponentials. The DFR extremals here mirror them. Regime~3 is a two-phase failure rate, decreasing instead of increasing, and the atom-plus-exponential plays the role of the delay. For the TVaR supremum, IFR needs only the delayed family \cite[Thm.~4.4]{SHZ2025}. Under DFR the two-step law appears when $\alpha>1-1/e$ and $m_2<2e^{y_\alpha-1}$. In the DFR case two of the three regimes are in closed form, and the third is a scalar equation with a unique root.
 
-\emph{Open:} the remaining ageing notions (NWU, NWUE, IMRL, DMRL) and DFRA with $\beta=1$ and a second moment. Under DFRA the kink stays at $y_\alpha$ (or $y_\beta$) for every $m_2$, which is why there is no mixed regime as in Theorem~\ref{thm:mv}.
+\emph{Open:} NWU (conjecturally the DFRA value), the infimum for new better than used in expectation, NWUE, IMRL and DMRL with a second moment, and DFRA with $\beta=1$ and a second moment. Under DFRA the kink stays at $y_\alpha$ (or $y_\beta$) for every $m_2$, which is why there is no mixed regime as in Theorem~\ref{thm:mv}.
 
 \section{Methods}\label{sec:methods}
-The proofs were checked numerically. First, the one-dimensional reductions were compared with SLSQP over $121$--$241$ discretised rays (maximum gap $5.5\cdot10^{-4}$, always attributable to the grid). Second, the Kuhn--Tucker certificates were evaluated on fine grids, with violations at round-off level only. Third, the regime formulas agree with the one-dimensional reduction to $10^{-8}$ across 6 pairs $(\alpha,\beta)$ and 9 values of $m_2$. An independent reviewer's own cutting-plane programs reproduced 12 cases covering the three regimes of Theorem~\ref{thm:mv}, and the infimum and TVaR formulas in further cases, including $\alpha=0$. For DFRA, a certificate check over $3376$ cases found no failure, and the reviewer's own program in the parametrisation $g=y\,h(y)$ reproduced Theorems~\ref{thm:dfra} and~\ref{thm:dfra2} to $10^{-6}$. Scripts are in the project repository.
+The proofs were checked numerically. First, the one-dimensional reductions were compared with SLSQP over $121$--$241$ discretised rays (maximum gap $5.5\cdot10^{-4}$, always attributable to the grid). Second, the Kuhn--Tucker certificates were evaluated on fine grids, with violations at round-off level only. Third, the regime formulas agree with the one-dimensional reduction to $10^{-8}$ across 6 pairs $(\alpha,\beta)$ and 9 values of $m_2$. An independent reviewer's own cutting-plane programs reproduced 12 cases covering the three regimes of Theorem~\ref{thm:mv}, and the infimum and TVaR formulas in further cases, including $\alpha=0$. For DFRA, a certificate check over $3376$ cases found no failure, and the reviewer's own program in the parametrisation $g=y\,h(y)$ reproduced Theorems~\ref{thm:dfra} and~\ref{thm:dfra2} to $10^{-6}$. For Theorem~\ref{thm:mrl}, an independent linear programme for NWUE built on the definition $m\ge\mu$, random IMRL laws classified by their mean residual life, and a programme in $\tau$ for DMRL agree with the closed forms (the reviewer used their own code in each case). Scripts are in the project repository.
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature and to run the computations described in Section~\ref{sec:methods}. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature and to run the computations described in Section~\ref{sec:methods}. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
