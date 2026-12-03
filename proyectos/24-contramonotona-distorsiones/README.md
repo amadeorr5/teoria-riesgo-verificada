@@ -20,11 +20,11 @@
 ## Enunciado
 - **Agentes.** Agentes i ∈ [n] con medidas de distorsión ρ_{h_i}(X) = ∫ X d(h_i∘P), con h_i ∈ 𝓗 cóncavas (aversos al riesgo).
 - **Inf-convolución contramonótona.** □⁻ρ_{h_i}(X) = inf{Σ ρ_{h_i}(X_i) : (X_1,…,X_n) ∈ 𝔸ₙ⁻(X)}, donde 𝔸ₙ⁻(X) son las asignaciones de X que son contramonótonas de a pares.
-- **Pregunta (Ghossoub–Ren–Wang, arXiv:2412.00655v2, §6 Conclusión, texto literal del TeX):** "In this case [h_i concave], comonotonic allocations are always preferred, implying that the counter-monotonic inf-convolution generally yields a larger value than the other two. As a result, finding a closed-form characterization of the counter-monotonic inf-convolution becomes challenging, and it is not our focus in this paper."
+- **Caso sin resolver (Ghossoub–Ren–Wang, arXiv:2412.00655v2, §6 Conclusión, texto literal del TeX).** Los autores no lo plantean como problema abierto formal: dicen que la forma cerrada es "challenging" y que no es su foco. Texto: "In this case [h_i concave], comonotonic allocations are always preferred, implying that the counter-monotonic inf-convolution generally yields a larger value than the other two. As a result, finding a closed-form characterization of the counter-monotonic inf-convolution becomes challenging, and it is not our focus in this paper."
 - **Lo que sí está en la fuente** (Thm 1 y Cor. 1):
   - con h = ∧h_i dualmente subaditiva, □⁻ ≥ ⊞ = ρ_h;
   - si además h_j = h para algún j, las tres inf-convoluciones coinciden y conviene darle todo X al agente j.
-  - **Lo abierto es el caso sin agente mínimo:** ninguna h_j es igual a h = min h_i.
+  - **Lo que queda sin resolver es el caso sin agente mínimo:** ninguna h_j es igual a h = min h_i.
 
 ## Novedad / estado del arte
 - Fuente publicada en Insurance Math. Econ. (2026), doi:10.1016/j.insmatheco.2026.103236.

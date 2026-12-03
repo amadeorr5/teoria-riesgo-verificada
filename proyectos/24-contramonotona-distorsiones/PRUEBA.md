@@ -84,7 +84,8 @@ Si X es discreta, inf_𝒥 = J e inf_𝒮 = S (Teorema 1).
    - Se cita tal como la enuncia la fuente: Proposition 1, `\label{prop:counter}`, §3 de arXiv:2412.00655v2.
    - Enunciado: "for n ≥ 3, suppose that at least three components … are non-degenerate. Then (X_1, …, X_n) is counter-monotonic iff there exist constants m_1, …, m_n and (A_1, …, A_n) ∈ Π_n such that either X_i = (X − m)1_{A_i} + m_i with m = Σ m_i ≤ essinf X, or the same with m ≥ esssup X."
 2. **Exactamente dos componentes no degeneradas,** X_i y X_j; las otras son constantes c_l. Entonces (X_i, X_j) es una asignación contramonótona de X − Σ c_l.
-   - Su costo es Σ c_l + ρ_{h_i}(X_i) + ρ_{h_j}(X_j) ≥ Σ c_l + □⁻_{ij}(X − Σ c_l) = □⁻_{ij}(X).
+   - **Equivariancia por traslación:** □⁻_{ij}(Y + c) = □⁻_{ij}(Y) + c para toda constante c. Las asignaciones contramonótonas de Y + c son exactamente las (Y_i + c, Y_j) con (Y_i, Y_j) asignación contramonótona de Y, y ρ_{h_i}(Y_i + c) = ρ_{h_i}(Y_i) + c.
+   - Su costo es Σ c_l + ρ_{h_i}(X_i) + ρ_{h_j}(X_j) ≥ Σ c_l + □⁻_{ij}(X − Σ c_l) = □⁻_{ij}(X), por la equivariancia.
    - Recíprocamente, toda asignación contramonótona de dos agentes, completada con ceros, es contramonótona de a pares para n agentes, porque una constante es contramonótona con todo.
 3. **Una o ninguna componente no degenerada.** El costo es ρ_{h_i}(X), con σ ≡ i en 𝒥. ∎
 
@@ -133,11 +134,10 @@ Entonces **□⁻(X) = min_{π ∈ S_K} C(π)**. El mínimo se alcanza en la asi
 (e) **Vértices.**
 - Fijado el patrón (la sucesión de valores), C es cóncava en las longitudes ℓ: T_j es lineal, h_1 es cóncava y −h̃_2 también.
 - El dominio es un producto de símplices, uno por valor. Como en el Teorema 1 (d), C ≥ su mínimo en los vértices: cada valor ocupa un solo bloque, y los demás bloques del mismo valor tienen longitud 0.
-- **Sacar un bloque de longitud 0 no sube el costo.** Sea v ese bloque, entre a y b, con T común.
-  - Si v está entre a y b, el costo no cambia.
-  - Si v es un pico o un valle, el costo baja en (h_1(T) − h̃_2(T))·(exceso) ≥ 0.
-  - En los extremos (T = 1 o T = 0) el costo no cambia.
-  - Si a = b, los bloques se funden.
+- **Sacar un bloque de longitud 0 no sube el costo.** Para T fijo, φ_T(D) := D⁺ h_1(T) − D⁻ h̃_2(T) es sublineal (positivamente homogénea y subaditiva), porque h_1(T) ≥ h̃_2(T).
+  - Un bloque v de longitud 0 entre a y b aporta φ_T(v − a) + φ_T(b − v) ≥ φ_T(b − a), que es lo que aporta el salto directo de a a b.
+  - Si v es el primer bloque, T = 1 y φ_1(D) = D, así que el costo no cambia. Si es el último, T = 0 y el paso no cuesta nada.
+  - Si queda a = b, los bloques se funden (φ_T(0) = 0).
 - Lo que queda es una permutación de los K átomos, cada uno en un solo bloque. ∎
 
 **Relación con J y S.**
@@ -159,8 +159,10 @@ La permutación (0, 23, 22, 24) (forma "N": sube, baja, sube) da:
 - **Costo 1073/50 = 21.46.** A mano:
   - ρ_{h_1}(X_1) = 23 h_1(19/20) + 2 h_1(1/30) = 23·0.955 + 2·0.04 = 22.045;
   - ρ_{h_2}(X_2) = −1 + h_2(23/60) = −0.585.
-- J = 537/25 = 21.48, que es ρ_{h_1}(X) = min_i ρ_{h_i}(X), y S = 10739/500 = 21.478. Son los ínfimos exactos sobre 𝒥 y 𝒮 (Teorema 1).
+- J = 537/25 = 21.48, que es ρ_{h_1}(X) = min_i ρ_{h_i}(X) (ρ_{h_2}(X) = 2696/125 = 21.568), y S = 10739/500 = 21.478. Son los ínfimos exactos sobre 𝒥 y 𝒮 (Teorema 1).
 - **min(J, S) − costo = 9/500 > 0.** Además, 21.46 es el mínimo sobre las 24 permutaciones, así que □⁻(X) = 21.46 (Teorema 3).
+
+La revisión independiente (`revision.md`, §6) encontró otro caso con forma N, con 8 celdas equiprobables y orden óptimo (0, 21, 20, 22): ahí la fuerza bruta sobre las 40320 órdenes de celdas da min_π C(π) = 18.609746 < min(J, S) = 18.611436.
 
 Otro contraejemplo, con K = 5, salió de `exp03`: datos con denominadores ≤ 100 en `exp04_salida_D100.txt` (diferencia ≈ 1.71·10⁻⁴). En `exp03`, con h_i al azar, aparecen diferencias de hasta 1.1·10⁻².
 
@@ -198,7 +200,8 @@ El mínimo es sobre las particiones borelianas (S_i) de ℝ, y se alcanza.
   - h_i es continua en (0, 1] y s.c.i. en 0;
   - se aplica Fatou.
 - **Extremos.** Por el principio de mínimo de Bauer, Φ alcanza su mínimo en un punto extremo de F. Los puntos extremos son indicadoras f_i = 1_{S_i}: si no, se perturba con ±ε 1_E (e_i − e_j).
-- **Realización.** Esos puntos se realizan con A_i = {X ∈ S_i}, sin aleatorización extra. ∎
+- **Realización.** Esos puntos se realizan con A_i = {X ∈ S_i}, sin aleatorización extra.
+- **Observación.** Sólo hace falta realizar los puntos extremos. Un f general (una partición condicional cualquiera) puede necesitar aleatorización independiente de X: por ejemplo, con Ω = [0, 1] y X la identidad, no hay más aleatoriedad que X. La cota inferior no lo necesita, porque toda partición da algún f ∈ F. ∎
 
 **Pendiente.**
 - □⁻_{ij} para X no discreta. La desigualdad □⁻ ≥ inf_q C(q) vale en general (pasos (a)–(c)).
