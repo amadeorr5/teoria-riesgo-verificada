@@ -1,0 +1,18 @@
+# 30 — Estables positivas y la clase super Cauchy (radar R32)
+
+**Estado:** Reclamado (2026-12-03). En curso.
+**Inicio:** 2026-12-03
+
+## Enunciado
+- Orden de transformación convexa (van Zwet): F ≤_skew G si G⁻¹∘F es convexa.
+- X es super Cauchy si C ≤_skew X, con C la Cauchy estándar, F_C(x) = 1/2 + arctan(x)/π. Equivale a que X = φ(C) con φ creciente y convexa.
+- Müller (ASTIN 2025, arXiv:2411.10139, Sección 4) pregunta si toda estable de D⁻ es super Cauchy. Las estables de D⁻ son S(α,1) con α < 1 y S(1,β) con β ≥ 0. Ahí dice que hay experimentos numéricos a favor con α < 1.
+- Criterio (6) del paper: con densidades, C ≤_skew G si y sólo si r = sin²(πG)/(πg) es no decreciente. Viene de f_C(F_C⁻¹(u)) = sin²(πu)/π.
+- Parametrización: E e^{−tS} = e^{−t^α}. Coincide con S(α,1) de Nolan, parametrización 1, salvo escala, y ≤_skew es invariante por afines crecientes.
+
+## Novedad / estado del arte
+(Ver INTENTOS.md, 2026-12-03.) OpenAlex da 18 citantes. Leímos las versiones de arXiv de los que podían tocar el tema: 2606.22884, 2609.25452, 2505.01739, 2511.00764, 2507.16265, 2603.07842, 2611.27485 y 2512.07787. Ninguno trata la pregunta de las estables. Müller, después, publicó sólo arXiv:2609.26398 (el caso discreto, otra pregunta).
+
+## Fuentes
+- A. Müller, "Some remarks on the effect of risk sharing and diversification for infinite mean risks", ASTIN Bulletin (2025), doi:10.1017/asb.2025.10054; arXiv:2411.10139v2.
+- Radar R32 (PLAN.md, commit 7e0c631).
