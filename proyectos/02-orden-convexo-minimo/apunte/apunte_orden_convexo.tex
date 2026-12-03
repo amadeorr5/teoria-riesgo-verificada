@@ -1011,7 +1011,7 @@ explícita ``colas excluyentes más cuerpo en $\{t^*-1,t^*\}$'', con
 $t^*=\min\{k\ge1:\sum_i\E\min(X_i,k)\le k\}$, vale en $371$ de $400$ casos con $n=3$ y en $150$ de
 $150$ con $n=4$, $L\le3$; en cerca del 7\,\% de los casos con $n=3$ el mínimo existe pero
 \emph{no} tiene esa forma. Lo discreto es genuinamente distinto. \emph{Qué falta:} el caso
-general; la Sección~\ref{sec:012} prueba el primer caso no trivial.
+general; la Sección~\ref{sec:012} prueba el primer caso no trivial, y el Teorema~\ref{thm:L3}, el caso de soporte $\{0,1,2,3\}$.
 
 \begin{figure}[ht]
 \centering
@@ -1033,7 +1033,7 @@ general; la Sección~\ref{sec:012} prueba el primer caso no trivial.
 % decrecientes
 \node[caja,draw=teal!70!black,fill=teal!6,minimum width=4.6cm,minimum height=3.0cm,anchor=north west] (dec) at (6.0,-2.65) {};
 \node[anchor=north west,align=left] at (6.1,-2.75) {\textbf{Decrecientes}\\ \textcolor{red!70!black}{C3, conjetura}\\
-  {\footnotesize 550/550 certificados}\\{\footnotesize $\{0,1,2\}$: \textcolor{teal!50!black}{Teorema A}}\\{\footnotesize $\{0,..,3\}$, $\mu<4$: \textcolor{violet!60!black}{K3, $c=3$}}\\{\footnotesize BN ($r<1$)}};
+  {\footnotesize 550/550 certificados}\\{\footnotesize $\{0,1,2\}$: \textcolor{teal!50!black}{Teorema A}}\\{\footnotesize $\{0,..,3\}$: \textcolor{violet!60!black}{Teorema L3}}\\{\footnotesize BN ($r<1$)}};
 % homogeneas
 \node[caja,draw=brown!70!black,fill=brown!6,minimum width=10.0cm,minimum height=1.7cm,anchor=north west] (hom) at (0.6,-6.95) {};
 \node[anchor=north west,align=left] at (0.7,-7.05) {\textbf{Unimodales iguales} ($f_1=\dots=f_n$): \textcolor{red!70!black}{C2, conjetura}
@@ -1047,7 +1047,7 @@ general; la Sección~\ref{sec:012} prueba el primer caso no trivial.
   $\bullet$ $\sum_iP(X_i\ge1)\le1$ (excluyente)\\
   $\bullet$ continuas decrecientes (BJW homog., JHW heterog.)\\
   $\bullet$ \textcolor{teal!50!black}{$\{0,1,2\}$ decrecientes (Teorema A, nuevo)}\\
-  $\bullet$ \textcolor{violet!60!black}{$\{0,..,3\}$ decrecientes, $\mu<4$ (K3 y $c=3$, con computadora)}}};
+  $\bullet$ \textcolor{violet!60!black}{$\{0,..,3\}$ decrecientes (Teorema L3, con computadora)}}};
 \end{tikzpicture}
 \caption{Paisaje del problema. En rojo, clases donde hay contraejemplos; en las cajas internas, las
 tres conjeturas; a la derecha, lo que está probado. Las cajas no son disjuntas: la geométrica es
@@ -1452,13 +1452,71 @@ y, dado el valor de cada suma, se sortea cada grupo con su ley condicional.
 \end{lema}
 
 Como cada $\E X_i\le3/2$, una familia con $\mu\ge15/2$ se parte en dos grupos con $\mu_J\ge3$. Por
-inducción en $n$, \textbf{bastan los niveles $c=3,\dots,7$} para tener todos los $c\ge3$. Con $\mu<3$ las
-partes no sirven: ahí la mínima no es en general de dos puntos, aunque exista (K3). El nivel $c=3$ ya
-está; los niveles $c=4,\dots,7$ están en curso.
+inducción en $n$, \textbf{bastan los niveles $c=3,\dots,7$} para tener todos los $c\ge3$
+(\texttt{reduccion\_niveles.md}, Teorema R). Con $\mu<3$ las partes no sirven: ahí la mínima no es en
+general de dos puntos, aunque exista (K3). Además, $\mu\ge3$ implica $T>1$: como $\mu\le3T$, con
+igualdad sólo si todo $X_i\in\{0,3\}$, y una pmf no creciente con $p(1)=p(2)=0$ es la constante $0$.
+
+\subsection{El teorema completo para \texorpdfstring{$\{0,1,2,3\}$}{\{0,1,2,3\}}}
+
+Los niveles $c=4,\dots,7$ se prueban como $c=3$, con el lexicográfico de $(\E f_c,\E S^2)$. Cada
+nivel tiene un catálogo finito de pares extremos $(x,y)$ que vale para todo $n$: las coordenadas donde
+$x$ e $y$ son nulos no cuentan, y la $\Sigma$-contramonotonía acota las demás. Para cada par hay un
+árbol de exclusiones, cuyas hojas son certificados de Farkas exactos. Las reglas sólo usan que $f_c$
+es convexa y que $\bar\pi$ es óptimo.
+
+\begin{center}
+\begin{tabular}{crrr}
+\hline
+nivel $c$ & clases & hojas (certificados exactos) & nodos internos\\
+\hline
+3 & 26 & 601 & 568\\
+4 & 47 & 34\,908 & 36\,344\\
+5 & 75 & 17\,701 & 18\,466\\
+6 & 116 & 590 & 508\\
+7 & 172 & 714 & 575\\
+\hline
+\end{tabular}
+\end{center}
+
+Los cinco niveles se corrieron con un mismo programa. Cada nivel tuvo una revisión independiente (un
+chequeo hecho con asistencia de IA): se reconstruyó el catálogo y se re-verificaron todas las hojas y
+todos los nodos internos con código exacto propio.
+
+\begin{teorema}[Teorema L3]\nuevo\ \asistido\label{thm:L3}
+Sean $p_1,\dots,p_n$ leyes no crecientes en $\{0,1,2,3\}$, con $n\ge1$ cualquiera. Sean
+$\mu=\sum_i\E X_i$ y $T=\sum_iP(X_i\ge1)$. Existe un acoplamiento cuya suma $S^*$ cumple $S^*\cx S$
+para la suma $S$ de \emph{cualquier} acoplamiento. Más precisamente:
+\begin{enumerate}
+  \item si $T\le1$, el mínimo es el acoplamiento excluyente;
+  \item si $T>1$ y $\mu<3$, hay un mínimo con $S^*\in\{1,2,3\}$ (Teorema~\ref{thm:K3});
+  \item si $\mu\ge3$, hay un acoplamiento con $S^*\in\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$, y esa
+  ley de dos puntos consecutivos es la mínima.
+\end{enumerate}
+Es decir, la Conjetura~\ref{conj:dec} vale para soporte $\{0,1,2,3\}$.
+\end{teorema}
+
+\emph{Estructura de la prueba:} caso excluyente, K3, niveles $c=3,\dots,7$ y el lema de pegado
+(\texttt{teorema\_L3.md}). Todas las piezas tienen revisión independiente.
+
+\begin{idea}[Qué queda abierto]
+\begin{itemize}
+  \item \textbf{C3 con $L\ge4$.} Con soporte $\{0,\dots,4\}$ la arquitectura podría repetirse: un
+  teorema tipo K3 para $\mu$ chico, finitos niveles y un lema de reducción. Pero el umbral de
+  partición sube (cada $\E X_i\le2$) y los catálogos crecen.
+  \item \textbf{C1} (log-cóncavas) y \textbf{C2} (unimodales iguales) siguen como conjeturas.
+\end{itemize}
+\end{idea}
 
 \begin{ejercicio}
 Mostrá que con $\E X_i=(1.4,1.4,1.4,1.4,0.7)$ no hay ninguna partición en dos grupos con $\mu_J\ge3$
 cada uno. ¿Qué nivel tendría que estar probado para cubrir ese caso?
+\end{ejercicio}
+
+\begin{ejercicio}
+Probá el lema de pegado. Pista: si $f_1=P(V_1=a+1)$ y $f_2=P(V_2=b+1)$, con $f_1+f_2\le1$ los eventos
+$\{V_1=a+1\}$ y $\{V_2=b+1\}$ se pueden tomar disjuntos. ¿Qué pasa si $f_1+f_2>1$? Después verificá
+que, al sortear cada grupo con su ley condicional dada su suma, las marginales no cambian.
 \end{ejercicio}
 
 % =====================================================================
