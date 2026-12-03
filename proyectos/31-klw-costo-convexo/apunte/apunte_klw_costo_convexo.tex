@@ -56,7 +56,7 @@
 
 Koike, Lin y Wang probaron que, con costo cuadrático, una mezcla conjunta intercambiable es óptima en un problema de transporte con incertidumbre sobre qué componentes participan. Preguntaron si pasa lo mismo con cualquier costo convexo. Acá se muestra que no, y se caracteriza cuándo sí.
 
-Revisión. Las Secciones 2 y 3 pasaron una ronda de revisión interna hecha por un agente de IA independiente (una instancia separada, con código propio). La Sección 4 todavía no tiene revisión. No hubo árbitros humanos, y el autor todavía no leyó este material. Uso punto decimal. La numeración de los resultados de Koike--Lin--Wang es la de arXiv v4; la de la revista no está chequeada.
+Revisión. Las Secciones 2 y 3 pasaron una ronda de revisión interna hecha por un agente de IA independiente (una instancia separada, con código propio). La Sección 4 pasó una segunda ronda de revisión interna (\texttt{revision\_2.md}, también por un agente de IA independiente): rehízo la prueba paso por paso y confirmó a 50 dígitos las constantes de orden $h^2$. La conjetura sigue siendo conjetura. No hubo árbitros humanos, y el autor todavía no leyó este material. Uso punto decimal. La numeración de los resultados de Koike--Lin--Wang es la de arXiv v4; la de la revista no está chequeada.
 \end{minipage}
 \end{center}
 
@@ -151,7 +151,7 @@ Se escribe $f=$ afín $+\sum_jd_j(x-j)_+$, con $d_j=\Delta^2f(j)\ge0$. Los acopl
 \section{¿Qué $f$ sirven para toda $F$?}
 % =====================================================================
 
-\emph{Todo lo de esta sección es} \lab{probado en papel; sin revisión}.
+\emph{Todo lo de esta sección es} \lab{probado en papel; revisado} (\texttt{revision\_2.md}), salvo la conjetura del final.
 
 Sea $\mathcal F_U$ la clase de las mezclas $\frac1n\sum_l\mathrm{Unif}[x_l-h,x_l+h]$. Decimos que $f$ es \emph{válida} para $(n,k)$ si para toda $F\in\mathcal F_U$ que sea $n$-CM alguna JM es óptima con $\M_k$.
 
@@ -176,7 +176,7 @@ Sean $n\ge3$ y $2\le k\le n-1$.
   \item $W_2=\binom{n-3}{k-3}g(a)+\binom{n-3}{k-2}g(b)$.
   \end{itemize}
 \item \emph{Pascal.} $Q'(1)=\binom{n-3}{k-2}\big(g(b)-g(a)\big)$. Si $g(a)\ne g(b)$, mover $r$ un poco desde $1$ baja el costo por debajo del de \emph{toda} JM.
-\item \emph{(b).} Con $k=n-1$, toda JM da $\E f(c-X)$ y la condición es lineal en $f$. Se puede molificar $f$ (la clase es invariante por traslaciones), y (a) da que $f$ es cuadrática. La recíproca es el Teorema~4 de Koike--Lin--Wang.
+\item \emph{(b).} Con $k=n-1$, toda JM da $\E f(c-X)$ y la condición es lineal en $f$. Se puede molificar $f$: la clase es invariante por traslaciones, y trasladar $F$ en $-t/k$ traslada en $-t$ tanto cada $S_K$ como el término de las JM, porque $c'-X'=c-X-\tfrac{n-1}{k}t=c-X-t$ (acá se usa $k=n-1$). Después (a) da que $f$ es cuadrática. La recíproca es el Teorema~4 de Koike--Lin--Wang.
 \end{enumerate}
 
 \begin{conexion}{Lo que queda abierto}

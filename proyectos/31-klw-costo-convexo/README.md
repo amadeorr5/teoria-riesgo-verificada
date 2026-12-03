@@ -1,6 +1,6 @@
 # 31 — KLW, pregunta 4: ¿una mezcla conjunta intercambiable resuelve el transporte con costo convexo bajo incertidumbre sobre K?
 
-**Estado:** Respondida negativamente [D, certificados racionales exactos; caso n = 3 en Lean], **revisado** (verificación independiente asistida por IA, `revision.md`, 079975e: las 8 filas reproducidas con LP exactos propios sin imponer simetría, 16/16 certificados; caracterización n = 3 probada; Lean fiel). Caracterización general: Teorema D en `caracterizacion/CARACTERIZACION.md` [D, sin revisión]. (03/12/2026)
+**Estado:** Respondida negativamente [D, certificados racionales exactos; caso n = 3 en Lean], **revisado** (verificación independiente asistida por IA, `revision.md`, 079975e: las 8 filas reproducidas con LP exactos propios sin imponer simetría, 16/16 certificados; caracterización n = 3 probada; Lean fiel). Caracterización general: Teorema D en `caracterizacion/CARACTERIZACION.md` [D, **revisado**: `revision_2.md`, 55a23c4, verificación independiente asistida por IA]. (03/12/2026)
 **Inicio:** 2026-12-03 (radar R33, commit 14fb3e7)
 
 ## Enunciado (texto literal de la fuente)
@@ -41,7 +41,7 @@ Contraejemplos, con valores exactos. En cada uno hay un acoplamiento intercambia
 - Con f = x², todos los casos reproducen el Teorema 4: el mínimo coincide con el de las JM (14/3, 32/3 y 43/2, y 2 con M = todo).
 - Con M = todo 2^[n], F ≥ 0 y f creciente, la JM es trivialmente óptima: S_K ≤ S_[n] = c, así que todo E f(S_K) ≤ f(c) ≤ E f(S_[n]). Los contraejemplos con M = todo necesitan soporte con signos mezclados o f no monótona.
 
-**Caracterización, n = 3, F = U{0,1,2}, k = 2 [D, exp02].** Escribimos f (convexa en {0,…,4}) como afín + Σ_j d_j (x−j)₊, con d_j = Δ²f(j) ≥ 0. Entonces una JM es óptima **si y sólo si Δ²f(2) ≤ Δ²f(1) + Δ²f(3)**. El cono tiene rayos extremos (1,0,0), (1,1,0), (0,1,1) y (0,0,1). De los 18 vértices, la única desigualdad que no es redundante viene del acoplamiento de arriba.
+**Caracterización, n = 3, F = U{0,1,2}, k = 2 [D, exp02].** Escribimos f (convexa en {0,…,4}) como afín + Σ_j d_j (x−j)₊, con d_j = Δ²f(j) ≥ 0. Entonces una JM es óptima **si y sólo si Δ²f(2) ≤ Δ²f(1) + Δ²f(3)**. El cono tiene rayos extremos (1,0,0), (1,1,0), (0,1,1) y (0,0,1). De los 22 vértices (18 leyes distintas de S_k, 20 desigualdades distintas), la única desigualdad que no es redundante viene del acoplamiento de arriba.
 - Por ejemplo, las exponenciales r^x cumplen r² ≤ r + r³ y pasan, mientras que las (x−2)₊ fallan.
 - Con soportes más grandes, la condición es más exigente: 2^x y 3^x fallan con n = 3 y U{−2,…,2}, y 3^x falla con n = 4 y U{0,…,3}.
 
@@ -51,9 +51,9 @@ Contraejemplos, con valores exactos. En cada uno hay un acoplamiento intercambia
 - No encontramos brechas con n = 4 y F = U{−1,0,1} (ni con {0,1,2}), ni con n = 5, F en {−1,0,1} con pesos (0,2; 0,6; 0,2) y k = 3.
 
 ## Paquete (2026-12-03)
-- `nota/main.tex` (inglés, DRAFT). Las Secciones 2–3 están revisadas; la Sección 4 (Teorema D) no.
+- `nota/main.tex` (inglés, DRAFT). Las Secciones 2–3 (revision.md) y la Sección 4, Teorema D (revision_2.md), están revisadas; la conjetura sigue como conjetura.
 - `apunte/apunte_klw_costo_convexo.tex` (castellano).
-- **Retenido**: no se manda nada hasta que vuelva la revisión del Teorema D.
+- Paquete completo tras la revisión 2 (2026-12-03). Nada se manda sin el OK de Amadeo.
 
 ## Estado de la formalización
 - `lean/KLWPregunta4.lean`, sobre ℚ: el caso n = 3 completo.
@@ -63,8 +63,8 @@ Contraejemplos, con valores exactos. En cada uno hay un acoplamiento intercambia
   - `ninguna_jm_optima`: la conclusión.
 - Compila sin `sorry` ni advertencias (`lake env lean`, Mathlib del repo, 2026-12-03; salida en `lean/compila_salida.txt`).
 
-## Caracterización (`caracterizacion/CARACTERIZACION.md`) [D, sin revisión]
-- **Teorema D.** Sean n ≥ 3, 2 ≤ k ≤ n−1 y M = {|K| = k}. Para f convexa, alguna JM es óptima para toda F n-CM de la clase 𝓕_U (mezclas de n uniformes de igual ancho) ⟺ f es cuadrática (αx² + βx + γ, α ≥ 0). La implicación ⟸ vale para toda F n-CM de varianza finita: es el Teorema 4 de KLW. Con k = 1 o k = n, toda f convexa sirve.
+## Caracterización (`caracterizacion/CARACTERIZACION.md`) [D, revisado en revision_2.md]
+- **Teorema D.** Sean n ≥ 3, 2 ≤ k ≤ n−1 y M = {|K| = k}. Para f convexa, si alguna JM es óptima para toda F n-CM de la clase 𝓕_U (mezclas de n uniformes de igual ancho), entonces la parte absolutamente continua de f'' es constante (D1). Con k = n − 1 eso equivale a que f sea cuadrática (αx² + βx + γ, α ≥ 0) (D2). Con 2 ≤ k ≤ n − 2 y parte singular, abierto (conjetura: también cuadrática). La implicación ⟸ vale para toda F n-CM de varianza finita: es el Teorema 4 de KLW. Con k = 1 o k = n, toda f convexa sirve.
 - Prueba: cúmulos chicos alrededor de dos centros, un acoplamiento esférico (Arquímedes) y un desarrollo de segundo orden. Controles numéricos: car03 y car04.
 
 ## Abierto

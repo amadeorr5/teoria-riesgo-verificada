@@ -46,7 +46,7 @@ Con k = n − 1 toda JM da E f(c − X), porque S_{[n]∖{j}} = c − X_j. Así,
 
 **Paso 3 (toda JM, a segundo orden).** Tomamos dos centros: x_1 = p y x_2 = ⋯ = x_n = p′, con p ≠ p′, y h < |p − p′|/(2n).
 - Si una JM toma m puntos del cúmulo en p y n − m del cúmulo en p′, la suma es mp + (n−m)p′ + O(nh), y tiene que ser p + (n−1)p′. Entonces m = 1: toda JM toma exactamente un punto del primer cúmulo y n − 1 del segundo.
-- Sean U_1, …, U_n los desplazamientos (en unidades de h) de esos puntos. Cada U_l ~ Unif[−1, 1] y Σ U_l = 0.
+- Sean U_1, …, U_n los desplazamientos (en unidades de h) de esos puntos. El punto cerca de p va al lugar 1, y los n − 1 puntos cerca de p′ se asignan a los lugares 2, …, n **en un orden uniforme al azar**, independiente de todo lo demás. Reetiquetar no cambia el objetivo, porque el promedio sobre K es simétrico. (Con un orden fijo la ley de cada U_j podría no ser uniforme; revisión 2, §2.) Así cada U_l ~ Unif[−1, 1] y Σ U_l = 0. En rigor sólo se usa E U_1 = 0, Σ_{j≥2} E U_j = 0, G_11 = 1 y tr G = n.
 - La matriz G = 3·Cov(U) tiene diagonal 1, es semidefinida positiva y G1 = 0.
 - Para toda JM, max_K ≥ promedio_K, y por el Paso 1 (desarrollo en a y b, todo acotado):
   promedio_K E f(S_K) = A₀ + (h²/6)·(1/C(n,k)) Σ_L g(s_L)(k + 2Σ_{i<j∈L} G_ij) + o(h²),
