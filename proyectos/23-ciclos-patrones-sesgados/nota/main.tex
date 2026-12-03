@@ -1,0 +1,290 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Win}{\mathrm{Win}}
+\newcommand{\Res}{\operatorname{Res}}
+
+\title[Biased-coin pattern races near the fair coin]{DRAFT --- Independent pattern races with a slightly biased coin have no short nontransitive cycles}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Two players flip their own independent coins with $\Prob(1)=p$ and race to see a chosen binary pattern first, with ties broken at random. Riis and Paterson showed that for a fair coin the resulting ``beats'' relation is a total preorder, found three-pattern cycles for some biased coins, and asked whether cycles exist for every $p\neq 1/2$ and how the minimal pattern length depends on $p$. We answer the second half near the fair coin. For every $L$ there is $\eta_L>0$ such that, for $0<|p-1/2|<\eta_L$, the relation on patterns of length at most $L$ is a strict weak order, given explicitly: first by expected waiting time at $p=1/2$, then, among patterns with the same autocorrelation, lexicographically by the excess of ones in the pattern, then in its longest border, and so on (reversed for $p<1/2$). Hence there are no cycles of any length among such patterns, and the minimal length of a cycle tends to infinity as $p\to1/2$. The proof combines an exact formula for the first-order term, written in terms of the law of $W_1+W_2-W_3$ for three independent waiting times, a combinatorial lemma on borders, a dominant-root estimate for $L\ge19$, and an exact rational certification for $L\le20$.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Every piece of the proof was checked by an independent reviewer, in three internal rounds.
+\begin{itemize}
+\item The reduction to the first-order term and Lemma~\ref{lem:comb} were checked, and the first-order formula (Proposition~\ref{prop:first}) was verified exactly on all 623 same-class pairs with $L\le6$ by differentiating the product Markov chain.
+\item Lemma~\ref{lem:Q} was checked with every constant recomputed.
+\item The exact certification of Section~\ref{sec:cert} was reproduced for every $L=2,\dots,20$ with a different exact method that uses no roots of $D^*$, with identical counts and separations.
+\end{itemize}
+Open items for the author: (i) a new literature search; (ii) the scripts are in the project repository, which is not yet public.}}
+\end{center}
+
+\section{Introduction}
+
+Fix $p\in(0,1)$. Each of two players watches her own i.i.d.\ sequence of bits with $\Prob(1)=p$, independent of the other's, and waits for her pattern. For a binary word $X$ let $W_X$ be the first time $X$ appears as a block. For patterns $X,Y$ put
+\[
+\Win_p(X>Y)=\Prob(W_X<W_Y)+\tfrac12\Prob(W_X=W_Y),
+\]
+with $W_X$ and $W_Y$ independent, and say that $X$ \emph{beats} $Y$ if $\Win_p(X>Y)>1/2$. Riis and Paterson \cite{RiisPaterson2026} study this independent-race game. For a fair coin, Blom's theorem \cite{Blom1984} implies that the relation is a total preorder (see Proposition~48 and Lemma~49 of \cite{RiisPaterson2026}), so there are no cycles. For biased coins they certify 16 families of three-pattern cycles $A\to B\to C\to A$ of lengths at most $8$, all in narrow windows of $p$, prove that no cycle has all lengths at most $4$, and ask (Open Question~44):
+\begin{quote}
+for every $p\neq1/2$, do cycles exist, and how does the minimal length of a cycle depend on $p$?
+\end{quote}
+Let $\ell(p)$ be the least $L$ such that there is a cycle at $p$ among patterns of length at most $L$, with $\ell(p)=\infty$ if there is none. Their census contains a cycle of lengths $(6,5,6)$ in a window at distance $0.0074$ from $1/2$, so $\ell(p)\le6$ there.
+
+We use $\Prob(1)=p$ throughout. Complementing all patterns maps $p$ to $1-p$, so every statement has a mirror image. The \emph{borders} of a word $X$ of length $L$ are the $b\in\{1,\dots,L\}$ such that the prefix of length $b$ equals the suffix of length $b$. We write $B(X)$ for the set of borders and always include $b=L$. The \emph{class} of $X$ is the pair $(L,B(X))$. For $b\in B(X)$ let
+\[
+d_b(X)=2\,\#\{\text{ones in the prefix of length }b\}-b .
+\]
+
+\begin{theorem}\label{thm:main}
+For every $L\ge1$ there is $\eta_L>0$ with the following property. Let $X,Y$ be patterns of length at most $L$ and $p\in(1/2,1/2+\eta_L)$. Then $X$ beats $Y$ if and only if
+\begin{enumerate}[label=(\alph*)]
+\item $\E_{1/2}[W_X]<\E_{1/2}[W_Y]$, or
+\item $X$ and $Y$ are in the same class $(L',B)$, with $B=\{b_1<\dots<b_k<L'\}$, and
+\[
+\bigl(d_{L'}(X),d_{b_k}(X),\dots,d_{b_1}(X)\bigr)>\bigl(d_{L'}(Y),d_{b_k}(Y),\dots,d_{b_1}(Y)\bigr)
+\]
+lexicographically.
+\end{enumerate}
+For $p\in(1/2-\eta_L,1/2)$ the same holds with the lexicographic order in (b) reversed.
+\end{theorem}
+
+The relation in Theorem~\ref{thm:main} is a strict weak order: it compares the keys $(\E_{1/2}[W_X],\,d(X))$. Hence:
+
+\begin{corollary}\label{cor:main}
+For $0<|p-1/2|<\eta_L$ there is no cycle, of any length, among patterns of length at most $L$. Consequently $\ell(p)\to\infty$ as $p\to1/2$.
+\end{corollary}
+
+In words: among patterns with the same autocorrelation, a coin slightly biased towards $1$ favours the pattern with more ones, then the one whose longest border has more ones, and so on. Between different autocorrelations, the fair-coin order persists.
+
+\begin{remark}[What remains open]\label{rem:open}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item The first half of Open Question~44, existence of cycles for every $p\neq1/2$, remains open. Corollary~\ref{cor:main} shows that a positive answer needs patterns whose length tends to infinity as $p\to1/2$.
+\item The proof gives no explicit value of $\eta_L$ (Section~\ref{sec:eta}).
+\end{enumerate}
+\end{remark}
+
+The proof has four parts:
+\begin{itemize}
+\item the zeroth order, from \cite{RiisPaterson2026} (Section~\ref{sec:zero});
+\item an exact formula for the derivative of $\Win$ at $p=1/2$ inside a class (Section~\ref{sec:first});
+\item a combinatorial lemma that turns that formula into the lexicographic order, provided the law of an auxiliary variable is nearly flat (Section~\ref{sec:comb});
+\item the flatness, proved by a dominant-root argument for $L\ge19$ (Section~\ref{sec:Q}), together with an exact rational certification for $L\le20$ (Section~\ref{sec:cert}).
+\end{itemize}
+
+\section{The zeroth order}\label{sec:zero}
+
+At $p=1/2$, $\E[W_X]=\sum_{b\in B(X)}2^b$ \cite{GuibasOdlyzko1981}. This sum is a binary expansion, so it determines $B(X)$, including the length.
+
+By Proposition~48 of \cite{RiisPaterson2026} (Blom's theorem with a coefficientwise proof), $\E[W_U]<\E[W_V]$ if and only if $W_U$ is strictly stochastically smaller than $W_V$. Equality of the means is equivalent to equality in distribution. By their Lemma~49, strict stochastic order gives $\Win>1/2$ strictly. Hence, at $p=1/2$:
+\begin{itemize}
+\item $\Win_{1/2}(X>Y)=1/2$ if and only if $X$ and $Y$ are in the same class;
+\item otherwise the pattern with smaller mean wins.
+\end{itemize}
+
+$\Win_p(X>Y)$ is an absorption probability of a finite Markov chain on pairs of automaton states, so it is a rational function of $p$ without poles in $(0,1)$. By continuity, case (a) of Theorem~\ref{thm:main} holds near $1/2$ for each pair of different classes.
+
+The \emph{profile} of $X$ is its class together with the numbers $d_b(X)$, $b\in B(X)$. By Proposition~15 of \cite{RiisPaterson2026}, two words with the same profile have the same law of $W$ for every $p$, so they tie for every $p$.
+
+It remains to treat pairs in the same class with different profiles. For those $\Win_{1/2}=1/2$, so the sign near $1/2$ is decided by the derivative, if it is nonzero.
+
+\section{The first-order term}\label{sec:first}
+
+Fix a class $(L,B)$, let $f$ be the common law of $W$ at $p=1/2$, and let $W_1,W_2,W_3$ be independent with law $f$. Put $V=W_1+W_2-W_3$ and $q_b=\Prob(V=b)+\Prob(V=b-1)$.
+
+\begin{proposition}\label{prop:first}
+For $X,Y$ in the class $(L,B)$,
+\[
+\frac{d}{dp}\Win_p(X>Y)\Big|_{p=1/2}=\sum_{b\in B}\kappa_b\,\bigl(d_b(X)-d_b(Y)\bigr),\qquad \kappa_b=2^b q_b>0 .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Generating function.} Let $\pi_b$ be the probability of the prefix of length $b$ of $X$. By the overlap method \cite{GuibasOdlyzko1981} (see also \cite[Section~II]{RiisPaterson2026}),
+\[
+\sum_{t\ge0}\Prob(W_X>t)z^t=\frac{\hat C(z)}{D(z)},\qquad \hat C(z)=\sum_{b\in B}\frac{z^{L-b}}{\pi_b},\qquad D(z)=z^L+(1-z)\hat C(z),
+\]
+and $F(z)=\sum_t\Prob(W_X=t)z^t=z^L/D(z)$.
+
+\emph{Derivative of the tail.} With $p=1/2+\varepsilon$ we get $\partial_\varepsilon(1/\pi_b)|_0=-2^{b+1}d_b(X)$. Write $\delta(z)=-\sum_b2^{b+1}d_bz^{L-b}$ and $H=\hat C/D$. Then
+\[
+\partial H=\frac{\delta\,D-\hat C(1-z)\delta}{D^2}=\frac{\delta z^L}{D^2}=\delta(z)F(z)^2z^{-L}.
+\]
+In coefficients this reads $\partial_\varepsilon\Prob(W_X>t)=\sum_b(-2^{b+1}d_b)\,u(t+b)$, where $u=f*f$ is the law of $W_1+W_2$.
+
+\emph{Derivative of $\Win$.} Write $\Win=\mathfrak B(f_X,f_Y)$ with $\mathfrak B(x,y)=\sum_{s<t}x_sy_t+\frac12\sum_tx_ty_t$, and note that $\mathfrak B(x,y)+\mathfrak B(y,x)=(\sum x)(\sum y)$. Since the derivative of a law has total mass $0$, the derivative of $\Win$ is $g(X)-g(Y)$, where $g(X)=\sum_tf_X'(t)w(t)$ and $w(t)=\Prob(W>t)+\frac12f(t)$.
+
+\emph{Summation by parts.}
+\[
+g(X)=-\tfrac12\sum_t\partial\Prob(W_X>t)\,\bigl(f(t)+f(t+1)\bigr)=\sum_b2^bd_b\bigl[\Prob(V=b)+\Prob(V=b-1)\bigr],
+\]
+because $\sum_tu(t+b)f(t)=\Prob(V=b)$. All interchanges are justified because the tails are geometric, uniformly near $p=1/2$.
+
+\emph{Positivity.} $\Prob(W=n)>0$ for every $n\ge L$: the word $c^{\,n-L}X$ with $c\ne X_1$ does not contain $X$ before its end. Taking $W_1=W_2=L$ and $W_3=2L-b$ shows $q_b>0$.
+\end{proof}
+
+\section{A combinatorial lemma}\label{sec:comb}
+
+\begin{lemma}\label{lem:comb}
+Let $(L,B)$ be a class and $\kappa_b>0$ weights such that $\kappa_b/\kappa_m\le\rho\,2^{b-m}$ for all $b<m$ in $B$, with $\rho<32/13$. Then for $X,Y$ in the class, the sign of $\sum_b\kappa_b(d_b(X)-d_b(Y))$ is that of $d_m(X)-d_m(Y)$, where $m$ is the largest $b\in B$ with $d_b(X)\ne d_b(Y)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Setup.} Write $\Delta_b=d_b(X)-d_b(Y)$. Each $\Delta_b$ is even, with $|\Delta_b|\le2b$. Suppose $A:=\Delta_m\ge2$. We must show that the negative terms $\sum_{b<m}\kappa_b\Delta_b$ add up, in absolute value, to less than $2\kappa_m$.
+
+\emph{Reduction to the prefix.} A number $b<m$ is a border of the prefix $P_m$ of length $m$ if and only if it is a border of $X$, because $P_m$ is also a suffix. So $P_m(X)$ and $P_m(Y)$ have the same borders, and the same minimal period $\pi=m-\max\{b\in B:b<m\}$. We bound the negative terms using the weights $\rho2^{b-m}$.
+
+\emph{Aperiodic case, $\pi>m/2$.} Every border $b<m$ satisfies $b\le m-\pi\le\pi-1$. Using $\sum_{b=1}^nb2^b=(n-1)2^{n+1}+2$, the negative terms are at most
+\[
+\rho\sum_{b=1}^{m-\pi}2b\,2^{b-m}\le\rho\bigl[(\pi-2)2^{2-\pi}+2^{1-\pi}\bigr]\le\tfrac34\rho .
+\]
+
+\emph{Periodic case, $\pi\le m/2$.} Write $m=q\pi+r$ with $0\le r<\pi$. By the Fine--Wilf theorem, the borders that are at least $\pi$ are exactly $m-t\pi$, $1\le t\le q-1$, and all other borders are smaller than $\pi$. The prefix of length $m-t\pi$ is $P_\pi^{\,q-t}P_r$. So, with $c=d(P_\pi(X))-d(P_\pi(Y))$,
+\[
+\Delta_{m-t\pi}=(q-t)c+\Delta_r,\qquad A=qc+\Delta_r .
+\]
+\begin{itemize}
+\item If $c\le0$, all these terms are at least $A>0$.
+\item If $c\ge2$, each is at least $2-2r$, and their negative parts contribute at most $\rho(2r-2)^+2^{1-\pi}\le\rho(\pi-2)2^{2-\pi}$.
+\item Since $m\ge2\pi$, the borders below $\pi$ contribute at most $\rho[(\pi-2)2^{1-\pi}+4^{1-\pi}]$.
+\end{itemize}
+In total the negative terms are at most $\rho[6(\pi-2)2^{-\pi}+4^{1-\pi}]\le\frac{13}{16}\rho$, with equality of the bracket at $\pi=3$.
+
+In both cases the negative terms are at most $\frac{13}{16}\rho<2\le A$.
+\end{proof}
+
+With $\kappa_b=2^bq_b$, the hypothesis of Lemma~\ref{lem:comb} says $q_b/q_m<32/13$. That is implied by the flatness bound
+\begin{equation}\label{eq:flat}
+\max_{0\le v\le L}\Prob(V=v)<\tfrac{32}{13}\min_{0\le v\le L}\Prob(V=v).
+\end{equation}
+
+\section{Flatness of the law of \texorpdfstring{$V$ for $L\ge19$}{V for L>=19}}\label{sec:Q}
+
+\begin{lemma}\label{lem:Q}
+For every class with $L\ge19$, $\max_{0\le v\le L}\Prob(V=v)<1.01\,\min_{0\le v\le L}\Prob(V=v)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Setup.} At $p=1/2$, $\hat C(x)=\sum_{b\in B}2^bx^{L-b}=2^Lc(x/2)$, where $c(w)=\sum_{b\in B}w^{L-b}$ is the autocorrelation polynomial, with $c(0)=1$. Let $\mu=\E W=\hat C(1)\in[2^L,2^{L+1})$. All zeros of $D$ lie in $|x|>1$, since $F=x^L/D$ is a probability generating function with radius of convergence larger than $1$ and $D(0)=2^L$. For $0\le v\le L$ we have $u(s)=0$ for $s<2L$, so
+\[
+a_v:=\Prob(V=v)=\frac1{2\pi i}\oint_{|z|=1}G(z)\,dz,\qquad G(z)=F(z)^2F(1/z)z^{-v-1}.
+\]
+Let $R=1+1/L$ and $r=1/R$.
+
+\emph{(i) One zero of $D$ in $|x|<R$.} Let $\rho=R/2\le10/19$ and $|w|\le\rho$.
+\begin{itemize}
+\item If the minimal period is at least $2$, then $c$ has the form $1+\sum_{k\in S}w^k$ with $S\subseteq\{2,3,\dots\}$, so $|c(w)-1|\le\rho^2/(1-\rho)\le100/171$ and $|c(w)|\ge71/171>0.415$.
+\item Otherwise the word is constant, $c(w)=(1-w^L)/(1-w)$, and $|c(w)|\ge(1-\rho^L)/(1+\rho)>0.65$ (here we use $L\ge19$).
+\end{itemize}
+On $|x|=R$ we get $|(1-x)\hat C(x)|\ge0.415\cdot2^L/L>e\ge|x^L|$. By Rouch\'e's theorem, $D$ has exactly one zero $\zeta_0$ in $|x|<R$ and none on $|x|=R$. Moreover $D(1)=1>0$ and $D(1+2/\mu)<0$, so $\zeta_0\in(1,1+2/\mu)$.
+
+\emph{(ii) Bounds on $\zeta_0$.}
+\begin{itemize}
+\item $\zeta_0^L<1.0001$, and $\zeta_0-1=\zeta_0^L/\hat C(\zeta_0)\le1.0001/\mu$.
+\item $-D'(\zeta_0)=\hat C(\zeta_0)-L\zeta_0^{L-1}+(\zeta_0-1)\hat C'(\zeta_0)$ lies in $[\mu-1.0001L,\ 1.0002\mu]$. In particular $\zeta_0$ is simple.
+\end{itemize}
+
+\emph{(iii) Decomposition.} In the annulus $r<|z|<1$, the only pole of $G$ is $\beta_0=1/\zeta_0$. Moving the contour to $|z|=r$,
+\[
+a_v=K\zeta_0^{v+1}+E_v,\qquad K=\frac{F(\beta_0)^2\zeta_0^{L-2}}{-D'(\zeta_0)}>0,\qquad E_v=\frac1{2\pi i}\oint_{|z|=r}G.
+\]
+
+\emph{(iv) Lower bound on $K$.} By Jensen's inequality, $F(\beta_0)=\E\zeta_0^{-W}\ge\zeta_0^{-\mu}\ge e^{-1.0001}$. Hence $K\ge0.1352/\mu>0.0676\cdot2^{-L}$.
+
+\emph{(v) Upper bound on $E_v$.}
+\begin{itemize}
+\item On $|z|=r$: $|F(z)|\le F(r)\le\Prob(W\le T)+r^T$ for every $T$. Each $t$ is the end of an occurrence with probability $2^{-L}$, so $\Prob(W\le T)\le T2^{-L}$. Taking $T=\lceil(L+1)L\ln2\rceil$ gives $F(r)\le L^22^{-L}$.
+\item On $|x|=R$: $|F(x)|\le e/(0.415\cdot2^L/L-e)\le6.56L2^{-L}$.
+\item Since $r^{-v}\le e$,
+\[
+|E_v|\le e\cdot6.56\,L^58^{-L},\qquad \text{so}\qquad \frac{|E_v|}{K}\le264\,L^54^{-L}<2.4\cdot10^{-3}\quad(L\ge19).
+\]
+Here we used that $L^54^{-L}$ is decreasing for $L\ge4$.
+\end{itemize}
+
+\emph{(vi) Conclusion.} Since $\zeta_0^{v+1}\ge1$, we have $a_v=K\zeta_0^{v+1}(1+\theta_v)$ with $|\theta_v|<2.4\cdot10^{-3}$. Hence $\max a_v/\min a_v\le\zeta_0^L\,(1.0024/0.9976)<1.01$.
+\end{proof}
+
+\section{Exact certification for \texorpdfstring{$L\le20$}{L<=20} and proof of Theorem~\ref{thm:main}}\label{sec:cert}
+
+For $v\le L$ and $D^*(z)=z^LD(1/z)$, the residue theorem gives
+\[
+\Prob(V=v)=\sum_{D^*(\beta)=0}\frac{\beta^{2L-v-1}}{D(\beta)^2D^{*\prime}(\beta)}.
+\]
+When $D^*$ is squarefree, this is a trace in $\mathbb Q[z]/(D^*)$. It can be computed in exact rational arithmetic with Newton's power sums.
+
+We did this for all $714$ classes with at least two profiles and $L\le20$, containing $8629$ profiles in total. In every one of them $D^*$ is squarefree. The values of $\sum_b\kappa_bd_b$ are pairwise distinct on the profiles of each class, and their order coincides exactly with the lexicographic order of Theorem~\ref{thm:main}(b). The smallest gap between consecutive values is $1.79\cdot10^{-6}$ (at $L=20$). The same certification was reproduced independently with a method that uses no roots of $D^*$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Pairs in different classes, or with the same profile.} These are treated in Section~\ref{sec:zero}.
+
+\emph{Pairs in the same class with different profiles.} By Proposition~\ref{prop:first}, the derivative of $\Win$ at $1/2$ is $\sum_b\kappa_b\Delta_b$. Its sign is that of the lexicographic comparison in (b):
+\begin{itemize}
+\item for $L\le20$ by the certification above;
+\item for $L\ge19$ by Lemma~\ref{lem:Q} and Lemma~\ref{lem:comb}, since $q_b/q_m\le1.01<32/13$.
+\end{itemize}
+Since $\Win=1/2$ at $p=1/2$, the sign of $\Win-1/2$ just to the right of $1/2$ is this sign.
+
+\emph{Uniformity.} There are finitely many pairs of length at most $L$, so a common $\eta_L$ exists.
+
+\emph{The side $p<1/2$.} Complementing all patterns preserves classes and replaces $d_b$ by $-d_b$. This reverses the order in (b) and leaves (a) unchanged.
+\end{proof}
+
+\section{Remarks on \texorpdfstring{$\eta_L$}{eta\_L} and on where cycles appear}\label{sec:eta}
+
+The following observations are numerical or heuristic. They are not part of the theorem.
+
+\emph{The first change.} For $L=4,5,6,7$ we located numerically the smallest $\varepsilon=p-1/2$ at which the relation on patterns of length at most $L$ first changes. It is $\varepsilon\approx1.22\cdot10^{-2}$, $4.49\cdot10^{-3}$, $1.79\cdot10^{-3}$, $7.43\cdot10^{-4}$, that is, $2^L\varepsilon\approx0.195,\,0.144,\,0.115,\,0.095$.
+
+In each case the first pair to cross is $0^{L-1}1$ against $101^{L-2}$. These are different classes whose fair means differ by $2$. A Bradley--Terry approximation, $\Win\approx\mu_Y/(\mu_X+\mu_Y)$ with $\partial_p\log\mu_X\approx-2d_L(X)$, predicts the crossing at $\varepsilon\approx2^{-L}/(2(L-2))$. This gives $2^L\varepsilon=0.25,\,0.167,\,0.125,\,0.1$ for $L=4,\dots,7$, in good agreement with the numerics.
+
+These first changes are reversals of the mean order, not cycles. A Bradley--Terry relation is transitive, so a cycle needs the non-exponential part of the waiting-time laws. That part is of relative size about $L2^{-L}$, and it can only beat the mean term near points where the log-means of three patterns nearly coincide.
+
+\emph{Heuristic order of $\ell(p)$.} This suggests $\eta_L\asymp2^{-L}/L$ and that cycles of maximal length $L$, when they exist, first appear at $|p-1/2|$ of order $2^{-L}$ times a polynomial factor. The census cycle of lengths $(6,5,6)$ at $|p-1/2|\approx0.0074\approx0.47\cdot2^{-6}$ fits this picture. If windows of all large lengths exist, they accumulate at $1/2$, and
+\[
+\ell(p)\asymp\log_2\frac1{|p-1/2|}.
+\]
+We have proved neither bound. Making $\eta_L$ explicit would need explicit bounds on $\partial_p^2\Win$ near $1/2$ and on the zeroth-order gaps. Numerically, the smallest $|\Win_{1/2}-1/2|$ between different classes of length at most $L$ is about $0.45\cdot2^{-L}$ for $L\le12$.
+
+\emph{Far from $1/2$.} Following the families $(C,1^n,1^a01^b)$, which give the census windows near $0.72$--$0.78$, up to $n=14$ and $|C|\le5$ produces windows at least up to $p\approx0.847$. These are islands of width about $10^{-3}$, separated by gaps of at least $5\cdot10^{-3}$, so this family alone does not cover an interval.
+
+\section{Methods}\label{sec:methods}
+All proofs are on paper. The certification of Section~\ref{sec:cert} uses exact rational arithmetic in Python; it was reproduced independently with a different exact method. The first-order formula was cross-checked against finite differences of the product chain for $L\le12$ and, by an independent reviewer, exactly for $L\le6$. The decomposition in Lemma~\ref{lem:Q} was checked numerically against exact values for $L=8,\dots,14$, and its constants were recomputed by a reviewer. The numerics of Section~\ref{sec:eta} use floating-point dynamic programming with a geometric tail correction, validated against the census windows of \cite{RiisPaterson2026}. The scripts are in the project repository, which is not yet public. [TO DECIDE: public repository.]
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the exact-arithmetic and numerical checks and to draft text. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

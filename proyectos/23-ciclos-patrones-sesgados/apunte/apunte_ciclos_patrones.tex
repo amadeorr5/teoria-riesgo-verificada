@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Win}{\mathrm{Win}}
+
+\title{Carreras de patrones con moneda casi justa\\[3pt]
+\large Cerca de $p=1/2$ no hay ciclos cortos\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje.
+\begin{itemize}
+\item Las Secciones~\ref{sec:juego}--\ref{sec:justa} exponen el marco de Riis y Paterson y resultados clásicos (Guibas--Odlyzko, Blom), y los citan.
+\item Las Secciones~\ref{sec:orden1}--\ref{sec:todo} contienen resultados propios del proyecto 23. Cada parte pasó por una revisión interna independiente.
+\end{itemize}
+Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+\section{El juego}\label{sec:juego}
+
+Cada jugador tira \emph{su propia} moneda, con $\Prob(1)=p$, y espera a ver su patrón. Gana el que lo ve primero, y los empates se sortean. Si $W_X$ es el tiempo de espera del patrón $X$,
+\[
+\Win_p(X>Y)=\Prob(W_X<W_Y)+\tfrac12\Prob(W_X=W_Y),
+\]
+con $W_X$ y $W_Y$ independientes. Decimos que $X$ \emph{le gana} a $Y$ si $\Win_p(X>Y)>1/2$.
+
+\begin{conexion}{No es el juego de Penney}
+En el juego de Penney los dos jugadores miran la \emph{misma} sucesión, y ahí hay ciclos aun con moneda justa. Acá cada uno tiene su moneda, los tiempos son independientes, y el resultado depende sólo de las \emph{leyes} de $W_X$ y $W_Y$.
+\end{conexion}
+
+Riis y Paterson~\cite{RP} prueban que con moneda justa la relación es un preorden total, así que no hay ciclos. Con moneda sesgada encuentran ciclos $A\to B\to C\to A$ en ventanas angostas de $p$; por ejemplo, uno con longitudes $(6,5,6)$ a distancia $0.0074$ de $1/2$. Su Pregunta~44 es doble: ¿hay ciclos para todo $p\ne1/2$?, y ¿cómo depende de $p$ la longitud mínima? Este apunte responde la segunda parte cerca de $p=1/2$.
+
+\section{Bordes, clases y perfiles}\label{sec:bordes}
+
+\begin{definicion}
+Sea $X$ un patrón de longitud $L$.
+\begin{itemize}
+\item Un \emph{borde} es un $b\in\{1,\dots,L\}$ tal que el prefijo de largo $b$ es igual al sufijo de largo $b$. $B(X)$ es el conjunto de bordes, y siempre incluye $L$.
+\item La \emph{clase} de $X$ es $(L,B(X))$.
+\item Para $b\in B(X)$, $d_b(X)=2\cdot(\text{unos del prefijo de largo }b)-b$ mide el exceso de unos sobre ceros.
+\item El \emph{perfil} de $X$ es su clase junto con los números $d_b(X)$.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}
+Las clases de longitud 3 son:
+\begin{itemize}
+\item $\{3\}$: $001,011,100,110$;
+\item $\{1,3\}$: $010,101$;
+\item $\{1,2,3\}$: $000,111$.
+\end{itemize}
+Dentro de $\{3\}$, $d_3(011)=d_3(110)=+1$ y $d_3(001)=d_3(100)=-1$, así que hay dos perfiles. En $\{1,3\}$, $101$ tiene $(d_3,d_1)=(1,1)$ y $010$ tiene $(-1,-1)$.
+\end{ejemplo}
+
+Con moneda $p$, la función generatriz de la cola es (Guibas--Odlyzko~\cite{GO}):
+\[
+\sum_{t\ge0}\Prob(W_X>t)z^t=\frac{\hat C(z)}{z^L+(1-z)\hat C(z)},\qquad
+\hat C(z)=\sum_{b\in B(X)}\frac{z^{L-b}}{\pi_b},
+\]
+donde $\pi_b$ es la probabilidad del prefijo de largo $b$. En $z=1$ queda $\E[W_X]=\sum_{b\in B}1/\pi_b$. La ley de $W_X$ depende sólo del perfil (Prop.~15 de~\cite{RP}).
+
+\begin{idea}
+Los bordes son ``autosolapamientos''. Si $X$ se solapa consigo mismo, un intento fallido deja parte del trabajo hecho, pero también hace que las apariciones vengan agrupadas, y eso sube la espera media. Con $p=1/2$, $\E[W]=\sum_{b\in B}2^b$: cuantos más bordes, más se espera.
+\end{idea}
+
+\section{Moneda justa: orden total}\label{sec:justa}
+
+Con $p=1/2$, la suma $\sum_{b\in B}2^b$ es una escritura en base 2, así que la media determina la clase. Blom~\cite{Blom} probó (Riis--Paterson lo reprueban coeficiente a coeficiente, Prop.~48) que media menor equivale a dominancia estocástica estricta. Por el Lema~49 de~\cite{RP}, la dominancia estricta da $\Win>1/2$ estricto. Conclusión:
+\begin{itemize}
+\item en $p=1/2$, $\Win=1/2$ si y sólo si los patrones son de la misma clase;
+\item si no, gana el de menor media.
+\end{itemize}
+
+\section{Primer orden dentro de una clase}\label{sec:orden1}
+
+Si $X$ e $Y$ son de la misma clase, en $p=1/2$ empatan. Para ver quién gana con $p=1/2+\varepsilon$ hay que mirar la derivada.
+
+\begin{proposicion}\label{prop:formula}
+Sean $W_1,W_2,W_3$ independientes con la ley común de la clase en $p=1/2$, y $V=W_1+W_2-W_3$. Entonces
+\[
+\frac{d}{dp}\Win_p(X>Y)\Big|_{1/2}=\sum_{b\in B}2^b\,q_b\,\bigl(d_b(X)-d_b(Y)\bigr),\qquad q_b=\Prob(V=b)+\Prob(V=b-1)>0 .
+\]
+\end{proposicion}
+
+\emph{Idea de la prueba.}
+\begin{enumerate}
+\item Derivar $1/\pi_b$ en $p=1/2$ da $-2^{b+1}d_b$. Al derivar la función generatriz queda una convolución con la ley de $W_1+W_2$.
+\item $\Win$ es una forma bilineal $\mathfrak B(f_X,f_Y)$ en las leyes, con $\mathfrak B(x,y)+\mathfrak B(y,x)=(\sum x)(\sum y)$. Por eso la derivada se separa en $g(X)-g(Y)$: un \emph{potencial}.
+\item Una suma por partes convierte $g$ en la fórmula de arriba, con $V$ apareciendo de manera natural.
+\end{enumerate}
+
+\begin{idea}
+Como la derivada es un potencial $g(X)-g(Y)$, el primer orden no puede generar ciclos, y lo mismo pasa con el orden cero. La única pregunta es si $g$ \emph{separa} los perfiles. Si dos perfiles tuvieran el mismo $g$, decidiría el segundo orden, que no es un potencial y sí podría generar ciclos.
+\end{idea}
+
+\section{De la fórmula al orden lexicográfico}\label{sec:lex}
+
+\begin{lema}[Lema C]\label{lema:C}
+Si $\kappa_b/\kappa_m\le\rho\,2^{b-m}$ para todos $b<m$ en $B$, con $\rho<32/13$, entonces el signo de $\sum_b\kappa_b\Delta d_b$ es el del $\Delta d_m$ con $m$ el mayor índice donde los $d$ difieren.
+\end{lema}
+
+La prueba separa dos casos según el período mínimo $\pi$ del prefijo de largo $m$.
+\begin{itemize}
+\item \textbf{No periódico} ($\pi>m/2$): los bordes son chicos, y los términos negativos suman a lo sumo $\frac34\rho$.
+\item \textbf{Periódico}: por Fine--Wilf, los bordes grandes son $m-t\pi$, y sus $d$ forman una progresión aritmética. Los negativos suman a lo sumo $\frac{13}{16}\rho$.
+\end{itemize}
+Como $\Delta d_m\ge2$, gana el término de arriba.
+
+\begin{idea}
+Los pesos $2^b$ crecen tan rápido que, salvo cancelaciones raras, el borde más largo decide. Las cancelaciones posibles (patrones periódicos) están controladas porque en ese caso los $d$ no son libres: los fija el período.
+\end{idea}
+
+\section{La ley de \texorpdfstring{$V$}{V} es casi plana}\label{sec:plana}
+
+El Lema~C necesita $q_b/q_m<32/13$. Alcanza con que $\Prob(V=v)$ sea casi constante en $0\le v\le L$.
+
+\begin{lema}[Lema Q$'$]
+Si $L\ge19$, $\max_{0\le v\le L}\Prob(V=v)<1.01\,\min_{0\le v\le L}\Prob(V=v)$.
+\end{lema}
+
+\emph{Idea de la prueba.}
+\begin{itemize}
+\item $\Prob(V=v)$ es una integral sobre $|z|=1$ de $F(z)^2F(1/z)z^{-v-1}$, con $F$ la f.g.p.\ de $W$.
+\item El denominador $D(x)=x^L+(1-x)\hat C(x)$ tiene un único cero $\zeta_0\approx1+1/\E W$ cerca del círculo unidad. Esto sale de Rouché, porque el polinomio de autocorrelación no se anula en $|w|\le10/19$.
+\item El residuo en $1/\zeta_0$ da $K\zeta_0^{v+1}$, que es casi constante en $v$.
+\item El resto, integrado en $|z|=1/(1+1/L)$, es relativamente de orden $L^54^{-L}$.
+\end{itemize}
+
+\begin{idea}
+$W$ es casi exponencial con media $\approx2^L$. Entonces $V$ tiene una densidad suave a escala $2^L$, y en una ventana de ancho $L$ no puede cambiar casi nada.
+\end{idea}
+
+Para $L\le20$ no hace falta este lema: se calcularon exactamente (en aritmética racional) todos los $q_b$ de las 714 clases con al menos dos perfiles. Se comprobó que $g$ separa los 8629 perfiles en el orden lexicográfico, y otro método exacto lo reprodujo.
+
+\section{El teorema}\label{sec:todo}
+
+\begin{teorema}
+Para cada $L$ hay $\eta_L>0$ tal que, si $1/2<p<1/2+\eta_L$ y $X,Y$ tienen longitud $\le L$, $X$ le gana a $Y$ si y sólo si:
+\begin{enumerate}[label=(\alph*)]
+\item $\E_{1/2}[W_X]<\E_{1/2}[W_Y]$, o
+\item son de la misma clase y $(d_L,d_{b_k},\dots,d_{b_1})(X)$ es lexicográficamente mayor que el de $Y$.
+\end{enumerate}
+Para $p$ apenas menor que $1/2$ vale lo mismo con (b) invertido.
+\end{teorema}
+
+\begin{corolario}
+Cerca de $1/2$ no hay ciclos entre patrones de longitud $\le L$. La longitud mínima $\ell(p)$ de un ciclo (con $\ell(p)=\infty$ si no hay ninguno) tiende a $\infty$ cuando $p\to1/2$.
+\end{corolario}
+
+\begin{ejemplo}
+Para longitud $\le3$ y $p$ apenas mayor que $1/2$, el orden de mejor a peor es el siguiente. Las clases van por media creciente, y dentro de cada clase decide (b):
+\begin{itemize}
+\item media 2 (longitud 1): $1$ le gana a $0$;
+\item media 4 (clase $\{2\}$): $01\sim10$;
+\item media 6 (clase $\{1,2\}$): $11$ le gana a $00$;
+\item media 8 (clase $\{3\}$): $011\sim110$ le ganan a $001\sim100$;
+\item media 10 (clase $\{1,3\}$): $101$ le gana a $010$;
+\item media 14 (clase $\{1,2,3\}$): $111$ le gana a $000$.
+\end{itemize}
+Los patrones de igual perfil, como $011$ y $110$, empatan para todo $p$.
+\end{ejemplo}
+
+\section{Lo que queda abierto}\label{sec:abierto}
+\begin{itemize}
+\item \textbf{Existencia de ciclos para todo $p\ne1/2$.} Por el corolario, una respuesta positiva necesita familias de longitud creciente.
+\item \textbf{$\eta_L$ explícito.} Numéricamente, el torneo cambia por primera vez en $\varepsilon\approx2^{-L}/(2(L-2))$. Ese primer cambio es una inversión de medias entre $0^{L-1}1$ y $101^{L-2}$, no un ciclo. La aproximación de Bradley--Terry ($\Win\approx\mu_Y/(\mu_X+\mu_Y)$) lo predice bien, y es transitiva.
+\item \textbf{Conjetura heurística:} $\ell(p)\asymp\log_2(1/|p-1/2|)$. El ciclo $(6,5,6)$ en $|p-1/2|\approx0.47\cdot2^{-6}$ es consistente con esta escala.
+\end{itemize}
+
+\section{Ejercicios}
+\begin{ejercicio}\label{ej:media}
+Calcular $\E[W]$ con $p=1/2$ para $011$, $101$ y $111$ usando $\sum_{b\in B}2^b$.
+\end{ejercicio}
+\begin{ejercicio}\label{ej:bilin}
+Probar que $\mathfrak B(x,y)+\mathfrak B(y,x)=(\sum x)(\sum y)$, con $\mathfrak B(x,y)=\sum_{s<t}x_sy_t+\frac12\sum_tx_ty_t$, y deducir que $\Win(X>Y)+\Win(Y>X)=1$.
+\end{ejercicio}
+\begin{ejercicio}\label{ej:pos}
+Mostrar que $\Prob(W_X=n)>0$ para todo $n\ge L$.
+\end{ejercicio}
+\begin{ejercicio}\label{ej:bt}
+Mostrar que la relación ``$\mu_X<\mu_Y$'' inducida por $\Win=\mu_Y/(\mu_X+\mu_Y)$ es transitiva. ¿Por qué entonces un ciclo necesita que la ley de $W$ no sea exponencial?
+\end{ejercicio}
+\begin{ejercicio}\label{ej:per}
+Para $X=010101$ listar los bordes y verificar que los grandes son $m-t\pi$ con $\pi=2$, como en el Lema~C.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+\textbf{\ref{ej:media}.} $011$: $B=\{3\}$, media $8$. $101$: $B=\{1,3\}$, media $10$. $111$: $B=\{1,2,3\}$, media $14$.
+
+\textbf{\ref{ej:bilin}.} Sumando, cada par $s\ne t$ aparece una vez como $x_sy_t$, y la diagonal aparece dos veces con peso $\frac12$. Con leyes de masa 1 queda $1$.
+
+\textbf{\ref{ej:pos}.} La cadena $c^{n-L}X$ con $c\ne X_1$. Una aparición anterior de $X$ empezaría con $c$, y una que empiece dentro de $X$ terminaría después de $n$.
+
+\textbf{\ref{ej:bt}.} $X$ le gana a $Y$ si y sólo si $\mu_X<\mu_Y$, que es un orden. Si $\Win$ fuera función sólo de las medias de esa manera, no habría ciclos; el ciclo tiene que venir de la forma de las leyes.
+
+\textbf{\ref{ej:per}.} Bordes $\{2,4,6\}$ (el $6$ es $L$). Con $m=6$ y $\pi=2$: $6-2=4$ y $6-4=2$.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{RP} S. Riis y M. Paterson, \emph{Coin flipping and waiting times paradoxes: Why fair coins are exceptional}, arXiv:2601.16580v2 (2026).
+\bibitem{GO} L. J. Guibas y A. M. Odlyzko, \emph{String overlaps, pattern matching, and nontransitive games}, J. Combin. Theory Ser. A 30(2) (1981) 183--208, doi:10.1016/0097-3165(81)90005-4.
+\bibitem{Blom} G. Blom, \emph{On the stochastic ordering of waiting times for patterns in sequences of random digits}, J. Appl. Probab. 21(4) (1984) 730--737, doi:10.2307/3213691.
+\end{thebibliography}
+}
+
+\end{document}

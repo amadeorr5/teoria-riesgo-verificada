@@ -1,0 +1,8 @@
+L=4: eta_L ~ 1.2200e-02 (2^L eta = 0.195); primer par que cruza ('0001', '1011')
+   primer ciclo en el barrido: None
+L=5: eta_L ~ 4.4854e-03 (2^L eta = 0.144); primer par que cruza ('00001', '10111')
+   primer ciclo en el barrido: None
+L=6: eta_L ~ 1.7893e-03 (2^L eta = 0.115); primer par que cruza ('000001', '101111')
+   primer ciclo en el barrido: None
+L=7: eta_L ~ 7.4280e-04 (2^L eta = 0.095); primer par que cruza ('0000001', '1011111')
+   primer ciclo en el barrido: None
