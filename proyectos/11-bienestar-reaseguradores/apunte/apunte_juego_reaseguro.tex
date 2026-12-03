@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+% paleta (Okabe-Ito)
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{ccuatro}{HTML}{CC79A7}
+\definecolor{cgris}{HTML}{9E9E9E}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Competencia entre reaseguradores y bienestar en equilibrio\\[3pt]
+\large Utilidad exponencial, mejor respuesta, un cuadrado perfecto y un juego de dos capas\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene resultados de investigación propios (proyecto 11): la
+identidad de cuadrado perfecto (Proposición~\ref{prop:cuadrado}), la forma cerrada del exponente en
+equilibrio (Corolario~\ref{cor:cerrada}) y la demostración de que el bienestar de los dos
+reaseguradores baja con la competencia (Teorema~\ref{thm:bienestar}). Pasaron una ronda de revisión
+interna, no una revisión externa. La parte algebraica está verificada en Lean~4 con Mathlib; el
+modelo estocástico, las ecuaciones HJB y los teoremas de verificación se toman del paper de Liang,
+Xia y Zou~\cite{LXZ2024}. Los números se calcularon en Python (sympy y mpmath). Uso punto decimal,
+igual que en el código.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{El problema}\label{sec:problema}
+% =====================================================================
+
+\begin{idea}
+Una aseguradora compra reaseguro proporcional a dos reaseguradoras. Cada reaseguradora fija su
+precio, pero además le importa cómo le va \emph{comparada con la otra}. Cuanto más le importa la
+comparación, más agresiva compite: baja precios. ¿Eso es bueno o malo para las reaseguradoras?
+Intuitivamente malo: compiten por el mismo cliente y se comen el margen. El paper lo afirmó con
+gráficos; acá lo demostramos.
+\end{idea}
+
+Liang, Xia y Zou~\cite{LXZ2024} plantean un \emph{juego de dos capas}:
+\begin{itemize}
+\item \textbf{Capa de arriba (Stackelberg).} Las reaseguradoras $i=1,2$ eligen su recargo de
+seguridad $\theta_i>0$; la aseguradora, viendo los precios, elige cuánto ceder a cada una.
+\item \textbf{Capa de abajo (Nash).} Las dos reaseguradoras compiten entre sí: la reaseguradora $i$
+maximiza la utilidad esperada de su \emph{desempeño relativo} $X_i-\lambda X_j$, donde $X_i$ es su
+excedente y $\lambda\ge0$ es su \emph{grado de competencia}.
+\end{itemize}
+En la Sección~3 de la versión arXiv~\cite{LXZ2024arxiv} los autores demuestran que el valor de la
+aseguradora sube con la competencia y escriben que conjeturan que el bienestar de las reaseguradoras
+baja, cosa que confirman numéricamente en la Sección~4. Este apunte arma las herramientas para
+demostrarlo.
+
+% =====================================================================
+\section{El modelo}\label{sec:modelo}
+% =====================================================================
+
+La pérdida agregada de la aseguradora es un movimiento browniano con deriva:
+$dL_t=\mu\,dt+\sigma\,dW_t$. La aseguradora cede las proporciones $p_1,p_2$ y paga primas por
+principio de varianza:
+\[
+c_i=\mu\,p_i+\theta_i\,\sigma^2p_i^2 .
+\]
+El primer término es la pérdida esperada cedida; el segundo es el recargo, proporcional a la
+varianza cedida. Todos tienen utilidad exponencial $U(x)=-\frac1\delta e^{-\delta x}$, con aversiones
+al riesgo $\delta_0$ (aseguradora), $\delta_1,\delta_2$ (reaseguradoras).
+
+La reaseguradora $i$ cobra $c_i$ y paga $p_i\,dL$, así que su excedente tiene deriva
+$c_i-\mu p_i=\theta_i\sigma^2p_i^2$ y volatilidad $\sigma p_i$ (con signo negativo, que no importa).
+Su desempeño relativo $Y_i=X_i-\lambda_jX_j$ tiene
+\begin{equation}\label{eq:Y}
+\text{deriva }\ \sigma^2\big(\theta_ip_i^2-\lambda_j\theta_jp_j^2\big),\qquad
+\text{volatilidad }\ \sigma\big(p_i-\lambda_jp_j\big).
+\end{equation}
+
+\begin{obs}
+El paper define $Y_i=X_i-\lambda_iX_j$ pero en las fórmulas usa $\lambda_j$. Seguimos las fórmulas.
+Todo lo que sigue es simétrico en $\lambda_1,\lambda_2$, así que no cambia nada.
+\end{obs}
+
+\subsection{Utilidad exponencial con estrategias constantes}
+
+\begin{lema}\label{lem:expo}
+Si $dY=b\,dt+c\,dW$ con $b,c$ constantes e $Y_t=y$, entonces
+\[
+\E\Big[-\tfrac1\delta e^{-\delta Y_T}\Big]=-\tfrac1\delta\exp\Big(-\delta y+(T-t)\big(-\delta b+\tfrac12\delta^2c^2\big)\Big).
+\]
+\end{lema}
+
+\begin{proof}
+$Y_T=y+b(T-t)+c(W_T-W_t)$ es normal con media $y+b(T-t)$ y varianza $c^2(T-t)$, y
+$\E e^{-\delta N}=e^{-\delta m+\delta^2v/2}$ si $N\sim\mathcal N(m,v)$.
+\end{proof}
+
+\begin{idea}[: por qué la utilidad exponencial simplifica todo]
+El valor no depende del nivel $y$ más que por el factor $e^{-\delta y}$. Maximizar la utilidad es
+minimizar la \emph{tasa} $-\delta b+\frac12\delta^2c^2$: deriva castigada por varianza, al estilo
+media-varianza. Con estrategias que varían en el tiempo, la ecuación HJB dice lo mismo, punto a
+punto en el tiempo (\cite{Pham2009}, cap.~3; \cite{Oksendal2003}, cap.~11).
+\end{idea}
+
+\subsection{La aseguradora}
+
+Con el mismo razonamiento, la aseguradora (que retiene $1-p_1-p_2$ del riesgo y paga $c_1+c_2$)
+minimiza $\sigma^2\big[\delta_0(\theta_1p_1^2+\theta_2p_2^2)+\tfrac12\delta_0^2(1-p_1-p_2)^2\big]$, y
+el óptimo (Teorema~3.1 de \cite{LXZ2024}; Ejercicio~\ref{ej:aseguradora}) es
+\begin{equation}\label{eq:p}
+p_i=\frac{\delta_0\theta_j}{D},\qquad D=\delta_0\theta_1+\delta_0\theta_2+2\theta_1\theta_2 .
+\end{equation}
+La reaseguradora más cara recibe menos: $p_1/p_2=\theta_2/\theta_1$.
+
+\subsection{La tasa de la reaseguradora}
+
+Reemplazando \eqref{eq:p} en \eqref{eq:Y} y usando el Lema~\ref{lem:expo}, el valor de la reaseguradora
+$i$ es $-\frac1{\delta_i}\exp(-\delta_iy+f_i)$ con $f_i=\sigma^2(T-t)\,r$, donde, con la notación
+corta $t=\theta_i$ (su recargo), $x=\theta_j$ (el del rival), $k=\lambda_j$, $\delta=\delta_i$,
+$a=\delta_0$:
+\begin{equation}\label{eq:tasa}
+r(t;x)=-\delta\big(t\,p_i^2-k\,x\,p_j^2\big)+\tfrac12\delta^2\big(p_i-k\,p_j\big)^2,\qquad
+p_i=\frac{ax}{D},\ p_j=\frac{at}{D},\ D=at+ax+2tx .
+\end{equation}
+La reaseguradora quiere $f_i$ lo más chico posible (así $V_i$ es más alto): elige $t$ para
+\emph{minimizar} $r(t;x)$. Desarrollando,
+\begin{equation}\label{eq:tasa2}
+r(t;x)=\frac{a^2\delta\,(x-kt)}{D^2}\Big[-tx+\tfrac12\delta(x-kt)\Big].
+\end{equation}
+
+% =====================================================================
+\section{La mejor respuesta y un cuadrado perfecto}\label{sec:cuadrado}
+% =====================================================================
+
+El paper obtiene la mejor respuesta ``con un cálculo largo'' (ecuación~(3.5) de \cite{LXZ2024arxiv}):
+\begin{equation}\label{eq:phi}
+\varphi(x)=\frac{N(x)}{E(x)},\quad N(x)=(a+2\delta)x^2+(1+k)a\delta x,\quad
+E(x)=2x^2+\big((1+2k)a+2k\delta\big)x+k(1+k)a\delta .
+\end{equation}
+Hay una forma más transparente de verlo. Sean
+\[
+B=a(1+k)+2x,\qquad C=a\delta(1+k)+2(a+\delta)x,\qquad m(x)=-\frac{a^2\delta\,x^2}{2BC}.
+\]
+
+\begin{proposicion}[Cuadrado perfecto]\label{prop:cuadrado}
+Para todo $t>0$,
+\[
+r(t;x)-m(x)=\frac{a^2\delta\,\big(t\,E(x)-N(x)\big)^2}{2\,B\,D^2\,C}\ \ge0 .
+\]
+Por lo tanto $\varphi(x)$ es el \emph{único} minimizador global de $r(\cdot;x)$ y el mínimo vale $m(x)$.
+\end{proposicion}
+
+\begin{proof}
+Es una identidad entre funciones racionales: multiplicando por los denominadores queda una identidad
+polinomial en $(a,\delta,k,t,x)$, que se verifica expandiendo (lo hicimos con sympy y en Lean). Como
+$B,C,D>0$, la diferencia es $\ge0$ y vale $0$ sólo si $t\,E(x)=N(x)$.
+\end{proof}
+
+\begin{idea}[: completar cuadrados]
+Es la misma idea que $at^2+bt+c=a(t+\frac b{2a})^2+c-\frac{b^2}{4a}$, pero con una función racional.
+Escribir ``objetivo $=$ mínimo $+$ cuadrado'' da tres cosas a la vez: dónde está el mínimo, que es
+único y global (no sólo un punto crítico), y cuánto vale.
+\end{idea}
+
+\begin{ejemplo}[Parámetros del paper]\label{ej:default}
+Con $\delta_0=5$, $\delta_1=4$, $\lambda_2=0.7$ (reaseguradora~1, $k=0.7$) y el rival en $x=4$:
+$\varphi_1(4)=2.72583$ y $m(4)=-0.457404$. La Figura~\ref{fig:tasa} muestra $r(\cdot;4)$: toca la
+recta $m(4)$ sólo en $\varphi_1(4)$. Algunos valores: $r(1;4)=0.788$, $r(2;4)=-0.344$,
+$r(3;4)=-0.448$, $r(4;4)=-0.315$.
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[declare function={
+  DD(\t)=5*\t+5*4+2*\t*4; PI(\t)=5*4/DD(\t); PJ(\t)=5*\t/DD(\t);
+  rr(\t)=-4*(\t*PI(\t)^2-0.7*4*PJ(\t)^2)+8*(PI(\t)-0.7*PJ(\t))^2;}]
+\begin{axis}[apunte, width=0.7\textwidth, height=5.4cm, xmin=0.5, xmax=8, ymin=-0.6, ymax=1.6,
+  xlabel={recargo propio $t=\theta_1$}, ylabel={$r(t;4)$}, legend pos=north east]
+\addplot[cuno, very thick, domain=0.5:8, samples=200] {rr(x)};
+\addlegendentry{tasa $r(t;4)$}
+\addplot[ctres, dashed, thick, domain=0.5:8] {-0.457404};
+\addlegendentry{mínimo $m(4)=-0.4574$}
+\addplot[only marks, mark=*, mark size=2pt, black] coordinates {(2.72583,-0.457404)};
+\end{axis}
+\end{tikzpicture}
+\caption{Ejemplo~\ref{ej:default}: la tasa de la reaseguradora~1 como función de su propio recargo,
+con el rival en $\theta_2=4$. El mínimo está en $\varphi_1(4)=2.7258$.}
+\label{fig:tasa}
+\end{figure}
+
+\begin{corolario}[Forma cerrada]\label{cor:cerrada}
+En un equilibrio $(\theta_1^*,\theta_2^*)$ con recargos constantes, $\theta_i^*=\varphi_i(\theta_j^*)$, y
+\[
+f_i^*(t)=\sigma^2(T-t)\,m_i(\theta_j^*)=-\frac{\sigma^2\delta_0^2\delta_i(\theta_j^*)^2(T-t)}
+{2\big(\delta_0(1+\lambda_j)+2\theta_j^*\big)\big(\delta_0\delta_i(1+\lambda_j)+2(\delta_0+\delta_i)\theta_j^*\big)}.
+\]
+\end{corolario}
+
+\begin{conexion}[Conexión: la fórmula impresa]
+En la Sección~4.2 de \cite{LXZ2024arxiv}, la expresión de $f_i^*$ tiene un factor $\delta_0$ dentro
+del corchete de \eqref{eq:tasa2} y uno menos afuera:
+$\frac{\delta_0\delta_i(\cdot)}{D^2}\big[-\delta_0\theta_i^*\theta_j^*+\dots\big]$. La diferencia con la
+forma cerrada es
+\[
+\frac{\sigma^2\delta_0\delta_i^2(\delta_0-1)(\theta_j^*-\lambda_j\theta_i^*)^2}{2(D^*)^2}(T-t),
+\]
+que se anula si $\delta_0=1$. Las Figuras~12--13 del paper coinciden con la expresión impresa. Con la
+forma cerrada, en los parámetros del paper las curvas también son crecientes, así que la conclusión
+cualitativa del paper no cambia (Figura~\ref{fig:bienestar}).
+\end{conexion}
+
+% =====================================================================
+\section{El equilibrio}\label{sec:equilibrio}
+% =====================================================================
+
+Un equilibrio es un par $(\theta_1^*,\theta_2^*)$ de mejores respuestas mutuas:
+$\theta_1^*=\varphi_1(\theta_2^*)$ con $k=\lambda_2$, y $\theta_2^*=\varphi_2(\theta_1^*)$ con $k=\lambda_1$.
+Gráficamente es el cruce de dos curvas (Figura~\ref{fig:cruce}).
+
+\begin{lema}\label{lem:mono}
+Para $a,\delta,k,x>0$:
+\begin{enumerate}[label=(\roman*)]
+\item $\varphi$ es estrictamente creciente en $x$;
+\item $\varphi$ es estrictamente decreciente en $k$;
+\item $\varphi(x)/x$ es estrictamente decreciente en $x$;
+\item $m$ es estrictamente creciente en $k$ y estrictamente decreciente en $x$.
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+(i) está en la demostración del Teorema~3.3 de \cite{LXZ2024arxiv}. Para (ii),
+$\partial_k\varphi=-xP_1/E^2$ con
+$P_1=a^2\delta^2(1+k)^2+2a^2\delta(1+k)x+2a^2x^2+4a\delta^2(1+k)x+4a\delta x^2+4\delta^2x^2$, todos
+los coeficientes positivos. Para (iii), $\varphi(x)/x=\big((a+2\delta)x+(1+k)a\delta\big)/E(x)$ y su
+derivada es $-P_2/E^2$ con $P_2=a^2\delta(1+k)^2+4a\delta(1+k)x+2ax^2+4\delta x^2$. Para (iv),
+\[
+m=-\frac{a^2\delta}{2\big(a(1+k)/x+2\big)\big(a\delta(1+k)/x+2(a+\delta)\big)}:
+\]
+si $k$ sube, el denominador sube y $m$ sube (se acerca a $0$); si $x$ sube, el denominador baja y
+$m$ baja.
+\end{proof}
+
+\begin{idea}[: leer el lema]
+(i): si el rival cobra más, yo también puedo cobrar más (los precios son \emph{complementos
+estratégicos}). (ii): si me importa más ganarle al rival, cobro menos. (iv): mi tasa óptima es
+peor (más alta) cuando el rival cobra menos o cuando me importa más la comparación.
+\end{idea}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[declare function={
+  phiu(\x)=((5+8)*\x^2+(1.7)*20*\x)/(2*\x^2+((1+1.4)*5+1.4*4)*\x+0.7*1.7*20);
+  phid(\x,\k)=((5+12)*\x^2+(1+\k)*30*\x)/(2*\x^2+((1+2*\k)*5+2*\k*6)*\x+\k*(1+\k)*30);}]
+\begin{axis}[apunte, width=0.62\textwidth, height=6cm, xmin=0, xmax=6, ymin=0, ymax=7,
+  xlabel={$\theta_1$}, ylabel={$\theta_2$}, legend pos=north west]
+\addplot[cuno, very thick, domain=0.01:12, samples=200, variable=\t] ({phiu(\t)},{\t});
+\addlegendentry{$\theta_1=\varphi_1(\theta_2)$, $\lambda_2=0.7$}
+\addplot[ctres, very thick, domain=0.01:6, samples=200] {phid(x,0.3)};
+\addlegendentry{$\theta_2=\varphi_2(\theta_1)$, $\lambda_1=0.3$}
+\addplot[ctres, thick, dashed, domain=0.01:6, samples=200] {phid(x,0.6)};
+\addlegendentry{$\theta_2=\varphi_2(\theta_1)$, $\lambda_1=0.6$}
+\addplot[only marks, mark=*, mark size=2pt, black] coordinates {(2.72498,3.99767) (1.87263,2.13892)};
+\end{axis}
+\end{tikzpicture}
+\caption{Curvas de mejor respuesta con $\delta=(5,4,6)$ y $\lambda_2=0.7$. Al subir $\lambda_1$ de
+$0.3$ a $0.6$ la curva de la reaseguradora~2 baja, y el equilibrio pasa de $(2.725,3.998)$ a
+$(1.873,2.139)$: bajan los dos recargos.}
+\label{fig:cruce}
+\end{figure}
+
+% =====================================================================
+\section{La competencia baja el bienestar de las dos}\label{sec:bienestar}
+% =====================================================================
+
+\begin{teorema}\label{thm:bienestar}
+Sean $\delta_0,\delta_1,\delta_2,\lambda_2>0$ y $0<\lambda_1<\lambda_1'$, con equilibrios
+$(\theta_1^*,\theta_2^*)$ para $\lambda_1$ y $(\theta_1^{*\prime},\theta_2^{*\prime})$ para $\lambda_1'$.
+Entonces
+\begin{enumerate}[label=(\alph*)]
+\item $\theta_1^{*\prime}<\theta_1^*$ y $\theta_2^{*\prime}<\theta_2^*$;
+\item $f_1^{*\prime}>f_1^*$ y $f_2^{*\prime}>f_2^*$ en $[0,T)$: los valores de equilibrio de las dos
+reaseguradoras bajan estrictamente.
+\end{enumerate}
+Lo mismo si sube $\lambda_2$ con $\lambda_1$ fijo.
+\end{teorema}
+
+\begin{proof}
+$\theta_1^*$ es punto fijo de $\psi(t)=\varphi_1(\varphi_2(t;\lambda_1))$, y $\theta_1^{*\prime}$ de
+$\psi'(t)=\varphi_1(\varphi_2(t;\lambda_1'))$. Por el Lema~\ref{lem:mono}(ii) y (i), $\psi'<\psi$.
+Además
+\[
+\frac{\psi(t)}{t}=\frac{\varphi_1(u)}{u}\cdot\frac{\varphi_2(t;\lambda_1)}{t},\qquad u=\varphi_2(t;\lambda_1),
+\]
+es un producto de dos funciones decrecientes y positivas de $t$ (por (iii), y porque $u$ crece con $t$):
+es decreciente. Si fuera $\theta_1^{*\prime}\ge\theta_1^*$,
+\[
+1=\frac{\psi'(\theta_1^{*\prime})}{\theta_1^{*\prime}}<\frac{\psi(\theta_1^{*\prime})}{\theta_1^{*\prime}}
+\le\frac{\psi(\theta_1^*)}{\theta_1^*}=1,
+\]
+absurdo. Así $\theta_1^{*\prime}<\theta_1^*$ y
+$\theta_2^{*\prime}=\varphi_2(\theta_1^{*\prime};\lambda_1')<\varphi_2(\theta_1^{*\prime};\lambda_1)<\varphi_2(\theta_1^*;\lambda_1)=\theta_2^*$.
+
+Para (b), por el Corolario~\ref{cor:cerrada}: $f_1^*\propto m_1(\theta_2^*,\lambda_2)$, y $\theta_2^*$
+bajó, así que $m_1$ sube. $f_2^*\propto m_2(\theta_1^*,\lambda_1)$: $\theta_1^*$ bajó y $\lambda_1$
+subió, y las dos cosas suben $m_2$.
+\end{proof}
+
+\begin{idea}[: el truco de $\psi(t)/t$]
+Para comparar puntos fijos de dos funciones, alcanza con que una esté por debajo de la otra y que
+$\psi(t)/t$ cruce el nivel $1$ una sola vez, de arriba hacia abajo. Es el mismo argumento que da
+unicidad del equilibrio: $\psi(t)/t$ va de $1/(\lambda_1\lambda_2)$ (cerca de $0$) a $0$ (en
+infinito), así que cruza $1$ exactamente una vez si $\lambda_1\lambda_2<1$.
+\end{idea}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.75\textwidth, height=6cm, xmin=0, xmax=1.02, ymin=-1.1, ymax=0,
+  xlabel={$\lambda_1$}, ylabel={$f_i^*/(\sigma^2(T-t))$}, legend pos=south east, legend columns=2]
+\addplot[cuno, very thick] coordinates {(0.0500,-0.66406) (0.0975,-0.62328) (0.1450,-0.58308) (0.1925,-0.54356) (0.2400,-0.50483) (0.2875,-0.46698) (0.3350,-0.43012) (0.3825,-0.39434) (0.4300,-0.35974) (0.4775,-0.32642) (0.5250,-0.29445) (0.5725,-0.26391) (0.6200,-0.23489) (0.6675,-0.20744) (0.7150,-0.18163) (0.7625,-0.15749) (0.8100,-0.13506) (0.8575,-0.11438) (0.9050,-0.09546) (0.9525,-0.07830) (1.0000,-0.06292)};
+\addlegendentry{$f_1^*$, forma cerrada}
+\addplot[cuno, thick, dashed] coordinates {(0.0500,-0.96493) (0.0975,-0.91060) (0.1450,-0.85666) (0.1925,-0.80323) (0.2400,-0.75045) (0.2875,-0.69847) (0.3350,-0.64741) (0.3825,-0.59742) (0.4300,-0.54865) (0.4775,-0.50123) (0.5250,-0.45531) (0.5725,-0.41102) (0.6200,-0.36850) (0.6675,-0.32787) (0.7150,-0.28925) (0.7625,-0.25274) (0.8100,-0.21845) (0.8575,-0.18647) (0.9050,-0.15687) (0.9525,-0.12972) (1.0000,-0.10508)};
+\addlegendentry{$f_1^*$, expresión impresa}
+\addplot[cdos, very thick] coordinates {(0.0500,-0.69254) (0.0975,-0.64847) (0.1450,-0.60523) (0.1925,-0.56289) (0.2400,-0.52157) (0.2875,-0.48137) (0.3350,-0.44237) (0.3825,-0.40468) (0.4300,-0.36838) (0.4775,-0.33355) (0.5250,-0.30027) (0.5725,-0.26861) (0.6200,-0.23862) (0.6675,-0.21036) (0.7150,-0.18387) (0.7625,-0.15918) (0.8100,-0.13631) (0.8575,-0.11528) (0.9050,-0.09609) (0.9525,-0.07873) (1.0000,-0.06319)};
+\addlegendentry{$f_2^*$, forma cerrada}
+\addplot[cdos, thick, dashed] coordinates {(0.0500,-1.06771) (0.0975,-1.00418) (0.1450,-0.94144) (0.1925,-0.87963) (0.2400,-0.81891) (0.2875,-0.75944) (0.3350,-0.70135) (0.3825,-0.64481) (0.4300,-0.58997) (0.4775,-0.53697) (0.5250,-0.48594) (0.5725,-0.43702) (0.6200,-0.39034) (0.6675,-0.34599) (0.7150,-0.30409) (0.7625,-0.26472) (0.8100,-0.22796) (0.8575,-0.19388) (0.9050,-0.16251) (0.9525,-0.13391) (1.0000,-0.10810)};
+\addlegendentry{$f_2^*$, expresión impresa}
+\end{axis}
+\end{tikzpicture}
+\caption{Exponente de equilibrio dividido por $\sigma^2(T-t)$ en función de $\lambda_1$, con
+$\delta=(5,4,6)$ y $\lambda_2=0.7$. Las cuatro curvas son crecientes: $V_i^*$ baja con la competencia.
+(Las figuras del paper dividen además por $\delta_0=5$.)}
+\label{fig:bienestar}
+\end{figure}
+
+\begin{ejemplo}[Cuando la expresión impresa no es creciente]\label{ej:otro}
+Con $\delta=(0.2,1,1)$ y $\lambda_2=0.5$, para la reaseguradora~1 y $\lambda_1$ de $0.05$ a $0.95$:
+la forma cerrada dividida por $\sigma^2(T-t)$ sube de $-0.003228$ a $-0.001906$, como exige el
+Teorema~\ref{thm:bienestar}; la expresión impresa es positiva y baja de $0.007769$ a $0.004833$.
+Con $\delta_0=0.2$ el factor $\delta_0-1$ de la diferencia pesa mucho.
+\end{ejemplo}
+
+\begin{obs}[Qué compara ``bienestar'']
+Igual que en el paper, se compara $V_i^*(t,y)$ en el mismo $y$. Como $y$ es el desempeño relativo
+$X_i-\lambda X_j$, su significado cambia con $\lambda$: el teorema no compara a la reaseguradora con
+el mismo excedente propio.
+\end{obs}
+
+\begin{obs}[Formalización]
+En Lean~4 con Mathlib (archivo \texttt{Bienestar.lean}): la identidad de la
+Proposición~\ref{prop:cuadrado} y la unicidad del minimizador (\texttt{tasa\_sub\_m},
+\texttt{minimizador\_unico}), el Lema~\ref{lem:mono} y el Teorema~\ref{thm:bienestar}
+(\texttt{equilibrio\_decrece}, \texttt{bienestar\_decrece}). Fuera de Lean quedan el modelo, las
+ecuaciones HJB y la verificación (Teoremas~3.1--3.2 de \cite{LXZ2024arxiv}).
+\end{obs}
+
+% =====================================================================
+\section{Para seguir estudiando}\label{sec:libros}
+% =====================================================================
+
+\begin{itemize}
+\item Pham~\cite{Pham2009}, cap.~3 (\emph{The classical PDE approach to dynamic programming}):
+ecuación HJB y teoremas de verificación, con ejemplos de utilidad exponencial.
+\item Øksendal~\cite{Oksendal2003}, cap.~11 (\emph{Application to Stochastic Control}): la versión
+compacta de lo mismo, después de los capítulos de Itô.
+\item Kaas, Goovaerts, Dhaene y Denuit~\cite{Kaas2008}, cap.~1 (\emph{Utility theory and insurance}) y
+cap.~5 (\emph{Premium principles and Risk measures}): utilidad exponencial y principio de varianza.
+\item Chen y Shen~\cite{ChenShen2018}: el juego de Stackelberg aseguradora--reaseguradora en tiempo
+continuo, base del modelo de dos capas.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}\label{sec:ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:aseguradora}
+Minimizá $\delta_0(\theta_1p_1^2+\theta_2p_2^2)+\tfrac12\delta_0^2(1-p_1-p_2)^2$ en $(p_1,p_2)$ y
+obtené \eqref{eq:p}.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:derivada0}
+Mostrá que $\varphi(0)=0$ y $\varphi'(0)=1/k$. Deducí que $\psi(t)/t\to1/(\lambda_1\lambda_2)$ cuando
+$t\to0$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:limite}
+Calculá $\lim_{x\to\infty}\varphi(x)$. ¿Por qué eso implica que $\psi(t)/t\to0$?
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:delta1}
+Mostrá que si $\delta_0=1$ la expresión impresa y la forma cerrada \eqref{eq:tasa2} coinciden.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:minimo}
+Con los datos del Ejemplo~\ref{ej:default}, verificá $m(4)$ a mano: calculá $B$, $C$ y
+$-a^2\delta x^2/(2BC)$.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:aseguradora}.} Las condiciones de primer orden son $2\theta_ip_i=\delta_0(1-P)$ con
+$P=p_1+p_2$, o sea $p_i=\delta_0(1-P)/(2\theta_i)$. Sumando,
+$P=\delta_0(1-P)\frac{\theta_1+\theta_2}{2\theta_1\theta_2}$, de donde
+$1-P=\frac{2\theta_1\theta_2}{D}$ y $p_i=\frac{\delta_0}{2\theta_i}\cdot\frac{2\theta_1\theta_2}{D}=\frac{\delta_0\theta_j}{D}$.
+La función es estrictamente convexa, así que es el mínimo.
+
+\textbf{\ref{ej:derivada0}.} $N(0)=0$ y $E(0)=k(1+k)a\delta>0$, así que $\varphi(0)=0$ y
+$\varphi'(0)=N'(0)/E(0)=(1+k)a\delta/(k(1+k)a\delta)=1/k$. Entonces
+$\psi(t)/t\to\varphi_1'(0)\varphi_2'(0)=\frac1{\lambda_2}\cdot\frac1{\lambda_1}$.
+
+\textbf{\ref{ej:limite}.} $\varphi(x)\to(a+2\delta)/2$. Como $\psi$ es acotada, $\psi(t)/t\to0$. Junto
+con el ejercicio anterior y que $\psi(t)/t$ es decreciente: hay un punto fijo positivo si y sólo si
+$1/(\lambda_1\lambda_2)>1$, y es único.
+
+\textbf{\ref{ej:delta1}.} Con $a=1$, el corchete impreso $-a\theta_i\theta_j+\dots$ es $-\theta_i\theta_j+\dots$ y
+el factor de afuera $a\delta$ es igual a $a^2\delta$. Es también el factor $\delta_0-1=0$ de la
+diferencia.
+
+\textbf{\ref{ej:minimo}.} $a=5$, $\delta=4$, $k=0.7$, $x=4$: $B=5\cdot1.7+8=16.5$,
+$C=20\cdot1.7+2\cdot9\cdot4=34+72=106$, y $m=-\frac{25\cdot4\cdot16}{2\cdot16.5\cdot106}=-\frac{1600}{3498}=-0.457404$.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Chen and Shen(2018)]{ChenShen2018}
+Lv Chen and Yang Shen.
+\newblock On a new paradigm of optimal reinsurance: a stochastic {S}tackelberg differential game
+between an insurer and a reinsurer.
+\newblock \emph{ASTIN Bulletin}, 48(2):905--960, 2018.
+\newblock \doi{10.1017/asb.2018.3}.
+
+\bibitem[Kaas et~al.(2008)]{Kaas2008}
+Rob Kaas, Marc Goovaerts, Jan Dhaene, and Michel Denuit.
+\newblock \emph{Modern Actuarial Risk Theory}.
+\newblock Springer, Berlin, Heidelberg, 2008.
+\newblock \doi{10.1007/978-3-540-70998-5}.
+
+\bibitem[Liang et~al.(2024a)]{LXZ2024}
+Zongxia Liang, Yi Xia, and Bin Zou.
+\newblock A two-layer stochastic game approach to reinsurance contracting and competition.
+\newblock \emph{Insurance: Mathematics and Economics}, 119:226--237, 2024.
+\newblock \doi{10.1016/j.insmatheco.2024.09.002}.
+
+\bibitem[Liang et~al.(2024b)]{LXZ2024arxiv}
+Zongxia Liang, Yi Xia, and Bin Zou.
+\newblock A two-layer stochastic game approach to reinsurance contracting and competition.
+\newblock Versión aceptada, arXiv:2405.06235, 2024. Los números de ecuaciones, enunciados y figuras
+de este apunte son los de esta versión.
+
+\bibitem[{\O}ksendal(2003)]{Oksendal2003}
+Bernt {\O}ksendal.
+\newblock \emph{Stochastic Differential Equations}.
+\newblock Universitext. Springer, Berlin, Heidelberg, 2003.
+\newblock \doi{10.1007/978-3-642-14394-6}.
+
+\bibitem[Pham(2009)]{Pham2009}
+Huy{\^e}n Pham.
+\newblock \emph{Continuous-time Stochastic Control and Optimization with Financial Applications}.
+\newblock Stochastic Modelling and Applied Probability. Springer, Berlin, Heidelberg, 2009.
+\newblock \doi{10.1007/978-3-540-89500-8}.
+
+\end{thebibliography}
+}
+
+\end{document}

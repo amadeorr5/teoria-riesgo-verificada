@@ -1,0 +1,211 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cx}{\preceq_{\mathrm{cx}}}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+
+\title[Convex-order comparative statics of AFPO risk sharing]{DRAFT --- Convex-order comparative statics of actuarially fair Pareto-optimal risk sharing: a counterexample and a two-participant characterisation}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Niakh studied actuarially fair Pareto-optimal (AFPO) risk-sharing rules and stated as Conjecture~5.3 that they are monotone in the convex order: if two pools have the same individual expected losses and the aggregate loss of the first is smaller in convex order than that of the second, then every participant's allocation in the first pool is smaller in convex order than in the second. We show that the conjecture does not hold. The counterexample has two participants with power disutilities $x^2/2$ and $x^3/3$ (the family of Niakh's Proposition~5.4) and aggregate losses with three and two atoms; it fails for both participants simultaneously, and it can be modified so that it satisfies the standing assumptions of the paper literally. The failure is explained by a general obstruction: when the two aggregate losses share their essential infimum (if positive) or supremum (if finite) and the fair Pareto weights differ, the conclusion fails for at least one participant, and for both when both endpoints are shared. For two participants whose disutilities are defined on $[0,\infty)$ and are the same in every pool, the conclusion holds for all pairs of bounded pools if and only if the marginal disutilities are proportional to a common power $x^\sigma$, that is, if and only if all Pareto-optimal rules are proportional. The counterexample has been verified in Lean~4 with Mathlib, taking Borch's theorem as given.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} This is a working draft. Theorems~\ref{thm:counter}, \ref{thm:endpoints} and \ref{thm:char} passed one internal review round (the numbers were recomputed with independent code and the Lean file was rebuilt); this is not a substitute for external refereeing. Statement and section numbers of \cite{Niakh2024} refer to the arXiv version~v2 \cite{Niakh2023arxiv}; the published version was not consulted and its numbering may differ. Bibliographic data were exported from DOI metadata and from arXiv on 3 December 2026. The novelty statement in Section~\ref{sec:intro} is based on a non-exhaustive search and must be re-checked before any submission.}}
+\end{center}
+
+\section{Introduction}\label{sec:intro}
+
+In a risk-sharing pool, participants $i=1,\dots,n$ bring non-negative losses $X_i$, and the aggregate loss $S=\sum_iX_i$ is redistributed through a rule $h=(h_1,\dots,h_n)$ with $\sum_ih_i(s)=s$. Niakh \cite{Niakh2024} studies rules that are Pareto optimal for participants with convex disutilities $v_i$ and actuarially fair, $\E h_i(S)=\E X_i$; he calls them AFPO rules and computes them by a fixed-point method. Section~5 of \cite{Niakh2023arxiv} asks how AFPO rules react when the aggregate loss becomes more variable, and states the following.
+
+\begin{conjecture}[{\cite[Conjecture~5.3]{Niakh2023arxiv}}]\label{conj}
+Let $S=\sum_iX_i$ and $\tilde S=\sum_i\tilde X_i$ with $\E X_i=\E\tilde X_i$ for all $i$, and let $h$ and $\tilde h$ be the AFPO rules of the two pools. If $S\cx\tilde S$, then $h_i(S)\cx\tilde h_i(\tilde S)$ for all $i$.
+\end{conjecture}
+
+Niakh proves the conclusion for participant~$2$ in a two-participant example with power disutilities $v_i(s)=s^{1+\sigma_i}/(1+\sigma_i)$, $\sigma_2=2\sigma_1$, and independent gamma losses with a common scale \cite[Proposition~5.4]{Niakh2023arxiv}, and illustrates it numerically with compound Poisson losses. When all Pareto-optimal rules are proportional, $h_i(s)=k_is$, the conclusion is immediate, because fairness forces $k_i=\E X_i/\E S$ in both pools and $k_iS\cx k_i\tilde S$; this is the mechanism behind convex-order results for linear sharing rules (compare Denuit and Dhaene \cite{DenuitDhaene2012} for the conditional mean rule). The question is what happens for non-linear Pareto-optimal rules.
+
+\subsection*{Results}
+\begin{itemize}[leftmargin=*]
+\item Theorem~\ref{thm:counter}: an exact counterexample in the family of Proposition~5.4, with $\sigma=(1,2)$, in which the conclusion fails for both participants. Remark~\ref{rem:assumption} adapts it to Niakh's Assumptions~2.1--2.2. The counterexample is verified in Lean.
+\item Theorem~\ref{thm:endpoints}: for $n=2$, if $S$ and $\tilde S$ have the same essential infimum $m>0$ or the same essential supremum $M<\infty$ and the fair Pareto weights of the two pools differ, the conclusion fails for at least one participant; it fails for both when both endpoints are shared.
+\item Theorem~\ref{thm:char}: for $n=2$ and disutilities defined on $[0,\infty)$ that are the same in every pool, the conclusion of Conjecture~\ref{conj} holds for all pairs of bounded pools if and only if $v_1'$ and $v_2'$ are proportional to the same power $x^\sigma$.
+\end{itemize}
+These statements are new to our knowledge. The only citing works we found (OpenAlex, 2 December 2026) do not discuss Conjecture~\ref{conj}. This search is not exhaustive.
+
+\section{Setting}\label{sec:setting}
+
+We follow \cite[Section~2]{Niakh2023arxiv}. Losses $X_i\ge0$ are not constant, $\max[X_i]=\sup\{x:F_{X_i}(x)<1\}$, and $\sum_i\max[X_i]<\infty$ (Assumption~2.2).
+
+\begin{definition}[Assumption~2.1 of \cite{Niakh2023arxiv}]\label{def:A21}
+Each $v_i:[0,\max[X_i])\to\R$ is twice continuously differentiable, increasing and strictly convex, with $v_i'(s)\to0$ as $s\to0$ and $v_i'(s)\to\infty$ as $s\to\max[X_i]$.
+\end{definition}
+
+A rule $h$ is Pareto optimal if no participant can lower $\E v_i(h_i(S))$ without raising another participant's; it is actuarially fair if $\E h_i(S)=\E X_i$ for all $i$; AFPO means both. By Borch's theorem \cite{Borch1962}, in the form of \cite[Theorem~2.3]{Niakh2023arxiv}, $h$ is Pareto optimal if and only if there are weights $\alpha_i>0$ and a function $J$ with $\alpha_iv_i'(h_i(s))=J(s)$ for all $i$ and $s$. Fairness then pins down the weights \cite[Corollary~2.4]{Niakh2023arxiv}. Convex order is defined as usual \cite{Shaked2007,Denuit2005}: $X\cx Y$ if $\E g(X)\le\E g(Y)$ for every convex $g:\R\to\R$ for which the expectations exist.
+
+For $n=2$ it is convenient to write $\lambda=\alpha_1/\alpha_2$ and to let $h_2(s;\lambda)$ be the solution $h\in[0,s]$ of
+\begin{equation}\label{eq:borch2}
+\lambda\,v_1'(s-h)=v_2'(h),
+\end{equation}
+with $h_1(s;\lambda)=s-h_2(s;\lambda)$.
+
+\begin{lemma}\label{lem:mono}
+Let $v_1',v_2'$ be continuous and strictly increasing with $v_i'(0)=0$, defined on $[0,\infty)$ or on the relevant ranges. Then:
+\begin{enumerate}[label=(\roman*)]
+\item for each $\lambda>0$, $s\mapsto h_2(s;\lambda)$ and $s\mapsto h_1(s;\lambda)$ are continuous and non-decreasing;
+\item for $s>0$, $\lambda\mapsto h_2(s;\lambda)$ is strictly increasing and $\lambda\mapsto h_1(s;\lambda)$ strictly decreasing;
+\item if $\Prob(S>0)>0$, there is at most one $\lambda$ with $\E h_2(S;\lambda)=\E X_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For fixed $s>0$ the left side of \eqref{eq:borch2} decreases strictly in $h$ and the right side increases strictly, with opposite strict inequalities at $h=0$ and $h=s$, so there is a unique root in $(0,s)$. Increasing $s$ raises the left side for each $h$, so the root does not decrease; writing the same equation as $\lambda v_1'(h_1)=v_2'(s-h_1)$ gives the claim for $h_1$. Continuity follows from strict monotonicity and continuity of both sides. Increasing $\lambda$ raises the left side, which gives (ii), and (iii) follows from (ii).
+\end{proof}
+
+\section{The counterexample}\label{sec:counter}
+
+Take $n=2$, $v_1(x)=x^2/2$ and $v_2(x)=x^3/3$, that is $\sigma_1=1$ and $\sigma_2=2=2\sigma_1$ as in \cite[Proposition~5.4]{Niakh2023arxiv}. With $a=\lambda=\alpha_1/\alpha_2$, equation \eqref{eq:borch2} reads $a(s-h)=h^2$ and gives
+\begin{equation}\label{eq:rule}
+h_2(s;a)=\sqrt{as+a^2/4}-\frac a2,\qquad h_1(s;a)=s-h_2(s;a),
+\end{equation}
+which is the rule of \cite[Appendix~A]{Niakh2023arxiv}.
+
+\begin{theorem}\label{thm:counter}
+Let $S$ take the values $2,12,72$ with probabilities $\tfrac14,\tfrac7{10},\tfrac1{20}$, and let $\tilde S$ take the values $2,72$ with probabilities $\tfrac{17}{20},\tfrac3{20}$. Let the individual losses satisfy $\E X_1=\E\tilde X_1=\tfrac{39}4$ and $\E X_2=\E\tilde X_2=\tfrac{11}4$ (a concrete choice of joint laws is given in Remark~\ref{rem:assumption}). Then $\E S=\E\tilde S=\tfrac{25}2$, $S\cx\tilde S$, and:
+\begin{enumerate}[label=(\alph*)]
+\item the AFPO weights are $a=1$ for $S$ and $\tilde a=\tfrac{25}{12}$ for $\tilde S$, and they are the only fair weights;
+\item the allocations are
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+& $s$ & $h_2$ & $h_1$\\
+\midrule
+pool $S$ ($a=1$) & $2,\ 12,\ 72$ & $1,\ 3,\ 8$ & $1,\ 9,\ 64$\\
+pool $\tilde S$ ($\tilde a=\tfrac{25}{12}$) & $2,\ 72$ & $\tfrac54,\ \tfrac{45}4$ & $\tfrac34,\ \tfrac{243}4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item $h_2(S)\cx\tilde h_2(\tilde S)$ fails: for $g(x)=(\tfrac54-x)^+$, $\E g(h_2(S))=\tfrac1{16}>0=\E g(\tilde h_2(\tilde S))$;
+\item $h_1(S)\cx\tilde h_1(\tilde S)$ fails: for $g(x)=(x-\tfrac{243}4)^+$, $\E g(h_1(S))=\tfrac{13}{80}>0=\E g(\tilde h_1(\tilde S))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $12=\tfrac67\cdot2+\tfrac17\cdot72$, every convex $\varphi$ satisfies $\varphi(12)\le\tfrac67\varphi(2)+\tfrac17\varphi(72)$; weighting the three atoms of $S$ by $\tfrac14,\tfrac7{10},\tfrac1{20}$ gives $\E\varphi(S)\le\E\varphi(\tilde S)$, because $\tfrac14+\tfrac7{10}\cdot\tfrac67=\tfrac{17}{20}$ and $\tfrac1{20}+\tfrac7{10}\cdot\tfrac17=\tfrac3{20}$. The table follows from \eqref{eq:rule}: for $a=1$, $h_2(2)=1$, $h_2(12)=3$, $h_2(72)=8$; for $a=\tfrac{25}{12}$, $as+a^2/4$ equals $\tfrac{25}{6}+\tfrac{625}{576}=\big(\tfrac{55}{24}\big)^2$ at $s=2$ and $150+\tfrac{625}{576}=\big(\tfrac{295}{24}\big)^2$ at $s=72$. Each row satisfies $a\,h_1=h_2^2$, which is \eqref{eq:borch2}. Fairness: $\tfrac14\cdot1+\tfrac7{10}\cdot3+\tfrac1{20}\cdot8=\tfrac{11}4$ and $\tfrac{17}{20}\cdot\tfrac54+\tfrac3{20}\cdot\tfrac{45}4=\tfrac{11}4$, and the $h_1$-means are $\tfrac{25}2-\tfrac{11}4=\tfrac{39}4$. Uniqueness of the weights is Lemma~\ref{lem:mono}(iii) (directly: $\partial_ah_2(s;a)>0$ for $s>0$). For (c), $h_2(S)<\tfrac54$ only at $s=2$, with probability $\tfrac14$ and deficit $\tfrac14$, while $\tilde h_2(\tilde S)\ge\tfrac54$. For (d), $h_1(S)=64$ with probability $\tfrac1{20}$ and $64-\tfrac{243}4=\tfrac{13}4$, while $\tilde h_1(\tilde S)\le\tfrac{243}4$.
+\end{proof}
+
+\begin{remark}[Within Assumptions~2.1--2.2]\label{rem:assumption}
+Power disutilities do not satisfy Assumption~2.1 (their derivative does not explode at a finite point), and neither do the examples of \cite[Section~5]{Niakh2023arxiv}. The counterexample can be placed inside the assumptions. Take $\max[X_i]=\max[\tilde X_i]=72$ for $i=1,2$ and
+\[
+v_i'(x)=x^{\sigma_i}+\psi(x),\qquad \psi(x)=\frac{\big((x-65)^+\big)^2}{72-x},\qquad x\in[0,72),
+\]
+with $\sigma=(1,2)$. Then $\psi$ is $C^1$, non-decreasing, zero on $[0,65]$ and explodes at $72$, so each $v_i$ satisfies Definition~\ref{def:A21}. For the joint laws, in pool $S$ put $(X_1,X_2)=(72,0)$ and $(0,72)$ with probability $\tfrac1{40}$ each on $\{S=72\}$, and $X_2=\tfrac{19}{178}S$ on $\{S\in\{2,12\}\}$; in pool $\tilde S$ put $(72,0)$ with probability $\tfrac18$ and $(0,72)$ with probability $\tfrac1{40}$ on $\{\tilde S=72\}$, and $\tilde X_2=\tfrac{19}{34}\cdot2$ on $\{\tilde S=2\}$. Both pools have $\E X_2=\tfrac{11}4$. All allocations in Theorem~\ref{thm:counter} are at most $64<65$, where $v_i'$ is unchanged, and the solution of \eqref{eq:borch2} at each atom is unique, so the rules, the weights and the conclusions of Theorem~\ref{thm:counter} are the same. With these joint laws the allocations also satisfy the no-ripoff condition $h_i\le\max[X_i]$.
+\end{remark}
+
+\section{An obstruction at the endpoints of the support}\label{sec:endpoints}
+
+The counterexample is an instance of a simple mechanism. If $X\cx Y$ then $\essinf Y\le\essinf X$ and $\esssup X\le\esssup Y$: with $c=\essinf Y$ and the convex function $g(x)=(c-x)^+$ one has $\E g(Y)=0$, and $\E g(X)>0$ if $\essinf X<c$; the upper endpoint is analogous with $(x-c)^+$.
+
+\begin{theorem}\label{thm:endpoints}
+Let $n=2$, let $v_1',v_2'$ be as in Lemma~\ref{lem:mono}, and consider two pools with $\E X_i=\E\tilde X_i$ and $S\cx\tilde S$. Assume that both pools have fair Pareto weights $\lambda$ and $\tilde\lambda$ in the sense of Lemma~\ref{lem:mono}(iii), and that $\tilde\lambda\ne\lambda$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\essinf S=\essinf\tilde S=m>0$, the conclusion of Conjecture~\ref{conj} fails for participant~$2$ when $\tilde\lambda>\lambda$ and for participant~$1$ when $\tilde\lambda<\lambda$.
+\item If $\esssup S=\esssup\tilde S=M<\infty$, it fails for participant~$1$ when $\tilde\lambda>\lambda$ and for participant~$2$ when $\tilde\lambda<\lambda$.
+\end{enumerate}
+In particular, if $S$ and $\tilde S$ have the same minimum $m>0$ and the same maximum $M<\infty$, it fails for both participants.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:mono}(i), $\essinf h_i(S;\lambda)=h_i(m;\lambda)$ and $\esssup h_i(S;\lambda)=h_i(M;\lambda)$, and likewise for $\tilde S$. If $\tilde\lambda>\lambda$, Lemma~\ref{lem:mono}(ii) gives $h_2(m;\tilde\lambda)>h_2(m;\lambda)$, so $\essinf\tilde h_2(\tilde S)>\essinf h_2(S)$, which is incompatible with $h_2(S)\cx\tilde h_2(\tilde S)$; and $h_1(M;\tilde\lambda)<h_1(M;\lambda)$, so $\esssup\tilde h_1(\tilde S)<\esssup h_1(S)$. The case $\tilde\lambda<\lambda$ is symmetric.
+\end{proof}
+
+When the marginal disutilities explode at the maximal losses, fair weights exist, because $\E h_2(S;\lambda)$ increases continuously from $0$ to $\E S$ as $\lambda$ runs over $(0,\infty)$. By Lemma~\ref{lem:mono}(iii), $\tilde\lambda=\lambda$ if and only if $\E h_2(\tilde S;\lambda)=\E h_2(S;\lambda)$. If $h_2(\cdot;\lambda)$ is strictly concave or strictly convex and $S\cx\tilde S$ with different laws, Jensen's inequality for the convex order is strict and $\tilde\lambda\ne\lambda$. For powers with $\sigma_1\ne\sigma_2$, Borch's condition gives $h_1=c\,h_2^{\sigma_2/\sigma_1}$, so $s=h_2+c\,h_2^{\sigma_2/\sigma_1}$ and $h_2$ is strictly concave ($\sigma_2>\sigma_1$) or strictly convex ($\sigma_2<\sigma_1$).
+
+\begin{example}[The scheme of {\cite[Section~5]{Niakh2023arxiv}}]\label{ex:scheme}
+Niakh's numerical illustration replaces one participant's loss by a more variable one with the same mean and keeps the other losses. Take $\sigma=(1,2)$, $X_1\in\{1,3\}$ with probabilities $\tfrac12,\tfrac12$, independent of $X_2\in\{1,2,3\}$ with probabilities $\tfrac14,\tfrac12,\tfrac14$, and replace $X_2$ by $\tilde X_2\in\{1,3\}$ with probabilities $\tfrac12,\tfrac12$, independent of $X_1$. Then $S\cx\tilde S$ and both have minimum $2$ and maximum $6$. Numerically (bisection at 40 digits) $\lambda\approx2.090634$ and $\tilde\lambda\approx2.124368$, $\min h_2(S)\approx1.251192<1.256646\approx\min\tilde h_2(\tilde S)$ and $\max h_1(S)\approx3.352555>3.337343\approx\max\tilde h_1(\tilde S)$, as Theorem~\ref{thm:endpoints} predicts.
+\end{example}
+
+\section{A characterisation for two participants}\label{sec:char}
+
+The endpoint obstruction is available whenever the rules are not linear, which leads to a characterisation. It is stated in the framework of the examples of \cite{Niakh2023arxiv} (power, gamma and compound Poisson): disutilities defined on $[0,\infty)$ and the same in every pool. This is not the framework of Definition~\ref{def:A21}, where the domain of $v_i$ depends on the pool; there, the implication (a)$\Rightarrow$(b) below can still be used to build counterexamples, with the same modification above the atoms as in Remark~\ref{rem:assumption}.
+
+\begin{theorem}\label{thm:char}
+Let $v_1,v_2$ be defined on $[0,\infty)$ with $v_i'$ continuous, strictly increasing, $v_i'(0)=0$ and $v_i'(x)\to\infty$ as $x\to\infty$. The following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item The conclusion of Conjecture~\ref{conj} holds for every pair of pools with bounded, non-negative, non-constant losses.
+\item All Pareto-optimal rules are proportional: $h_i(s;\lambda)=k_i(\lambda)\,s$ for every $\lambda>0$.
+\item $v_i'(x)=c_ix^\sigma$ for some $c_1,c_2>0$ and a common $\sigma>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(c)$\Rightarrow$(b): with a common exponent, \eqref{eq:borch2} gives $h_2/h_1=(\lambda c_1/c_2)^{1/\sigma}$, a constant.
+
+(b)$\Rightarrow$(a): fairness gives $k_i=\E X_i/\E S$, the same in both pools, and $k_iS\cx k_i\tilde S$.
+
+(a)$\Rightarrow$(b): suppose $h_2(\cdot;\lambda_0)$ is not linear for some $\lambda_0$. Since $0<h_2(s;\lambda_0)<s$ for $s>0$, the function tends to $0$ at $0$, so it is not affine on some interval $[m,M]\subset(0,\infty)$, and there are $x<y<z$ in $[m,M]$ with $y=\theta x+(1-\theta)z$ and $h_2(y;\lambda_0)\ne\theta h_2(x;\lambda_0)+(1-\theta)h_2(z;\lambda_0)$. Let $S$ take the values $x,y,z$ with positive probabilities, and let $\tilde S$ be obtained by moving the mass at $y$ to $x$ and $z$ with weights $\theta,1-\theta$; then $S\cx\tilde S$, with the same minimum $x>0$ and maximum $z$. Put $c=\E h_2(S;\lambda_0)/\E S\in(0,1)$, $X_2=cS$, $X_1=(1-c)S$, $\tilde X_2=c\tilde S$, $\tilde X_1=(1-c)\tilde S$. Then $\lambda_0$ is the fair weight of pool $S$, and
+\[
+\E h_2(\tilde S;\lambda_0)-\E h_2(S;\lambda_0)=\Prob(S=y)\big[\theta h_2(x;\lambda_0)+(1-\theta)h_2(z;\lambda_0)-h_2(y;\lambda_0)\big]\ne0,
+\]
+so the fair weight of $\tilde S$ differs from $\lambda_0$. Theorem~\ref{thm:endpoints} shows that the conclusion fails, contradicting (a).
+
+(b)$\Rightarrow$(c): write $g_i=v_i'$ and $k=k_2(\lambda)$. With $\lambda=1$, $g_2(ks)=g_1((1-k)s)$ for all $s$, so $g_2(y)=g_1(cy)$ with $c=(1-k(1))/k(1)$. For general $\lambda$, $\lambda g_1((1-k)s)=g_2(ks)=g_1(cks)$, that is $g_1(\rho x)=\lambda g_1(x)$ for all $x>0$, with $\rho=ck/(1-k)$. The function $k(\lambda)=h_2(1;\lambda)$ is continuous and runs over $(0,1)$: as $\lambda\to0$, $g_2(k)\le\lambda g_1(1)\to0$, and as $\lambda\to\infty$, $g_1(1-k)\le g_2(1)/\lambda\to0$. Hence $\rho$ runs over $(0,\infty)$, and $\Lambda(\rho)=g_1(\rho)/g_1(1)$ satisfies $\Lambda(\rho\rho')=\Lambda(\rho)\Lambda(\rho')$. A continuous increasing multiplicative function on $(0,\infty)$ is $\rho^\sigma$ for some $\sigma>0$, so $g_1(x)=g_1(1)x^\sigma$ and $g_2(y)=g_1(cy)\propto y^\sigma$.
+\end{proof}
+
+For $n\ge3$, (c)$\Rightarrow$(a) holds by the same argument, since the Pareto-optimal rules are then proportional \cite[Example~2.7]{Niakh2023arxiv}; the converse is not proved here.
+
+\section{What remains}\label{sec:open}
+
+\begin{itemize}[leftmargin=*]
+\item Theorem~\ref{thm:endpoints} needs a shared endpoint. In \cite[Proposition~5.4]{Niakh2023arxiv} the gamma losses have essential infimum $0$ and supremum $\infty$, so the obstruction does not apply. For five parameter sets we computed the stop-loss transforms of both participants' allocations by quadrature; all differences were non-negative up to quadrature error (at least $-7\cdot10^{-17}$). This is numerical evidence only; \cite{Niakh2023arxiv} proves the case of participant~$2$.
+\item Whether Conjecture~\ref{conj} holds with general power disutilities when $\essinf S=\essinf\tilde S=0$ and $\esssup S=\esssup\tilde S=\infty$ (gamma, compound Poisson) is open.
+\item The converse of Theorem~\ref{thm:char} for $n\ge3$.
+\end{itemize}
+
+\section{Methods and formal verification}\label{sec:methods}
+
+\subsection*{What is proved and what is assumed}
+Theorems~\ref{thm:counter}, \ref{thm:endpoints} and \ref{thm:char}, Lemma~\ref{lem:mono} and Remark~\ref{rem:assumption} are proved on paper in this note. Borch's characterisation of Pareto optimality \cite{Borch1962}, in the form of \cite[Theorem~2.3 and Corollary~2.4]{Niakh2023arxiv}, is assumed throughout and is not re-proved. Example~\ref{ex:scheme} and the gamma computations in Section~\ref{sec:open} are numerical (mpmath with 40 and 30 digits, and mpmath quadrature for the gamma case) and are not part of any proof.
+
+\subsection*{Lean}
+Theorem~\ref{thm:counter} is formalised in Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revision \texttt{fc4f59e}), in the file \texttt{Contraejemplo.lean}, theorem \texttt{AFPO.conjetura\_5\_3\_falsa}, without \texttt{sorry} and with the standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The formal statement contains: the convex order $S\cx\tilde S$ quantified over all convex $\varphi:\R\to\R$; equal means; the fairness of the weights $1$ and $\tfrac{25}{12}$ and their uniqueness among positive weights; and the failure of $h_i(S)\cx\tilde h_i(\tilde S)$ for $i=1,2$. The file also proves that \eqref{eq:rule} is the unique non-negative root of $u^2=a(s-u)$, i.e.\ of Borch's condition for these disutilities. Outside Lean are Borch's theorem (Pareto optimality $\Leftrightarrow$ Borch's condition), the reading of expectations of finitely supported laws as weighted sums, and the joint laws of $(X_1,X_2)$, which do not affect the AFPO rule beyond the law of $S$ and the means $\E X_i$. Theorems~\ref{thm:endpoints} and \ref{thm:char} are not formalised. The Lean file and the scripts are in the project repository at commit \texttt{14dff69}, which is not yet public. [TO DECIDE: public repository and archive DOI.]
+
+\subsection*{Methods}
+All proofs were written on paper. The arithmetic of Theorem~\ref{thm:counter} was checked in exact rational arithmetic in Python, and independently in Lean. The counterexample was found by an exact search in Python (fractions and SymPy) over rational three-atom and two-atom laws with $\sigma=(1,2)$ and the same endpoints, for which the rule \eqref{eq:rule} takes rational values; the search is exploratory and plays no role in the proofs.
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate counterexamples, to search the literature, to run the computations described in Section~\ref{sec:methods}, and to write the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

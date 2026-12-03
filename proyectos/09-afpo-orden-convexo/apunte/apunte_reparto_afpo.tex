@@ -1,0 +1,565 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+% paleta (Okabe-Ito)
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cx}{\preceq_{\mathrm{cx}}}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+
+\title{Reparto de riesgos justo y Pareto-óptimo frente al orden convexo\\[3pt]
+\large La regla de Borch, la conjetura 5.3 de Niakh y por qué los extremos del soporte deciden\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene resultados de investigación propios (proyecto 09): el
+contraejemplo del Teorema~\ref{thm:contra}, la obstrucción de los extremos (Teorema~\ref{thm:extremos})
+y la caracterización para dos participantes (Teorema~\ref{thm:caract}). Pasaron una ronda de
+revisión interna, no una revisión externa. El contraejemplo está verificado en Lean~4 con Mathlib,
+tomando como dado el teorema de Borch. El resto (orden convexo, regla de Borch, reglas AFPO) es
+conocido y se cita. Los números se calcularon en Python (fracciones exactas, sympy y mpmath). Uso
+punto decimal, igual que en el código.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{El problema}\label{sec:problema}
+% =====================================================================
+
+\begin{idea}
+Un grupo de personas pone sus pérdidas en un pozo común y después se reparte el total. Si el total
+se vuelve ``más riesgoso'' (misma media, más dispersión), ¿la parte de cada uno se vuelve también más
+riesgosa? Parece obvio que sí. Para reglas proporcionales lo es. Para las reglas no lineales que
+salen de la optimalidad de Pareto, en general es falso, y la razón es muy simple: los
+\emph{extremos} del soporte.
+\end{idea}
+
+Hay $n$ participantes con pérdidas $X_1,\dots,X_n\ge0$. El pozo es $S=X_1+\dots+X_n$. Una
+\emph{regla de reparto} es una función $h=(h_1,\dots,h_n)$ con $h_1(s)+\dots+h_n(s)=s$: si el
+total es $s$, el participante $i$ paga $h_i(s)$. Niakh~\cite{Niakh2024} estudia reglas que son a la
+vez
+\begin{itemize}
+\item \emph{Pareto-óptimas} para participantes con \emph{desutilidades} convexas $v_i$ (cada uno quiere
+minimizar $\E v_i(h_i(S))$), y
+\item \emph{actuarialmente justas}: $\E h_i(S)=\E X_i$ (nadie paga en promedio más de lo que trae).
+\end{itemize}
+Las llama reglas AFPO (\emph{actuarially fair Pareto optimal}) y las calcula con un método de punto
+fijo. En la Sección~5 de la versión arXiv~\cite{Niakh2023arxiv} plantea:
+
+\begin{conjetura}[Conjetura~5.3 de \cite{Niakh2023arxiv}]\label{conj}
+Si dos pozos tienen las mismas pérdidas esperadas individuales, $\E X_i=\E\tilde X_i$, y
+$S\cx\tilde S$, entonces las reglas AFPO cumplen $h_i(S)\cx\tilde h_i(\tilde S)$ para todo $i$.
+\end{conjetura}
+
+En este apunte vamos a ver: qué es el orden convexo (Sección~\ref{sec:cx}); de dónde sale la regla
+de Borch y por qué la justicia fija los pesos (Sección~\ref{sec:borch}); un contraejemplo exacto
+(Sección~\ref{sec:contra}); el mecanismo general detrás (Sección~\ref{sec:extremos}); y una
+caracterización: con dos participantes, la conclusión vale para todos los pozos sólo si las reglas
+son proporcionales (Sección~\ref{sec:caract}).
+
+% =====================================================================
+\section{Orden convexo}\label{sec:cx}
+% =====================================================================
+
+\begin{definicion}
+$X\cx Y$ si $\E g(X)\le\E g(Y)$ para toda función convexa $g$ para la que existen las esperanzas.
+\end{definicion}
+
+Tomando $g(x)=x$ y $g(x)=-x$ sale $\E X=\E Y$. Tomando $g(x)=x^2$, $\operatorname{Var}X\le\operatorname{Var}Y$.
+Pero el orden convexo es mucho más que comparar varianzas.
+
+\begin{proposicion}[\cite{Kaas2008}, cap.~7; \cite{Shaked2007}, cap.~3]\label{prop:stoploss}
+Si $\E X=\E Y$, entonces $X\cx Y$ si y sólo si las primas stop-loss cumplen
+$\pi_X(t)=\E(X-t)^+\le\E(Y-t)^+=\pi_Y(t)$ para todo $t\in\R$.
+\end{proposicion}
+
+\begin{idea}[: por qué alcanzan las stop-loss]
+Toda función convexa se aproxima por combinaciones de una recta y funciones ``bisagra'' $(x-t)^+$
+con pesos positivos. Si la desigualdad vale para cada bisagra y para las rectas (medias iguales),
+vale para la combinación.
+\end{idea}
+
+La forma más concreta de ``volver más riesgoso'' un riesgo es una \emph{dispersión que preserva la
+media}: tomar la masa que está en un punto $y$ y repartirla entre dos puntos $x<y<z$, con pesos
+$\theta$ y $1-\theta$ tales que $\theta x+(1-\theta)z=y$. Por la desigualdad de Jensen,
+$g(y)\le\theta g(x)+(1-\theta)g(z)$ para $g$ convexa, así que la nueva variable domina a la vieja en
+orden convexo.
+
+\begin{lema}[Los extremos sólo pueden abrirse]\label{lem:extremos}
+Si $X\cx Y$, entonces $\essinf Y\le\essinf X$ y $\esssup X\le\esssup Y$.
+\end{lema}
+
+\begin{proof}
+Sea $c=\essinf Y$ y $g(x)=(c-x)^+$, convexa. Como $Y\ge c$ casi seguro, $\E g(Y)=0$. Si fuera
+$\essinf X<c$, con probabilidad positiva $X<c$ y $\E g(X)>0$, contradicción. El extremo superior es
+igual con $g(x)=(x-c)^+$.
+\end{proof}
+
+Este lema, tan simple, es la llave de todo el apunte.
+
+\begin{ejemplo}\label{ej:pozos}
+Sea $S$ con valores $2,12,72$ y probabilidades $\tfrac14,\tfrac7{10},\tfrac1{20}$, y $\tilde S$ con
+valores $2,72$ y probabilidades $\tfrac{17}{20},\tfrac3{20}$. Como $12=\tfrac67\cdot2+\tfrac17\cdot72$,
+$\tilde S$ se obtiene de $S$ repartiendo la masa $\tfrac7{10}$ de $12$ entre $2$ (con
+$\tfrac7{10}\cdot\tfrac67=\tfrac35$) y $72$ (con $\tfrac7{10}\cdot\tfrac17=\tfrac1{10}$). Entonces
+$S\cx\tilde S$, $\E S=\E\tilde S=\tfrac{25}2$, y los dos tienen mínimo $2$ y máximo $72$. La
+Figura~\ref{fig:stoploss} muestra las primas stop-loss.
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.7\textwidth, height=5.4cm, xmin=0, xmax=74, ymin=0, ymax=13.5,
+  xlabel={$t$}, ylabel={$\E(\cdot-t)^+$}, legend pos=north east]
+\addplot[cuno, very thick] coordinates {(0,12.5) (2,10.5) (12,3) (72,0)};
+\addlegendentry{$S$: átomos $2,12,72$}
+\addplot[ctres, very thick, dashed] coordinates {(0,12.5) (2,10.5) (72,0)};
+\addlegendentry{$\tilde S$: átomos $2,72$}
+\addplot[only marks, mark=*, mark size=1.5pt, black] coordinates {(2,10.5) (12,3) (72,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Primas stop-loss del Ejemplo~\ref{ej:pozos}. Coinciden para $t\le2$ y $t\ge72$ (mismos
+extremos) y la de $\tilde S$ queda por encima en el medio: $S\cx\tilde S$.}
+\label{fig:stoploss}
+\end{figure}
+
+% =====================================================================
+\section{La regla de Borch y los pesos justos}\label{sec:borch}
+% =====================================================================
+
+Para fijar ideas, $n=2$. Una regla es Pareto-óptima si no se puede bajar $\E v_1(h_1(S))$ sin subir
+$\E v_2(h_2(S))$ (y viceversa). Una forma de encontrar reglas óptimas es minimizar una suma pesada
+\[
+\alpha_1\E v_1(h_1(S))+\alpha_2\E v_2(h_2(S)),\qquad \alpha_1,\alpha_2>0 .
+\]
+Como la restricción $h_1(s)+h_2(s)=s$ es punto a punto, se puede minimizar para cada $s$ por separado:
+elegir $h\in[0,s]$ que minimice $\alpha_1v_1(s-h)+\alpha_2v_2(h)$. La condición de primer orden es
+\begin{equation}\label{eq:borch}
+\alpha_1v_1'(s-h)=\alpha_2v_2'(h)\qquad\Longleftrightarrow\qquad \lambda\,v_1'(h_1)=v_2'(h_2),\quad
+\lambda=\alpha_1/\alpha_2 .
+\end{equation}
+
+\begin{teorema}[Borch~\cite{Borch1962}; forma del Teorema~2.3 de \cite{Niakh2023arxiv}]
+Bajo las hipótesis de~\cite{Niakh2023arxiv} (desutilidades $C^2$, crecientes, estrictamente convexas,
+con $v_i'(0)=0$), una regla es Pareto-óptima si y sólo si existen pesos $\alpha_i>0$ y una función
+$J$ con $\alpha_iv_i'(h_i(s))=J(s)$ para todo $i$ y todo $s$.
+\end{teorema}
+
+En este apunte usamos el teorema de Borch como dado: no lo demostramos.
+
+\begin{idea}[: lectura de la condición de Borch]
+En el óptimo, el costo marginal (pesado) de pagar un peso más es el mismo para todos. Si el pozo
+crece, todos pagan más (ninguno paga menos), y quien tiene la desutilidad más empinada absorbe una
+fracción menor del aumento.
+\end{idea}
+
+\begin{lema}\label{lem:mono}
+Sean $v_1',v_2'$ continuas, estrictamente crecientes, con $v_i'(0)=0$, y sea $h_2(s;\lambda)$ la
+solución de \eqref{eq:borch}. Entonces:
+\begin{enumerate}[label=(\roman*)]
+\item $h_1(s;\lambda)$ y $h_2(s;\lambda)$ son continuas y no decrecientes en $s$;
+\item para $s>0$, $h_2(s;\lambda)$ es estrictamente creciente en $\lambda$ y $h_1(s;\lambda)$
+estrictamente decreciente;
+\item hay a lo sumo un $\lambda$ con $\E h_2(S;\lambda)=\E X_2$: el \emph{peso justo}.
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+En $\lambda v_1'(s-h)=v_2'(h)$ el lado izquierdo baja con $h$ y el derecho sube, así que hay una única
+raíz en $(0,s)$. Si $s$ sube, el lado izquierdo sube y la raíz no baja; lo mismo para $h_1$
+escribiendo la ecuación en $h_1$. Si $\lambda$ sube, el lado izquierdo sube y la raíz sube
+estrictamente: eso es (ii), y (iii) sale de (ii).
+\end{proof}
+
+\begin{conexion}[Conexión: justicia actuarial]
+Hay una familia de reglas Pareto-óptimas, una por cada $\lambda$. La justicia $\E h_2(S;\lambda)=\E X_2$
+elige una sola. El peso $\lambda$ depende del pozo: si cambia la ley de $S$, cambia $\lambda$. Ésa es
+la fuente de todo lo que sigue.
+\end{conexion}
+
+\begin{ejemplo}[Desutilidades potencia]\label{ej:potencia}
+Con $v_1(x)=x^2/2$ y $v_2(x)=x^3/3$ (exponentes $\sigma_1=1$, $\sigma_2=2$; es la familia de la
+Proposición~5.4 de \cite{Niakh2023arxiv}), la condición es $a(s-h)=h^2$ con $a=\lambda$, y
+\begin{equation}\label{eq:regla}
+h_2(s;a)=\sqrt{as+a^2/4}-\frac a2,\qquad h_1(s;a)=s-h_2(s;a)=\frac{h_2(s;a)^2}{a}.
+\end{equation}
+$h_2$ es cóncava en $s$ y $h_1$ convexa: el participante~1, con desutilidad menos empinada, se
+queda con la cola. La Figura~\ref{fig:regla} muestra $h_2$ para dos pesos.
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.72\textwidth, height=5.8cm, xmin=0, xmax=74, ymin=0, ymax=12.5,
+  xlabel={$s$}, ylabel={$h_2(s;a)$}, legend pos=south east]
+\addplot[cuno, very thick, domain=0:72, samples=200] {sqrt(x+0.25)-0.5};
+\addlegendentry{$a=1$ (pozo $S$)}
+\addplot[ctres, very thick, dashed, domain=0:72, samples=200] {sqrt(25/12*x+625/576)-25/24};
+\addlegendentry{$\tilde a=25/12$ (pozo $\tilde S$)}
+\addplot[only marks, mark=*, mark size=1.8pt, cuno] coordinates {(2,1) (12,3) (72,8)};
+\addplot[only marks, mark=square*, mark size=1.8pt, ctres] coordinates {(2,1.25) (72,11.25)};
+\draw[densely dotted, cgris] (axis cs:2,0) -- (axis cs:2,12);
+\draw[densely dotted, cgris] (axis cs:72,0) -- (axis cs:72,12);
+\end{axis}
+\end{tikzpicture}
+\caption{Regla \eqref{eq:regla} para el participante~2. En el mínimo común $s=2$ el pozo $\tilde S$
+le asigna $\tfrac54>1$; en el máximo común $s=72$ le asigna $\tfrac{45}4$, y al participante~1
+$72-\tfrac{45}4=\tfrac{243}4<64$.}
+\label{fig:regla}
+\end{figure}
+
+% =====================================================================
+\section{Un contraejemplo exacto}\label{sec:contra}
+% =====================================================================
+
+\begin{teorema}\label{thm:contra}
+Con las desutilidades del Ejemplo~\ref{ej:potencia}, los pozos del Ejemplo~\ref{ej:pozos} y medias
+individuales $\E X_1=\E\tilde X_1=\tfrac{39}4$, $\E X_2=\E\tilde X_2=\tfrac{11}4$:
+\begin{enumerate}[label=(\alph*)]
+\item los pesos justos son $a=1$ para $S$ y $\tilde a=\tfrac{25}{12}$ para $\tilde S$;
+\item $h_2(S)\cx\tilde h_2(\tilde S)$ es falso, y $h_1(S)\cx\tilde h_1(\tilde S)$ también.
+\end{enumerate}
+La Conjetura~\ref{conj} falla para los dos participantes a la vez.
+\end{teorema}
+
+\begin{proof}
+Las asignaciones salen de \eqref{eq:regla}:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $s$ & $h_2$ & $h_1$\\
+\midrule
+pozo $S$, $a=1$ & $2,\ 12,\ 72$ & $1,\ 3,\ 8$ & $1,\ 9,\ 64$\\
+pozo $\tilde S$, $\tilde a=\tfrac{25}{12}$ & $2,\ 72$ & $\tfrac54,\ \tfrac{45}4$ & $\tfrac34,\ \tfrac{243}4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Por ejemplo, para $\tilde a=\tfrac{25}{12}$ y $s=2$: $\tilde as+\tilde a^2/4=\tfrac{25}6+\tfrac{625}{576}
+=\big(\tfrac{55}{24}\big)^2$, y $\tfrac{55}{24}-\tfrac{25}{24}=\tfrac54$. Justicia:
+$\tfrac14\cdot1+\tfrac7{10}\cdot3+\tfrac1{20}\cdot8=\tfrac{11}4$ y
+$\tfrac{17}{20}\cdot\tfrac54+\tfrac3{20}\cdot\tfrac{45}4=\tfrac{11}4$; la unicidad es el
+Lema~\ref{lem:mono}(iii).
+
+Participante 2: el mínimo de $\tilde h_2(\tilde S)$ es $\tfrac54$ y el de $h_2(S)$ es $1$. Por el
+Lema~\ref{lem:extremos}, $h_2(S)\cx\tilde h_2(\tilde S)$ exigiría $\tfrac54\le1$. Explícitamente, con
+$g(x)=(\tfrac54-x)^+$: $\E g(h_2(S))=\tfrac14\cdot\tfrac14=\tfrac1{16}>0=\E g(\tilde h_2(\tilde S))$.
+
+Participante 1: el máximo de $h_1(S)$ es $64$ y el de $\tilde h_1(\tilde S)$ es $\tfrac{243}4=60.75$.
+Con $g(x)=(x-\tfrac{243}4)^+$: $\E g(h_1(S))=\tfrac1{20}\cdot\tfrac{13}4=\tfrac{13}{80}>0$.
+\end{proof}
+
+\begin{idea}[: qué pasó]
+Al dispersar el pozo, la regla cóncava $h_2$ le asigna en promedio menos al participante~2
+(Jensen). Para que la regla siga siendo justa, el peso tiene que subir de $1$ a $\tfrac{25}{12}$, y
+eso sube \emph{toda} la curva $h_2(\cdot;a)$, también en el mínimo común $s=2$. El participante~2
+paga más en el peor-mejor caso: su mínimo sube, y eso es incompatible con quedar más disperso.
+\end{idea}
+
+\begin{obs}[Formalización]
+El Teorema~\ref{thm:contra} está verificado en Lean~4 con Mathlib (teorema
+\texttt{AFPO.conjetura\_5\_3\_falsa}): el orden convexo entre $S$ y $\tilde S$ sobre todas las
+convexas, la justicia y unicidad de los pesos, y las dos fallas. El teorema de Borch se toma como
+dado.
+\end{obs}
+
+\begin{obs}[Dentro de las hipótesis del paper]
+Las potencias no cumplen la Hipótesis~2.1 de \cite{Niakh2023arxiv}, que pide $v_i'\to\infty$ en la
+pérdida máxima. Se arregla cambiando $v_i'$ sólo por encima de $65$: $v_i'(x)=x^{\sigma_i}+\psi(x)$
+con $\psi(x)=((x-65)^+)^2/(72-x)$ en $[0,72)$. Todas las asignaciones son $\le64$, así que nada cambia.
+Las leyes conjuntas de $(X_1,X_2)$ se eligen con pérdidas máximas $72$ y medias $\tfrac{39}4$,
+$\tfrac{11}4$.
+\end{obs}
+
+% =====================================================================
+\section{El mecanismo: los extremos del soporte}\label{sec:extremos}
+% =====================================================================
+
+\begin{teorema}\label{thm:extremos}
+Sea $n=2$, $\E X_i=\E\tilde X_i$, $S\cx\tilde S$, con pesos justos $\lambda\ne\tilde\lambda$.
+\begin{enumerate}[label=(\alph*)]
+\item Si $\essinf S=\essinf\tilde S=m>0$: falla para el participante~2 si $\tilde\lambda>\lambda$, y
+para el participante~1 si $\tilde\lambda<\lambda$.
+\item Si $\esssup S=\esssup\tilde S=M<\infty$: falla para el participante~1 si $\tilde\lambda>\lambda$,
+y para el participante~2 si $\tilde\lambda<\lambda$.
+\end{enumerate}
+Si comparten mínimo y máximo, falla para los dos.
+\end{teorema}
+
+\begin{proof}
+Por el Lema~\ref{lem:mono}(i), el mínimo de $h_i(S;\lambda)$ es $h_i(m;\lambda)$ y el máximo
+$h_i(M;\lambda)$. Si $\tilde\lambda>\lambda$, por (ii) $h_2(m;\tilde\lambda)>h_2(m;\lambda)$: el
+mínimo de $\tilde h_2(\tilde S)$ es mayor, contra el Lema~\ref{lem:extremos}. Y
+$h_1(M;\tilde\lambda)<h_1(M;\lambda)$: el máximo de $\tilde h_1(\tilde S)$ es menor, también contra el
+lema. El caso $\tilde\lambda<\lambda$ es simétrico.
+\end{proof}
+
+¿Cuándo es $\tilde\lambda\ne\lambda$? Por el Lema~\ref{lem:mono}(iii), $\tilde\lambda=\lambda$ si y
+sólo si $\E h_2(\tilde S;\lambda)=\E h_2(S;\lambda)$. Si $h_2(\cdot;\lambda)$ es estrictamente
+cóncava o convexa y $\tilde S$ es una dispersión genuina de $S$, Jensen da desigualdad estricta. Con
+potencias de exponentes distintos, $h_2$ es estrictamente cóncava o convexa.
+
+\begin{ejemplo}[El esquema numérico del paper]\label{ej:esquema}
+En la Sección~5 de \cite{Niakh2023arxiv} se dispersa la pérdida de un solo participante y se deja la
+otra igual. Con $\sigma=(1,2)$: $X_1\in\{1,3\}$ con probabilidad $\tfrac12$ cada uno,
+independiente de $X_2\in\{1,2,3\}$ con probabilidades $\tfrac14,\tfrac12,\tfrac14$; y $\tilde X_2\in\{1,3\}$
+con $\tfrac12$ cada uno. Los dos pozos van de $2$ a $6$. Numéricamente (bisección con 40 dígitos):
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & peso justo & $\min h_2$ & $\max h_1$\\
+\midrule
+pozo $S$ & $2.090634$ & $1.251192$ & $3.352555$\\
+pozo $\tilde S$ & $2.124368$ & $1.256646$ & $3.337343$\\
+\bottomrule
+\end{tabular}
+\end{center}
+El peso sube, el mínimo de $h_2$ sube y el máximo de $h_1$ baja: falla para los dos, como predice el
+Teorema~\ref{thm:extremos}. Las diferencias son chicas, pero el signo es lo que cuenta.
+\end{ejemplo}
+
+\begin{conexion}[Conexión: ¿y la Proposición~5.4 del paper?]
+En la Proposición~5.4 de \cite{Niakh2023arxiv} las pérdidas son Gamma: soporte $(0,\infty)$, con
+mínimo esencial $0$ y máximo $\infty$. El Teorema~\ref{thm:extremos} no se aplica, y el paper
+demuestra la conclusión para el participante~2. Para el participante~1 sólo tenemos evidencia
+numérica favorable. Que la conjetura valga cuando los soportes van de $0$ a $\infty$ sigue abierto.
+\end{conexion}
+
+% =====================================================================
+\section{Caracterización con dos participantes}\label{sec:caract}
+% =====================================================================
+
+\begin{teorema}\label{thm:caract}
+Sean $v_1,v_2$ definidas en $[0,\infty)$, las mismas en todos los pozos, con $v_i'$ continua,
+estrictamente creciente, $v_i'(0)=0$ y $v_i'(x)\to\infty$. Son equivalentes:
+\begin{enumerate}[label=(\alph*)]
+\item la conclusión de la Conjetura~\ref{conj} vale para todo par de pozos acotados;
+\item todas las reglas Pareto-óptimas son proporcionales, $h_i(s;\lambda)=k_i(\lambda)s$;
+\item $v_i'(x)=c_ix^\sigma$ con el \emph{mismo} $\sigma>0$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}[Idea de la demostración]
+(c)$\Rightarrow$(b): $\lambda c_1h_1^\sigma=c_2h_2^\sigma$ da $h_2/h_1$ constante.
+(b)$\Rightarrow$(a): la justicia da $k_i=\E X_i/\E S$, igual en los dos pozos, y $k_iS\cx k_i\tilde S$.
+(a)$\Rightarrow$(b): si $h_2(\cdot;\lambda_0)$ no es lineal, hay $x<y<z$ donde no es afín. Se arma
+$S$ con átomos $x,y,z$ y $\tilde S$ dispersando el átomo $y$ hacia $x$ y $z$; con $X_2=cS$,
+$X_1=(1-c)S$ y $c$ elegido para que $\lambda_0$ sea justo en $S$, el peso justo de $\tilde S$ es
+otro, y el Teorema~\ref{thm:extremos} da la falla.
+(b)$\Rightarrow$(c): de la proporcionalidad sale $v_1'(\rho x)=\Lambda(\rho)v_1'(x)$ con $\rho$ que
+recorre $(0,\infty)$, una ecuación funcional multiplicativa cuya única solución continua y creciente
+es $\Lambda(\rho)=\rho^\sigma$ (Ejercicio~\ref{ej:funcional}).
+\end{proof}
+
+\begin{idea}[: el mensaje]
+Con dos participantes y desutilidades fijas, ``más riesgo agregado $\Rightarrow$ más riesgo para cada
+uno'' vale siempre \emph{sólo} si el reparto es proporcional. Cualquier curvatura en la regla se
+puede explotar con un pozo de tres átomos.
+\end{idea}
+
+\begin{obs}
+El marco del Teorema~\ref{thm:caract} (desutilidades en $[0,\infty)$, iguales en todos los pozos) es
+el de los ejemplos de \cite{Niakh2023arxiv}, no el de su Hipótesis~2.1, donde el dominio de $v_i$
+depende del pozo. Para $n\ge3$, (c)$\Rightarrow$(a) vale igual; la recíproca no está demostrada.
+\end{obs}
+
+\begin{conexion}[Conexión: reparto por esperanza condicional]
+Denuit y Dhaene~\cite{DenuitDhaene2012} estudian la regla $h_i(S)=\E[X_i\mid S]$, que es justa por
+construcción, y su comportamiento frente al orden convexo. Ahí la justicia no se consigue moviendo
+un peso, sino que viene incluida en la regla.
+\end{conexion}
+
+% =====================================================================
+\section{Para seguir estudiando}\label{sec:libros}
+% =====================================================================
+
+\begin{itemize}
+\item Kaas, Goovaerts, Dhaene y Denuit~\cite{Kaas2008}, cap.~7 (\emph{Ordering of risks}): orden
+estocástico, stop-loss y orden convexo con ejemplos actuariales; cap.~1 (\emph{Utility theory and
+insurance}) para la parte de utilidad.
+\item Shaked y Shanthikumar~\cite{Shaked2007}, cap.~3 (\emph{Univariate Variability Orders}): la
+referencia estándar del orden convexo y sus caracterizaciones.
+\item Denuit, Dhaene, Goovaerts y Kaas~\cite{Denuit2005}: órdenes de riesgos y dependencia, con
+comonotonía y cotas en orden convexo.
+\item Rüschendorf~\cite{Ruschendorf2013}, cap.~3 (\emph{Convex Order, Excess of Loss, and
+Comonotonicity}) y cap.~10 (\emph{Optimal Allocations and Pareto Equilibrium}): conecta orden
+convexo y reparto óptimo.
+\item Borch~\cite{Borch1962}: el artículo original de la condición de Borch.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}\label{sec:ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:sl}
+Calculá las primas stop-loss de $S$ y $\tilde S$ del Ejemplo~\ref{ej:pozos} en $t\in[2,72]$ y
+comprobá que $S\cx\tilde S$ usando la Proposición~\ref{prop:stoploss}.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:proporcional}
+Sean $v_1(x)=x^2/2$ y $v_2(x)=x^2$. Hallá $h_2(s;\lambda)$, el peso justo en función de $\E X_2/\E S$,
+y mostrá que la Conjetura~\ref{conj} vale para estos dos participantes.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:jensen}
+Con la regla \eqref{eq:regla}, calculá $\E h_2(\tilde S;1)$ para el $\tilde S$ del
+Ejemplo~\ref{ej:pozos} y explicá, sin calcular $\tilde a$, por qué tiene que ser $\tilde a>1$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:cota}
+Mostrá que si $X\cx Y$ y $Y$ toma sólo los valores $c$ y $d$, entonces $X$ toma valores en $[c,d]$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:funcional}
+Sea $\Lambda:(0,\infty)\to(0,\infty)$ continua, creciente, con $\Lambda(xy)=\Lambda(x)\Lambda(y)$.
+Mostrá que $\Lambda(x)=x^\sigma$ para algún $\sigma\ge0$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:invertido}
+En el Teorema~\ref{thm:contra}, ¿qué participante pierde con el cambio de pozo? Calculá
+$\E v_2(h_2(S))$ y $\E v_2(\tilde h_2(\tilde S))$.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:sl}.} Para $t\in[2,12]$: $\pi_S(t)=\tfrac7{10}(12-t)+\tfrac1{20}(72-t)=12-\tfrac34t$; para
+$t\in[12,72]$: $\pi_S(t)=\tfrac1{20}(72-t)$. Para $\tilde S$ y $t\in[2,72]$:
+$\pi_{\tilde S}(t)=\tfrac3{20}(72-t)$. En $t=2$ las dos valen $10.5$; en $t=12$, $3\le9$; en $t=72$,
+$0$. Las dos son lineales a trozos con quiebres en esos puntos, así que $\pi_S\le\pi_{\tilde S}$ en
+todo $[2,72]$; para $t<2$ ambas son $12.5-t$ y para $t>72$ ambas son $0$. Medias iguales: vale
+$S\cx\tilde S$.
+
+\textbf{\ref{ej:proporcional}.} La condición es $\lambda(s-h)=2h$, o sea $h_2=\frac{\lambda}{\lambda+2}s$,
+proporcional. La justicia pide $\frac{\lambda}{\lambda+2}=\E X_2/\E S=:k$, o sea $\lambda=2k/(1-k)$.
+En los dos pozos $k$ es el mismo (medias iguales), así que $h_2(S)=kS\cx k\tilde S=\tilde h_2(\tilde S)$,
+y lo mismo para $h_1=(1-k)S$. Es el caso (c) del Teorema~\ref{thm:caract} con $\sigma=1$.
+
+\textbf{\ref{ej:jensen}.} $\E h_2(\tilde S;1)=\tfrac{17}{20}\cdot1+\tfrac3{20}\cdot8=2.05<\tfrac{11}4$.
+Como $h_2(\cdot;1)$ es cóncava y $S\cx\tilde S$, Jensen ya garantizaba $\E h_2(\tilde S;1)\le\E h_2(S;1)=\tfrac{11}4$.
+Para volver a $\tfrac{11}4$ hay que subir $\E h_2(\tilde S;a)$, que es creciente en $a$: $\tilde a>1$.
+
+\textbf{\ref{ej:cota}.} Es el Lema~\ref{lem:extremos}: $\essinf X\ge\essinf Y=c$ y $\esssup X\le d$.
+
+\textbf{\ref{ej:funcional}.} Sea $G(u)=\log\Lambda(e^u)$. Entonces $G(u+w)=G(u)+G(w)$ y $G$ es
+continua, así que $G(u)=\sigma u$ (la ecuación de Cauchy con continuidad sólo tiene soluciones
+lineales: $G$ es lineal en los racionales y, por continuidad, en los reales). Como $\Lambda$ es
+creciente, $\sigma\ge0$. Volviendo, $\Lambda(x)=e^{\sigma\log x}=x^\sigma$.
+
+\textbf{\ref{ej:invertido}.} $\E v_2(h_2(S))=\tfrac13\big(\tfrac14\cdot1+\tfrac7{10}\cdot27+\tfrac1{20}\cdot512\big)
+=\tfrac13(0.25+18.9+25.6)=14.9167$. $\E v_2(\tilde h_2(\tilde S))=\tfrac13\big(\tfrac{17}{20}\cdot\tfrac{125}{64}+\tfrac3{20}\cdot\tfrac{91125}{64}\big)
+=\tfrac13(1.6602+213.5742)=71.7448$. El participante~2 empeora mucho en $\tilde S$, aunque su parte
+no quede más dispersa en orden convexo: su mínimo sube, pero también su cola.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Borch(1962)]{Borch1962}
+Karl Borch.
+\newblock Equilibrium in a reinsurance market.
+\newblock \emph{Econometrica}, 30(3):424, 1962.
+\newblock \doi{10.2307/1909887}.
+
+\bibitem[Denuit and Dhaene(2012)]{DenuitDhaene2012}
+Michel Denuit and Jan Dhaene.
+\newblock Convex order and comonotonic conditional mean risk sharing.
+\newblock \emph{Insurance: Mathematics and Economics}, 51(2):265--270, 2012.
+\newblock \doi{10.1016/j.insmatheco.2012.04.005}.
+
+\bibitem[Denuit et~al.(2005)]{Denuit2005}
+M.~Denuit, J.~Dhaene, M.~Goovaerts, and R.~Kaas.
+\newblock \emph{Actuarial Theory for Dependent Risks: Measures, Orders and Models}.
+\newblock Wiley, 2005.
+\newblock \doi{10.1002/0470016450}.
+
+\bibitem[Kaas et~al.(2008)]{Kaas2008}
+Rob Kaas, Marc Goovaerts, Jan Dhaene, and Michel Denuit.
+\newblock \emph{Modern Actuarial Risk Theory}.
+\newblock Springer, Berlin, Heidelberg, 2008.
+\newblock \doi{10.1007/978-3-540-70998-5}.
+
+\bibitem[Niakh(2023)]{Niakh2023arxiv}
+Fallou Niakh.
+\newblock A fixed point approach for computing actuarially fair {P}areto optimal risk-sharing rules.
+\newblock Preprint arXiv:2303.05421 (v2), 2023. Los números de secciones y enunciados de este apunte
+son los de esta versión.
+
+\bibitem[Niakh(2024)]{Niakh2024}
+Fallou Niakh.
+\newblock A fixed point approach for computing actuarially fair {P}areto optimal risk-sharing rules.
+\newblock \emph{European Actuarial Journal}, 15(1):297--334, 2024.
+\newblock \doi{10.1007/s13385-024-00405-4}.
+
+\bibitem[R{\"u}schendorf(2013)]{Ruschendorf2013}
+Ludger R{\"u}schendorf.
+\newblock \emph{Mathematical Risk Analysis}.
+\newblock Springer, Berlin, Heidelberg, 2013.
+\newblock \doi{10.1007/978-3-642-33590-7}.
+
+\bibitem[Shaked and Shanthikumar(2007)]{Shaked2007}
+Moshe Shaked and J.~George Shanthikumar.
+\newblock \emph{Stochastic Orders}.
+\newblock Springer Series in Statistics. Springer, New York, 2007.
+\newblock \doi{10.1007/978-0-387-34675-5}.
+
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,0 +1,210 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+
+\title[Competition and reinsurers' welfare]{DRAFT --- Competition lowers both reinsurers' equilibrium value in a two-layer reinsurance game: a proof and a closed form}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Liang, Xia and Zou studied a two-layer game in which an insurer buys proportional reinsurance from two reinsurers that compete through relative performance, with competition degrees $\lambda_1,\lambda_2$. They proved that the insurer's equilibrium value increases with competition and stated that the reinsurers' equilibrium values decrease, supporting the second statement with numerical figures. We prove the second statement. For each reinsurer the integrand of the exponent of the value function, as a function of its own premium loading, differs from its minimum by an explicit perfect square, which confirms that the best response of the paper is the unique global minimiser and gives the equilibrium exponent in closed form. The closed form shows that both equilibrium values decrease strictly when either $\lambda_1$ or $\lambda_2$ increases, for all positive risk aversions and for any pair of equilibria. The closed form also differs from the expression for the equilibrium exponent printed in the paper, by a term proportional to $\delta_0-1$, where $\delta_0$ is the insurer's risk aversion; the two agree when $\delta_0=1$. The algebraic core of the argument is verified in Lean~4 with Mathlib; the stochastic model, the Hamilton--Jacobi--Bellman equations and the verification theorems are taken from the paper.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} This is a working draft. The results passed one internal review round (the identities were re-derived with independent symbolic code, the figures of \cite{LXZ2024} were compared with both expressions, and the Lean file was rebuilt); this is not a substitute for external refereeing. Equation, theorem and figure numbers of \cite{LXZ2024} refer to the accepted version on arXiv \cite{LXZ2024arxiv}; the journal version was not consulted and its numbering may differ. Bibliographic data were exported from DOI metadata and from arXiv on 3 December 2026. The novelty statement in Section~\ref{sec:intro} is based on a non-exhaustive search.}}
+\end{center}
+
+\section{Introduction}\label{sec:intro}
+
+Stackelberg games between an insurer and a reinsurer, in which the reinsurer sets the price and the insurer chooses the cover, are a standard model of reinsurance contracting in continuous time (see Chen and Shen \cite{ChenShen2018}). Liang, Xia and Zou \cite{LXZ2024} add a second layer: two reinsurers compete for the same insurer and each maximises the expected exponential utility of its relative performance $X_i-\lambda X_j$, so that $\lambda_i>0$ measures how much reinsurer $i$ cares about outperforming its competitor. They solve the game, show that there is a unique equilibrium with constant premium loadings $\theta_1^*,\theta_2^*$ when $0<\lambda_1\lambda_2<1$, and show that both loadings decrease when competition intensifies. In Section~3 they write: ``we conjecture that the insurer's equilibrium value function is increasing with respect to $\lambda_1$ and $\lambda_2$, but the reinsurers' welfare decreases when competition intensifies. We analytically prove the former conjecture below and numerically confirm the latter in the next section.''
+
+This note proves the latter statement (Theorem~\ref{thm:main}). Along the way:
+\begin{itemize}[leftmargin=*]
+\item Proposition~\ref{prop:square} writes each reinsurer's running cost, as a function of its own loading, as its minimum plus an explicit perfect square. This confirms independently that the best response $\varphi_i$ of \cite[Theorem~3.2]{LXZ2024}, obtained there ``by a lengthy calculus'', is the unique global minimiser, and gives the equilibrium exponent in closed form \eqref{eq:closed}.
+\item The closed form differs from the expression for $f_i^*$ printed in \cite[Section~4.2]{LXZ2024} by a term proportional to $\delta_0-1$ (Remark~\ref{rem:printed}). The numerical figures of \cite{LXZ2024} on the reinsurers' welfare agree with the printed expression; with the closed form the curves at the paper's default parameters are also increasing, so the qualitative statement in \cite{LXZ2024} is the one proved here.
+\end{itemize}
+The proof is elementary once the closed form is available: every monotonicity needed reduces to the sign of a polynomial with positive coefficients. To our knowledge the statement had no proof; the eight works citing \cite{LXZ2024} that we found (OpenAlex, 2 December 2026) do not address it, judging by their titles. This search is not exhaustive.
+
+\section{The model and what is taken from \cite{LXZ2024}}\label{sec:model}
+
+We recall the parts of \cite[Sections~2--3]{LXZ2024} that we use. The insurer's aggregate risk follows $dL=\mu\,dt+\sigma\,dW$. It cedes proportions $p_1,p_2$ to the reinsurers, who charge variance premiums with loadings $\theta_1,\theta_2>0$. All players have exponential utilities with risk aversions $\delta_0$ (insurer), $\delta_1,\delta_2$ (reinsurers).
+
+\smallskip\noindent\emph{Insurer} \cite[Theorem~3.1]{LXZ2024}. Given constant loadings, the insurer's optimal cessions are
+\begin{equation}\label{eq:p}
+p_i=\frac{\delta_0\theta_j}{D},\qquad D=\delta_0\theta_1+\delta_0\theta_2+2\theta_1\theta_2,\qquad \{i,j\}=\{1,2\}.
+\end{equation}
+
+\smallskip\noindent\emph{Reinsurer $i$} \cite[Theorem~3.2]{LXZ2024}. Reinsurer $i$'s relative performance $Y_i$ has drift $\sigma^2(\theta_ip_i^2-\lambda_j\theta_jp_j^2)$ and volatility $\sigma(p_i-\lambda_jp_j)$. (The paper defines $Y_i=X_i-\lambda_iX_j$ but uses $\lambda_j$ in the dynamics and in all later formulas; we follow the formulas. All statements below are symmetric in $\lambda_1,\lambda_2$, so this does not matter.) The value function is $V_i(t,y)=-\delta_i^{-1}\exp(-\delta_iy+f_i(t))$ with
+\[
+f_i(t)=\sigma^2\int_t^T r_i\big(\theta_i(s);\theta_j(s),\lambda_j\big)\,ds,
+\]
+where, writing $t$ for reinsurer $i$'s loading, $x$ for the competitor's, $k=\lambda_j$, $\delta=\delta_i$ and $a=\delta_0$,
+\begin{equation}\label{eq:rate}
+r(t;x,k)=-\delta\big(t\,p_i^2-k\,x\,p_j^2\big)+\tfrac12\delta^2\big(p_i-k\,p_j\big)^2,\qquad p_i=\frac{ax}{D},\quad p_j=\frac{at}{D},\quad D=at+ax+2tx.
+\end{equation}
+The HJB equation of reinsurer $i$ maximises $V_i$ over its loading, which amounts to minimising $r(\cdot;x,k)$ pointwise in time. The best response is \cite[(3.5)]{LXZ2024}
+\begin{equation}\label{eq:phi}
+\varphi(x)=\frac{N(x)}{E(x)},\qquad N(x)=(a+2\delta)x^2+(1+k)a\delta x,\qquad E(x)=2x^2+\big((1+2k)a+2k\delta\big)x+k(1+k)a\delta.
+\end{equation}
+
+\smallskip\noindent\emph{Equilibrium} \cite[Theorem~3.3]{LXZ2024}. If $0<\lambda_1\lambda_2<1$ there is a unique pair of constant loadings with $\theta_1^*=\varphi_1(\theta_2^*)$ and $\theta_2^*=\varphi_2(\theta_1^*)$, where $\varphi_i$ is \eqref{eq:phi} with $\delta=\delta_i$ and $k=\lambda_j$; there is no equilibrium if $\lambda_1\lambda_2\ge1$. The equilibrium value of reinsurer $i$ is $V_i^*(t,y)=-\delta_i^{-1}\exp(-\delta_iy+f_i^*(t))$, so that $V_i^*$ decreases exactly when $f_i^*$ increases.
+
+\smallskip
+We take from \cite{LXZ2024}, without re-proving them, the model, the HJB equations and the verification arguments behind Theorems~3.1--3.2, which yield \eqref{eq:p}--\eqref{eq:rate}. Everything below is a statement about the functions in \eqref{eq:rate}--\eqref{eq:phi}.
+
+\section{A perfect square and the closed form}\label{sec:square}
+
+Let $a,\delta,k,x>0$ and put
+\[
+B=a(1+k)+2x,\qquad C=a\delta(1+k)+2(a+\delta)x,\qquad m(x,k)=-\frac{a^2\delta\,x^2}{2BC}.
+\]
+
+\begin{proposition}\label{prop:square}
+For all $t>0$,
+\begin{equation}\label{eq:square}
+r(t;x,k)-m(x,k)=\frac{a^2\delta\,\big(t\,E(x)-N(x)\big)^2}{2\,B\,D^2\,C}\ \ge0 .
+\end{equation}
+Consequently $\varphi(x)$ is the unique minimiser of $r(\cdot;x,k)$ on $(0,\infty)$, and $r(\varphi(x);x,k)=m(x,k)$.
+\end{proposition}
+
+\begin{proof}
+Both sides of \eqref{eq:square} are rational functions of $(a,\delta,k,t,x)$; clearing denominators, the identity is a polynomial identity, which we checked symbolically (and which is formalised, see Section~\ref{sec:methods}). Since $B,C,D>0$, the right side is non-negative and vanishes exactly when $tE(x)=N(x)$, that is $t=\varphi(x)$.
+\end{proof}
+
+\begin{corollary}\label{cor:closed}
+At an equilibrium $(\theta_1^*,\theta_2^*)$, for $t\in[0,T]$,
+\begin{equation}\label{eq:closed}
+f_i^*(t)=\sigma^2(T-t)\,m_i(\theta_j^*,\lambda_j)=-\frac{\sigma^2\delta_0^2\,\delta_i\,(\theta_j^*)^2\,(T-t)}{2\big(\delta_0(1+\lambda_j)+2\theta_j^*\big)\big(\delta_0\delta_i(1+\lambda_j)+2(\delta_0+\delta_i)\theta_j^*\big)} .
+\end{equation}
+Equivalently, with $D^*=\delta_0\theta_1^*+\delta_0\theta_2^*+2\theta_1^*\theta_2^*$,
+\begin{equation}\label{eq:closed2}
+f_i^*(t)=\frac{\sigma^2\delta_0^2\delta_i(\theta_j^*-\lambda_j\theta_i^*)}{(D^*)^2}\Big[-\theta_i^*\theta_j^*+\tfrac12\delta_i(\theta_j^*-\lambda_j\theta_i^*)\Big](T-t).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The loadings are constant and $\theta_i^*=\varphi_i(\theta_j^*)$, so $f_i^*(t)=\sigma^2(T-t)\,r(\theta_i^*;\theta_j^*,\lambda_j)=\sigma^2(T-t)\,m_i(\theta_j^*,\lambda_j)$ by Proposition~\ref{prop:square}. Formula \eqref{eq:closed2} is \eqref{eq:rate} expanded, $r(t;x,k)=a^2\delta(x-kt)D^{-2}\big[-tx+\tfrac12\delta(x-kt)\big]$, which is again a polynomial identity.
+\end{proof}
+
+\begin{remark}[Comparison with the printed expression]\label{rem:printed}
+The expression for $f_i^*$ printed in \cite[Section~4.2]{LXZ2024} is
+\begin{equation}\tag{P}\label{eq:P}
+\frac{\sigma^2\delta_0\delta_i(\theta_j^*-\lambda_j\theta_i^*)}{(D^*)^2}\Big[-\delta_0\theta_i^*\theta_j^*+\tfrac12\delta_i(\theta_j^*-\lambda_j\theta_i^*)\Big](T-t).
+\end{equation}
+The difference between \eqref{eq:closed2} and \eqref{eq:P} is
+\[
+\frac{\sigma^2\delta_0\delta_i^2(\delta_0-1)(\theta_j^*-\lambda_j\theta_i^*)^2}{2(D^*)^2}(T-t),
+\]
+so the two coincide when $\delta_0=1$ (or $\theta_j^*=\lambda_j\theta_i^*$), and differ otherwise. The default parameters of \cite[Table~1]{LXZ2024} have $\delta_0=5$. Section~\ref{sec:numerics} compares both expressions with the figures of \cite{LXZ2024}.
+\end{remark}
+
+\section{Monotonicity}\label{sec:main}
+
+\begin{lemma}\label{lem:mono}
+Let $a,\delta,k,x>0$.
+\begin{enumerate}[label=(\roman*)]
+\item $\varphi$ is strictly increasing in $x$;
+\item $\varphi$ is strictly decreasing in $k$: $\partial_k\varphi=-x\,P_1/E^2$ with
+\[
+P_1=a^2\delta^2(1+k)^2+2a^2\delta(1+k)x+2a^2x^2+4a\delta^2(1+k)x+4a\delta x^2+4\delta^2x^2>0;
+\]
+\item $\varphi(x)/x$ is strictly decreasing in $x$: $\partial_x\big(\varphi(x)/x\big)=-P_2/E^2$ with
+\[
+P_2=a^2\delta(1+k)^2+4a\delta(1+k)x+2ax^2+4\delta x^2>0;
+\]
+\item $m$ is strictly increasing in $k$ and strictly decreasing in $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is shown in the proof of \cite[Theorem~3.3]{LXZ2024}, where $\varphi'$ is written with a numerator that has positive coefficients. (ii) and (iii) are direct computations ($\varphi(x)/x=\big((a+2\delta)x+(1+k)a\delta\big)/E(x)$). (iv) follows from
+\[
+m(x,k)=-\frac{a^2\delta}{2\big(a(1+k)/x+2\big)\big(a\delta(1+k)/x+2(a+\delta)\big)}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $\delta_0,\delta_1,\delta_2>0$ and $\lambda_2>0$, and let $0<\lambda_1<\lambda_1'$. Let $(\theta_1^*,\theta_2^*)$ be an equilibrium for $(\lambda_1,\lambda_2)$ and $(\theta_1^{*\prime},\theta_2^{*\prime})$ an equilibrium for $(\lambda_1',\lambda_2)$, both with positive loadings. Then
+\begin{enumerate}[label=(\alph*)]
+\item $\theta_1^{*\prime}<\theta_1^*$ and $\theta_2^{*\prime}<\theta_2^*$;
+\item $f_1^{*\prime}(t)>f_1^*(t)$ and $f_2^{*\prime}(t)>f_2^*(t)$ for all $t\in[0,T)$; that is, both reinsurers' equilibrium value functions decrease strictly at every $(t,y)$ with $t<T$.
+\end{enumerate}
+The same holds when $\lambda_2$ increases and $\lambda_1$ is fixed, by exchanging the roles of the reinsurers.
+\end{theorem}
+
+\begin{proof}
+Write $\varphi_1(\cdot)=\varphi(\cdot;\delta_1,k=\lambda_2)$, which does not depend on $\lambda_1$, and $\varphi_2(\cdot;\lambda_1)=\varphi(\cdot;\delta_2,k=\lambda_1)$. The loading $\theta_1^*$ is a fixed point of $\psi(t)=\varphi_1(\varphi_2(t;\lambda_1))$, and $\theta_1^{*\prime}$ of $\psi'(t)=\varphi_1(\varphi_2(t;\lambda_1'))$.
+
+(a) By Lemma~\ref{lem:mono}(ii), $\varphi_2(t;\lambda_1')<\varphi_2(t;\lambda_1)$, and by (i) $\varphi_1$ is increasing, so $\psi'(t)<\psi(t)$ for $t>0$. Moreover $\psi(t)/t=\big[\varphi_1(u)/u\big]\big[\varphi_2(t;\lambda_1)/t\big]$ with $u=\varphi_2(t;\lambda_1)$ increasing in $t$, so $\psi(t)/t$ is non-increasing by Lemma~\ref{lem:mono}(iii). If $\theta_1^{*\prime}\ge\theta_1^*$, then
+\[
+1=\frac{\psi'(\theta_1^{*\prime})}{\theta_1^{*\prime}}<\frac{\psi(\theta_1^{*\prime})}{\theta_1^{*\prime}}\le\frac{\psi(\theta_1^*)}{\theta_1^*}=1,
+\]
+a contradiction. Hence $\theta_1^{*\prime}<\theta_1^*$, and $\theta_2^{*\prime}=\varphi_2(\theta_1^{*\prime};\lambda_1')<\varphi_2(\theta_1^{*\prime};\lambda_1)<\varphi_2(\theta_1^*;\lambda_1)=\theta_2^*$.
+
+(b) By Corollary~\ref{cor:closed}, $f_1^*=\sigma^2(T-t)\,m_1(\theta_2^*,\lambda_2)$: $\lambda_2$ is fixed and $\theta_2^*$ decreases, so $m_1$ increases by Lemma~\ref{lem:mono}(iv). Similarly $f_2^*=\sigma^2(T-t)\,m_2(\theta_1^*,\lambda_1)$: $\theta_1^*$ decreases and $\lambda_1$ increases, and both changes increase $m_2$.
+\end{proof}
+
+\begin{remark}
+Part (a) recovers the dependence on $\lambda$ in \cite[Corollary~3.4]{LXZ2024}. Theorem~\ref{thm:main} does not use the condition $\lambda_1\lambda_2<1$: it compares any two equilibria. The same argument also re-proves the existence part of \cite[Theorem~3.3]{LXZ2024}: $\psi(t)/t$ is strictly decreasing, tends to $\varphi_1'(0)\varphi_2'(0)=1/(\lambda_1\lambda_2)$ as $t\to0$, and tends to $0$ as $t\to\infty$ because $\psi$ is bounded; so $\psi$ has a positive fixed point if and only if $\lambda_1\lambda_2<1$, and then exactly one.
+\end{remark}
+
+\begin{remark}[What ``welfare'' compares]
+Following \cite{LXZ2024}, welfare is measured by $V_i^*(t,y)$ at a fixed argument $y$. Since $y$ stands for the relative performance $X_i-\lambda X_j$, its meaning changes with $\lambda$; Theorem~\ref{thm:main} compares the value functions at the same $y$, as in \cite{LXZ2024}, not at the same own surplus $X_i$.
+\end{remark}
+
+\section{Numerical comparison with the figures of \texorpdfstring{\cite{LXZ2024}}{LXZ}}\label{sec:numerics}
+
+All numbers in this section are numerical evidence and are not used in the proofs.
+\begin{itemize}[leftmargin=*]
+\item \emph{Figures 12--13 of \cite{LXZ2024}} plot $f_1^*,f_2^*$ against $\lambda_1$ and $\lambda_2$ at $(\delta_0,\delta_1,\delta_2)=(5,4,6)$ and $(\lambda_1,\lambda_2)=(0.3,0.7)$. We extracted the plotted curves from the vector graphics of the arXiv source (100 points per curve) and compared them with the equilibria computed from \eqref{eq:phi}. Three of the four curves agree with \eqref{eq:P} divided by $\sigma^2\delta_0(T-t)$ to about $3\cdot10^{-9}$, and differ from \eqref{eq:closed} with the same normalisation by $0.06$ to $0.1$. The fourth ($f_2^*$ in Figure~13) differs from \eqref{eq:P} by an almost constant $0.011$--$0.012$; we did not identify its normalisation.
+\item With \eqref{eq:closed}, the four curves at these parameters are also increasing in $\lambda$, as Theorem~\ref{thm:main} requires; for instance, with $\lambda_2=0.7$, $f_1^*/(\sigma^2(T-t))$ increases from $-0.664$ at $\lambda_1=0.05$ to $-0.063$ at $\lambda_1=1$.
+\item For other parameters \eqref{eq:P} need not be increasing. With $(\delta_0,\delta_1,\delta_2)=(0.2,1,1)$ and $\lambda_2=0.5$, \eqref{eq:P} divided by $\sigma^2(T-t)$ decreases from $0.00777$ to $0.00483$ as $\lambda_1$ goes from $0.05$ to $0.95$, while \eqref{eq:closed} divided by $\sigma^2(T-t)$ increases from $-0.00323$ to $-0.00191$.
+\item In $20\,000$ random parameter sets with $\delta_0,\delta_1,\delta_2$ log-uniform on $[0.05,50]$ and $\lambda_1\lambda_2<0.99$, \eqref{eq:P} fails to be increasing in about $30\%$ of the cases, and \eqref{eq:closed} in none. The first proportion depends strongly on the sampling distribution: with $\delta_i$ uniform on $(0.05,20)$ an independent check found about $2\%$.
+\end{itemize}
+
+\begin{remark}[Other typographical points]
+In the arXiv version of \cite{LXZ2024}: the Brownian term in the insurer's surplus dynamics carries no factor $\sigma$; the exponent of the insurer's equilibrium value function $V_0^*$ shows $\delta_i$ where $\delta_0$ is meant; and, as noted in Section~\ref{sec:model}, $Y_i$ is defined with $\lambda_i$ while the subsequent formulas use $\lambda_j$. None of these affects the results of \cite{LXZ2024} or of this note.
+\end{remark}
+
+\section{Methods and formal verification}\label{sec:methods}
+
+\subsection*{What is proved and what is assumed}
+Proposition~\ref{prop:square}, Corollary~\ref{cor:closed}, Lemma~\ref{lem:mono} and Theorem~\ref{thm:main} are proved in this note. We assume, from \cite{LXZ2024}, the stochastic model, the HJB equations and the verification arguments of \cite[Theorems~3.1--3.2]{LXZ2024}, which give the insurer's response \eqref{eq:p} and the representation of $f_i$ through the running cost \eqref{eq:rate}; we also use that the HJB supremum over admissible loadings is attained pointwise, which is immediate from Proposition~\ref{prop:square}. The existence of equilibria \cite[Theorem~3.3]{LXZ2024} is not needed for Theorem~\ref{thm:main}, which compares given equilibria.
+
+\subsection*{Lean}
+The algebraic part is formalised in Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revision \texttt{fc4f59e}), file \texttt{Bienestar.lean}, without \texttt{sorry} and with the standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). It works with $\sigma=1$, since the factor $\sigma^2(T-t)>0$ does not affect signs. It defines the running cost \eqref{eq:rate} (\texttt{tasa}), the best response \eqref{eq:phi} (\texttt{phi}) and $m$, and proves: the identity \eqref{eq:square} and its consequences (\texttt{tasa\_sub\_m}, \texttt{tasa\_ge\_m}, \texttt{tasa\_phi}, \texttt{minimizador\_unico}); the monotonicity properties of Lemma~\ref{lem:mono}, in the form of strict inequalities between values rather than derivatives; and Theorem~\ref{thm:main} for an equilibrium defined as a pair of positive mutual best responses (\texttt{equilibrio\_decrece}, \texttt{bienestar\_decrece}). The model, the HJB equations, the verification theorems and the identification $f_i^*=\sigma^2(T-t)\,m_i$ are outside Lean. The file and the scripts are in the project repository at commit \texttt{9764dd4}, which is not yet public. [TO DECIDE: public repository and archive DOI.]
+
+\subsection*{Methods}
+All proofs were written on paper. The polynomial identities were checked with SymPy, and the positivity of the polynomials in Lemma~\ref{lem:mono} by expanding them. The numerical experiments of Section~\ref{sec:numerics} used Python with mpmath (30--60 digits) for the equilibria; the figure comparison used curves extracted from the PDF vector graphics in the arXiv source of \cite{LXZ2024}.
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the symbolic and numerical computations described in Section~\ref{sec:methods}, and to write the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
