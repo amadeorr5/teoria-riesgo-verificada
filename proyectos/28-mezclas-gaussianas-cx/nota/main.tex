@@ -35,7 +35,7 @@ Jourdain and Pag\`es gave a sufficient condition for $N(0,\Sigma)\cx\sum_i p_iN(
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Status of each result: Proposition~\ref{prop:fam}, Theorem~\ref{thm:main} and Corollary~\ref{cor:pd} are proved and passed an internal review (3 December 2026) carried out by an independent AI agent, that is, a separate AI instance that re-derived and re-computed the results with its own code, not a human referee. Theorem~\ref{thm:sharp}, Lemma~\ref{lem:arcsine} and Proposition~\ref{prop:indep} are proved here but have \emph{not} yet been through that review. Remark~\ref{rem:homog} is a sketch. Section~\ref{sec:open} lists what is open; numerical evidence is labelled as such. Bibliographic data were exported from DOI, arXiv and Zenodo metadata on 3 December 2026.}}
+\textbf{DRAFT pending the author's reading.} Status of each result: all numbered results (Proposition~\ref{prop:fam}, Theorem~\ref{thm:main}, Corollary~\ref{cor:pd}, Lemma~\ref{lem:arcsine}, Theorem~\ref{thm:sharp} and Proposition~\ref{prop:indep}) are proved and passed two rounds of internal review (3 December 2026) carried out by independent AI agents, that is, separate AI instances that re-derived and re-computed the results with their own code, not human referees. The Lean file was also checked in that review. Remark~\ref{rem:homog} is a sketch. Section~\ref{sec:open} lists what is open; numerical evidence is labelled as such. Bibliographic data were exported from DOI, arXiv and Zenodo metadata on 3 December 2026.}}
 \end{center}
 
 \section{The question}
@@ -110,7 +110,7 @@ Adding an independent $N(0,\delta I_2)$ to $X$ and to $Y_\lambda$ in Theorem~\re
 
 Let $\|\cdot\|_H$ be the gauge of the hexagon $H=\operatorname{conv}\{\pm u_i\}$.
 
-\begin{lemma}[proved; not yet reviewed]\label{lem:arcsine}
+\begin{lemma}[proved; reviewed]\label{lem:arcsine}
 Let $\psi$ be uniform on $[0,\pi/6]$, $\varepsilon$ a fair sign independent of $\psi$, and $U$ uniform on $[0,2\pi)$. Then $\frac23\varepsilon\cos\psi\cx\cos U$.
 \end{lemma}
 
@@ -122,7 +122,7 @@ D(k)=\bigl[\sqrt{1-k^2}-k\arccos k\bigr]-\bigl[2\sqrt{1-9k^2/4}-3k\arccos(3k/2)\
 Then $D'(k)=3\arccos(3k/2)-\arccos k$ and $D''(k)=\frac1{\sqrt{1-k^2}}-\frac9{2\sqrt{1-9k^2/4}}<\frac3{\sqrt5}-\frac92<0$, so $D$ is concave and attains its minimum on $[1/\sqrt3,2/3]$ at an endpoint; $D(1/\sqrt3)\approx0.1718>0$ and $D(2/3)\approx0.1846>0$.
 \end{proof}
 
-\begin{theorem}[proved; not yet reviewed]\label{thm:sharp}
+\begin{theorem}[proved; reviewed]\label{thm:sharp}
 In the family, $X\cx Y_\lambda$ if and only if $\lambda\ge\sqrt3$, that is, if and only if (1.7) holds. Hence every $\lambda\in[\sqrt3,2)$ gives a negative answer to Question~\ref{q:1}, including the boundary case $\lambda=\sqrt3$, where in rational coordinates $\Sigma=\operatorname{diag}(1,\frac13)$ and the component covariances are $3\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$, $\frac34\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$, $\frac34\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$.
 \end{theorem}
 
@@ -140,7 +140,7 @@ Sublinear test functions cannot do better than (1.7) in this family. Write $X=Re
 
 \section{Shifted means}
 
-\begin{proposition}[proved; not yet reviewed]\label{prop:indep}
+\begin{proposition}[proved; reviewed]\label{prop:indep}
 Let $x_1,x_2,x_3\in\R^2$ with $\sum_ix_i=0$. If $(X,Y)$ is a martingale coupling of $N(0,I_2)$ and $\frac13\sum_iN(x_i,\lambda^2u_iu_i^\top)$ in which the component index $I$ is independent of $X$, then $\lambda\ge2$.
 \end{proposition}
 
@@ -156,10 +156,10 @@ Couplings for (1.6) with $\lambda<2$ must therefore let the component depend on 
 \item \textbf{(1.6) in the example (open).} Does $N(0,I_2)\cx\frac13\sum_iN(x_i,\lambda^2u_iu_i^\top)$ hold for all $x_i$ with $\sum_ix_i=0$, for some $\lambda\in[\sqrt3,2)$? A negative answer at some $\lambda<2$ would leave open whether (1.6) implies (1.5); a positive one would show that (1.6) does not imply (1.5). \emph{Numerical evidence (weak):} a linear program for martingale couplings of a discretisation $\hat X=\E[X\mid\text{polar cell}]$ (so $\hat X\cx X$) against the shifted mixture, with the convex-order constraints imposed on a grid of call strikes, was feasible at $\lambda=1.9$ without shift and for nine random shifts of sizes $0.05$ to $2$, and at $\lambda=\sqrt3$ without shift and for one shift of size $0.05$; a second shift at $\lambda=\sqrt3$ ended with a numerical-difficulty status of the solver, not with infeasibility. Feasibility of this relaxation proves nothing about $X$.
 \item \textbf{General characterisation (open).} Is there a tractable characterisation of $N(0,\Sigma)\cx\sum_ip_iN(0,\Sigma_i)$ for $n\ge3$? Theorem~\ref{thm:sharp} shows that in a symmetric family it coincides with (1.7), while \cite{Zenodo2026} shows that in general it does not.
 \end{enumerate}
-Before Theorem~\ref{thm:sharp} the threshold in $[\sqrt3,\pi/\sqrt3)$ was open; that theorem settles it, subject to the pending review noted at the start.
+Theorem~\ref{thm:sharp} settles the threshold in $[\sqrt3,\pi/\sqrt3)$, which Theorem~\ref{thm:main} left open.
 
 \section{Methods}\label{sec:methods}
-The infeasibility of (1.5) at $\lambda=19/10$ (Proposition~\ref{prop:fam}(b) in rational coordinates) is formalised in Lean~4 with Mathlib without \texttt{sorry}: for every real $3\times3$ positive semidefinite $R$ with unit diagonal, $WRW^\top-\operatorname{diag}(1,\frac13)$ is not positive semidefinite. The proof uses only $v^\top Rv\ge0$ for $v=(1,-1,1)$ and the two diagonal entries, and depends only on the standard axioms. The reduction from (1.5) to this statement (rank-one components) is not formalised. The certificate of Corollary~\ref{cor:pd} was checked symbolically in $\mathbb Q(\sqrt3)$ with SymPy. The following checks were run in Python (\texttt{mpmath}, \texttt{numpy}, \texttt{scipy}): a linear program over couplings in which the line and the conditional mean depend only on the angle of $X$, whose feasibility threshold was $1.73208\approx\sqrt3$; a Monte Carlo test of the coupling of Theorem~\ref{thm:main} at $\lambda=1.9$ with $2\cdot10^6$ samples (component frequencies, Kolmogorov--Smirnov tests of $g$ given $I$, cell-wise martingale residuals within $2.2$ standard errors); high-precision evaluation of $K-L$ in Lemma~\ref{lem:arcsine} on a grid of $400$ strikes; and the linear programs of Section~\ref{sec:open}. Stochastic-order background is in \cite{SS2007}.
+The infeasibility of (1.5) at $\lambda=19/10$ (Proposition~\ref{prop:fam}(b) in rational coordinates) is formalised in Lean~4 with Mathlib without \texttt{sorry}: for every real $3\times3$ positive semidefinite $R$ with unit diagonal, $WRW^\top-\operatorname{diag}(1,\frac13)$ is not positive semidefinite. The proof uses only $v^\top Rv\ge0$ for $v=(1,-1,1)$ and the two diagonal entries, and depends only on the standard axioms. Three steps remain on paper only: the invariance of all conditions under the linear map $M=\operatorname{diag}(1,1/\sqrt3)$; the kernel argument showing that a positive semidefinite $\Gamma$ with rank-one diagonal blocks $\lambda^2u_iu_i^\top$ has off-diagonal blocks $\lambda^2R_{ij}u_iu_j^\top$ for a correlation matrix $R$; and the identity $P\Gamma P^\top=WRW^\top$ in rational coordinates. The certificate of Corollary~\ref{cor:pd} was checked symbolically in $\mathbb Q(\sqrt3)$ with SymPy. The following checks were run in Python (\texttt{mpmath}, \texttt{numpy}, \texttt{scipy}): a linear program over couplings in which the line and the conditional mean depend only on the angle of $X$, whose feasibility threshold was $1.73208\approx\sqrt3$; a Monte Carlo test of the coupling of Theorem~\ref{thm:main} at $\lambda=1.9$ with $2\cdot10^6$ samples (component frequencies, Kolmogorov--Smirnov tests of $g$ given $I$, cell-wise martingale residuals within $2.2$ standard errors); high-precision evaluation of $K-L$ in Lemma~\ref{lem:arcsine} on a grid of $400$ strikes; and the linear programs of Section~\ref{sec:open}. Stochastic-order background is in \cite{SS2007}.
 
 \section*{AI use declaration}
 The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the computations described in Section~\ref{sec:methods}, to write the Lean formalisation and to draft the text. The internal checks were also carried out with AI: independent AI agents re-derived and re-computed the results with their own code. No human referee has checked this work, and the author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.

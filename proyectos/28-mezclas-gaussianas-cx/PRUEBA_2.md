@@ -4,7 +4,7 @@ Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se us
 
 La notación es la de `PRUEBA.md`. X ~ N(0, I₂) e Y_λ ~ (1/3) Σ_i N(0, λ² u_i u_iᵀ), con u_i a 0°, 60° y 120°. H es el hexágono conv{±u_i}, de vértices w_k = (cos kπ/3, sin kπ/3), y ‖·‖_H es su calibre.
 
-## 1. Umbral exacto: X ≤_cx Y_λ ⇔ λ ≥ √3 ⇔ (1.7) [D]
+## 1. Umbral exacto: X ≤_cx Y_λ ⇔ λ ≥ √3 ⇔ (1.7) [D, revisado en `revision_2.md`]
 
 **Teorema 3.** En la familia, el orden convexo centrado vale si y sólo si λ ≥ √3.
 - En esta familia el orden convexo equivale a la condición de proyecciones (1.7).
@@ -27,16 +27,16 @@ La notación es la de `PRUEBA.md`. X ~ N(0, I₂) e Y_λ ~ (1/3) Σ_i N(0, λ² 
    - Por lo tanto, dado I = i, |m| tiene la ley de (2/(√3λ)) cos ψ con ψ ~ U[0, π/6].
    - S es ±1 equiprobable (simetría antipodal) e independiente de |m| y de R. Por equivarianza bajo rotaciones de π/3, P(I = i) = 1/3.
 4. **Lema 4.** ±(2/3) cos ψ, con ψ ~ U[0, π/6], es menor en orden convexo que cos U, con U ~ U[0, 2π).
-   *Prueba.* Ambas leyes son simétricas, así que basta ver L(k) := E((2/3)cos ψ − k)_+ ≤ H(k) := E(|cos U| − k)_+ = (2/π)(√(1−k²) − k arccos k) para k ≥ 0.
-   - **k ≤ 1/√3.** L(k) = 2/π − k, porque (2/3)cos ψ ≥ 1/√3 ≥ k. Por Jensen, H(k) ≥ E|cos U| − k = 2/π − k.
+   *Prueba.* Ambas leyes son simétricas, así que basta ver L(k) := E((2/3)cos ψ − k)_+ ≤ K(k) := E(|cos U| − k)_+ = (2/π)(√(1−k²) − k arccos k) para k ≥ 0.
+   - **k ≤ 1/√3.** L(k) = 2/π − k, porque (2/3)cos ψ ≥ 1/√3 ≥ k. Por Jensen, K(k) ≥ E|cos U| − k = 2/π − k.
    - **k ≥ 2/3.** L(k) = 0.
-   - **1/√3 ≤ k ≤ 2/3.** Vale (π/2)(H − L)(k) = D(k) := [√(1−k²) − k arccos k] − [2√(1 − 9k²/4) − 3k arccos(3k/2)]. Su derivada es D′(k) = 3 arccos(3k/2) − arccos k, que es estrictamente decreciente: su derivada es −9/(2√(1−9k²/4)) + 1/√(1−k²) < −9/2 + 3/√5 < 0. Entonces D crece y después decrece, y su mínimo está en un extremo. D(1/√3) ≈ 0,1718 > 0 y D(2/3) ≈ 0,1846 > 0. ∎
+   - **1/√3 ≤ k ≤ 2/3.** Vale (π/2)(K − L)(k) = D(k) := [√(1−k²) − k arccos k] − [2√(1 − 9k²/4) − 3k arccos(3k/2)]. Su derivada es D′(k) = 3 arccos(3k/2) − arccos k, que es estrictamente decreciente: su derivada es −9/(2√(1−9k²/4)) + 1/√(1−k²) < −9/2 + 3/√5 < 0. Entonces D crece y después decrece, y su mínimo está en un extremo. D(1/√3) ≈ 0,1718 > 0 y D(2/3) ≈ 0,1846 > 0. ∎
 5. **Factor gaussiano.** Por el Lema 4, a λ = √3 la ley de m dada la recta es ≤_cx cos U. Por Strassen en dimensión uno hay un núcleo m ↦ ζ con E[ζ | m] = m y ζ ~ cos U, que se usa independiente de R. Ponemos g = R ζ, que dado I es N(0,1), e Y = λ u_I g.
 6. **Conclusión.** E[Y | X] = λ R E[u_I ζ | Θ] = R e(Θ) = X, y la ley de Y es la mezcla. ∎
 
 *Observación (por qué sólo funciones no homogéneas pueden separar).* X = R·e(Θ) e Y = R·λV, con V = (e(Φ)·u_I) u_I y el mismo radio de Rayleigh. Para f sublineal (función soporte de un convexo K), la condición E f(X) ≤ E f(Y) se reduce a per(K)/(2π) ≤ (λ/3π) Σ_i ancho_K(u_i). En dimensión 2 todo convexo simétrico es un zonoide, así que eso se reduce a los segmentos, es decir a λ ≥ √3. Los testigos homogéneos dan exactamente (1.7). El testigo de Zenodo, en cambio, es no homogéneo (corrimiento t).
 
-Numérica: `experimentos/exp05` [N]. min_k (H − L) = 0, alcanzado sólo en k = 0. D(1/√3) = 0,17184 y D(2/3) = 0,18464. Monte Carlo de la regla: P(I=i) ≈ 1/3, E|m| = 2/π, rango de |m| en [1/√3, 2/3]. El LP de `exp02` daba un umbral de 1,73208 ≈ √3, coherente.
+Numérica: `experimentos/exp05` [N]. min_k (K − L) = 0, alcanzado sólo en k = 0. D(1/√3) = 0,17184 y D(2/3) = 0,18464. Monte Carlo de la regla: P(I=i) ≈ 1/3, E|m| = 2/π, rango de |m| en [1/√3, 2/3]. El LP de `exp02` daba un umbral de 1,73208 ≈ √3, coherente.
 
 ## 2. Q2: ¿vale (1.6) en el ejemplo?
 

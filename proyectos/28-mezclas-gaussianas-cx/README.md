@@ -1,6 +1,6 @@
 # 28 — Orden convexo: gaussiana contra mezcla de n ≥ 3 gaussianas centradas (radar R8)
 
-**Estado:** Q1 respondida **negativamente** [D], revisada (`revision.md`): con n = 3 y d = 2 vale el orden convexo centrado sin el acoplamiento gaussiano (1.5); también con covarianzas definidas positivas (Corolario 2′). Umbral exacto √3 en la familia: orden convexo ⇔ (1.7) [D, sin revisión, `PRUEBA_2.md`]. Certificado de Farkas en Lean. Q2 ((1.6) en el ejemplo) abierta. Nota en inglés (DRAFT, `nota/`) y apunte (`apunte/`).
+**Estado:** Q1 respondida **negativamente** [D], revisada (`revision.md`): con n = 3 y d = 2 vale el orden convexo centrado sin el acoplamiento gaussiano (1.5); también con covarianzas definidas positivas (Corolario 2′). Umbral exacto √3 en la familia: orden convexo ⇔ (1.7) [D, revisado en `revision_2.md`; `PRUEBA_2.md`]. Certificado de Farkas en Lean. Q2 ((1.6) en el ejemplo) abierta. Nota en inglés (DRAFT, `nota/`) y apunte (`apunte/`).
 **Inicio:** 2026-12-03
 
 ## Enunciado
@@ -11,7 +11,7 @@ X ~ N(0,Σ), Y ~ Σ_i p_i N(0,Σ_i) en ℝ^d. Jourdain–Pagès (JMVA 209 (2025)
 
 Los autores escriben: "we have not been able to exhibit an example where the necessary condition is satisfied but the sufficient condition is not". Guéant (arXiv:2610.07404, Thm. 4) prueba que (1.7) ⇔ orden convexo centrado para n = 2, y deja abierto n ≥ 3.
 
-## Qué refuta Zenodo (doi:10.5281/zenodo.23284190, v1.1.0, 10/10/2026, anónimo, hecho con agentes de IA, sin revisión)
+## Qué refuta Zenodo (doi:10.5281/zenodo.23284190, versión 1.1.0-candidate, 10/10/2026, anónimo, hecho con agentes de IA, sin revisión)
 - **Teorema.** En d = 2 y n = 3, con pesos (3/4, 1/8, 1/8), Σ = diag(1/3, 1/9) y Σ_i de rango uno (vectores (4/9,0), (4/3,4/3), (4/3,−4/3)), vale (1.7), pero el testigo φ = max(|x|+|y|−1/24, 2|y|) da E φ(X) − E φ(Y) > 37/18432.
 - Por lo tanto (1.7) no implica el orden convexo centrado, ni (1.6), ni (1.5). Con ruido común δI se obtiene la versión con covarianzas definidas positivas.
 - El registro mismo aclara: "Our example does not decide whether full convex order can hold without that sufficient Gaussian-block certificate".
@@ -41,4 +41,4 @@ Numérica en `experimentos/exp01`: brecha por cuadratura 0,00333 > 37/18432 ≈ 
 ## Fuentes
 - B. Jourdain, G. Pagès, "Convex comparison of Gaussian mixtures", J. Multivariate Anal. 209 (2025) 105448, doi:10.1016/j.jmva.2025.105448; arXiv:2410.07958 (TeX leído).
 - O. Guéant, arXiv:2610.07404 (2026).
-- Anónimo, "Projection tests fail for three centred Gaussian components", Zenodo, doi:10.5281/zenodo.23284190 (v1.1.0).
+- Anónimo, "Projection tests fail for three centred Gaussian components", Zenodo, doi:10.5281/zenodo.23284190 (versión 1.1.0-candidate).

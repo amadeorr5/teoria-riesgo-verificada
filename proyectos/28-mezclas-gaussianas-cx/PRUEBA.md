@@ -103,7 +103,7 @@ Para λ = 19/10 la hipótesis es 3λ² = 10,83 ≥ π² ≈ 9,87.
 
 ## 4. Qué queda abierto
 
-- **¿Orden convexo ⇔ (1.7) en esta familia** (λ ∈ [√3, π/√3))? El LP dice que sí. Respondido afirmativamente en `PRUEBA_2.md` §1 [D, sin revisión].
+- **¿Orden convexo ⇔ (1.7) en esta familia** (λ ∈ [√3, π/√3))? El LP dice que sí. Respondido afirmativamente en `PRUEBA_2.md` §1 [D, revisado en `revision_2.md`].
 - **(Q2)** ¿(1.6) (orden para todos los corrimientos de medias) vale en el ejemplo, o (1.6) ⇔ (1.5)? Si (1.6) fallara aquí, la pregunta "¿(1.6) ⇒ (1.5)?" seguiría abierta.
 - ¿Hay una caracterización general del orden convexo con n ≥ 3 (un SDP o un LP sobre acoplamientos angulares)?
 
