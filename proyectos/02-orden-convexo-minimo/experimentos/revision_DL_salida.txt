@@ -1,0 +1,27 @@
+OK  S: 3000 pmf no crecientes = combinación convexa exacta de U_0..U_L (U_k afínmente independientes: matriz triangular)
+OK  V n=2 L=2 c=2: 1 vértices por enumeración de bases = lista (A1)+(A2) teórica (1) [0.0s]
+OK  V n=2 L=3 c=3: 1 vértices por enumeración de bases = lista (A1)+(A2) teórica (1) [0.1s]
+OK  V n=2 L=4 c=4: 1 vértices por enumeración de bases = lista (A1)+(A2) teórica (1) [0.5s]
+OK  V n=3 L=2 c=2: 16 vértices por enumeración de bases = lista (A1)+(A2) teórica (16) [0.3s]
+OK  V n=3 L=2 c=3: 1 vértices por enumeración de bases = lista (A1)+(A2) teórica (1) [0.2s]
+OK  V n=3 L=3 c=3: 55 vértices por enumeración de bases = lista (A1)+(A2) teórica (55) [3.2s]
+OK  V n=3 L=3 c=4: 10 vértices por enumeración de bases = lista (A1)+(A2) teórica (10) [3.1s]
+OK  V n=4 L=2 c=2: 85 vértices por enumeración de bases = lista (A1)+(A2) teórica (85) [3.9s]
+OK  V n=4 L=2 c=3: 27 vértices por enumeración de bases = lista (A1)+(A2) teórica (27) [4.4s]
+OK  V n=4 L=2 c=4: 1 vértices por enumeración de bases = lista (A1)+(A2) teórica (1) [4.4s]
+OK  V n=3 L=4 c=4: 151 vértices por enumeración de bases = lista (A1)+(A2) teórica (151) [15.9s]
+OK  V n=3 L=4 c=5: 40 vértices por enumeración de bases = lista (A1)+(A2) teórica (40) [15.7s]
+OK  V n=3 L=4 c=6: 1 vértices por enumeración de bases = lista (A1)+(A2) teórica (1) [15.1s]
+OK  V: tipos de vértices {'A1': 140, 'A2': 250, 'otro': 0}
+OK  E L=2: (A1) 8, (A2) 3 irreducibles (autor (8, 3)); con cota 15 en vez de 7: 8, 3 [0s]
+OK  E L=3: (A1) 24, (A2) 36 irreducibles (autor (24, 36)); con cota 21 en vez de 11: 24, 36 [0s]
+OK  E L=4: (A1) 64, (A2) 207 irreducibles (autor (64, 207)); con cota 27 en vez de 15: 64, 207 [1s]
+OK  E L=5: (A1) 148, (A2) 894 irreducibles (autor (148, 894)); con cota 33 en vez de 19: 148, 894 [7s]
+OK  X L=2: acoplamiento exacto verificado en 8/8 (A1) y 3/3 (A2) [0s]
+OK  X L=3: acoplamiento exacto verificado en 24/24 (A1) y 36/36 (A2) [0s]
+OK  X L=4: acoplamiento exacto verificado en 64/64 (A1) y 207/207 (A2) [2s]
+OK  X L=5: acoplamiento exacto verificado en 148/148 (A1) y 894/894 (A2) [12s]
+OK  R: 188 familias de vértices (con pares repetidos) acopladas por la reducción del Lema 3 y verificadas exacto
+OK  N: familias al azar con mu >= L: {(4, 2): 0, (4, 3): 30, (4, 4): 30, (4, 5): 30, (4, 6): 30, (5, 2): 0, (5, 3): 30, (5, 4): 30, (5, 5): 30, (5, 6): 10}; todas admiten S en {floor mu, floor mu + 1} (LP) [65s]
+OK  N: control con mu en [L-1, L), L=4: 53/150 sin dos puntos (el LP detecta fallas)
+RESULTADO: TODO OK  (157s)
