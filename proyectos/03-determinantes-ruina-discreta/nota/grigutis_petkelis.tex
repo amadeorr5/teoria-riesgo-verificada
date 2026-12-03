@@ -37,7 +37,7 @@ Let $X_1,X_2,\dots$ be independent integer-valued random variables, periodic in 
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The proof was checked in two internal review rounds. Bibliographic data were exported from DOI metadata and the arXiv API on 3 December 2026. Statements of \cite{GP2026} were checked against arXiv:2607.11275v1; all theorem, conjecture and equation numbers (Conjecture~1, (2.5)--(2.7), Note~1, Example~1) are those of the PDF of v1, re-checked on 3 December 2026 (the arXiv HTML rendering numbers them differently, e.g.\ ``Conjecture~2.3'' and ``(12)''). This note is independent of the companion note on the Grigutis--Jankauskas determinants (same project folder); the two share the first-entrance argument (Theorem~\ref{thm:G} below). Not formalised in Lean. Open item for the author: novelty check for work after 13 July 2026 (the date of arXiv:2607.11275v1) that might already settle the conjecture; none has been searched for yet.}}
+\textbf{DRAFT pending the author's reading.} The proof was checked in two internal review rounds carried out by independent AI agents (AI-assisted checks, not human refereeing; see the Methods paragraph at the end). The author has not yet read this draft. Bibliographic data were exported from DOI metadata and the arXiv API on 3 December 2026. Statements of \cite{GP2026} were checked against arXiv:2607.11275v1; all theorem, conjecture and equation numbers (Conjecture~1, (2.5)--(2.7), Note~1, Example~1) are those of the PDF of v1, re-checked on 3 December 2026 (the arXiv HTML rendering numbers them differently, e.g.\ ``Conjecture~2.3'' and ``(12)''). This note is independent of the companion note on the Grigutis--Jankauskas determinants (same project folder); the two share the first-entrance argument (Theorem~\ref{thm:G} below). Not formalised in Lean. Open item for the author: novelty check for work after 13 July 2026 (the date of arXiv:2607.11275v1) that might already settle the conjecture; none has been searched for yet.}}
 \end{center}
 
 \section{Setting and statement}
@@ -129,8 +129,11 @@ is triangular with diagonal $p^{(j)}_{m_j}>0$. Taking the base point at $j-1$, o
 \item \emph{Numerical checks.} We ran 150 random cases with $N\in\{2,3\}$ and $m_j\in\{-3,\dots,0\}$, and 60 cases with some $m_j>0$ ($N=2,\dots,4$, $m_j\in\{-3,\dots,2\}$). In all of them the number of roots is $\kappa-1$, the matrix is $\kappa\times\kappa$, and its solution agrees with $\PP(\cM_j\le y)$ computed independently by value iteration (error $<10^{-6}$). The smallest relative singular value observed was $1.7\cdot10^{-4}$. These checks are illustrations, not part of the proof.
 \end{enumerate}
 
+\section*{Methods}
+The proof was written on paper and is not formalised in Lean; the numerical checks quoted in the Remarks use our own scripts. The internal review rounds mentioned in this note were carried out by independent AI agents, that is, separate AI instances that re-derived and re-computed the results with their own code; they are AI-assisted checks, not refereeing by human experts.
+
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out the numerical checks. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out the numerical checks. The internal review rounds mentioned in this note were carried out by independent AI agents, that is, separate AI instances that re-derived and re-computed the results with their own code; they are AI-assisted checks, not refereeing by human experts. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs_gp}

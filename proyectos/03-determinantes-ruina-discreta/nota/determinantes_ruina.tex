@@ -48,7 +48,7 @@ at $n=0$.
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Main theorem formalised in Lean; proofs checked in an internal review round. Bibliographic data exported from DOI metadata, arXiv and the Vilnius University repository on 3 December 2026. Open item for the author: the remarks on \cite{AG2022} (sign of Conjecture~1, misprints on p.~6) were checked against arXiv:2104.14771v1, the only arXiv version. The published version (Comm.\ Statist.\ Theory Methods 52(17), 2023) is paywalled and could not be read; its abstract confirms that it still states conjectures on the determinants. Before sending, check whether the published Conjecture~1 still has the sign of the preprint. Novelty check still pending: the citation search for \cite{GJ2022} dates from 2 December 2026, and A.~Grigutis, AIMS Math.\ 8 (2023) 5181--5199, was read only in its arXiv version (arXiv:2208.04091v1); check whether the published version differs.}}
+\textbf{DRAFT pending the author's reading.} Main theorem formalised in Lean; proofs checked in an internal review round carried out by an independent AI agent (an AI-assisted check, not human refereeing; see Section~\ref{sec:checks}). The author has not yet read this draft. Bibliographic data exported from DOI metadata, arXiv and the Vilnius University repository on 3 December 2026. Open item for the author: the remarks on \cite{AG2022} (sign of Conjecture~1, misprints on p.~6) were checked against arXiv:2104.14771v1, the only arXiv version. The published version (Comm.\ Statist.\ Theory Methods 52(17), 2023) is paywalled and could not be read; its abstract confirms that it still states conjectures on the determinants. Before sending, check whether the published Conjecture~1 still has the sign of the preprint. Novelty check still pending: the citation search for \cite{GJ2022} dates from 2 December 2026, and A.~Grigutis, AIMS Math.\ 8 (2023) 5181--5199, was read only in its arXiv version (arXiv:2208.04091v1); check whether the published version differs.}}
 \end{center}
 
 \section{Setting and statement}
@@ -228,7 +228,9 @@ used the corrected recurrence for $\overline\alpha$.
 These remarks refer to arXiv:2104.14771v1, the only arXiv version; see the box on page~1 about the published version.
 \end{remark}
 
-\section{Formal verification and numerical checks}
+\section{Formal verification and numerical checks}\label{sec:checks}
+The internal review round mentioned in this note was carried out by an independent AI agent, that is, a separate AI instance that re-derived and re-computed the results with its own code; it is an AI-assisted check, not refereeing by human experts.
+
 
 Theorem~\ref{thm:main} is formalized in Lean~4 with Mathlib (file
 \texttt{DeterminantesRuina.lean}). The four inequalities of Conjecture~\ref{conj} are the theorem \texttt{grigutis\_jankauskas'}; the step formula $D_{j+1}=-D_jr_j$ with $r_j\ge1$ is \texttt{D\_succ}, and the invariant of Lemma~\ref{lem:inv}, including $D_j\ne0$, is \texttt{inv\_all}. The bound $0\le\sigma_j\le1-h_0-h_1$ and the product formula $D_n=(-1)^n\prod_{j<n}r_j$ are obtained from these and are not stated separately in Lean. Only Theorem~\ref{thm:main} is formalized; Section~3 is not. The formal
@@ -242,7 +244,7 @@ bi-seasonal formulas of Corollary~\ref{cor:bi} were checked against the recurren
 (40 distributions per case, $n\le12$).
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore and test ideas numerically, to search the literature, and to carry the proof into Lean~4. The main theorem is checked by the Lean kernel. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore and test ideas numerically, to search the literature, and to carry the proof into Lean~4. The main theorem is checked by the Lean kernel. The internal review round mentioned in this note was carried out by an independent AI agent, that is, a separate AI instance that re-derived and re-computed the results with its own code; it is an AI-assisted check, not refereeing by human experts. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs_dn}
