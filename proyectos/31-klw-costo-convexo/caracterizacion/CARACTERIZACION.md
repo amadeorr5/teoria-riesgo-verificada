@@ -1,4 +1,4 @@
-# Proyecto 31 — Caracterización: ¿para qué f convexas hay siempre una JM óptima? (2026-12-03, sin revisión)
+# Proyecto 31 — Caracterización: ¿para qué f convexas hay siempre una JM óptima? (2026-12-03; revisado en `revision_2.md`, y la parte singular en `revision_3.md`)
 
 Notación (la del README del proyecto):
 - n ≥ 3 y F_1 = ⋯ = F_n = F.
@@ -9,7 +9,7 @@ Notación (la del README del proyecto):
 
 Usamos 𝓕_U, la clase de las mezclas F = (1/n) Σ_{l=1}^n Unif[x_l − h, x_l + h] (centros x_l ∈ ℝ, con repeticiones permitidas, y h > 0). Si F tiene media μ, una JM cumple S_[n] ≡ nμ.
 
-## Teorema D [D, sin revisión]
+## Teorema D [D, revisado: `revision_2.md`]
 
 Sean n ≥ 3 y 2 ≤ k ≤ n − 1, y sea f convexa. Escribimos ν = f'' (medida de Radon ≥ 0) y ν = g·Leb + ν_s (descomposición de Lebesgue).
 

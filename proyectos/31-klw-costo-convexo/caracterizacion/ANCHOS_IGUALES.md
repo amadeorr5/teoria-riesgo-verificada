@@ -1,9 +1,9 @@
 # Anchos iguales — Teorema E′ (proyecto 31)
 
-**Estado:** [D] probado en papel, **sin revisión**. Control exacto [C] en `car07`. (2026-12-03)
+**Estado:** [D] probado en papel, **revisado** (`revision_3.md`, d56b471; verificación independiente asistida por IA). Control exacto [C] en `car07`. (2026-12-03)
 Trabajo de Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar, probar ideas y hacer las cuentas de control; las verificaciones internas las hacen agentes de IA independientes, y el autor revisa todo antes de cualquier envío. La IA no es autora.
 
-Cierra el caso que `SINGULAR.md` (Teorema E, en revisión; no se toca) dejaba abierto: la clase 𝓕_U de **anchos iguales** con 3 ≤ k ≤ n−2 y f'' con parte singular. El cambio respecto del Teorema E es poner k−1 cúmulos (no uno) en p.
+Cierra el caso que `SINGULAR.md` (Teorema E, revisado en `revision_3.md`) dejaba abierto: la clase 𝓕_U de **anchos iguales** con 3 ≤ k ≤ n−2 y f'' con parte singular. El cambio respecto del Teorema E es poner k−1 cúmulos (no uno) en p.
 
 ## Teorema E′
 Sean n ≥ 3, 2 ≤ k ≤ n−1 y f convexa con f'' = g dx + ν_s, ν_s ≠ 0. Entonces hay F ∈ 𝓕_U, n-CM,
