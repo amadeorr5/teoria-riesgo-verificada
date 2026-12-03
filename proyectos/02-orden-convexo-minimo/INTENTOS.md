@@ -302,3 +302,7 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     - **Conclusión:** no hay fórmula cerrada de particiones para φ_k, y la ruta "celdas + vértices" para K4 queda descartada.
     - Literatura: K_L es el análogo en el retículo de Jakobsons–Han–Wang (SAJ 2016, Teorema 3.1): cola "uno grande, los demás bajo umbrales" más un cuerpo con mezcla conjunta (condición D), probado por cuantiles y no por una fórmula de E(S−k)_+.
     - Ruta recomendada: JHW discreta. Próximo chequeo barato: ver si las mínimas por LP de L = 4 tienen la estructura cola + cuerpo.
+64. **(03/12) Integración del lema del triángulo en D_L** (`DL.md` estado y "Consecuencias", `teorema_L3.md`, `README.md`).
+    - (T) para uniformes discretas tiene prueba propia completa (`triangulo_prueba.md`, del otro probador), aceptada en revisión independiente (`revision_triangulo_prueba.md`, de35131; chequeo independiente asistido por IA). El enunciado se acredita a Perchet–Rigollet–Le Gouic (OR 72(5) 2024, Prop. 15); su prueba de arXiv tiene un error de pesos reparable.
+    - **Consecuencia:** (A1) de D_L vale para todo L sin cómputo (reducción en `triangulo_uniformes.md` §3).
+    - **Estado preciso:** D_L para todo L ⟸ (A2-3) y (A2-4\*), las dos familias base de `triangulo_uniformes.md` §4 (Lema R [D]); verificadas con acoplamientos exactos, sin prueba a mano. No toqué los archivos del otro probador.

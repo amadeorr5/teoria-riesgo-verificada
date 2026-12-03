@@ -63,4 +63,4 @@ Es la conjetura C3 del proyecto con soporte $\{0,..,3\}$ ($L=3$), en la versión
 - La nota, y Lean para las partes en papel (Teorema R y caso $T\le1$), si es viable.
 - **$L=4,5$** (`DL.md`, revisado para $L\le5$, chequeo independiente asistido por IA): con $\mu\ge L$ la suma mínima existe y es de dos puntos consecutivos ($\mathcal D_4$, $\mathcal D_5$). El caso $T\le1$ vale para todo $L$. Para C3 con $L=4,5$ falta sólo la conjetura K4 o K5: $T>1$ y $\mu<L$.
 - $L=6,7$: $\mathcal D_6$ y $\mathcal D_7$ tienen la verificación finita exacta hecha, sin revisión independiente.
-- Siguen abiertos: $\mathcal D_L$ para todo $L$ (falta una prueba a mano de las familias irreducibles), K$_L$ para $L\ge4$, C1 (log-cóncavas) y C2 (homogéneas unimodales).
+- Siguen abiertos: $\mathcal D_L$ para todo $L$ (el caso (A1) ya está probado para todo $L$ por el lema del triángulo, `triangulo_prueba.md`, revisado en `revision_triangulo_prueba.md`; queda $\mathcal D_L\Longleftarrow$ (A2-3) y (A2-4\*), ver `triangulo_uniformes.md`), K$_L$ para $L\ge4$, C1 (log-cóncavas) y C2 (homogéneas unimodales).

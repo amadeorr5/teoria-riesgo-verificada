@@ -4,7 +4,8 @@ Estado:
 - **Reducción: DEMOSTRADA en papel.** Para cada $L$, $\mathcal D_L$ se reduce a una verificación finita.
 - **$L=2,3,4,5$: DEMOSTRADO y revisado.** Verificación finita exacta, con chequeo independiente asistido por IA (`revision_DL.md`, commit 2af197a). El revisor confirmó el lema de vértices por enumeración exacta (390 vértices, todos de tipo (A1)/(A2)), obtuvo listas de irreducibles idénticas y re-verificó los 1384 acoplamientos exactos con código propio.
 - **$L=6,7$: verificación finita exacta hecha, 0 fallas, sin revisión independiente.**
-- Para todo $L$ a la vez, $\mathcal D_L$ sigue siendo **conjetura**: falta una prueba a mano de las familias irreducibles (ver "Hacia todo $L$").
+- **(A1) para todo $L$: DEMOSTRADO, sin cómputo** (2026-12-03). Se sigue del lema del triángulo (T) para uniformes discretas, con prueba propia en `triangulo_prueba.md`, aceptada en revisión independiente (`revision_triangulo_prueba.md`, commit de35131; chequeo independiente asistido por IA). El enunciado de (T) se acredita a Perchet, Rigollet y Le Gouic (Operations Research 72(5), 2024; arXiv:2202.07318, Prop. 15); su prueba de arXiv tiene un error de pesos reparable, por eso nos apoyamos en la prueba propia. La reducción de (A1) a (T) está en `triangulo_uniformes.md` §3 (fusionar las dos menores; caso impar).
+- **Estado preciso para todo $L$:** $\mathcal D_L$ para todo $L$ $\Longleftarrow$ (A2-3) y (A2-4\*). Son las dos familias base a las que se reduce (A2) en `triangulo_uniformes.md` §4 (Lema R, [D]); están verificadas con acoplamientos exactos en rangos amplios (§5 de ese archivo) pero **sin prueba a mano**. Hasta tenerla, $\mathcal D_L$ para todo $L$ sigue siendo **conjetura**.
 
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas, para escribir y correr la verificación y para buscar la reducción.
 
@@ -74,7 +75,7 @@ Se enumeran todos los multiconjuntos de $\{1..L\}$ con suma $\le\max(4L-1,\,L(L+
 - **$L=3$.** $\mathcal D_3$ da $\mathcal N_c$ para todo $c\ge3$ de una vez, sin el Teorema R ni las búsquedas por niveles. Es una segunda prueba, independiente y mucho más corta, de la parte $\mu\ge3$ del Teorema L3 (`teorema_L3.md`).
 - **$L=4$.** $\mathcal D_4$ prueba que, con $\mu\ge4$, la suma mínima existe y es de dos puntos. Para C3 con $L=4$ falta sólo la parte $\mu<4$ con $T>1$, es decir la conjetura K4 (abajo); el caso $T\le1$ ya está.
 - **$L=5$.** $\mathcal D_5$: con $\mu\ge5$ la suma mínima existe y es de dos puntos. Para C3 con $L=5$ falta K5 ($T>1$, $\mu<5$).
-- **Todo $L$.** La reducción vale para todo $L$. Lo que falta es probar a mano las familias irreducibles (A1) y (A2) para todo $L$.
+- **Todo $L$.** La reducción vale para todo $L$. (A1) está probado para todo $L$ por (T) (`triangulo_prueba.md`, revisado en `revision_triangulo_prueba.md`). Falta (A2), que se reduce a las bases (A2-3) y (A2-4\*) de `triangulo_uniformes.md`: $\mathcal D_L$ para todo $L$ $\Longleftarrow$ (A2-3) y (A2-4\*).
   - (A1) con $m$ entero es mezclabilidad completa de uniformes discretas centradas bajo la "desigualdad del polígono" $\max k_i\le\sum_{j\ne i}k_j$, que es lo que da $m\ge L\ge\max k_i$.
   - Es el análogo discreto del caso continuo de Wang–Wang (densidades monótonas, condición de media).
 

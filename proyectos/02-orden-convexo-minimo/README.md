@@ -43,4 +43,5 @@ Ver `BITACORA.md`. Problema general abierto. El caso de conteos de Panjer no apa
 - **L = 2, 3, 4, 5: demostrado y revisado** (`revision_DL.md`, chequeo independiente asistido por IA). **L = 6, 7:** verificación finita exacta, 0 fallas, sin revisión independiente.
 - **Segunda prueba de la parte μ ≥ 3 del Teorema L3:** D_3, con 60 acoplamientos exactos, sin π̄, sin tipos y sin árboles de Farkas.
 - **L = 4, 5:** con μ ≥ L la suma mínima existe y es de dos puntos. Para C3 falta sólo K4 / K5 (T > 1, μ < L); K4 queda como conjetura con su evidencia en `DL.md`.
-- Abierto: D_L para todo L (prueba a mano de las familias irreducibles).
+- **(A1) de D_L para todo L: demostrado** por el lema del triángulo (T) (enunciado de Perchet–Rigollet–Le Gouic, OR 72(5) 2024, Prop. 15; prueba propia en `triangulo_prueba.md`, aceptada en `revision_triangulo_prueba.md`, de35131, chequeo independiente asistido por IA).
+- Abierto: **D_L para todo L ⟸ (A2-3) y (A2-4\*)**, las dos familias base de `triangulo_uniformes.md` (verificadas con acoplamientos exactos, sin prueba a mano).
