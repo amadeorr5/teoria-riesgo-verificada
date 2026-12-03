@@ -1,6 +1,6 @@
 # 21 — Mezclas de cuantiles de escalas de una misma ley decreciente (versiones débiles de la conjetura de Chen–Liu–Liu–Wang)
 
-**Estado:** (i) y (iii) refutadas para **todo n ≥ 2** (03/12/2026), en papel, con aritmética exacta y la aritmética en Lean. n = 2 revisado (revision.md, a84d308, correcciones aplicadas); n ≥ 3 (`PRUEBA_n3.md`) sin revisión independiente.
+**Estado:** (i) y (iii) refutadas para **todo n ≥ 2** (03/12/2026), en papel, con aritmética exacta y la aritmética en Lean. n = 2 revisado (revision.md, a84d308, correcciones aplicadas); n ≥ 3 (`PRUEBA_n3.md`) revisado (revision_2.md, da4ea74). La conjetura principal (Λ = 𝟙𝟙ᵀ/n) también falla para todo n ≥ 2.
 **Inicio:** 2026-12-03 (radar R4)
 
 ## Enunciado
@@ -23,7 +23,8 @@ Clase M_D: leyes con densidad decreciente en su soporte; "decreciente" se lee co
 - `lean/Contraejemplo.lean`:
   - `nucleo` e `izquierda_gt_derecha`: la desigualdad entre las formas cerradas, para todo a ≠ 1;
   - `escalonado`: 5/9 > 1/3.
-- `lean/NMayor3.lean`: `izq_gt_der_n` (la diferencia es positiva para todo n ≥ 3) y `alpha_ge_beta`.
+- `lean/NMayor3.lean`: cubre **sólo** la desigualdad final (`izq_gt_der_n`: la diferencia es positiva para todo n ≥ 3 y β > 0) y α ≥ β (`alpha_ge_beta`). La cota de la unión, la construcción y la capacidad están en papel.
+- Cota óptima para β (observación de la revisión 2): β ≤ 1/(n(1−s)). Con n = 3 da 7/9 contra ≤ 2/3.
 - La reducción de la medida (Lema 1) no está formalizada.
 
 ## Decisiones
