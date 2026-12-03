@@ -1,0 +1,18 @@
+f(x) = x^2 + 1 x_+
+n=4 k=2 soporte=[-6, -5, -4, 4, 5, 6] p=['1/12', '1/12', '1/12', '1/4', '1/4', '1/4']
+  todos: 56 cert=True   JM: 56 cert=True   brecha=0
+n=5 k=2 soporte=[-6, -5, -4, 4, 5, 6] p=['1/15', '1/15', '1/15', '4/15', '4/15', '4/15']
+  todos: 1007/15 cert=True   JM: 1007/15 cert=True   brecha=0
+n=5 k=3 soporte=[-12, -10, -8, 4, 5, 6] p=['1/15', '1/15', '1/15', '4/15', '4/15', '4/15']
+  todos: 489/5 cert=True   JM: 489/5 cert=True   brecha=0
+n=6 k=3 soporte=[-10, -8, -6, 3, 4, 5] p=['1/18', '1/18', '1/18', '5/18', '5/18', '5/18']
+  todos: 2401/30 cert=True   JM: 2401/30 cert=True   brecha=0
+f(x) = x^2 + 10 x_+
+n=4 k=2 soporte=[-6, -5, -4, 4, 5, 6] p=['1/12', '1/12', '1/12', '1/4', '1/4', '1/4']
+  todos: 304/3 cert=True   JM: 102 cert=True   brecha=2/3
+n=5 k=2 soporte=[-6, -5, -4, 4, 5, 6] p=['1/15', '1/15', '1/15', '4/15', '4/15', '4/15']
+  todos: 608/5 cert=True   JM: 367/3 cert=True   brecha=11/15
+n=5 k=3 soporte=[-12, -10, -8, 4, 5, 6] p=['1/15', '1/15', '1/15', '4/15', '4/15', '4/15']
+  todos: 762/5 cert=True   JM: 768/5 cert=True   brecha=6/5
+n=6 k=3 soporte=[-10, -8, -6, 3, 4, 5] p=['1/18', '1/18', '1/18', '5/18', '5/18', '5/18']
+  todos: 135 cert=True   JM: 2042/15 cert=True   brecha=17/15

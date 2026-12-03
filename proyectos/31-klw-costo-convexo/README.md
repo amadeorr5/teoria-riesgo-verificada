@@ -66,6 +66,7 @@ Contraejemplos, con valores exactos. En cada uno hay un acoplamiento intercambia
 ## Caracterización (`caracterizacion/CARACTERIZACION.md`) [D, revisado en revision_2.md]
 - **Teorema D.** Sean n ≥ 3, 2 ≤ k ≤ n−1 y M = {|K| = k}. Para f convexa, si alguna JM es óptima para toda F n-CM de la clase 𝓕_U (mezclas de n uniformes de igual ancho), entonces la parte absolutamente continua de f'' es constante (D1). Con k = n − 1 eso equivale a que f sea cuadrática (αx² + βx + γ, α ≥ 0) (D2). Con 2 ≤ k ≤ n − 2 y parte singular, abierto (conjetura: también cuadrática). La implicación ⟸ vale para toda F n-CM de varianza finita: es el Teorema 4 de KLW. Con k = 1 o k = n, toda f convexa sirve.
 - Prueba: cúmulos chicos alrededor de dos centros, un acoplamiento esférico (Arquímedes) y un desarrollo de segundo orden. Controles numéricos: car03 y car04.
+- **Teorema E** (`caracterizacion/SINGULAR.md`) [D, **sin revisión**]: si f'' tiene parte singular no nula, para todo 2 ≤ k ≤ n−1 hay F = (1/n)Unif[p ± (k−1)h] + ((n−1)/n)Unif[p′ ± h], n-CM, en la que ninguna JM es óptima. Con (D1): en la clase 𝓕_U′ (pesos 1/n, anchos libres), válida ⟺ cuadrática para todo 2 ≤ k ≤ n−1. En 𝓕_U (anchos iguales) sigue abierto con 3 ≤ k ≤ n−2. Controles exactos: car05 (x² + x₊, brecha 1/150 con n = 4, k = 2), car06. **No está en la nota ni en el apunte** hasta que se revise.
 
 ## Abierto
 - M = todo 2^[n] y otros M simétricos: la caracterización no está hecha.
