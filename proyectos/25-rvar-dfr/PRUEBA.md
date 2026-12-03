@@ -552,7 +552,7 @@ Las g superaditivas no forman un cono con rayos simples: los rayos DFRA y·1{y>c
 Notación de la §3.9: X = g(Y), Y ~ Exp(1), a = y_α, b = y_β, q = e^{−a} = 1 − α, y NWU ⟺ g superaditiva (no decreciente, g(0) = 0). Como en DFRA y NWUE, se admite átomo en 0 (la ley extrema de DFRA ya lo tiene).
 
 **Proposición 7 (la ley geométrica) [D].** Sea K con P(K ≥ k) = q^k, k = 0, 1, 2, … (geométrica en {0, 1, …}), y X = K(1−q)/q, de media 1.
-- X es NWU: F̄(x) = P(K > x) = q^{⌊x⌋+1} en la escala de K, y ⌊x+y⌋ + 1 ≤ ⌊x⌋ + ⌊y⌋ + 2, así que F̄(x+y) ≥ F̄(x)F̄(y). (Equivale a g(y) = ⌊y/a⌋, que es superaditiva.) No es DFRA: una ley reticular tiene Λ(x)/x → ∞ en 0⁺.
+- X es NWU: F̄(x) = P(K > x) = q^{⌊x⌋+1} en la escala de K, y ⌊x+y⌋ + 1 ≤ ⌊x⌋ + ⌊y⌋ + 2, así que F̄(x+y) ≥ F̄(x)F̄(y). (Equivale a g(y) = (α/(1−α))⌊y/a⌋, que es superaditiva; la escala no cambia nada.) No es DFRA: una ley reticular tiene Λ(x)/x → ∞ en 0⁺.
 - Si β ≤ 1 − (1−α)², o sea b ≤ 2a, el cuantil de K vale 1 en todo u ∈ (α, β), así que **RVaR_{α,β}(X) = α/(1−α)**.
 - Comparado con sup_DFRA = κ/((1−α)(1+a)), con κ = 1 + a − δ: **α/(1−α) > sup_DFRA ⟺ δ > (1−α)(1+y_α)**. Por ejemplo:
 
