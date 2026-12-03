@@ -123,7 +123,7 @@ Resultados:
   - la monotonía de la densidad de $\log|X_i|$ en el bloque y la condición de medias de Wang–Wang;
   - el dual completo de la fase 3.
 
-  Todo eso sale de `exp18` (5) y está bien rotulado en las l. 453–459. La l. 459 identifica bien lo que falta.
+  Todo eso sale de `exp18` (5) y está bien rotulado en las l. 443–448. La l. 449 identifica bien lo que falta.
 - **La frase "Es el tramo de $P>0$ de la estructura 5.1" (l. 442):** correcta como descripción. La optimalidad de la estructura completa sigue siendo [C, N], como dice el título.
 
 ---
