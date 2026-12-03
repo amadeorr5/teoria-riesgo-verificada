@@ -8,7 +8,7 @@
 - **Numérico [N]:**
   - Búsqueda adversaria sin contraejemplos para c ≤ 6, y 600 casos al azar sin contraejemplos con c = 7 y 8.
   - Para c ≤ 6 vale una conjetura de dominancia estocástica (D) que implicaría el caso general (PL dual).
-- **Abierto:** b ≥ 2 con 1 ≤ k < c − b.
+- **Abierto:** b ≥ 2 con 1 ≤ k < c − b. Intento 2: b = 2 sin prueba. Las rutas vía el Teorema B fallan; el caso |V| = 1 del modelo V queda reducido a un lema de inclusión para muestreo condicional de Bernoulli, verificado numéricamente (PRUEBA §6).
 
 **Inicio:** 2026-12-03 (radar R28)
 
