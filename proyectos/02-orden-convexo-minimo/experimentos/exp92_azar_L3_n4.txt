@@ -1,0 +1,1 @@
+L=3 n=4: 200 familias (T>1), ψ_k = φ_k para todo k en 200

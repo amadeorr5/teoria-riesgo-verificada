@@ -1,0 +1,1 @@
+﻿(corrida L=3 n=4 detenida a mano para no pasar de 2 procesos)

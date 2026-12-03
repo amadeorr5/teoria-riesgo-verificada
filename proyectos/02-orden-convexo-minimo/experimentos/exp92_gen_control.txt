@@ -1,0 +1,1 @@
+gen L=3 n=3: 300 familias, ψ < φ en 78; peor brecha 0.3712

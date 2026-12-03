@@ -1,0 +1,1 @@
+L=4 n=3: 300 familias (T>1), ψ_k = φ_k para todo k en 300

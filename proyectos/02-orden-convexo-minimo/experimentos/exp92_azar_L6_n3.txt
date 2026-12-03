@@ -1,0 +1,1 @@
+L=6 n=3: 150 familias (T>1), ψ_k = φ_k para todo k en 150

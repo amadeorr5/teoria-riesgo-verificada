@@ -1,0 +1,16 @@
+ascenso terminado: brecha 4.441e-16
+ascenso terminado: brecha 6.661e-16
+ascenso terminado: brecha 6.661e-16
+ascenso terminado: brecha 6.661e-16
+ascenso terminado: brecha 8.882e-16
+ascenso terminado: brecha 4.441e-16
+ascenso terminado: brecha 6.661e-16
+ascenso terminado: brecha 1.166e-15
+ascenso terminado: brecha 6.661e-16
+ascenso terminado: brecha 6.661e-16
+ascenso terminado: brecha 6.661e-16
+ascenso terminado: brecha 8.882e-16
+ascenso terminado: brecha 5.551e-16
+ascenso terminado: brecha 8.882e-16
+ascenso terminado: brecha 6.661e-16
+sube L=3 n=3: 844 evaluaciones, 0 ascensos terminan con ψ < φ; peor brecha 1.166e-15

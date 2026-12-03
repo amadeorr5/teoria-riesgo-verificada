@@ -1,0 +1,1 @@
+azar L=3 n=4: 60 familias con T>1: {'jhw_cuantil': 21, 'sin_cola': 39}
