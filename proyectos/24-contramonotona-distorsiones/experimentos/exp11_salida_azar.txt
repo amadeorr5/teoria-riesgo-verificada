@@ -1,0 +1,1 @@
+familia azar, K = 10..12, 150 casos: extremos interiores del óptimo -> [(0, 148), (1, 2)]

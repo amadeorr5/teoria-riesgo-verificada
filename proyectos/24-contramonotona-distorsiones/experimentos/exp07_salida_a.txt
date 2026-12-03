@@ -1,0 +1,3 @@
+(a) DP vs fuerza bruta, 40 casos K = 3..7: máx |dif| = 3.55e-15
+cruces (3 = 3 o más), falla -> casos: [((0, np.False_), 280), ((1, np.False_), 265), ((2, np.False_), 47), ((3, np.False_), 8)]
+extremos interiores del óptimo, falla -> casos: [((0, np.False_), 594), ((1, np.False_), 6)]

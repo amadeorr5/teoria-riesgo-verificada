@@ -1,0 +1,1 @@
+un cruce: 0 fallas en 200 casos (K = 9..10)

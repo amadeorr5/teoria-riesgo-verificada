@@ -39,3 +39,16 @@
 - **`exp05`.** Búsqueda en grillas gruesas (G = 10, 20) con K = 4, 5: no encontró contraejemplos (9000 intentos). Los contraejemplos piden h_i que se crucen con pendientes cercanas a 1.
 - **Escrito en `PRUEBA.md`:** Teoremas 1, 1′, 2 y 3 [D], y Props. 4 y 5 [D].
 - **Pendiente:** pares con X no discreta; programación dinámica para el mínimo sobre K! permutaciones; condiciones para que □⁻ = min(J, S).
+
+## Intento 3 (2026-12-03): condiciones, X general y estructura (`PRUEBA_2.md`)
+- **Programación dinámica exacta sobre subconjuntos** (`exp07`), O(2^K K²); validada contra fuerza bruta.
+- **Un solo cruce de h_1 − h_2 no alcanza** para □⁻ = min(J, S):
+  - `exp08`, con un cruce: 1 de 600 casos, verificado exacto en `exp09`;
+  - `exp10`, h_i de dos tramos: 6 de 800;
+  - contraejemplo limpio con K = 4 (`exp09_un_cruce_limpio.json`): diferencia 239/1800.
+  - "Transformación cóncava" es el caso trivial h_2 ≥ h_1.
+- **Formas de los órdenes óptimos:** siempre con ≤ 2 extremos interiores (V, Λ, N, И) [N]. Conjetura 3.2.
+- **X general:**
+  - cota inferior por discretización con desplazamiento aleatorio de la grilla (sumas de Riemann de la forma por niveles, coárea) [D];
+  - igualdad si hay una uniforme independiente [D];
+  - igualdad en general condicionada a pocos extremos (Lema 2.3, esbozo) [C].

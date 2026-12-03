@@ -9,6 +9,11 @@
   - Prop. 4 [D, exacta]: con K = 4, n = 2, □⁻ = 21.46 < min(J, S) = 21.478. Las formas "capas" (jackpot) y scapegoat no alcanzan. Prop. 5: lo mismo con n = 3.
   - Scapegoat le gana a jackpot en algunos casos [N].
   - Pendiente: el caso de los pares con X no discreta; la complejidad del mínimo sobre permutaciones.
+- **Intento 3 (03/12/2026), en `PRUEBA_2.md`.**
+  - Un solo cruce de h_1, h_2 no alcanza para □⁻ = min(J, S): contraejemplo exacto con K = 4.
+  - Programación dinámica exacta O(2^K K²).
+  - Los órdenes óptimos tienen ≤ 2 extremos interiores (V, Λ, N, И) [N]; queda como conjetura.
+  - X general: cota inferior [D]; igualdad con aleatorización [D]; caso general condicionado a la conjetura [C].
 - (Superado) [N] La fórmula de capas coincidía con la fuerza bruta en `exp01` (30/30). Con 6 celdas y K ≤ 4 los casos en que falla son raros.
 **Inicio:** 2026-12-03 (radar R18)
 

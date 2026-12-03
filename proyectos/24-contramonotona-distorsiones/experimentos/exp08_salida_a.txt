@@ -1,0 +1,2 @@
+caso 192: K=7 DP=28.228751 min(J,S)=28.272159 dif=4.34e-02 orden=[20, 30, 29, 27, 26, 21, 38] extremos=2
+un cruce: 1 fallas en 600 casos (K = 5..8)

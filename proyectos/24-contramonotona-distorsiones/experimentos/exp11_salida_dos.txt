@@ -1,0 +1,1 @@
+familia dos, K = 10..12, 150 casos: extremos interiores del óptimo -> [(0, 149), (1, 1)]

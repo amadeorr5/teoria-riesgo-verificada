@@ -1,0 +1,3 @@
+{"nota": "contraejemplo con h_1, h_2 de dos tramos que se cruzan una vez (búsqueda en grilla a partir de exp10); exp09_chequeo_exacto.py exp09_un_cruce_limpio.json 1000000",
+ "h1": [[0, 0.4, 1], [0, 0.75, 1]], "h2": [[0, 0.1, 1], [0, 0.3, 1]],
+ "x": [0, 10, 12, 35], "p": [0.02, 0.4, 0.56, 0.02], "perm": [0, 2, 1, 3]}

@@ -1,0 +1,7 @@
+caso 406: K=7 dif=1.95e-03 orden=[5, 35, 31, 25, 18, 8, 39] extremos=2
+caso 408: K=4 dif=4.46e-02 orden=[2, 14, 11, 37] extremos=2
+caso 620: K=5 dif=1.20e-02 orden=[36, 9, 23, 35, 30] extremos=2
+caso 638: K=5 dif=6.51e-02 orden=[3, 32, 26, 27, 37] extremos=2
+caso 666: K=8 dif=7.49e-03 orden=[5, 9, 11, 14, 21, 33, 28, 38] extremos=2
+caso 785: K=5 dif=4.19e-02 orden=[28, 17, 22, 4, 1] extremos=2
+dos tramos (con cruce): 6 fallas en 800 casos (K = 4..8)

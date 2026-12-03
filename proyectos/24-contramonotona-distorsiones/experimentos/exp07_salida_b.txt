@@ -1,0 +1,4 @@
+(a) DP vs fuerza bruta, 40 casos K = 3..7: máx |dif| = 1.07e-14
+caso 76: K=9 cruces=1 DP=21.408324 min(J,S)=21.408466 dif=1.41e-04 orden=[33, 30, 12, 13, 14, 26, 27, 28, 8] extremos interiores=2
+cruces (3 = 3 o más), falla -> casos: [((0, np.False_), 68), ((1, np.False_), 62), ((1, np.True_), 1), ((2, np.False_), 14), ((3, np.False_), 5)]
+extremos interiores del óptimo, falla -> casos: [((0, np.False_), 148), ((1, np.False_), 1), ((2, np.True_), 1)]
