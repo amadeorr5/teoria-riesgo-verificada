@@ -1,0 +1,9 @@
+gamma=-1.05, ventana eps=0.3202, d=4.0, CE_gamma(A)=3.340074, z=3.350074
+(a) min_s [CE_v(A+s) - s - z] = 0.0578  (>0: ningun paso unico sirve)
+(b) max relativo de E u(T_j) - u(0) sobre los pasos (<=0: validos):
+    v          -4.451e-03
+    exp(x)     -9.406e-04
+    x          -1.132e-01
+    -exp(-x)   -5.997e-02
+(c) M=29 puntos de grilla; tras n=135 pasos, P(L_n = d) = 0.500095 >= 1/2; limite p_inf = 0.505280
+    masa interior remanente = 2.424e-01; por lo tanto A <=_st L_n y rho(A) >= rho(z) = -z
