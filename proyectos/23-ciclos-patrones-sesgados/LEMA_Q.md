@@ -15,11 +15,12 @@ Por lo tanto q_b / q_m < 2,46 para todos b < m en B, y el Lema C de `PRUEBA.md` 
 
 **Corolario [D].** El teorema principal de `PRUEBA.md` vale para todo L. Para cada L hay η_L > 0 tal que en 0 < |p − 1/2| < η_L no hay ciclos entre patrones de longitud ≤ L. En consecuencia, ℓ(p) → ∞ cuando p → 1/2: la longitud mínima de un ciclo de tres patrones crece sin cota cerca de la moneda justa. Esto responde la parte "cómo depende de p la longitud mínima" de la Pregunta 44 de Riis–Paterson cerca de p = 1/2. (Que existan ciclos para todo p ≠ 1/2 sigue abierto.)
 
-*Cómo se ensambla.*
-- Para L ≤ 20 alcanza `exp07` (certificación exacta, sin Lema Q).
-- Para L ≥ 19, el Lema Q′ (§2) y el Lema C dan el orden lexicográfico dentro de cada clase.
-- El orden 0 es el Paso 1 de `PRUEBA.md`.
-- Para L ≤ 18, Q′ también está verificado exactamente: `exp08`, cociente máximo 1,70.
+*Estructura lógica.* El teorema para todo L se apoya en tres piezas:
+1. la certificación exacta para L ≤ 20 (`exp07`, PRUEBA.md, Paso 3);
+2. el Lema Q′ para L ≥ 19 (§2 de este archivo);
+3. el Lema C (PRUEBA.md, Paso 4), que junto con Q′ da el orden lexicográfico dentro de cada clase cuando L ≥ 19.
+
+El orden 0 es el Paso 1 de `PRUEBA.md` y vale para todo L. El cálculo exacto de Q para L ≤ 18 (`exp08`, cociente máximo 1,70) es sólo un control cruzado: la prueba no lo usa.
 
 ## 1. Notación (p = 1/2)
 - Ĉ(x) = Σ_{b∈B} 2^b x^{L−b} = 2^L c(x/2), con c(w) = Σ_{b∈B} w^{L−b}. Es el polinomio de autocorrelación: tiene c(0) = 1 y exponentes k = L − b ∈ {0} ∪ (períodos).
@@ -36,9 +37,9 @@ Por lo tanto q_b / q_m < 2,46 para todos b < m en B, y el Lema C de `PRUEBA.md` 
 Fijamos R = 1 + 1/L y r = 1/R.
 
 **(i) D tiene un único cero ζ_0 en |x| < R. Es real, está en (1, 1 + 2/μ) y es simple. Además, D no se anula en |x| = R.**
-- **Cota de c.** Sea ρ = R/2 ≤ (1 + 1/19)/2 < 0,5264, y supongamos |w| ≤ ρ.
-  - Si el período mínimo es ≥ 2, entonces |c(w) − 1| ≤ Σ_{k≥2} ρ^k = ρ²/(1−ρ) < 0,585, así que |c(w)| > 0,415.
-  - Si el período es 1, el patrón es a^L y c(w) = (1 − w^L)/(1 − w), así que |c(w)| ≥ (1 − ρ^L)/(1 + ρ) > 0,65.
+- **Cota de c.** Sea ρ = R/2 = (1 + 1/L)/2 ≤ 10/19 (porque L ≥ 19), y supongamos |w| ≤ ρ.
+  - Si el período mínimo es ≥ 2, entonces |c(w) − 1| ≤ Σ_{k≥2} ρ^k = ρ²/(1−ρ) ≤ (10/19)² / (9/19) = 100/171 < 0,585, así que |c(w)| ≥ 71/171 > 0,415. Esto vale para cualquier polinomio de la forma 1 + Σ_{k∈S} w^k con S ⊆ {2, 3, …}, no sólo para autocorrelaciones.
+  - Si el período es 1, el patrón es a^L y c(w) = (1 − w^L)/(1 − w), así que |c(w)| ≥ (1 − ρ^L)/(1 + ρ) > 0,65. Acá se usa L ≥ 19, que da ρ^L ≤ (10/19)^{19} < 10⁻⁵.
   - En los dos casos, |c| > 0,415 en |w| ≤ ρ.
 - **Rouché en |x| = R.** |(1−x) Ĉ(x)| ≥ (1/L) · 2^L · 0,415 > e ≥ R^L = |x^L|, porque 0,415 · 2^19/19 ≈ 1,1·10⁴. Entonces D y (1−x)Ĉ tienen la misma cantidad de ceros en |x| < R. La de (1−x)Ĉ es exactamente uno (x = 1), porque Ĉ no se anula ahí.
 - **Ubicación.** D(1) = 1 > 0. Si x = 1 + 2/μ, entonces x^L ≤ exp(2L/2^L) < 1,0001 y (1−x)Ĉ(x) ≤ −(2/μ)Ĉ(1) = −2, así que D(x) < 0. Como 1 + 2/μ < R, el cero real en (1, 1+2/μ) es ζ_0.
@@ -70,11 +71,11 @@ Fijamos R = 1 + 1/L y r = 1/R.
   - r^T ≤ e^{−T/(L+1)}.
   - Con T = ⌈(L+1) L ln 2⌉ queda F(r) ≤ φ := ((L+1) L ln 2 + 2) 2^{−L} ≤ L² 2^{−L}, usando L ≥ 19.
 - **|F(1/z)| = |F(x)| en |x| = R.** |D(x)| ≥ 0,415 · 2^L / L − e, así que |F(x)| ≤ e / (0,415 · 2^L/L − e) ≤ 6,56 L 2^{−L}.
-- **Total.** |E_v| ≤ e · L⁴ 4^{−L} · 6,56 L 2^{−L}. Por lo tanto
+- **Total.** |E_v| ≤ e · (L² 2^{−L})² · 6,56 L 2^{−L} = e · 6,56 · L⁵ · 8^{−L}. Como K ≥ 0,0676 · 2^{−L}, queda
 
   ε := max_v |E_v| / K ≤ (e · 6,56 / 0,0676) · L⁵ 4^{−L} < 264 · L⁵ 4^{−L}.
 
-- L⁵ 4^{−L} es decreciente para L ≥ 3, porque (1 + 1/L)⁵ < 4. En L = 19 vale 9,0·10⁻⁶, así que ε < 2,4·10⁻³ para todo L ≥ 19. Con la φ exacta (sin la cota φ ≤ L² 2^{−L}), ε(19) = 1,28·10⁻³ (`exp10`).
+- L⁵ 4^{−L} es decreciente para L ≥ 4, porque (1 + 1/L)⁵ < 4 si L ≥ 4. Para L = 3 falla: (4/3)⁵ ≈ 4,21. En L = 19 vale 9,0·10⁻⁶, así que ε < 2,4·10⁻³ para todo L ≥ 19. Con la φ exacta (sin la cota φ ≤ L² 2^{−L}), ε(19) = 1,28·10⁻³ (`exp10`).
 
 **(vi) Conclusión.**
 - Como ζ_0^{v+1} ≥ 1, |E_v| ≤ ε K ζ_0^{v+1}. Entonces a_v = K ζ_0^{v+1} (1 + θ_v) con |θ_v| ≤ ε.
@@ -82,7 +83,7 @@ Fijamos R = 1 + 1/L y r = 1/R.
 
 ## 3. Comentarios
 - La prueba da algo más fuerte para L ≥ 19: P(V = v) es constante en [0, L] a menos de un factor 1,01. Es lo que se veía en `exp08`, donde el cociente max/min vale 1,00007 en L = 18. La monotonía exacta (Lema Q fuerte) no hace falta y sigue siendo [C] para L ≥ 19.
-- Las constantes son groseras a propósito. La única entrada no trivial es la cota |c(w)| > 0,415 en |w| ≤ 0,5264, que sale de que los períodos no nulos son ≥ 2 (salvo a^L). Es una versión elemental de las cotas de Guibas–Odlyzko.
+- Las constantes son groseras a propósito. La única entrada no trivial es la cota |c(w)| > 0,415 en |w| ≤ 10/19, que sale de que los períodos no nulos son ≥ 2 (salvo a^L). Es una versión elemental de las cotas de Guibas–Odlyzko.
 - Qué conviene revisar con cuidado:
   - la orientación y el signo del residuo (validado numéricamente en (iii));
   - que |z| = r no encierra otros polos de F(1/z) entre r y 1 (lo da Rouché en (i));
