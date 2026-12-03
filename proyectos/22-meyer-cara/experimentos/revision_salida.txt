@@ -1,0 +1,16 @@
+OK     CE_γ(±4) = 3.340074 con γ = -1.05; ventana R_v ≥ γ en [-ε, ε], ε = 0.3202
+OK     (a) min_s CE_v(A+s)-s = 3.4079 en s = -3.114: supera z por 0.0578 (exp01: 0.0578)
+OK     (b,c) exp01 (paso 0.9ε): 28 pasos locales con log[π(v(hi)-v(0))/((1-π)(v(0)-v(lo)))] ≤ -9.988e-03 < 0; n = 135, P(b) = 0.500095, masa interior 0.242, p_∞ = 0.505280
+OK     (b,c) paso = ε: 25 pasos locales con log[π(v(hi)-v(0))/((1-π)(v(0)-v(lo)))] ≤ -9.988e-03 < 0; n = 109, P(b) = 0.500123, masa interior 0.229, p_∞ = 0.505280
+OK     para B de dos puntos y δ_y interior, alcanza testear u = v: 2000 u ∈ U_v al azar, 0 violaciones
+     CE_γ(S_s) / [s²(R_v(0)-γ)/2]: γ=-1.2, s=0.2: 0.979; γ=-1.2, s=0.1: 0.995; γ=-1.2, s=0.05: 0.999; γ=-1.2, s=0.02: 1.000; γ=-1.2, s=0.01: 1.000; γ=-1.05, s=0.2: 0.930; γ=-1.05, s=0.1: 0.982; γ=-1.05, s=0.05: 0.996; γ=-1.05, s=0.02: 0.999; γ=-1.05, s=0.01: 1.000; γ=-1.01, s=0.2: 0.666; γ=-1.01, s=0.1: 0.916; γ=-1.01, s=0.05: 0.979; γ=-1.01, s=0.02: 0.997; γ=-1.01, s=0.01: 0.999
+OK     π_s = 1/2 + R_v(x0)s/4 + o(s) y CE_γ(S_s) ≈ s²(R_v(x0)-γ)/2 > 0; γ=-1.05, s=0.05: 6.2225e-05 vs 6.2500e-05
+OK     cadena uniforme s = 0.05: a' = -3.9999, b' = 4.0001, n = 2269, P(b') = 0.500016 (exp02: 2269, 0.500016)
+OK     φ_γ(Z_n) es submartingala (paso homogéneo, un solo s para toda la cadena)
+OK     R_v(0) = 1 > β = 0: E[S_s] ≈ s²/2 > 0 con CE_v(S_s) = 0, así que -E es 0-Meyer pero no v-Meyer
+OK     Φ(±4) = 3.395528 > CE_(-1)(A) = 3.307188 y > CE_(-1.05)(A) = 3.340074: ρ = -Φ viola la (-1)- y la (-1.05)-SD
+     ρ = -Φ viola la γ-SD-consistencia en A = ±4 para todo γ > -1.1465 (sup R_v = -1)
+OK     ρ = -Φ es antítona (0 ≤ C' ≤ 1) y cash-aditiva (Φ equivariante)
+OK     v-Meyer: en 300 pares anidados en el borde de ≤_v (con la mejor traslación), min Φ(Y) - Φ(X) = 0.00e+00 ≥ 0
+
+TODO OK
