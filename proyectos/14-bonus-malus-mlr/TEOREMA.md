@@ -7,7 +7,7 @@ Etiquetas: **[D]** demostrado en papel · **[L]** verificado en Lean · **[N]** 
 ## 1. Marco
 
 Ágoston–Papp, *Stationary probabilities and the monotone likelihood ratio in bonus-malus systems*, ASTIN Bulletin (en línea 04/09/2025), doi:10.1017/asb.2025.10059.
-- Clases 0,…,K, con la prima creciente en la clase. N ~ Poisson(λ) siniestros por año. Sin siniestros se baja una clase (la 0 se queda); con n ≥ 1 siniestros se va a T(j, n), no decreciente en j y en n.
+- Clases 0,…,K, con la prima creciente en la clase. N ~ Poisson(λ) siniestros por año. Sin siniestros se baja una clase (la 0 se queda); con n ≥ 1 siniestros se va a T(j, n), no decreciente en j y en n, **con T(j, n) ≥ j**: un siniestro nunca baja de clase.
 - MLR: π_{λ'}(j)/π_λ(j) es no decreciente en j cuando λ < λ'.
 - El paper la prueba para la regla uniforme con un siniestro (T(j) = min(j + d, K)). En "Conclusions" deja abiertas (a) las reglas no uniformes y (b) más de un siniestro por período.
 - **Cotejo con el paper (PDF de acceso abierto, repositorio de Corvinus, leído el 02/12/2026).**
@@ -17,7 +17,7 @@ Etiquetas: **[D]** demostrado en papel · **[L]** verificado en Lean · **[N]** 
   - **Ej. 7:** la MLR falla, pero con una ley de siniestros que **no** es MLR en q (P(N=0) = 0,9(1−q), P(N=1) = q, P(N=2) = 0,1(1−q)).
   - Nuestro contraejemplo (§3) es distinto: la ley es Poisson, que sí es MLR en λ. La falla viene de la regla, no de la ley de siniestros.
 
-**Ecuaciones de corte [D].** Como sin siniestros se baja exactamente una clase, el flujo de bajada a través del corte j | j+1 es P(N=0)·π_{j+1}. Igualándolo al de subida:
+**Ecuaciones de corte [D].** Valen bajo la hipótesis T(j, n) ≥ j. Si T(i, n) < i, el flujo de subida a través del corte deja de ser la suma sobre i ≤ j, y la revisión del 03/12/2026 lo comprobó en un caso chico. Como sin siniestros se baja exactamente una clase, el flujo de bajada a través del corte j | j+1 es P(N=0)·π_{j+1}. Igualándolo al de subida:
 
   w_{j+1} = Σ_{i ≤ j} w_i · P(T(i, N) > j) / P(N = 0),  w_0 = 1,  π ∝ w.
 
@@ -26,7 +26,7 @@ En `exp01` se verificó contra el álgebra lineal, con diferencia 10⁻⁶⁰.
 ## 2. Teorema A: un solo siniestro efectivo y regla monótona arbitraria → la MLR vale [D][L]
 
 **Teorema A.** Sea T: {0,…,K} → {0,…,K} no decreciente, con T(j) > j para j < K (cadena irreducible), y supongamos que con al menos un siniestro se va a T(j), sin importar cuántos.
-- Si P(N = 0) es estrictamente decreciente en λ, entonces π_λ es MLR creciente en λ.
+- Si P(N = 0) es no creciente en λ, entonces π_λ es MLR creciente en λ. Si P(N = 0) es constante, el cociente es constante: ρ = ρ' y x ≡ 1.
 - Vale para cualquier familia de leyes de siniestros, no sólo la Poisson.
 - Contiene el caso uniforme de Ágoston–Papp, T(j) = min(j + d, K), y responde la extensión (a) en el marco de un siniestro.
 
@@ -49,11 +49,13 @@ Lean: `lean/UnSiniestro.lean`, `BonusMalusA.mlr` (sin `sorry`, axiomas estándar
 
 La regla es monótona en la clase y en el número de siniestros, y tiene una interpretación natural.
 - Con E = e^λ, π ∝ (1, E−1, E²−E−λ, E³−E²−2Eλ+λ, E⁴−E³−3E²λ+2Eλ+λ²). Lean (`estacionaria`) verifica las cinco ecuaciones de balance.
-- **Desarrollo:** π(4)/π(3) = 1 − 2λ + O(λ²). Este cociente **decrece** cerca de 0, así que la MLR falla para todo par 0 < λ < λ' suficientemente chico [D, por el desarrollo en serie].
+- **Desarrollo:** π(4)/π(3) = w₄/w₃ = 1 − 2λ + (67/6)λ² + O(λ³), con w₃ = λ²/2 + 13λ³/6 + …. Este cociente **decrece** cerca de 0, así que la MLR falla para todo par 0 < λ < λ' suficientemente chico [D, por el desarrollo en serie].
+  - Más precisamente, d/dλ(w₄/w₃) < 0 en todo λ ∈ (0; 0,15]. Por lo tanto la MLR falla para **todo** par 0 < λ < λ' ≤ 0,15 [N: grilla de paso 0,001 con mpmath, en la revisión del 03/12/2026].
 - **Certificado:** con λ = 1/20 y λ' = 1/10, π_{λ'}(4)/π_λ(4) < π_{λ'}(3)/π_λ(3). Los valores son ≈ 4,633 < 4,831.
   - Lean (`mlr_falla`) lo prueba con las cotas 1 + x + x²/2 ≤ e^x ≤ 1 + x + x²/2 + (2/9)x³ de Mathlib y e^{1/10} = (e^{1/20})².
 - Con K = 2 y K = 3 no se encontraron violaciones con reglas de tres columnas (`exp02`) [N].
 - El contraejemplo del relevamiento (K = 7, λ = 0,18 → 0,33) se reprodujo de forma independiente a 60 dígitos (`exp01`).
+- **Con la ley del propio paper [N].** La misma regla K = 4 con N ~ Bin(2, q), la ley del Ej. 6 (también MLR en q), viola la MLR en 8 de 98 pares consecutivos de q, desde q = 0,01 (revisión del 03/12/2026). El Ej. 6 del paper cumple la MLR gracias a la regla uniforme y no a la ley de siniestros: con la misma ley y nuestra regla, falla.
 
 **Lectura.** El paper pregunta por (a) y (b). Por separado: (a) con un siniestro efectivo vale (Teorema A), y (b) con saltos uniformes vale numéricamente (§4). Combinadas, la MLR **es falsa** incluso con la regla más simple y K = 4.
 - El mecanismo: la clase 4 se alimenta sobre todo de saltos dobles desde clases bajas, cuya probabilidad relativa crece como λ². En cambio, la clase 3 se alimenta de saltos simples, que crecen como λ.

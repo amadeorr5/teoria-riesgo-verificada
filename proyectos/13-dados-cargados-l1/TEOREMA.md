@@ -30,6 +30,8 @@ Sean p y q leyes en {0,…,n−1} y u la uniforme en {0,…,2n−2}.
 
 Lean: `lean/CotaInferior.lean`, `DadosCargados.cota_inferior`, sin `sorry` y con axiomas estándar. El enunciado es para p, q: ℕ → ℝ no negativas que suman 1 en range n, con la convolución definida como suma doble.
 
+**La constante es exacta en n = 2 [D].** Con p = q = (s, 1−s) y s = (3−√3)/3 se tiene 1−s = √3/3, así que r = (s², 2s(1−s), 1/3). Como s² = (4−2√3)/3 y 2s(1−s) = (2√3−2)/3, la distancia es ‖r − u‖₁ = (1/3 − s²) + (2s(1−s) − 1/3) = (4√3−6)/3, exactamente la cota. En n = 2 el teorema no se puede mejorar. Por eso la conjetura (mínimo 1/(2n−1)) empieza en n = 3.
+
 **Alcance.**
 - La cota sólo usa tres coordenadas (los extremos y el centro).
 - Agregar la masa de los bloques laterales no la mejora: la relajación por bloques de `exp02` también da exactamente 0,928203·u para n ≥ 4 [N]. Para llegar a 1 hace falta información fina de las coordenadas interiores.
@@ -40,6 +42,7 @@ Lean: `lean/CotaInferior.lean`, `DadosCargados.cota_inferior`, sin `sorry` y con
   - El mínimo hallado nunca queda por debajo de 1/(2n−1). Los cocientes van de 1,00003 a 1,09; el método se degrada con n.
   - Los mejores puntos son las dos familias del paper (p o q de la forma (1,2,…,2)/(2n−1)).
 - No apareció ningún contraejemplo.
+- La revisión independiente del 03/12/2026 (`experimentos/revision.py`, Powell con muchos arranques) da un mínimo de L¹·(2n−1) igual a 1,0000 para n = 3,…,7.
 
 ## 4. Lo que sigue abierto [C]
 
