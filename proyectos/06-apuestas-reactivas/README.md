@@ -1,6 +1,6 @@
 # 06 — Apuesta reactiva: ¿para qué p vale N(z) ≤ 1? (radar R10)
 
-**Estado:** En exploración (02/12/2026). Probado: 1/24 ≤ t* ≤ t_g. Con cálculo en punto flotante y factores de seguridad, p* < 0,4993 (el paper tenía 0,49998). Estimación numérica: p* ≈ 0,4992, suponiendo la Conjetura A (sup N = lím N(2^k)). Falta: certificado con aritmética entera, cota superior rigurosa y prueba de la Conjetura A.
+**Estado:** En exploración (02/12/2026). Probado: 1/24 ≤ t* ≤ t_g. **Certificado con aritmética entera exacta y verificador independiente: p* < 0,4993** (el paper tenía 0,49998). Estimación numérica: p* ≈ 0,4992, suponiendo la Conjetura A (sup N = lím N(2^k)). Falta: cota superior rigurosa y prueba de la Conjetura A (o de la Conjetura B, más fuerte).
 **Inicio:** 2026-12-02
 
 ## Enunciado
@@ -26,7 +26,7 @@ Lo que se sabe: el paper certifica N(2¹³⁰⁰) > 1 para 0,49998 ≤ p < 1/2 y
   4. t* ≤ t_g := sup{t : g(t) ≤ 1}.
   5. Representación de arriba hacia abajo: N(z) = (T_{b_{K−1}} ⋯ T_{b_0} w)(1). Criterio de supersolución: si φ ≥ w, T₀φ ≤ φ, T₁φ ≤ φ y φ(1) ≤ 1, entonces N ≤ 1 en todo z.
 - **Conjetura A** (evidencia numérica): la función h = lím T₀^K w cumple T₁h ≤ h. De ahí saldría que sup_{z≥1} N(z) = g(t), y entonces t* = t_g: el umbral es exactamente la solución de g(t) = 1.
-- **Numérico:** g(t) calculada con la cadena de acarreos (exp06–exp09). Ver la tabla en INTENTOS.md. N(2^{10301}) ≥ 1,0016 en p = 0,4993, así que p* < 0,4993 (punto flotante con análisis de error, no formal). t_g está en p ≈ 0,4992.
+- **Numérico:** g(t) calculada con la cadena de acarreos (exp06–exp09). Ver la tabla en INTENTOS.md. N(2^{10301}) ≥ 1,0016 en p = 0,4993, así que p* < 0,4993. Esto está **certificado con enteros exactos** (`certificado/`, intento 7) y verificado por un script independiente. t_g está en p ≈ 0,4992.
 
 ## Fuentes
 - arXiv:2512.10754v2 (PDF leído, §5 completo).

@@ -1,0 +1,13 @@
+hash matriz coincide: True
+tramo 4000->5000: OK
+tramo 3000->4000: OK
+tramo 1000->2000: OK
+tramo 0->1000: OK
+tramo 2000->3000: OK
+tramo 6000->7000: OK
+tramo 7000->8000: OK
+tramo 5000->6000: OK
+tramo 8000->9000: OK
+tramo 9000->10000: OK
+tramo 10000->10300: OK
+p = 4993/10000: N(2^10301) >= 1.001590407964; > 1: True; todo verificado: True

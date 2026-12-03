@@ -71,3 +71,8 @@ Ahora 2p/q > 1 y 2^m ≤ 1/u, así que la suma es ≤ (2p/q)^m/(2p/q − 1) y (p
 
 **Corolario 10.** Sea M(y) = tΣ_iv_iN(y−i). Para z par, N(z+1) = Σ_bv_{2b}M(z/2−b) y N(z) = Σ_bv_{2b}N(z/2−b). Por lo tanto, **si M ≤ N en todo punto, entonces N(2y+1) ≤ N(2y) para todo y**: es el caso j = 0 de la Conjetura B. A su vez, M ≤ N se sigue de t(v*v)_a ≤ v_a para todo a, porque M = [x^y] tV²P(x²) y N = [x^y] VP(x²).
 *Numérico* (`exp11`, `exp12`): M/N ≤ 0,68 para y < 2¹⁵ incluso en t = 1/4. La condición coeficiente a coeficiente t(v*v)_a ≤ v_a vale con margen para t ≤ 0,24 (máximo 0,928, para a < 2¹⁴), pero **falla** en t = 0,249 (1,026 en a = 2¹⁴ − 2). Así que en el rango que importa hay que probar M ≤ N directamente. Para j ≥ 1, la descomposición N(z+2^j) − N(z) = Σ_uπ_j(u)[N(y+1−u) − N(y−u)] (con y = z/2^j y π_j los coeficientes de Π_{i<j}V(x^{2^i}) en múltiplos de 2^j) mezcla términos de los dos signos. Queda abierto.
+
+## 7. Certificado: p* < 0,4993
+**Teorema 11 (asistido por computadora, aritmética entera exacta).** Para p = 0,4993, N(2^{10301}) ≥ 1,00159 > 1. Por lo tanto p* < 0,4993.
+*Prueba.* §3 (cadena de acarreos) y la construcción de `certificado/comun.py` dan una cota inferior de N(2^{r+1}): todas las entradas y la fuente son cotas inferiores enteras en escala 2⁻⁴⁸, la iteración usa pisos monótonos y la banda sólo descarta términos ≥ 0. `genera.py` calcula esa cota en forma exacta y `verifica.py` la recalcula de forma independiente (ver INTENTOS, intento 7). □
+*Estado:* certificado por cómputo, no formalizado en Lean.

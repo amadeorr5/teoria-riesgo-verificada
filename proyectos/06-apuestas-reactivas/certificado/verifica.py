@@ -1,7 +1,7 @@
 """Verificador independiente del certificado de genera.py.
 
-No importa genera.py ni comun.py. Reconstruye la matriz con su propio código (binomiales con
-math.comb), compara el hash con el del certificado, y rehace cada
+No importa genera.py ni comun.py. Reconstruye la matriz con su propio código (enteros de Python;
+la tabla binomial por la recursión de halving, controlada contra math.comb en una muestra), compara el hash con el del certificado, y rehace cada
 tramo entre puntos de control y_a -> y_{a+K} con una combinación exacta en enteros de Python
 (sin pisos anidados). Al final recalcula la cota con Fraction y comprueba que es > 1.
 Uso: python verifica.py certificado.npz [procesos]"""
@@ -19,28 +19,35 @@ def banda(f, F):
     return list(range(max(1, f - b), min(2 * f, f + b, F) + 1))
 
 def matriz(t, F):
-    # índice de estados en el mismo orden canónico: f creciente, fp creciente
+    """Reconstrucción independiente, con enteros de Python (ver comun.py del generador para la definición)."""
     pos = {}
     for f in range(1, F + 1):
         for fp in banda(f, F):
             pos[(fp, f)] = len(pos)
+    nmax = 3 * F + 2
+    Bl = [[1 << 62]]
+    for n in range(1, nmax + 1):
+        prev = Bl[-1]
+        Bl.append([(prev[0]) >> 1] + [((prev[k - 1] if k - 1 < len(prev) else 0) + (prev[k] if k < len(prev) else 0)) >> 1 for k in range(1, n + 1)])
+    # control: cota inferior frente al binomial exacto, en una muestra
+    import random
+    rnd = random.Random(1)
+    for _ in range(2000):
+        n = rnd.randint(0, nmax); k = rnd.randint(0, n)
+        assert Bl[n][k] * (1 << n) <= comb(n, k) << 62
     q4 = 4 * t
-    tau4 = [(q4.numerator ** k << W) // q4.denominator ** k for k in range(F + 1)]
-    filas = [[] for _ in range(len(pos))]
+    tau = [(q4.numerator ** k << 62) // q4.denominator ** k for k in range(F + 1)]
     src = np.zeros(len(pos), dtype=np.int64)
+    indptr = [0]; indices = []; data = []
     for (fp, f), i in pos.items():
         n0 = 2 * f + fp
-        src[i] = comb(n0, 2 * fp) * tau4[fp] >> (n0 + 2 * fp + W - S)
-    for (fp, f), i in pos.items():
+        src[i] = (Bl[n0][2 * fp] * tau[fp]) >> (76 + 2 * fp)
         for fpp in banda(fp, F):
             n, k = 2 * f + fp - fpp, 2 * fp - fpp
-            filas[i].append((pos[(fpp, fp)], comb(n, k) * tau4[fp] >> (n + W - S)))
-    indptr = np.zeros(len(pos) + 1, dtype=np.int64)
-    for i, fl in enumerate(filas):
-        indptr[i + 1] = indptr[i] + len(fl)
-    indices = np.fromiter((j for fl in filas for j, _ in fl), dtype=np.int32, count=int(indptr[-1]))
-    data = np.fromiter((v for fl in filas for _, v in fl), dtype=np.int64, count=int(indptr[-1]))
-    return pos, indptr, indices, data, src
+            data.append((Bl[n][k] * tau[fp]) >> 76)
+            indices.append(pos[(fpp, fp)])
+        indptr.append(len(indices))
+    return pos, np.array(indptr, dtype=np.int64), np.array(indices, dtype=np.int32), np.array(data, dtype=np.int64), src
 
 def tramo(args):
     d, a, b, ya = args

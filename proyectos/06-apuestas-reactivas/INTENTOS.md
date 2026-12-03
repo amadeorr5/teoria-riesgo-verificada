@@ -56,17 +56,25 @@
   3. Cota superior rigurosa (N ≤ 1) para p cerca de 0,49: hace falta una supersolución φ ≈ h con cola analítica, lo que requiere cotas puntuales de la cola de v_a (v_a ~ a^{−1−s}, s = log₂(q/p)).
   4. Probar la Conjetura A.
 
-## Intento 7 (2026-12-02): certificado entero exacto (en curso)
+## Intento 7 (2026-12-02): certificado entero exacto, **p* < 0,4993 certificado**
 - `certificado/genera.py` y `certificado/comun.py`:
-  - La matriz tiene entradas enteras ⌊C(n,k)·τ(f′) / 2^{n+W−48}⌋, con τ(f′) = ⌊2^W (4t)^{f′}⌋ y W = 160. Son cotas inferiores exactas en escala 2⁻⁴⁸, calculadas con enteros de Python.
+  - Primera versión: entradas enteras ⌊C(n,k)·τ(f′) / 2^{n+W−48}⌋ con math.comb. Era demasiado lenta para F = 1280 (unas 2 h sólo de construcción), así que la descarté.
+  - Versión final: la tabla binomial Bl[n][k] ≤ 2⁶²·C(n,k)2^{−n} sale por la recursión con piso Bl[n][k] = ⌊(Bl[n−1][k−1] + Bl[n−1][k])/2⌋. Con τ(f′) = ⌊2⁶²(4t)^{f′}⌋, la entrada es ⌊Bl·τ/2⁷⁶⌋. Todo es entero, determinista y cota inferior. La construcción para F = 1280 tarda 41 s (6,1·10⁷ entradas).
   - La iteración y ← s + ⌊T y / 2⁴⁸⌋ se hace exacta con int64, partiendo vector y matriz en limbs de 24 bits. No hay overflow: las filas tienen largo ≤ 330, los productos son < 2⁴⁸ y las sumas < 2⁵⁷.
   - Se guardan puntos de control cada 1000 iteraciones y el hash de la matriz.
 - `certificado/verifica.py`, independiente (no importa el generador):
-  - Reconstruye la matriz con su propio código y compara el hash.
+  - Reconstruye la matriz con su propio código (enteros de Python, la misma definición) y compara el hash. Además controla Bl[n][k]·2ⁿ ≤ 2⁶²C(n,k) contra math.comb en 2000 pares al azar.
   - Rehace cada tramo entre puntos de control en paralelo, combinando los productos parciales con enteros de Python exactos (sin pisos anidados).
   - Recalcula la cota con Fraction.
 - Probado en F = 120 y 160: coincide con el cálculo en punto flotante (0,889397863 contra 0,889398) y el verificador da todos los tramos OK.
 - Por qué es válido: todas las entradas y la fuente son cotas inferiores, el piso es monótono y y_k es ≤ 2⁴⁸ por la suma exacta de los caminos de largo ≤ k. Esa suma es ≤ N(2^{k+1}), porque cada camino es un bloque final de acarreos de largo ≤ k+1 (§3) y la banda sólo descarta términos ≥ 0.
+
+- **Resultado:**
+  - `genera.py 4993 10000 1280 10300 1000`: 264.984 estados y 6,09·10⁷ entradas, en 50 min. Da N(2^{10301}) ≥ g_r = 352403295944076532749783541947 / 351843720888320000000000000000 = 1,001590407964… > 1.
+  - Hash de la matriz: sha256 01f825ba…5bfaf.
+  - `verifica.py` (5 procesos) dio: hash coincide; los 11 tramos OK; la cota exacta es > 1 ("todo verificado: True"). Ver `certificado/genera_log.txt` y `verifica_log.txt`.
+  - El npz con los puntos de control (15 MB, sha256 d68e612f…4652b) queda local y fuera de git. Se regenera de forma determinista con el mismo comando.
+  - **Conclusión:** como t = p(1−p) es creciente en p < 1/2 y t* es un umbral, p* < 0,4993, con prueba asistida por computadora y aritmética exacta.
 
 ## Intento 8 (2026-12-02): Conjetura A → Conjetura B
 - Una forma local más fuerte (Conjetura B, PRUEBA §4): agregar un bit por debajo del bit más bajo no aumenta N. Su versión de operadores es B′: T_1 f_j ≤ T_0 f_j. Numéricamente se cumple con margen (cocientes ≤ 0,85 en t = 1/4 para z < 2¹⁷; margen relativo de B′ ≥ 7 % en t = 0,249). B implica sup N = g directamente.
