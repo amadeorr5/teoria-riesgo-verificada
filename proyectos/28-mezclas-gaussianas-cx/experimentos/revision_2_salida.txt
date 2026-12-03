@@ -1,0 +1,59 @@
+T1. Teorema 3: construcción
+  [OK] q = e/||e||_H está en el lado [w_k, w_{k+1}] y ||e||_H q = e
+  [OK] ||e||_H = (2/sqrt3) cos(phi - pi/6) es el calibre del hexágono
+  [OK] pesos baricéntricos en [0,1]
+  [OK] pi_k(phi) + pi_k(pi/3 - phi) = 1 y el calibre es simétrico (phi -> pi/3 - phi)
+  [OK] lambda=1.7321: E[Y|X] = R e(Theta) = X para cada Theta (grilla 2e5)
+  [OK] lambda=1.7500: E[Y|X] = R e(Theta) = X para cada Theta (grilla 2e5)
+  [OK] lambda=1.9000: E[Y|X] = R e(Theta) = X para cada Theta (grilla 2e5)
+  [OK] P(vértice) = 1/6 y psi | vértice ~ U[0, pi/6] (función de distribución por integración)  (desvío 2.2e-16)
+  [OK] E|m| a lambda = sqrt3 = (2/3) E cos psi = 2/pi = E|cos U|
+T2. Lema 4
+  [OK] K(k) - L(k) >= 0 en 4001 strikes de [0,1]; igualdad sólo en k = 0 y k = 1 (donde K = L = 0)  (mín en (0,1): 1.99e-8)
+  [OK] L y K de las fórmulas = integración directa  (7.9e-12)
+  [OK] D(1/sqrt3) = 0.17184 y D(2/3) = 0.18465 (ambos > 0)  (0.17184396, 0.18464355)
+  [OK] D'(k) = 3 arccos(3k/2) - arccos k (derivada numérica)
+  [OK] cota D'' < 3/sqrt5 - 9/2 < 0 en [1/sqrt3, 2/3]
+  [OK] encogimiento: E(cZ - k)_+ <= E(Z - k)_+ para Z = (2/3) eps cos psi, c = sqrt3/1.9
+T3. Corolario 2' en forma exacta
+  [OK] los 6 menores principales líderes de Y - P^T P son > 0 (exacto en Q(sqrt3))  [0.0645583, 0.315618, 1.10201, 0.0201405, 0.0337354, 0.000217487]
+  [OK] sum tr(Y_i Sigma_i) = 761/400 + (22421/1444) delta
+  [OK] la desigualdad < 2 + 2 delta vale exactamente para delta < 4693/651100  [4693/651100]
+T4. Índice independiente
+  [OK] U n = 0, |n| = 1, (lam/3) U (2/lam) U^T = I
+  [OK] E|(2/lam) U^T X|^2 = (4/lam^2) tr G = 12/lam^2 y el término cruzado se anula (n^T U^T = 0)
+  [OK] lambda = 2: h = U^T X es admisible (E h_i^2 = |u_i|^2 = 1), la cota es justa
+T5. Simulación del acoplamiento nuevo con núcleo de Strassen por LP
+  [OK] lambda=1.7321: el LP de transporte martingala m_hat -> cos U (discretizado) es factible  Optimization terminated successfully. (H
+   lambda=1.7321: P(I=i) [0.3338 0.3329 0.3333], KS g|I [0.294 0.385 0.867], KS psi|I [0.551 0.271 0.954], máx |z| E[Y-X|celda] 3.68, sesgo de discretización máx |m_hat - m| 0.0014
+  [OK] lambda=1.7321: P(I=i) ~ 1/3, g|I ~ N(0,1), psi|I ~ U[0,pi/6], E[Y-X|celda] ~ 0
+  [OK] lambda=1.7500: el LP de transporte martingala m_hat -> cos U (discretizado) es factible  Optimization terminated successfully. (H
+   lambda=1.7500: P(I=i) [0.3323 0.3342 0.3336], KS g|I [0.784 0.02  0.758], KS psi|I [0.511 0.794 0.424], máx |z| E[Y-X|celda] 2.21, sesgo de discretización máx |m_hat - m| 0.0014
+  [OK] lambda=1.7500: P(I=i) ~ 1/3, g|I ~ N(0,1), psi|I ~ U[0,pi/6], E[Y-X|celda] ~ 0
+T6. Funciones convexas de prueba a lambda = sqrt3 y 1.75
+   lam=1.7321  |x . e(pi/6)| (proyección justa)   +0.000003
+   lam=1.7321  norma euclídea                     +0.128669
+   lam=1.7321  (|x| - 1)_+                        +0.208431
+   lam=1.7321  (|x| - 2.5)_+                      +0.099798
+   lam=1.7321  gauge hexágono (vértices u_i)      +0.000005
+   lam=1.7321  (gauge hexágono - 1)_+             +0.101948
+   lam=1.7321  (|x . e(pi/6)| - 1)_+              +0.135608
+   lam=1.7321  (|x . e(pi/6)| - 0.3)_+            +0.080270
+   lam=1.7321  max(|x|+|y|-1/24, 2|y|) (Zenodo)   +0.136763
+  [OK] lambda=1.7321: todas las funciones fijas dan E phi(Y) - E phi(X) >= -1e-4 (error de cuadratura ~1e-5)
+   lam=1.7500  |x . e(pi/6)| (proyección justa)   +0.008272
+   lam=1.7500  norma euclídea                     +0.142990
+   lam=1.7500  (|x| - 1)_+                        +0.220566
+   lam=1.7500  (|x| - 2.5)_+                      +0.104909
+   lam=1.7500  gauge hexágono (vértices u_i)      +0.014327
+   lam=1.7500  (gauge hexágono - 1)_+             +0.114084
+   lam=1.7500  (|x . e(pi/6)| - 1)_+              +0.142247
+   lam=1.7500  (|x . e(pi/6)| - 0.3)_+            +0.088376
+   lam=1.7500  max(|x|+|y|-1/24, 2|y|) (Zenodo)   +0.158072
+  [OK] lambda=1.7500: todas las funciones fijas dan E phi(Y) - E phi(X) >= -1e-4 (error de cuadratura ~1e-5)
+  [OK] lambda = sqrt3: la proyección en e(pi/6) es justa (brecha 0 dentro del error)
+   mínimo adversarial (máx de 6 afines, pendiente máx 1): sqrt3 -> -0.000000 ; 1.75 -> -0.000000 ; control 1.70 -> -0.016453
+  [OK] lambda = sqrt3 y 1.75: la búsqueda adversarial no encuentra violación (>= -1e-4)
+  [OK] control lambda = 1.70 < sqrt3: la búsqueda encuentra violación
+
+RESULTADO: TODO OK (30 chequeos)
