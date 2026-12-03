@@ -1,0 +1,46 @@
+== A: Lema A y rayos ==
+OK    E k_c = (1+c)e^(−c) y S(c) = RVaR(k_c) por cuadratura (error 4.4e-16)
+OK    20 mezclas al azar de 3 rayos: Λ(x)/x no creciente (DFRA)
+OK    g = min(y,1) + (y−2)_+ (g/y decrece en (1,2)): Λ(x)/x crece en algún punto, no es DFRA
+== H: Teorema 4 (sólo media), LP propio en h = g/y ==
+      (0.0,0.5): sup LP = 0.30685282, fórmula s(y_α) = 0.30685282; inf LP = 0.00000000 (fórmula 0.000000); h del sup arranca en y = 0.0000 (y_α = 0.0000)
+      (0.3,0.6): sup LP = 0.64287487, fórmula s(y_α) = 0.64287487; inf LP = 0.00000000 (fórmula 0.000000); h del sup arranca en y = 0.3567 (y_α = 0.3567)
+      (0.5,0.9): sup LP = 1.52472002, fórmula s(y_α) = 1.52472002; inf LP = 0.00000000 (fórmula 0.000000); h del sup arranca en y = 0.6931 (y_α = 0.6931)
+      (0.9,0.99): sup LP = 9.22532567, fórmula s(y_α) = 9.22532567; inf LP = 0.00000000 (fórmula 0.000000); h del sup arranca en y = 2.3026 (y_α = 2.3026)
+      (0.95,0.975): sup LP = 16.53056244, fórmula s(y_α) = 16.53056244; inf LP = 0.00000000 (fórmula 0.000000); h del sup arranca en y = 2.9957 (y_α = 2.9957)
+      (0.5,1.0): sup LP = 2.00000000, fórmula s(y_α) = 2.00000000; inf LP = 1.69314718 (fórmula 1.693147); h del sup arranca en y = 6.6900 (y_α = 0.6931)
+      (0.9,1.0): sup LP = 10.00000000, fórmula s(y_α) = 10.00000000; inf LP = 3.30258509 (fórmula 3.302585); h del sup arranca en y = 8.3000 (y_α = 2.3026)
+OK    Teorema 4: sup = κ/((1−α)(1+y_α)) (κ si α = 0) e inf = 0 (β < 1) o 1 + y_α (β = 1), exacto a 1e-9
+== H: Teorema 5 (media y segundo momento), programa propio en h ==
+      (0.3,0.6) q_α=2.205 q_β=3.181 m2=2.102: sup: mezcla u=0.5210 0.6273756 | programa 0.6273756 (cota 0.6273756); inf: mezcla u=0.1124 0.5418816 | programa 0.5418816 (cota 0.5418816)
+      (0.3,0.6) q_α=2.205 q_β=3.181 m2=2.693: sup: s_α 0.6428749 | programa 0.6428749 (cota 0.6428749); inf: mezcla u=0.6457 0.2163117 | programa 0.2163117 (cota 0.2163117)
+      (0.3,0.6) q_α=2.205 q_β=3.181 m2=4.771: sup: s_α 0.6428749 | programa 0.6428749 (cota 0.6428749); inf: 0 0.0000000 | programa 0.0000000 (cota 0.0000000)
+      (0.5,0.9) q_α=2.698 q_β=10.917 m2=2.349: sup: mezcla u=0.5462 1.4185690 | programa 1.4185690 (cota 1.4185690); inf: mezcla u=0.0932 1.1704801 | programa 1.1704801 (cota 1.1704801)
+      (0.5,0.9) q_α=2.698 q_β=10.917 m2=6.807: sup: s_α 1.5247200 | programa 1.5247200 (cota 1.5247200); inf: mezcla u=0.6787 0.4147663 | programa 0.4147663 (cota 0.4147663)
+      (0.5,0.9) q_α=2.698 q_β=10.917 m2=16.375: sup: s_α 1.5247200 | programa 1.5247200 (cota 1.5247200); inf: 0 0.0000000 | programa 0.0000000 (cota 0.0000000)
+      (0.8,0.95) q_α=5.734 q_β=21.253 m2=3.867: sup: mezcla u=0.6113 3.3498805 | programa 3.3498805 (cota 3.3498805); inf: mezcla u=0.2347 1.6433964 | programa 1.6433964 (cota 1.6433964)
+      (0.8,0.95) q_α=5.734 q_β=21.253 m2=13.493: sup: s_α 4.1145639 | programa 4.1145639 (cota 4.1145639); inf: mezcla u=0.7433 0.5512718 | programa 0.5512718 (cota 0.5512718)
+      (0.8,0.95) q_α=5.734 q_β=21.253 m2=31.879: sup: s_α 4.1145639 | programa 4.1145639 (cota 4.1145639); inf: 0 0.0000000 | programa 0.0000000 (cota 0.0000000)
+      (0.9,0.99) q_α=10.917 q_β=103.183 m2=6.458: sup: mezcla u=0.6463 7.0398765 | programa 7.0398765 (cota 7.0398765); inf: mezcla u=0.1815 2.4936804 | programa 2.4936804 (cota 2.4936804)
+      (0.9,0.99) q_α=10.917 q_β=103.183 m2=57.050: sup: s_α 9.2253257 | programa 9.2253257 (cota 9.2253257); inf: mezcla u=0.7275 0.8302787 | programa 0.8302787 (cota 0.8302787)
+      (0.9,0.99) q_α=10.917 q_β=103.183 m2=154.774: sup: s_α 9.2253257 | programa 9.2253257 (cota 9.2253257); inf: 0 0.0000000 | programa 0.0000000 (cota 0.0000000)
+OK    Teorema 5: los cuatro regímenes (sup mezcla / s_α, inf mezcla / 0) coinciden con el programa a 1e-6
+== K: álgebra y certificados del Teorema 5 ==
+OK    E k_c = (1+c)e^(−c); E[Y k̃_c] = (c²+2c+2)/(1+c)
+OK    E k̃_c² = q(c) = (c²+2c+2)e^c/(1+c)²
+OK    Q_c(u) = 2 + u·2c²/(1+c) + u²E(k̃−Y)², Q_c(1) = q(c)
+OK    (ln q)' = (c³+3c²+4c)/((c²+2c+2)(1+c)) > 0: q creciente
+OK    q(c) < 2e^c ⟺ c²+2c > 0: q_β < 2/(1−β)
+OK    sup: λe₁ = −2ηθ₀(2 − T(a)) y κ = 2η[θ₀a²e^(−a)/e₁ + θ₁T(a)]
+OK    inf: λ = 2ηT(b')(θ₀+θ₁)/e₁' y κ = 2η[θ₀(T/e₁' − 2) + θ₁T(1/e₁' − 1)]
+OK    T(b')/e₁' = (b'²+2b'+2)/(1+b') > 2, y 2 − T(a) = 2e^(−a)(e^a − 1 − a − a²/2) > 0
+      (0.3,0.6): sup m2=2.102: 2η=0.3150, λ=-0.0348, max ψ=0.0e+00; inf m2=2.590: 2η=1.0013, min ψ₋=0.0e+00
+      (0.9,0.99): sup m2=6.458: 2η=1.1673, λ=-0.4989, max ψ=0.0e+00; inf m2=52.591: 2η=0.0442, min ψ₋=-1.1e-16
+      (0.8,0.95): sup m2=3.867: 2η=0.9541, λ=-0.3399, max ψ=0.0e+00; inf m2=11.626: 2η=0.1770, min ψ₋=2.2e-16
+OK    certificados por cuadratura: η > 0, ψ <= 0 (sup), ψ₋ >= 0 (inf), E g*² = m2 y RVaR(g*) = λ ± 2η m2
+== D: DFRA contra DFR ==
+OK    sup DFRA >= sup DFR (min diferencia 8.42e-03) e inf DFRA <= inf DFR (min diferencia 0.00e+00), 6 pares × 9 m2
+      (0,9; 0,99), m2 = 4: sup DFRA 5.35839, sup DFR 4.74637; inf DFRA 2.70784, inf DFR 2.79112
+== V: límite VaR contra Sengupta (1994), Tabla 2, DFRA, r = 1 ==
+OK    sup VaR_α = y_α/((1−α)(1+y_α)) es la x con δ_x = 1−α en δ(1 − 1/ln δ) = μ/x (μ = 1): la cota de Sengupta invertida
+RESULTADO: TODO OK
