@@ -76,3 +76,14 @@
   - [N] Fase 2 con θ asimétricas (`exp17`, 6 casos): el camino vuelve a ρ = 1 en (−β,−β,−β); valor contra LP a ≤ 4·10⁻⁵; min g ≥ −2·10⁻⁶.
   - El LP de `exp16` es demasiado grueso para ver la masa negativa de la fase 3.
 - Tropiezo: en `exp17` la constante del dual tenía el signo cambiado (g = −2 en las esquinas); corregido.
+
+## Intento 11 (2026-12-03): fase 2 general y tramo positivo de la fase 3
+- **Cantidad conservada:** la masa fuera de [l_i, r_i] es la misma en las tres coordenadas, K = 1 − S = (1+ρ)a_i/2 − θ_i(1−ρ²)a_i²/4. Con eso, α_i a_i = κ − D_i y γ_i r_i = ρ(κ + D_i) quedan afines en D_i.
+- Parametrizando por S, las tasas de masa tienen fórmula cerrada m_i = (μ + y_i)/(x_i + y_i). Consecuencias:
+  - m_i < 1 siempre;
+  - m_j > 0 equivale a Σ f(u_i; u_j) > 1, con f − 1 = −ρ(u−v)(1+u)/(…), así que sólo puede fallar si u_j (equivalentemente θ_j) es el mínimo estricto;
+  - μ > 0 al salir si y sólo si σ < −1.
+- **Teorema 7 [D]** (fase 2, todas θ ≤ 0 o dos iguales): el camino llega al cruce porque ρ → 0 y a → 0 son imposibles con σ > −2, y ρ = 1 fuerza K = β. La esquina (1,1,1) sale de I = −∫Π dρ > 0, por partes.
+  - El caso con una θ positiva y las otras dos distintas queda [D módulo C]: 80/80 numéricos con m_j > 0.
+- **Proposición 8:** en la fase 3, el tramo P > 0 llega a ρ = 0 [D]. El tramo ρ < 0 y el bloque quedan [N]: 60 casos, raíz única ρ_T ∈ [−0,139, −0,077], densidades crecientes.
+- Tropiezo: el primer barrido de la fase 3 muestreaba uniforme en S y perdía la raíz de E en dos casos con σ ≈ −2,01, donde el bloque tiene masa ~10⁻³. Lo arreglé con muestreo geométrico al final del camino.

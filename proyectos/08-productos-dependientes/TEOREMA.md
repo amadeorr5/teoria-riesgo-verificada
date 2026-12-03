@@ -357,8 +357,8 @@ $$\sigma(\theta)=\min_{\varepsilon}\ \varepsilon\cdot\theta,\qquad \varepsilon\i
 | fase | σ | estructura | estado |
 |---|---|---|---|
 | 1 | $\sigma\ge-1$ | un bloque, $M_3=\tfrac14$ | [D] (Corolario 4) |
-| 2 | $-2\le\sigma<-1$ | patas $(r_i,l_j,l_k)$ más bloque de paridad $[-\beta,\beta]^3$, con $\beta=\dfrac{2}{\lvert\sigma\rvert}-1$ | [D] en θ idénticas (régimen B) y en $(-t,-t,0)$ (Teorema 6); [C, N] en general |
-| 3 | $\sigma<-2$ | patas más bloque negativo log-mezclable | [D, N] en θ idénticas (régimen A) y en el ejemplo 5.1; [C] en general |
+| 2 | $-2\le\sigma<-1$ | patas $(r_i,l_j,l_k)$ más bloque de paridad $[-\beta,\beta]^3$, con $\beta=\dfrac{2}{\lvert\sigma\rvert}-1$ | [D] en θ idénticas (régimen B), en $(-t,-t,0)$ (Teorema 6) y, por el Teorema 7, si todas las $\theta_i\le0$ o dos son iguales; [D módulo la condición C, N] en el resto |
+| 3 | $\sigma<-2$ | patas más bloque negativo log-mezclable | [D, N] en θ idénticas (régimen A) y en el ejemplo 5.1; tramo $P>0$ [D] en las mismas subfamilias (Proposición 8); [C, N] el resto |
 
 **Lo que está probado sobre las fronteras [D].**
 1. **Frontera 1|2.** Es el Corolario 4.
@@ -384,6 +384,66 @@ $$\sigma(\theta)=\min_{\varepsilon}\ \varepsilon\cdot\theta,\qquad \varepsilon\i
 **Evidencia para la fase 3 [N].** El LP de `exp16_fases.py` es demasiado grueso para ver la masa negativa: con $n=30$, la discretización por cuantiles redondea el exceso de Bonferroni, que es $(-\sigma-2)/4=0{,}025$ con θ = (−1; −1; −0,1). Pero el punto 2 la garantiza sin LP.
 
 **Qué falta.**
-- (i) Probar la fase 2 en general. El esquema de la prueba del Teorema 6 debería extenderse, pero ya no hay elipse: el camino es una curva en $\mathbb R^3$.
+- (i) Probar la fase 2 en general. **Hecho en buena parte: Teorema 7 (sección 8).** El esquema de la prueba del Teorema 6 debería extenderse, pero ya no hay elipse: el camino es una curva en $\mathbb R^3$.
 - (ii) Probar que en la fase 3 vale siempre la estructura 5.1, con $\rho_T\in(-1,0)$. El punto 2 da la mitad necesaria: algo de producto negativo es inevitable.
 - (iii) En la fase 2, ¿el óptimo tiene producto $\ge0$ casi seguro? Vale en todos los casos probados, y el punto 3 dice que es posible.
+
+## 8. Teorema 7 (fase 2 con θ distintas) y Proposición 8 (fase 3, tramo positivo)
+**Marco.** Después de cambiar dos signos, $\sigma=\sum\theta_i<-1$ y las otras tres sumas son $\ge-1$, con $|\theta_i|<1$ (el borde $|\theta_i|=1$ sale por continuidad de $M_3$ en las marginales). Sumando $\sigma<-1$ con $\theta_i+\theta_k-\theta_j\le1$ sale $\theta_i+\theta_k<0$ **para todo par**, así que a lo sumo una $\theta_i$ es positiva.
+
+Las patas son $(r_i,l_j,l_k)$ con $l_i=-a_i$, $r_i=\rho a_i$ y masa acumulada $M_i=1-F_i(r_i)$. Se parametrizan por la masa total $S=\sum M_i$, con las ecuaciones $u_i+M_i=S$, donde $u_i=F_i(l_i)$.
+
+**Lema A (cantidad conservada) [D].** La masa que queda fuera de $[l_i,r_i]$ es la misma en las tres coordenadas, y
+$$K:=1-S=\tfrac{1+\rho}2\,a_i-\tfrac{\theta_i(1-\rho^2)}4\,a_i^2\qquad(i=1,2,3).$$
+Con $\kappa=K/(1+\rho)$ y $D_i=(1+\rho)\theta_ia_i^2/4$ valen
+$$\alpha_ia_i=\kappa-D_i,\qquad\gamma_ir_i=\rho(\kappa+D_i),$$
+donde $\alpha_i=f_i(l_i)$ y $\gamma_i=f_i(r_i)$. Además, $u_i:=D_i/\kappa$ es función creciente de $\theta_i$ sola (a $\rho,\kappa$ fijos): ordenar las $u_i$ es ordenar las $\theta_i$. (sympy, `exp18` (1).)
+
+**Lema B (tasas de masa) [D].** Derivando en $S$, con $x_i=1/(\gamma_ir_i)$, $y_i=1/(\alpha_ia_i)$ y $h_i=1/(x_i+y_i)$, el sistema lineal tiene solución única:
+$$m_i:=M_i'=\frac{\mu+y_i}{x_i+y_i},\qquad\mu=\frac{\sum_ix_ih_i-2}{\sum_ih_i},\qquad a_i'=-\frac{1-m_i}{\alpha_i},\qquad(\log\rho)'=-\mu .$$
+(Contra el sistema 4×4: error $2\cdot10^{-15}$, `exp18` (2).) Consecuencias, para $\rho\in(0,1]$:
+- **$m_i<1$ siempre.** Equivale a $\sum_i(x_i-x_{\min})h_i<2$, que vale porque cada término es $<1$ y el del mínimo es $0$. Por lo tanto los $a_i$ decrecen.
+- **$m_j>0$** equivale a $C_j:\ \sum_{i\ne j}f(u_i;u_j)>1$, con
+  $$f(u;v)=\frac{(1-u)(1+\rho-v+\rho u)}{(1-v)(1+\rho-(1-\rho)u)}=1-\frac{\rho\,(u-v)(1+u)}{(1-v)(1+\rho-(1-\rho)u)}$$
+  (la segunda forma es una cuenta directa, usando $Y_i=\kappa(1-u_i)$ y $X_i=\rho\kappa(1+u_i)$). En particular $f(u;v)\ge1$ si $u\le v$. Por lo tanto $C_j$ sólo puede fallar si $u_j$ es el **mínimo estricto**.
+  - Si además $u_i\le0$, entonces $1-f(u_i;u_j)<\tfrac14$, porque $(u_i-u_j)/(1-u_j)<\tfrac12$ (ya que $u_j>-1$) y $\rho(1+u_i)/(1+\rho-(1-\rho)u_i)\le\rho/(1+\rho)\le\tfrac12$. (Numéricamente, $\min f\approx0{,}75$ en esa zona; `exp18` (3).)
+- **$\mu>0$ al salir:** en $S=0$, $\sum_ix_ih_i=\sum_i(1-\theta_i)/2=\tfrac32-\tfrac\sigma2>2$ si y sólo si $\sigma<-1$. Así que ρ empieza bajando exactamente fuera de la región 1/4.
+- $P=\rho\prod a_i$ decrece si $m_i\in(0,1)$.
+
+**Teorema 7 (fase 2) [D] en dos subfamilias, [D módulo C] en general.** Sea $-2<\sigma<-1$ y supongamos que **todas las $\theta_i\le0$**, o que **dos $\theta_i$ son iguales**. Entonces
+$$M_3=\int_0^{1-\beta}P\,dS+\frac{\beta^4}4,\qquad\beta=\frac2{|\sigma|}-1,$$
+con el plan de patas $(r_i,l_j,l_k)$ y el bloque $[-\beta,\beta]^3$ de paridad. Para θ sin esas condiciones (una $\theta_i>0$ y las otras dos distintas) la misma conclusión vale siempre que se cumpla la condición $C$ ($m_j>0$) a lo largo del camino. Eso se verificó numéricamente en 80 casos al azar, `exp18` (4), pero no está probado.
+
+*Prueba.*
+1. **$C$ en las subfamilias.**
+   - Todas $\le0$: todas las $u_i\le0$, así que si $u_j$ es el mínimo estricto, $\sum_{i\ne j}(1-f)<\tfrac12$.
+   - Dos iguales, $\theta_i=\theta_k=\theta<0$ (por la observación de los pares). Si $\theta_j<\theta$, se aplica lo anterior. Si no, el mínimo no es estricto, o es el par: entonces $f(u_k;u_i)=1$ y $C_i$ vale.
+2. **El camino existe y termina en el cruce.** La EDO del Lema B es suave mientras $a_i>0$ y $\rho\in(0,1]$ ($\alpha_i\ge(1-\theta_i)/2>0$ porque $a_i\le1$). Por el Lema B, $a_i$ decrece y ρ empieza bajando. La solución sólo puede salir del dominio así:
+   - **$\rho\to0$, imposible:** con $\rho=0$ el Lema A da $K=\tfrac{a_i}2(1-\tfrac{\theta_ia_i}2)>0$, pero $\sum M_i=\tfrac32+\tfrac\sigma4$ da $K=-\tfrac12-\tfrac\sigma4<0$ cuando $\sigma>-2$.
+   - **$a_i\to0$, imposible:** por el Lema A, $K\to0$ y todos los $a_j\to0$; entonces $\sum M_i\to\tfrac32+\tfrac\sigma4\ne1$.
+   - **$\rho\to1$:** el Lema A con $\rho=1$ da $a_i=K$ para los tres $i$, y $\sum M_i=1-K$ es la ecuación final de §7, punto 4, con raíces $K\in\{1,\beta\}$. Como $S>0$, $K=\beta$: **es el cruce**, con masa restante β.
+
+   Como $S<1$ y un límite interior se podría prolongar por la función implícita, el camino llega al cruce. Toda la conservación de masa vale por construcción, y $m_i\in(0,1)$ da todas las monotonías.
+3. **Dual.** $\varphi_i'=P/x$ en las patas y $x|x|$ en el bloque.
+   - Es continua, porque en el cruce $P=\beta^3$.
+   - $\psi_i$ es monótona a cada lado.
+   - Críticos con $P>\beta^3$: los patrones $(r,l,l)$ son las patas; $(r,r,r)$ tiene producto $\rho^2P<P$ porque $\rho<1$ adentro; los impares tienen producto negativo. Con $P\le\beta^3$, el bloque, donde vale AM-GM y el Corolario 4 reescalado (§7, punto 4). Con $P=0$, el origen.
+   - Borde: KKT con $\varphi_i'(\pm1)=\pm1$.
+4. **La esquina $(1,1,1)$, sin cuentas.** $I_i:=\int_{-1}^1\varphi_i'=-\int\prod_ja_j\,d\rho$, igual para los tres $i$. Integrando por partes, con $\Pi=\prod a_j$ decreciente de $1$ a $\beta^3$ y $\rho\le1$,
+   $$I=(1-\beta^3)+\int\rho\,d\Pi>(1-\beta^3)+\int d\Pi=0,$$
+   así que $g(1,1,1)=g(1,-1,-1)+I_2+I_3=2I>0$. $\square$
+
+*Controles [N]* (`exp18` (4)): 300 θ al azar en la fase 2 (120 con todas ≤ 0, 100 con dos iguales, 80 con una positiva). Todos los caminos terminan en el cruce ($a=\beta$, $\rho=1$, $S=1-\beta$). En todos, $\min m_i\ge0{,}0027>0$, y en el caso no probado, $\min m_i=0{,}0029$. Los valores coinciden con el LP en los seis casos de `exp17`.
+
+**Proposición 8 (fase 3, tramo positivo) [D]; estructura completa [C, N].** Sea $\sigma<-2$ con todas las $\theta_i\le0$ o dos iguales.
+- [D] El camino de patas existe con $m_i\in(0,1)$ para $\rho\in(0,1]$ y **llega a $\rho=0$** con $a_i>0$:
+  - no puede volver a $\rho=1$, porque el cruce exigiría $K=\beta=2/|\sigma|-1<0$;
+  - $a_i\to0$ es imposible por el mismo argumento que en el Teorema 7.
+  - Es el tramo de $P>0$ de la estructura 5.1.
+- [N] El tramo con $\rho<0$ y el bloque (`exp18` (5), 60 θ al azar con σ < −2, un tercio con dos iguales):
+  - en todos, $m_i\in[0{,}005;\,0{,}97]$ hasta $\rho_T$;
+  - $E(\rho)$ tiene **una única** raíz $\rho_T\in[-0{,}139;\,-0{,}077]\subset(-1,0)$;
+  - la densidad de $\log|X_i|$ es creciente en el bloque, que es lo que pide Wang–Wang;
+  - con los casos ya probados (régimen A y el ejemplo 5.1), esto respalda que la fase 3 es siempre la estructura 5.1.
+  - Ojo: cerca de σ = −2 el bloque tiene masa muy chica y la raíz se ve sólo con un muestreo fino al final del camino. Una primera versión del barrido la perdía en dos casos.
+- **Falta para [D]:** el signo de $m_i$ con $\rho<0$, donde $x_i<0$ y el Lema B ya no da $m_i<1$ gratis, y la unicidad y la ubicación de $\rho_T$. Para θ idénticas ya está, por el lema de la franja y `exp07`.

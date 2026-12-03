@@ -1,0 +1,9 @@
+(1) K = 1 - S = (1+ρ)a_i/2 - θ_i(1-ρ²)a_i²/4 para cada i;  α_i a_i = κ - D_i,  γ_i r_i = ρ(κ + D_i);  (x_i+y_j)/(x_i+y_i) = f(u_i;u_j) = 1 - ρ(u_i-u_j)(1+u_i)/((1-u_j)(1+ρ-(1-ρ)u_i))  [sympy]
+(2) fórmula cerrada de m_i contra el sistema lineal: error máximo 2.3e-15 en 2000 puntos
+(3) min f(u; v) en u ∈ [-0,999, 0], v ∈ [-0,999, 0,999], ρ ∈ [0,1]: 0.7501 (> 1/2)
+(4) fase 2: 300 casos, 0 sin terminar en el cruce (a = β, ρ = 1, S = 1 - β)
+    todas<=0      120 casos: min m_i = 0.0080, max m_i = 0.8364
+    dos iguales   100 casos: min m_i = 0.0027, max m_i = 0.9875
+    una positiva   80 casos: min m_i = 0.0029, max m_i = 0.9887
+(5) fase 3: 60 casos; con raíz de E en (-1, 0): 60
+    ρ_T ∈ [-0.1391, -0.0769]; m_i ∈ [0.0046, 0.9725] hasta ρ_T; densidad de log|X| creciente en el bloque: 60/60; raíces únicas: 60/60
