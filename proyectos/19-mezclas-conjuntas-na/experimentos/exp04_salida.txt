@@ -1,0 +1,21 @@
+inicio 0: X: max cov (2,2) 0.00e+00, (1,3) -1.34e-14, |eq| 7.6e-17; X^Π: max cov (2,2) -2.2685e-21
+inicio 1: X: max cov (2,2) 0.00e+00, (1,3) -2.57e-14, |eq| 1.7e-17; X^Π: max cov (2,2) 0.0000e+00
+inicio 2: X: max cov (2,2) 0.00e+00, (1,3) -1.24e-14, |eq| 2.8e-17; X^Π: max cov (2,2) -9.9533e-28
+inicio 3: X: max cov (2,2) 0.00e+00, (1,3) -3.78e-11, |eq| 5.6e-17; X^Π: max cov (2,2) 6.6613e-16
+inicio 4: X: max cov (2,2) 1.11e-16, (1,3) -5.94e-12, |eq| 1.4e-17; X^Π: max cov (2,2) -1.0176e-18
+inicio 5: X: max cov (2,2) -3.72e-17, (1,3) -8.17e-10, |eq| 3.8e-17; X^Π: max cov (2,2) -9.8070e-12
+vals=(0, 1, 2, 3) c=6 N=44: mejor max Cov(X^Π) con X NA = 6.6613e-16
+inicio 0: X: max cov (2,2) 0.00e+00, (1,3) 0.00e+00, |eq| 2.2e-16; X^Π: max cov (2,2) 0.0000e+00
+inicio 1: X: max cov (2,2) 0.00e+00, (1,3) 2.78e-17, |eq| 2.8e-17; X^Π: max cov (2,2) 0.0000e+00
+inicio 2: X: max cov (2,2) 0.00e+00, (1,3) -2.03e-10, |eq| 2.8e-16; X^Π: max cov (2,2) 0.0000e+00
+inicio 3: X: max cov (2,2) 1.11e-16, (1,3) -2.64e-11, |eq| 6.9e-17; X^Π: max cov (2,2) 0.0000e+00
+inicio 4: X: max cov (2,2) 0.00e+00, (1,3) -3.12e-16, |eq| 3.3e-17; X^Π: max cov (2,2) 0.0000e+00
+inicio 5: X: max cov (2,2) 0.00e+00, (1,3) -5.03e-10, |eq| 4.2e-17; X^Π: max cov (2,2) 0.0000e+00
+vals=(0, 1, 2, 3) c=5 N=40: mejor max Cov(X^Π) con X NA = 0.0000e+00
+inicio 0: X: max cov (2,2) 0.00e+00, (1,3) 9.71e-17, |eq| 3.5e-17; X^Π: max cov (2,2) 0.0000e+00
+inicio 1: X: max cov (2,2) 4.26e-09, (1,3) 9.02e-17, |eq| 2.2e-16; X^Π: max cov (2,2) 0.0000e+00
+inicio 2: X: max cov (2,2) 0.00e+00, (1,3) 7.63e-17, |eq| 2.8e-17; X^Π: max cov (2,2) 0.0000e+00
+inicio 3: X: max cov (2,2) 0.00e+00, (1,3) 8.33e-17, |eq| 4.2e-17; X^Π: max cov (2,2) 0.0000e+00
+inicio 4: X: max cov (2,2) 0.00e+00, (1,3) 2.08e-17, |eq| 2.2e-16; X^Π: max cov (2,2) 0.0000e+00
+inicio 5: X: max cov (2,2) 4.72e-16, (1,3) -1.39e-17, |eq| 2.2e-16; X^Π: max cov (2,2) 0.0000e+00
+vals=(0, 1, 2, 3) c=4 N=31: mejor max Cov(X^Π) con X NA = 0.0000e+00
