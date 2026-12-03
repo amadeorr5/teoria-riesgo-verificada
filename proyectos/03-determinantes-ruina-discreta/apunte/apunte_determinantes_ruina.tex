@@ -138,9 +138,10 @@ En particular, el signo de $D_N$ es $(-1)^N$ y $|D_N|$ es no decreciente: la con
 pedir $\E Z<2$. \estado{demostrado; formalizado en Lean}
 \end{teorema}
 
-\begin{idea}[: qué es $\beta_j$]
-$\beta_j$ es la probabilidad de que el excedente, empezando en $j$ y antes de arruinarse, supere por
-primera vez el nivel $j$ \emph{saltando a $j+2$} (y no a $j+1$). Con prima $2$, al subir sólo se
+\begin{idea}[: qué es $\beta_j$ (lectura heurística)]
+$\beta_j$ se puede leer como la probabilidad de que el excedente, empezando en $j$ y antes de arruinarse, supere por
+primera vez el nivel $j$ \emph{saltando a $j+2$} (y no a $j+1$). Esta lectura guía la prueba, pero no
+se demuestra ni se usa: la prueba es puramente algebraica. Con prima $2$, al subir sólo se
 puede caer en $j+1$ o en $j+2$: la ``primera entrada'' a $[j+1,\infty)$ tiene dos destinos posibles.
 El determinante mide exactamente eso, paso por paso.
 \end{idea}
@@ -162,9 +163,9 @@ veces, y la primera vez que pasa por encima de $j$ cae en $j+2$. Si cae en $j+1$
 \end{figure}
 
 \textbf{Idea de la prueba.} Sea $S_j=\begin{pmatrix}\alpha_j&\beta_j\\1&0\end{pmatrix}$, donde
-$\alpha_j$ es la probabilidad de la primera entrada en $j+1$. Las matrices son no negativas y sus filas
-suman $\le1$. Sus productos $P_{i,N}=S_i\cdots S_{N-1}$ guardan las probabilidades de primera entrada
-a $[N,\infty)$ desde $i$. Se prueba que $P_{0,N}$ es la inversa de
+$\alpha_j$ se lee (heurísticamente) como la probabilidad de la primera entrada en $j+1$. Las matrices son no negativas y sus filas
+suman $\le1$. Sus productos $P_{i,N}=S_i\cdots S_{N-1}$ se leen como las probabilidades de primera entrada
+a $[N,\infty)$ desde $i$, antes de la ruina. Se prueba que $P_{0,N}$ es la inversa de
 $M_N=\begin{pmatrix}x_N&y_N\\x_{N+1}&y_{N+1}\end{pmatrix}$, y entonces
 $D_N=1/\det P_{0,N}=1/\prod_j(-\beta_j)$. Todo es álgebra de matrices $2\times2$: no hace falta
 probabilidad, y por eso se formalizó en Lean sin cadenas de Markov.
@@ -190,7 +191,7 @@ crece como $\theta^{-N}$ (escala logarítmica). Los signos alternan: $D_N$ tiene
 
 \begin{conexion}[Conexión: prima $\kappa$ y el Teorema G]
 Con prima $\kappa$ entera, la misma prueba usa matrices compañeras $\kappa\times\kappa$ y da la
-Conjetura 2 de la tesis de Coffman. Más en general (Teorema G): para cualquier cadena matada que suba
+Conjetura 2 de la tesis de Coffman (en papel; en Lean está sólo el caso $\kappa=2$). Más en general (Teorema G, también en papel): para cualquier cadena matada que suba
 a lo sumo $\kappa$ por paso, las soluciones de la ecuación armónica en $u\le n$ son combinaciones
 \emph{convexas por defecto} (coeficientes $\ge0$ que suman $\le1$) de sus valores en
 $n,\dots,n+\kappa-1$. Esta última frase es la que se reutiliza en la Sección~\ref{sec:gp}.
@@ -284,7 +285,7 @@ después invertir lo que queda con Wiener.
 \section{La conjetura de Grigutis--Petkelis}\label{sec:gp}
 % =====================================================================
 
-\begin{conjetura}[Grigutis y Petkelis \cite{GP2026}, Conjetura 1]
+\begin{conjetura}[Grigutis y Petkelis \cite{GP2026}, Conjetura 1; numeración del PDF de arXiv:2607.11275v1, que en la versión HTML aparece como Conjetura 2.3]
 La matriz del sistema (2.7) es no singular siempre que $\E S_N<0$.
 \end{conjetura}
 En el caso particular de Grigutis y Nakliuda \cite{GN2024} la matriz es de Vandermonde. En general,
@@ -315,7 +316,7 @@ fusión no cambia el núcleo.
 
 \begin{conexion}[Conexión: lo que une las dos conjeturas]
 En las dos, la clave es la misma: una solución de la ecuación armónica en un punto bajo es un
-promedio (por defecto) de sus valores arriba, con pesos que son probabilidades de primera entrada.
+promedio (por defecto) de sus valores arriba, con pesos $\ge0$ que suman $\le1$ (que se leen como probabilidades de primera entrada; esa lectura es una guía, la prueba es algebraica).
 En Grigutis--Jankauskas eso da el signo y la monotonía de $D_N$. En Grigutis--Petkelis da que una
 solución que se va a $0$ en el infinito es idénticamente $0$.
 \end{conexion}

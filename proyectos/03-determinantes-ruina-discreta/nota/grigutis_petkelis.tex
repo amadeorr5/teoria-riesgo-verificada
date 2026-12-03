@@ -37,7 +37,7 @@ Let $X_1,X_2,\dots$ be independent integer-valued random variables, periodic in 
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The proof was checked in two internal review rounds. Bibliographic data were exported from DOI metadata and the arXiv API on 3 December 2026. Statements of \cite{GP2026} were checked against arXiv:2607.11275v1. This note is independent of the companion note on the Grigutis--Jankauskas determinants (same project folder); the two share the first-entrance argument (Theorem~\ref{thm:G} below). Not formalised in Lean.}}
+\textbf{DRAFT pending the author's reading.} The proof was checked in two internal review rounds. Bibliographic data were exported from DOI metadata and the arXiv API on 3 December 2026. Statements of \cite{GP2026} were checked against arXiv:2607.11275v1; all theorem, conjecture and equation numbers (Conjecture~1, (2.5)--(2.7), Note~1, Example~1) are those of the PDF of v1, re-checked on 3 December 2026 (the arXiv HTML rendering numbers them differently, e.g.\ ``Conjecture~2.3'' and ``(12)''). This note is independent of the companion note on the Grigutis--Jankauskas determinants (same project folder); the two share the first-entrance argument (Theorem~\ref{thm:G} below). Not formalised in Lean. Open item for the author: novelty check for work after 13 July 2026 (the date of arXiv:2607.11275v1) that might already settle the conjecture; none has been searched for yet.}}
 \end{center}
 
 \section{Setting and statement}
@@ -103,7 +103,7 @@ K(x,y)=\PP\bigl(x-X_N\ge0,\ x-X_N-X_1\ge0,\ \dots,\ x-S_N=y\bigr)
 \]
 is sub-stochastic, jumps up by at most $\kappa$, and has $K(x,x+\kappa)=\prod_jp^{(j)}_{m_j}>0$, because all $m_j\le0$.
 
-\begin{theorem}[first entrance for killed chains; companion note, Theorem~G]\label{thm:G}
+\begin{theorem}[first entrance for killed chains; Theorem~G of the companion note, extended with the same proof to kernels that may jump to state~$0$]\label{thm:G}
 Let $K(u,k)\ge0$, $u\ge0$, $0\le k\le u+\kappa$, with $K(u,u+\kappa)>0$ and $\sum_kK(u,k)\le1$. Every solution of $f(u)=\sum_kK(u,k)f(k)$ satisfies, for $u\le n$, $f(u)=\sum_{r<\kappa}c^{(r)}_{u,n}f(n+r)$ with $c^{(r)}_{u,n}\ge0$ and $\sum_rc^{(r)}_{u,n}\le1$.
 \end{theorem}
 (Probabilistically, $c^{(r)}_{u,n}$ is the probability that the chain started at $u$ first enters $[n,\infty)$ at $n+r$.) Hence $|g_N(u)|\le\max_{r<\kappa}|g_N(n+r)|\to0$ as $n\to\infty$, so $g_N\equiv0$. Then $g_{N-1}=[G_{X_{N-1}}\widehat G_N]_{\ge0}\equiv0$, and so on: all $g_j\equiv0$, and $\pi=0$ by Step~0.
@@ -130,7 +130,7 @@ is triangular with diagonal $p^{(j)}_{m_j}>0$. Taking the base point at $j-1$, o
 \end{enumerate}
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out the numerical checks. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out the numerical checks. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs_gp}

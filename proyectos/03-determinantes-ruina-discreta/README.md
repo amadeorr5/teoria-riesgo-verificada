@@ -34,3 +34,4 @@ W(n) = u + 2n − Σ_{i≤n} Z_i, con Z_i i.i.d. en ℕ₀, h_k = P(Z = k) y h�
 
 ## R3 (misma familia): Conjetura 1 de Grigutis–Petkelis (arXiv:2607.11275)
 - `R3_PRUEBA.md`: prueba en papel de la no singularidad de la matriz (2.7) bajo E S_N < 0. §§0–5 cubren m_j ≤ 0 (con revisión independiente, `revision_R3.md`, y sus correcciones ya aplicadas). §6 cubre el caso general, con el sistema reducido y fusión de pasos, revisado en `revision_R3_2.md`. También documenta una errata de índices en el Lema 1 (2.5) del paper. Experimentos: `exp05`–`exp07`. No está en Lean.
+- **Numeración cotejada el 03/12/2026 en el PDF de arXiv:2607.11275v1** (texto extraído con pdftotext): Conjetura 1 (p. con "remains elusive"), sistema (2.7), identidades (2.5)–(2.6), Note 1, Lemma 1, Example 1 ([7, Ex. 2]) y la referencia [6] = Gerve–Grigutis (Lemma 4). La versión HTML de arXiv numera distinto ("Conjecture 2.3", "(12)"); las notas usan la numeración del PDF.

@@ -32,16 +32,15 @@ In the discrete-time risk model $W(n)=u+2n-\sum_{i\le n}Z_i$ with i.i.d.\ claims
 the survival probability satisfies $\varphi(n)=x_n\varphi(0)+y_n\varphi(1)$ for two explicit
 recurrent sequences, and the initial values can be recovered from the $2\times2$ determinants
 $D_n=x_ny_{n+1}-x_{n+1}y_n$. Grigutis and Jankauskas (Results Math.\ 2022) conjectured
-that $1\le D_{2n}\le D_{2n+2}$ and $D_{2n+3}\le D_{2n+1}\le-1$ for all $n$. Before this note it was
+that $1\le D_{2n}\le D_{2n+2}$ and $D_{2n+3}\le D_{2n+1}\le-1$ for all $n$. To our knowledge, before this note it was
 known only for claims without odd values, for Bernoulli and geometric claims, and asymptotically.
 We prove the conjecture for every claim distribution with $\PP(Z=0)>0$, with no assumption on
-$\E Z$. More precisely, $D_{n+1}=-D_n\,r_n$ with an explicit $r_n\ge1$; probabilistically,
-$1/r_n$ is the probability that the surplus process, started at $n$, first exceeds level $n$
-by jumping to $n+2$. The proof is elementary and has been formalized in Lean~4 with Mathlib.
-The same argument gives the $\kappa\times\kappa$ analogue for any integer premium rate $\kappa$,
-and, more generally, any killed chain with upward jumps of size at most $\kappa$. As corollaries we settle the
-non-vanishing conjectures of Alencenovi\v{c} and Grigutis for the bi-seasonal model. We also
-point out that the first of them, as printed in the arXiv version, has the wrong sign already
+$\E Z$. More precisely, $D_{n+1}=-D_n\,r_n$ with an explicit $r_n\ge1$. As a heuristic guide (not proved
+or used here, since the proof is purely algebraic), $1/r_n$ can be read as the probability that the surplus process, started at $n$, first exceeds level $n$
+before ruin by jumping to $n+2$. The proof is elementary, and this main theorem has been formalized in Lean~4 with Mathlib.
+The same argument, on paper and not in Lean, gives the $\kappa\times\kappa$ analogue for any integer premium rate $\kappa$,
+and, more generally, a non-vanishing result for any killed chain with upward jumps of size at most $\kappa$. As corollaries, proved in Section~3 (also on paper only), we obtain
+the non-vanishing of the determinants of Alencenovi\v{c} and Grigutis for the bi-seasonal model: their second conjecture holds as stated, and their first holds with the signs reversed. Indeed, the first conjecture, as printed in the arXiv version, has the wrong sign already
 at $n=0$.
 \end{abstract}
 
@@ -49,7 +48,7 @@ at $n=0$.
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Main theorem formalised in Lean; proofs checked in an internal review round. Bibliographic data exported from DOI metadata, arXiv and the Vilnius University repository on 3 December 2026. Open item for the author: the remarks on \cite{AG2022} (sign of Conjecture~1, misprints on p.~6) were checked against arXiv:2104.14771v1, the only arXiv version. The published version (Comm.\ Statist.\ Theory Methods 52(17), 2023) is paywalled and could not be read; its abstract confirms that it still states conjectures on the determinants. Before sending, check whether the published Conjecture~1 still has the sign of the preprint.}}
+\textbf{DRAFT pending the author's reading.} Main theorem formalised in Lean; proofs checked in an internal review round. Bibliographic data exported from DOI metadata, arXiv and the Vilnius University repository on 3 December 2026. Open item for the author: the remarks on \cite{AG2022} (sign of Conjecture~1, misprints on p.~6) were checked against arXiv:2104.14771v1, the only arXiv version. The published version (Comm.\ Statist.\ Theory Methods 52(17), 2023) is paywalled and could not be read; its abstract confirms that it still states conjectures on the determinants. Before sending, check whether the published Conjecture~1 still has the sign of the preprint. Novelty check still pending: the citation search for \cite{GJ2022} dates from 2 December 2026, and A.~Grigutis, AIMS Math.\ 8 (2023) 5181--5199, was read only in its arXiv version (arXiv:2208.04091v1); check whether the published version differs.}}
 \end{center}
 
 \section{Setting and statement}
@@ -143,13 +142,14 @@ $D_n=(-1)^n\prod_{j<n}r_j$, and hence $D_{2n+2}=D_{2n}r_{2n}r_{2n+1}\ge D_{2n}\g
 $D_{2n+3}\le D_{2n+1}\le-1$.
 \end{proof}
 
-\begin{remark}[Probabilistic meaning]
-Consider the killed chain $u\mapsto u+2-Z$, killed at the first time it is $\le0$. Then
-$c_{i,j}$ and $d_{i,j}$ are the probabilities that, started at $i$, the chain first enters
-$[j,\infty)$ at $j$ or at $j+1$, respectively. The inverse of
-$\begin{pmatrix}x_N&y_N\\x_{N+1}&y_{N+1}\end{pmatrix}$ is the matrix of these first-entrance
-probabilities from $u\in\{0,1\}$. The factor $\beta_j=1/r_j$ is the probability that the chain
-started at $j$ first exceeds $j$ by jumping to $j+2$. Numerically, when $\E Z<2$, $\beta_j$
+\begin{remark}[Probabilistic reading, heuristic]
+The following reading guided the proof but is neither proved nor used in this note; the proof above is purely algebraic.
+Consider the killed chain $u\mapsto u+2-Z$, killed at the first time it is $\le0$ (ruin). Then
+$c_{i,j}$ and $d_{i,j}$ can be read as the probabilities that, started at $i$, the chain first enters
+$[j,\infty)$ before ruin at $j$ or at $j+1$, respectively. The inverse of
+$\begin{pmatrix}x_N&y_N\\x_{N+1}&y_{N+1}\end{pmatrix}$ would then be the matrix of these first-entrance
+probabilities from $u\in\{0,1\}$, and the factor $\beta_j=1/r_j$ the probability that the chain
+started at $j$ first exceeds $j$ before ruin by jumping to $j+2$. Numerically, when $\E Z<2$, $\beta_j$
 converges to $\theta$, where $-\theta\in(-1,0)$ is the negative root of $H(s)=s^2$. This is
 consistent with the asymptotics of \cite[Thm.~3]{GJ2022}.
 \end{remark}
@@ -163,15 +163,21 @@ $f(u)=\sum_{k=1}^{u+\kappa}P(u,k)f(k)$, $u\ge0$, with $e^{(r)}(m)=\mathbf 1\{m=r
 $v_n=(e^{(0)}(n),\dots,e^{(\kappa-1)}(n))$ and $W_n=\det[v_n;\dots;v_{n+\kappa-1}]$.
 
 \begin{theorem}\label{thm:G}
-For every $n$, $W_{n+1}=(-1)^{\kappa-1}W_n/\pi_n$ with $\pi_n\in[P(n,n+\kappa),1]$. Here $\pi_n$
-is the last coordinate of $v_n$ in the basis $\{v_{n+1},\dots,v_{n+\kappa}\}$, equivalently the
-probability that the killed chain started at $n$ first enters $[n+1,\infty)$ at $n+\kappa$. In
-particular $W_n\ne0$ and $|W_n|$ is nondecreasing.
+For every $j\ge0$:
+\begin{enumerate}[label=(\roman*)]
+\item $W_j\ne0$;
+\item for $i\le j$, the coordinates $c^{(0)}_{i,j},\dots,c^{(\kappa-1)}_{i,j}$ of $v_i$ in the basis $\{v_j,\dots,v_{j+\kappa-1}\}$ are nonnegative with sum at most $1$;
+\item the coordinates $q_{j,1},\dots,q_{j,\kappa}$ of $v_j$ in the basis $\{v_{j+1},\dots,v_{j+\kappa}\}$ are nonnegative with sum $Q_j\le1$;
+\item with $\pi_j:=q_{j,\kappa}\in[P(j,j+\kappa),1]$, $W_{j+1}=(-1)^{\kappa-1}W_j/\pi_j$.
+\end{enumerate}
+In particular $|W_n|$ is nondecreasing.
 \end{theorem}
 
-The proof is that of Lemma~\ref{lem:inv}, with $\kappa$ coordinates instead of two. The
-invariant is that the coordinates of $v_i$, $i\le j$, in the basis $\{v_j,\dots,v_{j+\kappa-1}\}$
-are nonnegative with sum at most $1$. With $P(u,k)=h_{u+\kappa-k}$ one gets the $\kappa\times\kappa$
+The proof is that of Lemma~\ref{lem:inv}, with $\kappa$ coordinates instead of two and $h_{j+\kappa-i}$ replaced by $P(j,i)$; the invariant is (ii). Writing $\sigma_j=\sum_{i=1}^{j}P(j,i)c^{(0)}_{i,j}$ and $\tau^{(r)}_j=\sum_{i=1}^{j}P(j,i)c^{(r)}_{i,j}$, the equation at $u=j$ gives
+\[
+(1-\sigma_j)v_j=P(j,j+\kappa)v_{j+\kappa}+\sum_{r=1}^{\kappa-1}\bigl(P(j,j+r)+\tau^{(r)}_j\bigr)v_{j+r},
+\]
+and $\sigma_j+\sum_{r\ge1}\tau^{(r)}_j\le\sum_{i=1}^{j}P(j,i)\le1-\sum_{r=1}^{\kappa}P(j,j+r)$, so $1-\sigma_j\ge P(j,j+\kappa)>0$; this gives (iii) and $\pi_j=P(j,j+\kappa)/(1-\sigma_j)$. Moving the row $v_j$ from the first to the last position costs $\kappa-1$ transpositions, which gives (iv). (As in the Remark above, $c^{(r)}_{i,j}$ and $\pi_j$ can be read heuristically as first-entrance probabilities of the killed chain before death; this reading is not used.) With $P(u,k)=h_{u+\kappa-k}$ one gets the $\kappa\times\kappa$
 determinants for an arbitrary integer premium rate $\kappa$. This proves the $\kappa\times\kappa$
 conjecture in \cite{Coffman2021}: $0<W_n\le W_{n+1}$ for odd $\kappa$, and the alternating pattern
 for even $\kappa$.
@@ -181,19 +187,33 @@ In the model of \cite{AG2022}, the claims alternate between $X$ and $Y$ and the 
 two. Observed at even times, the survival function solves the equation above with
 $P(u,k)=s_{u+4-k}-\mathbf 1\{k=1\}(x_{u+3}y_0+x_{u+2}y_1)-\mathbf 1\{k=2\}x_{u+2}y_0$, where
 $s_k=\PP(X+Y=k)$. This kernel is nonnegative and substochastic. The determinants of
-\cite[(8)]{AG2022} are $D_n=\det[\mathbb 1,\alpha_m,\beta_m,\gamma_m]_{m=n}^{n+3}$. We only sketch the argument here; the full computation is in the project files. Writing
-$\mathbb 1$ in the basis $v_n,\dots,v_{n+3}$ gives $D_n=-W_nL(\rho_n)/s_0$, where $L$ is the
-positive linear form of \cite[(7)]{AG2022} and $\rho_n(u)$ is the probability of reaching
-$[n,\infty)$ without ruin. A short computation with the coordinates of
-Theorem~\ref{thm:G} gives $L(\rho_{n+1})\ge\pi_nL(\rho_n)$. Hence:
+\cite[(8)]{AG2022} are $D_n=\det[\mathbb 1,\alpha_m,\beta_m,\gamma_m]_{m=n}^{n+3}$ (after subtracting the first row).
 
-\begin{corollary}[proof sketched above]\label{cor:bi}
+\begin{corollary}\label{cor:bi}
 If $s_0>0$, then $D_n=(-1)^{n+1}|D_n|$ and
 $(1+a+b+s_0)/s_0=|D_0|\le|D_1|\le\cdots$, where $a$ and $b$ are the coefficients in
 \cite[Thm.~2]{AG2022}. If $s_0=0<s_1$, then the determinants $\overline D_n$ of
 \cite[(9)]{AG2022} satisfy $1<\overline D_0\le\overline D_1\le\cdots$, which is
 \cite[Conjecture~2]{AG2022}.
 \end{corollary}
+
+\begin{proof}
+Case $s_0>0$. Here $\kappa=4$ and $P(u,u+4)=s_0>0$. The nonnegativity of $P$ follows from $P(u,1)=\sum_{i\le u+1}x_iy_{u+3-i}$ and $P(u,2)=\sum_{i\le u+1}x_iy_{u+2-i}$ (here $x_i=\PP(X=i)$, $y_i=\PP(Y=i)$), and its rows sum to at most $1$. The sequences of \cite[Thm.~2]{AG2022} are the solutions
+\[
+\alpha=e^{(0)}-\tfrac1{s_0}e^{(3)},\qquad\beta=e^{(1)}-\tfrac a{s_0}e^{(3)},\qquad\gamma=e^{(2)}-\tfrac b{s_0}e^{(3)},
+\]
+and $L(f)=f_0+af_1+bf_2+s_0f_3$ is the linear form of \cite[(7)]{AG2022}, with $a,b\ge0$. Let $M_n=[v_n;\dots;v_{n+3}]$, so that $\det M_n=W_n$, and let $\rho_n=M_n^{-1}\mathbb 1$. The columns $\mathbb 1,\alpha,\beta,\gamma$ evaluated at $m=n,\dots,n+3$ are $M_n[\rho_n\,|\,t_\alpha\,|\,t_\beta\,|\,t_\gamma]$, where $t_\alpha,t_\beta,t_\gamma\in\mathbb R^4$ are the coefficient vectors of $\alpha,\beta,\gamma$ in $e^{(0)},\dots,e^{(3)}$. Put $t_\delta=(0,0,0,1/s_0)^T$. Then $L(t_\alpha)=L(t_\beta)=L(t_\gamma)=0$, $L(t_\delta)=1$, and $t_\delta,t_\alpha,t_\beta,t_\gamma$ form a basis; expanding $\rho_n$ in it, only the $t_\delta$-component $L(\rho_n)$ survives in the determinant, and
+\[
+D_n=W_n\det[\rho_n,t_\alpha,t_\beta,t_\gamma]=W_n\,L(\rho_n)\det[t_\delta,t_\alpha,t_\beta,t_\gamma]=-\frac{W_n\,L(\rho_n)}{s_0}.
+\]
+Row $u$ of $M_n^{-1}$ consists of the coordinates of $v_u$ (the $u$-th unit vector for $u<4$) in the basis $\{v_n,\dots,v_{n+3}\}$, so by Theorem~\ref{thm:G}(ii), $\rho_n(u)=\sum_rc^{(r)}_{u,n}\in[0,1]$ for $u\le n$, and $\rho_n(u)=1$ for $u>n$. (Heuristically, $\rho_n(u)$ is the probability of reaching $[n,\infty)$ without ruin.) Passing from level $n$ to $n+1$ replaces $v_n$ by $\sum_rq_{n,r}v_{n+r}$, so $\rho_{n+1}(u)=\rho_n(u)-c^{(0)}_{u,n}(1-Q_n)$ (also for $u\ge n$). Since $\pi_n\le Q_n\le1$, $0\le c^{(0)}_{u,n}\le\rho_n(u)$ and $L$ has nonnegative coefficients,
+\[
+L(\rho_{n+1})-\pi_nL(\rho_n)=(1-\pi_n)L(\rho_n)-(1-Q_n)L(c^{(0)}_{\cdot,n})\ge(1-Q_n)\bigl(L(\rho_n)-L(c^{(0)}_{\cdot,n})\bigr)\ge0 .
+\]
+With $|W_{n+1}|=|W_n|/\pi_n$, $W_n$ of sign $(-1)^n$ (as $\kappa-1=3$) and $L(\rho_0)=L(\mathbb 1)=1+a+b+s_0$, $W_0=1$, induction gives $L(\rho_n)>0$, $D_n=(-1)^{n+1}L(\rho_n)/(s_0\prod_{j<n}\pi_j)$ and $|D_{n+1}|\ge|D_n|$.
+
+Case $s_0=0<s_1$. Now $P(u,u+4)=0$ and $P(u,u+3)=s_1>0$, so $\kappa=3$. The sequences of \cite[Thm.~3]{AG2022} are $\bar\alpha=e^{(0)}-\frac1ce^{(2)}$ and $\bar\beta=e^{(1)}-\frac ace^{(2)}$, with the coefficients $a\ge0$ and $c=s_1+\overline X(1)y_0>0$ of that theorem (where $\overline X(k)=\PP(X>k)$) and $L'(f)=f_0+af_1+cf_2$. The same computation gives $\det[t_{\bar\delta},t_{\bar\alpha},t_{\bar\beta}]=1/c$ and $W_n>0$, so $\overline D_n=L'(\rho_n)/(c\prod_{j<n}\pi_j)$, and $\overline D_0=(1+a+c)/c>1$.
+\end{proof}
 
 \begin{remark}
 \cite[Conjecture~1]{AG2022}, as stated in the arXiv version, asserts $1\le D_{2n}\le D_{2n+2}$.
@@ -211,18 +231,18 @@ These remarks refer to arXiv:2104.14771v1, the only arXiv version; see the box o
 \section{Formal verification and numerical checks}
 
 Theorem~\ref{thm:main} is formalized in Lean~4 with Mathlib (file
-\texttt{DeterminantesRuina.lean}, theorem \texttt{grigutis\_jankauskas'}). The formal
+\texttt{DeterminantesRuina.lean}). The four inequalities of Conjecture~\ref{conj} are the theorem \texttt{grigutis\_jankauskas'}; the step formula $D_{j+1}=-D_jr_j$ with $r_j\ge1$ is \texttt{D\_succ}, and the invariant of Lemma~\ref{lem:inv}, including $D_j\ne0$, is \texttt{inv\_all}. The bound $0\le\sigma_j\le1-h_0-h_1$ and the product formula $D_n=(-1)^n\prod_{j<n}r_j$ are obtained from these and are not stated separately in Lean. Only Theorem~\ref{thm:main} is formalized; Section~3 is not. The formal
 statement quantifies over all $h:\mathbb N\to\mathbb R$ with $h\ge0$, $h_0>0$ and partial
 sums $\le1$, and takes $x,y$ to be defined by \eqref{eq:rec}. The proof uses no axioms beyond
 the standard ones (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 Independently, the product formula was checked in exact rational arithmetic for 700 claim
-distributions with $n\le23$, and as an identity of rational functions for $n\le5$. The
+distributions with $n\le23$, and as an identity of rational functions in symbolic $h_0,\dots,h_3$ for $n\le5$. The
 bi-seasonal formulas of Corollary~\ref{cor:bi} were checked against the recurrences of
 \cite{AG2022}, with $\rho_n$ and $\pi_n$ computed separately from absorption systems
 (40 distributions per case, $n\le12$).
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore and test ideas numerically, to search the literature, and to carry the proof into Lean~4. The main theorem is checked by the Lean kernel. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore and test ideas numerically, to search the literature, and to carry the proof into Lean~4. The main theorem is checked by the Lean kernel. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs_dn}
