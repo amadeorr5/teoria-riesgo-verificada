@@ -64,9 +64,13 @@ Sean Λᵢ ∈ 𝓗 con λᵢ⁻ > 0 y capacidades wᵢ en Ω finito. Para u ∈
 **Corolario 3 [D].** Si además Ω no es aceptable en ningún x, la inf-convolución es una ΛVaR^w (con Λ ∈ 𝓗, o con Λ cualquiera) **si y sólo si** los S*_E de arriba están totalmente ordenados. "Ω no es aceptable" quiere decir que no hay cubrimiento Ω = ∪Eᵢ con wᵢ(Eᵢ) ≤ Λᵢ(yᵢ) para ciertos yᵢ, y equivale a que la inf-convolución valga c en las constantes c.
 
 **Lecturas.**
-- **Λᵢ crecientes.** Cada L^i_u es una semirrecta [t, ∞) o (t, ∞), las sumas de Minkowski y sus uniones también lo son, y por eso están anidadas. Se recupera la Proposición 8 de Liu–Schied en este caso.
-- **Λᵢ decrecientes.** Lo mismo, con semirrectas (−∞, t].
+- **Λᵢ crecientes.** Cada L^i_u es una semirrecta [t, ∞) o (t, ∞), ∅ o ℝ. Las sumas de Minkowski y sus uniones también lo son, y por eso están anidadas. Se recupera la Proposición 8 de Liu–Schied en este caso, **restringida a Ω finito y bajo (N2)**.
+- **Λᵢ decrecientes.** Lo mismo, con semirrectas (−∞, t] o (−∞, t), ∅ o ℝ, y la misma restricción.
 - **Λᵢ mixtas o con jorobas.** El anidamiento puede fallar. El ejemplo finito del Teorema 1 (TEOREMA §4, `lean/VarianteFinita.lean`) tiene S_A = [0,2] ∪ [10,12] ∪ [100,102] y S_B = [0,2] ∪ [10,12] ∪ [20,22], que no están anidados. Estos conjuntos son uniones finitas de intervalos cerrados, así que S* = S.
+
+**Hecho estructural** (revisión 2). Como L^i_0 = {Λᵢ ≥ 0} = ℝ, todo E que algún agente acepta solo a algún nivel tiene S_E = ℝ: el otro agente toma ∅ y su nivel queda libre. Por eso la falta de cadena exige eventos que sólo se aceptan *repartidos*, y en instancias al azar es rara. La revisión encontró 0 fallas en 288 pares al azar con (N2) en Ω de 4 puntos. El ejemplo de 4 puntos lo logra a propósito, con w = 1 en los pares.
+
+**Otra pregunta del paper.** En la l. 369 del TeX, Liu y Schied preguntan "whether an induced risk measure is always of the form ΛVaR^w for some Λ ∈ 𝓗 and a capacity w", y después sólo tratan familias monótonas. El Teorema 2 responde esa pregunta en Ω finito bajo (N2): sí si y sólo si los S*_E forman una cadena. El Teorema 5 de `CARACTERIZACION_GENERAL.md` la responde en Ω general: cadena que se sumerge en ℝ.
 
 ## 4. Qué queda
 

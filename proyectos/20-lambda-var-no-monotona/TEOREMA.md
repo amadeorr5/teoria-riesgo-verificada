@@ -93,7 +93,7 @@ Luego x ≥ 11 y ρ₁(X₁) + ρ₂(X₂) > 11 − 2η. El caso de B es igual: 
 
 ## 4. Observaciones
 
-- **Ω finito y agentes idénticos [D, L].** Con Ω = {1,2,3,4} (en Lean, `Fin 4` = {0,1,2,3}; ver `lean/VarianteFinita.lean`) el mismo mecanismo funciona incluso con agentes idénticos: la misma Λ y la misma capacidad w.
+- **Ω finito y agentes idénticos [D, L].** Con Ω = {1,2,3,4} (en Lean, `Fin 4` = {0,1,2,3}; ver `lean/VarianteFinita.lean`; el teorema de Lean es más fuerte que lo enunciado aquí: excluye toda w' creciente, sin normalizar, y toda Λ': ℝ → ℝ) el mismo mecanismo funciona incluso con agentes idénticos: la misma Λ y la misma capacidad w.
   - Λ = 1/2 en [0,1], 3/10 en [10,11], 1/5 en [100,101] y 1/10 fuera de esos intervalos.
   - w({1}) = 1/2, w({2}) = 1/5, w({3}) = w({4}) = 3/10, y w = 1 en todo conjunto de dos o más puntos.
   - Con A = {1,2} y B = {3,4}: S_A = L_{1/2} + L_{1/5} = [0,2] ∪ [10,12] ∪ [100,102], mientras que S_B = L_{3/10} + L_{3/10} = [0,2] ∪ [10,12] ∪ [20,22]. Las pruebas en c = 20,5 y c = 100,5 son las mismas.

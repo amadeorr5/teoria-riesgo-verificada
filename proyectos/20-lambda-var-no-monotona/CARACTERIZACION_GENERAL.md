@@ -46,7 +46,7 @@ Con 𝒜_x = {E : x ∈ S_E}:
 
 *Prueba.*
 - Supongamos ρ_𝒜 = ΛVaR^w, y sea S'_E = {x : w(E) ≤ Λ(x)}.
-- Como ρ_𝒜(c) = c, S'_Ω = ∅. Por el Lema B', aplicado a las dos familias, S'*_E = S*_E para todo E.
+- Como ρ_𝒜(c) = c, S'_Ω = ∅. Además S'*_∅ = ℝ: ρ(c) = c fuerza puntos de S'_∅ en [c, c+ε) para todo c y todo ε, porque para y < c la cola es Ω. Esto hace falta porque w no se supone monótona. Por el Lema B', aplicado a las dos familias, S'*_E = S*_E para todo E.
 - Si w(F) ≤ w(E), entonces S'_E ⊆ S'_F, y por lo tanto S*_E ⊆ S*_F. Contrarrecíproco: **S*_F ⊊ S*_E implica w(E) < w(F)**.
 - Para s ∈ (0,1) sean E_s = (0, s] (rango (s,0), S* = (−∞, a(s)]) y F_s = [0, s) (rango (s,1), S* = (−∞, a(s))).
 - Para s < s' vale (−∞, a(s)] ⊋ (−∞, a(s)) ⊋ (−∞, a(s')], así que w(E_s) < w(F_s) < w(E_{s'}).
@@ -56,7 +56,7 @@ Con 𝒜_x = {E : x ∈ S_E}:
 
 ## 3. El iff correcto
 
-Sea 𝒞 = {S*_E : E ∈ 𝓕}. Por (N1) y (N2), ℝ ∈ 𝒞 y ∅ ∈ 𝒞. **(Inm)** significa: 𝒞 está totalmente ordenada por inclusión y existe φ: 𝒞 → ℝ estrictamente decreciente, es decir C ⊊ C' ⟹ φ(C) > φ(C'). Equivalentemente (Cantor–Debreu), 𝒞 tiene un subconjunto numerable 𝒟 tal que entre dos elementos C ⊊ C' siempre hay un D ∈ 𝒟 con C ⊆ D ⊆ C'.
+Sea 𝒞 = {S*_E : E ∈ 𝓕}. Por (N1) y (N2), ℝ ∈ 𝒞 y ∅ ∈ 𝒞. **(Inm)** significa: 𝒞 está totalmente ordenada por inclusión y existe φ: 𝒞 → ℝ estrictamente decreciente, es decir C ⊊ C' ⟹ φ(C) > φ(C'). Equivalentemente (Debreu 1954; ver Bridges y Mehta, *Representations of Preferences Orderings*, Lecture Notes in Economics and Mathematical Systems 422, Springer, 1995, doi:10.1007/978-3-642-51495-1, para el teorema de representación con desigualdades débiles), 𝒞 tiene un subconjunto numerable 𝒟 tal que entre dos elementos C ⊊ C' siempre hay un D ∈ 𝒟 con C ⊆ D ⊆ C'.
 
 **Teorema 5 [D].** Bajo (N1) y (N2), con (Ω, 𝓕) cualquiera, son equivalentes:
 1. ρ_𝒜 = ΛVaR^w con w capacidad y Λ ∈ 𝓗;
@@ -78,7 +78,7 @@ Sea 𝒞 = {S*_E : E ∈ 𝓕}. Por (N1) y (N2), ℝ ∈ 𝒞 y ∅ ∈ 𝒞. **
 - Para cada C₀ ∈ T se elige un testigo x. Por la densidad de 𝒟, se elige un aislante D ∈ 𝒟 ∩ U_x: entre un D₁ ∈ U_x con C₀ ⊊ D₁ ⊊ D_x y el aislante D_x hay un D ∈ 𝒟, que contiene a x y aísla.
 - Se elige también un racional r ∈ (x, x+δ).
 - La asignación C₀ ↦ (D, r) es inyectable. Supongamos que C₀' ⊊ C₀ dan el mismo (D, r), con testigos x' y x.
-  - x' ∈ C₀ ⊊ D y x ∈ D, ambos aislados por derecha en D con intervalos que contienen a r.
+  - x, x' ∈ D (D es el aislante elegido para ambos), y ambos quedan aislados por derecha en D con intervalos que contienen a r.
   - Si x < x', entonces x' ∈ (x, r), contradicción. Si x' < x, lo simétrico. Y x ≠ x', porque C₀ = máx V_x.
 - Por lo tanto T es numerable.
 
@@ -87,7 +87,7 @@ Sea 𝒞 = {S*_E : E ∈ 𝓕}. Por (N1) y (N2), ℝ ∈ 𝒞 y ∅ ∈ 𝒞. **
 - φ₁ sigue siendo estrictamente decreciente. Además tiene un salto en cada C₀^k:
   - sup{φ₁(D) : D ⊋ C₀^k} ≤ φ₁(C₀^k) − 2^{−k}, porque todo término 2^{−j} que cuenta en D también cuenta en C₀^k;
   - y φ₁(C) ≥ 1 > 0 = φ₁(ℝ) para C ≠ ℝ.
-- Se toma φ acotada (componiendo con arctan si hace falta), y se normaliza en forma afín: φ₂ = (φ₁ − φ₁(ℝ))/(φ₁(∅) − φ₁(ℝ)). Así φ₂ tiene valores en [0,1], φ₂(ℝ) = 0 y φ₂(∅) = 1, y conserva los huecos. Sea m₀ = inf_{C≠ℝ} φ₂(C) > 0.
+- φ ya es acotada (valores en [0,1]), así que φ₁ también lo es. Se normaliza en forma afín: φ₂ = (φ₁ − φ₁(ℝ))/(φ₁(∅) − φ₁(ℝ)). Así φ₂ tiene valores en [0,1], φ₂(ℝ) = 0 y φ₂(∅) = 1, y conserva los huecos. Sea m₀ = inf_{C≠ℝ} φ₂(C) > 0.
 - Con φ₂ **no hay puntos problemáticos de tipo I**: el hueco da φ₂(C₀) > sup φ₂(U_x) = λ(x).
 
 *Paso 3: definir w y Λ.*
@@ -126,7 +126,7 @@ Sea 𝒞 = {S*_E : E ∈ 𝓕}. Por (N1) y (N2), ℝ ∈ 𝒞 y ∅ ∈ 𝒞. **
 ## 4. Consecuencias y lo abierto
 
 - **Ω finito.** 𝒞 es finita, (Inm) vale siempre y se recupera el Teorema 2 de `CARACTERIZACION.md`.
-- **Inf-convolución (Proposición 8 de Liu–Schied).** Con Ω general, □ᵢ ΛᵢVaR^{wᵢ} es una ΛVaR^w ⟺ los S*_E de la suma de Minkowski forman una cadena que se sumerge en ℝ.
+- **Inf-convolución (Proposición 8 de Liu–Schied).** [Condicional: supone que la representación ρ_𝒜 de la Proposición 8 vale en ese Ω; aquí sólo se chequeó en Ω finito.] Con Ω general, □ᵢ ΛᵢVaR^{wᵢ} es una ΛVaR^w ⟺ los S*_E de la suma de Minkowski forman una cadena que se sumerge en ℝ.
   - La necesidad del anidamiento es la que usa el Teorema 1.
 - **[C] Pregunta abierta.** ¿Toda inf-convolución bajo las hipótesis de la Proposición 8 cumple automáticamente la inmersión cuando sus S*_E están anidados?
   - El ejemplo de la Proposición 4 no es una inf-convolución conocida.

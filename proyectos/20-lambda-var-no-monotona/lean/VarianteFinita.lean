@@ -274,7 +274,7 @@ lemma cota_A_baja : ((21 : ℝ) : EReal) ≤ infconv ρ ρ (XA (41 / 2)) := by
       (cubre (hcov 0)) (cubre (hcov 1)) (cubre (hcov 2))
   · push Not at hlow
     have hA : ∀ ω : Ω, ω = 0 ∨ ω = 1 → x₁ + x₂ < XA (41 / 2) ω := by
-      intro ω hω; unfold XA; rw [if_pos hω]; linarith
+      intro ω hω; unfold XA; simp only [hω, ↓reduceIte]; linarith
     rcases reparto hc1 hc2 (a := 0) (b := 1) (by decide)
       (cubre (hA 0 (Or.inl rfl))) (cubre (hA 1 (Or.inr rfl))) with ⟨e1, e2⟩ | ⟨e1, e2⟩
     · rw [e1, w0] at h₁; rw [e2, w1] at h₂
@@ -298,7 +298,7 @@ lemma cota_B_baja : ((101 : ℝ) : EReal) ≤ infconv ρ ρ (XB (201 / 2)) := by
       (cubre (hcov 0)) (cubre (hcov 1)) (cubre (hcov 2))
   · push Not at hlow
     have hB : ∀ ω : Ω, ω = 2 ∨ ω = 3 → x₁ + x₂ < XB (201 / 2) ω := by
-      intro ω hω; unfold XB; rw [if_pos hω]; linarith
+      intro ω hω; unfold XB; simp only [hω, ↓reduceIte]; linarith
     rcases reparto hc1 hc2 (a := 2) (b := 3) (by decide)
       (cubre (hB 2 (Or.inl rfl))) (cubre (hB 3 (Or.inr rfl))) with ⟨e1, e2⟩ | ⟨e1, e2⟩
     · rw [e1, w2] at h₁; rw [e2, w3] at h₂
@@ -312,7 +312,7 @@ lemma cota_B_baja : ((101 : ℝ) : EReal) ≤ infconv ρ ρ (XB (201 / 2)) := by
 lemma cota_A_alta : infconv ρ ρ (XA (201 / 2)) ≤ (((1 / 2 : ℝ) + 100 : ℝ) : EReal) := by
   let X₁ : Ω → ℝ := fun ω => if ω = 0 then 1 else 1 / 2
   have t1 : univ.filter (fun ω => (1 / 2 : ℝ) < X₁ ω) = {0} := by
-    ext ω; fin_cases ω <;> simp [X₁] <;> norm_num
+    ext ω; fin_cases ω <;> simp [X₁]; norm_num
   have t2 : univ.filter (fun ω => (100 : ℝ) < (XA (201 / 2) - X₁) ω) = {1} := by
     ext ω; fin_cases ω <;> simp [X₁, XA] <;> norm_num
   apply infconv_le (X₁ := X₁)
@@ -323,7 +323,7 @@ lemma cota_A_alta : infconv ρ ρ (XA (201 / 2)) ≤ (((1 / 2 : ℝ) + 100 : ℝ
 lemma cota_B_alta : infconv ρ ρ (XB (41 / 2)) ≤ (((10 : ℝ) + 21 / 2 : ℝ) : EReal) := by
   let X₁ : Ω → ℝ := fun ω => if ω = 2 then 21 / 2 else 10
   have t1 : univ.filter (fun ω => (10 : ℝ) < X₁ ω) = {2} := by
-    ext ω; fin_cases ω <;> simp [X₁] <;> norm_num
+    ext ω; fin_cases ω <;> simp [X₁]; norm_num
   have t2 : univ.filter (fun ω => (21 / 2 : ℝ) < (XB (41 / 2) - X₁) ω) = {3} := by
     ext ω; fin_cases ω <;> simp [X₁, XB] <;> norm_num
   apply infconv_le (X₁ := X₁)
@@ -340,11 +340,11 @@ lemma colaB_bajo {c x : ℝ} (h : x < c) : univ.filter (fun ω => x < XB c ω) =
 
 lemma colaA_medio {c x : ℝ} (h1 : c ≤ x) (h2 : x < c + 1 / 2) :
     univ.filter (fun ω => x < XA c ω) = {0, 1} := by
-  ext ω; fin_cases ω <;> simp [XA] <;> first | linarith | (intro; linarith) | skip
+  ext ω; fin_cases ω <;> simp [XA] <;> linarith
 
 lemma colaB_medio {c x : ℝ} (h1 : c ≤ x) (h2 : x < c + 1 / 2) :
     univ.filter (fun ω => x < XB c ω) = {2, 3} := by
-  ext ω; fin_cases ω <;> simp [XB] <;> first | linarith | (intro; linarith) | skip
+  ext ω; fin_cases ω <;> simp [XB] <;> linarith
 
 /-! ### El teorema -/
 

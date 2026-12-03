@@ -53,3 +53,4 @@
 - La prueba es directa con los riesgos de prueba, sin pasar por el Teorema 5.
 
 - Chequeo numérico del Teorema 6 (`experimentos/exp02_teorema6.py`, enteros exactos, repartos enumerados sin usar la mochila) [N]: en a = −0,475 y a = −0,5, C_a es aceptable en a y O_a no; ninguno en a + 1/800; ρ(a + k·1_{O_a}) = a + k y ρ(a + k·1_{C_a}) = a; Ω nunca aceptable. Control sin la muesca: O_a sí es aceptable en a.
+- Revisiones 2 y 3 aplicadas en los archivos ya revisados (CARACTERIZACION, CARACTERIZACION_GENERAL M1–M5, TEOREMA §4, limpieza de linter del Lean, que sigue sin `sorry` y con los axiomas estándar). Los arreglos de redacción de la nota quedan para la pasada única, cuando vuelva la revisión del Teorema 6.
