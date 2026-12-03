@@ -1,0 +1,2 @@
+(b) con B = los b mayores u: fallas (np.int64(0), 8225)
+(b) con B arbitrario (control): fallas (np.int64(633), 8207)

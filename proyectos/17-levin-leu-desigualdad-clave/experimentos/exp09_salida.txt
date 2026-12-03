@@ -1,0 +1,1 @@
+400 casos b = 2: R > I en 0 (mín 9.60e-13; debe ser 0 por el Teorema B); I > L en 10 (mín (L−I)/L = -6.86e-03)

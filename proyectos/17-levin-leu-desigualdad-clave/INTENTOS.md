@@ -10,3 +10,18 @@
 - **Tropiezo numérico.** exp03–exp05 testearon la dominancia con el PL primal (HiGHS), que declaró "infactible" entre 1 y 9 de cada 40 casos. Con el dual (exp06) la violación es 0 a precisión de máquina: eran problemas de tolerancia con masas de 10⁻¹². **Las columnas "infactible" de exp03_salida, exp04_salida y exp05_salida (2) no valen; usar exp06.**
 - **Lo que no funcionó:** monotonía punto a punto g(S) ≤ g(B), y el núcleo "completar con B∖(S∪V) y resortear" (ver PRUEBA §4).
 - **Siguiente:** buscar un transporte explícito para b = 2 (por ejemplo, leer la estructura del flujo óptimo del PL en casos chicos) o una inducción en b que use el Teorema B.
+
+## Intento 2 (2026-12-03): b = 2, convención y literatura
+- **Literatura.**
+  - La API de arXiv tiene un solo preprint de Levin–Leu sobre esto, 2009.02578. Los demás de B. Levin (2311.17884, 2311.02763, 2407.08062, 2409.13087, 2512.06587, 2607.07837) son de otros temas.
+  - Resumen del paper "equal odds" (Seq. Anal. 2022, OpenAlex): "rigorous proof of the key inequality for each adaptive procedure in the special case of equal odds parameters… complete proof [for arbitrary odds] for a simple yet non-trivial prototype example. Two errata in the abovementioned publication are also corrected."
+  - Ojo: con todas las odds iguales nuestra F es ≡ 0. Entonces su "key inequality" de 2021 (para eventos de red, *lattice events*) es más general que la F de (2.1), o "equal odds" significa otra cosa. No se puede saber qué casos (b, k) quedan abiertos sin el texto.
+  - Las "two errata" podrían tocar la convención. **Convención sin confirmar**; hace falta el texto de 2021/2022 (Taylor & Francis cerrado; quizá Amadeo tenga acceso).
+- **b = 2, rutas que fallan** (PRUEBA §6):
+  - Teorema B y después un paso: falla I ≤ L (`exp09`).
+  - Cadena con E_1(T) = u_1(U − u_1) + e_2(T∖1): falla en escalas extremas (`exp08`). En escalas moderadas no fallaba; el caso extremo lo desmintió.
+  - Dominancia del intermedio: violaciones del 6 %.
+- **Lo que sí salió:**
+  - Reformulación del modelo V con muestreo condicional de Bernoulli: ν_R(V) = P_C(S∩V = ∅), ν_L(V) = Σ_{T⊇B∪V} P_T(S∩V = ∅).
+  - Para |V| = 1, la dominancia se reduce a (a), que está probado por dependencia negativa, y a (b), un lema de inclusión que es numérico y necesita que B sean los mayores u (`exp10`).
+- **Siguiente:** probar el lema (b), quizá por inducción en c − b. Después, extender a |V| ≥ 2 con la versión de conjuntos de la dependencia negativa.

@@ -60,3 +60,23 @@ Las dos medidas tienen la misma masa total, C(c−b, m−b). A′Π es no negati
 ## 5. Evidencia numérica sobre F
 - `exp02`: Nelder–Mead sobre (log w, α) para c ≤ 6 y todo (b, k), con 6–12 arranques cada uno. El mínimo de log(L/R) es 0, salvo redondeo (≥ −7·10⁻¹² con log u del orden de 600). El optimizador se va a bordes degenerados (u muy separados o α → a*), donde L/R → 1. No hay contraejemplo.
 - `exp07`: 600 casos al azar con c ∈ {7, 8}. El mínimo es −2·10⁻¹⁵ (redondeo, en un caso b = 1 con α ≈ a*, ya cubierto por el Teorema B).
+
+## 6. b = 2: intentos y una reformulación probabilística (intento 2)
+**Rutas que fallan [N].**
+- *Teorema B primero:* fijar s1 (posición α_1) y aplicar el Teorema B a la posición α_2 = 1 en C∖{s1} da R ≤ I [D]. Pero **I ≤ L falla** en 10 de 400 casos, con defecto relativo de hasta 7·10⁻³ (`exp09`). El primer paso pierde demasiado.
+- *Cadena intermedia* M = promedio de ρ_T sobre T ∋ 1 con peso e_2(T)/E_1(T), E_1(T) = u_1(U − u_1) + e_2(T∖1). Vale R ≤ M ≤ L en 300 casos moderados, pero **falla en escalas extremas**: R > M en 15 de 1000 casos y M > L en 13 de 1000 (`exp08`). La regla análoga para b ≥ 3 ni siquiera conserva la masa.
+- *Dominancia del intermedio:* la medida que deja el Teorema B no está dominada por ν_L en el orden (S′, V). La violación dual relativa llega a 6·10⁻² en c = 4…6.
+
+**Reformulación del modelo V [D].** Sea S ~ CB_b(u), es decir P(S) ∝ u^S (muestreo condicional de Bernoulli), con α_1 = … = α_b = 1. Entonces
+ ν_R(V) = e_b(C∖V)/e_b(C) = P_C(S ∩ V = ∅),   ν_L(V) = Σ_{T ⊇ B∪V, |T| = m} P_T(S ∩ V = ∅),
+donde P_T es CB_b(u) restringido a T. La Conjetura D en el modelo V dice: para todo conjunto superior 𝒰 del orden de Gale de los (m−b)-subconjuntos, Σ_{V∈𝒰} ν_L(V) ≥ Σ_{V∈𝒰} ν_R(V).
+
+**Caso |V| = 1 (m = b + 1) [D salvo un lema N].** Con V = {v}, el orden es la recta y basta comparar sumas parciales.
+- **(a) v ∉ B [D].** ν_L(v) = P_{B∪v}(v ∉ S) ≤ P_C(v ∉ S) = ν_R(v). CB_b(u) en B∪v es CB_b(u) en C condicionado a S ⊂ B∪v, y condicionar a que se excluyan elementos sólo aumenta las probabilidades de inclusión de los demás (dependencia negativa de las medidas fuertemente Rayleigh; Borcea–Brändén–Liggett 2009).
+- **(b) v ∈ B [N, `exp10`].** P_C(v ∉ S) ≤ Σ_{j∉B} P_{B∪j}(v ∉ S) = y_v·Σ_{j∉B} 1/(y(B) + y_j), con y = 1/u.
+  - Vale en 8225 de 8225 casos cuando B son los b mayores u.
+  - **Falla** (633 de 8207) si B es arbitrario: hace falta usar el orden.
+- Con (a) y (b), y como las masas totales coinciden (c − b), las sumas parciales desde arriba cumplen ν_L ≥ ν_R. Esto da la dominancia en este caso.
+- Una inducción en n = c − b, sacando un z ∉ B, reduce (b) a acotar el aumento P(v ∈ S_b) − P(v ∈ S_{b−1}) de CB(u) en C∖z. No está cerrado.
+
+**Estado para b = 2.** Sin prueba. La Conjetura D sigue verificada numéricamente (§4); las rutas "Teorema B + un paso más" no alcanzan tal como están.
