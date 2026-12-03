@@ -1,0 +1,2 @@
+(1) paso y(B)+y_j <= y(C∖W′): 0 fallas en 43120; desigualdad por W: 0 fallas
+(2) Teorema C: F <= 0 en 0 de 1500; mín F = 6.511e-06

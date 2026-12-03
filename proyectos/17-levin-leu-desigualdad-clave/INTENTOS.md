@@ -25,3 +25,16 @@
   - Reformulación del modelo V con muestreo condicional de Bernoulli: ν_R(V) = P_C(S∩V = ∅), ν_L(V) = Σ_{T⊇B∪V} P_T(S∩V = ∅).
   - Para |V| = 1, la dominancia se reduce a (a), que está probado por dependencia negativa, y a (b), un lema de inclusión que es numérico y necesita que B sean los mayores u (`exp10`).
 - **Siguiente:** probar el lema (b), quizá por inducción en c − b. Después, extender a |V| ≥ 2 con la versión de conjuntos de la dependencia negativa.
+
+## Intento 3 (2026-12-03): lema de inclusión probado; Teorema C
+- **Lema 16 (el lema (b)) probado** con un emparejamiento:
+  - para cada (n−1)-conjunto W′ se elige el j ∈ N∖W′ de mayor y, y se usa y(B) + y_j ≤ y(C∖W′);
+  - después se reagrupa por W = W′∪z y se empareja de forma inyectiva con N.
+  - La inducción en c − b no hizo falta.
+- **Lema 17** (agregar elementos baja la inclusión), autocontenido vía Newton.
+- **Teorema C:** k = c − b − 1, a_1 = … = a_b = r, todo b y odds arbitrarias. F ≥ 0, y F > 0 si u_b > u_{b+1}.
+- **|V| ≥ 2:**
+  - V ⊂ N sale por asociación negativa.
+  - Patrón de signos por |V∩B|.
+  - Conjetura D′: alcanzan los movimientos cruzados N → B (PL dual, c ≤ 7).
+  - Sin prueba todavía.

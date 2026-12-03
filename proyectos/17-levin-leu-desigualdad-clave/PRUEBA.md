@@ -80,3 +80,45 @@ donde P_T es CB_b(u) restringido a T. La Conjetura D en el modelo V dice: para t
 - Una inducción en n = c − b, sacando un z ∉ B, reduce (b) a acotar el aumento P(v ∈ S_b) − P(v ∈ S_{b−1}) de CB(u) en C∖z. No está cerrado.
 
 **Estado para b = 2.** Sin prueba. La Conjetura D sigue verificada numéricamente (§4); las rutas "Teorema B + un paso más" no alcanzan tal como están.
+
+## 7. El lema de inclusión y el Teorema C (intento 3)
+Notación: y = 1/u, y_x ≤ y_j para x ∈ B y j ∈ N := C∖B, n = |N| = c − b. W = C∖S ~ CB_n(y), es decir P(W) ∝ y^W; v ∉ S ⟺ v ∈ W.
+
+**Lema 16 (inclusión) [D].** Para v ∈ B: P_C(v ∈ W) ≤ Σ_{j∈N} P_{B∪j}(v ∈ W) = y_v Σ_{j∈N} 1/(y(B) + y_j).
+*Prueba.* Como P_C(v ∈ W) = y_v e_{n−1}(y_{C∖v})/e_n(y), hay que ver que e_{n−1}(C∖v) ≤ e_n(C)·Σ_{j∈N} 1/(y(B)+y_j).
+- **Elección de j.** Para cada W′ ⊂ C∖v con |W′| = n − 1 sea j(W′) el elemento de N∖W′ de mayor y. Ese conjunto tiene k + 1 elementos, con k = |W′ ∩ B|.
+- **Paso 1.** Fuera de j(W′), N∖W′ tiene k elementos, cada uno con y ≥ todo y de B. Entonces y(C∖W′) ≥ y(B∖W′) + y(B∩W′) + y_{j(W′)} = y(B) + y_{j(W′)}. Por lo tanto
+ y^{W′} ≤ y^{W′}·y(C∖W′)/(y(B) + y_{j(W′)}) = Σ_{z∉W′} y^{W′∪z}/(y(B) + y_{j(W′)}).
+- **Paso 2 (reagrupar por W = W′∪z).** Sumando sobre W′:
+ e_{n−1}(C∖v) ≤ Σ_{|W|=n} y^W·Σ_{z∈W, v∉W∖z} 1/(y(B) + y_{j(W∖z)}).
+- **Paso 3 (cota para cada W).** Basta ver que la suma interior es ≤ Σ_{j∈N} 1/(y(B)+y_j).
+  - Si v ∈ W, el único término es z = v, y un solo término de la suma sobre N la acota.
+  - Si v ∉ W, sea M = N∖W, con |M| = |W∩B| =: m₀, y sea μ su elemento de mayor y.
+    - Para z ∈ W∩N, j(W∖z) es el de mayor y entre M ∪ {z}. Su término es ≤ 1/(y(B)+y_z): se empareja con j = z ∈ W∩N.
+    - Para z ∈ W∩B, j(W∖z) = μ. Son m₀ términos iguales a 1/(y(B)+y_μ), y cada uno es ≤ 1/(y(B)+y_j) para el j ∈ M que le corresponde, porque y_j ≤ y_μ.
+    - Así los n términos se emparejan inyectivamente con N. □
+*Chequeo* (`exp11` (1)): el paso 1 y la cota del paso 3 valen en 43.120 subconjuntos W′ y en todos los W, sin fallas.
+*Necesita el orden:* con B arbitrario el lema es falso (`exp10`).
+
+**Lema 17 [D].** Para j ∈ N: P_C(j ∈ W) ≥ P_{B∪j}(j ∈ W). Equivalentemente, la probabilidad de inclusión de j en S ~ CB_b(u) baja al agregar elementos.
+*Prueba.* Basta agregar un elemento z por vez.
+- P_{D+z}(j∈S) = P(z∉S)·P_D^{(b)}(j∈S) + P(z∈S)·P_D^{(b−1)}(j∈S), donde el superíndice es el tamaño de la muestra.
+- Además P^{(b−1)}(j) ≤ P^{(b)}(j). Con D′ = D∖j, eso equivale a e_{b−2}(D′)e_b(D′) ≤ e_{b−1}(D′)², que es la desigualdad de Newton. □
+
+**Teorema C [D].** Si k = c − b − 1 (m = b + 1) y a = (r, …, r, a_{b+1}, 0, …, 0), con b componentes r y 0 < a_{b+1} ≤ r, entonces F(a) ≥ 0, para todo b y todo w.
+*Prueba.*
+- Con α_1 = … = α_b = 1, L − R = b!·Σ_v [ν_L(v) − ν_R(v)]·u_v^γ, con γ = a_{b+1}/r ∈ (0, 1]. Aquí ν_R(v) = P_C(v ∈ W) y ν_L(v) = Σ_{j∈N, v∈B∪j} P_{B∪j}(v ∈ W) (§6).
+- Las masas totales coinciden (son c − b).
+- Por el Lema 16, ν_L ≥ ν_R en cada v ∈ B. Por el Lema 17, ν_L ≤ ν_R en cada j ∈ N.
+- Entonces las sumas parciales desde el mayor u cumplen Σ_{v≤t}(ν_L − ν_R) ≥ 0 para todo t. Como u_v^γ es decreciente en el índice, la suma de Abel da L − R ≥ 0. □
+- **Estricta:** si u_b > u_{b+1}. En t = b la suma parcial es Σ_{j∈N}[P_{B∪j}(j∈W)… ] > 0, porque n ≥ 2 y Newton es estricta para reales positivos. Con u_b = u_{b+1} y w no constante no lo cerré.
+- `exp11` (2): F > 0 en 1500 casos al azar.
+- **Novedad:** k = c − b − 1 con a_1 = … = a_b = r es, según lo que sabemos, un caso nuevo para odds arbitrarias. No puedo descartar que el paper "equal odds" de 2022 lo cubra; no se pudo leer.
+
+## 8. Hacia |V| ≥ 2 (modelo V)
+- **V ⊂ N [D, por dependencia negativa].** CB_p(y) en B∪V es CB_n(y) en C condicionado a W ⊇ N∖V. Entonces ν_L(V) = P_C(V ⊂ W | N∖V ⊂ W) ≤ P_C(V ⊂ W) = ν_R(V), por asociación negativa de las medidas fuertemente Rayleigh (Borcea–Brändén–Liggett, J. Amer. Math. Soc. 22 (2009) 521–567).
+- **Patrón de signos [N]** (p = 2, 300 casos): ν_L ≥ ν_R siempre que V ⊂ B; ν_L ≤ ν_R siempre que V ⊂ N; con |V∩B| = 1 los signos se mezclan.
+- **Conjetura D′ [C; N].** La dominancia del modelo V ya vale usando sólo los movimientos cruzados V → V − x + y, con x ∈ V∩N e y ∈ B∖V. El PL dual da violación ≤ 3·10⁻¹⁶ en 120 casos con c ≤ 7 y p ≥ 2.
+  - Es más fuerte que D en el modelo V, pero el orden es más simple: un producto de retículos booleanos (la parte en B sube y la parte en N baja, con |V| fijo).
+  - Siguiente paso natural: un emparejamiento como el del Lema 16, sobre pares (W, V).
+- Además, ν_L(V) = Σ_{X⊂N∖V, |X| = |V∩B|} P_C(W = (V∩B) ∪ (N∖X)) / P_C(W ⊇ N∖V∖X), que puede servir para eso.
