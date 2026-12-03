@@ -1,0 +1,6 @@
+p=0.5010 err=5.3e-15 ciclos=0 
+p=0.5020 err=5.3e-15 ciclos=0 
+p=0.5050 err=4.4e-15 ciclos=0 
+p=0.5100 err=4.4e-15 ciclos=0 
+p=0.5200 err=6.0e-15 ciclos=0 
+tiempo 69.91001343727112

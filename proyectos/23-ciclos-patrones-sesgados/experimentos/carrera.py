@@ -102,7 +102,7 @@ class Familia:
         return M
 
 
-def ciclos(M, tol=1e-9, maxlist=20):
+def ciclos(M, tol=1e-11, maxlist=20):
     B = (M > 0.5 + tol).astype(np.float64)
     B2 = B @ B
     cnt = np.trace(B2 @ B) / 3
