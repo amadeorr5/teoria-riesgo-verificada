@@ -111,7 +111,10 @@ Notación: y = 1/u, y_x ≤ y_j para x ∈ B y j ∈ N := C∖B, n = |N| = c −
 - Las masas totales coinciden (son c − b).
 - Por el Lema 16, ν_L ≥ ν_R en cada v ∈ B. Por el Lema 17, ν_L ≤ ν_R en cada j ∈ N.
 - Entonces las sumas parciales desde el mayor u cumplen Σ_{v≤t}(ν_L − ν_R) ≥ 0 para todo t. Como u_v^γ es decreciente en el índice, la suma de Abel da L − R ≥ 0. □
-- **Estricta:** si u_b > u_{b+1}. En t = b la suma parcial es Σ_{j∈N}[P_{B∪j}(j∈W)… ] > 0, porque n ≥ 2 y Newton es estricta para reales positivos. Con u_b = u_{b+1} y w no constante no lo cerré.
+- **Estricta:** si u_b > u_{b+1}.
+  - En t = b, la suma parcial es Σ_{v∈B}(ν_L − ν_R) = Σ_{j∈N}[P_C(j ∈ W) − P_{B∪j}(j ∈ W)].
+  - Es > 0 porque n ≥ 2: al agregar un z la caída es estricta, ya que e_{b−1}(D′)² > e_{b−2}(D′)e_b(D′) para reales positivos con |D′| ≥ b. Para b = 1 es directo.
+  - Con u_b = u_{b+1} y w no constante no lo cerré.
 - `exp11` (2): F > 0 en 1500 casos al azar.
 - **Novedad:** k = c − b − 1 con a_1 = … = a_b = r es, según lo que sabemos, un caso nuevo para odds arbitrarias. No puedo descartar que el paper "equal odds" de 2022 lo cubra; no se pudo leer.
 
