@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{La media truncada linealizada con datos agrupados\\[3pt]
+\large Prueba de la Conjetura 1 de Poudyal\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene el resultado del proyecto 26. Poudyal~\cite{Poudyal2024} conjetura que la
+media truncada ``linealizada'' de datos agrupados es estrictamente creciente en el parámetro, y apoya en eso
+la existencia y unicidad de su estimador. Acá se prueba la conjetura (con la hipótesis justa) para toda
+familia con razón de verosimilitud monótona. La prueba pasó una revisión interna independiente. Para la
+exponencial, el enunciado completo está verificado en Lean~4. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+% =====================================================================
+\section{El problema}
+% =====================================================================
+
+En seguros es común no ver los montos individuales sino sólo \emph{cuántos} siniestros cayeron en cada
+tramo $(c_{i-1},c_i]$: datos agrupados. Con bordes $0=c_0<c_1<\dots<c_m$, la \emph{ojiva} une con
+segmentos los puntos $(c_i,F(c_i))$; es decir, reparte la masa de cada grupo de forma uniforme dentro del
+grupo.
+
+Poudyal estima la media de una exponencial $X\sim\mathrm{Exp}(\theta)$ (que es $\log(Y/x_0)$ con $Y$ Pareto
+de índice de cola $\alpha=1/\theta$) con un \emph{método de momentos truncados}: iguala la media empírica de
+la ojiva en una ventana $[t,T]$ con la media poblacional de la ojiva en esa ventana, $g_{tT}(\theta)$. La
+ventana cumple
+\[
+c_{l-1}<t\le c_l\le c_r<T\le c_{r+1}\le c_m ,
+\]
+y la fórmula del paper, con $p_i=F(c_i\mid\theta)$ y $P_i=p_i-p_{i-1}$, es
+\[
+g_{tT}(\theta)=\frac{u_lP_l+\sum_{i=l+1}^{r}v_iP_i+z_rP_{r+1}}{A_2p_r+B_2p_{r+1}-A_1p_{l-1}-B_1p_l},
+\]
+donde $A_1=\frac{c_l-t}{c_l-c_{l-1}}$, $B_1=1-A_1$, $B_2=\frac{T-c_r}{c_{r+1}-c_r}$, $A_2=1-B_2$,
+$u_l=\frac{c_l^2-t^2}{2(c_l-c_{l-1})}$, $v_i=\frac{c_i+c_{i-1}}2$ y $z_r=\frac{T^2-c_r^2}{2(c_{r+1}-c_r)}$.
+
+\textbf{Conjetura 1} (Poudyal 2024). \emph{$g_{tT}(\theta)$ es estrictamente creciente.} El autor dice que
+``por la naturaleza intensa de la función'' no encontró una justificación analítica; la apoya con gráficos.
+
+\begin{idea}
+Si $g_{tT}$ es creciente y continua, la ecuación $\hat\mu=g_{tT}(\theta)$ tiene a lo sumo una solución, y
+el estimador queda bien definido. Sin monotonía podría haber dos valores de $\theta$ que expliquen la misma
+media observada.
+\end{idea}
+
+% =====================================================================
+\section{Paso 1: la fórmula es una media de una mezcla}
+% =====================================================================
+
+Los \emph{trozos} son los pedazos de la ventana dentro de cada grupo:
+$I_0=[t,c_l]$, los grupos interiores enteros, e $I_K=[c_r,T]$. El trozo $I_k$ ocupa una fracción
+$\alpha_k$ de su grupo (para los interiores, $\alpha_k=1$; para los extremos, $\alpha_0=A_1$ y
+$\alpha_K=B_2$), y su punto medio es $m_k$.
+
+\begin{lema}
+$g_{tT}(\theta)=\dfrac{\sum_k\alpha_kP_{i_k}(\theta)\,m_k}{\sum_k\alpha_kP_{i_k}(\theta)}$, donde $i_k$
+es el grupo del trozo $k$.
+\end{lema}
+
+\begin{proof}
+$u_l=A_1\cdot\frac{t+c_l}2$ y $z_r=B_2\cdot\frac{c_r+T}2$: son ``fracción por punto medio''. En el
+denominador, como $A_2=1-B_2$ y $B_1=1-A_1$, la suma telescopa a $A_1P_l+\sum_{i=l+1}^rP_i+B_2P_{r+1}$.
+\end{proof}
+
+\begin{idea}
+La ojiva truncada es una mezcla de uniformes, una por trozo. Su media es el promedio de los puntos medios,
+ponderado por cuánta masa cae en cada trozo. Los puntos medios están fijos y ordenados; lo único que mueve
+$\theta$ son los pesos.
+\end{idea}
+
+% =====================================================================
+\section{Paso 2: los pesos se corren a la derecha}
+% =====================================================================
+
+\begin{definicion}
+Una familia de densidades $f(\cdot\mid\theta)$ tiene \emph{razón de verosimilitud monótona} (MLR) creciente
+si para $\theta<\theta'$ el cociente $f(x\mid\theta')/f(x\mid\theta)$ es creciente en $x$; en forma de
+productos: $f(x\mid\theta)f(y\mid\theta')\ge f(x\mid\theta')f(y\mid\theta)$ para $x<y$.
+\end{definicion}
+
+Para la exponencial, $f(x\mid\theta')/f(x\mid\theta)=\frac{\theta}{\theta'}e^{x(1/\theta-1/\theta')}$, que
+crece estrictamente en $x$ si $\theta<\theta'$.
+
+\begin{lema}[TP2 de las probabilidades de grupo]
+Si la familia es MLR, $a<b\le c<d$ y $\theta<\theta'$, entonces
+$P_{[a,b]}(\theta)\,P_{[c,d]}(\theta')\ge P_{[a,b]}(\theta')\,P_{[c,d]}(\theta)$.
+\end{lema}
+
+\begin{proof}
+La diferencia es $\int_a^b\int_c^d\big[f(x\mid\theta)f(y\mid\theta')-f(x\mid\theta')f(y\mid\theta)\big]\,dy\,dx$
+y ahí $x\le y$.
+\end{proof}
+
+\begin{conexion}[Conexión: Karlin y el orden de razón de verosimilitud]
+Integrar un núcleo TP2 contra indicadores de intervalos ordenados da otro núcleo TP2: es la fórmula de
+composición básica de Karlin~\cite{Karlin1968}. Dicho en órdenes estocásticos~\cite{SS2007}: la ley de
+``en qué grupo cae $X$'' crece en orden de razón de verosimilitud cuando crece $\theta$.
+\end{conexion}
+
+% =====================================================================
+\section{Paso 3: media ponderada con pesos TP2}
+% =====================================================================
+
+\begin{lema}
+Si $w'_iw_j\le w'_jw_i$ para $i\le j$ y $m$ es creciente, entonces
+$\frac{\sum w_im_i}{\sum w_i}\le\frac{\sum w'_im_i}{\sum w'_i}$, con desigualdad estricta si algún par
+$i<j$ tiene $m_i<m_j$ y la desigualdad de pesos estricta.
+\end{lema}
+
+\begin{proof}
+$\sum_{i,j}(w'_iw_j-w'_jw_i)(m_i-m_j)=2\big[(\textstyle\sum w'm)(\sum w)-(\sum wm)(\sum w')\big]$ y cada término
+es $\ge0$: si $i\le j$, los dos factores son $\le0$.
+\end{proof}
+
+% =====================================================================
+\section{El teorema}
+% =====================================================================
+
+\begin{teorema}
+Si la familia es MLR y la ventana corta \textbf{al menos dos grupos en longitud positiva}, $g_{tT}$ es
+creciente en $\theta$; si la MLR es estricta en $[c_{l-1},c_{r+1}]$, es estrictamente creciente. En
+particular, para la exponencial la Conjetura~1 vale siempre que $t<c_l$ o $r>l$.
+\end{teorema}
+
+\begin{proof}
+Paso 1 + Paso 2 (multiplicado por $\alpha_k\alpha_{k'}>0$) + Paso 3, con el par estricto formado por el
+primer y el último trozo.
+\end{proof}
+
+\begin{obs}[El caso que queda]
+Si la ventana corta un solo grupo en longitud positiva, hay un solo trozo y $g_{tT}\equiv$ su punto medio:
+es constante. Eso pasa si $t$ y $T$ están dentro del mismo grupo (el caso que el autor deja de lado) y
+también si $t=c_l$ y $r=l$, que los índices del paper permiten: ahí $g\equiv(c_l+T)/2$ y la conjetura,
+tomada literalmente, no vale.
+\end{obs}
+
+\begin{obs}[Límites]
+Cuando $\theta\to\infty$ los pesos se vuelven proporcionales a las longitudes, así que
+$g_{tT}\to(t+T)/2$. Cuando $\theta\to0^+$ la masa se va al primer trozo y $g_{tT}\to$ su punto medio. El
+estimador existe y es único si y sólo si $\hat\mu$ está estrictamente entre esos dos límites.
+\end{obs}
+
+\begin{obs}[La MLR hace falta]
+Con la lognormal de $\mu=0$ y $\sigma=\theta$ (no es MLR en $\sigma$), grupos $(0,1,2,4)$ y ventana
+$[0.5,3.5]$: $g=1.25,\ 1.44,\ 1.34,\ 0.999$ para $\sigma=0.1,\ 1,\ 2,\ 8$. Sube y después baja.
+\end{obs}
+
+\begin{conexion}[Conexión: Lean]
+Para la exponencial está todo verificado en Lean~4 con Mathlib, desde la fórmula del paper tal cual. El
+Paso~2 se hace sin integrales dobles: con el teorema del valor medio de Cauchy, el cociente
+$\frac{e^{-a/\theta}-e^{-b/\theta}}{e^{-a/\theta'}-e^{-b/\theta'}}$ es
+$\frac{\theta'}{\theta}e^{-\xi(1/\theta-1/\theta')}$ para algún $\xi\in(a,b)$, que decrece en $\xi$.
+\end{conexion}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}
+Verificar con la fórmula del paper que si $t=c_l$ y $r=l$ entonces $g_{tT}\equiv(c_l+T)/2$.
+\end{ejercicio}
+\emph{Solución.} $A_1=u_l=0$ y $B_1=1$; el numerador es $z_lP_{l+1}=B_2P_{l+1}\frac{c_l+T}2$ y el
+denominador $A_2p_l+B_2p_{l+1}-p_l=B_2P_{l+1}$.
+
+\begin{ejercicio}
+Mostrar que la expresión de $\lim_{\theta\to\infty}g_{tT}$ de la Proposición~1 del paper,
+\[
+\frac{u_l(c_{l-1}-c_l)+\sum_{i=l+1}^{r}v_i(c_{i-1}-c_i)+z_r(c_r-c_{r+1})}{A_1c_{l-1}+B_1c_l-A_2c_r-B_2c_{r+1}},
+\]
+vale $(t+T)/2$.
+\end{ejercicio}
+\emph{Solución.} El numerador telescopa a $-\frac{T^2-t^2}2$ y el denominador es $t-T$.
+
+\begin{ejercicio}
+Probar que la Pareto~I de índice $\alpha$, agrupada en la escala original, es MLR creciente en $\theta=1/\alpha$,
+y deducir que $g_{tT}$ decrece en el índice de cola.
+\end{ejercicio}
+\emph{Solución.} $f(y\mid\alpha)=\alpha x_0^\alpha y^{-\alpha-1}$; para $\alpha'<\alpha$ el cociente
+$f(y\mid\alpha')/f(y\mid\alpha)\propto y^{\alpha-\alpha'}$ crece en $y$.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem{Karlin1968}
+Samuel Karlin.
+\newblock \emph{Total Positivity}, vol.~I.
+\newblock Stanford University Press, 1968.
+
+\bibitem{Poudyal2024}
+Chudamani Poudyal.
+\newblock Robust estimation of the tail index of a single parameter Pareto distribution from grouped data.
+\newblock \emph{Risks}, 12(3):45, 2024. \doi{10.3390/risks12030045}. (arXiv:2401.14593).
+
+\bibitem{SS2007}
+Moshe Shaked y J. George Shanthikumar.
+\newblock \emph{Stochastic Orders}.
+\newblock Springer, 2007. \doi{10.1007/978-0-387-34675-5}.
+\end{thebibliography}
+}
+
+\end{document}

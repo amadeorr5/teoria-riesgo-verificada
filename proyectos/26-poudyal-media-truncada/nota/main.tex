@@ -1,0 +1,150 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\title[Monotonicity of the linearised truncated mean]{DRAFT --- A proof of Poudyal's conjecture on the linearised truncated mean for grouped data}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For grouped data from an exponential distribution with mean $\theta$ (equivalently, the log of a single-parameter Pareto with tail index $1/\theta$), Poudyal defines the population mean $g_{tT}(\theta)$ of the linearised (ogive) distribution truncated to a window $[t,T]$, and conjectures that it is strictly increasing in $\theta$; the existence and uniqueness of his method-of-truncated-moments estimator rest on this conjecture. We prove that the conjecture holds whenever the window meets at least two groups with positive length, and that otherwise $g_{tT}$ is constant. The proof writes $g_{tT}$ as the mean of a mixture of uniform pieces whose weights are totally positive of order two in (piece, $\theta$), and it applies to every one-parameter family with monotone likelihood ratio. Without that property monotonicity can fail. For the exponential case the full statement, starting from the paper's formula, has been checked in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} The proof passed an internal independent review (3 December 2026), which checked the mixture identity symbolically in all boundary configurations; its correction (the edge case $t=c_l$, $r=l$) is included. The statement of the source refers to arXiv:2401.14593 (v4), which matches the published version. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\end{center}
+
+\section{The conjecture}
+
+Let $X\sim\mathrm{Exp}(\theta)$, $F(x\mid\theta)=1-e^{-x/\theta}$. In \cite{Poudyal2024}, $X=\log(Y/x_0)$ with $Y$ Pareto~I with tail index $\alpha=1/\theta$. Data are grouped by boundaries $0=c_0<c_1<\dots<c_m$, and the window satisfies
+\begin{equation}\label{eq:window}
+c_{l-1}<t\le c_l\le c_r<T\le c_{r+1}\le c_m .
+\end{equation}
+With $p_i=F(c_i\mid\theta)$, $P_i=p_i-p_{i-1}$ and
+\[
+A_1=\tfrac{c_l-t}{c_l-c_{l-1}},\ B_1=1-A_1,\ B_2=\tfrac{T-c_r}{c_{r+1}-c_r},\ A_2=1-B_2,\
+u_l=\tfrac{c_l^2-t^2}{2(c_l-c_{l-1})},\ v_i=\tfrac{c_i+c_{i-1}}2,\ z_r=\tfrac{T^2-c_r^2}{2(c_{r+1}-c_r)},
+\]
+the linearised population mean is \cite[eq.~(gTt1)]{Poudyal2024}
+\begin{equation}\label{eq:g}
+g_{tT}(\theta)=\frac{u_lP_l+\sum_{i=l+1}^{r}v_iP_i+z_rP_{r+1}}{A_2p_r+B_2p_{r+1}-A_1p_{l-1}-B_1p_l}.
+\end{equation}
+The paper notes that ``due to the intense nature of the function $g_{tT}(\theta)$, it is complicated to come up with an analytic justification'' and states:
+
+\begin{conjecture}[{\cite[Conjecture~1]{Poudyal2024}}]
+The function $g_{tT}(\theta)$ is strictly increasing.
+\end{conjecture}
+
+The existence and uniqueness of the estimator $\hat\theta_{\mathrm{MTuM}}$, the solution of $\hat\mu=g_{tT}(\theta)$, are proved there assuming the conjecture. The case where $t$ and $T$ lie in the same interval is set aside in the paper, since then $\hat\mu=(t+T)/2$ does not involve $\theta$.
+
+\section{Mixture form}
+
+The \emph{pieces} are the intersections of $[t,T]$ with the groups $(c_{i-1},c_i]$ that have positive length: $I_0=[t,c_l]$ (absent if $t=c_l$), $I_k=[c_{l+k-1},c_{l+k}]$ for interior groups, and $I_K=[c_r,T]$. Piece $I_k$ lies in group $i_k$, with $i_0<i_1<\dots<i_K$, has the fraction $\alpha_k=|I_k|/(c_{i_k}-c_{i_k-1})\in(0,1]$ of its group, and midpoint $m_k$, with $m_0<\dots<m_K$.
+
+\begin{lemma}\label{lem:mix}
+Under \eqref{eq:window}, for every distribution function $F$ with nonzero denominator,
+\[
+g_{tT}(\theta)=\frac{\sum_k\alpha_kP_{i_k}(\theta)\,m_k}{\sum_k\alpha_kP_{i_k}(\theta)} .
+\]
+\end{lemma}
+
+\begin{proof}
+$u_lP_l=A_1P_l\cdot\frac{t+c_l}2$ and $z_rP_{r+1}=B_2P_{r+1}\cdot\frac{c_r+T}2$, with $A_1=\alpha_0$, $B_2=\alpha_K$ and $\alpha_k=1$ for interior groups. Using $A_2=1-B_2$, $B_1=1-A_1$ and telescoping, the denominator equals $A_1P_l+\sum_{i=l+1}^rP_i+B_2P_{r+1}$.
+\end{proof}
+
+\section{Main result}
+
+A family $\{f(\cdot\mid\theta)\}$ of densities has \emph{increasing monotone likelihood ratio} (MLR) if $f(x\mid\theta)f(y\mid\theta')\ge f(x\mid\theta')f(y\mid\theta)$ for $\theta<\theta'$ and $x<y$; it is \emph{strictly} MLR on an interval $J$ if the inequality is strict for $x<y$ in $J$ and $f>0$ on $J$.
+
+\begin{lemma}\label{lem:tp2}
+Let the family be MLR, $a<b\le c<d$ and $\theta<\theta'$, and write $P_{[a,b]}(\theta)=F(b\mid\theta)-F(a\mid\theta)$. Then $P_{[a,b]}(\theta)P_{[c,d]}(\theta')\ge P_{[a,b]}(\theta')P_{[c,d]}(\theta)$, strictly if the family is strictly MLR on $[a,d]$.
+\end{lemma}
+
+\begin{proof}
+The difference is $\int_a^b\!\int_c^d[f(x\mid\theta)f(y\mid\theta')-f(x\mid\theta')f(y\mid\theta)]\,dy\,dx$, and $x<y$ off a null set. This is the basic composition formula \cite{Karlin1968}.
+\end{proof}
+
+\begin{lemma}\label{lem:mean}
+Let $w,w'\ge0$ with positive sums satisfy $w'_iw_j\le w'_jw_i$ for $i\le j$, and let $m$ be nondecreasing. Then $\sum w_im_i/\sum w_i\le\sum w'_im_i/\sum w'_i$, strictly if $w'_iw_j<w'_jw_i$ and $m_i<m_j$ for some $i<j$.
+\end{lemma}
+
+\begin{proof}
+$\sum_{i,j}(w'_iw_j-w'_jw_i)(m_i-m_j)=2\big[(\sum w'm)(\sum w)-(\sum wm)(\sum w')\big]$, and every term is nonnegative.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let the family be MLR and let the window \eqref{eq:window} meet at least two groups with positive length. Then $g_{tT}$ is nondecreasing in $\theta$. If the family is strictly MLR on $[c_{l-1},c_{r+1}]$, then $g_{tT}$ is strictly increasing.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:mix}, $g_{tT}$ is the mean of $(m_k)$ under weights $\alpha_kP_{i_k}(\theta)$. Groups of distinct pieces are ordered, so Lemma~\ref{lem:tp2} (times $\alpha_k\alpha_{k'}>0$) gives the hypothesis of Lemma~\ref{lem:mean}. With at least two pieces the pair $(0,K)$ is strict.
+\end{proof}
+
+\begin{corollary}\label{cor:poudyal}
+For $X\sim\mathrm{Exp}(\theta)$ and a window \eqref{eq:window} with $t<c_l$ or $r>l$, $g_{tT}$ is strictly increasing on $(0,\infty)$. Hence Conjecture~1 holds whenever the window meets at least two groups with positive length.
+\end{corollary}
+
+\begin{proof}
+$f(y\mid\theta')/f(y\mid\theta)=(\theta/\theta')e^{y(1/\theta-1/\theta')}$ is strictly increasing in $y>0$ for $\theta<\theta'$.
+\end{proof}
+
+\begin{remark}[The remaining case]\label{rem:edge}
+Indices \eqref{eq:window} also allow $t=c_l$ with $r=l$. Then $[t,T]=[c_l,T]\subset[c_l,c_{l+1}]$ meets one group with positive length, the mixture has a single piece and $g_{tT}\equiv(c_l+T)/2$ is constant, so the conjecture does not hold literally there. This is the same phenomenon as the case set aside in the paper (both truncation points in one group), reached through the boundary $t=c_l$.
+\end{remark}
+
+\begin{corollary}
+In the setting of Corollary~\ref{cor:poudyal}, $\hat\mu=g_{tT}(\theta)$ has a unique solution if and only if $L_0<\hat\mu<L_\infty$, where $L_0=\lim_{\theta\to0^+}g_{tT}$ and $L_\infty=\lim_{\theta\to\infty}g_{tT}$; the solution depends continuously and increasingly on $\hat\mu$.
+\end{corollary}
+
+\begin{remark}[Limits]
+As $\theta\to\infty$, $P_i(\theta)\sim(c_i-c_{i-1})/\theta$, so the weights become proportional to piece lengths and $L_\infty=(t+T)/2$; the expression in \cite[Prop.~1]{Poudyal2024} simplifies to this value. As $\theta\to0^+$ the mass concentrates on the first piece, so $L_0$ is its midpoint: $(t+c_l)/2=u_l/A_1$ if $t<c_l$, and $(c_l+\min(c_{l+1},T))/2$ if $t=c_l$, where the quotient $u_l/A_1$ is $0/0$. In the case of Remark~\ref{rem:edge}, $L_0=L_\infty$ and the interval of uniqueness is empty.
+\end{remark}
+
+\begin{remark}[Scope]
+\begin{enumerate}
+\item Theorem~\ref{thm:main} covers every one-parameter MLR family: Pareto~I in $1/\alpha$ grouped on the original scale, normal location, gamma and Weibull with fixed shape and scale $\theta$, among others. Since $\theta=1/\alpha$, $g_{tT}$ is decreasing in the tail index.
+\item The same proof applies to the truncated mean of an increasing function $h$ (replace $m_k$ by the average of $h$ on $I_k$).
+\item If $T>c_m$, the ogive equals $F$ on $(c_m,T]$ and Lemma~\ref{lem:mix} no longer applies as stated, but the truncated ogive density still has a nondecreasing likelihood ratio in $x$, so its mean is still nondecreasing in $\theta$.
+\end{enumerate}
+\end{remark}
+
+\begin{example}[MLR cannot be dropped]
+For the lognormal with $\mu=0$ and $\sigma=\theta$, which is not MLR in $\sigma$, groups $(0,1,2,4)$ and window $[0.5,3.5]$, the mean \eqref{eq:g} computed with 40-digit arithmetic is not monotone:
+\begin{center}
+\begin{tabular}{lcccccc}\toprule
+$\sigma$ & $0.1$ & $0.5$ & $1$ & $2$ & $4$ & $8$\\\midrule
+$g$ & $1.25$ & $1.3454$ & $1.4421$ & $1.3431$ & $1.1613$ & $0.9991$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{example}
+
+\section{Methods}\label{sec:methods}
+For the exponential family, the whole statement of Corollary~\ref{cor:poudyal}, starting from the literal formula \eqref{eq:g}, is formalised in Lean~4 with Mathlib without \texttt{sorry}. Lemma~\ref{lem:mean} is proved as a finite double-sum identity. Lemma~\ref{lem:tp2} for the exponential is proved with Cauchy's mean value theorem instead of a double integral. Lemma~\ref{lem:mix} is proved by telescoping and reindexing. Numerical checks (random windows for the exponential, Pareto and normal families; the lognormal example) were run in Python with \texttt{mpmath}. An independent reviewer checked Lemma~\ref{lem:mix} symbolically in all boundary configurations with up to six groups.
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the computations described in Section~\ref{sec:methods}, to write the Lean formalisation and to draft the text. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
