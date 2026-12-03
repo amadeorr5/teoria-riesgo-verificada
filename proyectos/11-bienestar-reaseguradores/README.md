@@ -34,3 +34,4 @@ En fórmulas: f_i* es creciente en λ₁ y en λ₂ para i = 1, 2.
 
 ## Fuentes
 - Liang–Xia–Zou, fuente LaTeX de arXiv:2405.06235 (versión aceptada), leída el 02/12/2026.
+- Recotejado el 03/12/2026 en la fuente LaTeX de arXiv:2405.06235v2 (`LXZ_accepted.tex`): la expresión impresa de f_i* (ecs. (4.1)–(4.2)) y las Figs. de f_i* están en la **§4.2** ("Sensitivity Analysis for the Reinsurers"; la §4 tiene sólo 4.1 y 4.2, así que el "§4.3" de `revision.md` es un desliz). En la prueba del Teo. 3.3, φ_i' se escribe como cociente con numerador de coeficientes positivos: respalda la atribución del Lema (i) de la nota.

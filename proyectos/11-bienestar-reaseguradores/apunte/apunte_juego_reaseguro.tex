@@ -68,7 +68,7 @@ material de aprendizaje. Contiene resultados de investigación propios (proyecto
 identidad de cuadrado perfecto (Proposición~\ref{prop:cuadrado}), la forma cerrada del exponente en
 equilibrio (Corolario~\ref{cor:cerrada}) y la demostración de que el bienestar de los dos
 reaseguradores baja con la competencia (Teorema~\ref{thm:bienestar}). Pasaron una ronda de revisión
-interna, no una revisión externa. La parte algebraica está verificada en Lean~4 con Mathlib; el
+interna (hecha por un agente de IA independiente: una instancia de IA separada que rehízo las pruebas y las cuentas con su propio código; es un control asistido por IA, no un arbitraje humano), no una revisión externa. La parte algebraica está verificada en Lean~4 con Mathlib; el
 modelo estocástico, las ecuaciones HJB y los teoremas de verificación se toman del paper de Liang,
 Xia y Zou~\cite{LXZ2024}. Los números se calcularon en Python (sympy y mpmath). Uso punto decimal,
 igual que en el código.
@@ -276,7 +276,7 @@ Para $a,\delta,k,x>0$:
 \end{lema}
 
 \begin{proof}
-(i) está en la demostración del Teorema~3.3 de \cite{LXZ2024arxiv}. Para (ii),
+(i) está en la demostración del Teorema~3.3 de \cite{LXZ2024arxiv}, donde $\varphi_i'$ se escribe como un cociente cuyo numerador tiene coeficientes positivos (cotejado en la fuente \LaTeX{} de arXiv:2405.06235v2 el 3/12/2026); además está probado en Lean (\texttt{phi\_strictMono\_x}). Para (ii),
 $\partial_k\varphi=-xP_1/E^2$ con
 $P_1=a^2\delta^2(1+k)^2+2a^2\delta(1+k)x+2a^2x^2+4a\delta^2(1+k)x+4a\delta x^2+4\delta^2x^2$, todos
 los coeficientes positivos. Para (iii), $\varphi(x)/x=\big((a+2\delta)x+(1+k)a\delta\big)/E(x)$ y su
