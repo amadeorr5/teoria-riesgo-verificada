@@ -146,3 +146,55 @@ lo que es absurdo. $\square$
 - C1, C3, C5 y C6 no se cierran sólo con pares (exp63): hacen falta ciclos de 3 o más puntos.
 
 Para $n\le4$ la propiedad GAP(3,2), y con ella K3, está verificada por MILP sobre marginales libres (exp56, exp57), en aritmética de punto flotante.
+
+## Lema 8 (caso $S_{\min}=2$, todas las clases; DEMOSTRADO con verificación mecánica finita)
+**Enunciado.** Sean pmf no crecientes en $\{0,..,3\}$, con $n$ arbitrario, y $\pi^*$ lexicográfico con $S\ge2$ c.s. Entonces $\pi^*$ no puede tener a la vez un punto con $S=2$ y otro con $S\ge4$.
+
+**Plantilla de la prueba.** Supongamos que $x$ (con $S(x)=2$) e $y$ (con $S(y)\ge4$) están en el soporte. Por el Lema 5, el par $(x,y)$ está en una de 8 clases. Todo punto del soporte cumple $2\le S\le5$: lo primero por hipótesis, lo segundo por el Lema 5 frente a $x$.
+
+*Abstracción independiente de $n$.*
+- Las coordenadas **especiales** son las de $x$, las de $y$ y las de los puntos que la búsqueda agrega.
+- Las **genéricas** son todas las demás, en cualquier cantidad.
+- Un **tipo** es un par (valores en las especiales, multiconjunto de valores no nulos en genéricas distintas). Como $S\le5$, hay finitos tipos.
+- Llamamos **presentes** a los puntos concretos que se suponen en el soporte.
+
+*Reglas.* Todas valen para cualquier acoplamiento lexicográficamente óptimo cuyo soporte contenga a los presentes.
+- **R1.** Un tipo que, con algún presente, admite un intercambio de bloque que mejora $(E f_2, E S^2)$ queda excluido (Lema 1).
+- **R2.** Lo mismo con reordenamientos de un tipo y dos presentes (ciclos de 3 puntos).
+- **R3.** Si un intercambio entre $t$ y un presente es neutro, el $\pi'$ resultante es óptimo y contiene a los presentes, a $t$ y a los dos puntos nuevos. Si alguno de los puntos nuevos está excluido, $t$ también.
+- **R4.** Los presentes se cierran por intercambios neutros entre ellos. Una mejora entre presentes (pares, ciclos de 3 o de 4) cierra la rama.
+
+*Hoja: certificado de Farkas.* Se buscan multiplicadores $\lambda\ge0$ para dos familias de desigualdades:
+- en cada coordenada especial $c$: $p_c(v)\ge p_c(v+1)$, con $v=0,1,2$;
+- en las genéricas, agregadas: $\sum_j[p_j(v)-p_j(v+1)]\ge0$, **sólo con $v=1,2$**. Con $v=0$ aparecería un término proporcional a la cantidad de genéricas.
+
+La suma ponderada de esas desigualdades es $\sum_t\pi_t\,\mathrm{col}(t)\ge0$, donde $\mathrm{col}(t)$ depende sólo del tipo. Si $\mathrm{col}(t)\le0$ para todo tipo permitido y la suma de las columnas de los presentes es $\le-1$, se llega a $0\le\sum_t\pi_t\mathrm{col}(t)<0$, absurdo, porque los presentes tienen masa positiva. El certificado $\lambda$ se reconstruye y se verifica en aritmética **exacta** (racionales).
+
+*Ramificación.* Si no hay certificado, se elige un tipo $t$ y se separa en dos ramas, que cubren todos los casos:
+- (a) ningún punto del soporte es de tipo $t$;
+- (b) un punto de tipo $t$ está presente, y sus coordenadas genéricas pasan a ser especiales nuevas, lo que se puede hacer sin perder generalidad por simetría.
+
+**Verificación** (`experimentos/exp65_prueba_ciclos.py`; registro de hojas en `exp65_registro.txt`). Las 8 clases cierran, con 50 nodos y 29 hojas en total, todas por certificado exacto.
+
+| Clase | Nodos | Hojas |
+|---|---|---|
+| C2, C7, C4, C8 | 1 cada una | 1 cada una |
+| C5 | 5 | 3 |
+| C6 | 11 | 6 |
+| C1 | 15 | 8 |
+| C3 | 15 | 8 |
+
+**Controles** (exp66):
+- *Solidez de R1–R3:* en $\pi^*$ reales de instancias al azar con $n\le5$, ningún punto del soporte queda excluido. Se tomaron como presentes dos puntos del soporte, como especiales sus coordenadas y como genéricas las demás.
+- *Control negativo:* con monotonía débil (sólo $p(0)\ge p(1)$), donde GAP es falsa (exp56), el motor deja C6 y C4 abiertas, como debe.
+
+## Teorema K3 (DEMOSTRADO; prueba asistida por computadora en el Lema 8)
+Sean pmf no crecientes en $\{0,1,2,3\}$ con $T>1$ y $\mu<3$. Entonces existe el mínimo en orden convexo de $S=\sum X_i$ entre todos los acoplamientos, y está soportado en $\{1,2,3\}$.
+
+*Prueba.* Sea $\pi^*$ lexicográfico. Por el Lema 3, $S\ge1$.
+- Si hay un punto con $S=1$, el Lema 6 da $S\le3$.
+- Si no, $S\ge2$ c.s. Como $\mu<3$, hay un punto con $S=2$, y el Lema 8 da $S\le3$.
+
+En los dos casos el soporte está en $\{1,2,3\}$, y por la sección "Uso", $\pi^*$ alcanza todos los $m_k$ a la vez. $\square$
+
+Con el caso $T\le1$ (acoplamiento excluyente, `teorema_L2.md`), **C3 queda demostrada para $L\le3$ y $\mu<3$**.
