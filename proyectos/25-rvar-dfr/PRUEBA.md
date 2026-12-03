@@ -290,6 +290,47 @@ Que esas condiciones se cumplan está verificado numéricamente, no demostrado [
 - El inf con β = 1 y "≤ m₂" es trivial (Exp(1)); el caso con "=" ya está hecho.
 - DFRA y otras nociones de envejecimiento.
 
+## 3.6 Prueba de las condiciones de régimen del Teorema 3(c), para todo α ≥ 0 [D, sin revisión]
+
+Esta sección se agregó después de enviar la §3.3 a revisión, y no modifica la §3.3. Pasa el Teorema 3(c) de [N] a [D] e incluye α = 0. La enunciamos así:
+
+**Teorema 3(c′).** Sean 0 ≤ α < β < 1, ρ := β−α, b := 1−β y T := min(1, y_β − y_α). Para t ∈ [0, T] sea
+F(t) := ρκ − 1 + (1−t)e^{−t} + b·t·(2 + y_β − t).
+Sean t₁ el primer cero de F en (0, T] y c₁⁻ := y_β − t₁. Cuando α > 0, t₁ < T. Si α = 0, c₁⁻ = (y_β − 1)_+.
+1. Si 2 < m₂ ≤ 2e^{c₁⁻} (régimen vacío si c₁⁻ = 0): W = κ − ū₋(c)(κ − r(c)), con c ∈ (c₁⁻, c₀⁻) la única raíz de M₋(c) = m₂. Aquí c₀⁻ es el primer cero de N₋ := cD₋' − D₋ a la derecha de c₁⁻.
+2. Si max(2, 2e^{c₁⁻}) ≤ m₂ < 2/(1−β): W = r(ln(m₂/2)).
+3. Si m₂ ≥ 2/(1−β): W = 0.
+
+En los regímenes 1 y 2 el minimizador es único.
+
+*Prueba.*
+
+**(i) F en forma cerrada (sympy).** Con t := y_β − c, para c ∈ (y_α, y_β) vale ρΓ(c)/e^{c} = F(t), con Γ como en el Teorema 3(b). Se usan r = [1 − (1+t)e^{−t}]/ρ y r' = −te^{−t}/ρ.
+
+**(ii) Signos en los extremos.**
+- F(0) = ρκ > 0.
+- F(1) = e^{−y_α}(1 + y_α − e^{y_α}), que es < 0 si α > 0 (sympy).
+- En t = y_β − y_α, es decir c = y_α: F = ρ(d−2)(e^{y_α} − 1 − y_α), con d := κ − y_α ∈ [0,1]. Esto es < 0 si α > 0 (sympy; la cuenta a mano usa que r es C¹ en y_α).
+
+Así, si α > 0, F(T) < 0, y existe un primer cero t₁ ∈ (0, T). Por lo tanto c₁⁻ ∈ (max(y_α, y_β−1), y_β), y Γ > 0 en (c₁⁻, y_β).
+
+- **α = 0 (sympy):** F(t) = (1−t)·b·(e^{c} − 1 − c). Así Γ > 0 exactamente cuando c > y_β − 1, y entonces c₁⁻ = (y_β−1)_+. Si y_β ≤ 1 (β ≤ 1 − 1/e), Γ > 0 en todo (0, y_β) y no hay régimen mixto.
+
+**(iii) Régimen 2.** Para c = ln(m₂/2) ∈ [c₁⁻, y_β), valen c > y_α (o c > 0 si α = 0), c ≥ y_β − 1 y Γ(c) ≥ 0. Es decir, se cumple (b)(ii).
+
+**(iv) Régimen 1.**
+- Para un D general, Den − N = E·D − D'(2E − 2 − c). Con D = D₋ = κ − r, esto es exactamente Γ.
+- En c₁⁻, Γ = 0, así que D₋ = D₋'(2E−2−c)/E y N₋ = D₋'·(E(c−2) + c + 2)/E > 0, porque D₋' = −r' > 0 y E(c−2) + c + 2 > 0 para c > 0. Además ū₋(c₁⁻) = 1.
+- Cuando c → y_β, N₋ → −κ < 0, así que c₀⁻ existe.
+- En (c₁⁻, c₀⁻), N₋ > 0 y Γ > 0, así que Den = N₋ + Γ > 0 y ū₋ = N₋/Den ∈ (0,1) es continua. Cada c de ese intervalo cumple (b)(i), con c > y_α y c ≥ y_β−1.
+- Por la unicidad del minimizador en (b), M₋ es inyectiva en (c₁⁻, c₀⁻), y por lo tanto estrictamente monótona. Como M₋(c₁⁻) = Q(c₁⁻, 1) = 2e^{c₁⁻} y M₋(c₀⁻) = Q(c₀⁻, 0) = 2, M₋ cubre (2, 2e^{c₁⁻}).
+
+**(v) Régimen 3.** Es el Teorema 3(a). □
+
+**Chequeo [N].** `experimentos/exp08_inf_alfa0.py` (salida `exp08_salida.txt`) compara las fórmulas de (c′) con la reducción 1-D del inf. Hay 9 pares (α,β), cuatro de ellos con α = 0, y 7 valores de m₂ entre 2,05 y 1000. La diferencia máxima es 1,1·10⁻⁷.
+
+En `exp07`, los 25 "sin rama" con α = 0 son exactamente los β con y_β ≤ 1, para los que (c′) dice que no hay régimen mixto. Las fallas con α = 0,02 vienen de la resolución de la grilla.
+
 ## 4. Novedad
 - arXiv (2026-12-03): no hay nada posterior sobre DFR combinado con RVaR, peor caso o distorsión. Los trabajos posteriores de Zou (2604.10657, 2609.*, 2610.37025) no tratan DFR.
 - OpenAlex y Crossref: no hay versión publicada ni citas. La charla de SUSTech del 27/10/2025 trata sólo IFR.

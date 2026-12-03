@@ -33,3 +33,13 @@
   - exp07: condiciones de rama en 2000 pares (α,β); fallan sólo α = 0 (estructura distinta, abierto) y la grilla en α = 0,02.
 - **β = 1.** El Teorema 2 vale con κ = 1 + y_α (cambios en los pasos 1, 4, 5 y 6). El inf con "=" es TVaR(Exp(1)) y no se alcanza. exp06 (iv) [N].
 - **Espejo con la §4 IFR de la fuente.** 𝒢₂ (dos escalones) ↔ régimen mixto, y 𝒢₁ (demora) ↔ átomo + exponencial. Para TVaR, IFR usa sólo 𝒢₁; DFR usa el mixto si α > 1 − 1/e y m₂ es chico.
+
+## Intento 4 (2026-12-03): regímenes del inf probados
+- Con t = y_β − c, ρΓ/e^c = F(t) = ρκ − 1 + (1−t)e^{−t} + (1−β)t(2+y_β−t) (sympy).
+- Signos:
+  - F(0) = ρκ > 0;
+  - F(1) = e^{−y_α}(1+y_α−e^{y_α}) < 0;
+  - F en c = y_α vale ρ(κ−y_α−2)(e^{y_α}−1−y_α) < 0.
+- Con el primer cero t₁ y c₁⁻ = y_β − t₁, Γ > 0 a la derecha de c₁⁻ y N₋(c₁⁻) > 0 (identidad Den − N = ED − D'(2E−2−c)). Con eso, la unicidad de (b) da la cobertura de los regímenes.
+- α = 0: F = (1−t)(1−β)(e^c−1−c), así que c₁⁻ = (y_β−1)_+. Los "sin rama" de exp07 eran exactamente los casos y_β ≤ 1, sin régimen mixto.
+- exp08: fórmulas contra 1-D a ≤ 1,1e-7 en 9 pares (4 con α = 0). En PRUEBA §3.6, sin tocar la §3.3, que está en revisión.
