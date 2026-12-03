@@ -1,0 +1,30 @@
+== V1: ecuación de Stein, solución directa ==
+OK   lam=3/2, k=2: residuo de la ecuación de Stein 1.56e-61
+OK   P(Y>=2) = 1 - (5/2)E
+OK   Delta f(0) = 0 por la convención f(0) = f(1)
+OK   |Delta f(1)|/P(Y>=2) = 0.44444444444444444444 = 4/9 (Delta f(1) = -0.19652204 < 0)
+OK   Delta f(1) = -P(Y>=2)/lam^2
+OK   sup_{i>=2} |Delta f(i)| se alcanza en i=2 (Delta f decrece: ['0.20812', '0.088694', '0.047723', '0.029414'])
+OK   directo = Lema 4.1(iii): C1- = 0.444444444444444, C1+ = 0.470663014540181
+OK   C1- < C1+ (brecha 0.0262186): la conjetura falla en lam=3/2, k=2
+OK   C1+ = (10/9)(1 - (4/3)(1 - 29E/8)/(1 - 5E/2)), la forma de Lean
+OK   Lema 4.1(iii) = solución directa en 350 pares (lam, k) con k > lam
+OK   las 11 fallas están todas en k = ceil(lam): [(1.7, 2, True), (2.4, 3, True), (3.8, 4, True), (4.5, 5, True), (5.9, 6, True), (6.6, 7, True), (7.3, 8, True), (8.7, 9, True), (9.4, 10, True), (10.8, 11, True), (11.5, 12, True)]
+== V2: Lema 1 y Prop. 3 ==
+OK   C1- - C1+ = C0 (rhs - lhs) y rhs - lhs = G/(x a b lam): mismo signo que G
+OK   G/m^2 = s(cr - lam x) + lam^2 r, de donde (⋆) r > lam x s/(lam^2 + c s) si c > 0
+OK   Prop. 3: G = 2.75E - 12.5E^2
+OK   G < 0  <=>  E > 11/50  <=>  e^3 < (50/11)^2
+OK   e^3 = 20.085537 < (50/11)^2 = 20.661157
+OK   la cota de Lean 2.7182818286^3 < (50/11)^2
+OK   E < 2/5 (Lean: e^{3/2} > 5/2)
+== V3: Prop. 2 ==
+OK   (x+2+lam)c - x(x+1)(x+2) = lam[x(x+1) - lam(x+2+lam)]
+OK   x* = [(lam-1) + sqrt((5lam+1)(lam+1))]/2, k* = x*+1 = [(lam+1) + sqrt(...)]/2
+OK   k* = umbral de LTX / 2 exactamente
+OK   x* > lam (así c > 0 y vale (⋆))
+OK   Prop. 2: sin violaciones con k >= k* (1693 pares)
+OK   versión corregida (k >= lam+1): sin violaciones en la misma grilla [N]
+== V4: la prueba de LTX ==
+OK   la cota del Apéndice de LTX ya da k > [(lam+1)+sqrt((lam+1)(5lam+1))]/2: su enunciado pierde un factor 2
+RESULTADO: TODO OK
