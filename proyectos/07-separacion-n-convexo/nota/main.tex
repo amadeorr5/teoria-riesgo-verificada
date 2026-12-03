@@ -39,7 +39,7 @@ Su, Guan, Zou and Hu conjectured that, for $n>2$, $X$ is smaller than $Y$ in the
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The results were checked in four internal review rounds, with one exception: the $n=10$ instance (\texttt{ContraejemploN10.lean}) was not part of any review round. That file was only compiled (see Section~\ref{sec:methods}). Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. Definitions and the conjecture were checked against arXiv:2610.37025v1. \par\medskip
+\textbf{DRAFT pending the author's reading.} The results were checked in four internal review rounds (independent AI-assisted checks, not human referees), with one exception: the $n=10$ instance (\texttt{ContraejemploN10.lean}) was not part of any review round. That file was only compiled (see Section~\ref{sec:methods}). Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. Definitions and the conjecture were checked against arXiv:2610.37025v1. \par\medskip
 \textbf{IMPORTANT, OPEN: possible contradiction with a published result.} Denuit, Liu and Meyer \cite{DLM2014} could not be read. The journal version is paywalled. The discussion paper (LIDAM ISBA 2014040) and the UCLouvain repository copy are restricted. No citing paper we found restates their Proposition~4.1. What is known comes only from \cite{SGZH2026}:
 (a) the definitions of \cite{SGZH2026} are ``recalled from'' \cite{DLM2014};
 (b) \cite[Prop.~3.3]{DLM2014} is the case $n=3$ for non-negative variables;
@@ -225,8 +225,10 @@ File & Content\\
 \end{center}
 All files compile without \texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The files for $n=4$, $n=6$, $n=8$ and Proposition~\ref{prop:hull} were also read in the internal review rounds. \texttt{ContraejemploN10.lean} was not reviewed; we only recompiled it on 3 December 2026 with Lean~4.36.0 and the Mathlib revision \texttt{fc4f59e} pinned in the project's \texttt{lake-manifest.json}. It compiles without errors or \texttt{sorry}, and \texttt{\#print axioms no\_existe\_Z} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Whether its statement faithfully encodes the $n=10$ pair has not been independently checked. Not formalised: the passage from a random variable $Z$ to its law $\mu$ (standard), Lemma~\ref{lem:touch}, Theorem~\ref{thm:even} for general $n$, and Section~\ref{sec:odd}. The scripts are in the project repository, which is not yet public. [TO DECIDE: public repository and archive DOI.]
 
+\paragraph{Internal review.} The internal review rounds mentioned in this note were independent checks carried out by AI agents: separate AI instances that re-derived the arguments and re-computed the results with their own code, at the author's request. They were not human referees, and they are no substitute for external refereeing.
+
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out computations and checks: the linear-programming searches, the exact verification scripts, and the Lean formalisation. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out computations and checks: the linear-programming searches, the exact verification scripts, and the Lean formalisation. Separate AI instances were also used for the internal review rounds, as independent AI-assisted checks of the proofs and computations (Section~\ref{sec:methods}); they are not peer review. The author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
