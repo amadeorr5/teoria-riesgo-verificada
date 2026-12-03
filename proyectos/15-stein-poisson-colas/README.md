@@ -47,7 +47,7 @@ Y ~ Poisson(λ), h = 1[k,∞), y f es la solución de Stein λf(j+1) − jf(j) =
   - C1± se definen exactamente como en el Lema 4.1(iii) de Liu–Xia.
   - `contraejemplo` dice: 3/2 < 2 ∧ C1−(3/2, 2) < C1+(3/2, 2), y se prueba C1− = 4/9.
   - La única cota numérica es `Real.exp_one_lt_d9`, de la que sale e^{−3/2} > 11/50.
-- `lean/Borde.lean` (Teorema 5, borde λ = n, k = n+1) compila sin `sorry`: n = 1 incondicional; n ≥ 2 condicional a Szegő–Watson (hipótesis), con Stirling de Mathlib (PRUEBA §10).
+- `lean/Borde.lean` (Teorema 5, borde λ = n, k = n+1) compila sin `sorry`: n = 1 incondicional; n ≥ 2 condicional a Szegő–Watson, empaquetado como `borde : SzegoWatson → …`, con Stirling de Mathlib (PRUEBA §10). Revisiones 2 y 3 (`revision_2.md`, `revision_3.md`): todo correcto; θ_n → 1/3 y θ_n = 1/3 + O(1/n) se citan de Flajolet–Grabner–Kirschenhofer–Prodinger (1995).
 - Fuera de Lean queda la identificación de C1± con sup|Δf|/P(Y≥k), que es el Lema 4.1(iii) del paper. Está chequeada numéricamente resolviendo la ecuación de Stein (`exp04`).
 
 ## Decisiones

@@ -52,3 +52,10 @@
   - Tropiezo: exp14 importaba exp13 sin guarda `__main__`, así que las primeras líneas de `exp14_log.txt` son la salida de exp13 (repetida). Se agregó la guarda a exp13 después de la corrida; no se volvió a correr exp14.
 - **Lean del Teorema 5** (`lean/Borde.lean`): Stirling viene de Mathlib (`Stirling.le_factorial_stirling`). Szegő–Watson entra como hipótesis, y n = 1 es incondicional. Dos arreglos: `field_simp` no simplificaba l/(l+1−1) (se reescribió antes) y `nlinarith` necesitó pasos intermedios para m < 1/2.
 - **Abierto:** unicidad del cero y c_k < c_∞ para k > 200 [N]; brecha exponencial (opcional, no se atacó).
+
+## Intento 7 (2026-12-03): correcciones de las revisiones 2 y 3
+- La cita para θ_n → 1/3 y θ_n = 1/3 + O(1/n) (Teorema 13 y el término A) pasa a ser FGKP 1995. Szegő–Watson (referencias completas en §8) queda sólo para el Teorema 5. Con esa cita, el término A queda [D].
+- Se adoptó la forma cerrada de Φ, y la cola w ≥ 8 queda en una línea.
+- l. 120: los c_k se dan truncados (c_10 = 0,71523…, c_20 = 0,73882…).
+- Borde.lean: hipótesis con nombre `SzegoWatson : Prop` y teorema `borde` como implicación (compila sin `sorry`).
+- Un proceso huérfano de exp12 (iniciado a las 00:41 del 03/12; el `timeout` no lo mató) seguía escribiendo en exp12_log.txt. Se detuvo por PID y se restauró el log desde git.

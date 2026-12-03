@@ -170,7 +170,24 @@ theorem borde_condicional (n : ℕ) (hn : 2 ≤ n) (θ : ℝ)
       nlinarith
     nlinarith
 
+/-- **Hipótesis de Szegő (1928) y Watson (1929)**, en un solo enunciado: para todo n ≥ 2, el θ_n de
+Ramanujan, definido por P(Y ≤ n−1) + θ_n·π_n = 1/2 con λ = n, cumple 1/3 < θ_n < 1/2.
+No está en Mathlib; entra como hipótesis con nombre. -/
+def SzegoWatson : Prop :=
+  ∀ n : ℕ, 2 ≤ n → ∃ θ : ℝ, F (n : ℝ) (n - 1) + θ * pmf (n : ℝ) n = 1 / 2 ∧ 1 / 3 < θ ∧ θ < 1 / 2
+
+/-- **Teorema 5 (borde λ = n, k = n + 1), como implicación:** Szegő–Watson ⇒ para todo n ≥ 1,
+C1+(n, n+1) < C1−(n, n+1). El caso n = 1 no usa la hipótesis. -/
+theorem borde (hSW : SzegoWatson) (n : ℕ) (hn : 1 ≤ n) :
+    C1plus (n : ℝ) (n + 1) < C1minus (n : ℝ) (n + 1) := by
+  rcases Nat.lt_or_ge n 2 with h | h
+  · obtain rfl : n = 1 := by omega
+    simpa using borde_uno
+  · obtain ⟨θ, hθ, h1, h2⟩ := hSW n h
+    exact borde_condicional n h θ hθ h1 h2
+
 end SteinPoissonBorde
 
 #print axioms SteinPoissonBorde.borde_uno
 #print axioms SteinPoissonBorde.borde_condicional
+#print axioms SteinPoissonBorde.borde

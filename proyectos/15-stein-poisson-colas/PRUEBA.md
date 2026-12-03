@@ -97,13 +97,14 @@ donde s_lo es la cota del Lema 9 y L = L(x+1−λ). Por lo tanto **S₂ < 0 en R
    - Los valores en los extremos se encierran con intervalos: s es una suma finita y r = e^λx!/λ^x − s.
 3. **x ≥ 96 y λ ∈ [λ₀(x), x]:** aquí λ ≥ λ₀(96) = 59,22…, así que ε := 1/√λ ≤ 0,12994.
    - Por el Cor. 10, H′/(λs) = Q ≤ S₂ ≤ Φ(w, ε), con w = (x−λ)/√λ ≥ 0. Φ es S₂ usando sólo la cota gaussiana de s, que da una cota mayor (§6, `exp11`).
+   - **Forma cerrada (revisión 2, `revision_2.md` (d)):** como ℓ(v)(v + ℓ(v)) = 1, Φ = −2 − w² + ρ(1 + wℓ(v)) + √(2ρ/π)·max(0, 2ε − w + ρℓ(v)), con ρ = 1 + wε y v = w + ε.
    - **w ∈ [0, 8]:** Φ < 0 en [0, 8] × [0, 0,13], verificado con intervalos (`exp11`: 2427 cajas, cota superior máxima −3,3·10⁻⁴).
-   - **w ≥ 8:** 1/ℓ(v) ≤ v + 1/v ≤ v + 1/8 y ρ = x/λ ≤ x/λ₀(x) ≤ 1,63. Por lo tanto el corchete de T₂ es ≤ 0,13 + 0,255ρ − w < 0 y Φ ≤ −2 − w² + ρ(0,51w + 0,065) < 0.
+   - **w ≥ 8:** ρ = x/λ ≤ x/λ₀(x) ≤ 1,63 y ℓ ≤ 1, así que 2ε − w + ρℓ ≤ 0,26 + 1,63 − 8 < 0 y el max se anula. Como wℓ(v) < vℓ(v) < 1, queda Φ = −2 − w² + ρ(1 + wℓ) < −2 − w² + 2ρ < 0.
    - Entonces H′ < 0 en [λ₀(x), x], así que H(λ) ≥ H(x). Además H(x) > 0 por el Teorema 5 (λ = x entero), y G = mb·H > 0. □
 
 *Qué es riguroso y qué no.*
 - Las pruebas en papel son los Lemas 1, 6, 8 y 9, la Prop. 2, el Cor. 10, el Teorema 5 y la cola w ≥ 8.
-- El Teorema 5 cita el resultado clásico 1/3 < θ_n < 1/2 (Szegő 1928; Watson 1929).
+- El Teorema 5 cita el resultado clásico 1/3 < θ_n < 1/2: G. Szegő, "Über einige von S. Ramanujan gestellte Aufgaben", J. London Math. Soc. 3 (1928) 225–232; G. N. Watson, "Theorems stated by Ramanujan (V): approximations connected with e^x", Proc. London Math. Soc. (2) 29 (1929) 293–308.
 - Las dos verificaciones con intervalos (`exp11`, `exp12`) usan `mpmath.iv` con 60 dígitos. No están en Lean.
 - Lo que **no** se prueba es la segunda parte de la conjetura ("the gap increases exponentially as a function of k − λ").
 
@@ -116,20 +117,20 @@ Sea k ≥ 2 y λ ∈ (k−1, k), así que k = ⌈λ⌉ y x = k − 1 < λ. Escri
 - Se encierra G/m² = s(cr − λx) + λ²r con las mismas monotonías que `exp12`: s decrece, r crece, c decrece.
 - La derivada se encierra con s′ = −1 − sδ, r′ = 1 − rδ, δ = (x−λ)/λ (§6).
 - Se verifica: G > 0 en [x, λ*_k − 10⁻²⁵], G < 0 en [λ*_k + 10⁻²⁵, k], y d(G/m²)/dλ < 0 en el intervalo intermedio. □
-Valores (cifras exactas del encierro): c_2 = 0,60245…, c_3 = 0,64233…, c_5 = 0,67991…, c_10 = 0,71524…, c_20 = 0,73883…, c_40 = 0,75489…, c_100 = 0,76878…, c_200 = 0,77566…. Para k = 2 la falla es λ ∈ (1,397…, 2), y λ = 3/2 (Prop. 3) cae adentro.
+Valores (truncados a 5 cifras; el encierro tiene 22): c_2 = 0,60245…, c_3 = 0,64233…, c_5 = 0,67991…, c_10 = 0,71523…, c_20 = 0,73882…, c_40 = 0,75489…, c_100 = 0,76878…, c_200 = 0,77566…. Para k = 2 la falla es λ ∈ (1,397…, 2), y λ = 3/2 (Prop. 3) cae adentro.
 
-**Teorema 13 [D, con Stirling y θ_n → 1/3] (límite).** Sea c_∞ := (3π − 4)/(6π − 12) = 0,791989…. Para todo ε > 0 existe K tal que, para k ≥ K y λ ∈ (k−1, k):
+**Teorema 13 [D, con Stirling y θ_n → 1/3 (FGKP 1995)] (límite).** Sea c_∞ := (3π − 4)/(6π − 12) = 0,791989…. Para todo ε > 0 existe K tal que, para k ≥ K y λ ∈ (k−1, k):
 - si k − λ ≥ c_∞ + ε, C1− > C1+;
 - si k − λ ≤ c_∞ − ε, C1− < C1+.
 En particular, si c_k está definido (cero único), **c_k → c_∞**. *El radar decía 3/4; el límite correcto es c_∞ ≈ 0,792* (c_40 ≈ 0,755 todavía está lejos).
 *Prueba.* Todo es uniforme en t ∈ [−1, 0].
 1. **m.** Por Stirling, m = π_x(λ) = (2πx)^{−1/2}·e^{−t²/(2λ)+O(1/λ)}, así que λm² = 1/(2π) + O(1/λ).
-2. **a.** Como ∂_λ P(Y ≤ x) = −π_x(λ), a(λ) = a(x) − ∫_x^λ π_x(u) du. En λ = x (entero) vale a(x) = 1/2 + τ_x π_x(x), con τ_x = 1 − θ_x → 2/3 (Ramanujan; Szegő, Watson). Para u ∈ [x, x+1], π_x(u)/π_x(x) = exp(−(u−x) + x log(u/x)) = 1 + O(1/x). Por lo tanto a = 1/2 + mα y b = 1/2 − mα, con α = τ_x + t + O(1/x) = 2/3 + t + o(1).
+2. **a.** Como ∂_λ P(Y ≤ x) = −π_x(λ), a(λ) = a(x) − ∫_x^λ π_x(u) du. En λ = x (entero) vale a(x) = 1/2 + τ_x π_x(x), con τ_x = 1 − θ_x → 2/3. Esto es la forma refinada de Ramanujan, θ_n = 1/3 + 4/(135(n + k_n)) con 2/21 < k_n < 8/45, probada por P. Flajolet, P. Grabner, P. Kirschenhofer y H. Prodinger, "On Ramanujan's Q-function", J. Comput. Appl. Math. 58 (1995) 103–116 (FGKP). Szegő–Watson sólo da 1/3 < θ_n < 1/2, que no alcanza. Para u ∈ [x, x+1], π_x(u)/π_x(x) = exp(−(u−x) + x log(u/x)) = 1 + O(1/x). Por lo tanto a = 1/2 + mα y b = 1/2 − mα, con α = τ_x + t + O(1/x) = 2/3 + t + o(1).
 3. **G.** Con x = λ + t: (x−λ)(x+λ) + x = λ(2t+1) + t² + t y xa − λb = t/2 + mα(2λ + t). Entonces
  G/λ = (2t+1)/4 − 2λm²α − mt/2 + O(1/λ) = f(t) + O(λ^{−1/2}),  f(t) := (2t+1)/4 − (t + 2/3)/π.
 4. **Conclusión.** f es lineal con f′ = 1/2 − 1/π > 0, y su cero es t_∞ = (8 − 3π)/(6π − 12), o sea k − λ = 1 + t_∞ = c_∞. Como el error es uniforme, G tiene el signo de f fuera de un entorno de t_∞ que se achica. □
 
-**Corrección de primer orden [D si θ_n = 1/3 + O(1/n); N].** Con θ_n − 1/3 = O(1/n) (desarrollo clásico de Ramanujan, probado por Szegő y Watson), el término −mt/2 desplaza el cero:
+**Corrección de primer orden [D, con FGKP 1995; N].** Por FGKP, 0 < θ_n − 1/3 < 4/(135(n + 2/21)) = O(1/n). Con eso el término −mt/2 desplaza el cero:
  **c_k = c_∞ − A/√k + O(1/k)**, A = π(3π − 8)/(6√(2π)(π − 2)²) = 0,228367….
 *Numérico* (`exp13`, raíz con 40 dígitos): √k(c_∞ − c_k) = 0,2680; 0,2427; 0,2346; 0,2321; 0,2295; 0,2287; 0,22840 para k = 2, 10, 40, 100, 1000, 10⁴, 10⁶. Además k·(c_k − c_∞ + A/√k) ≈ −0,0335 para k = 10³–10⁶, consistente con O(1/k).
 
@@ -146,4 +147,5 @@ En particular, si c_k está definido (cero único), **c_k → c_∞**. *El radar
 - `pmf_sq_le`: π_n(n)²·2πn ≤ 1, de `Stirling.le_factorial_stirling` de Mathlib.
 - `borde_uno`: **n = 1, incondicional** (sale de e > 8/3, `Real.exp_one_gt_d9`).
 - `borde_condicional`: **n ≥ 2, condicional**. La hipótesis es la desigualdad de Szegő–Watson, P(Y ≤ n−1) + θπ_n = 1/2 con 1/3 < θ < 1/2, para el n dado. Usa π > 3,14 (`Real.pi_gt_d2`).
+- `SzegoWatson : Prop` empaqueta la hipótesis (∀ n ≥ 2, ∃ θ con P(Y ≤ n−1) + θπ_n = 1/2 y 1/3 < θ < 1/2). **`borde : SzegoWatson → ∀ n ≥ 1, C1+(n, n+1) < C1−(n, n+1)`** es el Teorema 5 como implicación (revisión 3).
 - Lo que no está en Lean: la desigualdad de Szegő–Watson (no está en Mathlib; formalizarla es un proyecto aparte) y, como en el contraejemplo, la identificación de C1± con sup|Δf|/P(Y ≥ k) (Lema 4.1(iii) de Liu–Xia).
