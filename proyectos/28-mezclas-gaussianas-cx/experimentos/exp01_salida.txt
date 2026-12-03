@@ -1,0 +1,3 @@
+(1) E phi(X) = 0.771135379014  E phi(Y) = 0.76780248173  brecha = 0.0033328973  cota 37/18432 = 0.0020073785
+(2) min_u [sum p_i sd_i(u) - sd(u)] en grilla: -0.0 (>= 0; 0 en las direcciones de contacto)
+(3) sup tr(W R W^T) ~ 0.443881  vs tr(Sigma) = 4/9 = 0.444444 (igualdad sólo con R = 1 1^T, y ahí W R W^T = diag(4/9,0), no domina a Sigma)
