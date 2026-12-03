@@ -1,0 +1,24 @@
+m=16 M=48 escaleras=32767  margen minimo=-0.000000
+  margen -0.000000  umbrales [4]/16
+  margen -0.000000  umbrales [9]/16
+  margen 0.000000  umbrales [5]/16
+  margen 0.000000  umbrales [6]/16
+  margen 0.000000  umbrales [7]/16
+  margen 0.000000  umbrales [8]/16
+  margen 0.000000  umbrales [10]/16
+  margen 0.000000  umbrales [11]/16
+  r= 1: margen minimo -0.000000 en [4]/16
+  r= 2: margen minimo 0.009549 en [14, 15]/16
+  r= 3: margen minimo 0.019965 en [13, 14, 15]/16
+  r= 4: margen minimo 0.030382 en [12, 13, 14, 15]/16
+  r= 5: margen minimo 0.040799 en [11, 12, 13, 14, 15]/16
+  r= 6: margen minimo 0.051215 en [10, 11, 12, 13, 14, 15]/16
+  r= 7: margen minimo 0.061632 en [9, 10, 11, 12, 13, 14, 15]/16
+  r= 8: margen minimo 0.072049 en [8, 9, 10, 11, 12, 13, 14, 15]/16
+  r= 9: margen minimo 0.082465 en [7, 8, 9, 10, 11, 12, 13, 14, 15]/16
+  r=10: margen minimo 0.092882 en [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]/16
+  r=11: margen minimo 0.103299 en [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]/16
+  r=12: margen minimo 0.113715 en [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]/16
+  r=13: margen minimo 0.124132 en [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]/16
+  r=14: margen minimo 0.134549 en [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]/16
+  r=15: margen minimo 0.144965 en [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]/16

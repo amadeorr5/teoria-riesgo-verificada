@@ -1,0 +1,20 @@
+m=12 M=48 escaleras=2047  margen minimo=-0.000000
+  margen -0.000000  umbrales [3]/12
+  margen 0.000000  umbrales [6]/12
+  margen 0.000000  umbrales [9]/12
+  margen 0.000244  umbrales [4]/12
+  margen 0.000279  umbrales [5]/12
+  margen 0.000391  umbrales [7]/12
+  margen 0.000488  umbrales [8]/12
+  margen 0.000977  umbrales [10]/12
+  r= 1: margen minimo -0.000000 en [3]/12
+  r= 2: margen minimo 0.012370 en [10, 11]/12
+  r= 3: margen minimo 0.022786 en [9, 10, 11]/12
+  r= 4: margen minimo 0.033203 en [8, 9, 10, 11]/12
+  r= 5: margen minimo 0.043620 en [7, 8, 9, 10, 11]/12
+  r= 6: margen minimo 0.054036 en [6, 7, 8, 9, 10, 11]/12
+  r= 7: margen minimo 0.064453 en [5, 6, 7, 8, 9, 10, 11]/12
+  r= 8: margen minimo 0.074870 en [4, 5, 6, 7, 8, 9, 10, 11]/12
+  r= 9: margen minimo 0.085286 en [3, 4, 5, 6, 7, 8, 9, 10, 11]/12
+  r=10: margen minimo 0.095703 en [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]/12
+  r=11: margen minimo 0.106120 en [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]/12

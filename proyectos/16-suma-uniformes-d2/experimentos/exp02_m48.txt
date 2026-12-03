@@ -1,0 +1,11 @@
+intento 0: margen/D 0.11627 margen 0.108999 umbrales [3, 12, 20, 27, 35, 40, 45]/48
+intento 1: margen/D 0.11204 margen 0.084027 umbrales [12, 21, 27, 34, 38, 42, 45]/48
+intento 2: margen/D 0.00675 margen 0.005060 umbrales [12, 47]/48
+intento 3: margen/D 0.00693 margen 0.005055 umbrales [13, 47]/48
+intento 4: margen/D 0.00675 margen 0.005060 umbrales [12, 47]/48
+intento 5: margen/D 0.00675 margen 0.005060 umbrales [12, 47]/48
+intento 6: margen/D 0.00675 margen 0.005060 umbrales [12, 47]/48
+intento 7: margen/D 0.00675 margen 0.005060 umbrales [12, 47]/48
+intento 8: margen/D 0.00675 margen 0.005060 umbrales [12, 47]/48
+intento 9: margen/D 0.00759 margen 0.005061 umbrales [16, 47]/48
+MEJOR (0.006746031746032166, [12, 47], 0.005059523809524125)

@@ -1,0 +1,2 @@
+sin certificado: [14, 19] -0.0035
+m=20 bisagras=2: 59/60 certificadas; peor margen -0.00350
