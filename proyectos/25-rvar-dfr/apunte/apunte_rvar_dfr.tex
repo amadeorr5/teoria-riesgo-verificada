@@ -68,7 +68,7 @@
 
 \begin{center}
 \begin{minipage}{0.88\textwidth}
-\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como material de aprendizaje. Contiene el resultado del proyecto 25, que responde la parte DFR de la primera pregunta abierta de Su, Hu y Zou~\cite{SHZ2025}. Los Teoremas~\ref{t:media} y~\ref{t:mv} pasaron dos rondas de revisión interna independiente. La unicidad de la raíz (Proposición~\ref{p:unica}), el Teorema~\ref{t:inf} y el caso TVaR no están revisados todavía. No está formalizado en Lean. Uso punto decimal.
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como material de aprendizaje. Contiene el resultado del proyecto 25, que responde la parte DFR de la primera pregunta abierta de Su, Hu y Zou~\cite{SHZ2025}. Cada resultado pasó una ronda de revisión interna independiente: el Teorema~\ref{t:media} en la primera, el Teorema~\ref{t:mv} en la segunda, y la Proposición~\ref{p:unica}, el Teorema~\ref{t:inf} y el caso TVaR en la tercera. No está formalizado en Lean. Uso punto decimal.
 \end{minipage}
 \end{center}
 
@@ -166,7 +166,7 @@ y $c$ resuelve $\E g_{c,\bar u(c)}^2=m_2$.
 Las condiciones de Kuhn--Tucker dicen que una función $\psi(c)$ es $\le0$ en todos lados y vale $0$ donde $g$ tiene quiebres. Su segunda derivada es $e^{-c}\varphi(c)$ con $\varphi=\mathbf 1_{(y_\alpha,y_\beta)}/(\beta-\alpha)-\lambda-2\eta g(c)$. Como $g$ crece, $\varphi$ decrece en cada tramo: $\psi$ es primero convexa y después cóncava. Una función cóncava sólo puede tocar su máximo en un punto. Así que hay a lo sumo un quiebre interior, y además tiene que estar antes de $y_\alpha$.
 \end{idea}
 
-\begin{proposicion}[sin revisión]\label{p:unica}
+\begin{proposicion}[revisada]\label{p:unica}
 En el régimen 3, la ecuación $\E g_{c,\bar u(c)}^2=m_2$ tiene una única raíz.
 \end{proposicion}
 
@@ -174,8 +174,12 @@ En el régimen 3, la ecuación $\E g_{c,\bar u(c)}^2=m_2$ tiene una única raíz
 Cada punto de la rama tiene un certificado de Kuhn--Tucker, y el maximizador es único por la igualdad en Cauchy--Schwarz. Si dos $c$ dieran el mismo $m_2$, habría dos maximizadores.
 \end{proof}
 
-\begin{teorema}[sin revisión]\label{t:inf}
-El inf $W(m_2)$ con media $1$ y segundo momento $m_2$ ($\beta<1$) vale $0$ si y sólo si $m_2\ge 2/(1-\beta)$. Si $m_2$ es menor, el minimizador es también $g_{c,u}$, ahora con el quiebre dentro del tramo del RVaR, en $[y_\beta-1,y_\beta)$.
+\begin{teorema}[revisado]\label{t:inf}
+El inf $W(m_2)$ con media $1$ y segundo momento $m_2$ ($\beta<1$) vale $0$ si y sólo si $m_2\ge 2/(1-\beta)$. Si $m_2$ es menor, el minimizador es único y es también $g_{c,u}$, ahora con el quiebre dentro del tramo del RVaR, en $[y_\beta-1,y_\beta)$. Hay un umbral explícito $c_1^-$, el primer cero de una función $F$ en forma cerrada (si $\alpha=0$, $c_1^-=(y_\beta-1)_+$):
+\begin{itemize}
+\item si $2e^{c_1^-}\le m_2<2/(1-\beta)$, $W=r(\ln(m_2/2))$, con la mezcla átomo + exponencial;
+\item si $2<m_2<2e^{c_1^-}$, el minimizador tiene tasa de dos escalones, y $c$ es la única raíz de una ecuación escalar.
+\end{itemize}
 \end{teorema}
 
 \begin{proof}[Idea de por qué no es $0$]
@@ -203,8 +207,8 @@ Para que el RVaR valga $0$ hace falta un átomo $q\ge\beta$ en $0$. Por la falta
 \caption{Sup e inf de $\RVaR_{0.9,0.99}$ bajo DFR con media $1$ y segundo momento $m_2$. Las líneas punteadas son los cambios de régimen del sup, en $2e^{\kappa-2}$ y $2e^{\kappa-1}$. El inf llega a $0$ en $m_2=2/(1-\beta)=200$.}
 \end{figure}
 
-\begin{corolario}[sin revisión]
-Con $\beta=1$ (TVaR), el Teorema~\ref{t:mv} vale con $\kappa=1+y_\alpha$. El inf es $1+y_\alpha$, y no se alcanza si $m_2>2$.
+\begin{corolario}[revisado]
+Con $\beta=1$ (TVaR), el sup tiene los mismos valores y regímenes que el Teorema~\ref{t:mv}, con $\kappa=1+y_\alpha$. En el régimen 1 ($m_2\ge2/(1-\alpha)$) hay una diferencia: el maximizador no es único, y el sup se alcanza con $\E X^2=m_2$ exacto, por el rayo $e^C(Y-C)_+$ con $C=\ln(m_2/2)$. El inf es $1+y_\alpha$. Si $\alpha>0$ no se alcanza cuando $m_2>2$; si $\alpha=0$, $\TVaR_0$ es la media.
 \end{corolario}
 
 % =====================================================================
@@ -212,15 +216,11 @@ Con $\beta=1$ (TVaR), el Teorema~\ref{t:mv} vale con $\kappa=1+y_\alpha$. El inf
 % =====================================================================
 
 \begin{conexion}[IFR $\leftrightarrow$ DFR]
-Para IFR, Su, Hu y Zou reducen todo a dos familias de un parámetro: tasas de falla de dos escalones (crecientes) y exponenciales demoradas. Para DFR aparecen los espejos: tasas de dos escalones \emph{decrecientes} (régimen 3) y el átomo en $0$ en lugar de la demora (régimen 2). La diferencia es que en DFR dos de los tres regímenes tienen forma cerrada.
+Para IFR, Su, Hu y Zou reducen todo a dos familias de un parámetro: tasas de falla de dos escalones (crecientes) y exponenciales demoradas. Para DFR aparecen los espejos: tasas de dos escalones \emph{decrecientes} (régimen 3) y el átomo en $0$ en lugar de la demora (régimen 2). La diferencia es que en DFR dos de los tres regímenes tienen forma cerrada. Para el \emph{sup} de TVaR, la fuente usa sólo la familia demorada (su Thm.~4.4). En DFR, en cambio, aparece la tasa de dos escalones si $\alpha>1-1/e$ y $m_2<2e^{y_\alpha-1}$.
 \end{conexion}
 
 \begin{problema}
-Probar las condiciones de régimen del inf (por ahora verificadas numéricamente), incluido el caso $\alpha=0$.
-\end{problema}
-
-\begin{problema}
-DFRA y otras nociones de envejecimiento. Para DFRA el cono está generado por $y\mathbf 1\{y\ge c\}$, con saltos.
+DFRA y otras nociones de envejecimiento. Para DFRA el cono está generado por los rayos $y\mathbf 1\{y>c\}$, que tienen saltos (un átomo en $0$ y un hueco). El caso de sólo media está en curso.
 \end{problema}
 
 \begin{ejercicio}

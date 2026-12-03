@@ -3,7 +3,7 @@
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas y buscar literatura.
 Fecha: 2026-12-03. Marcas: **[D]** demostrado en papel, **[N]** chequeo numérico, **[C]** conjetura o abierto.
 
-**Alcance.** El Teorema 1 resuelve sólo la parte de **media** del primer ítem de la §6 de la fuente. El caso de media y segundo momento para β < 1 queda respondido en la §3: el sup es el Teorema 2, revisado (`revision_2.md`, 63fb513), y el inf es el Teorema 3, todavía sin revisión. La §3.4 extiende el sup a β = 1 (TVaR), sin revisión. Las otras nociones de envejecimiento siguen abiertas. El Teorema 1 fue revisado el 2026-12-03 (`revision.md`, commit bf19c57: correcto); esta versión incorpora sus precisiones de encuadre.
+**Alcance.** El Teorema 1 resuelve sólo la parte de **media** del primer ítem de la §6 de la fuente. El caso de media y segundo momento para β < 1 queda respondido en la §3: el sup es el Teorema 2, revisado (`revision_2.md`, 63fb513), y el inf es el Teorema 3 con la §3.6, revisado (`revision_3.md`, 7918034). La §3.4 extiende el sup a β = 1 (TVaR) y está revisada, con la restricción del régimen 1. DFRA con media dada es el Teorema 4 (§3.7, sin revisión). Las otras nociones de envejecimiento siguen abiertas. El Teorema 1 fue revisado el 2026-12-03 (`revision.md`, commit bf19c57: correcto); esta versión incorpora sus precisiones de encuadre.
 
 ## 0. Fuente y enunciado
 
@@ -108,7 +108,7 @@ Marco: 0 ≤ α < β < 1 y m₂ ≥ 2. Se pide sup RVaR_{α,β}(X) sobre las ley
    - M(c) := Q(c, ū(c)),
    - D'(c) = e^{c}(κ−c−1).
 
-   El extremo g_{c,ū(c)} es una ley DFR con densidad (tasa escalonada), así que el sup es un máximo en las dos convenciones. La curva m₂ ↦ (c, V) queda parametrizada explícitamente por c: de c = κ−2 (ū = 1, m₂ = 2e^{κ−2}) hasta c = c₀ (ū = 0, m₂ = 2), donde c₀ ∈ (κ−2, κ−1) es la raíz de cD'(c) = D(c). El valor V sale exacto de (b) sin usar la monotonía de M, y (c) 3 vale como "V = máximo sobre las raíces" [D]. En la versión revisada sólo la unicidad de la raíz era [N]. **Después de la revisión 2** se probó que M es estrictamente decreciente en (κ−2, c₀), y por lo tanto que la raíz es única (paso 10, [D] sin revisión). Aquí c₀ es la primera raíz de cD' = D a la derecha de κ−2.
+   El extremo g_{c,ū(c)} es una ley DFR con densidad (tasa escalonada), así que el sup es un máximo en las dos convenciones. La curva m₂ ↦ (c, V) queda parametrizada explícitamente por c: de c = κ−2 (ū = 1, m₂ = 2e^{κ−2}) hasta c = c₀ (ū = 0, m₂ = 2), donde c₀ ∈ (κ−2, κ−1) es la raíz de cD'(c) = D(c). El valor V sale exacto de (b) sin usar la monotonía de M, y (c) 3 vale como "V = máximo sobre las raíces" [D]. En la versión revisada sólo la unicidad de la raíz era [N]. **Después de la revisión 2** se probó que M es estrictamente decreciente en (κ−2, c₀), y por lo tanto que la raíz es única (paso 10, [D], revisado en la revisión 3). Aquí c₀ es la primera raíz de cD' = D a la derecha de κ−2.
 
 *Prueba.*
 
@@ -196,7 +196,7 @@ Por lo tanto sop ν* ⊂ {0, c₁} con 0 < c₁ < y_α, es decir g* = θ₀y + �
   - El certificado KKT armado con el óptimo da max ψ ≤ 10⁻⁵ en [0,30]. Los únicos valores positivos son de redondeo, en el contacto c = 0 del régimen mixto.
   - M es estrictamente decreciente en (κ−2, c₀) en los 4 casos con κ > 2.
 
-**Paso 10 (unicidad de la raíz: M estrictamente decreciente) [D, sin revisión; agregado después de la revisión 2].** Usamos s := κ − c, E := e^{c} y N := cD' − D. Sympy da:
+**Paso 10 (unicidad de la raíz: M estrictamente decreciente) [D] revisado (revisión 3).** Usamos s := κ − c, E := e^{c} y N := cD' − D. Sympy da:
 - N = Ecs − Ec − Es + c + s;
 - Den − N = E(2 − s)(E − 1 − c), donde Den es el denominador de ū.
 
@@ -222,7 +222,7 @@ En (κ−2, c₀) vale N > 0 y Den − N > 0, porque s < 2. Así Den > N > 0, y 
 - La varianza sólo deja de importar a partir de m₂ = 2e^{κ−1}.
 - Como en el caso IFR de la fuente (§4), con media y varianza el extremo queda en una familia de dimensión finita. Para DFR, además, la familia es explícita y el valor sale en forma cerrada en dos de los tres regímenes.
 
-## 3.3 Teorema 3: el inf con media y segundo momento (β < 1) [D + N, sin revisión]
+## 3.3 Teorema 3: el inf con media y segundo momento (β < 1) [D, N] revisado (revisión 3, `revision_3.md`, 7918034; (c) probado en la §3.6)
 
 La conjetura "el inf con varianza sigue siendo 0" es **falsa**. El inf es 0 sólo si m₂ ≥ 2/(1−β).
 
@@ -232,8 +232,10 @@ Sea W(m₂) := inf{RVaR(g) : g ∈ 𝒦, E g = 1, E g² = m₂}, con 0 ≤ α < 
 - (⇐) e^{y_β}(Y−y_β)_+ tiene RVaR 0 y E X² = 2e^{y_β} = 2/(1−β). Para m₂ mayor, se mezclan rayos en y_β y en un C grande, todos con R = 0, y la continuidad de Q da cualquier m₂.
 - (⇒) Sea W_≤ el inf con "≤ m₂", que cumple W_≤ ≤ W. Con el argumento del paso 1 aplicado a una sucesión minimizante, W_≤ se alcanza en una g con E g² ≤ m₂. Si W = 0, entonces W_≤ = 0, y RVaR(g) = 0 obliga a VaR_u = 0 para u < β, es decir a un átomo q ≥ β en 0. Por la falta de memoria, X | X > 0 = g(c_q + Y') con g(c_q + ·) ∈ 𝒦 de media 1/(1−q). Entonces m₂ ≥ E X² ≥ (1−q)·2/(1−q)² = 2/(1−q) ≥ 2/(1−β).
 
+**Observación (revisión 3).** El inf con "=" coincide con el inf con "≤", W = W_≤. Para verlo, se mezcla g con εe^{C}(Y−C)_+ (C ≥ y_β) y se reescala la media: RVaR queda multiplicado por 1/(1+ε), y E g² sube a cualquier valor mayor. Además, en (a)(⇐) basta un solo rayo e^{C}(Y−C)_+ con C = ln(m₂/2) ≥ y_β.
+
 **(b) Certificado [D].** Sean c ∈ (y_α, y_β) con c ≥ y_β − 1 y u ∈ (0,1] con Q(c,u) = m₂. Supongamos que vale una de estas dos condiciones:
-- (i) u = ū₋(c) < 1, con ū₋ la fórmula de ū usando D₋ := κ − r(c) en lugar de D;
+- (i) u = ū₋(c) < 1, con ū₋ la fórmula de ū usando D₋ := κ − r(c) en lugar de D y **D₋′ = (D₋)′ = −r′(c)** en lugar de D′. Con +r′ la fórmula da otra cosa. Es lo mismo que usar D = r − κ con su derivada, porque la fórmula no cambia si se invierte el signo de D y de D′ a la vez;
 - (ii) u = 1 (c = ln(m₂/2)) y Γ(c) := e^{c}(κ − r(c)) + r'(c)(2e^{c} − 2 − c) ≥ 0.
 
 Entonces g_{c,u} es el **único** minimizador, y W(m₂) = κ − u(κ − r(c)).
@@ -252,19 +254,21 @@ Que esas condiciones se cumplan está verificado numéricamente, no demostrado [
 - `experimentos/exp07_rama_inf.py` (salida `exp07_salida.txt`): 2000 pares (α, β) en una grilla de [0; 0,98] × (α; 0,999).
   - La rama es contigua, M₋ es monótona, c₁⁻ ≥ y_β − 1, Den − N cambia de signo en c₁⁻ (ū₋ = 1), y Γ ≥ 0 en [c₁⁻, y_β) (mínimo 1,5·10⁻⁸ en la escala e^{−c₁}).
   - Fallan los 25 pares con α = 0 y 5 con α = 0,02, que son pares con rama más corta que la grilla.
-- **α = 0 queda abierto [C].** Ahí no hay rama mixta y Γ < 0 en parte de (0, y_β), así que el inf tiene otra estructura que no está estudiada.
+- ~~α = 0 queda abierto~~ **Corregido (revisión 3).** Lo que decía antes era inexacto. Con α = 0, Γ < 0 sólo en (0, y_β − 1), fuera del rango que usa el certificado. Si β > 1 − 1/e **hay** rama mixta, con c₁⁻ = y_β − 1, y si β ≤ 1 − 1/e no la hay. El chequeo `alfa0()` de exp07 evaluaba Γ en todo (0, y_β). La §3.6 prueba (c) para todo α ≥ 0.
 - `exp05_inf_varianza.py` (SLSQP, 161 rayos) y `exp06_inf_y_tvar.py`: la 1-D del inf coincide con SLSQP a ≤ 2,4·10⁻⁴. El certificado numérico da min ψ₋ ≥ −3·10⁻⁷ (redondeo) en 4 pares × 8 valores de m₂, y el soporte de SLSQP es {0, c} con c ∈ (y_α, y_β).
 
 **Lectura.** El mejor caso es el espejo del peor:
 - el peor caso pone el quiebre en κ−2 ≤ c ≤ κ−1 < y_α, antes del tramo del RVaR, para cargar masa en la cola relevante;
 - el mejor caso lo pone en y_β − 1 ≤ c < y_β, dentro del tramo, para vaciar los cuantiles bajos con un átomo en 0 sin pasarse de varianza.
 
-## 3.4 β = 1 (TVaR) con segundo momento [D, sin revisión; N]
+## 3.4 β = 1 (TVaR) con segundo momento [D, N] revisado (revisión 3), con las restricciones de abajo
 
 **Corolario.** Sea β = 1 (κ = 1 + y_α). Entonces:
-- El Teorema 2 (sup) vale tal cual. El sup con "=" coincide con el sup con "≤": agregar masa en un rayo lejano sube TVaR, porque r = 1/(1−α) ≥ TVaR en [y_α, ∞).
+- El sup tiene **los mismos valores y regímenes** que el Teorema 2. El sup con "=" coincide con el sup con "≤": agregar masa en un rayo lejano no baja TVaR, porque r = 1/(1−α) ≥ TVaR en [y_α, ∞).
+  - **Excepción en el régimen 1** (m₂ ≥ 2/(1−α)), señalada por la revisión 3. Ahí fallan el Teorema 2(a) y la no alcanzabilidad de (c) 1. Toda ν sobre [y_α, ∞) con Q ≤ m₂ es maximizadora, así que el maximizador no es único. Y el sup **sí se alcanza** con "=", por el rayo e^{C}(Y−C)_+ con C = ln(m₂/2) ≥ y_α, que tiene E X² = m₂ y TVaR = 1/(1−α).
+  - En los regímenes 2 y 3 valen el enunciado y la prueba del Teorema 2, con los cambios de abajo.
   - Regímenes: e^{y_α} = 1/(1−α) si m₂ ≥ 2/(1−α); (m₂/2)(1 + y_α − ln(m₂/2)) si max(2, 2e^{y_α−1}) ≤ m₂ ≤ 2/(1−α); y el mixto si y_α > 1 (α > 1 − 1/e) y m₂ < 2e^{y_α−1}.
-- inf TVaR con "= m₂" = 1 + y_α = TVaR_α(Exp(1)). No se alcanza si m₂ > 2: se aproxima con (1−ε)Y más una cola lejana de peso ε → 0 que lleva el segundo momento a m₂.
+- inf TVaR con "= m₂" = 1 + y_α = TVaR_α(Exp(1)). Si **α > 0**, no se alcanza para m₂ > 2: se aproxima con (1−ε)Y más una cola lejana de peso ε → 0 que lleva el segundo momento a m₂. Si α = 0, TVaR₀ es la media, igual a 1, y se alcanza siempre.
 
 *Cambios en la prueba del Teorema 2 con y_β = ∞.*
 - Existencia: RVaR(g_n) → RVaR(g) por integrabilidad uniforme, en lugar de convergencia uniforme en un compacto.
@@ -281,16 +285,16 @@ Que esas condiciones se cumplan está verificado numéricamente, no demostrado [
 - Nuestros extremos DFR son los espejos:
   - el régimen mixto es una tasa de dos escalones (decreciente en lugar de creciente);
   - la mezcla átomo + exponencial cumple el papel de la demora: un átomo en 0 en lugar de una masa nula en [0, Δ).
-- Para TVaR, la fuente usa sólo 𝒢₁ (Thm 4.4). En DFR, el sup de TVaR usa la mezcla átomo + exponencial salvo cuando α > 1 − 1/e y m₂ < 2e^{y_α−1}, donde aparece la tasa de dos escalones. El espejo no es exacto en ese punto.
+- Para el **sup** de TVaR, la fuente usa sólo 𝒢₁ (el Thm 4.4 trata sólo el sup). En DFR, el sup de TVaR usa la mezcla átomo + exponencial salvo cuando α > 1 − 1/e y m₂ < 2e^{y_α−1}, donde aparece la tasa de dos escalones. El espejo no es exacto en ese punto.
 - La fuente deja sus familias como problemas de una variable sin forma cerrada. Para DFR, dos de los tres regímenes salen cerrados, y el tercero queda como una ecuación escalar con raíz única.
 
 ## 3.5 Pendiente [C]
-- La unicidad de la raíz (paso 10), el Teorema 3 y la §3.4 están sin revisión.
-- En el Teorema 3(c), probar las condiciones de la rama, que por ahora son [N]; y el caso α = 0.
+- ~~Revisión de paso 10, Teorema 3 y §3.4~~: hecha (revisión 3). Falta la revisión de la §3.7 (DFRA).
+- ~~En el Teorema 3(c), probar las condiciones de la rama y el caso α = 0~~: hecho en la §3.6 y revisado (revisión 3).
 - El inf con β = 1 y "≤ m₂" es trivial (Exp(1)); el caso con "=" ya está hecho.
 - DFRA y otras nociones de envejecimiento.
 
-## 3.6 Prueba de las condiciones de régimen del Teorema 3(c), para todo α ≥ 0 [D, sin revisión]
+## 3.6 Prueba de las condiciones de régimen del Teorema 3(c), para todo α ≥ 0 [D] revisado (revisión 3, 7918034)
 
 Esta sección se agregó después de enviar la §3.3 a revisión, y no modifica la §3.3. Pasa el Teorema 3(c) de [N] a [D] e incluye α = 0. La enunciamos así:
 
@@ -330,6 +334,62 @@ Así, si α > 0, F(T) < 0, y existe un primer cero t₁ ∈ (0, T). Por lo tanto
 **Chequeo [N].** `experimentos/exp08_inf_alfa0.py` (salida `exp08_salida.txt`) compara las fórmulas de (c′) con la reducción 1-D del inf. Hay 9 pares (α,β), cuatro de ellos con α = 0, y 7 valores de m₂ entre 2,05 y 1000. La diferencia máxima es 1,1·10⁻⁷.
 
 En `exp07`, los 25 "sin rama" con α = 0 son exactamente los β con y_β ≤ 1, para los que (c′) dice que no hay régimen mixto. Las fallas con α = 0,02 vienen de la resolución de la grilla.
+
+## 3.7 DFRA con media dada: Teorema 4 [D, N, sin revisión]
+
+Esta sección reemplaza el esbozo de DFRA de la §2, que la revisión 1 marcó por el problema de los rayos con átomo y hueco.
+
+**Convención.** F (en ℝ₊) es **DFRA** si Λ(x)/x es no creciente en x > 0, con Λ := −ln F̄. Se admite un átomo en 0 (Λ(0+) > 0). También se admiten tramos planos de Λ, es decir huecos en el soporte, porque DFRA no los prohíbe. Lo que sí prohíbe son los saltos hacia arriba de Λ en x > 0. Si se exige densidad, los extremos de abajo no se alcanzan, pero se aproximan.
+
+**Lema A (representación) [D].** Sean g(y) := F^{-1}(1−e^{−y}) (cuantil izquierdo, continua por izquierda y no decreciente) e Y ~ Exp(1). Entonces X =_d g(Y), y
+
+F es DFRA ⟺ g(y)/y es no decreciente en y > 0.
+
+*Prueba.* Como g es continua por izquierda, {y : g(y) ≤ x} = [0, Y_x], así que F(x) = 1 − e^{−Y_x} y Λ(x) = Y_x = sup{y : g(y) ≤ x}.
+
+(⇒) Sean 0 < y₁ < y₂ y x_i := g(y_i). Si x₁ = 0 no hay nada que probar. Si x₁ > 0:
+- Para x' < x₁ vale Λ(x') < y₁. Por DFRA, Λ(x) ≤ xΛ(x')/x' < xy₁/x' para x ≥ x', y haciendo x' ↑ x₁ queda Λ(x) ≤ xy₁/x₁ para x > x₁.
+- Entonces Λ(x) < y₂ para todo x < z := x₁y₂/y₁: si x ≥ x₁ por lo anterior, y si x < x₁ porque Λ(x) < y₁.
+- Por lo tanto g(y₂) ≥ z, es decir g(y₂)/y₂ ≥ g(y₁)/y₁.
+
+(⇐) Sean 0 < x₁ < x₂ e Y₂ := Λ(x₂) < ∞. Se puede suponer que X no es ≡ 0, y entonces g → ∞.
+- Sea y < x₁Y₂/x₂. Como el conjunto {g ≤ x₂} es [0, Y₂], para y'' ∈ (y, Y₂] con g(y'') ≤ x₂ vale g(y) ≤ y·g(y'')/y'' ≤ yx₂/y''.
+- Eligiendo y'' cerca de Y₂, eso es ≤ x₁. Así Λ(x₁) ≥ y.
+- Tomando sup sobre y queda Λ(x₁) ≥ x₁Λ(x₂)/x₂. □
+
+**Cono.** Sea h := g/y, que es no decreciente, continua por izquierda y ≥ 0, así que h(y) = μ([0, y)) con μ ≥ 0. Entonces g = ∫ k_c μ(dc), con los **rayos** k_c(y) := y·1{y > c}.
+- La ley de k_c(Y) es un átomo 1−e^{−c} en 0 más c + Exp(1) con probabilidad e^{−c}: un átomo y un hueco (0, c). Es DFRA por el Lema A, y además se ve directamente: Λ = c en (0,c] y Λ(x) = x después.
+- E k_c(Y) = (1+c)e^{−c}.
+- RVaR(k_c) =: S(c), con S(c) = κ si c ≤ y_α, S(c) = [(1+c)e^{−c} − (1−β)(1+y_β)]/(β−α) si y_α ≤ c < y_β, y S(c) = 0 si c ≥ y_β.
+- Por Fubini, RVaR(g) = ∫ s(c) π(dc), con π := (1+c)e^{−c}μ(dc), que es una probabilidad cuando la media es 1, y s(c) := e^{c}S(c)/(1+c).
+
+**Teorema 4.** Sea 0 ≤ α < β ≤ 1. Sobre las leyes DFRA con media 1:
+- **(a)** **sup RVaR_{α,β} = κ / ((1−α)(1+y_α)) = s(y_α).** Si β < 1 y α > 0, lo alcanza **sólo** la ley αδ₀ + (1−α)·ley de (y_α + E)/((1−α)(1+y_α)), con E ~ Exp(1): todo el α inferior va a 0, y la cola es una exponencial corrida. Con densidad no se alcanza, pero se aproxima. Si α = 0, el sup es κ, alcanzado por Exp(1).
+- **(b)** inf RVaR_{α,β} = 0 si β < 1, y = 1 + y_α (Exp(1)) si β = 1.
+
+*Prueba.*
+- En [0, y_α], s(c) = κe^{c}/(1+c), que es estrictamente creciente para c > 0.
+- En [y_α, y_β), s(c) = [1 − (1−β)(1+y_β)e^{c}/(1+c)]/(β−α), que es estrictamente decreciente y tiende a 0 en y_β.
+- s = 0 en [y_β, ∞).
+- Así max s = s(y_α), y el máximo es único si α > 0. Para (b), si β = 1 vale s ≥ 1 + y_α, con igualdad sólo en c = 0, porque s = e^{y_α} = 1/(1−α) ≥ 1 + y_α en [y_α, ∞).
+- Una ley con densidad tiene g continua, mientras que k_{y_α} salta en y_α. Por lo tanto π ≠ δ_{y_α}, y la desigualdad es estricta.
+- **Aproximación.** g_ε(y) := y·h_ε(y), con h_ε suave, estrictamente creciente, ≥ ε, y que converge a 1{y > y_α}. Así g_ε(Y) tiene densidad, es DFRA por el Lema A, y RVaR(g_ε) → s(y_α) por convergencia dominada, después de normalizar la media. □
+
+**Corolario.** Para ρ = ∫VaR_u m(du), con m ≥ 0 finita y ρ(Exp(1)) < ∞: sup_DFRA ρ = sup_c e^{c}ρ(k_c(Y))/(1+c), y lo mismo para el inf.
+
+**Controles.**
+- DFR ⊂ DFRA, así que el sup DFRA es ≥ max(κ, e^{κ−1}). En (0,9; 0,99) da 9,2253, contra 7,7426 para DFR.
+- β = 1: el sup es 1/(1−α), la cota trivial.
+- β ↓ α: sup VaR_α = y_α e^{y_α}/(1+y_α) = y_α/((1−α)(1+y_α)). Este valor no se alcanza, porque el rayo óptimo deja un átomo α exacto en 0 y el VaR izquierdo da 0; se aproxima con c ↑ y_α. Debería ser la inversa de la cota de confiabilidad DFRA con media dada de Sengupta (1994, doi:10.1017/s0021900200045332), que según su resumen cubre DFRA. **No lo verifiqué contra el artículo**, que está detrás de un muro de pago.
+
+**Numérico [N]** (`experimentos/exp09_dfra_media.py`, salida `exp09_salida.txt`):
+- **(1)** Un LP propio sobre g lineal a trozos con la restricción g_j/y_j no decreciente, sin usar rayos, da el sup a ≤ 5·10⁻³ en 6 pares (α,β), siempre por debajo. La diferencia viene de la grilla: el óptimo salta en y_α. El inf da 0.
+- **(2)** Leyes DFRA concretas: Weibull y Gamma con k < 1, y 8 mezclas al azar de rayos átomo + hueco, con cuantiles calculados desde la supervivencia. No hay violaciones, y max RVaR/sup = 0,95.
+
+**Novedad.**
+- Las cotas de confiabilidad para DFRA con media dada son clásicas (Sengupta 1994), así que el caso VaR muy probablemente también lo es.
+- La forma cerrada del sup de RVaR con 0 < α < β < 1 bajo DFRA no apareció en la búsqueda del 2026-12-03 (web y arXiv): sólo aparecen la fuente IFR y trabajos de estadísticos de orden para DFR/DFRA (arXiv:2002.03660).
+- La técnica es la misma que para DFR.
 
 ## 4. Novedad
 - arXiv (2026-12-03): no hay nada posterior sobre DFR combinado con RVaR, peor caso o distorsión. Los trabajos posteriores de Zou (2604.10657, 2609.*, 2610.37025) no tratan DFR.

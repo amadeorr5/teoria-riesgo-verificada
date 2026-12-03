@@ -1,0 +1,14 @@
+(1) LP sobre g con g(y)/y no decreciente, media 1
+  RVaR(0.5,0.9): formula sup=1.52472  LP sup=1.52374   LP inf=0.00000 (formula inf 0)
+  RVaR(0.9,0.99): formula sup=9.22533  LP sup=9.22050   LP inf=0.00000 (formula inf 0)
+  RVaR(0.8,0.95): formula sup=4.11456  LP sup=4.11414   LP inf=0.00000 (formula inf 0)
+  RVaR(0.3,0.6): formula sup=0.64287  LP sup=0.64231   LP inf=0.00000 (formula inf 0)
+  RVaR(0.0,0.7): formula sup=0.48401  LP sup=0.48401   LP inf=0.00000 (formula inf 0)
+  RVaR(0.95,0.999): formula sup=19.60039  LP sup=19.59926   LP inf=0.00000 (formula inf 0)
+(2) leyes DFRA concretas, media 1: max de RVaR/sup y min de RVaR
+  RVaR(0.5,0.9): sup=1.5247  max RVaR/sup=0.9082  min RVaR=0.0000  violaciones=0
+  RVaR(0.9,0.99): sup=9.2253  max RVaR/sup=0.8159  min RVaR=2.1709  violaciones=0
+  RVaR(0.8,0.95): sup=4.1146  max RVaR/sup=0.6426  min RVaR=0.5187  violaciones=0
+  RVaR(0.3,0.6): sup=0.6429  max RVaR/sup=0.9060  min RVaR=0.0000  violaciones=0
+  RVaR(0.0,0.7): sup=0.4840  max RVaR/sup=0.9540  min RVaR=0.0000  violaciones=0
+  RVaR(0.95,0.999): sup=19.6004  max RVaR/sup=0.9076  min RVaR=4.1095  violaciones=0

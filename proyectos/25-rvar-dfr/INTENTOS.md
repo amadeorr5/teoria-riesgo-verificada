@@ -43,3 +43,22 @@
 - Con el primer cero t₁ y c₁⁻ = y_β − t₁, Γ > 0 a la derecha de c₁⁻ y N₋(c₁⁻) > 0 (identidad Den − N = ED − D'(2E−2−c)). Con eso, la unicidad de (b) da la cobertura de los regímenes.
 - α = 0: F = (1−t)(1−β)(e^c−1−c), así que c₁⁻ = (y_β−1)_+. Los "sin rama" de exp07 eran exactamente los casos y_β ≤ 1, sin régimen mixto.
 - exp08: fórmulas contra 1-D a ≤ 1,1e-7 en 9 pares (4 con α = 0). En PRUEBA §3.6, sin tocar la §3.3, que está en revisión.
+
+## Intento 5 (2026-12-03): revisión 3 aplicada; DFRA
+- **Revisión 3 (7918034): todo correcto, incluida la §3.6.** Se aplicaron sus precisiones:
+  - α = 0 en la l. 255 (sí hay rama mixta si β > 1−1/e);
+  - D₋′ = −r′;
+  - en la §3.4, "tal cual" restringido fuera del régimen 1, donde el sup se alcanza con "=" y el maximizador no es único;
+  - "no se alcanza" sólo con α > 0;
+  - el Thm 4.4 de la fuente es sólo para el sup;
+  - W = W_≤.
+- **Nota.** Abstract corregido (κ > 1, el max(2, ·), "reduced"); recuadro con el estado real de las revisiones; "or g = y" en el Teorema 2(a); Teorema 3(c) probado con la §3.6; corolario TVaR restringido; "sup of TVaR"; la convención de Barlow–Proschan suavizada (no verificada contra BM64). **Apunte** actualizado igual.
+- **DFRA, sólo media (Teorema 4, §3.7).**
+  - Lema A: DFRA ⟺ g(y)/y no decreciente, con prueba en los dos sentidos.
+  - Los rayos son y1{y>c}, con átomo y hueco, y E = (1+c)e^{−c}.
+  - sup = κ/((1−α)(1+y_α)), con extremo único αδ₀ + cola (y_α + Exp(1)) reescalada; inf = 0.
+  - exp09: LP propio y leyes concretas.
+  - Sengupta (1994, doi:10.1017/s0021900200045332) da cotas de confiabilidad DFRA en función de la media, así que el límite VaR probablemente es clásico. No lo verifiqué contra el artículo.
+- **DFRA con segundo momento.**
+  - exp10 (SLSQP) y exp11 (1-D): soporte {0, y_α} para el sup y {0, y_β} para el inf.
+  - Argumento: ψ′ = ce^{−c}·[término monótono] en cada tramo, así que los extremos de ψ caen en {0, y_α, y_β}. Alcanza con chequear η ≥ 0 y el signo en el tercer punto (exp12).

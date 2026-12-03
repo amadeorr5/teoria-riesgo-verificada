@@ -6,11 +6,13 @@
 - **Media y segundo momento, β < 1: respondido.**
   - **Sup: Teorema 2 [D, N] revisado** (`revision_2.md`, 63fb513).
     - Tres regímenes: Teorema 1 si m₂ ≥ 2e^{κ−1}; (m₂/2)(κ − ln(m₂/2)) si 2e^{κ−2} ≤ m₂ ≤ 2e^{κ−1}; y un régimen mixto con tasa de falla de dos escalones, dado por una ecuación escalar.
-    - La unicidad de la raíz se probó después de la revisión (paso 10), sin revisión todavía.
+    - La unicidad de la raíz (paso 10) está revisada (revisión 3).
     - Con "= m₂", en el régimen 1 el sup no se alcanza.
-  - **Inf: Teorema 3**, sin revisión. El certificado y "W = 0 ⟺ m₂ ≥ 2/(1−β)" son [D]. Los regímenes, antes [N], están probados en la PRUEBA §3.6 para todo α ≥ 0 [D], con c₁⁻ dado por el primer cero de una F explícita (c₁⁻ = (y_β−1)_+ si α = 0).
-- **β = 1 (TVaR) con segundo momento:** corolario del Teorema 2 con κ = 1 + y_α. El inf es TVaR(Exp(1)) y no se alcanza. Sin revisión.
-- **En curso (2026-12-03):** DFRA (falla promedio decreciente) con el método de rayos y·1{y > c}.
+  - **Inf: Teorema 3 [D, N], revisado** (`revision_3.md`, 7918034). W = 0 ⟺ m₂ ≥ 2/(1−β). Los regímenes están probados para todo α ≥ 0 (§3.6).
+- **β = 1 (TVaR) con segundo momento:** revisado. El sup tiene los valores y regímenes del Teorema 2; en el régimen 1 el maximizador no es único y el sup se alcanza con "=". El inf es TVaR(Exp(1)), y no se alcanza si α > 0.
+- **DFRA (en curso, 2026-12-03).**
+  - Sólo media: Teorema 4 (§3.7) [D, N], sin revisión: sup = κ/((1−α)(1+y_α)), con el extremo α·δ₀ + cola exponencial corrida.
+  - Media y segundo momento: certificado KKT con soporte en {0, y_α} para el sup y en {0, y_β} para el inf. Es [N] por ahora.
 - **Abierto:** otras nociones de envejecimiento (NWU, NWUE, DMRL).
 - **Paquete:** nota en inglés (BORRADOR) y apunte en español en `nota/` y `apunte/`.
 **Inicio:** 2026-12-03
