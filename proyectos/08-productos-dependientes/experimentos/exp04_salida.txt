@@ -1,0 +1,6 @@
+s=0.45 fase1=0.179889 bloque=-0.000870 total=0.179019
+s=0.48 fase1=0.180238 bloque=-0.001216 total=0.179022
+s=0.50 fase1=0.180295 bloque=-0.001272 total=0.179023
+s=0.52 fase1=0.180248 bloque=-0.001225 total=0.179024
+
+[exited with code 0]
