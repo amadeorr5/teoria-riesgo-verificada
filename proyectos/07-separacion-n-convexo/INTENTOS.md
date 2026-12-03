@@ -34,3 +34,16 @@
 - **n = 8 [D, L].** 3 certificados exactos con N = 11, en 97 pares. El de val ≈ 0,044 está en `lean/ContraejemploN8.lean` (compila en unos 90 s).
 - **n = 5 y 7 [N].** Ningún certificado. Los candidatos del LP flotante con n = 5 se vuelven factibles al ampliar la grilla de Z hacia la izquierda. Si se fuerza Z ≥ 0, el 9 % de 100 pares queda infactible; con Z ≥ −1, ninguno. → **Conjetura 3 [C]:** 5.1 vale si n es impar y falla si n es par.
 - **Denuit–Liu–Meyer.** Busqué el DP LIDAM 2014040 (sin PDF abierto: RePEc apunta a research.dial.uclouvain.be y DIAL está restringido) y papers que lo citen (sólo Su et al.). Sigue **a verificar**.
+
+## Intento 6 (2026-12-02): n impar (prueba) y familia para n par
+- **Idea del coordinador para n impar: Z = X más un átomo lejano a la izquierda.**
+  - El átomo ε·δ_{−M} con ε M^d → Δ suma Δ al momento par d y O(1/M) a los demás. Por eso es el "Z óptimo" en el límite.
+  - Construirlo exacto choca con un hecho: H = G_Z − G_X tiene que ser no creciente con 0 ≤ H ≤ D. Esto obliga a sacar masa de la zona de X y a la vez a abrir lo que queda, para no bajar las colas.
+  - No llegué a una construcción exacta.
+- **Lo que sí quedó [D]: Teorema 4 (TEOREMA §6.1).** Si n es impar, ningún certificado de Farkas Ψ ≤ 0 en ℝ da val > 0. La cuenta es val = EΨ(X) + λ_d Δ − Σ ν D(s), con λ_d ≤ 0 porque d es par y Ψ ≤ 0 en −∞.
+  - Esto explica la paridad: con n par, λ_d ≥ 0, y los certificados de n = 4, 6 y 8 tienen todos λ_d > 0.
+  - Falta la dualidad sin salto para concluir que Z existe [C].
+- **Lema 5 (toque) [D], para cualquier n ≥ 4:** si D(t0) = 0, Z coincide con X en (t0, ∞). Si además X tiene un solo átomo en (−∞, t0], no existe Z.
+  - Busqué esa configuración con `exp10_toque.py` (n = 4, 5, 6) y no apareció: el LP de Y fue siempre infactible.
+- **Familia para n par con Y determinada** (Z forzada a ser Y): no sirve. El LP no encuentra X ≤_{n-wcx} Y que viole el orden (n−1)-cx (n = 4 y 6). No hay familia explícita todavía.
+- **n = 10 [D, L]:** 2 certificados con N = 13, en 54 pares. El índice 0 está en `lean/ContraejemploN10.lean`; sin subir `maxHeartbeats` daba timeouts.

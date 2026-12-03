@@ -70,16 +70,18 @@ $$E\Psi(Z)\ \ge\ \sum_k\ell_kEY^k+m_1E(X-\tfrac52)_+^2+m_2E(X-3)_+^2-\kappa_1E(t
 
 ## 4. Qué sigue
 
-- **$n\ge5$:** la misma búsqueda. Para $n$ impar, el orden $n$-cx no confina a $Z$ por abajo, así que el certificado tiene que usar otra cosa. **[pendiente]**
+- **$n\ge5$:** resuelto en §5–6. Con $n=6,8,10$ hay contraejemplos certificados en Lean. Con $n=5,7$ no se encontraron contraejemplos; el Teorema 4 muestra que con $n$ impar no hay certificado de Farkas.
 - **Conjetura 5.2** [D, sin certificado Lean adicional]. El paper define $X\le_{(n,m)\text{-cx}}Y$ por $\bar F_X^{[n]}\le\bar F_Y^{[n]}$ en $\mathbb R$ y $EX^k=EY^k$ para $k=1,\dots,m$. Así, $(3,2)$-cx $=$ 3-cx, $(4,3)$-cx $=$ 4-cx y $(4,2)$-cx $=$ 4-wcx. El mismo par refuta:
   - **5.2(1) con $(n,m)=(4,2)$ y 5.2(2) con $(n,k,m)=(4,3,2)$.** Ambas son literalmente la 5.1 con $n=4$ (observado en la revisión independiente).
   - **5.2(1) con $(n,m)=(4,1)$.** Vale $X\le_{(4,1)\text{-cx}}Y$, porque es más débil que 4-wcx. Supongamos que existiera la cadena $X\le_{(2,1)}Z_1\le_{(3,2)}Z_2\le_{(4,3)}Y$. Entonces $EZ_1^2=EZ_2^2=EY^2=EX^2$. Pero $X\le_{\text{cx}}Z_1$ con segundos momentos iguales implica $Z_1\overset d=X$: en efecto, $\int_{\mathbb R}(\bar F^{[2]}_{Z_1}-\bar F^{[2]}_X)=\tfrac12(\operatorname{Var}Z_1-\operatorname{Var}X)=0$ con integrando continuo $\ge0$, y $\bar F^{[2]}$ determina la ley. Así quedaría $X\le_{3\text{-cx}}Z_2\le_{4\text{-cx}}Y$, que no existe por el Teorema 1.
   - **5.2(2) con $(n,k,m)=(4,3,1)$.** Supongamos $X\le_{(3,1)}Z\le_{(4,3)}Y$. Entonces $EZ^2=EY^2=EX^2$, así que $X\le_{(3,2)}Z$, es decir $X\le_{3\text{-cx}}Z\le_{4\text{-cx}}Y$, imposible.
   - En cambio, **5.2(2) con $(4,2,1)$** no se refuta: $Z=X$ sirve.
 - **Denuit–Liu–Meyer (2014):** si su enunciado para $s=4$ coincide con 5.1 en variables no negativas (no pude leer el texto completo, que está detrás de un muro de pago), este contraejemplo también lo refuta. **[a verificar]**
-- Una **caracterización correcta** de la implicación "⇒": por ejemplo, si vale cuando $\operatorname{supp}X\subset[\min Y,\max Y]$. **[C]**
+- Una **caracterización correcta** de la implicación "⇒" para $n$ par: sigue abierta. La candidata $\operatorname{supp}X\subset[\min Y,\max Y]$ es **falsa** (Proposición 2, §5.1).
 
-## 5. Resultados posteriores (02/12/2026, **sin revisión independiente todavía**)
+## 5. Resultados posteriores (02/12/2026)
+
+**Revisiones independientes.** La 1ª ronda (`revision.md`, e54c697) cubre §1–2. La 2ª ronda (`revision_2.md`, 5b06e44) cubre §4–5: el par de §5.1, $n=6$, $n=8$, las reducciones de la Conj. 5.2 y el lema de confinamiento para $n$ par; también confirma que los archivos Lean son fieles. §6 todavía no fue revisada.
 
 Herramientas:
 - `experimentos/exp09_pipeline.py`, para $n$ general. Toma $X$ racional e $Y$ como vértice exacto del poliedro 4-wcx/$n$-wcx con Bernstein de grado $n-1$, filtra con el LP de $Z$ y busca un certificado de Farkas **global**:
@@ -116,6 +118,14 @@ Entonces:
 
 El certificado tiene $\mu$ en $t=\tfrac{11}2,\tfrac{23}4,\tfrac{29}4,\tfrac{15}2$, $\nu$ en $t=4$ y $\mathrm{val}\approx0{,}016$. Archivos: `exp09_cert_n6_libre_s3.json`, índice 7, y Lean `lean/ContraejemploN6.lean` (compila sin `sorry` en unos 80 s; axiomas estándar).
 
+### 5.2bis $n=8$ [D, L]
+
+En $\{0,\dots,11\}$ sean
+$$X=(\tfrac1{25},\tfrac1{20},\tfrac{13}{50},\tfrac1{100},0,\tfrac1{10},0,\tfrac1{100},\tfrac{51}{100},0,\tfrac1{50},0),$$
+$$Y=(\tfrac{621977}{22503950},\tfrac{1384513}{11251975},\tfrac{3182071}{33755925},\tfrac{214607}{1285940},0,0,0,\tfrac{269707}{1800316},\tfrac{16235623}{45007900},\tfrac{135549}{1800316},0,\tfrac{22471}{9644550}).$$
+Entonces $X\le_{8\text{-wcx}}Y$, con los momentos $1$–$6$ iguales, y no existe $Z$ con $X\le_{7\text{-cx}}Z\le_{8\text{-cx}}Y$. El certificado tiene $\mu$ en $t=\tfrac{13}2,7$, $
+u$ en $t=\tfrac{11}2$, $\lambda_7=\tfrac{36}{8897}$ y $\mathrm{val}\approx0{,}044$. Archivos: `exp09_cert_n8_libre_s1.json`, índice 1, y Lean `lean/ContraejemploN8.lean`.
+
 ### 5.3 $n$ par contra $n$ impar [N, C]
 
 **Búsquedas** (`exp08`: LP en punto flotante; `exp09`: exacta):
@@ -133,6 +143,62 @@ El certificado tiene $\mu$ en $t=\tfrac{11}2,\tfrac{23}4,\tfrac{29}4,\tfrac{15}2
 - Si $n$ es impar, sólo obliga a $Z\le\max Y$. Por abajo, $E(t-Z)_+^{n-1}\ge E(t-Y)_+^{n-1}$ no restringe nada.
 - Experimento con $n=5$ y $N=6$, sobre 100 pares: si se restringe artificialmente $Z\ge0$, el 9 % de los pares queda infactible. Con $Z\ge-1$, ninguno. La libertad de poner masa a la izquierda del soporte es justo lo que falta en el caso par.
 
+**Matiz (2ª revisión).** Con $n$ impar no hay cota de soporte por abajo, pero el momento $n-1$ (que es par) está fijo. Eso limita cuánta masa puede ir lejos a la izquierda: un átomo $arepsilon$ en $-M$ aporta $arepsilon M^{n-1}\le EY^{n-1}$.
+
 **Conjetura 3 [C].** La Conjetura 5.1 vale para todo $n$ impar y falla para todo $n$ par $\ge4$. Para $n=3$ es el Teorema 4.1 de Su et al.
 
 **Construcción para $n$ par general:** **[pendiente]**. Los ejemplos con $n=4,6,8$ (los tres en Lean) salen de la búsqueda; todavía no tengo una familia explícita.
+
+## 6. Por qué la paridad importa (02/12/2026, **sin revisión independiente**)
+
+Notación: $d=n-1$, $\Delta=EY^d-EX^d\ge0$, $D(t)=E(Y-t)_+^d-E(X-t)_+^d\ge0$, y $G_W(t)=E(W-t)_+^d$.
+
+### 6.1 Con $n$ impar no hay certificados de Farkas [D]
+
+**Teorema 4.** Sean $n\ge3$ impar (así $d$ es par) y $X\le_{n\text{-wcx}}Y$. Tomemos cualquier
+$$\Psi(z)=\sum_{k=0}^{d}\lambda_kz^k+\sum_j\mu_j(z-t_j)_+^{d-1}-\sum_j\nu_j(z-s_j)_+^{d},\qquad \mu_j,\nu_j\ge0,$$
+con finitos términos, tal que $\Psi\le0$ en todo $\mathbb R$. Entonces
+$$\mathrm{val}:=\sum_k\lambda_kEY^k+\sum_j\mu_jE(X-t_j)_+^{d-1}-\sum_j\nu_jE(Y-s_j)_+^{d}\ \le\ 0.$$
+Es decir: el tipo de certificado que refuta la conjetura para $n=4,6,8,10$ **no puede existir** si $n$ es impar.
+
+*Prueba.*
+1. Restando $E\Psi(X)$ y usando que los momentos de orden $0,\dots,d-1$ coinciden:
+$$\mathrm{val}=E\Psi(X)+\lambda_d\Delta-\sum_j\nu_jD(s_j).$$
+2. $E\Psi(X)\le0$, porque $\Psi\le0$.
+3. $\nu_jD(s_j)\ge0$, porque $D\ge0$.
+4. Para $z<\min_j\min(t_j,s_j)$ todas las partes positivas se anulan, y queda $\Psi(z)=\sum_k\lambda_kz^k$. Como $d$ es par, si $\lambda_d>0$ entonces $\Psi(z)\to+\infty$ cuando $z\to-\infty$, lo que contradice $\Psi\le0$. Por lo tanto $\lambda_d\le0$, y $\lambda_d\Delta\le0$.
+
+Sumando los tres términos, $\mathrm{val}\le0$. $\square$
+
+**Contraste con $n$ par.** Ahí $d$ es impar, así que $\Psi\le0$ en $-\infty$ obliga a $\lambda_d\ge0$, y el término $\lambda_d\Delta>0$ es justamente la fuente de $\mathrm{val}>0$. Los cuatro certificados en Lean lo confirman:
+- $n=4$: el término $-300(\tfrac{51}{50}-z)_+^3$ aporta $+300$ al coeficiente de $z^3$, que queda en $\approx299{,}8$;
+- $n=4$ con la condición de soporte: $\lambda_3=\tfrac{347}{4999}$;
+- $n=6$: $\lambda_5=\tfrac{167}{9287}$;
+- $n=8$: $\lambda_7=\tfrac{36}{8897}$.
+
+Todos son $>0$. Para que $\lambda_d>0$ sea compatible con $\Psi\le0$ hace falta el confinamiento $Z\ge\min Y$, que es exactamente el mecanismo del Lema 2.
+
+**Lo que el Teorema 4 no da** **[C]**. Que no exista ningún certificado no implica todavía que $Z$ exista. Pasar de una cosa a la otra requiere un teorema de dualidad sin salto para este problema semi-infinito, con $Z$ no acotada por abajo. La intuición del Teorema 4 es que el "$Z$ óptimo" es $X$ más una masa infinitesimal en $-\infty$ que aporta $\Delta$ al momento $d$: el término $\varepsilon\,\delta_{-M}$ con $\varepsilon M^d\to\Delta$ suma $\Delta$ al momento par $d$ y $O(M^{-1})$ a los demás. Si ese ínfimo no se alcanza, podría haber huecos de dualidad.
+- Numéricamente [N], con $n=5$, el LP de $Z$ con $Z\ge-1$ fue factible en todos los pares probados. Hay pares en los que $Z$ necesita salir por abajo del soporte, pero no hasta $-\infty$.
+- **Pendiente:** probar la existencia, por ejemplo así: (i) en $[-M,b]$ el problema es compacto y vale la dualidad de Farkas con certificados en $[-M,b]$; (ii) adaptar el paso 4 de la prueba a $[-M,b]$ con $M$ grande, que es donde está la dificultad.
+
+### 6.2 Lema del toque (cualquier $n\ge4$) [D]
+
+**Lema 5.** Sea $Z$ cualquier variable con $X\le_{(n-1)\text{-cx}}Z\le_{n\text{-cx}}Y$, y sea $H=G_Z-G_X$. Entonces:
+- $H$ es no creciente, $0\le H\le D$, $H(-\infty)=\Delta$ y $H(+\infty)=0$;
+- si $D(t_0)=0$, entonces $Z$ y $X$ tienen la misma ley en $(t_0,\infty)$, y $\sigma=P_Z-P_X$ vive en $(-\infty,t_0]$, con $\sigma^-\le P_X$, momentos $0,\dots,d-1$ nulos y momento $d$ igual a $\Delta$;
+- en particular, si $\Delta>0$, $D(t_0)=0$ y $P_X$ restringida a $(-\infty,t_0]$ es a lo sumo un átomo, **no existe $Z$**.
+
+*Prueba.*
+1. **$H$ es no creciente.** $-H'(t)/d=E(Z-t)_+^{d-1}-E(X-t)_+^{d-1}\ge0$, por el orden $(n-1)$-cx.
+2. **Límites.** Para $t$ por debajo de ambos soportes, $H(t)=E(Z-t)^d-E(X-t)^d=EZ^d-EX^d=\Delta$, porque los momentos $1,\dots,d-1$ coinciden. Además $H(+\infty)=0$. Como $H$ es no creciente, $H\ge0$.
+3. **$H\le D$.** Equivale a $G_Z\le G_Y$, que es el orden $n$-cx.
+4. **Si $D(t_0)=0$.** Entonces $H(t_0)=0$, y por monotonía $H=0$ en $[t_0,\infty)$. Derivando $d$ veces, $\bar F_Z=\bar F_X$ en $(t_0,\infty)$.
+5. **Propiedades de $\sigma$.** Por el paso 4, $\sigma$ no tiene masa en $(t_0,\infty)$. Además $\sigma^-\le P_X$, porque $P_Z\ge0$. Sus momentos de orden $0,\dots,d-1$ se anulan porque los de $Z$ y $X$ coinciden, y su momento $d$ es $\Delta$.
+6. **Caso de un solo átomo.** Si $P_X|_{(-\infty,t_0]}=p\,\delta_{x_1}$, entonces $\sigma=\rho-\alpha\delta_{x_1}$ con $\rho\ge0$, y $\rho$ tiene masa, media y segundo momento iguales a los de $\alpha\delta_{x_1}$ (se usa $d-1\ge2$). Una medida positiva con varianza nula es un átomo, así que $\rho=\alpha\delta_{x_1}$ y $\sigma=0$. Eso contradice $\Delta>0$. Si $P_X|_{(-\infty,t_0]}=0$, entonces $\sigma\ge0$ con masa 0, y otra vez $\sigma=0$. $\square$
+
+[N] Busqué pares con esa configuración: $X$ con un solo átomo por debajo de $t_0$, $D(t_0)=0$ y $X\le_{n\text{-wcx}}Y$, para $n=4,5,6$ y $t_0$ entero, con $Y$ en enteros o semienteros (`exp10_toque.py`). El LP de $Y$ fue **siempre infactible**. Parece que la configuración no existe, aunque no lo probé.
+
+### 6.3 Familia explícita para todo $n$ par: **no lograda** [pendiente]
+- **Lo que no funciona** [N]. Con $Y$ "determinada" en $[\min Y,\max Y]$ (en la frontera del espacio de momentos, como dos átomos en los extremos con $n=4$, o tres átomos con $n=6$), $Z$ queda forzada a ser $Y$. Pero entonces el LP no encontró ningún $X\le_{n\text{-wcx}}Y$ que viole $X\le_{(n-1)\text{-cx}}Y$: la violación máxima fue $\approx10^{-13}$.
+- **Lo que hay.** Contraejemplos certificados con $n=4,6,8$ (Lean), y con $n=10$ (`exp09_cert_n10_libre_s1.json`, índice 0; Lean `lean/ContraejemploN10.lean`, sin `sorry`, con `maxHeartbeats` en 4000000; unos 2 min). Todos salen de la misma tubería.

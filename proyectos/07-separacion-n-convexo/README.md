@@ -1,6 +1,6 @@
 # 07 — Separación para el orden n-convexo débil: contraejemplo con n = 4
 
-**Estado:** El contraejemplo con n = 4 está demostrado, certificado en Lean sin `sorry` y con revisión independiente (`revision.md`, e54c697). El 02/12/2026 se agregaron, todavía sin revisión independiente:
+**Estado:** El contraejemplo con n = 4 está demostrado, certificado en Lean sin `sorry` y con revisión independiente (`revision.md`, e54c697). El 02/12/2026 se agregaron resultados (revisados en una 2ª ronda, `revision_2.md`, 5b06e44, salvo TEOREMA §6):
 - contraejemplos con n = 6 y n = 8 (Lean);
 - la refutación de la "corrección" supp X ⊂ [min Y, max Y] (Lean);
 - casos de la Conj. 5.2;
@@ -39,8 +39,10 @@ Con n = 2 es la separación clásica, y con n = 3 la prueban ellos. Para n ≥ 4
   El caso (4,2,1) de 5.2(2) no se refuta: Z = X sirve.
 - **n = 6 [D, L]:** también es contraejemplo (`lean/ContraejemploN6.lean`).
 - **n = 8 [D, L]:** 3 certificados exactos (`exp09_cert_n8_libre_s1.json`); uno en `lean/ContraejemploN8.lean`.
+- **n = 10 [D, L]:** `lean/ContraejemploN10.lean`.
+- **n impar, Teorema 4 [D] (TEOREMA §6, sin revisar):** ningún certificado de Farkas sirve si n es impar. La existencia de Z sigue sin probarse.
 - **supp X ⊂ [min Y, max Y] no alcanza [D, L]:** hay un contraejemplo con n = 4 (`lean/Casco.lean`). El de n = 6 también cumple esa condición.
-- **n impar [N, C]:** con n = 5 y n = 7 no apareció ningún contraejemplo en unos 2700 pares. Con n impar, Z puede poner masa a la izquierda del soporte, y si se le prohíbe aparecen pares infactibles. Conjetura: 5.1 vale si n es impar y falla si n es par ≥ 4.
+- **n impar [N, C]:** con n = 5 y n = 7 no se encontraron contraejemplos (unos 2650 pares). Públicamente sólo se afirma eso. Con n impar, Z puede poner masa a la izquierda del soporte, y si se le prohíbe aparecen pares infactibles. Conjetura: 5.1 vale si n es impar y falla si n es par ≥ 4.
 - **Denuit–Liu–Meyer 2014:** sigue inaccesible (muro de pago; el DP 2014040 de LIDAM no tiene PDF abierto; dial.uclouvain.be está restringido). Queda **a verificar**.
 - **Herramientas:** `experimentos/exp09_pipeline.py` (búsqueda exacta y certificado global para n general) y `experimentos/gen_lean_general.py` (Lean automático).
 

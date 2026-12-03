@@ -56,6 +56,7 @@ import Mathlib
 open MeasureTheory
 
 namespace SepNConvexo.{nombre}
+{"set_option maxHeartbeats 4000000" if d >= 8 else ""}
 
 noncomputable def pp (x : ℝ) : ℝ := max x 0
 lemma pp_nonneg (x : ℝ) : 0 ≤ pp x := le_max_right _ _
