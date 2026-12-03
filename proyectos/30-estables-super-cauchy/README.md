@@ -1,6 +1,6 @@
 # 30 — Estables positivas y la clase super Cauchy (radar R32)
 
-**Estado:** Reclamado (2026-12-03). En curso.
+**Estado:** Conjetura de Müller **refutada** [D, asistido por computadora: certificado con aritmética de intervalos para α = 24/25 y 97/100]. Umbral numérico α* ≈ 0,95534 [N]. Lévy (α = 1/2) es super Cauchy [D]. Para α ≤ 1/2, reducción a la hipótesis (M) [D + N]. Sin revisión. Ver `PRUEBA.md`.
 **Inicio:** 2026-12-03
 
 ## Enunciado

@@ -1,0 +1,6 @@
+alpha 0.1: min Q en s en [1e-3,1e6] = 0.9256093 (s = 1.0e+6, G = 0.79011)
+alpha 0.3: min Q en s en [1e-3,1e6] = 0.70028073 (s = 1.0e+6, G = 0.98785)
+alpha 0.5: min Q en s en [1e-3,1e6] = 0.50000096 (s = 1.0e+6, G = 0.99944)
+alpha 0.7: min Q en s en [1e-3,1e6] = 0.3 (s = 1.0e+6, G = 0.99998)
+alpha 0.9: min Q en s en [1e-3,1e6] = 0.098075744 (s = 3.5481, G = 0.95467)
+alpha 0.95: min Q en s en [1e-3,1e6] = 0.016676041 (s = 1.5849, G = 0.92202)
