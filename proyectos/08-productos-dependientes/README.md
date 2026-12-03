@@ -1,6 +1,6 @@
 # 08 — Cotas exactas de E[X₁⋯X_d] cuando falla la paridad, y marginales discretas
 
-**Estado:** En curso (02/12/2026). Teorema 1 (marginales de signo ±1) demostrado en papel y verificado por LP. El caso continuo con falla de paridad está en exploración numérica.
+**Estado:** En curso (02/12/2026). Teorema 1 (marginales de signo ±1) demostrado en papel y verificado por LP. Teorema 2 [D, N]: valor exacto de M₃ ≈ 0,1790246689 con marginales idénticas y θ = −1, con certificado dual (las "tres patas" puras quedaron refutadas). θ general: la misma forma vale numéricamente para θ ≤ −0,7 y cambia con θ ≥ −0,5.
 **Inicio:** 2026-12-02 (radar R16)
 
 ## Enunciado
