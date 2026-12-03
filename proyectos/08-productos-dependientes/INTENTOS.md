@@ -14,3 +14,9 @@
 - El potencial dual queda determinado por las patas y viola la desigualdad (≈ −8,6·10⁻⁴ cerca de la unión). No es óptimo.
 - Dos fases (patas hasta u = s más LP en el bloque negativo, con valor exacto de un plan válido): M₃ ≥ 0,179024 (`exp04`). Refutación [N].
 - Conjetura refinada [C]: en el bloque negativo, la estructura de Wang–Wang (producto constante más una cola). Certificación pendiente.
+
+## Intento 4 (2026-12-02): valor exacto con θ = −1 (Teorema 2)
+- Las patas son la "cola" de Wang–Wang en escala log|x|. El bloque central, con cuantiles [s, 1 − s/2], es log-mezclable con producto −κ, κ = α²|β|. s* sale de la condición de media en el borde: s* ≈ 0,552437, M₃ ≈ 0,1790246689.
+- φ' se arma a trozos (pata, −κ/x, pata) y es continua en α y β. Los mínimos de g = Σφ − xyz son críticos, y con ψ = xφ' el sistema se reduce a ψ(x) = ψ(y) = ψ(z) = xyz. Se clasifican todos los puntos críticos: patas, superficie del bloque y (1,1,1). Entonces g ≥ 0.
+- Verificación por intervalos en `exp05`. Primal = dual con 40 dígitos.
+- θ general (`exp06`): la misma forma coincide con el LP para θ = −0,9 y −0,7. Para θ ≥ −0,5 no hay raíz: cambia el régimen.
