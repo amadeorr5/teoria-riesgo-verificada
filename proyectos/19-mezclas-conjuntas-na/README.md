@@ -8,7 +8,8 @@
 - **[D] Conjetura C falsa (Prop. 6, certificado exacto):** hay una 4-JM NA en {0,…,4} (suma 8, marginales iguales, 36 átomos racionales) cuyo simetrizado no es NA (covarianza 2,31e−4). La técnica de prueba de la fuente (simetrizar) no se extiende a NA.
 - [D] Para esa F sí existe una JM intercambiable NA (Prop. 7), así que no es contraejemplo a la pregunta.
 - [N] En {0,1,2}, {0,1,2,3} (n = 4) y {0,1,2} (n = 5, tipo (2,3)), el simetrizado de las JM NA halladas sigue siendo NA. La violación necesita al menos 5 valores.
-- **Pregunta del paper: sigue abierta.** Ninguna F probada está en N∖E [N].
+- [D] Prop. 8: con n = 4 y soporte {0,1,3} (o {0,2,3}), F es completamente mixable pero no admite ninguna JM NA si F(0) < 12/25 (covarianza ≥ w(24−25w)/36).
+- **Pregunta del paper: sigue abierta.** Ninguna F probada está en N∖E [N]. En todo lo probado, N = E. Ronda cerrada el 03/12; ver INTENTOS, intento 4.
 **Inicio:** 2026-12-03 (radar R7)
 
 ## Enunciado

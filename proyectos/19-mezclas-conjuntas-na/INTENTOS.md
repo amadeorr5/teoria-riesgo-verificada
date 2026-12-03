@@ -62,3 +62,22 @@
   - Con n = 4 hicieron falta 5 valores para ver la falla, así que lo natural es probar n = 5 con 5 o 6 valores.
 - **`exp16`** (JM NA extremas + `exp11` para e(F)): 4 muestras en {0,1,2,3} con c = 6, todas con e(F) = 0. Cortado por lentitud, porque la CPU estaba compartida con las corridas del Proyecto 02.
 - Ninguna corrida mía quedó viva.
+
+## Intento 4 (2026-12-03): la pregunta de fondo en n = 4 (F ∈ N∖E)
+- **Pedido.** Para F concretas, decidir si hay una JM intercambiable NA. Por instrucción del coordinador, a lo sumo 2 procesos.
+- **`exp17`.** F al azar en el politopo de medias, con c = 6 en {0,1,2,3}.
+  - Las F con soporte completo tienen siempre e(F) = 0, es decir, están en E [N].
+  - Las F "fuera de E" tienen un hueco ({0,1,3} o {0,2,3}).
+- **`exp19`/`exp19b` y Prop. 8 [D].** Con soporte {0,1,3} toda JM tiene una estructura explícita: una partición de K₄ con pesos (q_1, q_2, q_3).
+  - Si w < 24/25 no hay ninguna JM NA: Cov ≥ w(24−25w)/36 > 0. Entonces esas F tampoco están en N, y no son contraejemplos.
+  - La familia de las JM es un triángulo; la grilla fina confirma que el mínimo de la peor covarianza es el valor intercambiable.
+- **`exp18`.** Vecinos de la F de la Prop. 6 (ε = 0,03): el único que llegó a terminar tiene e(F) = 0. Cortado por CPU.
+- **Estado.**
+  - En todo lo probado, N = E.
+  - No hay prueba de una razón estructural. La idea de mezclar órbitas como en la Prop. 7 funciona caso por caso (los pesos salen de una búsqueda), pero no tengo un criterio general.
+  - JP83 da una familia suficiente: el producto condicionado con r log-cóncava es NA e intercambiable. Por el argumento de familia exponencial alcanza a las F cuyo "tilting" de máxima entropía es log-cóncavo. Pero hay F en E fuera de esa familia (por ejemplo, F con poca masa en el centro, `exp01`).
+- **Siguiente, si se retoma:**
+  - n = 5 con 5 o 6 valores;
+  - certificar exactamente E para familias con soporte completo;
+  - buscar un argumento de que E es la intersección de N con algún conjunto explícito.
+- Se cerró la ronda y se pasó a otro ítem del PLAN, por indicación del coordinador.

@@ -1,0 +1,1 @@
+muestra 0: F=[0.0009 0.6655 0.     0.     0.3336] no es CM en este soporte

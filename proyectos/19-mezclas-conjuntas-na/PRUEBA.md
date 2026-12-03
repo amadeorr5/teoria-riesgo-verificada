@@ -77,3 +77,29 @@ Sea X una JM con marginales iguales, varianza σ² y n = 4. Sean A = {1,2} y B =
 **Lectura.** La prueba de la Prop. 2 de la fuente (y la de n ≤ 3) simetriza. Para NA con n ≥ 4 ese camino no sirve en general: la simetrización de una JM NA puede no ser NA. La pregunta de la fuente puede seguir teniendo respuesta afirmativa con otra construcción.
 
 **Prop. 7 [D, exacto].** Para esa misma F hay una JM intercambiable NA (`exp12`). Es la mezcla de las ocho leyes de órbita con suma 8, con pesos racionales explícitos. Su peor covarianza exacta es 0. Entonces esta F **no** es un contraejemplo a la pregunta de Koike–Lin–Wang: lo que falla es la simetrización, no la existencia.
+
+## 7. Marginales completamente mixables sin ninguna JM NA [D]
+**Prop. 8.** Sean n = 4 y F con soporte en {0,1,3}, con F(0) = w/2, F(1) = 3(1−w)/4 y F(3) = w/2 + (1−w)/4, donde 0 < w < 1. Toda F con soporte en {0,1,3} y media 3/2 es de esta forma.
+- F es 4-completamente mixable.
+- Si w < 24/25, F no admite **ninguna** 4-JM NA (intercambiable o no).
+
+*Prueba.*
+- **Forma de las JM.** Una JM con valores en {0,1,3} y suma 6 sólo toma permutaciones de (3,3,0,0) y de (3,1,1,1).
+  - Que P(X_i = 1) sea igual para todo i obliga a que el 3 de (3,1,1,1) caiga en cada lugar con la misma probabilidad (1−w)/4. Aquí w es la probabilidad total de (3,3,0,0).
+  - Los pesos de (3,3,0,0), vistos como pesos en las aristas de K₄ (el par de lugares de los 3), tienen todos los grados iguales, porque P(X_i = 3) no depende de i. En K₄ eso obliga a pesos iguales en aristas opuestas.
+  - Entonces la JM elige con probabilidades (q_1, q_2, q_3) una partición {P, Pᶜ} en dos pares, y pone los 0 en P o en Pᶜ con probabilidad 1/2 cada uno.
+  - Existe: por ejemplo, la intercambiable con q = (1/3, 1/3, 1/3).
+- **La covarianza positiva.** Sea {P, Pᶜ} la partición con q mínimo, de modo que q ≤ 1/3. Sea G_P = {ninguna coordenada de P vale 0}, que es creciente en X_P.
+  - P(G_P ∩ G_{Pᶜ}) = P(el vector es (3,1,1,1)) = 1 − w.
+  - P(G_P) = P(G_{Pᶜ}) = (1 − w) + wq/2.
+  - Por lo tanto Cov(1_{G_P}, 1_{G_{Pᶜ}}) = (1−w) − (1−w+wq/2)² ≥ (1−w) − (1 − 5w/6)² = w(24 − 25w)/36 > 0. □
+- **Numérico.** Lo mismo vale por reflexión para el soporte {0,2,3}. Coincide con `exp19` y `exp19b`: el mínimo de la peor covarianza sobre todas las JM es exactamente el valor intercambiable w(24−25w)/36 (por ejemplo, 0,1597 en w = 1/2).
+
+**Lectura.**
+- La pregunta de la fuente es no trivial justamente porque existen F completamente mixables sin JM NA.
+- En todos los F "fuera de E" que encontró el muestreo (`exp17`), la marginal tiene un hueco en el soporte ({0,1,3} o {0,2,3}), y por la Prop. 8 tampoco están en N.
+- En todos los F con soporte completo que se probaron hay una JM intercambiable NA [N]:
+  - `exp17`: {0,1,2,3}, 6 muestras con soporte completo;
+  - `exp16`;
+  - `exp18`: vecinos de la F de la Prop. 6;
+  - `exp11` y `exp12`.
