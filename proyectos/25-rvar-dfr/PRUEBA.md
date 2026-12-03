@@ -605,7 +605,7 @@ El óptimo del LP (F) en (0,9; 0,99) tiene exactamente la forma rampa–meseta (
 - (C2) En general, sup_NWU es el máximo sobre la familia rampa–meseta, y vale sup_DFRA cuando b/a es grande (por ejemplo, b ≥ 3a en los pares probados).
 Ninguna de las dos está probada. Una prueba necesita una cota superior que use la superaditividad entre bloques [ka, (k+1)a), algo que la relajación por grilla sólo ve en el límite.
 
-## 3.11 NWU: el régimen de la geométrica, Teorema 8 [D] (2026-12-03, sin revisión)
+## 3.11 NWU: el régimen de la geométrica, Teorema 8 [D] revisado (revisión 7) (2026-12-03)
 
 Notación de la §3.10: q = 1 − α, r = 1 − β, a = y_α, b = y_β, X = g(Y) con g no decreciente y superaditiva, g(0) = 0, E g(Y) = 1, y se admite átomo en 0. Se quiere el sup de N(g)/M(g), con N(g) = ∫_a^b g e^{−y} dy/(β−α) y M(g) = ∫_0^∞ g e^{−y} dy.
 
@@ -619,7 +619,7 @@ Equivalencias: β ≤ β* ⟺ (q − r)(1+q) ≤ q(1−q)². Además 1 − β* =
 
 ### Prueba de (a): un certificado dual explícito
 
-*Paso 1 (dualidad elemental).* Si g ≥ 0 es no decreciente con g(0) = 0, entonces g(y) = ∫_{(0,∞)} 1{y ≥ t} dg(t) (versión continua por derecha; con la otra versión se usa 1{y > t} y todo sigue igual, porque C tiene límites laterales y se controla por los dos lados). Sea ν ≥ 0 una medida finita sobre pares (k, s), con k ≥ 2 entero y s > 0. La superaditividad iterada da g(ks) ≥ k g(s). Por Fubini:
+*Paso 1 (dualidad elemental).* Si g ≥ 0 es no decreciente con g(0) = 0, también vale g(0+) = 0: con L = g(0+), la superaditividad g(2y) ≥ 2g(y) da L ≥ 2L, así que L = 0 (revisión 7, R1). Entonces g(y) = ∫_{(0,∞)} 1{y ≥ t} dg(t) (versión continua por derecha; con la otra versión se usa 1{y > t} y todo sigue igual, porque C tiene límites laterales y se controla por los dos lados). Sea ν ≥ 0 una medida finita sobre pares (k, s), con k ≥ 2 entero y s > 0. La superaditividad iterada da g(ks) ≥ k g(s). Por Fubini:
 - V·M(g) − N(g) = ∫ (V e^{−t} − W(t)) dg(t), con W(t) = ∫_t^∞ e^{−y} 1[a,b)(y) dy/(β−α);
 - ∫ Φ(t) dg(t) = ∫ν [k g(s) − g(ks)] ≤ 0, con Φ(t) = ∫ν(dk,ds) [k·1{s ≥ t} − 1{ks ≥ t}].
 Entonces V·M(g) − N(g) = ∫ C dg − ∫ Φ dg ≥ ∫ C dg, con C(t) = V e^{−t} − W(t) + Φ(t). Si C ≥ 0 en (0, ∞), N ≤ V·M. (La integrabilidad vale: en el Paso 2, ∫ν g(ks) = Σ_k w_k E[g(ka+Z)] ≤ const·M(g).)
@@ -646,14 +646,15 @@ Entonces V·M(g) − N(g) = ∫ C dg − ∫ Φ dg ≥ ∫ C dg, con C(t) = V e^
 *Observaciones.*
 - (i) C = 0 en todo t ≥ 2a y en t = a: es la holgura complementaria con la escalera g = ⌊y/a⌋.
 - (ii) La medida ν es la descomposición del bloque: la k-tupla suma ka + Z, con ka + Z ~ Y | {K = k}. Las tuplas son aditivas para la escalera: k(a + Z/k) = ka + Z < (k+1)a.
-- (iii) Si se exige P(X > 0) = 1, el sup es el mismo (se acerca con ε·Y + (1−ε)·geométrica, que sigue siendo NWU porque la suma de superaditivas lo es), pero no se alcanza. No lo probé en detalle.
+- (iii) Si se exige P(X > 0) = 1, el sup es el mismo (se acerca con ε·Y + (1−ε)·geométrica, que sigue siendo NWU porque la suma de superaditivas lo es), pero no se alcanza. La aproximación sin átomo y con densidad está verificada en la revisión 6 (chequeos G8 y G8′).
+- (iv) La prueba sólo usa g(ks) ≥ k·g(s) en tuplas iguales. Por eso la cota N ≤ V·M vale en la clase más grande de las g no decrecientes, con g(0+) = 0, que cumplen g(kx) ≥ k·g(x) para todo k ≥ 2 entero; la geométrica sigue dando la igualdad (revisión 7, R2).
 
 ### Prueba de (b): una perturbación de la escalera
 
 Si b > 2a, la geométrica ya da más que α/(1−α): con probabilidad q² vale K ≥ 2, así que su VaR vale 2(1−q)/q en (1 − q², β). Queda el caso b ≤ 2a, y ahí sirve t ≤ b − a. Con c = 1 en la familia rampa–meseta de la §3.10 (pendiente 1, meseta en 1 + t), el miembro g_t es superaditivo, y en los bloques k ≤ 1/t + 1 vale g_t(ka + z) = k + min(z, kt): el término j = k del máximo es ése, y los j < k valen a lo sumo (k−1)(1+t) ≤ k. Los bloques con k > 1/t pesan O(q^{1/t}/t). Con N₀ = q − r y M₀ = q/(1−q), si t ≤ b − a:
 - N(g_t)(β−α) = (q − r) + q[(1 − e^{−t}) − t r/q] = (q − r) + t(q − r) − q t²/2 + O(t³);
 - M(g_t) = Σ_k q^k [k(1−q) + (1 − e^{−kt}) − kt q] + O(q^{1/t}) = M₀ + t q/(1−q) − (t²/2) q(1+q)/(1−q)³ + O(t³).
-El primer orden se cancela en el cociente (es neutro). Como se cancela exactamente, las correcciones del denominador son de tercer orden, y queda
+Normalizados, N(g_t)(β−α)/(q−r) = 1 + t − A t² + O(t³) y M(g_t)/M₀ = 1 + t − B t² + O(t³), con A = q/(2(q−r)) y B = (1+q)/(2(1−q)²). Tienen el mismo término lineal 1 + t, así que el cociente es 1 + (B − A)t² + O(t³) (revisión 7, R3), y queda
   RVaR(g_t) − α/(1−α) = (t²/2)·[(q − r)(1+q)/(1−q)² − q] / ((q − r)M₀) + O(t³),
 que es > 0 para t chico exactamente cuando β > β*. □
 
@@ -664,6 +665,7 @@ que es > 0 para t chico exactamente cuando β > β*. □
 - `exp18_teorema_nwu.py` (40 dígitos; salidas `exp18_salida.txt` y `exp18b_salida.txt`): en 14 pares, min H y min H_F son ≥ 0 si y sólo si β ≤ β* (por ejemplo, 2,6·10⁻⁷ en (0,9; 0,9736) y −1,2·10⁻⁶ en (0,9; 0,9737)); H − H_F ≥ 0; C(t), calculado directamente desde ν en (0, 6a], es ≥ −5·10⁻³⁴ cuando vale la condición, y |C| ≤ 10⁻³⁵ en t ≥ 2a. El desarrollo de (b) coincide con el cociente exacto: con t = 0,001, en (0,9; 0,98) da 4,846·10⁻⁷ frente a 4,861·10⁻⁷ predicho.
 
 ### Lo que queda abierto en NWU
+- El Teorema 8 cierra el intervalo de la §3.10 en (0,9; 0,95): ahí β = 0,95 ≤ β* = 0,97364, así que el sup es exactamente 9 (antes [9; 9,307]).
 - Para β > β*, el sup exacto. La conjetura C2 de la §3.10 (máximo de la familia rampa–meseta) sigue en pie, sin prueba.
 - En el límite β → β*⁺ el óptimo de la familia tiende a la escalera (t → 0).
 
