@@ -39,7 +39,12 @@ Su, Guan, Zou and Hu conjectured that, for $n>2$, $X$ is smaller than $Y$ in the
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The results were checked in four internal review rounds. Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. Definitions and the conjecture were checked against arXiv:2610.37025v1. Open item for the author: the paper of Denuit, Liu and Meyer \cite{DLM2014} could not be read (paywall). According to \cite{SGZH2026}, its Proposition~4.1 extends the separation to weak $n$-convex orders with $n\ge4$ for non-negative random variables. Our counterexamples are non-negative, so, \emph{if} the definitions agree, they also contradict that proposition. This must be checked against the text before any claim is made.}}
+\textbf{DRAFT pending the author's reading.} The results were checked in four internal review rounds. Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. Definitions and the conjecture were checked against arXiv:2610.37025v1. \par\medskip
+\textbf{IMPORTANT, OPEN: possible contradiction with a published result.} Denuit, Liu and Meyer \cite{DLM2014} could not be read. The journal version is paywalled. The discussion paper (LIDAM ISBA 2014040) and the UCLouvain repository copy are restricted. No citing paper we found restates their Proposition~4.1. What is known comes only from \cite{SGZH2026}:
+(a) the definitions of \cite{SGZH2026} are ``recalled from'' \cite{DLM2014};
+(b) \cite[Prop.~3.3]{DLM2014} is the case $n=3$ for non-negative variables;
+(c) \cite[Prop.~4.1]{DLM2014} extends it to $n\ge4$, by an argument based on stationary-excess operators.
+Our counterexamples are non-negative and bounded, and no real $Z$ exists at all. So if (a)--(c) are accurate, Theorem~\ref{thm:n4} contradicts a published proposition. Section~\ref{sec:dlm} lists exactly what must be checked in the text. Until then, the note claims nothing about \cite{DLM2014}.}}
 \end{center}
 
 \section{Introduction}
@@ -190,6 +195,16 @@ What we know:
 \item Numerically, exact searches over about $2650$ pairs with $n=5$ and $n=7$ found no counterexample [numerical evidence only].
 \end{itemize}
 We conjecture that Conjecture~\ref{conj:sep} holds for odd $n$.
+
+\section{Relation to Denuit, Liu and Meyer (2014)}\label{sec:dlm}
+We have not read \cite{DLM2014}. Its Proposition~4.1, as described in \cite{SGZH2026}, would assert the ``only if'' direction of Conjecture~\ref{conj:sep} for every $n\ge4$ and non-negative $X,Y$. Our examples would contradict it if all of the following hold. Each must be checked against the text:
+\begin{enumerate}[leftmargin=*]
+\item \emph{Domain of the orders.} If the orders are defined through expected utilities on $[0,\infty)$, as in the framework of \cite{DLS1998}, then for non-negative variables they coincide with the definitions used here. With $t=0$, $\E(X-0)_+^{n-1}=\E X^{n-1}$, and the conditions for $t<0$ follow from the moment equalities. A bounded interval $[0,b]$ containing both supports gives the same conclusion.
+\item \emph{Indexing.} Weak $s$-convex must mean equal moments of order $1,\dots,s-2$ plus $\E(X-t)_+^{s-1}\le\E(Y-t)_+^{s-1}$, and $s$-convex must add $\E X^{s-1}=\E Y^{s-1}$. This is the indexing of \cite{DLS1998}, in which the $s$-convex order fixes $s-1$ moments.
+\item \emph{The chain.} The intermediate step must be $X\le_{(s-1)\text{-cx}}Z\le_{s\text{-cx}}Y$, in this order. Our result excludes every real $Z$, so any extra restriction on $Z$ (non-negative, bounded, with a density) does not matter.
+\item \emph{Hypotheses on $X,Y$.} Non-negativity is satisfied. If the proposition assumes absolutely continuous laws, our discrete examples do not apply directly, and a smoothing argument would be needed. The certificate inequality $\mathrm{val}>0$ is strict, but the order $X\wcx{n}Y$ holds with equality on part of the line, so smoothing is not automatic.
+\end{enumerate}
+If items~1--4 hold, \cite[Prop.~4.1]{DLM2014} is false for $s=4$, and by Theorem~\ref{thm:even} for every even $s\ge4$.
 
 \section{Methods, computer-assisted parts and Lean}\label{sec:methods}
 All pairs have rational masses. Every claim about a specific pair (moments, $D\ge0$, $\Psi\le0$, the value of the certificate) was verified in exact rational arithmetic in Python, using Bernstein coefficients on subintervals and polynomial tails in $s\ge0$. The general Theorem~\ref{thm:even} and Lemmas~\ref{lem:touch} and \ref{lem:touch2} are proved on paper.

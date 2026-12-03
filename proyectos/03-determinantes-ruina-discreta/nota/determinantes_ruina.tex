@@ -1,12 +1,11 @@
-\documentclass[11pt]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=2.3cm]{geometry}
 \usepackage{enumitem}
 \setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
-\usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -15,19 +14,18 @@
 \newtheorem{conjecture}{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\newcommand{\VER}[1]{\textcolor{red}{[VERIFICAR: #1]}}
 \newcommand{\PP}{\mathbb{P}}
 \newcommand{\E}{\mathbb{E}}
 
-\title{The determinants $D_n$ of the discrete-time risk model never vanish:\\
-a proof of the Grigutis--Jankauskas conjecture, with a Lean~4 formalization}
-\author{Amadeo Rodr\'iguez Ribas\\[2pt]
-  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}\\
-  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
-\date{Draft, 2 December 2026}
+\title[The determinants $D_n$ never vanish]{DRAFT --- The determinants $D_n$ of the discrete-time risk model never vanish: a proof of the Grigutis--Jankauskas conjecture, with a Lean~4 formalization}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
 
 \begin{document}
-\maketitle
 
 \begin{abstract}
 In the discrete-time risk model $W(n)=u+2n-\sum_{i\le n}Z_i$ with i.i.d.\ claims in $\mathbb N_0$,
@@ -46,6 +44,13 @@ non-vanishing conjectures of Alencenovi\v{c} and Grigutis for the bi-seasonal mo
 point out that the first of them, as printed in the arXiv version, has the wrong sign already
 at $n=0$.
 \end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Main theorem formalised in Lean; proofs checked in an internal review round. Bibliographic data exported from DOI metadata, arXiv and the Vilnius University repository on 3 December 2026. Open item for the author: the remarks on \cite{AG2022} (sign of Conjecture~1, misprints on p.~6) were checked against arXiv:2104.14771v1, the only arXiv version. The published version (Comm.\ Statist.\ Theory Methods 52(17), 2023) is paywalled and could not be read; its abstract confirms that it still states conjectures on the determinants. Before sending, check whether the published Conjecture~1 still has the sign of the preprint.}}
+\end{center}
 
 \section{Setting and statement}
 
@@ -168,7 +173,7 @@ The proof is that of Lemma~\ref{lem:inv}, with $\kappa$ coordinates instead of t
 invariant is that the coordinates of $v_i$, $i\le j$, in the basis $\{v_j,\dots,v_{j+\kappa-1}\}$
 are nonnegative with sum at most $1$. With $P(u,k)=h_{u+\kappa-k}$ one gets the $\kappa\times\kappa$
 determinants for an arbitrary integer premium rate $\kappa$. This proves the $\kappa\times\kappa$
-conjecture in \cite{Coffman}: $0<W_n\le W_{n+1}$ for odd $\kappa$, and the alternating pattern
+conjecture in \cite{Coffman2021}: $0<W_n\le W_{n+1}$ for odd $\kappa$, and the alternating pattern
 for even $\kappa$.
 
 \paragraph{Bi-seasonal model.}
@@ -200,7 +205,7 @@ recurrence for $\overline\alpha_n$ reads $\alpha_{n-3}$ where $\overline\alpha_{
 recurrence for $\overline\delta_n$ carries the factor $1/s_0$, which is zero in that case, instead of
 $1/s_1$. The determinant $\overline D_n$ involves only $\overline\alpha$ and $\overline\beta$, and we
 used the corrected recurrence for $\overline\alpha$.
-\VER{versi\'on publicada en Comm.\ Statist.\ Theory Methods}
+These remarks refer to arXiv:2104.14771v1, the only arXiv version; see the box on page~1 about the published version.
 \end{remark}
 
 \section{Formal verification and numerical checks}
@@ -216,22 +221,10 @@ bi-seasonal formulas of Corollary~\ref{cor:bi} were checked against the recurren
 \cite{AG2022}, with $\rho_n$ and $\pi_n$ computed separately from absorption systems
 (40 distributions per case, $n\le12$).
 
-\section*{Declaration on the use of AI}
-AI tools were used to facilitate this research: to explore and test ideas numerically, to search
-the literature, and to carry the proof into Lean~4. The main theorem is checked by the Lean
-kernel, and the author takes full responsibility for the content.
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore and test ideas numerically, to search the literature, and to carry the proof into Lean~4. The main theorem is checked by the Lean kernel. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
 
-\begin{thebibliography}{9}
-\bibitem{AG2022} A.~Alencenovi\v{c}, A.~Grigutis, Bi-seasonal discrete time risk model with
-income rate two, \emph{Comm.\ Statist.\ Theory Methods} (2022),
-52(17) (2023), 6161--6178, doi:10.1080/03610926.2022.2026962; arXiv:2104.14771.
-\bibitem{Coffman} D.~P.~Coffman, \emph{On $n\times n$ recurrent determinants originating from
-survival probabilities in homogeneous discrete time risk model}, Master's thesis, Vilnius
-University (supervisor A.~Grigutis), 2021.
-\bibitem{GJ2022} A.~Grigutis, J.~Jankauskas, On $2\times2$ determinants originating from survival
-probabilities in homogeneous discrete time risk model, \emph{Results Math.} 77 (2022), 204;
-arXiv:2102.06987.
-\bibitem{GS2020} A.~Grigutis, J.~\v{S}iaulys, Recurrent sequences play for survival probability
-of discrete time risk model, \emph{Symmetry} 12 (2020), 2111.
-\end{thebibliography}
+\bibliographystyle{amsplain}
+\bibliography{refs_dn}
+
 \end{document}

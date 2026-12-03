@@ -123,8 +123,7 @@ El certificado tiene $\mu$ en $t=\tfrac{11}2,\tfrac{23}4,\tfrac{29}4,\tfrac{15}2
 En $\{0,\dots,11\}$ sean
 $$X=(\tfrac1{25},\tfrac1{20},\tfrac{13}{50},\tfrac1{100},0,\tfrac1{10},0,\tfrac1{100},\tfrac{51}{100},0,\tfrac1{50},0),$$
 $$Y=(\tfrac{621977}{22503950},\tfrac{1384513}{11251975},\tfrac{3182071}{33755925},\tfrac{214607}{1285940},0,0,0,\tfrac{269707}{1800316},\tfrac{16235623}{45007900},\tfrac{135549}{1800316},0,\tfrac{22471}{9644550}).$$
-Entonces $X\le_{8\text{-wcx}}Y$, con los momentos $1$–$6$ iguales, y no existe $Z$ con $X\le_{7\text{-cx}}Z\le_{8\text{-cx}}Y$. El certificado tiene $\mu$ en $t=\tfrac{13}2,7$, $
-u$ en $t=\tfrac{11}2$, $\lambda_7=\tfrac{36}{8897}$ y $\mathrm{val}\approx0{,}044$. Archivos: `exp09_cert_n8_libre_s1.json`, índice 1, y Lean `lean/ContraejemploN8.lean`.
+Entonces $X\le_{8\text{-wcx}}Y$, con los momentos $1$–$6$ iguales, y no existe $Z$ con $X\le_{7\text{-cx}}Z\le_{8\text{-cx}}Y$. El certificado tiene $\mu$ en $t=\tfrac{13}2,7$, $\nu$ en $t=\tfrac{11}2$, $\lambda_7=\tfrac{36}{8897}$ y $\mathrm{val}\approx0{,}044$. Archivos: `exp09_cert_n8_libre_s1.json`, índice 1, y Lean `lean/ContraejemploN8.lean`.
 
 ### 5.3 $n$ par contra $n$ impar [N, C]
 
@@ -143,7 +142,7 @@ u$ en $t=\tfrac{11}2$, $\lambda_7=\tfrac{36}{8897}$ y $\mathrm{val}\approx0{,}04
 - Si $n$ es impar, sólo obliga a $Z\le\max Y$. Por abajo, $E(t-Z)_+^{n-1}\ge E(t-Y)_+^{n-1}$ no restringe nada.
 - Experimento con $n=5$ y $N=6$, sobre 100 pares: si se restringe artificialmente $Z\ge0$, el 9 % de los pares queda infactible. Con $Z\ge-1$, ninguno. La libertad de poner masa a la izquierda del soporte es justo lo que falta en el caso par.
 
-**Matiz (2ª revisión).** Con $n$ impar no hay cota de soporte por abajo, pero el momento $n-1$ (que es par) está fijo. Eso limita cuánta masa puede ir lejos a la izquierda: un átomo $arepsilon$ en $-M$ aporta $arepsilon M^{n-1}\le EY^{n-1}$.
+**Matiz (2ª revisión).** Con $n$ impar no hay cota de soporte por abajo, pero el momento $n-1$ (que es par) está fijo. Eso limita cuánta masa puede ir lejos a la izquierda: un átomo $\varepsilon$ en $-M$ aporta $\varepsilon M^{n-1}\le EY^{n-1}$.
 
 **Conjetura 3 [C].** La Conjetura 5.1 vale para todo $n$ impar y falla para todo $n$ par $\ge4$. Para $n=3$ es el Teorema 4.1 de Su et al.
 
