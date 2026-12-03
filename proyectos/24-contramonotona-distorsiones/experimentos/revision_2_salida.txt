@@ -1,0 +1,13 @@
+OK     pendientes 15/8 > 5/12 y 3 > 7/9: cóncavas
+OK     un solo cruce interior, en c = 16/79: h2 > h1 en (0, c) y h2 < h1 en (c, 1)
+OK     probabilidades suman 1
+OK     J = 44341/3600, S = 2983/240, min_π C(π) = 14621/1200 en [0, 12, 10, 35]
+OK     asignación X1 = (0,12,12,37), X2 = (0,−2,0,−2) en (0,10,12,35): suma X, contramonótona, costo 14621/1200
+OK     min(J, S) − costo = 239/1800
+OK     ρ_h1(X) = 2983/240, ρ_h2(X) = 5657/450 (≥ J)
+OK     DP de Held–Karp = mínimo sobre las K! permutaciones, exacto en racionales (60 casos, K = 3–7), y el orden reconstruido realiza el valor
+OK     la DP da 14621/1200 en la Prop. 1.2
+     extremos interiores del óptimo (DP; h de dos tramos al azar, K = 4–10, 300 casos): {0: 298, 1: 2}
+OK     ningún óptimo con más de 2 extremos interiores en esta muestra (evidencia para la Conj. 3.2, no prueba)
+
+TODO OK
