@@ -1,0 +1,44 @@
+== N: normalización de la función generatriz ==
+OK    P(W = t) del autómata = coeficientes de x^L / D(x) con Ĉ = Σ 2^b x^(L−b); E W = Σ 2^b (error 1.0e-15)
+== C: cota |c(w)| > 0,415 ==
+OK    ρ = R/2 = 10/19 (L = 19): ρ²/(1−ρ) = 0.584795 < 0,585 (exacto)
+      nota: con el redondeo ρ = 0,5264 del texto, ρ²/(1−ρ) = 0.585086 > 0,585; hay que usar ρ = 10/19 exacto
+OK    a^L: (1−ρ^L)/(1+ρ) = 0.6552 > 0,65
+      mínimo de |c| en |w| = 10/19 sobre todas las clases con período mínimo >= 2, L <= 20: 0.7230 (L=3, B=(1, 3))
+      mínimo para a^L: 0.6552 en L = 19, 20 (para L < 19 baja hasta 0.4737, irrelevante: la cota se usa con L >= 19)
+OK    las cotas analíticas valen y el mínimo real queda lejos (la cota es para toda 0/1-serie 1 + Σ_{k>=2})
+OK    tener exponente 1 (borde L−1) equivale a B = {1,…,L}, es decir a^L (L <= 16)
+== R, K: Rouché y constantes en L = 19, 20 (todas las clases) ==
+      L=19: 102 clases; min K·2^L = 0.1250; max F(r)/(L²2^-L) = 0.0209; max max|F|/(L 2^-L) en |x|=R = 2.6503; eps de la cadena con valores reales <= 1.11e-07; cociente final <= 1.000036
+OK    L=19: D tiene exactamente una raíz en |x| < R, real, simple, en (1, 1+2/μ); D ≠ 0 en |x| = R
+OK    L=19: K >= 0,0676·2^-L, F(r) <= L²2^-L, |F| <= 6,56 L 2^-L en |x|=R, eps < 264 L^5 4^-L < 2,4e-3, cociente < 1,01
+      L=20: 116 clases; min K·2^L = 0.1250; max F(r)/(L²2^-L) = 0.0198; max max|F|/(L 2^-L) en |x|=R = 2.6534; eps de la cadena con valores reales <= 3.21e-08; cociente final <= 1.000019
+OK    L=20: D tiene exactamente una raíz en |x| < R, real, simple, en (1, 1+2/μ); D ≠ 0 en |x| = R
+OK    L=20: K >= 0,0676·2^-L, F(r) <= L²2^-L, |F| <= 6,56 L 2^-L en |x|=R, eps < 264 L^5 4^-L < 2,4e-3, cociente < 1,01
+== cadena de constantes ==
+OK    0,415·2^19/19 = 11451.6 > e
+OK    exp(L 2^(1−L)) = 1.00007248 < 1,0001 en L = 19
+OK    1,0001 μ + 1,001 L <= 1,0002 μ (μ >= 2^L, L = 19)
+OK    e^(−2,0002)/1,0002 = 0.13528 > 0,1352
+OK    (L+1)L ln2 + 2 = 265.4 <= L² = 361 (y la razón decrece)
+OK    e/(0,415·2^L/L − e) = 6.5516·L 2^-L <= 6,56 L 2^-L en L = 19 (decrece en L)
+OK    e·6,56/0,0676 = 263.79 < 264
+OK    264·19^5·4^-19 = 2.378e-03 < 2,4e-3
+      (1+1/L)^5/4 para L = 3..7: 3: 1.053, 4: 0.763, 5: 0.622, 6: 0.540, 7: 0.487  -> L^5 4^-L decrece desde L = 4, no desde L = 3
+OK    1,0001·(1+ε)/(1−ε) = 1.00491 < 1,01
+== V: P(V = v) directa, L = 8..14 ==
+      L=8: 13 clases; max_v |a_v/(Kζ0^(v+1)) − 1| = 5.56e-05; cota de la cadena con valores reales / error real >= 198.4; 264 L^5 4^-L = 1.32e+02; max/min a_v = 1.032710
+OK    L=8: el error real queda dentro de la cota (v) evaluada en cada clase
+      L=9: 17 clases; max_v |a_v/(Kζ0^(v+1)) − 1| = 1.44e-05; cota de la cadena con valores reales / error real >= 261.4; 264 L^5 4^-L = 5.95e+01; max/min a_v = 1.018034
+OK    L=9: el error real queda dentro de la cota (v) evaluada en cada clase
+      L=10: 21 clases; max_v |a_v/(Kζ0^(v+1)) − 1| = 3.67e-06; cota de la cadena con valores reales / error real >= 339.7; 264 L^5 4^-L = 2.52e+01; max/min a_v = 1.009906
+OK    L=10: el error real queda dentro de la cota (v) evaluada en cada clase
+      L=11: 27 clases; max_v |a_v/(Kζ0^(v+1)) − 1| = 9.32e-07; cota de la cadena con valores reales / error real >= 434.9; 264 L^5 4^-L = 1.01e+01; max/min a_v = 1.005413
+OK    L=11: el error real queda dentro de la cota (v) evaluada en cada clase
+      L=12: 30 clases; max_v |a_v/(Kζ0^(v+1)) − 1| = 2.35e-07; cota de la cadena con valores reales / error real >= 548.5; 264 L^5 4^-L = 3.92e+00; max/min a_v = 1.002942
+OK    L=12: el error real queda dentro de la cota (v) evaluada en cada clase
+      L=13: 37 clases; max_v |a_v/(Kζ0^(v+1)) − 1| = 5.91e-08; cota de la cadena con valores reales / error real >= 682.1; 264 L^5 4^-L = 1.46e+00; max/min a_v = 1.001591
+OK    L=13: el error real queda dentro de la cota (v) evaluada en cada clase
+      L=14: 47 clases; max_v |a_v/(Kζ0^(v+1)) − 1| = 1.48e-08; cota de la cadena con valores reales / error real >= 837.4; 264 L^5 4^-L = 5.29e-01; max/min a_v = 1.000856
+OK    L=14: el error real queda dentro de la cota (v) evaluada en cada clase
+RESULTADO: TODO OK
