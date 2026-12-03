@@ -1,0 +1,35 @@
+inicio 0: rondas 2, restr 100; X: viol NA 1.70e-16, |eq| 3.9e-16; X^Π (2,3): 3.3307e-16
+inicio 1: rondas 2, restr 46; X: viol NA 9.20e-17, |eq| 1.4e-16; X^Π (2,3): 8.8818e-16
+inicio 2: rondas 3, restr 142; X: viol NA 1.23e-16, |eq| 6.9e-17; X^Π (2,3): 3.3307e-16
+inicio 3: rondas 2, restr 55; X: viol NA 8.81e-17, |eq| 1.4e-16; X^Π (2,3): 3.3307e-16
+inicio 4: rondas 2, restr 77; X: viol NA 6.47e-16, |eq| 1.0e-16; X^Π (2,3): 6.6613e-16
+inicio 5: rondas 3, restr 82; X: viol NA 9.12e-17, |eq| 8.3e-17; X^Π (2,3): 3.3307e-16
+n=5 vals=(0, 1, 2) c=5 tipo (2,3) N=51: mejor max Cov(X^Π) con X NA = 8.8818e-16
+inicio 0: rondas 2, restr 68; X: viol NA 5.72e-17, |eq| 3.9e-17; X^Π (2,3): 0.0000e+00
+inicio 1: rondas 2, restr 102; X: viol NA 2.54e-16, |eq| 4.2e-17; X^Π (2,3): 3.3307e-16
+inicio 2: rondas 2, restr 81; X: viol NA 1.13e-16, |eq| 3.4e-17; X^Π (2,3): 2.2204e-16
+inicio 3: rondas 3, restr 114; X: viol NA 7.72e-17, |eq| 4.2e-17; X^Π (2,3): 2.2204e-16
+inicio 4: rondas 1, restr 0; X: viol NA 0.00e+00, |eq| 2.2e-16; X^Π (2,3): 3.4541e-16
+inicio 5: rondas 3, restr 102; X: viol NA 2.50e-16, |eq| 2.2e-16; X^Π (2,3): 6.6613e-16
+n=5 vals=(0, 1, 2) c=4 tipo (2,3) N=45: mejor max Cov(X^Π) con X NA = 6.6613e-16
+inicio 0: rondas 1, restr 0; X: viol NA 3.17e-17, |eq| 1.5e-15; X^Π (2,3): 0.0000e+00
+inicio 1: rondas 1, restr 0; X: viol NA 1.05e-16, |eq| 1.5e-14; X^Π (2,3): 0.0000e+00
+inicio 2: rondas 2, restr 70; X: viol NA 3.82e-17, |eq| 4.9e-17; X^Π (2,3): 0.0000e+00
+inicio 3: rondas 1, restr 0; X: viol NA 4.56e-16, |eq| 3.4e-16; X^Π (2,3): 4.4409e-16
+inicio 4: rondas 3, restr 74; X: viol NA 1.39e-16, |eq| 5.6e-17; X^Π (2,3): 0.0000e+00
+inicio 5: rondas 1, restr 0; X: viol NA 7.87e-17, |eq| 5.2e-17; X^Π (2,3): 1.1102e-16
+n=5 vals=(0, 1, 2) c=3 tipo (2,3) N=30: mejor max Cov(X^Π) con X NA = 4.4409e-16
+inicio 0: rondas 3, restr 83; X: viol NA 1.77e-16, |eq| 1.7e-17; X^Π (2,3): 2.2204e-16
+inicio 1: rondas 2, restr 2; X: viol NA 0.00e+00, |eq| 5.6e-17; X^Π (2,3): 4.4409e-16
+inicio 2: rondas 5, restr 330; X: viol NA 2.39e-31, |eq| 8.2e-16; X^Π (2,3): 3.3307e-16
+inicio 3: rondas 3, restr 104; X: viol NA 3.03e-16, |eq| 2.1e-17; X^Π (2,3): 1.1102e-16
+inicio 4: rondas 2, restr 69; X: viol NA 1.66e-16, |eq| 1.1e-16; X^Π (2,3): 1.1102e-15
+inicio 5: rondas 2, restr 127; X: viol NA 1.01e-16, |eq| 1.8e-15; X^Π (2,3): 3.3307e-16
+n=5 vals=(0, 1, 2) c=6 tipo (2,3) N=45: mejor max Cov(X^Π) con X NA = 1.1102e-15
+inicio 0: rondas 2, restr 44; X: viol NA 5.11e-17, |eq| 5.8e-17; X^Π (2,3): 2.2204e-16
+inicio 1: rondas 1, restr 0; X: viol NA 1.05e-16, |eq| 1.1e-16; X^Π (2,3): 5.5511e-16
+inicio 2: rondas 1, restr 0; X: viol NA 5.85e-14, |eq| 6.2e-15; X^Π (2,3): 2.2204e-16
+inicio 3: rondas 2, restr 32; X: viol NA 2.16e-16, |eq| 1.2e-16; X^Π (2,3): 2.2204e-16
+inicio 4: rondas 1, restr 0; X: viol NA 3.20e-17, |eq| 6.4e-17; X^Π (2,3): 1.3878e-17
+inicio 5: rondas 2, restr 45; X: viol NA 3.21e-17, |eq| 5.1e-17; X^Π (2,3): 2.2204e-16
+n=5 vals=(0, 1, 2) c=7 tipo (2,3) N=30: mejor max Cov(X^Π) con X NA = 5.5511e-16

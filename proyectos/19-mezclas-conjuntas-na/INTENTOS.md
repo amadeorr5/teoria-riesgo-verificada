@@ -21,3 +21,34 @@
   - certificar en racionales el ejemplo sin JM (`exp04_mejor_0-1-2_c-1.npy`). La corrida con margen δ = 1e−6 (`exp05_margen_salida`) no convergió: quedó una violación (1,3) de 6e−4, así que no sirve. Hay que depurar el ciclo de cortes con margen;
   - buscar por qué la JM lo impide (identidad para Cov_{U,V}(X^Π) usando S_A = c − S_B);
   - probar suerte con n = 5 y con grillas más grandes.
+
+## Intento 2 (2026-12-03): control certificado, funciones de prueba exactas, n = 5
+- **(2) Control sin JM, certificado [D]** (PRUEBA §4, Prop. 5; `exp06`, `exp07`).
+  - El optimizador de pares iid (`exp06`) encontró G simétrica con diagonal nula.
+  - Familia cerrada: G(0,1) = G(1,2) = a y G(0,2) = b, con 4a + 2b = 1. Se tiene G NA ⇔ a ≤ (√2−1)/2.
+  - Con X = dos pares iid ~ G y el testigo U = {(2,2)}, V = {x, y ≥ 1}: Cov(X^Π) = (2/3)[a² − (a+b)²(2a/3 + (2/3)(1−a−b)²)].
+  - En a = 41/200 la covarianza vale 3110039/3600000000 > 0. Verificado exacto en racionales con el criterio NA completo para X.
+  - Mecanismo: los pares {12} y {34} no tienen masa en la esquina (2,2), y sus emparejamientos cruzados son independientes. El término "entre emparejamientos" (de orden (L−I)²) le gana a la holgura dentro de cada emparejamiento, que es casi nula.
+- **(1) Conjetura C.**
+  - [D] Para funciones de prueba lineales, y para funciones crecientes de las sumas de los pares, el simetrizado de cualquier JM con marginales iguales cumple la desigualdad, aun sin NA (PRUEBA §5).
+  - En una JM, los pares complementarios tienen sumas reflejadas e iguales covarianzas. Esto favorece el término positivo "entre emparejamientos", así que la Conjetura C no puede salir de la cota del §1: hay que usar la holgura dentro de cada emparejamiento, que la suma constante vuelve fuerte.
+  - **No tengo prueba de la Conjetura C.**
+- **Búsqueda con objetivos puntuales** (`exp08_n5.py`, n general con oráculo exacto por bipartición; masa mínima de F para evitar óptimos degenerados). Con el máximo suave, el optimizador se quedaba en ceros triviales, por ejemplo U = V = complemento de (0,0) cuando un par nunca vale (0,0).
+  - Objetivos (U, V) al azar: n = 4 con {0,1,2}, c = 4 (40 inicios) y {0,1,2,3}, c = 5, 6 (30 + 30); n = 5, tipo (2,3), con {0,1,2}, c = 3, 4, 5, 6 (120 inicios).
+  - Objetivos del mecanismo de la Prop. 5 (U esquina superior, V ortante): ver `exp08_mecanismo_salida.txt`.
+  - Con JM, nunca hubo violación (máximo ≤ 1e−15) [N].
+  - El mismo código sin JM (n = 4) encuentra violaciones de 2e−4 a 4e−3, con objetivos al azar y con los del mecanismo. O sea, la búsqueda sí detecta violaciones.
+- **Construcciones estructuradas de JM NA no intercambiables** (`exp09`): sumas de bloques contramonótonos independientes con emparejamientos distintos (Joag-Dev–Proschan P6 y P7). En los casos chicos, el simetrizado sigue siendo NA [N].
+- **Conjetura C refutada [D, exacto]** (PRUEBA §6, Prop. 6).
+  - Con valores {0,…,4} y c = 8, los objetivos del mecanismo encontraron en 2 de 20 inicios la misma JM NA, con covarianza 2,31e−4 en X^Π.
+  - Racionalizada y certificada exacta: X es NA (`certificar_n4.py`, DP exacta para (1,3) y enumeración para (2,2)) y X^Π no lo es. El testigo se rehízo sin el certificador.
+  - En {0,1,2} y {0,1,2,3} no aparece: hace falta espacio para que "par ≥ 3" fuerce al par complementario a valer exactamente (1,1).
+- **Prop. 7 [D, exacto]:** para esa misma F existe una JM intercambiable NA (`exp11`, `exp12`). No es contraejemplo a la pregunta del paper.
+- **Búsqueda del contraejemplo real** (F ∈ N∖E, es decir, F con JM NA pero sin JM intercambiable NA):
+  - `exp13`: las funciones soporte no sirven. Los extremos son marginales degeneradas y N, E no son convexos.
+  - `exp14`: búsqueda directa de a(F). No es confiable: daba a(F) > e(F), cuando E ⊆ N obliga a(F) ≤ e(F).
+  - `exp15`: JM NA "extremas" (máximos de funcionales lineales al azar), y para su F, e(F) = mínimo de la peor covarianza en la fibra intercambiable. Resultados en `exp15_salida_k4.txt` y `exp15_salida_k5.txt`.
+- **n = 6** (`exp08_n6_salida.txt`, test (2,2) sobre 4 de las 6 coordenadas): sin violaciones en los inicios corridos [N].
+- **Conclusión del intento:**
+  - La vía de simetrización está cerrada: la Prop. 6 es un contraejemplo exacto.
+  - La pregunta del paper sigue abierta. Toda F probada hasta ahora tiene alguna JM intercambiable NA [N].

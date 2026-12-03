@@ -3,8 +3,12 @@
 **Estado:** En exploración (03/12/2026).
 - Fuente cotejada en el TeX. Ninguna cita la resuelve. n ≤ 3 ya estaba (en el TeX de los autores, fuera del documento compilado); lo abierto es n ≥ 4.
 - [D] Sí para F con dos puntos, para F con masas múltiplos de 1/n, y para las JM NA de tipo "producto condicionado a la suma" (con marginales iguales ya son intercambiables).
-- [N] Con n = 4, en {0,1,2} y {0,1,2,3}, el simetrizado X^Π de toda JM NA hallada sigue siendo NA. El optimizador no encuentra violaciones con JM, pero sí sin la restricción de suma constante (control, sin certificar).
-- [C] Conjetura C: con n = 4, X JM NA con marginales iguales ⇒ X^Π NA.
+- [D] Sin suma constante, la simetrización no preserva NA (Prop. 5, n = 4). Ejemplo exacto: dos pares iid de una ley G en {0,1,2}² con diagonal nula, a = 41/200; la covarianza testigo vale 3110039/3600000000.
+- [D] Con test lineales y con funciones crecientes de las sumas de pares, el simetrizado de cualquier JM cumple la desigualdad (PRUEBA §5).
+- **[D] Conjetura C falsa (Prop. 6, certificado exacto):** hay una 4-JM NA en {0,…,4} (suma 8, marginales iguales, 36 átomos racionales) cuyo simetrizado no es NA (covarianza 2,31e−4). La técnica de prueba de la fuente (simetrizar) no se extiende a NA.
+- [D] Para esa F sí existe una JM intercambiable NA (Prop. 7), así que no es contraejemplo a la pregunta.
+- [N] En {0,1,2}, {0,1,2,3} (n = 4) y {0,1,2} (n = 5, tipo (2,3)), el simetrizado de las JM NA halladas sigue siendo NA. La violación necesita al menos 5 valores.
+- **Pregunta del paper: sigue abierta.** Ninguna F probada está en N∖E [N].
 **Inicio:** 2026-12-03 (radar R7)
 
 ## Enunciado

@@ -1,0 +1,5 @@
+inicio 0: rondas 3, restr 679; X: viol NA 3.17e-16, |eq| 2.8e-16; X^Π (2,2): 1.9984e-15
+inicio 1: rondas 2, restr 407; X: viol NA 4.02e-16, |eq| 5.0e-16; X^Π (2,2): 2.1094e-15
+inicio 2: rondas 4, restr 9845; X: viol NA 3.52e-16, |eq| 1.8e-17; X^Π (2,2): -6.1860e-06
+inicio 3: rondas 4, restr 5951; X: viol NA 1.39e-16, |eq| 1.0e-16; X^Π (2,2): -4.4444e-03
+inicio 4: rondas 3, restr 2120; X: viol NA 4.37e-16, |eq| 5.0e-16; X^Π (2,2): 2.5535e-15
