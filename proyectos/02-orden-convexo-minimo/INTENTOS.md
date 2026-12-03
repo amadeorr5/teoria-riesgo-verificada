@@ -248,3 +248,27 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
       2. para T > 1 y μ < m₀, ¿qué forma tiene la mínima? Eso dice qué enunciado tendría "K4" (con L = 3 fue soporte en {1,2,3}).
 
       Sólo si los dos dan bien vale la pena generalizar el motor y probar primero un nivel (c = 4).
+59. **(03/12) L = 4: chequeos baratos por LP y búsqueda adversaria** (`exp85_L4_lp.py`, `exp86_L4_adversario.py`, `exp87_L4_vertices.py`; un proceso, minutos).
+    - **(1) Ley de dos puntos.** Se busca un acoplamiento con S ∈ {⌊μ⌋, ⌊μ⌋+1}, midiendo con un LP la masa máxima que puede caer en esos dos valores. Marginales exactas, con denominador 60 o mezclas de uniformes.
+      - Al azar, n = 3..6: con μ ≥ 4, **376/376 OK** (`exp85_dos_a.txt`, `exp85_dos_b.txt`). Con μ ∈ [3,4) falla a veces.
+      - **Vértices del cono** (las uniformes U_k en {0..k}, todas las familias con n = 2..5) y **mezclas de dos vértices** con pesos j/4, para n ≤ 3 (5425 familias; `exp87_*`): con μ ≥ 4, **0 fallas en 737 familias**. Con μ ∈ [3,4) hay 446 fallas y con μ ∈ [2,3), 1508.
+      - Fallas exactas con μ = 3, verificables a mano:
+        - **U(2) + U(4)** (uniformes en {0,1,2} y {0,..,4}): con probabilidad 1/5 vale X₂ = 0, y entonces S ≤ 2. La masa máxima en {3,4} es 4/5.
+        - **U(1) + U(1) + U(4)**: con X₃ = 0 vale S ≤ 2. La masa máxima en {3,4} es 4/5.
+      - El ascenso adversario sobre la masa en {c, c+1} no sirve: el objetivo vale 1 en casi todo el espacio y no tiene pendiente. Por eso se usaron los vértices y las mezclas ralas.
+      - **Control con L = 5** (n = 3, 4, al azar): hay fallas con μ ∈ [4,5) (por ejemplo μ = 4, masa 0,9875; `exp85_dos_L5.txt`) y ninguna con μ ≥ 5 (128 casos).
+      - **Patrón (conjetura D_L):** para pmf no crecientes en {0..L}, μ ≥ L implica un acoplamiento con S ∈ {⌊μ⌋, ⌊μ⌋+1}; para L = 3 es lo probado (N_3 vale y debajo de 3 falla). Para L = 4 eso da m₀ = 4.
+    - **(2) Forma de la mínima con T > 1 y μ < 4** (`exp85_forma*`; gap de existencia y soporte de S*). **Siempre existe** (gap 0) y:
+      - μ < 2: soporte ⊆ {1,2,3,4};
+      - μ ∈ [2,3): ⊆ {1,2,3,4} (a veces {2,3,4} o {2,3});
+      - μ ∈ [3,4): ⊆ {2,3,4}.
+
+      **Candidato K4:** pmf no crecientes en {0..4}, T > 1 y μ < 4 ⇒ existe la mínima, con S* ∈ {1,..,4}. La versión refinada, todavía sin chequeo sistemático, es S* ∈ {max(1, ⌊μ⌋−1), ..., 4}. Es el análogo exacto de K3 ({1,2,3} con μ < 3).
+    - **(3) Contraejemplos a C3 con L = 4** (existencia de la mínima, T > 1): **ninguno**. El gap es 0 en las 4969 mezclas de vértices con T > 1, en todas las familias de vértices puros con n ≤ 5, y en las 370 familias al azar adelgazadas hacia 0 (μ chico). La "forma explícita" de C3 (colas excluyentes más cuerpo {t*−1, t*}) ya se sabía falsa en ~7 % de los casos con n = 3 (sección de conjeturas del apunte); lo que se sostiene es la existencia. Para L = 4 la forma que aparece es la de arriba: dos puntos si μ ≥ 4, y soporte en {1..4} si μ < 4.
+    - **Costo refinado** para una prueba con la misma arquitectura:
+      - con m₀ = 4, la reducción (E X_i ≤ 2, codicioso) pide los niveles c = 4..9, porque una familia con μ ≥ 10 se parte en dos con μ_J ≥ 4;
+      - catálogos: 114, 214, 379 y 630 clases para c = 4..7, y unas 1000 y 1600 para c = 8, 9, más K4 (pares con S(x) ≤ 3 y S(y) ≥ 5, del orden de los niveles chicos). Son unas 4000 clases;
+      - con L = 3, exp83 promedió unos 5 s por clase;
+      - con nodos de 3 a 10 veces más caros y árboles de 2 a 5 veces más grandes, el total da **30 a 300 horas de CPU**, más generalizar el motor (valores 0..4: tipos, filas de Farkas, R5, exp80, exp83) y una revisión nueva.
+      - Calibración recomendada antes de comprometerse: generalizar el motor y correr sólo L = 4, c = 4 (114 clases).
+    - **Alternativa más valiosa:** probar a mano la conjetura D_L (μ ≥ L ⇒ dos puntos) para todo L. Junto con el pegado, eso daría todos los niveles de una vez y para todo L. Los datos con L = 3, 4, 5 la apoyan; no tengo prueba.
