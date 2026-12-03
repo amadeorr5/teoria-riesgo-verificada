@@ -1,0 +1,339 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\verify}{\textbf{[VERIFY]}}
+
+\title[Sharp product bounds beyond parity]{DRAFT --- Sharp bounds for the product of three dependent variables with linear densities when the parity condition fails}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Blier-Wong and Chen characterised when the universal bound $\pm\E\prod_i G_i^{-1}(U)$ on the expected product $\E[X_1\cdots X_d]$ is sharp, through a parity condition on the signs, and left open the exact value and the optimal coupling when that condition fails. We solve the problem for $d=3$ and the family of linear densities $f_i(x)=(1+\theta_i x)/2$ on $[-1,1]$ used in their examples, for all $|\theta_i|<1$ except on the boundary $\sigma=-2$ defined below. After flipping two signs, which leaves the product unchanged, the answer depends on a single number $\sigma$, the smallest of four signed sums of the $\theta_i$, and there are three phases. For $\sigma\ge-1$ the universal bound $1/4$ is attained (this is Blier-Wong and Chen's condition). For $-2<\sigma<-1$ the optimal coupling consists of three ``legs'', on each of which two coordinates are comonotone and the third is countermonotone, followed by a cube $[-\beta,\beta]^3$ with $\beta=2/|\sigma|-1$ coupled with comonotone moduli and even sign parity. For $\sigma<-2$ the legs are followed by a block of negative coordinates whose logarithms are jointly mixable, so the product is a negative constant there. In each phase we give the optimal coupling and an explicit dual potential certifying optimality. For the one-parameter family $\theta=(t,-t,0)$ the value is elementary, a rational function plus one arctangent. Two steps of the argument rely on interval-arithmetic certificates computed in Python; no part has been formalised in a proof assistant.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} This is a working draft. Statements marked \emph{under review} (Lemma~\ref{lem:C} and Theorem~\ref{thm:phase3}) are in an ongoing internal review round. References marked \verify{} have not yet been checked against the published source, and the bibliography is still typed by hand rather than exported from the sources. The novelty statements in Section~\ref{sec:intro} are based on a non-exhaustive search and must be re-checked before any submission.}}
+\end{center}
+
+\section{Introduction}\label{sec:intro}
+
+Let $X_1,\dots,X_d$ be real random variables with given marginal laws $F_1,\dots,F_d$, and let
+\[
+M_d=\sup\E[X_1\cdots X_d],\qquad m_d=\inf\E[X_1\cdots X_d],
+\]
+over all couplings with these marginals. Writing $G_i$ for the law of $|X_i|$, the rearrangement inequality and the comonotone coupling of the moduli give the universal bounds $|\E[X_1\cdots X_d]|\le\E\prod_iG_i^{-1}(U)$. Blier-Wong and Chen \cite{BWC} showed, for absolutely continuous marginals, that the upper bound is attained if and only if, for almost every level $u$, the vector of conditional sign probabilities lies in the even-parity polytope (and the lower bound with the odd one). In their conclusion they leave open (a) the exact values and optimal couplings when the parity condition fails, and (b) discrete marginals.
+
+This note addresses (a) for $d=3$ and the linear densities
+\[
+f_i(x)=\frac{1+\theta_i x}{2},\qquad F_i(x)=\frac{x+1}{2}+\frac{\theta_i}{4}(x^2-1),\qquad x\in[-1,1],\ |\theta_i|\le1,
+\]
+which is the family of their Example~1. Their numerical examples, obtained with the block rearrangement algorithm (BRA), are $\theta=(-0.99,\allowbreak-0.98,\allowbreak-0.97)$ with $M_3\approx0.18$ and $\theta=(0.99,\allowbreak-0.99,\allowbreak0)$ with $M_3\approx0.24$. We obtain the exact optimal couplings, and the values $0.1845335\ldots$ and $0.2398547335\ldots$, respectively (Section~\ref{sec:examples}).
+
+\subsection*{Main result in one paragraph}
+Flipping the signs of two coordinates does not change $X_1X_2X_3$ and replaces $(\theta_j,\theta_k)$ by $(-\theta_j,-\theta_k)$. Let
+\[
+\sigma(\theta)=\min_{\varepsilon}\ \varepsilon\cdot\theta,\qquad \varepsilon\in\{(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)\}.
+\]
+Theorem~\ref{thm:main} says that the optimal structure is determined by $\sigma$: one block with $M_3=1/4$ for $\sigma\ge-1$; three legs plus an even-parity cube for $-2<\sigma<-1$; three legs plus a negative jointly mixable block for $\sigma<-2$. The thresholds have a direct probabilistic meaning (Lemma~\ref{lem:boundaries}): $\sigma=-1$ is where even parity stops being possible at the top modulus level $w=1$, and $\sigma=-2$ is where even parity stops being possible globally, so that a negative product becomes unavoidable.
+
+\subsection*{What is known and what is new}
+\begin{itemize}[leftmargin=*]
+\item Phase 1 ($\sigma\ge-1$, $M_3=1/4$) is Blier-Wong and Chen's Theorem~1 specialised to this family; their Example~1, equation (24), is exactly the two-sided condition of Corollary~\ref{cor:quarter} below. We only rewrite it in our notation.
+\item The symmetric (uniform) case $\theta=0$ is covered by Bernard, Chen, R\"uschendorf and Vanduffel \cite{BCRV}, Theorem~3.1 and Corollary~3.1; their Proposition~3.2 is the equality case of the constant-product negative block that appears in phase~3.
+\item The mixability results we use are Wang and Wang \cite{WW2011}, Corollary~2.9 (complete mixability of monotone densities), and Wang and Wang \cite{WW2016}, Theorem~3.2 with the remark after it, and Theorem~2.1(a) (joint mixability of monotone densities on bounded supports, and the necessity of the mean condition).
+\item The description of the even-parity polytope $\operatorname{conv}\{\mathbf 1_T:|T|\text{ even}\}$ by the odd-set inequalities is due to Jeroslow \cite{Jeroslow}. Proposition~\ref{prop:signs} is a direct consequence and its novelty is modest.
+\item To our knowledge, phases 2 and 3 (Theorem~\ref{thm:main}(b),(c)), the closed form of Section~\ref{sec:closed}, and the exact values for the two examples of \cite{BWC} have not been described before. This is based on a non-exhaustive search and is to be confirmed.
+\end{itemize}
+
+\subsection*{Organisation}
+Section~\ref{sec:prelim} collects the reductions and known results. Section~\ref{sec:main} states the main theorem and outlines its proof. Section~\ref{sec:closed} gives the closed form for $\theta=(t,-t,0)$, Section~\ref{sec:identical} the case of identical $\theta_i$, and Section~\ref{sec:examples} the two examples of \cite{BWC}. Section~\ref{sec:methods} lists what is computer-assisted, and Section~\ref{sec:open} the open points.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The moduli are uniform}
+For every $\theta_i$, $|X_i|$ has density $f_i(w)+f_i(-w)=1$ on $[0,1]$. Hence, by H\"older with exponents $(3,3,3)$,
+\begin{equation}\label{eq:holder}
+\E[X_1X_2X_3]\le\E[W_1W_2W_3]\le\prod_i(\E W_i^3)^{1/3}=\tfrac14,\qquad W_i=|X_i|.
+\end{equation}
+The supremum $M_3$ is always attained: the set of couplings is weakly compact and $x_1x_2x_3$ is bounded and continuous on $[-1,1]^3$. By the reflection $X_1\mapsto-X_1$, $m_3(\theta_1,\theta_2,\theta_3)=-M_3(-\theta_1,\theta_2,\theta_3)$, so it suffices to study $M_3$.
+
+\subsection{Normalisation}
+\begin{lemma}\label{lem:normal}
+The four Blier-Wong--Chen inequalities for this family are $\varepsilon\cdot\theta\ge-1$ for the four $\varepsilon$ above. At most one of them fails. Hence, after flipping two signs, one may assume $\sigma=\theta_1+\theta_2+\theta_3$ and $\varepsilon\cdot\theta\ge-1$ for the other three $\varepsilon$. In this normalised frame, if $\sigma<-1$ then $\theta_i+\theta_k<0$ for every pair, so at most one $\theta_i$ is positive.
+\end{lemma}
+\begin{proof}
+If two of the inequalities failed, adding them would give $2\theta_i<-2$ for some $i$. For the last claim, add $\sigma<-1$ and $\theta_i+\theta_k-\theta_j\le1$.
+\end{proof}
+
+\subsection{Sign marginals}
+\begin{proposition}[sign marginals; essentially Jeroslow \cite{Jeroslow}]\label{prop:signs}
+Let $X_i\in\{-c_i,c_i\}$ with $c_i>0$ and $q_i=\Prob(X_i<0)$, $i=1,\dots,d$. For $S\subset[d]$ put $g(S)=\sum_{i\in S}(1-q_i)+\sum_{i\notin S}q_i$. Then
+\[
+M_d=\textstyle\prod_ic_i\,(1-2\delta_{\rm odd}),\qquad \delta_{\rm odd}=\max\bigl(0,\max_{|S|\text{ odd}}(1-g(S))\bigr),
+\]
+and at most one odd $S$ has $g(S)<1$. An optimal law puts mass $\delta_{\rm odd}$ on the violated pattern $S$ and the rest on even patterns.
+\end{proposition}
+The lower bound follows from $1-|T\triangle S|\le\mathbf 1\{|T|\text{ odd}\}$ and $\E|T\triangle S|=g(S)$; the construction uses Jeroslow's description of the even-parity polytope. We checked the formula against the exact linear programme in 3000 random rational cases with $d=2,\dots,6$.
+
+\subsection{Phase 1}
+\begin{corollary}[Blier-Wong and Chen {\cite[Thm.~1 and Ex.~1, eq.~(24)]{BWC}}]\label{cor:quarter}
+For $|\theta_i|\le1$, $M_3=\tfrac14$ if and only if $\sigma(\theta)\ge-1$, i.e.\ $\theta_1+\theta_2+\theta_3\ge-1$ and $\theta_j+\theta_k-\theta_i\le1$ for all $i$.
+\end{corollary}
+\begin{proof}[Proof sketch in our notation]
+Equality in \eqref{eq:holder} forces $W_1=W_2=W_3$ and $X_1X_2X_3\ge0$ a.s. Given $|X_i|=w$, $X_i<0$ with probability $q_i(w)=(1-\theta_iw)/2$. By Proposition~\ref{prop:signs}, even parity at level $w$ is possible iff $g_{q(w)}(S)\ge1$ for all odd $S$. Each $g_{q(w)}(S)$ is affine in $w$ and equals $3/2$ at $w=0$, so it suffices to check $w=1$, which gives the stated inequalities.
+\end{proof}
+
+\subsection{What happens at $\sigma=-1$ and $\sigma=-2$}
+\begin{lemma}\label{lem:boundaries}
+Work in the normalised frame.
+\begin{enumerate}[label=(\roman*)]
+\item If $\sigma<-2$, every coupling has $\Prob(X_1,X_2,X_3<0)\ge(-\sigma-2)/4>0$.
+\item If $\sigma\ge-2$, there is a coupling with $X_1X_2X_3\ge0$ a.s.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $\Prob(X_i<0)=F_i(0)=\tfrac12-\tfrac{\theta_i}4$, and Bonferroni gives $\Prob(\cap_i\{X_i<0\})\ge\sum_iF_i(0)-2$. (ii) Apply Proposition~\ref{prop:signs} to the signs with $q_i=F_i(0)$: the condition for $S=\{1,2,3\}$ is $\sigma\ge-2$, and for $S=\{i\}$ it is $\theta_j+\theta_k-\theta_i\le2$, which holds in the normalised frame. Couple the signs with even parity and then each $X_i$ with its sign by conditional quantiles.
+\end{proof}
+
+\section{Main theorem}\label{sec:main}
+
+\subsection{Legs}
+For $a\in(0,1]^3$ and $\rho\in(-1,1]$ consider the \emph{leg system}
+\begin{equation}\label{eq:legs}
+F_i(-a_i)+\sum_{j\ne i}F_j(\rho a_j)=2,\qquad i=1,2,3,
+\end{equation}
+and put $l_i=-a_i$, $r_i=\rho a_i$, $M_i=1-F_i(r_i)$, $S=M_1+M_2+M_3$ and $P=\rho a_1a_2a_3$. The point $(a,\rho)=((1,1,1),1)$ solves \eqref{eq:legs}. Along a solution curve parametrised by $S$ on which every $M_i$ is nondecreasing and every $a_i$ is nonincreasing, the \emph{leg plan} puts mass $dM_i(S)$ at the point whose $i$-th coordinate is $r_i(S)$ and whose other two coordinates are $l_j(S),l_k(S)$. Since \eqref{eq:legs} says $F_i(l_i)=M_j+M_k$, coordinate $i$ receives exactly its lower tail below $l_i$ and its upper tail above $r_i$, and every leg point has product $P(S)$.
+
+\begin{lemma}[conserved quantity]\label{lem:A}
+On a solution of \eqref{eq:legs}, the remaining mass $K=1-S$ is the same in all three coordinates and
+\[
+K=\frac{1+\rho}{2}\,a_i-\frac{\theta_i(1-\rho^2)}{4}\,a_i^2,\qquad i=1,2,3.
+\]
+\end{lemma}
+
+\begin{lemma}[mass rates]\label{lem:B}
+Let $\alpha_i=f_i(l_i)$, $\gamma_i=f_i(r_i)$, $x_i=1/(\gamma_ir_i)$, $y_i=1/(\alpha_ia_i)$ and $h_i=1/(x_i+y_i)$. Differentiating \eqref{eq:legs} in $S$, the linear system has a unique solution
+\[
+m_i:=\frac{dM_i}{dS}=\frac{\mu+y_i}{x_i+y_i},\qquad \mu=\frac{\sum_ix_ih_i-2}{\sum_ih_i},\qquad \frac{da_i}{dS}=-\frac{1-m_i}{\alpha_i},\qquad \frac{d\log\rho}{dS}=-\mu .
+\]
+For $\rho\in(0,1]$: $m_i<1$ always; at $S=0$, $\mu>0$ iff $\sigma<-1$; and $m_j>0$ is equivalent to an explicit inequality (``condition C'') that can only fail when $\theta_j$ is the strict minimum.
+\end{lemma}
+
+The identities in Lemmas~\ref{lem:A} and \ref{lem:B} are elementary algebra; we checked them symbolically with SymPy and numerically against the $4\times4$ linear system.
+
+\subsection{Statement}
+Throughout this section we work in the normalised frame of Lemma~\ref{lem:normal}, with $|\theta_i|<1$.
+
+\begin{theorem}[phase diagram]\label{thm:main}
+Let $\sigma=\theta_1+\theta_2+\theta_3$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \textbf{Phase 1}, $\sigma\ge-1$ (Blier-Wong and Chen). $M_3=\tfrac14$, attained by comonotone moduli with even sign parity at every level.
+\item \textbf{Phase 2}, $-2<\sigma<-1$. Let $\beta=2/|\sigma|-1\in(0,1)$. The solution curve of \eqref{eq:legs} from $((1,1,1),1)$ is defined for $S\in[0,1-\beta]$, has $\rho\in(0,1]$, $0<m_i<1$ (so each $a_i$ decreases and each $M_i$ increases), $P$ strictly decreasing, and ends at $a=(\beta,\beta,\beta)$, $\rho=1$. Then
+\[
+M_3=\int_0^{1-\beta}P\,dS+\frac{\beta^4}{4},
+\]
+attained by the leg plan on $[0,1-\beta]$ followed by the \emph{parity block}: on $[-\beta,\beta]^3$ (mass $\beta$ in each coordinate) the moduli are comonotone and the signs have even parity at every level. A dual certificate is $\varphi_i'(x)=P/x$ at the leg points $x\in\{l_i(S),r_i(S)\}$ and $\varphi_i'(x)=x|x|$ on $[-\beta,\beta]$.
+\item \textbf{Phase 3}, $\sigma<-2$. Then all $\theta_i<0$. The solution curve of \eqref{eq:legs} from $((1,1,1),1)$ reaches $\rho=0$ with $a_i>0$, crosses it, and continues with $\rho$ decreasing, $0<m_i<1$ and $|P|$ increasing, at least down to $\rho=-\tfrac15$. Let
+\[
+E(\rho)=\sum_{l=1}^3\E\bigl[\log|X_l|\ \big|\ X_l\in[l_l,r_l]\bigr]-\log\bigl(|\rho|\,a_1a_2a_3\bigr),\qquad\rho<0,
+\]
+and let $\rho_T$ be its root closest to $0$. Then $\rho_T\in(-\tfrac15,-0.1165)$, and, with $S_T$ the value of $S$ at $\rho_T$ and $\kappa_b=|\rho_T|\prod_la_l(\rho_T)$,
+\[
+M_3=\int_0^{S_T}P\,dS-\kappa_b\,(1-S_T),
+\]
+attained by the leg plan on $[0,S_T]$ followed by a \emph{negative block}: on $\prod_l[l_l(\rho_T),r_l(\rho_T)]\subset[-1,0)^3$ the variables $\log|X_l|$ are jointly mixable, so $X_1X_2X_3=-\kappa_b$ there. A dual certificate is $\varphi_i'(x)=P/x$ at the leg points and $\varphi_i'(x)=-\kappa_b/x$ on the block.
+\end{enumerate}
+In each case the dual certificate $\varphi=(\varphi_1,\varphi_2,\varphi_3)$ is $C^1$ and satisfies $\varphi_1(x_1)+\varphi_2(x_2)+\varphi_3(x_3)\ge x_1x_2x_3$ on $[-1,1]^3$, with equality on the support of the plan.
+
+\emph{Status:} (a) is \cite{BWC}. (b) and (c) are proved; the proof of (b) uses one interval-arithmetic certificate (Lemma~\ref{lem:C}) and the proof of (c) uses another (Section~\ref{sec:methods}). Both are \emph{under review}.
+\end{theorem}
+
+\begin{remark}
+The value $\beta=2/|\sigma|-1$ depends on $\theta$ only through $\sigma$. At the end of the legs $a=(\beta,\beta,\beta)$, $\rho=1$, and \eqref{eq:legs} becomes $F_i(-\beta)+F_j(\beta)+F_k(\beta)=\tfrac32+\tfrac\beta2-\tfrac{(1-\beta^2)\sigma}4=2$, which is symmetric in $i$ and factors as $(1-\beta)(1+(1+\beta)\sigma/2)=0$. So $\beta$ runs from $1$ at $\sigma=-1$ (all block) to $0$ at $\sigma=-2$ (empty block). Inside the block the rescaled slopes are $\beta\theta_i$, with $\beta\sigma=|\sigma|-2\ge-1$, so the block always satisfies Corollary~\ref{cor:quarter}.
+\end{remark}
+
+\subsection{Outline of the proof of phase 2}
+\emph{Existence of the curve.} The ODE of Lemma~\ref{lem:B} is smooth while $a_i>0$ and $\rho\in(0,1]$, and the linear system stays invertible there. Since $m_i<1$, the $a_i$ decrease, and $\rho$ starts decreasing because $\sigma<-1$. A maximal solution can only leave the domain in three ways: $\rho\to0$, which Lemma~\ref{lem:A} rules out because it would force $K=-\tfrac12-\tfrac\sigma4<0$; $a_i\to0$, which forces all $a_j\to0$ and $\sum_iM_i\to\tfrac32+\tfrac\sigma4\ne1$; or $\rho\to1$, where Lemma~\ref{lem:A} gives $a_i=K$ for all $i$ and the end equation of the remark gives $K=\beta$. So the curve ends at the crossing $a=(\beta,\beta,\beta)$.
+
+\emph{Condition C.} It remains to see $m_j>0$ along the curve. If all $\theta_i\le0$ or two $\theta_i$ coincide this is a short direct inequality. In general it is the following lemma.
+
+\begin{lemma}[condition C; \emph{under review}]\label{lem:C}
+In phase 2, $m_j>0$ along the whole curve, for every $\theta$ in the normalised frame with $|\theta_l|<1$.
+\end{lemma}
+\begin{proof}[Outline]
+The only open case is $\theta_i>0$ with $\theta_j$ the strict minimum. With $w=1-\rho$ and $\tau_l=\theta_la_l$, the deficit $1-f$ of condition C becomes $\rho(\tau-\tau_v)(1+\rho\tau)/((1-\tau_v)(1-w\tau)(2-w\tau))$, which is monotone in its arguments. The pair constraint $\theta_i+\theta_k<0$ becomes a bound on $\tau_k$ independent of $\kappa$, and the worst case reduces the claim to $\Phi(w,t)<1$ for an explicit function of two variables. Along the curve $w\le4(1-t)/(2-t)$, because $S\ge w(1+w)/2$ and $S\le1-\beta\le2(1-t)/(2-t)$. On this region, an interval certificate shows $\Phi\le0.7$ for $t\le\tfrac12$ and $\partial_w\Phi\le0.1$ for $t\ge\tfrac12$. Since $\Phi(0,t)=(1+t^2)/2$, this gives $1-\Phi\ge(1-t)(\tfrac34-0.4)>0$. The bound on $w$ is needed: without it, $\sup\Phi\approx1.0066$.
+\end{proof}
+
+\emph{Dual and optimality.} Set $\psi_i(x)=x\varphi_i'(x)$; it equals the level $P$ on the legs and $|x|^3$ on the block, and it is monotone on each side of $0$. Let $g=\sum_i\varphi_i(x_i)-x_1x_2x_3$. Since $\varphi_i'(\pm1)=\pm1$, the KKT conditions leave only the even corners as boundary minimum candidates. At an interior critical point, $\psi_1=\psi_2=\psi_3=x_1x_2x_3$. Classifying by sign pattern: $(r,l,l)$ gives the legs; $(r,r,r)$ gives product $\rho^2P<P$; odd patterns give negative product; for $P\le\beta^3$ the point is in the block, where $g\ge0$ by AM--GM with equality exactly on the support. At the corner $(1,1,1)$,
+\[
+g(1,1,1)=2I,\qquad I=\int_{-1}^1\varphi_i'=-\int\Pi\,d\rho=(1-\beta^3)+\int\rho\,d\Pi>0,
+\]
+where $\Pi=a_1a_2a_3$ decreases from $1$ to $\beta^3$ and $\rho\le1$. Hence $\min g=0$, attained on the support of the plan, and the plan is optimal.
+
+\subsection{Outline of the proof of phase 3}\label{sec:phase3proof}
+\begin{theorem}[phase 3; \emph{under review}]\label{thm:phase3}
+Theorem~\ref{thm:main}(c) holds.
+\end{theorem}
+\begin{proof}[Outline]
+(1) $\theta_i=\sigma-\theta_j-\theta_k<0$. (2) For $\rho\in(0,1]$ the argument of phase 2 applies, except that the curve can no longer return to $\rho=1$ (that would need $K=\beta<0$), so it reaches $\rho=0$; there Lemma~\ref{lem:A} gives $a_l\le(|\sigma|-2)/2\le\tfrac12$. (3) For $\rho<0$, Lemma~\ref{lem:B} can be rewritten as an algebraic identity in $(\rho,u_1,u_2,u_3)$, with $u_l=D_l/\kappa\in[-\tfrac14,0]$, that is finite at $\rho=0$. An interval certificate on $\rho\in[-\tfrac15,0]$, $u\in[-\tfrac14,0]^3$ gives $0<m_i<1$, $\rho$ decreasing and $|P|$ increasing. (4) In the block, $W_l=|X_l|/a_l$ has density proportional to $1+c_lw$ on $[|\rho|,1]$ with $0\le c_l\le\tfrac12$. Comparing with the uniform case $E_0$: $E\ge E_0>0$ for $|\rho|\le0.1165$, and at $|\rho|=\tfrac15$ a covariance bound gives $E\le-0.0353<0$. So the first root $\rho_T$ lies in $(-\tfrac15,-0.1165)$. (5) The ranges of $\log|X_l|$ in the block all have length $-\log|\rho_T|$, the densities of $\log|X_l|$ are increasing ($\theta_l<0$), and the mean condition holds with equality because $E(\rho_T)=0$. By Wang and Wang \cite[Thm.~3.2 and the remark after it]{WW2016} the block is jointly mixable. (6) The dual classification is as in phase 2, with $\psi_i\equiv-\kappa_b$ on the block. At the corner, $g(1,1,1)=2I$ with
+\[
+I=\int_{\rho_T}^1\Pi\,d\rho+\kappa_b\log\frac1{|\rho_T|}>0 .
+\]
+Uniqueness of $\rho_T$ is not needed.
+\end{proof}
+
+\section{A closed form: the family $\theta=(t,-t,0)$}\label{sec:closed}
+
+In the normalised frame this family is $(-t,-t,0)$, with $\sigma=-2t$. It lies in phase 1 for $t\le\tfrac12$ and in phase 2 for $\tfrac12<t<1$, and $t=1$ is the boundary point $\sigma=-2$. For this family the proof needs no computer certificate, and it covers $t=1$.
+
+\begin{theorem}\label{thm:t}
+Let $X_1,X_2,X_3$ have densities $(1+tx)/2$, $(1-tx)/2$ and $\tfrac12$ on $[-1,1]$, with $\tfrac12<t\le1$, and let $\beta=(1-t)/t$. The optimal plan consists of three even-parity legs $(+,-,-)$, $(-,-,+)$, $(+,+,+)$ up to a crossing point where all six moduli equal $\beta$, followed by the block $[-\beta,\beta]^3$ (empty if $t=1$). In the coordinates $a=|n_1|$, $b=p_1$ the leg path is the arc of the ellipse
+\[
+H(a,b)=t\,(2a^2-ab+b^2)-4a+2b+2-2t=0
+\]
+from $(1,1)$ to $(\beta,\beta)$, and
+\[
+\begin{aligned}
+M_3(t)={}&\frac{(1-t)^4}{4t^4}\\
+&+\frac{(2t-1)(287t^4-574t^3+4128t^2-3841t+1937)}{5145\,t^4}\\
+&-\frac{4\sqrt7\,(t^2-t+1)(7t^2-7t+8)^2}{2401\,t^4}\arctan\frac{\sqrt7\,(2t-1)}{5}.
+\end{aligned}
+\]
+For $|t|\le\tfrac12$, $M_3=\tfrac14$; negative $t$ follows by exchanging $X_1$ and $X_2$.
+\end{theorem}
+
+\begin{proof}[Outline]
+The path equation equals $\tfrac{a+b}{2}H(a,b)=0$. On the diagonal $H(a,a)=2(a-1)(ta+t-1)$, with roots $1$ and $\beta$. Because $H_b>0$ and $-H_a>0$ on the relevant arc, the arc is the graph of an increasing $b=\phi(a)$. Since $\phi'(1)=(4-3t)/(t+2)<1$ exactly when $t>\tfrac12$, we have $\phi(a)>a$ inside. The monotonicity of the masses reduces to $2D=2-ta+3tb-2t^2ab+t^2(b^2-a^2)>0$. The block satisfies Corollary~\ref{cor:quarter} with slopes $(1-t,t-1,0)$. The dual is as in phase 2. The fourth sign pattern $(-,+,-)$ has product $(a/b)^2P<P$, and the odd corner $(-1,1,-1)$ has $g>0$ because $\phi^{-1}(y)<y<\phi(y)$ and $y\,p_3(y)$ is increasing.
+
+The ellipse has the rational point $(1,1)$; parametrising by the slope $m$ of the chord through it,
+\[
+a(m)=\frac{tm^2-2tm-2m-t+4}{t(m^2-m+2)},\qquad b(m)=\frac{2(-m^2-2tm+2m+t)}{t(m^2-m+2)},
+\]
+with $m$ from $1$ to $m_0=(4-3t)/(t+2)$. The integrand of $\int P\,dS$ becomes a rational function of $m$ with denominator $t^4(m^2-m+2)^7$. An antiderivative $G(m)=Q(m)+C(t)\arctan\frac{2m-1}{\sqrt7}$ was checked symbolically ($G'=R$ as a rational identity). Then $M_3=G(m_0)-G(1)+\beta^4/4$ was evaluated exactly, and the two arctangents were combined using $\tan(x-y)=-\sqrt7(2t-1)/5$ and $1+xy=20/(7(t+2))>0$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$t$ & $0.6$ & $0.75$ & $0.9$ & $0.99$ & $1$\\
+\midrule
+$M_3(t)$ & $0.2499752$ & $0.2489918$ & $0.2447431$ & $0.2398547335$ & $0.2391873538$\\
+LP (extrapolated) & $0.249955$ & $0.249000$ & $0.244734$ & $0.23984$ & ---\\
+\bottomrule
+\end{tabular}
+\caption{Theorem~\ref{thm:t} against a multimarginal linear programme on quantile grids, extrapolated in $C/n^2$ (a numerical check only). At $t=1$, $M_3=\frac{1937}{5145}-\frac{256\sqrt7}{2401}\arctan\frac{\sqrt7}5$.}
+\end{table}
+
+The deficit $\tfrac14-M_3(t)$ is very small near $t=\tfrac12$ ($1.1\cdot10^{-6}$ at $t=0.55$). This explains why a coarse LP cannot distinguish slight violations of Corollary~\ref{cor:quarter} from the value $\tfrac14$.
+
+\section{Identical $\theta$}\label{sec:identical}
+For $\theta_1=\theta_2=\theta_3=\theta$ we have $\sigma=3\theta$ when $\theta<0$. The three phases become three regimes, which we had proved before Theorem~\ref{thm:main} by a direct argument. Let $Q(u)=F_\theta^{-1}(u)$. The legs are $(Q(U),Q(U),Q(1-U/2))$ and its permutations.
+\begin{enumerate}[label=(\Alph*),leftmargin=*]
+\setcounter{enumi}{2}
+\item $\theta\ge-\tfrac13$: $M_3=\tfrac14$ (Corollary~\ref{cor:quarter}; for $\theta=0$, \cite[Thm.~3.1, Cor.~3.1]{BCRV}).
+\setcounter{enumi}{1}
+\item $-\tfrac23\le\theta\le-\tfrac13$: with $\beta=\tfrac2{3|\theta|}-1$ and $s=F(-\beta)$,
+\[
+M_3=\tfrac32\int_0^sQ(u)^2Q(1-u/2)\,du+\tfrac{\beta^4}{4}.
+\]
+This proof is entirely analytic.
+\setcounter{enumi}{0}
+\item $-1\le\theta<-\tfrac23$: legs up to $s^*(\theta)$ followed by a negative block in which $\log|X|$ is completely mixable \cite[Cor.~2.9]{WW2011}, so the product is a constant $-\kappa$; the block is also the equality case of \cite[Prop.~3.2]{BCRV}. For $\theta=-1$,
+\[
+M_3=\tfrac32\int_0^{s^*}Q(u)^2Q(1-u/2)\,du-\kappa\bigl(1-\tfrac32s^*\bigr)=0.1790246689\ldots,
+\]
+with $s^*\in[0.5524369317662,\,0.5524369317663]$ certified by interval arithmetic.
+\end{enumerate}
+Regime~(A) with $-1<\theta<-\tfrac23$ was first certified uniformly in $\theta$ by interval arithmetic on $[-1,-0.66687]$. The remaining strip up to $-\tfrac23$ was closed by a lemma: the sign checks follow from $\alpha/\beta>4(1+|\beta|)$, and that ratio tends to $8.5774\ldots$ as $\theta\to-\tfrac23$. Theorem~\ref{thm:main}(c) gives an independent second proof for $-1<\theta<-\tfrac23$. The regimes glue continuously: at $\theta=-\tfrac23$, (A) and (B) are both the three pure legs; at $\theta=-\tfrac13$, (B) is all block. By symmetry, $m_3(\theta)=-M_3(-\theta)$.
+
+\section{The two examples of Blier-Wong and Chen}\label{sec:examples}
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$\theta$ & normalised & $\sigma$ & phase & $M_3$ & BRA in \cite{BWC}\\
+\midrule
+$(-0.99,-0.98,-0.97)$ & same & $-2.94$ & 3 & $0.1845335\ldots$ & $\approx0.18$\\
+$(0.99,-0.99,0)$ & $(-0.99,-0.99,0)$ & $-1.98$ & 2 & $0.2398547335\ldots$ & $\approx0.24$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Example $(-0.99,-0.98,-0.97)$.} The structure is that of phase 3. Numerically, $\rho_T=-0.149100597$ and $\kappa_b=0.004947075$; the block has mass $0.16145$, and $g(1,1,1)=1.084189$, with each $I_i=0.5420947$. Primal and dual values agree to 14 digits, $0.18453348324721$; the multimarginal LP extrapolates to $0.18456$. Besides Theorem~\ref{thm:main}(c), this example has its own interval certificate: Krawczyk's method on 577 boxes in $\rho$ covering $[-0.1511,1]$, with all 576 gluings checked. It gives uniqueness of the path in each box, the monotonicities, $\rho_T\in[-0.150101,-0.148101]$, and $g(1,1,1)\ge1.0413$.
+
+\emph{Example $(0.99,-0.99,0)$.} This is Theorem~\ref{thm:t} with $t=0.99$, so $\beta=1/99$. The crossing is exactly rational: $B_c=\tfrac{49}{198}$, $A_c=\tfrac{49}{99}$, and all six moduli equal $\tfrac1{99}$ there. The value $0.2398547335$ agrees with a direct quadrature and with an independent interval certificate (Newton's method on 128 boxes and $g(-1,1,-1)\ge0.194$), made before Theorem~\ref{thm:t} was available.
+
+In both examples the optimal coupling breaks the comonotonicity of the moduli. Keeping the moduli comonotone and optimising the signs level by level via Proposition~\ref{prop:signs} gives only $-0.089$ and $0.101$, respectively.
+
+\section{Methods and computer-assisted parts}\label{sec:methods}
+
+\subsection*{Methods}
+All proofs were written on paper. Algebraic identities were checked symbolically with SymPy~1.14: Lemmas~\ref{lem:A} and \ref{lem:B}, the change of variables in Lemma~\ref{lem:C}, the ellipse and the antiderivative of Theorem~\ref{thm:t}. Interval certificates use the interval type of mpmath~1.3.0 (\texttt{mpmath.iv}, 25 or more significant digits) under Python~3.12, with adaptive bisection of boxes. These certificates are rigorous only up to the correctness of that library and of our scripts; they have not been formalised in a proof assistant. Linear programmes (SciPy~1.18 with HiGHS) and quadratures were used only as numerical checks and are not part of any proof. The scripts and their outputs are in the project repository at commit \texttt{f7b5e25}, which is not yet public. [TO DECIDE: public repository and archive DOI.]
+
+\subsection*{Interval certificates}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.17\textwidth}p{0.5\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Script & What it certifies & Used in\\
+\midrule
+\texttt{exp19} & $\Phi\le0.7$ on $[0,\tfrac12]\times[0,1]$ (478 boxes); $\partial_w\Phi\le0.1$ on $t\in[\tfrac12,1]$, $w\le4(1-t)/(2-t)$ (29\,464 boxes) & Lemma~\ref{lem:C}, hence Thm.~\ref{thm:main}(b)\\
+\texttt{exp20} & on $\rho\in[-\tfrac15,0]$, $u\in[-\tfrac14,0]^3$ (7475 boxes): $0<m_i<1$, $\sum p>2$, $|P|$ increasing; $E_0(0.1165)>0$, $E_0'<0$ on $(0,0.1165]$ (2000 boxes); $E_0(\tfrac15)+\tfrac32\mathrm{Cov}_u\le-0.0353$ & Thm.~\ref{thm:phase3}, hence Thm.~\ref{thm:main}(c)\\
+\texttt{exp05} & $\theta=-1$: bracket of $s^*$; signs of $\varphi''$, $\psi'$ on two short intervals & Section~\ref{sec:identical}, $\theta=-1$\\
+\texttt{exp07} & regime (A) uniformly in $\theta\in[-1,-0.66687]$: bracket of $s^*$ and sign checks & Section~\ref{sec:identical} (first proof)\\
+\texttt{exp11} & strip $[-0.67,-\tfrac23)$: $E(s_5)\le-0.1787<0$ & Section~\ref{sec:identical} (first proof)\\
+\texttt{exp12} & example 5.1: Krawczyk on 577 boxes, gluing 576/576, $\rho_T$ bracket, $g(1,1,1)\ge1.0413$ & independent check of Section~\ref{sec:examples}\\
+\texttt{exp14} & example 5.2: Newton on 128 boxes, $h_B\ge0.0318$, exact crossing in rationals, $g(-1,1,-1)\ge0.194$ & superseded by Thm.~\ref{thm:t}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Theorem~\ref{thm:main} depends only on \texttt{exp19} and \texttt{exp20}; Theorem~\ref{thm:t} and regime~(B) depend on none. The script \texttt{exp15b} is a symbolic (not interval) verification of the closed form.
+
+\section{Open points}\label{sec:open}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{The boundary $\sigma=-2$.} The block is empty there ($\beta=0$) and the legs should reach the origin. This is proved for $(-1,-1,0)$, i.e.\ Theorem~\ref{thm:t} with $t=1$. In general $M_3$ is continuous in $\theta$, because the marginals vary weakly continuously and $x_1x_2x_3$ is bounded and continuous, so the value at $\sigma=-2$ is the common limit of the phase 2 and phase 3 values. That the optimal structure is ``legs down to the origin'' is a conjecture outside $(-1,-1,0)$.
+\item \textbf{The edges $|\theta_i|=1$.} Theorem~\ref{thm:main} assumes $|\theta_i|<1$, because some densities vanish at an endpoint and the ODE of Lemma~\ref{lem:B} degenerates at $S=0$. The value extends by continuity, but the structure is proved only for $\theta=(-1,-1,-1)$ (Section~\ref{sec:identical}) and $\theta=(1,-1,0)$ (Theorem~\ref{thm:t}).
+\item \textbf{Uniqueness of $\rho_T$} in phase 3. It is not needed for the theorem and holds in all 60 random cases tried, with $\rho_T\in[-0.1442,-0.1169]$.
+\item \textbf{Beyond this family:} general densities, $d\ge4$, and the discrete case of \cite{BWC}, of which Proposition~\ref{prop:signs} is only the sign-only special case.
+\item \textbf{Formal verification.} Nothing has been formalised in Lean yet. The interval certificates are natural first targets.
+\end{enumerate}
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate structures, to search the literature, and to carry out computations and checks: symbolic manipulations, linear programmes, and the interval-arithmetic scripts listed in Section~\ref{sec:methods}. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\begin{thebibliography}{9}
+\bibitem{BCRV} C.~Bernard, J.~Chen, L.~R\"uschendorf and S.~Vanduffel, \emph{Coskewness under dependence uncertainty}, Statist. Probab. Lett. \textbf{199} (2023), 109853 \verify{} (journal data); arXiv:2303.17266.
+\bibitem{BWC} C.~Blier-Wong and J.~Chen \verify{} (first names), \emph{Sharp bounds for products of dependent random variables}, arXiv:2604.22667 (v2, 2026).
+\bibitem{Jeroslow} R.~G.~Jeroslow, \emph{On defining sets of vertices of the hypercube by linear inequalities}, Discrete Math. \textbf{11} (1975), 119--124, doi:10.1016/0012-365X(75)90003-5.
+\bibitem{WW2011} B.~Wang and R.~Wang, \emph{The complete mixability and convex minimization problems with monotone marginal densities}, J. Multivariate Anal. \textbf{102} (2011) \verify{} (pages and exact title).
+\bibitem{WW2016} R.~Wang and B.~Wang, \emph{Joint mixability}, Math. Oper. Res. \textbf{41} (2016), 808--826.
+\end{thebibliography}
+
+\end{document}

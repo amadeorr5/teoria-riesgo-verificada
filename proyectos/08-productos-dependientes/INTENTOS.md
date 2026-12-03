@@ -101,3 +101,21 @@
   - `exp20` certifica, en ρ ∈ [−1/5, 0]: m ∈ (0,1), ρ sigue bajando y |P| crece.
   - E ≥ E₀ > 0 si |ρ| ≤ 0,1165, y E(−1/5) < 0, así que ρ_T ∈ (−1/5, −0,1165).
   - La esquina (1,1,1) sale de I = ∫Π dρ + κ_b log(1/|ρ_T|) > 0, que reproduce el 0,5420947 de la revisión 3.
+
+## Intento 13 (2026-12-03): borrador de la nota
+- `nota/main.tex` y `nota/main.pdf` (9 páginas, en inglés, compilado con pdflatex de MiKTeX). Lleva la marca BORRADOR, pendiente de la lectura de Amadeo.
+- Contenido:
+  - el problema de Blier-Wong y Chen;
+  - el teorema principal: diagrama de fases en σ, con plan y dual en cada fase;
+  - la forma cerrada de (t, −t, 0);
+  - θ idénticas;
+  - los dos ejemplos del paper;
+  - la lista de certificados por intervalos (exp05, exp07, exp11, exp12, exp14, exp19, exp20);
+  - los puntos abiertos: σ = −2, bordes |θ_i| = 1, unicidad de ρ_T, Lean.
+- Créditos:
+  - el Corolario 4 y la fase 1 son de Blier-Wong y Chen (Thm 1, Ej. 1, ec. (24));
+  - θ = 0 y la Prop. 3.2 son de BCRV;
+  - Wang–Wang 2011 (Cor. 2.9); Wang–Wang 2016 (Thm 3.2 con su comentario, y Thm 2.1(a));
+  - Jeroslow.
+- Hay una sección de métodos y una "AI use declaration". Las referencias sin cotejar en la fuente van marcadas [VERIFY]: los datos de revista de BCRV, los nombres de pila de Blier-Wong y Chen, y las páginas y el título exacto de Wang–Wang 2011.
+- El Lema C y el Teorema 9 están marcados "under review" (ronda 5).
