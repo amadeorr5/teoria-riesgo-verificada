@@ -1,0 +1,5 @@
+Primera pasada c=6 con exp80_motor (exp78 + hay_mejora acelerada); cortada a mano cuando exp83 cerró las clases que faltaban.
+clases CERRADA en la salida: 115
+hojas Farkas exacto: 192006; ABIERTA: 0
+08524ca68ced954bda3cae7876bcf64e48aa1c8d247463f0a6cc98ba0dd3924e *exp77_c6_registro_exp80.txt (sin comprimir)
+5cb7e3076af6d6923d82c1eec3bacf3f95ceab97bf3a25fbff24bc36013ef180 *exp77_c6_registro_exp80.txt.gz
