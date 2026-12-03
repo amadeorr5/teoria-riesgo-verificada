@@ -18,7 +18,7 @@ con $\delta_{\rm impar}=\max\big(0,\max_{|S|\ \rm impar}(1-g(S))\big)$ y $\delta
    - Se cumple $q'\in[0,1]^d$, porque $g(S)\ge1-q_i$ para $i\in S$ y $g(S)\ge q_i$ para $i\notin S$.
    - La cuenta da $(1-\delta)\,g_{q'}(S')=g(S')-\delta|S\triangle S'|$.
    - Con $S'=S$ queda $g_{q'}(S)=1$.
-   - Con $S'\ne S$ impar y $k=|S\triangle S'|\ge2$: $g(S')\ge k-g(S)=k-1+\delta$, así que $g_{q'}(S')\ge\frac{k-1+\delta-\delta k}{1-\delta}=1+\frac{(k-2)(1-\delta)}{1-\delta}\cdot\frac{1}{1}\ge1$. (Detalle: $k-1+\delta-\delta k-(1-\delta)=(k-2)(1-\delta)\ge0$.)
+   - Con $S'\ne S$ impar y $k=|S\triangle S'|\ge2$: por el punto 3, $g(S')\ge k-g(S)=k-1+\delta$. Entonces $g_{q'}(S')=\frac{g(S')-\delta k}{1-\delta}\ge\frac{k-1+\delta-\delta k}{1-\delta}$, y como $(k-1+\delta-\delta k)-(1-\delta)=(k-2)(1-\delta)\ge0$, resulta $g_{q'}(S')\ge1$.
    - Entonces $q'$ está en el politopo par.
    - La ley $\delta\cdot\delta_{T=S}+(1-\delta)\cdot(\text{ley par con marginales }q')$ tiene marginales $q$ y $P(|T|\text{ impar})=\delta$.
 
