@@ -1,6 +1,6 @@
 # 25 — Peor caso de RVaR bajo DFR (radar R20)
 
-**Estado:** Reclamado (03/12/2026)
+**Estado:** En exploración (03/12/2026). Caso de la media resuelto en forma cerrada [D, N], sin revisión: sup RVaR = κ o e^{κ−1}, con κ = RVaR(Exp(1)); inf = 0 si β < 1. Media y varianza: conjetura de un quiebre interior [C].
 **Inicio:** 2026-12-03
 
 ## Enunciado
