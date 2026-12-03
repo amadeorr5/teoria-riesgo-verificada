@@ -124,3 +124,33 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
       - C6: {e_i+2e_j, e_m+3e_l, 2e_m} → {3e_l, 2e_m+e_i, e_m+2e_j}.
     - **C1 y C3:** hacen falta ciclos de 4 puntos, con sumas {2,3,4,4} → {3,3,3,4}. Por ejemplo, en C3: {2e_l+e_j, e_m+2e_j, e_m+e_l, 3e_m+e_l} → {3e_m, e_l+2e_j, e_m+2e_l, e_m+e_l+e_j}.
     - Una prueba a mano de Z tiene que incorporar ciclos de 3 y 4 puntos. Es un análisis finito pero largo; queda pendiente.
+44. **(02/12) Motor de prueba mecánica independiente de n** (`exp65_prueba_ciclos.py`).
+    - Abstracción por **tipos**: especiales más un multiconjunto de valores en coordenadas genéricas, con 2 ≤ S ≤ 5 por el Lema 5.
+    - Reglas: R1 (intercambios de pares), R2 (ciclos de 3 puntos), R3 (punto fijo por intercambios neutros), R4 (cierre de los presentes y ciclos de 3 o 4 puntos).
+    - Hojas: certificado de Farkas con multiplicadores de monotonía. En las genéricas sólo se usan v = 1, 2; así la columna depende sólo del tipo y el certificado vale para todo n. Se verifica en racionales exactos.
+    - Si no hay certificado, se ramifica sobre un tipo: excluido o presente.
+    - Resultado: **las 8 clases cierran** (50 nodos, 29 hojas, todas con certificado exacto). Registro en `exp65_registro.txt`.
+45. **(02/12) Controles del motor** (exp66).
+    - Solidez de R1–R3 en π* reales al azar con n ≤ 5: ningún punto del soporte queda excluido (ver los números en el intento 46).
+    - Control negativo: con monotonía débil (sólo p0 ≥ p1), C6 y C4 quedan ABIERTAS, como corresponde, porque ahí GAP es falsa.
+    - **Con esto, el Lema 8 y el Teorema K3 quedan DEMOSTRADOS** (prueba asistida por computadora; plantilla escrita en `lema_sigma_cm.md`). C3 vale para L ≤ 3 con μ < 3.
+46. **(02/12) Aceleración del motor sin cambiar su lógica** (exp65).
+    - `hay_mejora` se calcula por programación dinámica sobre los vectores de sumas parciales, en vez de enumerar reordenamientos. Coincide con la fuerza bruta en 3000/3000 casos al azar.
+    - R1 usa la misma DP para pares.
+    - R3 precalcula los productos neutros de cada tipo.
+    - Resultado: K3 pasa de minutos a segundos, y la nueva corrida reproduce exactamente los mismos nodos y hojas (C1: 15/8, C3: 15/8, C6: 11/6, ...).
+47. **(02/12) Vía μ ≥ 3 con el motor, nivel c fijo** (`exp67_mu_mayor_3.py`).
+    - **Esquema.** Sea π*_c el lexicográfico (f_c, S²).
+      - (G) GAP(3,c): no hay a la vez S ≤ c y S ≥ c+2.
+      - (B) Si todo S ≤ c+1, no hay S ≤ c−1 junto con S = c+1.
+      - Con μ ∈ [c, c+1), (G) y (B) dan soporte en {c, c+1}, es decir, la suma mínima de dos puntos.
+      - Raíces: catálogo de pares calculado por computadora. Para c = 2 reproduce exactamente las 9 clases del Lema 5. Para c = 3 da 19 clases en (G) y 7 en (B).
+      - Opción "extremos": x de suma mínima e y de suma máxima, así que todo el soporte cae en [S(x), S(y)]. Es una partición válida en casos.
+    - **c = 2, G, sin suponer S ≥ 2:** las 9 clases CIERRAN. Es una segunda prueba mecánica de GAP(3,2) que cubre también el Lema 6.
+    - **c = 3, B: las 7 clases CIERRAN**, en dos variantes:
+      - con μ ≥ 3 y rango [S(y)−3, c+1];
+      - con extremos y sin usar μ.
+
+      (Con extremos y μ a la vez, una rama quedó abierta a profundidad 10 por la heurística de ramificación; no afecta, porque las otras dos variantes cierran.)
+    - **c = 3, G: 16 de 19 clases CIERRAN** con extremos. Las tres con x = 3e_m e y ∈ {2e_m+3e_i, 3e_m+2e_i, 3e_m+3e_i} no cierran en tiempo razonable: la búsqueda agrega una y otra vez puntos e_m + 3e_j con j genérica nueva. Parece que los multiplicadores simétricos en las genéricas, sin v = 0, no alcanzan ahí.
+    - **Obstáculo para c general:** con c grande, x tiene ~c/3 coordenadas no nulas. La abstracción por tipos necesita entonces clases de coordenadas "comunes" (donde x_j = y_j > 0), y los puntos pueden desviarse de y en muchas de ellas (por ejemplo, P = {2}^k, Q = {−2}^{k−1} cumple Σ-CM con D' = 2). Con la abstracción actual no hay uniformidad en c.

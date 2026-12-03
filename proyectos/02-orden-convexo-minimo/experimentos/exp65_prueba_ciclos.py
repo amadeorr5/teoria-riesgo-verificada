@@ -34,6 +34,7 @@ from scipy.optimize import linprog
 SMIN, SMAX = 2, 5
 MONO = "completa"   # "p0p1" para el control negativo
 MEDIA = None        # si es un número c0, se puede usar también mu >= c0: sum_t pi_t (S(t) - c0) >= 0
+MEDIA_SUP = None    # si es un número c1, se puede usar también mu <= c1: sum_t pi_t (c1 - S(t)) >= 0
 
 def f2(s): return max(s - 2, 0)
 
@@ -89,6 +90,17 @@ def reordenamientos(pts):
         yield [tuple(p) for p in nuevos]
 
 def hay_mejora(pts):
+    """¿Algún reordenamiento coordenada a coordenada mejora (E f_2, E S^2)?  Sólo importan las sumas nuevas:
+    programación dinámica sobre las coordenadas con estado = vector de sumas parciales (equivale a recorrer
+    todos los reordenamientos, como hace reordenamientos(), pero en tiempo polinomial)."""
+    S = [sum(p) for p in pts]
+    estados = {tuple([0] * len(pts))}
+    for col in zip(*pts):
+        perms = set(itertools.permutations(col))
+        estados = {tuple(a + b for a, b in zip(e, pm)) for e in estados for pm in perms}
+    return any(mejora_o_neutro(S, list(e)) == "mejora" for e in estados)
+
+def hay_mejora_lento(pts):
     S = [sum(p) for p in pts]
     for nuevos in reordenamientos(pts):
         if mejora_o_neutro(S, [sum(p) for p in nuevos]) == "mejora": return True
@@ -141,31 +153,29 @@ def permitidos(est):
         if t in pres_tipos: ok[t] = True; continue
         v = materializar(t, K); L = len(v); malo = False
         for q in P:
-            qq = pad(q, L)
-            for a2, b2 in swaps_par(v, qq):
-                if mejora_o_neutro([sum(v), sum(qq)], [sum(a2), sum(b2)]) == "mejora": malo = True; break
-            if malo: break
+            if hay_mejora([v, pad(q, L)]): malo = True; break   # R1 (pares = intercambios de bloque)
         if not malo:
             for q1, q2 in itertools.combinations(P, 2):
                 if hay_mejora([v, pad(q1, L), pad(q2, L)]): malo = True; break
         ok[t] = not malo
-    # R3: punto fijo con intercambios neutros
+    # R3: punto fijo con intercambios neutros. Se precalculan, para cada tipo vivo, los tipos que producen sus
+    # intercambios neutros con los presentes; después el punto fijo es barato.
+    productos = {}
+    for t in tipos:
+        if not ok.get(t) or t in pres_tipos: continue
+        v = materializar(t, K); L = len(v); prods = set()
+        for q in P:
+            qq = pad(q, L)
+            for a2, b2 in swaps_par(v, qq):
+                if mejora_o_neutro([sum(v), sum(qq)], [sum(a2), sum(b2)]) == "neutro":
+                    prods.add(tipo_de(a2, K)); prods.add(tipo_de(b2, K))
+        productos[t] = prods - pres_tipos
     cambio = True
     while cambio:
         cambio = False
-        for t in tipos:
-            if not ok.get(t) or t in pres_tipos: continue
-            v = materializar(t, K); L = len(v)
-            for q in P:
-                qq = pad(q, L)
-                for a2, b2 in swaps_par(v, qq):
-                    if mejora_o_neutro([sum(v), sum(qq)], [sum(a2), sum(b2)]) == "neutro":
-                        for z in (a2, b2):
-                            tz = tipo_de(z, K)
-                            if not ok.get(tz, False) and tz not in pres_tipos:
-                                ok[t] = False; cambio = True; break
-                    if not ok[t]: break
-                if not ok[t]: break
+        for t, prods in productos.items():
+            if ok.get(t) and any(not ok.get(tz, False) for tz in prods):
+                ok[t] = False; cambio = True
     return [t for t in tipos if ok.get(t)]
 
 def columna(t, K, lam_s, lam_g):
@@ -178,10 +188,11 @@ def columna(t, K, lam_s, lam_g):
 
 def certificado(est, tipos):
     """LP: lam_s[k][v] >= 0 (v=0..2), lam_g[1], lam_g[2] >= 0 (lam_g[0] = 0); col(t) <= 0, col(x) <= -1."""
-    K = est.K; nv = 3 * K + 2 + (MEDIA is not None)
+    K = est.K; base = 3 * K + 2; nv = base + 2
     def fila(t):
         spec, fr = t; r = np.zeros(nv)
-        if MEDIA is not None: r[-1] = sum(spec) + sum(fr) - MEDIA
+        r[base] = sum(spec) + sum(fr) - (MEDIA or 0)
+        r[base + 1] = (MEDIA_SUP or 0) - sum(spec) - sum(fr)
         for k in range(K):
             v = spec[k]
             if v < 3: r[3 * k + v] += 1
@@ -195,16 +206,21 @@ def certificado(est, tipos):
     A.append(sum(fila(p) for p in pres)); b.append(-1.0)   # suma de columnas de los presentes <= -1
     A = np.array(A); b = np.array(b)
     cotas = [(0, None)] * nv
+    if MEDIA is None: cotas[base] = (0, 0)
+    if MEDIA_SUP is None: cotas[base + 1] = (0, 0)
     if MONO == "p0p1":  # control negativo: sólo p_c(0) >= p_c(1) en especiales, nada en genéricas
         cotas = [(0, None) if (i < 3 * K and i % 3 == 0) else (0, 0) for i in range(nv)]
-        if MEDIA is not None: cotas[-1] = (0, None)
+        cotas[base] = (0, None) if MEDIA is not None else (0, 0)
+        cotas[base + 1] = (0, None) if MEDIA_SUP is not None else (0, 0)
     r = linprog(np.ones(nv), A_ub=A, b_ub=b, bounds=cotas, method="highs")  # vértice
     if r.status != 0: return None
     def verifica(lam):
         lam = [max(v, Fraction(0)) for v in lam]
         lam_s = [lam[3 * k: 3 * k + 3] for k in range(K)]; lam_g = [Fraction(0), lam[3 * K], lam[3 * K + 1]]
-        nu = lam[-1] if MEDIA is not None else 0
-        col = lambda t: columna(t, K, lam_s, lam_g) + nu * (sum(t[0]) + sum(t[1]) - (MEDIA or 0))
+        nu = lam[base] if MEDIA is not None else 0
+        nu2 = lam[base + 1] if MEDIA_SUP is not None else 0
+        col = lambda t: (columna(t, K, lam_s, lam_g) + nu * (sum(t[0]) + sum(t[1]) - (MEDIA or 0))
+                         + nu2 * ((MEDIA_SUP or 0) - sum(t[0]) - sum(t[1])))
         return all(col(t) <= 0 for t in tipos) and sum(col(p) for p in pres) < 0
     for den in (10 ** 3, 10 ** 6, 10 ** 9):
         lam = [Fraction(v).limit_denominator(den) for v in r.x]
@@ -259,6 +275,10 @@ def primal(est, tipos, eps=1e-6):
             Aub.append([(t[0][k] == v + 1) - (t[0][k] == v) for t in tipos]); bub.append(0)
     for v in (1, 2):
         Aub.append([t[1].count(v + 1) - t[1].count(v) for t in tipos]); bub.append(0)
+    if MEDIA is not None:      # mu >= MEDIA
+        Aub.append([MEDIA - sum(t[0]) - sum(t[1]) for t in tipos]); bub.append(0)
+    if MEDIA_SUP is not None:  # mu <= MEDIA_SUP
+        Aub.append([sum(t[0]) + sum(t[1]) - MEDIA_SUP for t in tipos]); bub.append(0)
     for p in est.presentes:
         if (p, ()) in tipos:
             Aub.append([-1.0 if t == (p, ()) else 0 for t in tipos]); bub.append(-eps)

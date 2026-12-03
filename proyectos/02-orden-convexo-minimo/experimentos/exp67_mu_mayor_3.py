@@ -5,7 +5,9 @@ pi*_c = minimizante lexicográfico de (E f_c, E S^2), f_c(s) = (s-c)_+, pmf decr
      es S(y) = c+1 y todo el soporte tiene S <= c+1.
 Con (G) y (B), para mu en [c, c+1) el soporte de pi*_c está en {c, c+1}: es la suma mínima de dos puntos.
 Raíces: catálogo de pares (x, y) módulo permutación, que cumplen Σ-CM y no admiten mejora de par (se calcula acá).
-Rango de sumas de todo punto: [S(y) - 3, S(x) + 3] (Σ-CM frente a x y frente a y), además S <= c+1 en (B)."""
+Rango de sumas de todo punto: [S(y) - 3, S(x) + 3] (Σ-CM frente a x y frente a y), además S <= c+1 en (B).
+Opción "extremos": se elige x de suma MÍNIMA e y de suma MÁXIMA en el soporte (sigue siendo un par del catálogo,
+porque min <= c y max >= c+2), y entonces todo el soporte tiene S en [S(x), S(y)]."""
 import itertools, sys
 import exp65_prueba_ciclos as M
 
@@ -39,7 +41,7 @@ def catalogo(c, sx_rango, sy_rango):
                     clases.add(tuple(sorted(zip(x, y), reverse=True)))
     return sorted(clases)
 
-def correr(c, parte, maxprof=10, media=False):
+def correr(c, parte, maxprof=10, media=False, extremos=False, solo=None):
     M.f2 = fk(c)
     if parte == "G":
         cl = catalogo(c, range(0, c + 1), range(c + 2, c + 7))
@@ -47,11 +49,15 @@ def correr(c, parte, maxprof=10, media=False):
         cl = catalogo(c, range(0, c), [c + 1])
     print("c=%d parte %s: %d clases de pares" % (c, parte, len(cl))); sys.stdout.flush()
     todas = True
-    for cls in cl:
+    for idx, cls in enumerate(cl):
+        if solo is not None and idx not in solo: continue
         x = tuple(a for a, b in cls); y = tuple(b for a, b in cls)
         M.SMIN = max(sum(y) - 3, 0); M.SMAX = sum(x) + 3
         if parte == "B": M.SMAX = min(M.SMAX, c + 1)
-        M.MEDIA = c if (media and parte == "B") else None
+        if extremos:  # x = punto de suma MÍNIMA del soporte, y = de suma MÁXIMA: todo el soporte en [S(x), S(y)]
+            M.SMIN = max(M.SMIN, sum(x)); M.SMAX = min(M.SMAX, sum(y))
+        M.MEDIA = c if media else None   # mu >= c (en G y en B: interesa mu en [c, c+1))
+        M.MEDIA_SUP = (c + 1) if (media and parte == "G") else None   # en G, mu < c+1
         M.ESTAD.update(hojas=0, nodos=0, abiertas=[]); M.REG.clear()
         ok = M.buscar(M.Estado(len(x), [x, y], []), 0, [], maxprof)
         todas &= ok
@@ -62,4 +68,7 @@ def correr(c, parte, maxprof=10, media=False):
 
 if __name__ == "__main__":
     c = int(sys.argv[1]); parte = sys.argv[2]; media = "media" in sys.argv[3:]
-    correr(c, parte, media=media)
+    otros = sys.argv[3:]
+    mp = next((int(a[5:]) for a in otros if a.startswith("prof=")), 10)
+    solo = next((set(map(int, a[5:].split(","))) for a in otros if a.startswith("solo=")), None)
+    correr(c, parte, maxprof=mp, media=media, extremos="extremos" in otros, solo=solo)

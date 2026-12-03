@@ -17,3 +17,6 @@ Ver `BITACORA.md`. Problema general abierto. El caso de conteos de Panjer no apa
 **Actualización (02/12/2026, noche):**
 - **Teorema A demostrado** (`teorema_L2.md`): con pmf decrecientes en {0,1,2}, la suma mínima convexa existe para todo n (C3 con L ≤ 2).
 - Las conjeturas H y DJM2 quedaron **refutadas** (INTENTOS 13 y 16). La conjetura vigente para el cuerpo es DJM3 (intervalos de niveles).
+- **Teorema K3 demostrado** (`lema_sigma_cm.md`, Lemas 1–8): con pmf decrecientes en {0,1,2,3}, T > 1 y μ < 3, la suma mínima convexa existe para todo n, con soporte en {1,2,3}. Así C3 queda probada para L ≤ 3 cuando μ < 3.
+  - La prueba es asistida por computadora: un motor de ciclos (`experimentos/exp65_prueba_ciclos.py`) emite certificados de Farkas exactos que valen para todo n.
+  - El caso μ ≥ 3 está en curso (exp67).
