@@ -1,0 +1,16 @@
+D: caso 1 de la prueba de PRL (l1 = l2 = l3 = l par >= 6): balance de masa de la descomposición
+   l=6: peso total segun el texto = 8/7 ; residuo correcto: Unif{1..5} con peso 0 -> total 1
+   l=8: peso total segun el texto = 29/27 ; residuo correcto: Unif{1..7} con peso 7/27 -> total 1
+   l=10: peso total segun el texto = 23/22 ; residuo correcto: Unif{1..9} con peso 9/22 -> total 1
+   l=12: peso total segun el texto = 67/65 ; residuo correcto: Unif{1..11} con peso 33/65 -> total 1
+   l=20: peso total segun el texto = 191/189 ; residuo correcto: Unif{1..19} con peso 19/27 -> total 1
+T: N=12: {impar/False: 70, impar/True: 154, par/False: 91, par/True: 140}; discrepancias = 0 []
+   (casos 'no': necesidad a mano -> polígono por el evento {Z = C}, paridad por E S entero; el LP infactible es control)
+P: Prop. 15 con suma par: {n=4/False: 7, n=4/True: 60, n=5/False: 3, n=5/True: 72}; discrepancias = 0 []
+R: familias (N) con 3..5 uniformes, k<=8, b<=9: 103143; fusión canónica falla con >=4 uniformes: 0; con 3: 29; ¿fallas con 3 ⊆ (A2-4*)? True (|A2-4*| = 29)
+S: (A2-4*) con k<=10: b<=10 -> 49 familias, 49 sin ninguna movida (m1 cualquier par/j, m2); b<=13 -> 216 familias
+   ejemplos sin movida: [((3, 3, 3), 0, 5, 5), ((3, 4, 4), 0, 6, 6), ((3, 5, 5), 0, 7, 7)]
+   (3, 3, 3); a=0 b=5 M=5 lambda=4/5: certificado, soporte 14
+   (4, 4, 4); a=0 b=7 M=7 lambda=5/7: certificado, soporte 17
+   (5, 5, 5); a=2 b=9 M=9 lambda=6/7: certificado, soporte 22
+A: {A2-3/False: 146, A2-3/True: 114, A2-4*/True: 43}; discrepancias = 0 []
