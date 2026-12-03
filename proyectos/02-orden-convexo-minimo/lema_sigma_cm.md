@@ -198,3 +198,18 @@ Sean pmf no crecientes en $\{0,1,2,3\}$ con $T>1$ y $\mu<3$. Entonces existe el 
 En los dos casos el soporte está en $\{1,2,3\}$, y por la sección "Uso", $\pi^*$ alcanza todos los $m_k$ a la vez. $\square$
 
 Con el caso $T\le1$ (acoplamiento excluyente, `teorema_L2.md`), **C3 queda demostrada para $L\le3$ y $\mu<3$**.
+
+## Vía μ ≥ 3 (en curso; `experimentos/exp67_mu_mayor_3.py`)
+Sea $c=\lfloor\mu\rfloor\ge3$ y $\pi^*_c$ el lexicográfico $(E f_c,\ E S^2)$. Numéricamente $\pi^*_c$ está soportado en $\{c,c+1\}$ (exp60, 196/196). El plan tiene dos partes:
+- **(G) GAP(3,c):** no hay a la vez puntos con $S\le c$ y con $S\ge c+2$. Como $\mu<c+1$, hay puntos con $S\le c$, así que (G) da $S\le c+1$.
+- **(B) cota inferior:** si $S\le c+1$ en todo el soporte, no hay un punto con $S\le c-1$ junto con uno con $S=c+1$. Como $\mu\ge c$, eso da $S\ge c$.
+
+Con (G) y (B), el soporte está en $\{c,c+1\}$, y una ley entera de dos puntos consecutivos es la mínima convexa entre las de esa media.
+
+Se usa el mismo motor que en el Lema 8, con las raíces tomadas del catálogo de pares para el nivel $c$. Con la opción "extremos" se toma $x$ de suma mínima e $y$ de suma máxima.
+
+**Estado para $c=3$** (es decir, $\mu\in[3,4)$):
+- (B): las 7 clases cierran.
+- (G): 16 de 19 clases cierran. Quedan abiertas las tres con $x=3e_m$.
+
+**Para $c$ general** la abstracción por tipos no es uniforme en $c$ (ver INTENTOS 47).

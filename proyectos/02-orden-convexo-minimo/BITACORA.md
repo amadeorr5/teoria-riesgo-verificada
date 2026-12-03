@@ -271,3 +271,15 @@ En consecuencia, **C3 vale con $L_i\le2$, para todo $n$**. Antes estaba probado 
   - GAP: 250/250 instancias con n ≤ 6.
   - Con μ ≥ 3, π*_c es de dos puntos: 196/196.
 - **Lo que falta:** las clases C1, C3, C5 y C6 (y justificar a mano el soporte posible de C4 y C8). Necesitan ciclos de 3 o más puntos; los pares y el conteo no alcanzan (exp63).
+
+## K3 cerrada (intentos 44–48)
+- **Teorema K3 DEMOSTRADO** (`lema_sigma_cm.md`, Lema 8 y Teorema K3). La prueba es asistida por computadora y vale para todo n.
+  - Motor `exp65_prueba_ciclos.py`: abstracción por tipos (especiales más genéricas), reglas R1–R4 (pares, ciclos de 3 y 4 puntos, intercambios neutros) y certificados de Farkas en racionales exactos. En las genéricas sólo usa la monotonía con v = 1, 2, que es lo que lo hace independiente de n.
+  - Las 8 clases cierran: 50 nodos, 29 hojas.
+- **Controles** (exp66):
+  - solidez de R1–R3 en π* reales: 2720 pares probados, 0 fallas;
+  - control negativo con monotonía débil: queda abierto, como debe.
+- **μ ≥ 3** (exp67): el esquema GAP(3,c) más la cota inferior, a c fijo.
+  - c = 3: (B) cierra; (G) cierra 16/19, y quedan abiertas las tres clases con x = 3e_m.
+  - c = 4: (G) cierra 30/32.
+  - No hay uniformidad en c.

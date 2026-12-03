@@ -1,0 +1,4 @@
+control de solidez: pares probados 2720 fallas 0 []
+control negativo C6 (debe quedar ABIERTA): ABIERTA
+control negativo C4 (debe quedar ABIERTA): ABIERTA
+exit 0

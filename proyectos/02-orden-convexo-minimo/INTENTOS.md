@@ -154,3 +154,12 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
       (Con extremos y μ a la vez, una rama quedó abierta a profundidad 10 por la heurística de ramificación; no afecta, porque las otras dos variantes cierran.)
     - **c = 3, G: 16 de 19 clases CIERRAN** con extremos. Las tres con x = 3e_m e y ∈ {2e_m+3e_i, 3e_m+2e_i, 3e_m+3e_i} no cierran en tiempo razonable: la búsqueda agrega una y otra vez puntos e_m + 3e_j con j genérica nueva. Parece que los multiplicadores simétricos en las genéricas, sin v = 0, no alcanzan ahí.
     - **Obstáculo para c general:** con c grande, x tiene ~c/3 coordenadas no nulas. La abstracción por tipos necesita entonces clases de coordenadas "comunes" (donde x_j = y_j > 0), y los puntos pueden desviarse de y en muchas de ellas (por ejemplo, P = {2}^k, Q = {−2}^{k−1} cumple Σ-CM con D' = 2). Con la abstracción actual no hay uniformidad en c.
+48. **(02/12) Controles finales y estado de μ ≥ 3.**
+    - **exp66, control del motor, versión con coordenadas genéricas:** en π* reales al azar con n ≤ 5 se tomaron como presentes dos puntos del soporte, con sus coordenadas como especiales y el resto como genéricas. Se probaron 2720 pares y **ningún punto del soporte quedó excluido**. Control negativo: con monotonía débil, C6 y C4 quedan ABIERTAS, como debe ser.
+    - **c = 3, (G), las tres clases con x = 3e_m**, con extremos, μ ∈ [3,4) y profundidad 7: siguen abiertas. Ejemplo: x = 3e_m, y = 2e_m + 3e_i, abierta tras 49 nodos. La hoja abierta acumula puntos 3e_j, e_m+3e_j y 2e_m+3e_j en coordenadas genéricas nuevas, una cadena que no termina.
+    - **GAP(3,3), evidencia numérica:**
+      - 100/100 instancias al azar con n de 4 a 7 y μ ∈ [3,4) (exp68);
+      - MILP con n = 3: infactible (intento 38);
+      - MILP con n = 4: se cortó en el límite de 900 s sin encontrar solución, así que no concluye.
+    - **c = 4, (G): 30/32 clases cierran** a profundidad 10; las dos abiertas también tienen x con una coordenada igual a 3. La parte (B) con c = 4 no terminó dentro de esta sesión.
+    - **Conclusión para μ ≥ 3:** el esquema es correcto y cierra la mayoría de las clases, pero las clases donde x tiene una coordenada igual a 3 piden otra herramienta. Además falta uniformidad en c. **Queda abierto.**
