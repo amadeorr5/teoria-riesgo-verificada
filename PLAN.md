@@ -660,3 +660,27 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 - 2026-12-03: **R8 → Proyecto 28** (`28-mezclas-gaussianas-cx`), reclamado.
 - 2026-12-03: **R8 (Proyecto 28), triage.** El contraejemplo de Zenodo (d = 2, n = 3, testigo de seis afines, brecha > 37/18432) es correcto [D, verificado a mano]: refuta (1.7) ⇒ cx centrado y con eso (1.6) y (1.5). Sigue abierta la pregunta de Jourdain–Pagès: ¿cx centrado ⇒ acoplamiento gaussiano (1.5)? Idea: acoplamientos no gaussianos + SDP (falta cvxpy).
 - 2026-12-03: **R8 (Proyecto 28), Q1 resuelta [D, sin revisión].** La condición suficiente (1.5) de Jourdain–Pagès no es necesaria: con tres rectas a 60°, pesos 1/3 y escala λ ∈ [π/√3, 2), vale N(0,I) ≤_cx Y por un acoplamiento de martingala explícito (elección de recta según la dirección de X; g = S R |cos V|), y (1.5) falla (certificado de Farkas exacto). LP: el orden convexo parece valer hasta λ = √3 [C].
+
+### R31. Concentración unilateral cerca de la media para densidades log-cóncavas: la Conjetura 1.3 de Pinelis es falsa (2026-12-03)
+- **Enunciado.** Sea L el conjunto de variables X con densidad log-cóncava, EX = 0 y EX² = 1.
+  - Pinelis conjetura que, para todo δ > 0, min_{X∈L} P(0 < X < δ) = e^{−1}(1 − e^{−δ}), con mínimo en Y − 1 e Y exponencial estándar.
+  - De ahí sale min_{X∈L} f_X(0) = e^{−1}.
+  - Preguntas que quedan después del contraejemplo: (a) ¿min_{X∈L} f_X(0) = 1/(2√3), con mínimo en la uniforme? (b) ¿Cuál es m(δ) = min_{X∈L} P(0 < X < δ)? ¿Se alcanza en la familia de exponenciales truncadas estandarizadas, que va de la uniforme a la exponencial?
+- **Fuente.** I. Pinelis, "One-sided concentration near the mean of log-concave distributions", *Math. Inequal. Appl.* 29 (2026), doi:10.7153/mia-2026-29-09; arXiv:2602.06804. Conjetura 1.3, cotejada en el PDF publicado de ele-math. El paper prueba P(0 < X < δ) ≥ p(δ) con constantes explícitas y f_X(0) ≥ 1/72; el revisor señala que Bobkov–Ledoux (Mem. AMS 2019, Prop. B.2) da una cota mejor para f_X(0).
+- **Estado.** **Falsa, con un contraejemplo elemental (03/12/2026).**
+  - La uniforme en [−√3, √3] está en L y tiene f(0) = 1/(2√3) ≈ 0,2887 < e^{−1} ≈ 0,3679.
+  - Además P(0 < X < δ) = δ/(2√3) < e^{−1}(1 − e^{−δ}) para 0 < δ < δ* ≈ 0,5062.
+  - Exploración (`pinelis.py`, `pinelis2.py`, búsqueda aleatoria sobre log f afín a trozos con hasta 4 trozos):
+    - El mínimo de σ·f(EX) que aparece es 1/√12 (la uniforme).
+    - Para δ = 0,5 aparece P(0 < X < δ) ≈ 0,1344, menor que la uniforme (0,1443) y que la exponencial (0,1447). El minimizador es una exponencial truncada (pendiente ≈ −2,1 en [0, 1], ya estandarizada), así que ninguno de los dos extremos es óptimo cerca de δ*.
+  - Novedad: 0 citas en OpenAlex y una sola versión en arXiv. Falta confirmar en la literatura de log-concavidad si la cota (a) ya es conocida.
+- **Por qué nos sirve.**
+  - Es una conjetura sí/no publicada en 2026, refutada con un certificado de dos líneas que se formaliza fácil en Lean (densidad uniforme, integrales elementales).
+  - La versión corregida es un problema de optimización con estructura calculable.
+  - La log-concavidad es la puerta de IFR y de los órdenes de envejecimiento que usamos en R20 y R29.
+- **Primer ataque.**
+  1. Escribir el contraejemplo y el valor exacto de δ*, la raíz de δ/(2√3) = e^{−1}(1 − e^{−δ}).
+  2. Para (a) y (b), reducir con localización (Fradelizi–Guédon, Adv. Math. 2006): los puntos extremos de las medidas log-cóncavas con pocas restricciones lineales tienen log-densidad afín a trozos con pocos trozos. Con las dos restricciones de momentos debería alcanzar la familia de exponenciales truncadas, más quizás dos trozos.
+  3. Hacer el cálculo unidimensional en esa familia y comparar con la búsqueda numérica.
+  4. Lean: el contraejemplo (a) y (b) para δ chico.
+- **Prioridad.** Alta: refutación inmediata con un certificado elemental, y una versión corregida concreta y calculable. Sin competencia visible (paper de 2026, sin citas).
