@@ -1,6 +1,6 @@
 # 30 — Estables positivas y la clase super Cauchy (radar R32)
 
-**Estado:** Las dos conjeturas de Müller (Sección 4) **refutadas** [D, asistido por computadora, con aritmética de intervalos]. Primero: con α = 24/25 y 97/100, Z_α no es super Cauchy. Segundo: S(1,1) no es super Cauchy, así que S(1,β) no crece en ≤_skew con β. Umbral numérico α* ≈ 0,95534 [N]. Lévy (α = 1/2) es super Cauchy [D]. Para α ≤ 1/2, reducción a la hipótesis (M) [D + N]. Super Cauchy para α ≤ 0,4867 sin (M) [D] (`PRUEBA_2.md`). Ninguna S(1,β) con 0 < β ≤ 1 es super Cauchy, β* = 0 [D] (`PRUEBA_3.md`: descomposición Cauchy + S(1,1) y cola izquierda con término log y/y²). Sin revisión. Ver `PRUEBA.md`.
+**Estado:** Las dos conjeturas de Müller (Sección 4) **refutadas** [D, asistido por computadora, con aritmética de intervalos]. Primero: con α = 24/25 y 97/100, Z_α no es super Cauchy. Segundo: S(1,1) no es super Cauchy, así que S(1,β) no crece en ≤_skew con β. Umbral numérico α* ≈ 0,95534 [N]. Lévy (α = 1/2) es super Cauchy [D]. Para α ≤ 1/2, reducción a la hipótesis (M) [D + N]. Super Cauchy para todo α ≤ 1/2 [D] (`PRUEBA_4.md`; antes α ≤ 0,4867 en `PRUEBA_2.md`). Ninguna S(1,β) con 0 < β ≤ 1 es super Cauchy, β* = 0 [D] (`PRUEBA_3.md`: descomposición Cauchy + S(1,1) y cola izquierda con término log y/y²). Sin revisión. Ver `PRUEBA.md`.
 **Inicio:** 2026-12-03
 
 ## Enunciado

@@ -30,3 +30,4 @@
   - Certificados para β = 1/5 y 1/2 (`exp08`). V es creciente para todo β ∈ (0,1], por AM-GM.
   - La fórmula de Nolan con scipy falla para β chico en las colas (x ≈ 10): ahí se usa sólo scipy `levy_stable`.
 - 2026-12-03: β* = 0 probado (`PRUEBA_3.md`). No hizo falta Zolotarev: X =d (1−β)C + βY + s, y la media truncada de Y ~ (2/π) log t da (1−β)/(πy) − T(y) ≳ log y/y². Eso hace D(−y) = K(−y) + y/(1−β) → −∞, cosa que la concavidad prohíbe (D no creciente). Controles: exp09 (segundo orden, coeficiente 2β(1−β)/π² [C]) y exp10 (descomposición y Laplace) [N].
+- 2026-12-03: hueco (0,4889; 1/2) cerrado (`PRUEBA_4.md`). El caso 4 sólo ocurre a la izquierda de la moda. Ahí S̃ ≥ S̃(y_m) ≥ 1/(π√2), porque sup f̃ ≥ 1/(√12σ) (cualquier densidad acotada) y sup f̃ = h S̃ ≤ αS̃. Con S̃ ≥ 0,2251 > 0,2184 vale ψ ≤ 2. No hizo falta la perturbación desde Lévy ni mejorar k/e.
