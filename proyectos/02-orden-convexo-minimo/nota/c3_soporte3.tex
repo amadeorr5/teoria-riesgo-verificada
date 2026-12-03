@@ -25,7 +25,7 @@
 \newcommand{\lab}[1]{\textup{[\emph{#1}]}}
 \newcommand{\file}[1]{\texttt{\detokenize{#1}}}
 
-\title[Convex-order minimal sums, nonincreasing pmfs]{DRAFT --- Convex-order minimal sums of nonincreasing count marginals: support $\{0,1,2\}$, support $\{0,\dots,3\}$ up to mean $4$, and a reduction to four levels}
+\title[Convex-order minimal sums, nonincreasing pmfs]{DRAFT --- Convex-order minimal sums of nonincreasing count marginals: support $\{0,1,2\}$ on paper and support $\{0,\dots,3\}$ with computer assistance}
 
 \author{Amadeo Rodr\'iguez Ribas}
 \address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
@@ -36,14 +36,14 @@
 \begin{document}
 
 \begin{abstract}
-Given integer-valued marginals $f_1,\dots,f_n$, we ask whether the set of sums $S=X_1+\dots+X_n$ with $X_i\sim f_i$ and arbitrary dependence has a smallest element in convex order. We study the discrete analogue of the heterogeneous decreasing-density case, in which every $f_i$ is a nonincreasing pmf on $\{0,1,\dots\}$; we call the existence claim Conjecture~C3. We prove C3 for supports in $\{0,1,2\}$ and every $n$, on paper (Theorem~A); the minimal sum is then the exclusive coupling or a law on two consecutive integers. For supports in $\{0,\dots,3\}$ we prove, with computer assistance through exact rational Farkas certificates whose validity does not depend on $n$, that the minimal sum exists when the mean $\mu$ is below $3$ (Theorem~K3) and when $\mu\in[3,4)$ (level $c=3$). A gluing argument (Theorem~R, on paper) reduces every $\mu\ge 3$ to the four levels $\mu\in[c,c+1)$, $c=4,5,6,7$. For those four levels the search has closed every class in the run logs, but that computation has not been reviewed, so \emph{C3 for support $\{0,\dots,3\}$ is reduced to them, not proved}.
+Given integer-valued marginals $f_1,\dots,f_n$, we ask whether the set of sums $S=X_1+\dots+X_n$ with $X_i\sim f_i$ and arbitrary dependence has a smallest element in convex order. We study the discrete analogue of the heterogeneous decreasing-density case, in which every $f_i$ is a nonincreasing pmf on $\{0,1,\dots\}$; we call the existence claim Conjecture~C3. We prove C3 for supports in $\{0,1,2\}$ and every $n$, on paper (Theorem~A); the minimal sum is then the exclusive coupling or a law on two consecutive integers. For supports in $\{0,\dots,3\}$ we prove, with computer assistance through exact rational Farkas certificates whose validity does not depend on $n$, that the minimal sum exists when the mean $\mu$ is below $3$ (Theorem~K3) and when $\mu\in[3,4)$ (level $c=3$). A gluing argument (Theorem~R, on paper) reduces every $\mu\ge 3$ to the four further levels $\mu\in[c,c+1)$, $c=4,5,6,7$, which are settled by the same exact search. Together this proves C3 for all supports in $\{0,\dots,3\}$ and every $n$ (Theorem~L3): a convex-order minimal sum exists, and for $\mu\ge3$ it is the law on $\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$. The proof is computer-assisted (the logs hold tens of thousands of exact Farkas certificates) and is not formalised in Lean; every component was re-verified by independent AI agents with their own exact code, which is not human refereeing.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Labels used throughout: \lab{proved on paper}; \lab{computer-assisted, reviewed}; \lab{in progress}; \lab{open}. Each result labelled ``reviewed'' passed one round of internal independent review on 2--3 December 2026 (Section~\ref{sec:reviews}), with the reviewer's own code; the corrections those reviews asked for are included here. The internal reviews were independent checks carried out by AI agents (separate AI instances that re-derived the arguments and re-computed the results with their own code), not human referees; the author will review everything before any submission. Nothing in this note is formalised in Lean except the reduction from convex functions to stop-loss transforms, for three marginals. All file names refer to the project directory \file{proyectos/02-orden-convexo-minimo/}.}}
+\textbf{DRAFT pending the author's reading.} Labels used throughout: \lab{proved on paper}; \lab{computer-assisted, reviewed}; \lab{open}. Each result labelled ``reviewed'' passed one round of internal independent review on 2--3 December 2026 (Section~\ref{sec:reviews}), with the reviewer's own code; the corrections those reviews asked for are included here. The internal reviews were independent checks carried out by AI agents (separate AI instances that re-derived the arguments and re-computed the results with their own code), not human referees; the author will review everything before any submission. In particular, ``proved'' for Theorem~L3 means: computer-assisted, with every component checked by an independent AI agent; it does not mean refereed. Nothing in this note is formalised in Lean except the reduction from convex functions to stop-loss transforms, for three marginals. All file names refer to the project directory \file{proyectos/02-orden-convexo-minimo/}.}}
 \end{center}
 
 \section{The problem}\label{sec:problem}
@@ -152,32 +152,51 @@ If $\mathcal N_3,\mathcal N_4,\dots,\mathcal N_7$ hold, then $\mathcal N_c$ hold
 (a) $T>1$ is automatic when $\mu\ge3$: $\mu\le3T$, with equality only if every $X_i\in\{0,3\}$, which for a nonincreasing pmf forces $X_i\equiv0$. (b) With this route $\mathcal N_7$ is needed: the families with $(\E X_i)=(1.4,1.4,1.4,1.4,0.7)$ ($\mu=6.3$) and $(1.45)^{\times5}$ ($\mu=7.25$) admit no split with both parts of mean $\ge3$ (checked by enumeration). (c) Parts with mean below $3$ cannot be glued: the minimum there is in general not a two-point law (99 of 547 random families with $T>1$, $\mu<3$ admit no coupling with $S\in\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$). (d) $\mathcal N_c$ must hold for every $n$, since it is applied to subfamilies; it is stated so, and the proof of $\mathcal N_3$ is uniform in $n$.
 \end{remark}
 
-\begin{corollary}[what is proved for support $\{0,\dots,3\}$]\label{cor:status}
-Conjecture~C3 with all supports in $\{0,1,2,3\}$ holds when $T\le1$, when $T>1$ and $\mu<3$, and when $\mu\in[3,4)$. For $\mu\ge4$ it holds if $\mathcal N_4,\dots,\mathcal N_7$ hold. \textbf{C3 for support $\{0,\dots,3\}$ is therefore reduced to $\mathcal N_4,\dots,\mathcal N_7$; it is not proved.}
-\end{corollary}
+\begin{theorem}[Theorem L3: C3 for support $\{0,\dots,3\}$]\lab{computer-assisted; all components checked by independent AI agents}\label{thm:L3}
+Let $X_1,\dots,X_n$, with $n$ arbitrary, have nonincreasing pmfs on $\{0,1,2,3\}$, that is $P(X_i=0)\ge P(X_i=1)\ge P(X_i=2)\ge P(X_i=3)$, and let $\mu=\sum_i\E X_i$ and $T=\sum_iP(X_i\ge1)$. Then among all couplings of $(X_1,\dots,X_n)$ there is one whose sum $S$ is minimal in convex order. More precisely:
+\begin{enumerate}[label=(\arabic*)]
+\item if $T\le1$, the minimum is the sum of the exclusive coupling (at most one $X_i\ne0$);
+\item if $T>1$ and $\mu<3$, a minimum exists, with support in $\{1,2,3\}$ (Theorem~\ref{thm:K3});
+\item if $\mu\ge3$ (which implies $T>1$), there is a coupling with $S\in\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$ almost surely, and this two-point law is the minimum.
+\end{enumerate}
+\end{theorem}
 
-\section{Status of the computation for \texorpdfstring{$c=4,\dots,7$}{c=4,...,7}}\label{sec:status}
+\emph{Proof.} (1) is the case $T\le1$ of Section~\ref{sec:A}, whose argument does not depend on the support. (2) is Theorem~\ref{thm:K3}. For (3), $\mathcal N_3$ is Theorem~\ref{thm:c3}, $\mathcal N_4,\dots,\mathcal N_7$ are Proposition~\ref{prop:levels}, and Theorem~\ref{thm:R} gives $\mathcal N_c$ for every $c\ge3$; minimality is Lemma~\ref{lem:two}. \qed
 
-\lab{in progress} Each level is attacked with the same scheme as $c=3$: the catalogue of root classes for (G) and (B), and one search per class, with hypotheses $c\le\mu\le c+1$ on $\pib$. A class is \emph{closed} when every leaf of its tree is an exact Farkas certificate. Table~\ref{tab:status} records the state on 3 December 2026, from the project log (\file{INTENTOS.md}, entries 53--55) and, for $c=6,7$, from the committed run logs (commits up to \texttt{b7526d1}); for those two levels we checked from the logs that the closed classes are exactly the $116$ and $172$ classes of the catalogue.
+\emph{What each piece rests on.} (1), Theorem~\ref{thm:R} and Lemma~\ref{lem:two} are proofs on paper. (2), $\mathcal N_3$ and $\mathcal N_4,\dots,\mathcal N_7$ are finite searches whose leaves are exact Farkas certificates, with rules proved on paper. Each piece was re-checked by a separate AI agent with its own exact code (Section~\ref{sec:reviews}).
+
+\section{The levels \texorpdfstring{$c=4,\dots,7$}{c=4,...,7}}\label{sec:status}
+
+\begin{proposition}[levels $c=4,\dots,7$]\lab{computer-assisted, reviewed}\label{prop:levels}
+$\mathcal N_4$, $\mathcal N_5$, $\mathcal N_6$ and $\mathcal N_7$ hold, for every $n$.
+\end{proposition}
+
+Each level uses the scheme of $c=3$ with $f_c(s)=(s-c)_+$: (G) and (B) for $\pib$, lexicographically optimal for $(\E f_c,\E S^2)$ in the relative interior of the optimal face; the finite catalogue of extreme pairs $(x,y)$, complete for every $n$; and, per class, a finite tree with rules R1--R5 and R3 propagated to the branch exclusions, whose leaves are exact Farkas certificates in $\mathbb Q$ and use $c\le\mu\le c+1$ only in aggregate form. The closing argument is that of Theorem~\ref{thm:c3}: (G) and (B) force $S\in\{c,c+1\}$ on $\mathrm{supp}(\pib)$, and so on the support of every optimum. Table~\ref{tab:status} gives the final run, a single method for all levels.
 
 \begin{table}[ht]
 \centering\small
-\caption{Levels $c=4,\dots,7$. ``Review'' refers to the independent review \file{revision_niveles.md}.}\label{tab:status}
-\begin{tabularx}{\textwidth}{@{}c c c X X@{}}
+\caption{Final run of the levels (engine \file{exp77_nivel.py} with \texttt{MOTOR\_R5=exp83\_peso}: branching on the incompatible set of largest primal weight, with the memoised improvement test of exp80). Logs: \file{experimentos/exp77_c<c>_registro_exp83.txt.gz}, which record every leaf with its $\lambda$ and every internal node.}\label{tab:status}
+\begin{tabularx}{\textwidth}{@{}c c r r X@{}}
 \toprule
-$c$ & classes (G + B) & closed in logs & engines and largest trees & review \\
+$c$ & classes (G + B) & leaves & internal nodes & independent check \\
 \midrule
-4 & 47 (32 + 15) & 47 & exp65 engine: G0--19, B0--12 (78 leaves). R5: B13, B14, G31. Lazy R5 (exp76): G21--G30; G29 has $162\,597$ leaves. G20: $23\,161$ leaves with the accelerated engine (exp80). & Partial: G21--G27, G30 and G23 in full; G29 by structure plus a sample of 3000 leaves and 400 internal nodes. G0--G20, G28, G31 and the B classes: not reviewed. \\
-5 & 75 (48 + 27) & 75 & Lazy R5 (exp76/exp77): 74 classes. B17 (same shape as G20 of $c=4$): $20\,179$ leaves (exp80). & Not reviewed. \\
-6 & 116 (75 + 41) & 116 & exp80: 115 classes ($192\,006$ leaves); a second run of the 41 B classes ($68\,789$ leaves); G73 with exp83 (270 leaves). & Not reviewed. \\
-7 & 172 (108 + 64) & 172 & exp80: 170 classes ($58\,493$ leaves); G107 and B63 with exp83 (182 and 310 leaves). & Not reviewed. \\
+3 & 26 (19 + 7) & 601 & 568 & Control only. The proof of $\mathcal N_3$ is the reviewed one of Theorem~\ref{thm:c3} (\file{revision_c3.md}). \\
+4 & 47 (32 + 15) & 34\,908 & 36\,344 & \file{revision_niveles_4_5.md}: catalogue rebuilt by brute force, identical; all leaves and all internal nodes re-verified in $\mathbb Q$; accepted. \\
+5 & 75 (48 + 27) & 17\,701 & 18\,466 & Same review, same checks; accepted. \\
+6 & 116 (75 + 41) & 590 & 508 & \file{revision_niveles_6_7.md}: catalogue rebuilt (multisets, and brute force with $n=c+1$), identical; all leaves and all internal nodes re-verified in $\mathbb Q$ with code written from scratch; accepted. \\
+7 & 172 (108 + 64) & 714 & 575 & Same review, same checks; accepted. \\
+\midrule
+4--7 & 410 & 53\,913 & 55\,893 & \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begin{remark}[what still has to be checked]
-(a) exp80 replaces the improvement test of the reviewed engine by a memoised version with sorted dynamic-programming states. Its equivalence rests on a symmetry argument (the set of reachable vectors is closed under permuting the points, and the criterion $(\sum f_c,\sum S^2)$ is symmetric); it agreed with the original on 3000 random cases and gave an identical log on $c=3$, class G13. The incompatible sets used in G20, B17, G73, B63 and G107 were re-confirmed with the original test (491, 476, 76, 77 and 66 sets, no failure). (b) exp83 only changes which incompatible set is branched on (largest primal weight); branching stays exhaustive. A second pass of whole levels with exp83 alone was running at the time of writing; its logs (\file{exp83_nivel_c3.txt}, \file{exp83_nivel_c4.txt}, \file{exp83_nivel_c5.txt}) report every class of $c=3,4,5$ closed; they are not yet entered in the project log. (c) None of this has been independently reviewed, so the table reports closures, not theorems. Until a review covers $c=4,\dots,7$, Corollary~\ref{cor:status} is the precise status.
+\begin{remark}[caveats raised in the level reviews]
+(a) \emph{The catalogue depends on $c$, but not on $f$.} The catalogue changes with $c$ only through the ranges of sums (26, 47, 75, 116 and 172 classes for $c=3,\dots,7$). For a pair of points, ``no improving block exchange'' is the same condition, $\Sigma$-countermonotonicity of the pair, for every convex $f$: an exchange that moves the two sums strictly inside lowers $\sum S^2$ strictly and does not raise $\sum f$, and any other exchange gives a pair that majorizes the old one. So building the catalogue with $f_2$ or with $f_c$ gives the same classes, and both reviewers' catalogues, built without any $f$, coincide with it. (b) R1--R5, Lemma~C and the propagated R3 were reviewed for $c=3$; their proofs use only the convexity of $f_c$ and the strict convexity of $S^2$, so they hold for every $c$. The propagated R3 is essential: without it most certificates fail (negative controls in both reviews). (c) \emph{For $c=6,7$ the complete check is the independent one.} The author's re-verification with the original improvement test (\file{exp84}) was completed for $c=3,4,5$ but not for $c=6,7$. For those two levels the only complete verification is the reviewer's, which does not use the improvement test of either version; the acceptance does not depend on exp80. (d) \emph{The \texttt{.gz} logs are the reference.} The uncompressed logs are not kept. The versioned \texttt{.gz} files are the reference; their sha256, and that of their decompressed content, are in \file{experimentos/exp83_registros_sha256.txt}, and both reviewers matched them. (e) The search for $c=7$ assumes $\mu\in[7,8]$ and proves $\mathcal N_7$ on all of $[7,8)$, more than Theorem~\ref{thm:R} needs ($[7,7.5)$). (f) The control routine of exp80 shares its cache across values of $c$; this affects the control, not the runs, since each run fixes one $c$.
 \end{remark}
+
+\subsection*{Limitations}
+Theorem~\ref{thm:L3} is a computer-assisted proof: besides the paper arguments, it rests on finite searches whose logs hold tens of thousands of exact Farkas certificates (Table~\ref{tab:status}), and on code that enumerates catalogues and checks rules. None of it is formalised in Lean. The independent checks were carried out by AI agents with their own exact code, at the author's request; they are AI-assisted independent checks, not human refereeing. The author will review the whole argument before any submission.
 
 \section{The computer assistance}\label{sec:computer}
 
@@ -204,11 +223,9 @@ All computer-assisted steps have the same structure: a finite search whose every
 \begin{itemize}
 \item K3: \file{exp65_registro.txt} (29 leaves with $\lambda$).
 \item $c=3$: \file{exp71_prueba.txt}, \file{exp71_claseB_5.txt} (leaves and internal nodes), \file{exp72_c3_B.txt}, \file{exp72_c3_G16.txt}, \file{exp72_c3_lambdas.txt}.
-\item $c=4$: \file{exp73_c4_lambdas.txt}; \file{exp76_c4_G29.txt.gz} with sha256 in \file{exp76_c4_G29_resumen.txt}; \file{exp80_c4_G20.txt.gz} with sha256 in \file{exp80_c4_G20_resumen.txt}.
-\item $c=5$: \file{exp77_c5_registro.txt}; \file{exp80_c5_B17.txt.gz} with sha256 in \file{exp80_c5_B17_resumen.txt}.
-\item $c=6$: \file{exp77_c6_registro_exp80.txt.gz} (sha256 in \file{exp77_c6_exp80_resumen.txt}), \file{exp81_c6_resto_registro.txt.gz} (sha256 in \file{exp81_c6_resto_resumen.txt}), \file{exp83_c6_G73.txt}.
-\item $c=7$: \file{exp77_c7_registro_exp80.txt.gz} (sha256 in \file{exp77_c7_exp80_resumen.txt}), \file{exp83_c7_G107.txt}, \file{exp83_c7_B63.txt}.
-\item Re-confirmation of incompatible sets with the original improvement test: \file{exp82_*.txt}.
+\item $c=3,\dots,7$, final run: \file{exp77_c<c>_registro_exp83.txt.gz} (leaves with $\lambda$ and internal nodes), per-class summaries \file{exp83_nivel_c<c>.txt}, sha256 in \file{exp83_registros_sha256.txt}. Command: \file{exp83_niveles.sh}.
+\item Earlier runs (exp73, exp76, exp80, exp81) are superseded by the final run and are not used in the proof.
+\item Re-verification with the original improvement test, $c=3,4,5$: \file{exp84_c3a5.txt}.
 \end{itemize}}
 
 \section{What each review covered}\label{sec:reviews}
@@ -222,15 +239,18 @@ Review & Object & Verdict and main points \\
 \file{revision_teorema_A.md} & Theorem~A (\file{teorema_L2.md}): two layers, Hoffman reduction, atoms, case split, both verification scripts. Own script \file{revision_A.py}. & Correct; six gaps in the write-up, all closed (Hoffman cases written out, $\mu\le n$, joint law, reachability of a worst state, wording of the finite checks, LP only as control). 23.9 million pointwise inequalities in exact arithmetic, 1498 exact feasible LP instances, none infeasible. \\
 \file{revision_K3.md} & Lemmas 3, 5, 6, rules R1--R4, type abstraction, branching, the 29 certificates (\file{lema_sigma_cm.md}). Own script \file{revision_K3.py}. & Correct after one repair: $\pib$ in the relative interior of the optimal face (without it 10 of 29 leaves are unjustified). 29/29 certificates re-verified in $\mathbb Q$; uniformity in $n$ confirmed; 400-instance numerical control. \\
 \file{revision_c3.md} & Level $c=3$ (\file{teorema_c3.md}): reduction (G)+(B), catalogue, R5, all certificates. Own script \file{revision_c3.py}. & Correct as a computer-assisted proof. 2646/2646 R5 leaves and 56 + 29 engine leaves re-verified in $\mathbb Q$; full tree of the large class re-run. Required: document search depth, log internal nodes, correct the statement that R5 does not need $\pib$, write Lemma~C and the quantifier order. All applied. \\
-\file{revision_niveles.md} & Theorem~R (\file{reduccion_niveles.md}); engines exp76 and exp78; part of $c=4$. Own script \file{revision_niveles.py}. & Theorem~R correct; $\mathcal N_7$ needed on this route; no hidden hypotheses. Lazy R5 and propagated R3 sound given $\pib$. Verified part of $c=4$ (Table~\ref{tab:status}). Explicitly: Theorem~R must \emph{not} be read as C3 proved. \\
+\file{revision_niveles.md} & Theorem~R (\file{reduccion_niveles.md}); engines exp76 and exp78; part of $c=4$. Own script \file{revision_niveles.py}. & Theorem~R correct; $\mathcal N_7$ needed on this route; no hidden hypotheses. Lazy R5 and propagated R3 sound given $\pib$. Verified part of $c=4$ (Table~\ref{tab:status}). Explicitly: Theorem~R alone must \emph{not} be read as C3 proved. \\
+\file{revision_niveles_4_5.md} & Levels $c=4,5$ (\file{teorema_niveles.md}); engines exp77, exp80, exp83; the logs of Table~\ref{tab:status}. Own script \file{revision_niveles_4_5.py}. & Accepted as proved (computer-assisted). Catalogue rebuilt by brute force, identical (32 + 15, 48 + 27). All $34\,908+17\,701$ leaves and $36\,344+18\,466$ internal nodes re-verified in $\mathbb Q$; exp80 equal to the original test on 6000 random states and 2000 permuted pairs; negative controls rejected. Notes: the catalogue does not depend on $f$; say which run each count of incompatible sets comes from; the hash of the decompressed log content. \\
+\file{revision_niveles_6_7.md} & Levels $c=6,7$; same engines and logs. Own script \file{revision_niveles_6_7.py}, written from scratch. & Accepted as proved (computer-assisted). Catalogue rebuilt (multisets and brute force), identical (75 + 41, 108 + 64). All $590+714$ leaves and $508+575$ internal nodes re-verified in $\mathbb Q$; negative controls rejected. Notes: the catalogue depends on $c$ but not on $f$; exp84 did not finish for $c=6,7$, so the reviewer's is the only complete check; the \texttt{.gz} logs are the reference; the cache of the exp80 control. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{Open points}
 \begin{itemize}
-\item \lab{in progress} An independent review of the level computations $c=4,\dots,7$, including the accelerated improvement test (exp80) and the branching choice of exp83. If it confirms them, C3 holds for all supports in $\{0,\dots,3\}$.
 \item \lab{open} C3 with some $L_i\ge4$. The level-by-level method does not obviously extend: the type abstraction is not uniform in $c$, and with larger supports the gluing argument of Theorem~R would need a larger set of base levels (not worked out).
+\item \lab{open} Conjecture~C1 of the project: a convex-order minimal sum exists for log-concave integer marginals (binomial, Poisson, negative binomial among them).
+\item \lab{open} Conjecture~C2 of the project: the same for identical unimodal marginals.
 \item \lab{open} A conceptual (non-computer) proof of $\mathcal N_c$, and the shape of the minimum when $\mu<3$ and the two-point law is not attainable.
 \item \lab{open} Formalisation in Lean of Theorem~A and of the certificate checker.
 \end{itemize}
