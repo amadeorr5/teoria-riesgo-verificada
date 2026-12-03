@@ -15,6 +15,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
 
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\st}{\le_{\mathrm{st}}}
@@ -30,14 +31,14 @@
 \begin{document}
 
 \begin{abstract}
-Let $X$ be a St.\ Petersburg lottery, $\Prob(X=2^j)=2^{-j}$ for $j\ge1$, and $X_1,X_2,\dots$ independent copies. Vincent asked for a complete characterization of the weight vectors $\theta$ in the simplex for which $X\st\sum_i\theta_iX_i$, and whether $\bar X_k\st\bar X_\ell$ can hold when $\ell/k$ is not a power of two. We show that $X\st\sum_i\theta_iX_i$ holds if and only if every non-zero weight is a power of $1/2$; in particular $X\st\bar X_n$ if and only if $n$ is a power of two. For two weights we give the exact first threshold at which the order fails. We show that $\bar X_k\st\bar X_\ell$ if and only if $\ell/k\in\{1,2,4,\dots\}$. For the comparison of two weight vectors we prove two necessary conditions: the total weight in each class of weights whose ratios are powers of two must coincide, and, for dyadic weights, the sum of squares cannot increase (with a third-order condition in case of equality). Whether these orders are characterized by successive halving of weights is left open; numerical evidence suggests that it is not.
+Let $X$ be a St.\ Petersburg lottery, $\Prob(X=2^j)=2^{-j}$ for $j\ge1$, and $X_1,X_2,\dots$ independent copies. Vincent asked for a complete characterization of the weight vectors $\theta$ in the simplex for which $X\st\sum_i\theta_iX_i$, and whether $\bar X_k\st\bar X_\ell$ can hold when $\ell/k$ is not a power of two. We show that $X\st\sum_i\theta_iX_i$ holds if and only if every non-zero weight is a power of $1/2$; in particular $X\st\bar X_n$ if and only if $n$ is a power of two. For two weights we give the exact first threshold at which the order fails. We show that $\bar X_k\st\bar X_\ell$ if and only if $\ell/k\in\{1,2,4,\dots\}$. For the comparison of two weight vectors we prove two necessary conditions: the total weight in each class of weights whose ratios are powers of two must coincide, and, for dyadic weights, the sum of squares cannot increase (with a third-order condition in case of equality); for this last result only a proof sketch is given here. Whether these orders are characterized by successive halving of weights is left open; numerical evidence suggests that it is not.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} Theorems~\ref{thm:main}--\ref{thm:e2} passed one internal review round (all statements were re-checked in exact rational arithmetic with independent code; the Lean file was rebuilt). Statement numbers of \cite{Vincent2026} refer to arXiv version v3. Bibliographic data were exported from DOI metadata and from arXiv on 3 December 2026. The novelty statement is based on a non-exhaustive search.}}
+\textbf{DRAFT pending the author's reading.} Theorems~\ref{thm:main}, \ref{thm:avg}, \ref{thm:n2} and \ref{thm:phase} passed one internal review round, an independent AI-assisted check in which a separate AI instance re-checked all their statements in exact rational arithmetic with its own code and rebuilt the Lean file. Theorem~\ref{thm:e2} and the expansion it uses were obtained after that round; their full proof (in the project files) passed a second, separate internal review round of the same kind, with its own exact-arithmetic code. A possible strengthening of the third-order part, recorded in the project files, is not used in this draft. Statement numbers of \cite{Vincent2026} refer to arXiv version v3. Bibliographic data were exported from DOI metadata and from arXiv on 3 December 2026. The novelty statement is based on a non-exhaustive search.}}
 \end{center}
 
 \section{Introduction}
@@ -67,7 +68,7 @@ $\Prob(X>x)=2^{-m}$ on $[2^m,2^{m+1})$, and $\Prob(S>x)\downarrow\Prob(S\ge2^{m+
 \end{proof}
 
 \begin{lemma}\label{lem:one}
-For $y\ge2$, $\Prob(X\ge y)=2^{1-\lceil\log_2y\rceil}\le2/y$. For $\theta>0$ and $m\ge1$, $\Prob(\theta X\ge2^{m+1})=2^{-m}d(\theta)$ with $d(\theta)=2^{-\lceil L(\theta)\rceil}\le\theta$, with equality iff $\theta$ is dyadic; and the largest value of $\theta X$ below $2^{m+1}$ is $\rho(\theta)2^{m+1}$ with $\rho(\theta)=\theta2^{\lceil L(\theta)\rceil-1}\in[\tfrac12,1)$, independent of $m$.
+For $y\ge2$, $\Prob(X\ge y)=2^{1-\lceil\log_2y\rceil}\le2/y$; the bound $\Prob(X\ge y)\le2/y$ also holds, trivially, for $0<y<2$. For $\theta>0$ and $m\ge1$, $\Prob(\theta X\ge2^{m+1})=2^{-m}d(\theta)$ with $d(\theta)=2^{-\lceil L(\theta)\rceil}\le\theta$, with equality iff $\theta$ is dyadic; and the largest value of $\theta X$ below $2^{m+1}$ is $\rho(\theta)2^{m+1}$ with $\rho(\theta)=\theta2^{\lceil L(\theta)\rceil-1}\in[\tfrac12,1)$, independent of $m$.
 \end{lemma}
 
 \begin{proof}
@@ -85,7 +86,7 @@ For every $m\ge1$, $\Prob(S_\theta\ge2^{m+1})\le2^{-m}(1-D)+2^{-2m}/(2\eta^2)$. 
 \end{proposition}
 
 \begin{proof}
-Let $x=2^{m+1}$. If some $\theta_iX_i\ge x$: by Lemma~\ref{lem:one} and the union bound the probability is at most $2^{-m}\sum_id(\theta_i)=2^{-m}(1-D)$. Otherwise every summand is at most $\rho x$; if $S_\theta\ge x$, the summands other than the largest add up to at least $(1-\rho)x$, so one of them, and also the largest, is at least $\eta x$. By independence and $\Prob(X\ge y)\le2/y$, the probability that two distinct summands exceed $\eta x$ is at most $\sum_{i<k}\frac{2\theta_i}{\eta x}\frac{2\theta_k}{\eta x}\le\frac{2}{\eta^2x^2}=\frac{2^{-2m}}{2\eta^2}$. The last claim follows from Lemma~\ref{lem:thr}.
+Let $x=2^{m+1}$. If some $\theta_iX_i\ge x$: by Lemma~\ref{lem:one} and the union bound the probability is at most $2^{-m}\sum_id(\theta_i)=2^{-m}(1-D)$. Otherwise every summand is at most $\rho x$; if $S_\theta\ge x$, the summands other than the largest add up to at least $(1-\rho)x$, so one of them, and also the largest, is at least $\eta x$. By independence and $\Prob(X\ge y)\le2/y$ (valid for every $y>0$), the probability that two distinct summands exceed $\eta x$ is at most $\sum_{i<k}\frac{2\theta_i}{\eta x}\frac{2\theta_k}{\eta x}\le\frac{2}{\eta^2x^2}=\frac{2^{-2m}}{2\eta^2}$. The last claim follows from Lemma~\ref{lem:thr}.
 \end{proof}
 
 This gives an explicit witness threshold $m_0=\lfloor\log_2(1/(2\eta^2D))\rfloor+1$; in computations the first failing threshold is usually much smaller.
@@ -131,11 +132,11 @@ Theorem~\ref{thm:phase} gives again the inclusion $\subseteq$ of Theorem~\ref{th
 
 Within one phase class, splitting a weight into two halves produces a dominating sum, by \cite[Proposition~3]{CHWZ2025} and closure under convolution. One might guess the converse:
 
-\begin{conjecture}[open]\label{conj:refine}
-For dyadic $\theta,\varphi$, $S_\theta\st S_\varphi$ if and only if $\varphi$ is obtained from $\theta$ by successively halving weights.
-\end{conjecture}
+\begin{question}\label{conj:refine}
+For dyadic $\theta,\varphi$, is it true that $S_\theta\st S_\varphi$ if and only if $\varphi$ is obtained from $\theta$ by successively halving weights?
+\end{question}
 
-The ``if'' direction holds. We believe the ``only if'' direction is false: for $A=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)$ and $B=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)$, neither refines the other, $S_B\st S_A$ fails (witness $x=9/4$), and $S_A\st S_B$ holds at every atom below $2^{17}$ (exact computation). A proof of $S_A\st S_B$ for all thresholds is missing; the obstacle is described in Remark~\ref{rem:tail}. In exact computations over dyadic vectors with denominators up to $2^5$ and length up to $7$, every dominating pair satisfies $\theta\succ\varphi$ (majorization), which leads to a second open question: does $S_\theta\st S_\varphi$ imply $\theta\succ\varphi$ for dyadic weights? The converse fails: $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)\succ(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, but dominance fails at a finite threshold. The next theorem proves the second- and third-order part of this question.
+The ``if'' direction holds. We believe the ``only if'' direction is false: for $A=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)$ and $B=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)$, neither refines the other, $S_B\st S_A$ fails (witness $x=9/4$), and $S_A\st S_B$ holds at every atom below $2^{17}$ (exact computation). A proof of $S_A\st S_B$ for all thresholds is missing; the obstacle is described in Remark~\ref{rem:tail}. In exact computations over dyadic vectors with denominators up to $2^5$ and length up to $7$, every pair for which dominance holds at all thresholds up to $2^9$ satisfies $\theta\succ\varphi$ (majorization), which leads to a second open question: does $S_\theta\st S_\varphi$ imply $\theta\succ\varphi$ for dyadic weights? The converse fails: $(\tfrac12,\tfrac14,\tfrac18,\tfrac18)\succ(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, but dominance fails at a finite threshold. The next theorem proves the second- and third-order part of this question.
 
 \begin{theorem}\label{thm:e2}
 Let $\theta,\varphi$ be dyadic. If $S_\theta\st S_\varphi$, then $\sum_i\theta_i^2\ge\sum_i\varphi_i^2$, that is $e_2(\theta)\le e_2(\varphi)$; if equality holds, then $e_3(\theta)\le e_3(\varphi)$, where $e_k$ are the elementary symmetric polynomials.
@@ -154,13 +155,13 @@ with $g=Q_2-2Q_1$ and $h_3=3Q_1-3Q_2+Q_3$. For $t\in(2^{L-1},2^L]$ with $f=t/2^{
 \end{proof}
 
 \begin{remark}[Why $S_A\st S_B$ is not yet proved]\label{rem:tail}
-For the pair $A,B$ above, $\Delta e_2=\tfrac3{64}$ and $\Delta e_3=\tfrac5{256}$ are positive, so the expansion gives dominance in the tail at every threshold of the type allowed in the proof of Theorem~\ref{thm:e2}. Near thresholds that are sums of at most three powers of two, additional ``flag'' terms appear. They involve tails of smaller sums, and at leading order the flags of different sizes cancel, so that the net effect is of third order. Closing this requires a coupled, multi-level positivity argument that we have not completed.
+For the pair $A,B$ above, $\Delta e_2=\tfrac3{64}$ and $\Delta e_3=\tfrac5{256}$ are positive, so the expansion gives dominance in the tail for each threshold type allowed in the proof of Theorem~\ref{thm:e2}, for $m$ large enough; this is not uniform, and the constants in the $O(\varepsilon^4)$ term are not explicit. Near thresholds that are sums of at most three powers of two, additional ``flag'' terms appear. They involve tails of smaller sums, and at leading order the flags of different sizes cancel, so that the net effect is of third order. Closing this requires a coupled, multi-level positivity argument that we have not completed.
 \end{remark}
 
 \section{Methods and formal verification}\label{sec:methods}
 
 \subsection*{What is proved and what is assumed}
-Lemmas~\ref{lem:thr}--\ref{lem:one}, Proposition~\ref{prop:bound} and Theorems~\ref{thm:main}--\ref{thm:e2} are proved here; the proof of Theorem~\ref{thm:e2} is given in sketch form and written out in full in the project notes. We use \cite[Proposition~3]{CHWZ2025} and the closure of $\st$ under scaling and convolution \cite{Shaked2007}. Statements about Conjecture~\ref{conj:refine} and majorization are numerical (exact rational arithmetic on finite ranges) and are labelled as such.
+Lemmas~\ref{lem:thr}--\ref{lem:one}, Proposition~\ref{prop:bound} and Theorems~\ref{thm:main}--\ref{thm:e2} are proved here; the proof of Theorem~\ref{thm:e2} is given in sketch form and written out in full in the project notes, where it passed a second internal review round. We use \cite[Proposition~3]{CHWZ2025} and the closure of $\st$ under scaling and convolution \cite{Shaked2007}. Statements about Question~\ref{conj:refine} and majorization are numerical (exact rational arithmetic on finite ranges) and are labelled as such.
 
 \subsection*{Lean}
 In Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revision \texttt{fc4f59e}), file \texttt{Contraejemplos.lean}, without \texttt{sorry} and with the standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}): the product law of $(X_1,X_2)$ is encoded as a double series on $\mathbb N^2$, and \texttt{no\_domina\_3\_4} and \texttt{no\_domina\_17\_32} prove $\Prob(X<c)<\Prob(S_\theta<c)$ for $\theta=(\tfrac34,\tfrac14)$, $c=4$ (values $\tfrac12<\tfrac9{16}$) and for $\theta=(\tfrac{17}{32},\tfrac{15}{32})$, $c=32$ (values $\tfrac{15}{16}<\tfrac{121}{128}$, the exact threshold $m^*=4$ of Theorem~\ref{thm:n2}). These are certificates for two instances; the general theorems are not formalised, and the file does not use a measure-theoretic definition of $\st$. The file and scripts are in the project repository at commit \texttt{e3e33b8}, not yet public. [TO DECIDE: public repository and archive DOI.]
@@ -168,8 +169,10 @@ In Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revi
 \subsection*{Methods}
 All proofs were written on paper. Distributions of $S_\theta$ were computed exactly by convolution on the lattice $\{\theta_i2^j\}$ with rational arithmetic, comparing distribution functions at all atoms below a cut-off; the bound of Proposition~\ref{prop:bound}, the formula of Theorem~\ref{thm:n2} (in 5520 pairs $(\varepsilon,m)$) and the dichotomy of Theorem~\ref{thm:avg} (all $k\le5$, $\ell\le6$) were checked in this way.
 
+\paragraph{Internal review.} The two internal review rounds mentioned in this note were independent checks carried out by AI agents: separate AI instances that re-derived the arguments and re-computed the results with their own code, at the author's request. They were not human referees and are no substitute for external refereeing. The first covered Theorems~\ref{thm:main}, \ref{thm:avg}, \ref{thm:n2} and \ref{thm:phase}; the second covered Theorem~\ref{thm:e2} and the expansion behind it.
+
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate counterexamples, to search the literature, to run the computations described in Section~\ref{sec:methods}, and to write the Lean certificates. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate counterexamples, to search the literature, to run the computations described in Section~\ref{sec:methods}, and to write the Lean certificates. Separate AI instances were also used for the internal review rounds, as independent AI-assisted checks (Section~\ref{sec:methods}); they are not peer review. The author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

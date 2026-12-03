@@ -67,8 +67,12 @@
 \small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
 material de aprendizaje. Contiene resultados del proyecto 05: los Teoremas~\ref{thm:main}, \ref{thm:n2},
 \ref{thm:avg}, \ref{thm:fase} y~\ref{thm:e2} (demostrados en papel; dos instancias del
-Teorema~\ref{thm:n2} certificadas en Lean~4 con Mathlib) y una conjetura que queda abierta. Pasaron
-una ronda de revisión interna, no externa. Las preguntas son de Vincent~\cite{Vincent2026}; la
+Teorema~\ref{thm:n2} certificadas en Lean~4 con Mathlib) y una pregunta que queda abierta. Los
+Teoremas~\ref{thm:main}, \ref{thm:n2}, \ref{thm:avg} y~\ref{thm:fase} pasaron una ronda de revisión
+interna, no externa; el Teorema~\ref{thm:e2} es posterior (acá su prueba está esbozada) y pasó una
+segunda ronda del mismo tipo. Las rondas de revisión interna fueron chequeos independientes asistidos
+por IA (instancias de IA separadas que rehicieron las pruebas y las cuentas con su propio código), no
+arbitrajes humanos. Las preguntas son de Vincent~\cite{Vincent2026}; la
 dominancia de base es de Chen, Hu, Wang y Zou~\cite{CHWZ2025}. Los números se calcularon en
 aritmética racional exacta. Uso punto decimal.
 \end{minipage}
@@ -250,7 +254,8 @@ pesos en mitades una y otra vez.
 Probablemente es falsa: con $A=(\tfrac12,\tfrac18,\tfrac18,\tfrac18,\tfrac18)$ y
 $B=(\tfrac14,\tfrac14,\tfrac14,\tfrac18,\tfrac18)$ ninguno refina al otro, pero $S_A\st S_B$ vale en todos
 los átomos menores que $2^{17}$ (cálculo exacto). No es una prueba: falta la cola. Lo que sí está
-demostrado es una condición necesaria de segundo orden.
+demostrado (acá en esbozo; la prueba completa está en los archivos del proyecto) es una condición
+necesaria de segundo orden.
 
 \begin{teorema}\label{thm:e2}
 Si $\theta,\varphi$ son diádicos y $S_\theta\st S_\varphi$, entonces $\sum\theta_i^2\ge\sum\varphi_i^2$.
