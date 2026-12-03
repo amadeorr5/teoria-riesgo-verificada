@@ -1,6 +1,6 @@
 # 29 — Ventana unilateral cerca de la media para leyes log-cóncavas (Conjetura 1.3 de Pinelis)
 
-**Estado:** En exploración (03/12/2026): contraejemplo en Lean (conocido); C1 y C2 numéricas. La conjetura es falsa, pero **la refutación ya está publicada** (He, Zenodo, 01/12/2026). Lo que queda abierto es el valor exacto de I(δ).
+**Estado:** En exploración (03/12/2026): contraejemplo en Lean (conocido); C1 y C2 numéricas. La conjetura es falsa, pero **la refutación ya está publicada** (Newton, Zenodo, 28/10/2026, y He, Zenodo, 01/12/2026). Lo que queda abierto es el valor exacto de I(δ).
 **Inicio:** 2026-12-03
 
 ## Enunciado
@@ -14,6 +14,11 @@ Sea L el conjunto de las variables X con densidad log-cóncava, EX = 0 y EX² = 
 - **Conclusión.** La lectura del radar era correcta y la conjetura es falsa tal como está escrita.
 
 ## Novedad / estado del arte (chequeado el 03/12/2026)
+- **T. Newton**, *A Uniform-Distribution Counterexample to Proposed Log-Concave Concentration Extremal Bounds*, Zenodo, **28/10/2026**, doi:10.5281/zenodo.23717323. Es anterior a He. Según el resumen del registro (no leí el PDF):
+  - refuta **las dos** igualdades de la Conjetura 1.3 con la uniforme estandarizada;
+  - da el **umbral exacto** de longitud de la ventana para esa comparación, es decir, nuestro δ*;
+  - muestra que la obstrucción persiste para densidades log-cóncavas suaves y estrictamente positivas.
+  - Lo encontró el barrido de antecedentes del 03/12/2026 (`proyectos/relevamientos/prior_art_zenodo.md`).
 - **Z. He**, *No shifted exponential minimizes a finite one-sided log-concave window*, Zenodo, 01/12/2026, doi:10.5281/zenodo.24701515 (preprint de 5 páginas, CC BY). Ya hace lo siguiente:
   - **(i)** Refuta la conjetura para **todo** δ > 0 finito, con la exponencial truncada a la derecha y estandarizada.
   - **(ii)** Responde la parte de la densidad con Fradelizi (1999, Thm. 8, ec. (6)): f_X(0) ≥ 1/√12, con igualdad en la uniforme. Por lo tanto la pregunta (a) del radar no es nueva.
@@ -28,7 +33,7 @@ Sea L el conjunto de las variables X con densidad log-cóncava, EX = 0 y EX² = 
   - integra 1, tiene media 0 y segundo momento 1;
   - cumple f(0) = 1/(2√3) < e⁻¹;
   - cumple P(0 < X < 1/10) = (1/10)/(2√3) < e⁻¹(1 − e^{−1/10}).
-- **[N] Umbral de la uniforme.** La uniforme le gana a la exponencial exactamente para δ < δ* = 0.5062157662796987…, la raíz de δ/(2√3) = e⁻¹(1 − e^{−δ}), calculada con mpmath a 30 dígitos. Igual pierde contra I(δ) para todo δ.
+- **[N] Umbral de la uniforme (ya está en Newton, Zenodo 28/10/2026).** La uniforme le gana a la exponencial exactamente para δ < δ* = 0.5062157662796987…, la raíz de δ/(2√3) = e⁻¹(1 − e^{−δ}), calculada con mpmath a 30 dígitos. Igual pierde contra I(δ) para todo δ.
 - **[N] Búsqueda en L_2** (`experimentos/exp01_dos_trozos.py`, salida en `exp01_salida.txt`):
   - Tomé δ ∈ {0.05, 0.1, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 5, 8} y corrí Nelder–Mead con 100 arranques por cada tipo de soporte (finito–finito, finito–∞, ∞–finito).
   - **El mínimo sobre L_2 coincide con el mínimo sobre L_1 en todos los casos**, con diferencia ≤ 10⁻⁹. Los óptimos de dos trozos degeneran a un solo trozo (α = −β) o a un quiebre en el borde.
@@ -51,7 +56,7 @@ Sea L el conjunto de las variables X con densidad log-cóncava, EX = 0 y EX² = 
 - Excluir L_{2,∞} parece fácil: su ínfimo es el límite exponencial, que L_1 mejora estrictamente (He).
 
 ## Decisiones
-- 2026-12-03: no se reclama el contraejemplo como nuevo, porque está en He (Zenodo) y la uniforme es un caso de Fradelizi. El proyecto apunta a la pregunta abierta, I(δ) exacto.
+- 2026-12-03: no se reclama el contraejemplo como nuevo, porque está en Newton y en He (Zenodo) y la uniforme es un caso de Fradelizi. El proyecto apunta a la pregunta abierta, I(δ) exacto.
 
 ## Fuentes
 - I. Pinelis, *One-sided concentration near the mean of log-concave distributions*, Math. Inequal. Appl. 29 (2026), doi:10.7153/mia-2026-29-09; arXiv:2602.06804v1 (código fuente bajado el 03/12/2026).
