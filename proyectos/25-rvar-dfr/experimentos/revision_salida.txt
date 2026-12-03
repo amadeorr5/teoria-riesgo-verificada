@@ -1,0 +1,21 @@
+== A: álgebra ==
+OK    R(c) = kappa - c para c <= y_alpha
+OK    y_alpha <= c < y_beta: r(c) = [1 - (1-beta)(y_beta-c+1)e^c]/(beta-alpha), r' = -(1-beta)e^c(y_beta-c)/(beta-alpha)
+OK    r(c) = e^c(kappa - c) ⇒ r' = e^c(kappa-1-c)
+OK    beta = 1, c >= y_alpha: r(c) = 1/(1-alpha)
+OK    y_alpha <= kappa <= 1 + y_alpha (= TVaR_alpha(Exp)) en 2e4 pares: el máximo de r está en c* = (kappa-1)_+ <= y_alpha
+OK    beta ↓ alpha: sup VaR_alpha = inversa de la cota de Barlow–Marshall DFR (8 niveles)
+OK    beta = 1: sup TVaR_alpha = 1/(1-alpha)
+== B: ley extrema y aproximación ==
+OK    RVaR de (1-p)δ0 + p·Exp(media 1/p), p = e^(1-kappa), por cuadratura de su cuantil = e^(kappa-1) (6 casos)
+OK    la ley extrema tiene Fbar(x) = p e^{-px} en x > 0: tasa constante en (0,∞) y átomo 1-p en 0 (DFR de Barlow–Proschan; no tiene densidad)
+OK    g_eps: media 1, tasa decreciente (densidad), RVaR = 6.33387, 7.27305, 7.69568, 7.73794 ↑ sup = 7.74264 sin alcanzarlo
+C:\Users\amade\scratch\Personal\Proyecto Lean\proyectos\25-rvar-dfr\experimentos\revision.py:147: RuntimeWarning: divide by zero encountered in log
+  return optimize.brentq(lambda x: np.log(S(x)) + yy, 0, hi, xtol=1e-13)
+== C: familias DFR con densidad, media 1 ==
+OK    19 leyes DFR × 8 pares (alpha,beta): inf <= RVaR <= sup; máximo RVaR/sup con kappa > 1: 0.9914 (< 1)
+OK    todas las familias tienen media 1 (control por cuadratura del cuantil)
+== D: LP sobre g convexas discretizadas ==
+OK    LP sobre g convexas (grilla 0.01): sup = fórmula; (0.5,0.9): LP 1.33748 vs 1.33748; (0.9,0.99): LP 7.74260 vs 7.74264; (0.0,0.5): LP 0.30685 vs 0.30685; (0.3,0.95): LP 1.16610 vs 1.16611; (0.8,1.0): LP 5.00000 vs 5.00000
+OK    LP: inf = fórmula; (0.5,0.9): LP 0.00000 vs 0.00000; (0.8,1.0): LP 2.60944 vs 2.60944; (0.3,1.0): LP 1.35667 vs 1.35667
+RESULTADO: TODO OK
