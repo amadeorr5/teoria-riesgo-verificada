@@ -78,3 +78,7 @@
   - Inducción en N hasta que todos los m sean ≤ 0.
 - **Numérica.** `exp07_caso_m_positivo.py`: 60 casos con algún m_j > 0 (N = 2..4). Todos los sistemas reducidos son κ×κ y su solución coincide con la cdf verdadera; lo mismo vale después de fusionar. El valor singular relativo mínimo es 1.8e−3, con 0 problemas.
 - **Resultado.** R3_PRUEBA.md §6: **la Conjetura 1 completa, en papel.** Falta una revisión independiente de §6.
+
+## Intento 13 (2026-12-02): correcciones de la segunda revisión (revision_R3_2.md)
+- La invariancia respecto del punto base (§6) ahora se justifica con la cuenta algebraica directa, R_{ℓ−1} = G_{X_{ℓ−1}}R_ℓ − T_{ℓ−1}(G_S − 1), multiplicando los prefijos P_{ℓ,k}. Ya no pasa por las Ĝ_ℓ, que con m_j > 0 pueden no existir. Se agregó el caso k = j − 1 de los L (L fusionado = L_{j−1}). En el estado se anota que §6 está revisado.
+- **Resultado:** la Conjetura 1 de Grigutis–Petkelis queda probada completa en papel y revisada dos veces.
