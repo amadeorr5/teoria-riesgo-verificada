@@ -545,16 +545,16 @@ Las g superaditivas no forman un cono con rayos simples: los rayos DFRA y·1{y>c
   - en (0,5; 0,9), (0,3; 0,7) y (0,1; 0,5), el óptimo es **el rayo DFRA k_{y_α}** (g = 0 hasta ≈ y_α, después g/y constante), con valor a ≤ 10⁻² por debajo de sup_DFRA, por la grilla;
   - en (0,9; 0,99), el LP da 9,2300, contra 9,2253 de DFRA, con un g en escalera. Ese valor está **por encima** de sup_DFRA. No es un contraejemplo: el LP en la grilla relaja la superaditividad (la interpolación lineal de una g superaditiva en la grilla no es superaditiva), y la diferencia (5·10⁻³) es del orden de ese error. **Pero en ese par el LP tampoco apoya la conjetura.**
   - **Conjetura [C]: sup_NWU RVaR = sup_DFRA RVaR = κ/((1−α)(1+y_α)).** No está probada, y el caso (0,9; 0,99) necesita un LP más fino.
-  - **Actualización (2026-12-03, §3.10): la conjetura es falsa.** La ley geométrica la refuta en forma exacta cuando b ≤ 2a y δ > (1−α)(1+y_α), y una familia rampa–meseta la refuta en (0,9; 0,99), con 9,2646 > 9,2253.
+  - **Actualización (2026-12-03, §3.10): la conjetura es falsa.** La ley geométrica la refuta en forma exacta cuando δ > (1−α)(1+y_α) (lo que fuerza b < 2a), y una familia rampa–meseta la refuta en (0,9; 0,99), con 9,2646 > 9,2253.
 
-## 3.10 NWU con sólo la media: la conjetura sup_NWU = sup_DFRA es falsa [D], sup exacto abierto [N, C] (2026-12-03, sin revisión)
+## 3.10 NWU con sólo la media: la conjetura sup_NWU = sup_DFRA es falsa [D] revisado (revisión 6), sup exacto abierto [N, C] (2026-12-03)
 
 Notación de la §3.9: X = g(Y), Y ~ Exp(1), a = y_α, b = y_β, q = e^{−a} = 1 − α, y NWU ⟺ g superaditiva (no decreciente, g(0) = 0). Como en DFRA y NWUE, se admite átomo en 0 (la ley extrema de DFRA ya lo tiene).
 
 **Proposición 7 (la ley geométrica) [D].** Sea K con P(K ≥ k) = q^k, k = 0, 1, 2, … (geométrica en {0, 1, …}), y X = K(1−q)/q, de media 1.
-- X es NWU: F̄(x) = P(K > x) = q^{⌊x⌋+1} en la escala de K, y ⌊x+y⌋ + 1 ≤ ⌊x⌋ + ⌊y⌋ + 2, así que F̄(x+y) ≥ F̄(x)F̄(y). (Equivale a g(y) = (α/(1−α))⌊y/a⌋, que es superaditiva; la escala no cambia nada.) No es DFRA: una ley reticular tiene Λ(x)/x → ∞ en 0⁺.
+- X es NWU: F̄(x) = P(K > x) = q^{⌊x⌋+1} en la escala de K, y ⌊x+y⌋ + 1 ≤ ⌊x⌋ + ⌊y⌋ + 2, así que F̄(x+y) ≥ F̄(x)F̄(y). (Equivale a g(y) = (α/(1−α))⌊y/a⌋, que es superaditiva; la escala no cambia nada.) No es DFRA: Λ salta hacia arriba en x = s = α/(1−α), de a a 2a, y la §3.7 prohíbe saltos de Λ en x > 0 (equivalentemente, por el Lema A, g(y)/y = s/y decrece en [a, 2a)). (La versión anterior daba como motivo Λ(x)/x → ∞ en 0⁺, que no distingue nada: la ley extrema de DFRA también lo cumple. Corregido en la revisión 6, O1.)
 - Si β ≤ 1 − (1−α)², o sea b ≤ 2a, el cuantil de K vale 1 en todo u ∈ (α, β), así que **RVaR_{α,β}(X) = α/(1−α)**.
-- Comparado con sup_DFRA = κ/((1−α)(1+a)), con κ = 1 + a − δ: **α/(1−α) > sup_DFRA ⟺ δ > (1−α)(1+y_α)**. Por ejemplo:
+- Comparado con sup_DFRA = κ/((1−α)(1+a)), con κ = 1 + a − δ: **α/(1−α) > sup_DFRA ⟺ δ > (1−α)(1+y_α)**. Esta condición ya fuerza b < 2a: en b = 2a vale δ = (1−α)a/α < (1−α)(1+a), porque a < α/(1−α), y δ decrece en β (revisión 6, O2). Por ejemplo:
 
 | (α, β) | sup_DFRA | geométrica α/(1−α) | sup_NWUE = 1/(1−α) − δ |
 |---|---|---|---|
@@ -563,10 +563,12 @@ Notación de la §3.9: X = g(Y), Y ~ Exp(1), a = y_α, b = y_β, q = e^{−a} = 
 | (0,95; 0,99) | 17,9861 | 19 | 19,5976 |
 | (0,99; 0,999) | 95,4356 | 99 | 99,7442 |
 
-Así que **sup_NWU > sup_DFRA** en esos pares, y la Conjetura [C] de la §3.9 es falsa. El LP viejo de exp13 no lo veía porque usaba g lineal a trozos con cola lineal y no podía representar escalones.
+Así que **sup_NWU > sup_DFRA** en esos pares, y la Conjetura [C] de la §3.9 es falsa. La conclusión no depende de la convención del átomo en 0: el valor también se aproxima con leyes NWU con densidad y P(X > 0) = 1. Por ejemplo, g_ε = s⌊y/a⌋ + εy es superaditiva (suma de una superaditiva y una lineal) y con ε = 10⁻⁴ da 8,99936 en (0,9; 0,95); la familia de abajo con c = 0 más εy también tiende a 9 (revisión 6, chequeos G8 y G8′). Lo único que cambia es que el valor ya no se alcanza.
 
-**Familia rampa–meseta [D para la cota inferior].** Hay pares con b ≥ 2a donde la geométrica no alcanza pero igual se supera a DFRA. El LP de exp14 sugirió esta familia (λ = 1 por homogeneidad): ψ(y) = min(c + y − a, c + t) para y ≥ a, y g(y) = max_{1≤j≤y/a} j ψ(y/j), con g = 0 en [0, a).
-- g es superaditiva: si y₁ se parte en j₁ trozos ≥ a y y₂ en j₂ trozos, y₁+y₂ queda partido en j₁+j₂ trozos. Es no decreciente.
+El LP viejo de exp13 no lo veía sobre todo porque ninguno de sus 4 pares, (0,5; 0,9), (0,9; 0,99), (0,3; 0,7) y (0,1; 0,5), tiene b < 2a, así que en ninguno la geométrica supera a DFRA. Además, su g lineal a trozos con paso 0,06 sólo aproxima escalones con rampas empinadas (revisión 6, O3).
+
+**Familia rampa–meseta [D para la cota inferior].** Hay pares con δ ≤ (1−α)(1+y_α) donde la geométrica no alcanza pero igual se supera a DFRA (la tabla incluye (0,7; 0,9), con b/a = 1,91). El LP de exp14 sugirió esta familia (λ = 1 por homogeneidad): ψ(y) = min(c + y − a, c + t) para y ≥ a, y g(y) = max_{1≤j≤y/a} j ψ(y/j), con g = 0 en [0, a).
+- g es superaditiva. ψ es cóncava y no decreciente en [a, ∞), así que por Jensen jψ(y/j) es el máximo de Σψ(y_i) sobre las particiones de y en j trozos ≥ a: los trozos iguales son óptimos. Entonces g es el sup de Σψ(y_i) sobre las particiones de y en trozos ≥ a (los trozos < a no aportan, porque conviene fundirlos). Si y₁ se parte en j₁ trozos ≥ a y y₂ en j₂ trozos, y₁+y₂ queda partido en j₁+j₂ trozos, y eso da g(y₁+y₂) ≥ g(y₁) + g(y₂). Es no decreciente.
 - t → 0 da la geométrica, y c = a con t → ∞ da el rayo DFRA k_a (control en exp14b: reproduce sup_DFRA con 8 cifras).
 - `exp14b` optimiza (c, t) e integra en forma exacta por tramos (g es lineal entre los quiebres ja, j(a+t) y los cruces jV = i(c−a) + y), con mpmath a 30 dígitos y con una cota rigurosa de la cola (g(y) ≤ (y/a)V). `exp14c` lo controla con scipy.quad directo, con superaditividad en 2·10⁵ pares al azar (mínimo −7·10⁻¹⁵) y con Monte Carlo.
 
@@ -580,7 +582,7 @@ Así que **sup_NWU > sup_DFRA** en esos pares, y la Conjetura [C] de la §3.9 es
 | (0,3; 0,7) | 3,38 | 0,759421 | 0,759421 (= DFRA) | rayo DFRA |
 | (0,9; 0,999) | 3 | 9,859150 | 9,859150 (= DFRA) | rayo DFRA |
 
-En (0,9; 0,99), el par que había quedado dudoso en la §3.9, **NWU supera a DFRA**: la ley de la familia con c = 1,06177103 y t = 1,31986643 tiene RVaR = 9,264640 > 9,225326. Esa ley es NWU por construcción, y el valor es un cálculo exacto por tramos (cota inferior rigurosa, salvo el redondeo de mpmath a 30 dígitos). El exceso de 5·10⁻³ que daba exp13 era real, y el verdadero es mayor (3,9·10⁻²).
+En (0,9; 0,99), el par que había quedado dudoso en la §3.9, **NWU supera a DFRA**: la ley de la familia con c = 1,06177103 y t = 1,31986643 tiene RVaR = 9,264640 > 9,225326. Esa ley es NWU por construcción, y el valor es un cálculo exacto por tramos (cota inferior rigurosa, salvo el redondeo de mpmath a 30 dígitos). El exceso de 5·10⁻³ que daba exp13 era real, y el verdadero es de al menos 3,9·10⁻².
 
 **Cotas superiores por LP [N]** (`exp14`). Dos LP en la grilla h = a/N:
 - (U) relajación válida: con L_i = g(ih), L es superaditiva en la grilla, g ≤ L_{i+1} en la celda i para el RVaR y g ≥ L_i para la media. Da una cota superior de sup_NWU (salvo la tolerancia de HiGHS).
@@ -599,7 +601,7 @@ La cota superior baja como O(h) y no cierra todavía. Lo que muestra:
 El óptimo del LP (F) en (0,9; 0,99) tiene exactamente la forma rampa–meseta (exp14_G_*.npy): 0 hasta a, rampa de pendiente constante, meseta hasta 2a + h y la envolvente después.
 
 **Conjeturas [C] (sin probar):**
-- (C1) Si b ≤ 2a y δ ≥ (1−α)(1+y_α), sup_NWU = α/(1−α), alcanzado por la geométrica. Apoyo: el óptimo de la familia es t → 0 en los 4 pares de ese tipo, y en (0,9; 0,95) el LP superior baja hacia 9.
+- (C1) Si δ ≥ (1−α)(1+y_α), sup_NWU = α/(1−α), alcanzado por la geométrica. (La versión original agregaba "b ≤ 2a", que sobra: la condición sobre δ ya lo fuerza, O2.) **Actualización: C1 es falsa tal como está enunciada; la condición correcta es β ≤ β* (Teorema 8, §3.11, sin revisión).** Apoyo: el óptimo de la familia es t → 0 en los 4 pares de ese tipo, y en (0,9; 0,95) el LP superior baja hacia 9.
 - (C2) En general, sup_NWU es el máximo sobre la familia rampa–meseta, y vale sup_DFRA cuando b/a es grande (por ejemplo, b ≥ 3a en los pares probados).
 Ninguna de las dos está probada. Una prueba necesita una cota superior que use la superaditividad entre bloques [ka, (k+1)a), algo que la relajación por grilla sólo ve en el límite.
 
