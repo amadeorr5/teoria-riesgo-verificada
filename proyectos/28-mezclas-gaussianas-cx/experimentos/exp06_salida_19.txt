@@ -1,0 +1,14 @@
+# Corrida con lam = 1.9, celdas 10x36, 29 valores de k; cortada por timeout de 590 s después de 9 desplazamientos
+lam = 1.9  celdas 396
+sin desplazamiento: 0
+it  0 t=0.05 status=0
+it  1 t=0.15 status=0
+it  2 t=0.30 status=0
+it  3 t=0.60 status=0
+it  4 t=1.00 status=0
+it  5 t=2.00 status=0
+it  6 t=0.05 status=0
+it  7 t=0.15 status=0
+it  8 t=0.30 status=0
+
+[exited with code 0]
