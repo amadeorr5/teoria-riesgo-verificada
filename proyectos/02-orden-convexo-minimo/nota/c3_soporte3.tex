@@ -1,0 +1,247 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{C3}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cx}{\le_{\mathrm{cx}}}
+\newcommand{\pib}{\bar\pi}
+\newcommand{\lab}[1]{\textup{[\emph{#1}]}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+
+\title[Convex-order minimal sums, nonincreasing pmfs]{DRAFT --- Convex-order minimal sums of nonincreasing count marginals: support $\{0,1,2\}$, support $\{0,\dots,3\}$ up to mean $4$, and a reduction to four levels}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Given integer-valued marginals $f_1,\dots,f_n$, we ask whether the set of sums $S=X_1+\dots+X_n$ with $X_i\sim f_i$ and arbitrary dependence has a smallest element in convex order. We study the discrete analogue of the heterogeneous decreasing-density case, in which every $f_i$ is a nonincreasing pmf on $\{0,1,\dots\}$; we call the existence claim Conjecture~C3. We prove C3 for supports in $\{0,1,2\}$ and every $n$, on paper (Theorem~A); the minimal sum is then the exclusive coupling or a law on two consecutive integers. For supports in $\{0,\dots,3\}$ we prove, with computer assistance through exact rational Farkas certificates whose validity does not depend on $n$, that the minimal sum exists when the mean $\mu$ is below $3$ (Theorem~K3) and when $\mu\in[3,4)$ (level $c=3$). A gluing argument (Theorem~R, on paper) reduces every $\mu\ge 3$ to the four levels $\mu\in[c,c+1)$, $c=4,5,6,7$. For those four levels the search has closed every class in the run logs, but that computation has not been reviewed, so \emph{C3 for support $\{0,\dots,3\}$ is reduced to them, not proved}.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Labels used throughout: \lab{proved on paper}; \lab{computer-assisted, reviewed}; \lab{in progress}; \lab{open}. Each result labelled ``reviewed'' passed one round of internal independent review on 2--3 December 2026 (Section~\ref{sec:reviews}), with the reviewer's own code; the corrections those reviews asked for are included here. Nothing in this note is formalised in Lean except the reduction from convex functions to stop-loss transforms, for three marginals. All file names refer to the project directory \file{proyectos/02-orden-convexo-minimo/}.}}
+\end{center}
+
+\section{The problem}\label{sec:problem}
+
+Let $f_1,\dots,f_n$ be pmfs on $\N=\{0,1,\dots\}$ with finite support, and let $\Pi(f_1,\dots,f_n)$ be the set of \emph{couplings}: laws $\pi$ of $(X_1,\dots,X_n)$ with $X_i\sim f_i$. Write $S=X_1+\dots+X_n$ and $\mu=\E S=\sum_i\E X_i$, which does not depend on $\pi$. We ask whether there is $\pi_0\in\Pi$ with $S_{\pi_0}\cx S_\pi$ for every $\pi\in\Pi$ (a \emph{convex-order minimal sum}).
+
+In general there is none. Bernard, Jiang and Wang~\cite{BJW2014} gave three-point uniform marginals with no minimal element, and proved existence for identical marginals with a decreasing density, with an explicit form: mutually exclusive tails and a constant body. When the marginals are completely mixable the minimum is a constant~\cite{Wang2015,PuccettiWang2015}, and the general question of when a minimal element exists is open~\cite{Wang2015}. For \emph{heterogeneous} marginals with decreasing densities, Jakobsons, Han and Wang~\cite{JHW2016} solved the continuous problem: the minimum exists, again with exclusive tails and a jointly mixable body. Their proof is continuous throughout, and in the lattice case a constant body is impossible because of the atoms.
+
+\begin{definition}
+A pmf $f$ on $\N$ is \emph{nonincreasing} if $f(0)\ge f(1)\ge f(2)\ge\cdots$. We write $L_i$ for the top of the support of $f_i$ and $T=\sum_i P(X_i\ge1)$.
+\end{definition}
+
+\begin{conjecture}\lab{open in general}
+If $f_1,\dots,f_n$ are nonincreasing pmfs on $\N$ with finite support, possibly different, then $\Pi(f_1,\dots,f_n)$ contains a convex-order minimal sum.
+\end{conjecture}
+
+C3 is the discrete version of the theorem of~\cite{JHW2016}. It came out of an exact search: in 550 random families ($n=3$ with $L_i\le5$, and $n=4$ with $L_i\le3$) a minimal sum exists, certified by exact linear programming (\file{experimentos/exp08}); in about $7\%$ of the cases with $n=3$ it does \emph{not} have the ``exclusive tails plus two-point body'' shape, so the discrete problem is not a rounding of the continuous one. Monotonicity is needed: unimodal heterogeneous marginals on $\{0,\dots,5\}$ already admit no minimal sum (earlier note of this project, \file{nota/orden_convexo_unimodal.tex}), and with only $f(1)\ge f(2)$ on $\{0,1,2\}$ the construction below fails (Section~\ref{sec:A}).
+
+\subsection*{Two elementary facts}
+
+\begin{lemma}[stop-loss reduction]\lab{proved on paper}\label{lem:sl}
+Let $Z,Z'$ be integer-valued with $\E Z=\E Z'$. If $\E(Z-k)_+\le\E(Z'-k)_+$ for every integer $k$, then $Z\cx Z'$.
+\end{lemma}
+Indeed $t\mapsto\E(Z-t)_+$ is linear between integers. A version for three marginals on finite supports (\texttt{cx\_de\_stoploss} in \file{RiesgoVerificado/OrdenConvexoMinimo.lean}) is checked in Lean~4 without \texttt{sorry}.
+
+\begin{lemma}[two consecutive integers]\lab{proved on paper}\label{lem:two}
+If $V$ takes values in $\{c,c+1\}$ with $\E V=\mu$, then $V\cx Z$ for every integer-valued $Z$ with $\E Z=\mu$.
+\end{lemma}
+By Jensen, $\E(Z-k)_+\ge(\mu-k)_+=\E(V-k)_+$ for every integer $k$; then Lemma~\ref{lem:sl}. So, to prove that a minimal sum exists, it suffices to find a coupling with $S\in\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$ almost surely; this is how all the results below conclude, except the case $T\le1$ and the case $\mu<3$, $T>1$ on support $\{0,\dots,3\}$, where the minimum has another shape.
+
+\section{Support \texorpdfstring{$\{0,1,2\}$}{\{0,1,2\}}: Theorem A}\label{sec:A}
+
+\begin{theorem}[Theorem A]\lab{proved on paper; finitely many cases checked in exact arithmetic; reviewed}\label{thm:A}
+Let $X_1,\dots,X_n$ take values in $\{0,1,2\}$ with nonincreasing pmfs $r_i\ge p_i\ge q_i$ ($r_i=P(X_i=0)$, $p_i=P(X_i=1)$, $q_i=P(X_i=2)$), $n$ arbitrary. Then a convex-order minimal sum exists. Moreover:
+\begin{enumerate}[label=(\roman*)]
+\item if $T\le1$, it is the sum of the exclusive coupling (at most one $X_i\ne0$);
+\item if $T>1$, there is a coupling with $S\in\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$ almost surely ($S\equiv\mu$ if $\mu$ is an integer), and its sum is the minimum.
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof outline.} (i) does not use monotonicity: for $k\ge0$, $(\sum x_i-k)_+\ge\sum(x_i-k)_+$ on $\R_+^n$, with equality for the exclusive coupling. For (ii) with $\mu$ an integer, perturb $f_i$ to $(1-\varepsilon)f_i+\varepsilon\delta_0$ (still nonincreasing) and pass to the limit by compactness. For non-integer $\mu$, with $c=\lfloor\mu\rfloor$ and $G=\lfloor\sum_iq_i\rfloor$, the coupling is built in two layers.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{The 2s.} A random set $\beta$ with $P(i\in\beta)=q_i$ and $|\beta|\in\{G,G+1\}$ (consecutive arcs on the circle); put $X_i=2$ on $\{i\in\beta\}$.
+\item \emph{The 1s} (Lemma P). For \emph{any} such $\beta$ there is a random set $\pi$, disjoint from $\beta$, with $P(i\in\pi)=p_i$ and $|\pi|\in\{K_\beta-1,K_\beta\}$, $K_\beta=c+1-2|\beta|$. Conditionally on $\beta=b$ this is a point of an integral polytope (interval matrix), so the joint law is $P(\beta=b)\,w_b(\pi)$. Existence of the conditional marginals is a bipartite flow problem; by Hoffman's circulation theorem it is equivalent to two families of inequalities indexed by $J\subseteq\{1,\dots,n\}$:
+\[
+\textstyle P_J\le\E\min(|J\setminus\beta|,K_\beta),\qquad P_J\ge\E(K_\beta-1-|J^c\setminus\beta|)_+ .
+\]
+\end{enumerate}
+Each inequality is proved by a \emph{pointwise certificate}: a convex combination of ``atoms'' (state functions whose expectation is bounded by $P_J$ through the monotonicity facts $p_i\le(1-q_i)/2$, $p_i\le 2/3-q_i$, $q_i\le p_i$, $T>1$, and a slack term) that dominates, or is dominated by, the right-hand side in every state. Two general families cover all but a thin band of $(G,c,|J|)$. The band is covered by 9 parametric families, verified symbolically as polynomials in $G$ for $G\ge G_0$ (\file{experimentos/verifica_lema_P_simbolico.py}), and by finitely many small cases verified in exact arithmetic by enumerating states (\file{experimentos/verifica_lema_P.py}, about $4.8$ million inequalities, which also checks that the case split is exhaustive). The full proof is in \file{teorema_L2.md}. \qed
+
+\begin{remark}[caveats raised in review]
+(a) The cases with small $G$ and the isolated cases rest on the finite exact enumeration, not on a hand computation; this is legitimate because they are finitely many, and the text says so. (b) The 755 random LP runs reported in the project are a \emph{control}, not part of the proof. (c) Monotonicity is used exactly through $r_i\ge p_i$; without it the reviewer's LP finds 57 infeasible cases out of 300. (d) Theorem~A is not in Lean.
+\end{remark}
+
+\section{Support \texorpdfstring{$\{0,\dots,3\}$}{\{0,...,3\}} with \texorpdfstring{$\mu<3$}{mu<3}: Theorem K3}\label{sec:K3}
+
+Fix the marginals and let $f_k(s)=(s-k)_+$, $m_k=\min_\pi\E_\pi f_k(S)$. A coupling $\pi$ is \emph{$\Sigma$-counter\-mono\-tonic} ($\Sigma$-CM; see \cite{PuccettiWang2015}) if for all $x,y$ in its support and all $I\subseteq\{1,\dots,n\}$,
+\[(S_I(y)-S_I(x))\,(S_{I^c}(y)-S_{I^c}(x))\le0.\]
+
+\begin{lemma}\lab{proved on paper}\label{lem:sigma}
+(1) \emph{Exchange.} Swapping the block $I$ between two support points $x,y$ (mass $\varepsilon$) keeps the marginals and the sum $S(x)+S(y)$; if it moves the pair of sums strictly inwards it does not increase $\E\phi(S)$ for convex $\phi$, and strictly decreases $\E S^2$. More generally (Lemma~C), any coordinatewise permutation of $k$ distinct support points keeps the marginals.
+(2) Hence every coupling minimising $\E S^2$ among those attaining $m_k$ is $\Sigma$-countermonotonic.
+(3) If $\pi$ is $\Sigma$-countermonotonic and $T>1$, then $S\ge1$ $\pi$-a.s.
+(4) For a minimiser with $k=2$, a support point with $S=1$ forces $S\le3$ on the whole support (counting argument using $f_m(0)\ge f_m(1)$, $f_j(1)\ge f_j(3)$, $f_j(2)\ge f_j(3)$).
+\end{lemma}
+Part (3) uses neither monotonicity nor a bound on the support. The catalogue of pairs $(x,y)$ with $S(x)\le2<4\le S(y)$ that survive $\Sigma$-countermonotonicity (9 classes up to permutation; 8 with $S(x)=2$) is obtained by exhaustive enumeration with $n\le5$, which is exhaustive because at most four coordinates are active.
+
+\begin{theorem}[Theorem K3]\lab{computer-assisted, reviewed}\label{thm:K3}
+Let $f_1,\dots,f_n$ be nonincreasing pmfs on $\{0,1,2,3\}$, $n$ arbitrary, with $T>1$ and $\mu<3$. Then a convex-order minimal sum exists, and it is supported on $\{1,2,3\}$.
+\end{theorem}
+
+\emph{Proof outline.} Let $F$ be the face of couplings that are lexicographically optimal for $(\E f_2,\E S^2)$, and $\pib$ a point of its relative interior; its support contains the support of every optimal coupling. By Lemma~\ref{lem:sigma}(3), $S\ge1$ on $\mathrm{supp}(\pib)$. If some support point has $S=1$, Lemma~\ref{lem:sigma}(4) gives $S\le3$. Otherwise $S\ge2$, and since $\mu<3$ some point has $S=2$; the computer-assisted Lemma~8 shows that $\pib$ cannot have both a point with $S=2$ and one with $S\ge4$. So $\mathrm{supp}(\pib)\subseteq\{1\le S\le3\}$, and such a coupling attains $m_1=\mu-1$, $m_2$ by construction and $m_k=0$ for $k\ge3$ at once; Lemma~\ref{lem:sl} concludes. Lemma~8 is proved by the search engine of Section~\ref{sec:computer} (\file{experimentos/exp65_prueba_ciclos.py}): its 8 root classes close with 50 nodes and 29 leaves, every leaf by an exact Farkas certificate (log \file{experimentos/exp65_registro.txt}). Details: \file{lema_sigma_cm.md}. \qed
+
+\begin{remark}[caveats raised in review]
+The first version stated the search rules for ``any optimal coupling containing the present points''. With that reading, a neutral exchange leads to another optimum $\pi'$ to which the branch exclusions (hypotheses on $\pi$) do not transfer, and 10 of the 29 leaves were not justified. Fixing $\pib$ in the relative interior of the optimal face repairs this: every neutral exchange stays in the face, so its support lies in $\mathrm{supp}(\pib)$, and all exclusions are hypotheses on $\pib$. The reviewer re-verified the 29 certificates in $\mathbb Q$ with independently written rules, and found $\max P(S\notin\{1,2,3\})\le5\cdot10^{-11}$ over the whole optimal face in 400 random floating-point instances ($n=2,\dots,6$), a control only.
+\end{remark}
+
+\section{Support \texorpdfstring{$\{0,\dots,3\}$}{\{0,...,3\}} with \texorpdfstring{$\mu\in[3,4)$}{mu in [3,4)}: level \texorpdfstring{$c=3$}{c=3}}\label{sec:c3}
+
+For $c\ge3$ let $\mathcal N_c$ be the statement: \emph{for every finite family of nonincreasing pmfs on $\{0,1,2,3\}$ with $\mu\in[c,c+1)$ there is a coupling with $S\in\{c,c+1\}$ almost surely.} By Lemma~\ref{lem:two}, $\mathcal N_c$ gives a minimal sum.
+
+\begin{theorem}[level $c=3$]\lab{computer-assisted, reviewed}\label{thm:c3}
+$\mathcal N_3$ holds, for every $n$. Hence for nonincreasing pmfs on $\{0,\dots,3\}$ with $\mu\in[3,4)$ the minimal sum exists and is the two-point law $P(S=4)=\mu-3$, $P(S=3)=4-\mu$.
+\end{theorem}
+
+\emph{Proof outline.} Let $\pib$ be in the relative interior of the face lexicographically optimal for $(\E f_3,\E S^2)$; every optimum is $\Sigma$-countermonotonic. Two statements about $\mathrm{supp}(\pib)$ are proved:
+\begin{itemize}
+\item[(G)] no point with $S\le3$ together with a point with $S\ge5$;
+\item[(B)] if $S\le4$ throughout, no point with $S\le2$ together with one with $S=4$.
+\end{itemize}
+Since $\mu<4$ there is a point with $S\le3$, so (G) gives $S\le4$; since $\mu\ge3$, (B) then excludes $S\le2$. Taking $x$ and $y$ of minimal and maximal sum, $\Sigma$-countermonotonicity confines the support to $S\in[S(y)-3,S(x)+3]$ (each coordinate that increases from $x$ to $z$ increases by at least $S(z)-S(x)$, and by at most 3). The pairs $(x,y)$ fall into 19 classes for (G) and 7 for (B), computed by enumeration and confirmed by the reviewer's own brute force (also with $n=7$). With the engine of Section~\ref{sec:computer}: (B) closes in all 7 classes (29 leaves); (G) closes in 16 classes (56 leaves). The three classes with $x=3e_m$ need the extra rule R5 (incompatible sets of types, cycles of up to 5 points): $y=2e_m+3e_i$ closes with 9 leaves, $y=3e_m+3e_i$ at the root, and $y=3e_m+2e_i$ with 2636 leaves and 3602 internal nodes. All leaves are exact Farkas certificates. Details: \file{teorema_c3.md}. \qed
+
+\begin{remark}[caveats raised in review]
+(a) R5 also needs $\pib$ in the relative interior: R5 itself uses no neutral exchange, but the root type set is computed with R3, which does, and the branch exclusions are hypotheses on $\pib$. (b) The order of quantifiers in R5 is ``there exist present points such that for every placement of the generic values, an improving rearrangement exists''. (c) Reproducibility: the class $y=3e_m+2e_i$ needs search depth $\ge19$; with the script's former default (16) it stays open. The log now records internal nodes, so the tree can be checked without re-running. (d) The mean is used only in the R5 leaves, through $\mu-3\ge0$ and $4-\mu\ge0$; the 56 + 29 leaves of (G) and (B) do not use it. (e) For $n=2$, $\mu\ge3$ forces both marginals uniform; trivial. The reviewer re-verified all $2646$ R5 leaves, the full tree of the large class (by re-running with interception), and the $56+29$ engine leaves, in $\mathbb Q$ with independent code; in 200 floating-point instances the maximum of $P(S\notin\{3,4\})$ over the optimal face was $8\cdot10^{-8}$ (control).
+\end{remark}
+
+\section{Reduction to four levels: Theorem R}\label{sec:R}
+
+\begin{theorem}[Theorem R]\lab{proved on paper, reviewed}\label{thm:R}
+If $\mathcal N_3,\mathcal N_4,\dots,\mathcal N_7$ hold, then $\mathcal N_c$ holds for every $c\ge3$.
+\end{theorem}
+
+\emph{Proof.} (1) \emph{Gluing.} If $V_1\in\{a,a+1\}$ and $V_2\in\{b,b+1\}$, the countermonotonic coupling of the two Bernoulli parts gives $V_1+V_2$ on two consecutive integers. If $J_1\sqcup J_2$ partitions the indices and $\pi_k$ couples group $J_k$ with sum $S_k$ on two consecutive integers, draw $(V_1,V_2)$ as above with $V_k\sim S_k$ and then, independently, the vector of group $J_k$ from $\pi_k(\,\cdot\mid S_k=V_k)$. Its law is $\sum_vP(S_k=v)\,\pi_k(\cdot\mid S_k=v)=\pi_k$, so the marginals are right, and $S=V_1+V_2$ takes two consecutive integers; as $\E S=\mu$, they are $\lfloor\mu\rfloor$ and $\lfloor\mu\rfloor+1$. (2) \emph{Partition.} A nonincreasing pmf on $\{0,\dots,3\}$ is a mixture of uniforms on $\{0,\dots,k\}$, so $\E X_i\le3/2$. If $\mu\ge15/2$, adding indices to $J$ until $\mu_J\ge3$ gives $\mu_J<9/2$ and $\mu_{J^c}>3$. (3) \emph{Induction on $n$.} If $\mu\in[3,15/2)$, use $\mathcal N_{\lfloor\mu\rfloor}$ with $\lfloor\mu\rfloor\le7$; otherwise split by (2), apply the induction hypothesis to both parts and glue by (1). \qed
+
+\begin{remark}
+(a) $T>1$ is automatic when $\mu\ge3$: $\mu\le3T$, with equality only if every $X_i\in\{0,3\}$, which for a nonincreasing pmf forces $X_i\equiv0$. (b) With this route $\mathcal N_7$ is needed: the families with $(\E X_i)=(1.4,1.4,1.4,1.4,0.7)$ ($\mu=6.3$) and $(1.45)^{\times5}$ ($\mu=7.25$) admit no split with both parts of mean $\ge3$ (checked by enumeration). (c) Parts with mean below $3$ cannot be glued: the minimum there is in general not a two-point law (99 of 547 random families with $T>1$, $\mu<3$ admit no coupling with $S\in\{\lfloor\mu\rfloor,\lfloor\mu\rfloor+1\}$). (d) $\mathcal N_c$ must hold for every $n$, since it is applied to subfamilies; it is stated so, and the proof of $\mathcal N_3$ is uniform in $n$.
+\end{remark}
+
+\begin{corollary}[what is proved for support $\{0,\dots,3\}$]\label{cor:status}
+Conjecture~C3 with all supports in $\{0,1,2,3\}$ holds when $T\le1$, when $T>1$ and $\mu<3$, and when $\mu\in[3,4)$. For $\mu\ge4$ it holds if $\mathcal N_4,\dots,\mathcal N_7$ hold. \textbf{C3 for support $\{0,\dots,3\}$ is therefore reduced to $\mathcal N_4,\dots,\mathcal N_7$; it is not proved.}
+\end{corollary}
+
+\section{Status of the computation for \texorpdfstring{$c=4,\dots,7$}{c=4,...,7}}\label{sec:status}
+
+\lab{in progress} Each level is attacked with the same scheme as $c=3$: the catalogue of root classes for (G) and (B), and one search per class, with hypotheses $c\le\mu\le c+1$ on $\pib$. A class is \emph{closed} when every leaf of its tree is an exact Farkas certificate. Table~\ref{tab:status} records the state on 3 December 2026, from the project log (\file{INTENTOS.md}, entries 53--55) and, for $c=6,7$, from the committed run logs (commits up to \texttt{b7526d1}); for those two levels we checked from the logs that the closed classes are exactly the $116$ and $172$ classes of the catalogue.
+
+\begin{table}[ht]
+\centering\small
+\caption{Levels $c=4,\dots,7$. ``Review'' refers to the independent review \file{revision_niveles.md}.}\label{tab:status}
+\begin{tabularx}{\textwidth}{@{}c c c X X@{}}
+\toprule
+$c$ & classes (G + B) & closed in logs & engines and largest trees & review \\
+\midrule
+4 & 47 (32 + 15) & 47 & exp65 engine: G0--19, B0--12 (78 leaves). R5: B13, B14, G31. Lazy R5 (exp76): G21--G30; G29 has $162\,597$ leaves. G20: $23\,161$ leaves with the accelerated engine (exp80). & Partial: G21--G27, G30 and G23 in full; G29 by structure plus a sample of 3000 leaves and 400 internal nodes. G0--G20, G28, G31 and the B classes: not reviewed. \\
+5 & 75 (48 + 27) & 75 & Lazy R5 (exp76/exp77): 74 classes. B17 (same shape as G20 of $c=4$): $20\,179$ leaves (exp80). & Not reviewed. \\
+6 & 116 (75 + 41) & 116 & exp80: 115 classes ($192\,006$ leaves); a second run of the 41 B classes ($68\,789$ leaves); G73 with exp83 (270 leaves). & Not reviewed. \\
+7 & 172 (108 + 64) & 172 & exp80: 170 classes ($58\,493$ leaves); G107 and B63 with exp83 (182 and 310 leaves). & Not reviewed. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[what still has to be checked]
+(a) exp80 replaces the improvement test of the reviewed engine by a memoised version with sorted dynamic-programming states. Its equivalence rests on a symmetry argument (the set of reachable vectors is closed under permuting the points, and the criterion $(\sum f_c,\sum S^2)$ is symmetric); it agreed with the original on 3000 random cases and gave an identical log on $c=3$, class G13. The incompatible sets used in G20, B17, G73, B63 and G107 were re-confirmed with the original test (491, 476, 76, 77 and 66 sets, no failure). (b) exp83 only changes which incompatible set is branched on (largest primal weight); branching stays exhaustive. A second pass of whole levels with exp83 alone was running at the time of writing; its logs (\file{exp83_nivel_c3.txt}, \file{exp83_nivel_c4.txt}, \file{exp83_nivel_c5.txt}) report every class of $c=3,4,5$ closed; they are not yet entered in the project log. (c) None of this has been independently reviewed, so the table reports closures, not theorems. Until a review covers $c=4,\dots,7$, Corollary~\ref{cor:status} is the precise status.
+\end{remark}
+
+\section{The computer assistance}\label{sec:computer}
+
+All computer-assisted steps have the same structure: a finite search whose every leaf is an exact certificate in $\mathbb Q$, together with rules whose soundness is proved on paper.
+
+\emph{The optimal face and $\pib$.} The couplings form a polytope. Minimising the linear objective $\E f_c(S)$ and then $\E S^2$ on the resulting face gives a face $F$; we fix $\pib$ in its relative interior. Then $\mathrm{supp}(\pi')\subseteq\mathrm{supp}(\pib)$ for every $\pi'\in F$, every optimum is $\Sigma$-countermonotonic, and every hypothesis of the search (``$x$ is in the support'', ``no support point has type $t$'') is a statement about $\pib$. Conclusions about $\mathrm{supp}(\pib)$ pass to every optimum by inclusion of supports.
+
+\emph{Type abstraction.} The \emph{special} coordinates are those of the root pair $(x,y)$ and of the points added during the search; all others are \emph{generic}, in any number. A \emph{type} is a pair (values on the special coordinates, multiset of nonzero values on distinct generic coordinates). Because $S$ is confined to a window of width at most 6 and values are at most 3, there are finitely many types, whatever $n$ is.
+
+\emph{Rules.}
+\begin{itemize}
+\item[R1] A type that, with some present point, admits a block exchange improving $(\E f_c,\E S^2)$ lexicographically is excluded (Lemma~\ref{lem:sigma}(1)).
+\item[R2] The same with rearrangements of one type and two present points (3-point cycles).
+\item[R3] If an exchange between a type and a present point is \emph{neutral}, the resulting coupling (with $0<\varepsilon<\min$) is again optimal, so its new points lie in $\mathrm{supp}(\pib)$; if one of them is excluded, so is the type.
+\item[R4] The present points are closed under neutral exchanges among themselves; an improvement among present points (pairs, 3- or 4-point cycles) closes the branch.
+\item[R5] A set of 2 or 3 allowed types is \emph{incompatible} if there exist present points such that, for every placement of the generic values (shared or distinct generic coordinates), the materialised points admit an improving coordinatewise rearrangement (cycles of up to 5 points, Lemma~C). Not all types of an incompatible set can be in $\mathrm{supp}(\pib)$, so one branches on ``exclude $t$'' for each $t$ in the set.
+\end{itemize}
+
+\emph{Leaves: exact Farkas certificates.} The valid inequalities are monotonicity at each special coordinate, $p_s(v)\ge p_s(v+1)$ for $v=0,1,2$; monotonicity \emph{aggregated} over the generic coordinates, $\sum_j[p_j(v)-p_j(v+1)]\ge0$, \emph{only for $v=1,2$}; and, at levels, $\mu-c\ge0$ and $c+1-\mu\ge0$, used in aggregate form. A weighted sum of them reads $\sum_t\pi_t\,\mathrm{col}(t)\ge0$, where $\mathrm{col}(t)$ depends only on the type. A leaf closes when there are rational weights $\lambda\ge0$ with $\mathrm{col}(t)\le0$ for every allowed type and $\sum\mathrm{col}\le-1$ over the present points, which have positive mass: a contradiction. Each $\lambda$ is reconstructed and checked in rational arithmetic and written to the log.
+
+\emph{Why the method is uniform in $n$.} The generic inequality with $v=0$ would carry a term proportional to the number of generic coordinates, and it is never used. With $v\ge1$, $\sum_jp_j(v)=\sum_t\pi_t\cdot\#\{\text{generic values of $t$ equal to }v\}$, which depends only on types. R1--R3 compare one generic type with present points, and R5 enumerates placements of a bounded number of types (at most 3 types with at most 3 generic values each), so neither ever needs the number of generic coordinates. When $n$ is small some placements are not realisable; requiring an improvement for them as well only makes R5 stricter, hence still sound.
+
+\emph{Logs and checksums} (directory \file{experimentos/}).\par{\sloppy
+\begin{itemize}
+\item K3: \file{exp65_registro.txt} (29 leaves with $\lambda$).
+\item $c=3$: \file{exp71_prueba.txt}, \file{exp71_claseB_5.txt} (leaves and internal nodes), \file{exp72_c3_B.txt}, \file{exp72_c3_G16.txt}, \file{exp72_c3_lambdas.txt}.
+\item $c=4$: \file{exp73_c4_lambdas.txt}; \file{exp76_c4_G29.txt.gz} with sha256 in \file{exp76_c4_G29_resumen.txt}; \file{exp80_c4_G20.txt.gz} with sha256 in \file{exp80_c4_G20_resumen.txt}.
+\item $c=5$: \file{exp77_c5_registro.txt}; \file{exp80_c5_B17.txt.gz} with sha256 in \file{exp80_c5_B17_resumen.txt}.
+\item $c=6$: \file{exp77_c6_registro_exp80.txt.gz} (sha256 in \file{exp77_c6_exp80_resumen.txt}), \file{exp81_c6_resto_registro.txt.gz} (sha256 in \file{exp81_c6_resto_resumen.txt}), \file{exp83_c6_G73.txt}.
+\item $c=7$: \file{exp77_c7_registro_exp80.txt.gz} (sha256 in \file{exp77_c7_exp80_resumen.txt}), \file{exp83_c7_G107.txt}, \file{exp83_c7_B63.txt}.
+\item Re-confirmation of incompatible sets with the original improvement test: \file{exp82_*.txt}.
+\end{itemize}}
+
+\section{What each review covered}\label{sec:reviews}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+Review & Object & Verdict and main points \\
+\midrule
+\file{revision_teorema_A.md} & Theorem~A (\file{teorema_L2.md}): two layers, Hoffman reduction, atoms, case split, both verification scripts. Own script \file{revision_A.py}. & Correct; six gaps in the write-up, all closed (Hoffman cases written out, $\mu\le n$, joint law, reachability of a worst state, wording of the finite checks, LP only as control). 23.9 million pointwise inequalities in exact arithmetic, 1498 exact feasible LP instances, none infeasible. \\
+\file{revision_K3.md} & Lemmas 3, 5, 6, rules R1--R4, type abstraction, branching, the 29 certificates (\file{lema_sigma_cm.md}). Own script \file{revision_K3.py}. & Correct after one repair: $\pib$ in the relative interior of the optimal face (without it 10 of 29 leaves are unjustified). 29/29 certificates re-verified in $\mathbb Q$; uniformity in $n$ confirmed; 400-instance numerical control. \\
+\file{revision_c3.md} & Level $c=3$ (\file{teorema_c3.md}): reduction (G)+(B), catalogue, R5, all certificates. Own script \file{revision_c3.py}. & Correct as a computer-assisted proof. 2646/2646 R5 leaves and 56 + 29 engine leaves re-verified in $\mathbb Q$; full tree of the large class re-run. Required: document search depth, log internal nodes, correct the statement that R5 does not need $\pib$, write Lemma~C and the quantifier order. All applied. \\
+\file{revision_niveles.md} & Theorem~R (\file{reduccion_niveles.md}); engines exp76 and exp78; part of $c=4$. Own script \file{revision_niveles.py}. & Theorem~R correct; $\mathcal N_7$ needed on this route; no hidden hypotheses. Lazy R5 and propagated R3 sound given $\pib$. Verified part of $c=4$ (Table~\ref{tab:status}). Explicitly: Theorem~R must \emph{not} be read as C3 proved. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Open points}
+\begin{itemize}
+\item \lab{in progress} An independent review of the level computations $c=4,\dots,7$, including the accelerated improvement test (exp80) and the branching choice of exp83. If it confirms them, C3 holds for all supports in $\{0,\dots,3\}$.
+\item \lab{open} C3 with some $L_i\ge4$. The level-by-level method does not obviously extend: the type abstraction is not uniform in $c$, and with larger supports the gluing argument of Theorem~R would need a larger set of base levels (not worked out).
+\item \lab{open} A conceptual (non-computer) proof of $\mathcal N_c$, and the shape of the minimum when $\mu<3$ and the two-point law is not attainable.
+\item \lab{open} Formalisation in Lean of Theorem~A and of the certificate checker.
+\end{itemize}
+
+\section{Methods}\label{sec:methods}
+Exact linear programming and certificate checks were done in Python with rational arithmetic (\texttt{fractions}); the floating-point LPs mentioned are controls only. Every computer-assisted claim labelled ``reviewed'' was re-verified by a reviewer with independently written code (scripts \file{revision_*.py}).
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to write and run the exact-arithmetic searches and checks described in Section~\ref{sec:computer}, and to draft text. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{c3_refs}
+
+\end{document}
