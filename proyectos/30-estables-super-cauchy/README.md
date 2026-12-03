@@ -1,6 +1,7 @@
 # 30 — Estables positivas y la clase super Cauchy (radar R32)
 
 **Estado:** **Nuestro, sin antecedente encontrado (a re-chequear antes de cualquier envío):** con α = 24/25 y 97/100, Z_α no es super Cauchy [D, asistido por computadora, con intervalos], así que la conjetura de Müller falla dentro de la familia positiva α < 1; umbral α* ≈ 0,95534 [N]; super Cauchy para todo α ≤ 1/2 [D, PRUEBA_4]. **Pruebas alternativas de resultados de Paiva** (zenodo.24467497 v2, 23/11/2026, Prop. 3.6, a citar): Lévy es super Cauchy (Prop. 2); ninguna S(1,β), β ∈ (0,1], es super Cauchy, y S(1,β) no crece en ≤_skew con β (Teoremas 4 y 7). Detalle de lo hecho: Umbral numérico α* ≈ 0,95534 [N]. Lévy (α = 1/2) es super Cauchy [D]. Para α ≤ 1/2, reducción a la hipótesis (M) [D + N]. Super Cauchy para todo α ≤ 1/2 [D] (`PRUEBA_4.md`; antes α ≤ 0,4867 en `PRUEBA_2.md`). Ninguna S(1,β) con 0 < β ≤ 1 es super Cauchy, β* = 0 [D] (`PRUEBA_3.md`: descomposición Cauchy + S(1,1) y cola izquierda con término log y/y²). Sin revisión. Ver `PRUEBA.md`.
+**Paquete (2026-12-03):** revisión independiente en `revision.md` (commit 7e3c805), sin errores matemáticos. Nota en inglés DRAFT en `nota/main.tex` + `refs.bib`; apunte de estudio en `apunte/apunte_estables_super_cauchy.tex`. Encuadre: nuestros son el Teorema 1 (α = 24/25, 97/100), el Teorema 8 (α ≤ 1/2, dado Simon 2011) y α* [N]. Lo de índice uno y Lévy se acredita a Paiva; nuestras pruebas quedan como alternativas. PRUEBA.md l. 110 corregida: la cita de Bobkov–Chistyakov se reemplaza por el Lema 5.
 **Inicio:** 2026-12-03
 
 ## Enunciado

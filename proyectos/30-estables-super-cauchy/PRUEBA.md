@@ -107,7 +107,7 @@ Sea α ≤ 1/2, Y = log Z_α con densidad f̃, cdf F̃, ℓ = (log f̃)′ y mod
 **Hechos que se usan.**
 - (a) f̃ es log-cóncava (Simon, PAMS 139 (2011) 2587–2595: Z_α es multiplicativamente fuertemente unimodal ⇔ α ≤ 1/2). Entonces ℓ es no creciente, F̃ es log-cóncava (ℓ ≤ f̃/F̃), y el hazard h = f̃/(1 − F̃) es no decreciente.
 - (b) 1 − F̃(y) ~ e^{−αy}/Γ(1−α), así que h → α. Con h no decreciente, h ≤ α ≤ 1/2.
-- (c) Var Y = (π²/6)(α⁻² − 1) ≥ π²/2, por la transformada de Mellin E Z^u = Γ(1 − u/α)/Γ(1 − u). Para una densidad log-cóncava, sup f̃ ≤ 1/σ (Bobkov–Chistyakov). Entonces f̃ ≤ √2/π ≈ 0,450.
+- (c) Var Y = (π²/6)(α⁻² − 1) ≥ π²/2, por la transformada de Mellin E Z^u = Γ(1 − u/α)/Γ(1 − u). ~~Para una densidad log-cóncava, sup f̃ ≤ 1/σ (Bobkov–Chistyakov). Entonces f̃ ≤ √2/π ≈ 0,450.~~ **[Corrección 2026-12-03, tras la revisión (revision.md §5):** esa cota no se pudo confirmar; la publicada (Bobkov–Madiman) da sólo sup f̃ < √2/σ, que no alcanza. Se reemplaza por el **Lema 5 de PRUEBA_2**: f̃ ≤ k/e ≤ 1/e con k = α/(1−α), que basta en el caso 2 (f̃·w ≤ 2/e < 1). La matemática del resto no cambia.**]**
 - w(p) := 1/p − 2π cot(πp) es creciente en (0,1), con w(1/2) = 2, porque w′ ≥ −1/p² + 2/p² > 0.
 
 **Casos.**

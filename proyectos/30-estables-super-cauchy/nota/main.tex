@@ -1,0 +1,303 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}{Question}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\sk}{\le_{\mathrm{skew}}}
+\newcommand{\nsk}{\not\le_{\mathrm{skew}}}
+\newcommand{\lab}[1]{\textup{[\emph{#1}]}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tf}{\tilde f}
+\newcommand{\tF}{\tilde F}
+\newcommand{\tS}{\tilde S}
+
+\title[Positive stable laws and the super-Cauchy class]{DRAFT --- Positive stable laws and the super-Cauchy class: a counterexample at index $24/25$ and a proof for every index up to $1/2$}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+M\"uller (ASTIN Bulletin 2025) introduced the class of super-Cauchy distributions, the laws $G$ with $C\sk G$ for the standard Cauchy law $C$ in van Zwet's convex transform order, as a sufficient condition for the nondiversification class $\mathcal D^-$, and asked whether every stable law in $\mathcal D^-$ is super-Cauchy, reporting numerical support for the positive stable laws of index $\alpha<1$. We show that inside this family the answer is negative: the positive stable law $Z_\alpha$ with $\E e^{-tZ_\alpha}=e^{-t^\alpha}$ is not super-Cauchy for $\alpha=24/25$ and $\alpha=97/100$. The proof is a three-point certificate in interval arithmetic based on the convergent series of the distribution function with an explicit tail bound. In the other direction, we prove that $Z_\alpha$ is super-Cauchy for every $\alpha\in(0,1/2]$; the only external input is Simon's theorem that $\log Z_\alpha$ has a log-concave density exactly when $\alpha\le1/2$. Numerically, $Z_\alpha$ is super-Cauchy if and only if $\alpha\le\alpha^*\approx0.9553$; the range $(1/2,\alpha^*)$ is open. For index one the question had already been answered by Paiva (Zenodo, November 2026), who proved that no $S(1,\beta)$ with $\beta\in(0,1]$ is super-Cauchy and that the L\'evy law is; we record an alternative proof of the first fact through the left tail.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Labels: \lab{proved on paper}; \lab{computer-assisted, interval arithmetic}; \lab{numerical}; \lab{conjecture}; \lab{reviewed}.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Every numbered result passed one round of internal independent review on 3 December 2026 (file \file{revision.md}). That review re-derived each proof and re-computed every certificate with its own code (Section~\ref{sec:methods}); it found no mathematical error.
+\item The internal review was an independent check carried out by AI agents (separate AI instances that re-derived the arguments and re-computed the results with their own code), not by human referees. The author will review everything before any submission.
+\item \emph{Priority.} The L\'evy case and all statements about $S(1,\beta)$ in Section~\ref{sec:index1} are due to Paiva~\cite{Paiva2026}, an unrefereed Zenodo record; our versions are alternative proofs. What we believe to be new is Theorem~\ref{thm:counter}, Theorem~\ref{thm:half} and the numerical threshold of Section~\ref{sec:threshold}; no prior occurrence was found in a search of arXiv, the citing literature of~\cite{Muller2025} and Zenodo on 3 December 2026.
+\end{itemize}
+Numbering of definitions and results of~\cite{Muller2025} follows arXiv:2411.10139v2. File names refer to the project directory \file{proyectos/30-estables-super-cauchy/}.}}
+\end{center}
+
+\section{The question}\label{sec:question}
+
+For distribution functions $F,G$, van Zwet's convex transform order $F\sk G$ means that $G^{-1}\circ F$ is convex on the support of $F$ \cite[Section~4.B]{SS2007}; it is invariant under increasing affine maps of either law. M\"uller \cite{Muller2025} studies the class $\mathcal D^-$ of laws for which diversification is harmful: $X\le_{\mathrm{st}}\sum_i\theta_iX_i$ for all independent copies $X_i$ of $X$ and all weights $\theta$ in the simplex. He shows that $\mathcal D^-$ contains the class of \emph{super-Cauchy} laws, $\{G: F_C\sk G\}$ with $F_C(x)=\frac12+\frac1\pi\arctan x$ \cite[Definitions~2.7, 2.9]{Muller2025}, and that a stable law $S(\alpha,\beta)$ (Nolan's parametrisation~1) belongs to $\mathcal D^-$ exactly when $\alpha<1,\beta=1$ or $\alpha=1,\beta\ge0$ \cite[Theorem~2.5]{Muller2025}. With densities, his criterion (6) reads
+\begin{equation}\label{eq:crit}
+F_C\sk G\iff r(s):=\frac{\sin^2(\pi G(s))}{\pi g(s)}\ \text{is nondecreasing on the support of }G,
+\end{equation}
+because $f_C(F_C^{-1}(u))=\sin^2(\pi u)/\pi$. Section~4 of~\cite{Muller2025} states two questions:
+
+\begin{question}\label{q:1}
+Is every stable law in $\mathcal D^-$ super-Cauchy? (``For stable distributions with parameter $\alpha<1$ and $\beta=1$ some numerical experiments seem to support this conjecture.'')
+\end{question}
+
+\begin{question}\label{q:2}
+For $\alpha=1$, is $S(1,\beta)$ increasing in $\beta$ for $\sk$?
+\end{question}
+
+\emph{What was known.} Paiva \cite[Proposition~3.6]{Paiva2026} proved that the L\'evy law $S_{1/2}(1,1,0)$ is super-Cauchy, and that $S(\alpha,\beta_1,0)\nsk S(\alpha,\beta_2,0)$ for every $\alpha\in(0,2)$ and $-1<\beta_1<\beta_2\le1$. With $\alpha=1$, $\beta_1=0$ this shows that no $S(1,\beta)$ with $\beta\in(0,1]$ is super-Cauchy; this answers Question~\ref{q:2} negatively and answers Question~\ref{q:1} negatively at index one. Paiva's comparisons are always between stable laws of the \emph{same} index, so they say nothing about $F_C$ against $Z_\alpha$ with $\alpha<1$, the case for which M\"uller reported numerical support. A third question of~\cite{Muller2025}, about discrete laws in $\mathcal D^-$, was answered by Wang and Guo~\cite{WangGuo2026}: the only purely discrete laws in $\mathcal D^-$ are Dirac masses.
+
+\emph{What this note adds.} Let $Z_\alpha$ be the positive stable law with $\E e^{-tZ_\alpha}=e^{-t^\alpha}$, $0<\alpha<1$; $S(\alpha,1)$ in parametrisation~1 is an increasing affine image of $Z_\alpha$, so it is super-Cauchy exactly when $Z_\alpha$ is.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $Z_{24/25}$ and $Z_{97/100}$ are not super-Cauchy (Theorem~\ref{thm:counter}). This answers Question~\ref{q:1} negatively within the family $\alpha<1$, $\beta=1$.
+\item $Z_\alpha$ is super-Cauchy for every $\alpha\in(0,1/2]$ (Theorem~\ref{thm:half}), given Simon's theorem~\cite{Simon2011}.
+\item Numerically, $Z_\alpha$ is super-Cauchy if and only if $\alpha\le\alpha^*\approx0.9553$ (Section~\ref{sec:threshold}); the range $(1/2,\alpha^*)$ is open.
+\end{enumerate}
+
+\section{Reformulations}\label{sec:reform}
+
+Throughout, $G$ and $g$ are the distribution function and density of the law under study, and
+\[
+K:=F_C^{-1}\circ G=-\cot(\pi G).
+\]
+
+\begin{lemma}\lab{proved on paper; reviewed}\label{lem:K}
+$F_C\sk G$ if and only if $K$ is concave on the support of $G$. In particular, three points $s_1<s_2<s_3$ with
+\begin{equation}\label{eq:chord}
+\frac{(s_3-s_2)K(s_1)+(s_2-s_1)K(s_3)}{s_3-s_1}-K(s_2)>0
+\end{equation}
+show that $G$ is not super-Cauchy.
+\end{lemma}
+
+\begin{proof}
+$\varphi=G^{-1}\circ F_C$ is increasing, and an increasing function is convex if and only if its inverse $K$ is concave. Moreover $K'=\pi g/\sin^2(\pi G)=1/r$, which recovers~\eqref{eq:crit}.
+\end{proof}
+
+For $Z=Z_\alpha$ we pass to the logarithmic scale. Let $Y=\log Z$, with density $\tf$, distribution function $\tF$, survival function $\tS=1-\tF$, score $\ell=(\log\tf)'$ and hazard rate $h=\tf/\tS$. These are smooth and positive on $\R$.
+
+\begin{lemma}\lab{proved on paper; reviewed}\label{lem:star}
+$Z_\alpha$ is super-Cauchy if and only if
+\begin{equation}\label{eq:star}
+\ell(y)-1\le2\pi\tf(y)\cot(\pi\tF(y))\qquad\text{for all }y\in\R.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $K(s)=\tilde K(\log s)$ with $\tilde K=\Psi\circ\tF$, $\Psi(p)=-\cot(\pi p)$. Then $s^2K''(s)=\tilde K''-\tilde K'$, so $K$ is concave on $(0,\infty)$ if and only if $\tilde K''\le\tilde K'$. Since $\tilde K'=\Psi'(\tF)\tf>0$ and $\tilde K''=\Psi''(\tF)\tf^2+\Psi'(\tF)\tf'$, dividing by $\Psi'(\tF)\tf$ and using $\Psi''/\Psi'=-2\pi\cot(\pi p)$ gives~\eqref{eq:star}.
+\end{proof}
+
+\section{The counterexample}\label{sec:counter}
+
+\begin{theorem}\lab{computer-assisted, interval arithmetic; reviewed}\label{thm:counter}
+For $\alpha\in\{24/25,\,97/100\}$, $Z_\alpha$ is not super-Cauchy. Consequently $S(24/25,1)\in\mathcal D^-$ is a stable law of index $<1$ in $\mathcal D^-$ that is not super-Cauchy, and the answer to Question~\ref{q:1} is negative already for $\alpha<1$, $\beta=1$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:K} it suffices to certify~\eqref{eq:chord} for $K=-\cot(\pi G)$ at three rational points. For $s>0$ the distribution function of $Z_\alpha$ is given by the convergent series \cite[Section~XVII.6]{Feller1971}
+\begin{equation}\label{eq:series}
+1-G(s)=\frac1\pi\sum_{n\ge1}\frac{(-1)^{n+1}}{n!}\,\Gamma(n\alpha)\sin(n\pi\alpha)\,s^{-n\alpha}.
+\end{equation}
+\emph{Truncation and tail.} Put $x=s^{-\alpha}$; at the points used, $x\le(6/5)^{-97/100}<0.84$. The Gamma function is increasing on $[1.4617,\infty)$, so $\Gamma(n\alpha)\le\Gamma(n)=(n-1)!$ whenever $n\alpha\ge1.4617$; this holds for all $n>N=400$. Hence the $n$-th term is at most $x^n/(\pi n)$ in absolute value, and the remainder after $N$ terms is at most
+\[
+\sum_{n>N}\frac{x^n}{\pi n}\le\frac{x^{N+1}}{\pi(N+1)(1-x)}<10^{-32}.
+\]
+(The code adds the larger interval $\pm x^{N+1}/((N+1)(1-x))$.) The $400$ terms are evaluated in interval arithmetic (\texttt{mpmath.iv}, 40 digits), the remainder interval is added, and $K$ and the left side of~\eqref{eq:chord} are evaluated in the same arithmetic. Table~\ref{tab:cert} lists the results; both enclosures are strictly positive, with widths below $10^{-30}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\alpha$ & $(s_1,s_2,s_3)$ & $G(s_1),\ G(s_2),\ G(s_3)$ & left side of~\eqref{eq:chord} \\
+\midrule
+$24/25$ & $(5/4,\ 7/5,\ 31/20)$ & $0.879818\ldots,\ 0.913821\ldots,\ 0.933075\ldots$ & $8.16181953\ldots\times10^{-4}$\\
+$97/100$ & $(6/5,\ 3/2,\ 2)$ & $0.888029\ldots,\ 0.944340\ldots,\ 0.970012\ldots$ & $1.11192636\ldots\times10^{-2}$\\
+\midrule
+$1/2$ (control) & $(2,\ 3,\ 4)$ & $0.617075\ldots,\ 0.683091\ldots,\ 0.723673\ldots$ & $-3.2209\times10^{-2}$\\
+\bottomrule
+\end{tabular}
+\caption{The certificate of Theorem~\ref{thm:counter} (\file{experimentos/exp01_certificado.py}, \file{exp01_salida.txt}). $K$ values at $24/25$: $2.5215\ldots$, $3.6029\ldots$, $4.6860\ldots$; at $97/100$: $2.7246\ldots$, $5.6604\ldots$, $10.5832\ldots$. The last row is a negative control: at $\alpha=1/2$, which is super-Cauchy by Theorem~\ref{thm:half}, the chord lies below $K$.}
+\label{tab:cert}
+\end{table}
+
+\begin{remark}[independent recomputation]\label{rem:recomp}
+The internal review recomputed $G$ at the six points in two independent ways: by its own implementation of~\eqref{eq:series}, truncated when the tail bound fell below $10^{-45}$ ($146$ to $553$ terms), and by Kanter's integral $G(s)=\frac1\pi\int_0^\pi\exp(-A(u)s^{-\alpha/(1-\alpha)})\,du$, with $A$ as in Lemma~\ref{lem:density} below. The two agree to between $10^{-47}$ and $3\cdot10^{-20}$ (the larger gaps come from the quadrature, not from the series), and both reproduce the chord values $8.16181953579\times10^{-4}$ and $1.11192636929\times10^{-2}$. The series was also checked against $\operatorname{erfc}(1/(2\sqrt s))$ at $\alpha=1/2$ (error $10^{-51}$), and the normalisation of Kanter's formula against the Mellin moments $\E Z^u=\Gamma(1-u/\alpha)/\Gamma(1-u)$ at $u=-1,\frac12$ (15 digits).
+\end{remark}
+
+\section{Index at most one half}\label{sec:half}
+
+\begin{theorem}\lab{proved on paper, given Simon (2011); reviewed}\label{thm:half}
+For every $\alpha\in(0,1/2]$, $Z_\alpha$ is super-Cauchy. Moreover the mode $y_m$ of $\log Z_\alpha$ satisfies $\tF(y_m)\le1-1/(\pi\sqrt{2(1-\alpha^2)})$.
+\end{theorem}
+
+The only external input is the following theorem.
+
+\begin{proposition}[Simon \cite{Simon2011}]\label{prop:simon}
+$\log Z_\alpha$ has a log-concave density if and only if $\alpha\le1/2$.
+\end{proposition}
+
+From now on $\alpha\le1/2$ and $k:=\alpha/(1-\alpha)\le1$. Log-concavity of $\tf$ gives: $\ell$ is nonincreasing; $\tF$ and $\tS$ are log-concave \cite{BB2005}, so $\ell\le\tf/\tF$ (because $(\tf/\tF)'\le0$) and $h=-(\log\tS)'$ is nondecreasing; and $\tf$ has a mode $y_m$ with $\ell(y_m)=0$, $\tf(y_m)=\sup\tf$.
+
+\begin{lemma}\lab{proved on paper; reviewed}\label{lem:hazard}
+$h(y)\le\alpha$ for every $y\in\R$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (tail).} As $t\downarrow0$, $1-\E e^{-tZ}=1-e^{-t^\alpha}\sim t^\alpha$, so by the Tauberian theorem \cite[Section~XIII.5]{Feller1971} $\Prob(Z>s)\sim s^{-\alpha}/\Gamma(1-\alpha)$ as $s\to\infty$. Hence $\tS(y)=\Prob(Z>e^y)\sim e^{-\alpha y}/\Gamma(1-\alpha)$ and $-\log\tS(y)/y\to\alpha$ as $y\to\infty$.
+
+\emph{Step 2 (monotone limit).} $h$ is nondecreasing and positive, so it has a limit $L\in(0,\infty]$ at $+\infty$. Since $-\log\tS(y)=-\log\tS(y_0)+\int_{y_0}^yh$, we get $-\log\tS(y)/y\to L$. By Step~1, $L=\alpha$.
+
+\emph{Step 3.} A nondecreasing function with limit $\alpha$ at $+\infty$ is at most $\alpha$ everywhere.
+\end{proof}
+
+\begin{lemma}\lab{proved on paper; reviewed}\label{lem:density}
+$\tf\le k/e\le1/e$.
+\end{lemma}
+
+\begin{proof}
+By Kanter's representation \cite{Kanter1975}, $Z\overset d=(A(U)/E)^{1/k}$ with $U$ uniform on $(0,\pi)$ and $E$ standard exponential, independent, and $A(u)=\bigl(\sin^\alpha(\alpha u)\sin^{1-\alpha}((1-\alpha)u)/\sin u\bigr)^{1/(1-\alpha)}$. So $kY=\log A(U)+\Gamma$ with $\Gamma=-\log E$ independent of $U$; $\Gamma$ has the Gumbel density $e^{-z-e^{-z}}\le1/e$. The density of a sum of independent variables is bounded by the supremum of the density of either summand, so the density of $kY$ is at most $1/e$, and $\tf(y)=k\cdot(\text{density of }kY)(ky)\le k/e$.
+\end{proof}
+
+\begin{lemma}\lab{proved on paper; reviewed}\label{lem:var}
+(a) $\operatorname{Var}Y=\sigma^2:=\frac{\pi^2}6(\alpha^{-2}-1)$. (b) Every density $f\le M$ with finite variance has variance at least $1/(12M^2)$.
+\end{lemma}
+
+\begin{proof}
+(a) $\E e^{uY}=\E Z^u=\Gamma(1-u/\alpha)/\Gamma(1-u)$ for $u<\alpha$; the second derivative of its logarithm at $u=0$ is $\psi'(1)(\alpha^{-2}-1)$ with $\psi'(1)=\pi^2/6$.
+(b) Let $c$ be the mean, $r=1/(2M)$ and $g=M\mathbf 1_{\{|y-c|\le r\}}$, a density. Then $f-g\le0$ where $(y-c)^2-r^2\le0$ and $f-g\ge0$ where $(y-c)^2-r^2\ge0$, and $\int(f-g)=0$; hence $\int(y-c)^2f\ge\int(y-c)^2g=1/(12M^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:half}]
+Let $w(p)=1/p-2\pi\cot(\pi p)$ on $(0,1)$. It is increasing, since $w'(p)=-1/p^2+2\pi^2/\sin^2(\pi p)\ge1/p^2>0$, and $w(1/2)=2$. Let $\psi(x)=x/(1-x)+2\pi x\cot(\pi x)$, so that $\tS\,w(\tF)=\psi(\tS)$. We check~\eqref{eq:star} at each $y$.
+
+\emph{Case 1: $\tF\le\frac12$, $\ell\le1$.} The left side is $\le0$ and the right side is $\ge0$.
+
+\emph{Case 2: $\tF\le\frac12$, $\ell>1$.} By $\ell\le\tf/\tF$ it suffices that $\tf\,w(\tF)\le1$, and $\tf\,w(\tF)\le\frac1e\cdot2<1$ by Lemma~\ref{lem:density}.
+
+\emph{Case 3: $\tF>\frac12$, $\ell\le0$.} The left side is $\le-1$. With $\cot z\le1/z$ on $(0,\pi/2)$, the right side is $-2\pi\tf\cot(\pi\tS)\ge-2\tf/\tS=-2h\ge-2\alpha\ge-1$ by Lemma~\ref{lem:hazard}.
+
+\emph{Case 4: $\tF>\frac12$, $\ell>0$.} Here $w(\tF)>0$, and by $\ell\le\tf/\tF$ and $\tf=h\tS\le\alpha\tS$,
+\[
+\ell-1-2\pi\tf\cot(\pi\tF)\le\tf\,w(\tF)-1\le\alpha\,\psi(\tS)-1.
+\]
+Since $\ell$ is nonincreasing and $\ell(y_m)=0$, $\ell(y)>0$ forces $y<y_m$, so $\tS(y)>\tS(y_m)$. By Lemma~\ref{lem:var}, $M:=\tf(y_m)\ge1/(\sqrt{12}\,\sigma)$, and by Lemma~\ref{lem:hazard}, $M=h(y_m)\tS(y_m)\le\alpha\tS(y_m)$. Thus
+\[
+\tS(y)>\tS(y_m)\ge\frac1{\alpha\sqrt{12}\,\sigma}=\frac1{\pi\sqrt{2(1-\alpha^2)}}\ge\frac1{\pi\sqrt2}=0.22507\ldots,
+\]
+which is the bound on $\tF(y_m)$ in the statement. Finally, for $x\in(0,\frac12]$, $\pi x\cot(\pi x)\le1-(\pi x)^2/3$ (all non-constant terms of the series of $z\cot z$ are negative) and $x/(1-x)\le x+2x^2$, so
+\[
+\psi(x)\le2+x-\Bigl(\frac{2\pi^2}3-2\Bigr)x^2\le2\qquad\text{for }x\ge\frac1{2\pi^2/3-2}=0.21835\ldots
+\]
+As $\tS(y)\in[0.22507,\frac12)$, $\alpha\psi(\tS)\le2\alpha\le1$, and~\eqref{eq:star} holds.
+\end{proof}
+
+\begin{remark}\label{rem:half}
+(a) The margin $0.22507>0.21835$ was certified in interval arithmetic at 40 digits, and a box bound on $[1/(\pi\sqrt2),\frac12]$ gives $\sup\psi\le1.9457$ (\file{exp11}); the review re-certified both with its own code. (b) The proof uses Simon's theorem in three places: $\ell$ nonincreasing, $\ell\le\tf/\tF$, and $h$ nondecreasing. For $\alpha>1/2$ none of the three is available. (c) At $\alpha=1/2$ the theorem contains the L\'evy case, first proved by Paiva \cite[Proposition~3.6(a)]{Paiva2026}; a direct proof through the closed form $Z=1/N^2$ is in \file{PRUEBA.md}, Proposition~2. (d) The numerical value $\tS(y_m)\approx0.68$ at $\alpha=1/2$ shows that the bound on the mode is far from sharp; it is only what Case~4 needs.
+\end{remark}
+
+\section{The threshold}\label{sec:threshold}
+
+All statements in this section are \lab{numerical}. Put $Q(s)=s\,(\log r)'(s)=s\,(2\pi g\cot(\pi G)-g'/g)$, so that $Z_\alpha$ is super-Cauchy if and only if $Q\ge0$ on $(0,\infty)$. A global scan over $s\in[10^{-3},10^6]$ (\file{exp02}) gives the minima of $Q$ in Table~\ref{tab:Q}; for $\alpha\le0.7$ the minimum sits at the edge of the grid and approaches the tail limit $1-\alpha$. A golden-section search in $s\in[1.2,1.7]$ combined with bisection in $\alpha$ (\file{exp03}) locates the sign change of $\min Q$ at
+\[
+\alpha^*\in[0.9553441,\,0.9553442],
+\]
+with minimiser $s\approx1.425$ ($G\approx0.908$). The review's independent scan of chords over consecutive triples in $[1.2,1.7]$ found the maximum of the left side of~\eqref{eq:chord} equal to $-1.8\cdot10^{-5}$ at $\alpha=0.95$ and $+3.0\cdot10^{-6}$ at $\alpha=0.956$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\alpha$ & $0.1$ & $0.3$ & $0.5$ & $0.7$ & $0.9$ & $0.95$\\
+\midrule
+$\min Q$ & $0.93$ & $0.70$ & $0.50$ & $0.30$ & $0.098$ & $0.0167$\\
+\bottomrule
+\end{tabular}
+\caption{Minimum of $Q$ on the grid $s\in[10^{-3},10^6]$ (\file{exp02_salida_global.txt}). At $\alpha=0.1$ the grid only reaches $G=0.79$.}
+\label{tab:Q}
+\end{table}
+
+\begin{conjecture}\lab{conjecture}\label{conj:threshold}
+$Z_\alpha$ is super-Cauchy if and only if $\alpha\le\alpha^*$, where $\alpha^*\approx0.95534$.
+\end{conjecture}
+
+Theorem~\ref{thm:half} proves the conjecture on $(0,1/2]$ and Theorem~\ref{thm:counter} is consistent with it at $24/25=0.96$ and $0.97$. Whether $Z_\alpha$ is super-Cauchy for $\alpha\in(1/2,\alpha^*)$ is open; for these $\alpha$, $\log Z_\alpha$ is not log-concave (Proposition~\ref{prop:simon}), so the proof of Theorem~\ref{thm:half} does not extend. Even monotonicity in $\alpha$ is not known: we know of no $\sk$ relation between $Z_\alpha$ and $Z_{\alpha'}$ that could be composed. A computer-assisted proof for a fixed $\alpha_0\in(1/2,\alpha^*)$, say $\alpha_0=0.9$ (where $\min Q\approx0.098$), by interval bounds on $Q$ over boxes and asymptotic expansions at both ends, seems feasible but has not been done.
+
+\section{Index one}\label{sec:index1}
+
+The results of this section are due to Paiva \cite[Proposition~3.6(b)]{Paiva2026}.
+
+\begin{theorem}[Paiva]\label{thm:paiva}
+For every $\beta\in(0,1]$, $S(1,\beta)$ is not super-Cauchy. More generally, if $\alpha\in(0,2)$ and $-1<\beta_1<\beta_2\le1$, then $S(\alpha,\beta_1)\nsk S(\alpha,\beta_2)$; in particular $S(1,\beta)$ is not increasing in $\beta$ for $\sk$.
+\end{theorem}
+
+Paiva's argument is asymptotic and uses the right tail: if $\varphi=F_2^{-1}\circ F_1$ were convex with asymptotic slope $L$, then $\varphi(x)-Lx$ would be nonincreasing, while a second-order expansion of the right tail (a term of order $(\beta_2-\beta_1)\log y/y^2$ when $\alpha=1$) makes it tend to $+\infty$. His record is not peer reviewed, and our internal review did not verify that second-order tail expansion in detail; it checked the convexity argument and found the expansion consistent with the numerics below. We record an independent proof of the first statement for $0<\beta<1$ that uses only first-order tail facts.
+
+\begin{remark}[alternative proof through the left tail]\lab{proved on paper; reviewed}\label{rem:alt}
+Let $X\sim S(1,\beta)$, $0<\beta<1$, with $\E e^{itX}=\exp(-|t|(1+i\beta\frac2\pi\operatorname{sgn}t\log|t|))$, let $Y\sim S(1,1)$ and $C$ be standard Cauchy, independent. Comparing characteristic functions gives the exact decomposition $X\overset d=(1-\beta)C+\beta Y+\frac2\pi\beta\log\beta$. The left tail of $Y$ is light ($\E e^{-\gamma Y}=\exp(\frac2\pi\gamma\log\gamma)$ \cite[Proposition~1.2.12]{ST1994}), its right tail satisfies $t\,\Prob(Y>t)\to2/\pi$, and $T(y):=\Prob(X\le-y)\sim(1-\beta)/(\pi y)$ \cite[Proposition~1.2.15]{ST1994}. Conditioning on $Y$ and using that the truncated mean $\E[Y;0\le Y\le t]$ grows like $\frac2\pi\log t$, one gets
+\[
+\frac{1-\beta}{\pi y}-T(y)\ge c\,\frac{\log y}{y^2}-\frac{C'}{y^2},\qquad c>0.
+\]
+If $K=-\cot(\pi G_X)$ were concave, its chord slopes from a fixed point would be bounded by $\lim_{x\to-\infty}K(x)/x=1/(1-\beta)$, so $K(x)-x/(1-\beta)$ would be bounded below as $x\to-\infty$; the estimate above, with $\cot u\ge1/u-u$ on $(0,1]$, gives $K(-y)+y/(1-\beta)\le-c'\log y+O(1)\to-\infty$. The missing heavy left tail of the Cauchy part is what breaks concavity. Details: \file{PRUEBA_3.md}.
+\end{remark}
+
+\begin{remark}[certificates]\lab{computer-assisted, interval arithmetic; reviewed}\label{rem:cert1}
+For $\beta\in\{1,\frac12,\frac15\}$, $S(1,\beta)$ fails~\eqref{eq:chord} at explicit points. $G$ is enclosed by left and right Riemann sums of Nolan's integral formula \cite[Theorem~3.3]{Nolan2020}, whose integrand is monotone in $\theta$ with values in $(0,1]$ (the function $V(\theta;\beta)$ is increasing), evaluated in interval arithmetic:
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\beta$ & points & grid & enclosure of the left side of~\eqref{eq:chord}\\
+\midrule
+$1$ & $3,\ 8,\ 20$ & $n=20\,000$ & $[0.0706,\ 0.0769]$\\
+$1/2$ & $-4,\ -5/2,\ -1$ & $n=50\,000$ & $[0.1268,\ 0.1311]$\\
+$1/5$ & $-5,\ -3,\ -1$ & $n=200\,000$ & $[0.02252,\ 0.02312]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The review recomputed $G$ at all nine points by Nolan's formula and by Gil-Pelaez inversion of the characteristic function (agreement $\le1.2\cdot10^{-11}$); every value falls inside the enclosures. For $\beta=1$ the failure of concavity is in the right tail, for $\beta<1$ in the left tail.
+\end{remark}
+
+\section{What remains open}\label{sec:open}
+\begin{enumerate}
+\item \textbf{The range $(1/2,\alpha^*)$.} Is $Z_\alpha$ super-Cauchy for every $\alpha\in(1/2,\alpha^*)$? Is the set of such $\alpha$ an interval? Conjecture~\ref{conj:threshold} says yes, with right end $\alpha^*\approx0.95534$.
+\item \textbf{A closed description of $\alpha^*$.} The minimiser of $Q$ at $\alpha^*$ is interior ($s\approx1.425$), so $\alpha^*$ is defined by a tangency condition; we have no closed form.
+\item \textbf{Negative $\beta$ at index one.} By reflection, ``$S(1,-\beta)$ is super-Cauchy'' is equivalent to ``$S(1,\beta)\sk C$''. We have not studied whether $S(1,\beta)$ is sub-Cauchy.
+\end{enumerate}
+
+\section{Methods}\label{sec:methods}
+All computations were done in Python with \texttt{mpmath} (interval arithmetic \texttt{mpmath.iv} for the certificates) and, for the numerical scans, \texttt{scipy}. Theorem~\ref{thm:counter}: \file{experimentos/exp01_certificado.py} (series~\eqref{eq:series}, $N=400$, 40 digits, explicit remainder interval); the series was cross-checked against the Zolotarev--Kanter integral \cite{Zolotarev1986,Kanter1975} to 10 or more digits at the points used (\file{exp02}). Threshold: \file{exp02_umbral.py} and \file{exp03_umbral_fino.py}. Remark~\ref{rem:cert1}: \file{exp06_certificado_landau.py} and \file{exp08_certificado_beta.py}. Theorem~\ref{thm:half}: \file{exp11_caso4.py} (the margin in Case~4). Remark~\ref{rem:alt}: \file{exp09}, \file{exp10} (numerical checks of the decomposition and of the left-tail expansion; not used in the proof). The internal review (\file{revision.md}) used its own code (\file{experimentos/revision.py}) for all recomputations quoted in Remarks~\ref{rem:recomp}, \ref{rem:half} and~\ref{rem:cert1} and in Section~\ref{sec:threshold}; it also checked criterion~\eqref{eq:crit} against laws that M\"uller proves to be super-Cauchy (Fr\'echet(1), $|C|$) and against the normal law (not super-Cauchy).
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research: to explore ideas, to search the literature, to write and run the interval-arithmetic certificates and numerical scans, and to draft the text. The internal checks were also carried out with AI: independent AI agents re-derived the proofs and re-computed the certificates with their own code. No human referee has checked this work, and the author has not yet read this draft. All results, proofs and references will be reviewed by the author before any submission; the author takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
