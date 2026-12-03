@@ -1,0 +1,17 @@
+OK     Prop. 4: las probabilidades suman 1
+OK     h_1, h_2 cóncavas (pendientes 6/5 > 9/10; 3/2 > 51/50 > 4/5), h(0) = 0, h(1) = 1
+OK     se cruzan: h_2 > h_1 cerca de 0; h_2(1/3) = 91/250 < h_1(1/3) = 2/5 (ningún agente es el mínimo)
+OK     J = 537/25 = 21.48, S = 10739/500 = 21.478, ρ_h1(X) = 537/25, ρ_h2(X) = 2696/125
+OK     min_π C(π) = 1073/50 = 21.46 en el orden [0, 23, 22, 24]
+OK     asignación X1 = (0,23,23,25), X2 = (0,−1,0,−1) en (0,22,23,24): suma X, contramonótona, costo 1073/50
+OK     min(J, S) − costo = 9/500 = 9/500
+OK     Prop. 5 (ε = 1/100): J_3 = 537/25, S_3 = 10739/500; pares (1,3),(2,3) ≥ 537/25; □⁻ = 1073/50 por el Teorema 2, con (X1, X2, 0) contramonótona
+OK     Prop. 5 (ε = 1/1000): J_3 = 537/25, S_3 = 10739/500; pares (1,3),(2,3) ≥ 537/25; □⁻ = 1073/50 por el Teorema 2, con (X1, X2, 0) contramonótona
+OK     por orden de celdas, el PL (scipy/HiGHS) da el mismo mínimo que a_j = max(0, ΔX_j)
+OK     n = 2: en 40 casos (7 celdas, 5040 órdenes), fuerza bruta = min_π C(π) (Teorema 3); en 0 el valor queda estrictamente por debajo de min(J, S)
+OK     n = 2, 8 celdas (40320 órdenes): fuerza bruta = min_π C(π) = 18.609746 < min(J, S) = 18.611436 (orden [0, 21, 20, 22])
+OK     n = 3: en 12 casos (4 celdas, X_1, X_2 ∈ [−4,4]^4 enteras), fuerza bruta = min{J, S, pares} (Teorema 2) en 12; nunca por debajo; el término de pares gana estrictamente en 0
+OK     300 casos: toda permutación en 'V' cuesta ≥ J y toda en 'Λ' cuesta ≥ S
+OK     con K ≤ 3, min_π C(π) = min(J, S)
+
+TODO OK
