@@ -43,3 +43,15 @@ Observación fuera de la nota (no la afecta, porque la nota no da α): PRUEBA_n3
 5. **(5)** En el abstract, cambiar "every non-uniform $\lambda$" por "every $\lambda\neq(1/2,1/2)$".
 6. **(6)** Agregar a la declaración de IA que las dos rondas de revisión interna se hicieron con IA, y decirlo también en la caja ("internal AI-assisted review").
 7. **(Fuera de la nota)** Corregir α = 8/3 en PRUEBA_n3.md:41 y revision_2.md:52 (no es un error de la nota), y actualizar README.md:31.
+
+## Correcciones aplicadas (2026-12-03)
+
+Aplicadas con el OK de Amadeo, con IA como herramienta. La nota recompila (`latexmk -pdf`) sin referencias indefinidas.
+
+1. **Hecho.** La declaración ya no dice que el autor revisó todo: dice que el autor va a revisar resultados, pruebas y referencias antes de cualquier envío. La caja DRAFT queda y dice lo mismo.
+2. **Hecho.** Sección Lean: "and $\alpha\ge\beta$ for $\beta\le1$", separado de la desigualdad estricta (que sí vale para todo β > 0).
+3. **Hecho.** Sección Lean: Lean verifica la desigualdad con el lado izquierdo en la forma sin simplificar del Lema 1; la simplificación a √(2c)(√(1+s)−1)/s se verificó aparte con álgebra computacional, no en Lean.
+4. **Hecho.** En §1, tras la mención de He: la cota del átomo es el mismo tipo de obstrucción; lo nuevo es su uso dentro de una familia de escala y el argumento de dos átomos para uniformes.
+5. **Hecho.** Abstract: "every $\lambda\neq(1/2,1/2)$".
+6. **Hecho.** Caja y declaración: las dos rondas fueron chequeos internos hechos con verificación independiente asistida por IA, no por árbitros humanos.
+7. **Hecho en parte.** `PRUEBA_n3.md`:41 corregido a α = 8/3 y `README.md`:31 actualizado (la revisión cubre n = 2 y n ≥ 3). **No se tocó `revision_2.md`:52** (α = 7/3 sigue ahí): es el archivo de la revisión y se pidió expresamente no editarlo.

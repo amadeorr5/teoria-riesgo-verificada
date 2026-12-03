@@ -38,7 +38,7 @@ Nota: con n = 2 la fórmula da diferencia 0, y por eso hace falta otro ejemplo (
 ## Observación: cota óptima para β (revisión 2, da4ea74)
 
 La condición de capacidad es Σ_{j≠k} m_j ≤ αs para cada k. La más exigente es la de k = n, porque m_n = βs es la menor de las masas. Esa condición es β(n−1)(1−s) ≤ 1 − β(1−s), o sea β ≤ 1/(n(1−s)). Esta cota es más débil que la usada en el teorema y es la justa.
-Con n = 3 da β = 4/9 y α = 28/9: 7/9 a la izquierda contra ≤ 2/3 a la derecha.
+Con n = 3 da β = 4/9 y α = 8/3: 7/9 a la izquierda contra ≤ 2/3 a la derecha.
 
 La revisión independiente de esta parte (revision_2.md, da4ea74) la confirma, incluida la refutación de la conjetura principal para n ≥ 3 con Λ = 𝟙𝟙ᵀ/n.
 

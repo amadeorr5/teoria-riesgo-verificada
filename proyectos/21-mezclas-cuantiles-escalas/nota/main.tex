@@ -27,14 +27,14 @@
 \begin{document}
 
 \begin{abstract}
-For marginals $F_1,\dots,F_n$ let $\D_n(F_1,\dots,F_n)$ be the set of laws of $X_1+\dots+X_n$ with $X_i\sim F_i$ and arbitrary dependence, and let $F^a$ be the law of $aX$, $X\sim F$. Chen, Liu, Liu and Wang conjectured that for every $F$ with a decreasing density and every $\lambda$ in the simplex, $\D_n(F^{n\lambda_1},\dots,F^{n\lambda_n})\subset\D_n(F,\dots,F)$, and a stronger majorization version. We show that both fail for every $n\ge2$. For $n=2$ a single atom separates the two sets: with $F$ the law of $U^2$, the inclusion fails for every non-uniform $\lambda$, and the same happens with $F$ uniform and $\lambda=(1/3,2/3)$ when two atoms are used. For $n\ge3$ an explicit two-step density gives an atom of mass $7/12$ on the left against at most $1/2$ on the right when $n=3$.
+For marginals $F_1,\dots,F_n$ let $\D_n(F_1,\dots,F_n)$ be the set of laws of $X_1+\dots+X_n$ with $X_i\sim F_i$ and arbitrary dependence, and let $F^a$ be the law of $aX$, $X\sim F$. Chen, Liu, Liu and Wang conjectured that for every $F$ with a decreasing density and every $\lambda$ in the simplex, $\D_n(F^{n\lambda_1},\dots,F^{n\lambda_n})\subset\D_n(F,\dots,F)$, and a stronger majorization version. We show that both fail for every $n\ge2$. For $n=2$ a single atom separates the two sets: with $F$ the law of $U^2$, the inclusion fails for every $\lambda\neq(1/2,1/2)$, and the same happens with $F$ uniform and $\lambda=(1/3,2/3)$ when two atoms are used. For $n\ge3$ an explicit two-step density gives an atom of mass $7/12$ on the left against at most $1/2$ on the right when $n=3$.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} All results passed internal review in two rounds (Theorems~\ref{thm:U2}--\ref{thm:unif}, then Theorem~\ref{thm:n3}); the corrections from both rounds are included. Statement numbers of \cite{CLLW2021} refer to arXiv:2007.12338 v2 (the published version was not read). Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\textbf{DRAFT pending the author's reading.} All results passed two rounds of internal checks, done by independent AI-assisted verification and not by human referees (Theorems~\ref{thm:U2}--\ref{thm:unif}, then Theorem~\ref{thm:n3}); the corrections from both rounds are included. The author will review everything before any submission. Statement numbers of \cite{CLLW2021} refer to arXiv:2007.12338 v2 (the published version was not read). Bibliographic data were exported from DOI metadata on 3 December 2026.}}
 \end{center}
 
 \section{The question}
@@ -45,7 +45,7 @@ Let $\M_D$ be the class of laws with a decreasing (non-increasing) density on th
 \item for $F_1,\dots,F_n\in\M_D$, $\D_n(F_1,\dots,F_n)\subset\D_n(F,\dots,F)$ with $F^{-1}=\frac1n\sum_iF_i^{-1}$;
 \item for $F\in\M_D$ and $\lambda\in\Delta_n$, $\D_n(F^{n\lambda_1},\dots,F^{n\lambda_n})\subset\D_n(F,\dots,F)$.
 \end{enumerate}
-As noted in \cite{CLLW2021}, (i) and (ii) each imply (iii). He \cite{He2026} disproved the main statement and (ii) with two different marginals, using the size of an atom, and left (i) and (iii) unresolved. For uniform marginals and $n\ge3$, \cite[Proposition~2]{CLLW2021} proves the inclusion with $\Lambda=(1/n)$, using \cite[Theorem~5]{MWW2019}; the authors ask whether the same holds for $n=2$.
+As noted in \cite{CLLW2021}, (i) and (ii) each imply (iii). He \cite{He2026} disproved the main statement and (ii) with two different marginals, using the size of an atom, and left (i) and (iii) unresolved. The atom bound of Lemma~\ref{lem:atom} below is the same kind of obstruction used by He; what is new here is its use inside one scale family and the two-atom argument for uniform marginals. For uniform marginals and $n\ge3$, \cite[Proposition~2]{CLLW2021} proves the inclusion with $\Lambda=(1/n)$, using \cite[Theorem~5]{MWW2019}; the authors ask whether the same holds for $n=2$.
 
 We disprove (iii), and hence (i), for every $n\ge2$. Each counterexample also disproves the main statement, with $\Lambda=(1/n)_{n\times n}$, inside one scale family: the quantile mixture of $(F^{n\lambda_i})_i$ is $(F,\dots,F)$. Theorem~\ref{thm:unif} answers the $n=2$ question for uniform marginals in the negative.
 
@@ -119,13 +119,13 @@ Theorem~\ref{thm:n3} also disproves the main statement of the conjecture for eve
 Lemma~\ref{lem:atom}, Theorems~\ref{thm:U2}, \ref{thm:unif} and~\ref{thm:n3} and Example~\ref{ex:step} are proved here. The reading of $\M_D$ as non-increasing densities is needed for Example~\ref{ex:step} and Theorems~\ref{thm:unif}--\ref{thm:n3}; Theorem~\ref{thm:U2} uses a strictly decreasing continuous density.
 
 \subsection*{Lean}
-In Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revision \texttt{fc4f59e}), without \texttt{sorry} and with the standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), we checked the arithmetic cores: the inequality between the two closed forms of Theorem~\ref{thm:U2} for every $a\in(0,2)\setminus\{1\}$; $5/9>1/3$; and, for every $n\ge3$ and $\beta>0$, the strict inequality of Theorem~\ref{thm:n3} together with $\alpha\ge\beta$. The measure-theoretic steps (Lemma~\ref{lem:atom} and the constructions) are not formalised. Files are in the project repository (commits \texttt{f6ffc62} and \texttt{5b539fc}), not yet public. [TO DECIDE: public repository and archive DOI.]
+In Lean~4 \cite{Lean4} (toolchain v4.36.0) with Mathlib \cite{Mathlib2020} (revision \texttt{fc4f59e}), without \texttt{sorry} and with the standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), we checked the arithmetic cores: the inequality of Theorem~\ref{thm:U2} for every $a\in(0,2)\setminus\{1\}$, with the left-hand side in the unsimplified form given by Lemma~\ref{lem:atom} (the left side of the second display in the proof, divided by $\sqrt c$); $5/9>1/3$; for every $n\ge3$ and $\beta>0$, the strict inequality of Theorem~\ref{thm:n3}; and $\alpha\ge\beta$ for $\beta\le1$. The simplification of the unsimplified form to $\sqrt{2c}\,(\sqrt{1+s}-1)/s$ is an algebraic identity that was checked separately by computer algebra, not in Lean. The measure-theoretic steps (Lemma~\ref{lem:atom} and the constructions) are not formalised. Files are in the project repository (commits \texttt{f6ffc62} and \texttt{5b539fc}), not yet public. [TO DECIDE: public repository and archive DOI.]
 
 \subsection*{Computations}
 Exact rational searches over two-step densities; a cell-wise linear program for the region of attainable atom masses, which is exact when densities are constant on cells (it reproduces $15/16$ and $5/6$ in Theorem~\ref{thm:unif} on grids of mesh $1/36$ to $1/144$); high-precision quadrature for Theorem~\ref{thm:U2}; a lattice linear program for $n=3$, whose values converge to $7/12$ and $1/2$; exact checks of Theorem~\ref{thm:n3} for $n\le8$; and a Monte Carlo check of the $n=3$ construction (marginals by Kolmogorov--Smirnov tests, atom frequency $0.583$).
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate counterexamples, to search the literature, to run the computations described in Section~\ref{sec:methods}, and to write the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas and candidate counterexamples, to search the literature, to run the computations described in Section~\ref{sec:methods}, to write the Lean formalisation, and to carry out the two rounds of internal checks, which were done by independent AI-assisted verification and not by human referees. The author will review all results, proofs and references before any submission and takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

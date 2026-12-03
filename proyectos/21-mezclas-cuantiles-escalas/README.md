@@ -28,7 +28,7 @@ Clase M_D: leyes con densidad decreciente en su soporte; "decreciente" se lee co
 - La reducción de la medida (Lema 1) no está formalizada.
 
 ## Decisiones
-- 2026-12-03: paquete de lectura. `nota/main.tex` (inglés, DRAFT, 3 págs.): Lema del átomo, Teorema U² (n = 2, todo a ≠ 1, c ≤ min(a, 2−a)), ejemplo escalonado, uniformes (15/16 > 5/6) y familia para n ≥ 3. La revisión cubre n = 2; n ≥ 3 está marcado como sin revisar. `apunte/apunte_mezclas_cuantiles.tex` (castellano, 4 págs.). Refs. exportadas de doi.org el 2026-12-03; capítulos de Rüschendorf 2013 verificados en Crossref.
+- 2026-12-03: paquete de lectura. `nota/main.tex` (inglés, DRAFT, 3 págs.): Lema del átomo, Teorema U² (n = 2, todo a ≠ 1, c ≤ min(a, 2−a)), ejemplo escalonado, uniformes (15/16 > 5/6) y familia para n ≥ 3. La revisión cubre n = 2 (`revision.md`) y n ≥ 3 (`revision_2.md`); el recuadro de la nota lo dice (actualizado el 2026-12-03). `apunte/apunte_mezclas_cuantiles.tex` (castellano, 4 págs.). Refs. exportadas de doi.org el 2026-12-03; capítulos de Rüschendorf 2013 verificados en Crossref.
 - 2026-12-03: se elige R4 (entre R4, R6, R11 y R18) porque las versiones restantes admiten un test computable (masas atómicas por LP exacto en celdas) y un contraejemplo sería definitivo.
 - 2026-12-03: el test de un átomo que compara suprema sobre c (`exp01`) era incorrecto, porque el átomo tiene que estar en el mismo c. Corregido en `exp02`–`exp04`.
 
