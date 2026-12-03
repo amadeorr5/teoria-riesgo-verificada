@@ -1,0 +1,2 @@
+casos con cota activa: {'sup': 1260, 'inf': 2116}; fallas: {'sup': 0, 'inf': 0}; max violacion en grilla fina: {'sup': np.float64(3.552713678800501e-15), 'inf': np.float64(1.7763568394002505e-15)}
+ejemplos: [('sup', (np.float64(5.35838614332689), np.float64(0.37413816409970985), np.float64(0.8259606862141358))), ('inf', (np.float64(2.7078444713029937), np.float64(0.11123285124488078), np.float64(0.10730442340906036)))]

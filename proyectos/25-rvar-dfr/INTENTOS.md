@@ -62,3 +62,10 @@
 - **DFRA con segundo momento.**
   - exp10 (SLSQP) y exp11 (1-D): soporte {0, y_α} para el sup y {0, y_β} para el inf.
   - Argumento: ψ′ = ce^{−c}·[término monótono] en cada tramo, así que los extremos de ψ caen en {0, y_α, y_β}. Alcanza con chequear η ≥ 0 y el signo en el tercer punto (exp12).
+
+## Intento 6 (2026-12-03): DFRA con segundo momento, Teorema 5
+- ψ′ = ce^{−c}B(c), con B monótona en [0, y_α) y en [y_α, ∞) para el sup (en y_β salta hacia arriba), y en [0, y_β] y [y_β, ∞) para el inf. Así ψ es cuasi-convexa (o cuasi-cóncava) por tramos, y los contactos en los dos puntos del soporte bastan.
+- Los multiplicadores salen en forma explícita, con η > 0 (sympy).
+- Resultado: sup = κ + u(s_α − κ) e inf = (1−u)κ, con u raíz de una cuadrática.
+- exp12: 3376 casos con la cota activa, sin fallas.
+- Comparación: en DFR el régimen mixto es una ecuación escalar; en DFRA todo es cerrado, porque los rayos tienen salto.

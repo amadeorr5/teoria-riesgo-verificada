@@ -12,7 +12,9 @@
 - **β = 1 (TVaR) con segundo momento:** revisado. El sup tiene los valores y regímenes del Teorema 2; en el régimen 1 el maximizador no es único y el sup se alcanza con "=". El inf es TVaR(Exp(1)), y no se alcanza si α > 0.
 - **DFRA (en curso, 2026-12-03).**
   - Sólo media: Teorema 4 (§3.7) [D, N], sin revisión: sup = κ/((1−α)(1+y_α)), con el extremo α·δ₀ + cola exponencial corrida.
-  - Media y segundo momento: certificado KKT con soporte en {0, y_α} para el sup y en {0, y_β} para el inf. Es [N] por ahora.
+  - Media y segundo momento: Teorema 5 (§3.8) [D, N], sin revisión, en forma cerrada.
+    - sup: Exp(1) mezclada con una cola desde y_α;
+    - inf: lo mismo con una cola desde y_β; vale 0 si m₂ ≥ (y_β²+2y_β+2)/((1−β)(1+y_β)²).
 - **Abierto:** otras nociones de envejecimiento (NWU, NWUE, DMRL).
 - **Paquete:** nota en inglés (BORRADOR) y apunte en español en `nota/` y `apunte/`.
 **Inicio:** 2026-12-03

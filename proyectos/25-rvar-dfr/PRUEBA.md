@@ -391,6 +391,71 @@ F es DFRA ⟺ g(y)/y es no decreciente en y > 0.
 - La forma cerrada del sup de RVaR con 0 < α < β < 1 bajo DFRA no apareció en la búsqueda del 2026-12-03 (web y arXiv): sólo aparecen la fuente IFR y trabajos de estadísticos de orden para DFR/DFRA (arXiv:2002.03660).
 - La técnica es la misma que para DFR.
 
+## 3.8 DFRA con media y segundo momento: Teorema 5 [D, N, sin revisión]
+
+**Notación.** Sean k̃_c := k_c/E k_c, con k_c(y) = y·1{y > c}, y T(m) := (m²+2m+2)e^{−m}. Para Y ~ Exp(1):
+- E[Y k̃_c] = (c²+2c+2)/(1+c);
+- E k̃_c² = q(c) := (c²+2c+2)e^{c}/(1+c)².
+
+La familia (1−u)Y + u·k̃_c(Y) tiene media 1 y segundo momento
+Q_c(u) = 2 + u·2c²/(1+c) + u²·E(k̃_c − Y)².
+Q_c es convexa, con Q_c'(0) ≥ 0, Q_c(0) = 2 y Q_c(1) = q(c), así que es estrictamente creciente en [0,1]. Sea u_c(m₂) ∈ [0,1] la solución de Q_c(u) = m₂ para 2 ≤ m₂ ≤ q(c), que sale de una cuadrática.
+
+Sean s_α := κ/((1−α)(1+y_α)) (el sup del Teorema 4), q_α := q(y_α) y q_β := q(y_β).
+
+**Teorema 5.** Sean 0 < α < β < 1 y m₂ > 2. Sobre las leyes DFRA con media 1 y E X² = m₂:
+- **(a) Sup.**
+  - Si m₂ ≤ q_α: **V = κ + u_{y_α}(m₂)·(s_α − κ)**. Lo alcanza sólo la mezcla (1−u)Y + u·k̃_{y_α}(Y): Exp(1) con una cola exponencial corrida desde y_α.
+  - Si m₂ ≥ q_α: V = s_α (Teorema 4). Con "=" no se alcanza si m₂ > q_α.
+- **(b) Inf.**
+  - Si m₂ ≤ q_β: **W = (1 − u_{y_β}(m₂))·κ**. Lo alcanza sólo (1−u)Y + u·k̃_{y_β}(Y).
+  - Si m₂ ≥ q_β: W = 0. Se alcanza con un solo rayo k̃_C, con C ≥ y_β tal que q(C) = m₂.
+
+El umbral de anulación es q_β = (y_β²+2y_β+2)/((1−β)(1+y_β)²), menor que el umbral DFR 2/(1−β), como debe ser, porque DFR ⊂ DFRA.
+
+*Prueba (certificado KKT).* Abreviamos a := y_α y b' := y_β. Los extremos dicen cuánto vale RVaR para g = ∫k_c μ(dc). Se tiene
+- E k_c = (1+c)e^{−c};
+- E[k_c g*] = ∫_c^∞ y g*(y)e^{−y}dy, con derivada −c·g*(c)e^{−c};
+- S'(c) = −c e^{−c}/(β−α) en (a, b'), y 0 en el resto.
+
+*Sup.* Sea g* = θ₀y + θ₁k_a, con θ₀ = 1−u > 0 y θ₁ = u/E k_a, y sea ψ(c) := S(c) − λ(1+c)e^{−c} − 2ηE[k_c g*]. Entonces ψ'(c) = c e^{−c}·B(c), con
+B(c) = λ + 2ηg*(c) − 1_{(a,b')}(c)/(β−α).
+
+Con η ≥ 0, B es no decreciente en [0, a) y también en [a, ∞), porque en b' salta hacia arriba. Así ψ es cuasi-convexa en [0, a] y en [a, ∞). Si ψ(0) = ψ(a) = 0, entonces ψ ≤ 0 en [0, a], y en [a, ∞) vale ψ ≤ max(ψ(a), lim_{∞} ψ) = 0.
+
+Las dos ecuaciones de contacto son S(0) = S(a) = κ. Con e₁ := 1 − (1+a)e^{−a} > 0 y 2 − T(a) > 0 (porque e^{a} > 1 + a + a²/2), dan:
+- λe₁ = −2ηθ₀(2 − T(a));
+- κ = 2η[θ₀·a²e^{−a}/e₁ + θ₁T(a)].
+
+El corchete es > 0, así que η > 0.
+
+La suficiencia con unicidad es la de los pasos 8 y 10: RVaR(g) ≤ λ + 2ηE[gg*] ≤ λ + 2ηm₂ = RVaR(g*), con igualdad sólo si g = g*. Además RVaR(g*) = (1−u)κ + u·s_α.
+
+*Inf.* Sea g* = θ₀y + θ₁k_{b'}, y sea ψ₋ := S − λ(1+c)e^{−c} + 2ηE[k_c g*]. Entonces ψ₋' = c e^{−c}B₋, con B₋ = λ − 2ηg* − 1_{(a,b')}/(β−α).
+
+B₋ es no creciente en [0, b'] (en a salta hacia abajo) y en [b', ∞). Así ψ₋ es cuasi-cóncava en cada uno de esos intervalos, y con ψ₋(0) = ψ₋(b') = 0 y límite 0 en ∞ queda ψ₋ ≥ 0.
+
+Los contactos dan:
+- λ = 2ηT(b')(θ₀+θ₁)/e₁', con e₁' := (1+b')e^{−b'} < 1;
+- κ = 2η[θ₀(T(b')/e₁' − 2) + θ₁T(b')(1/e₁' − 1)].
+
+Como T(b')/e₁' = (b'²+2b'+2)/(1+b') > 2, η > 0. La cadena RVaR(g) ≥ λ − 2ηE[gg*] ≥ λ − 2ηm₂ = RVaR(g*) = (1−u)κ, porque S(b') = 0, termina la prueba.
+
+*Umbrales.*
+- Si m₂ ≥ q_α, el maximizador del Teorema 4 es factible.
+- Si m₂ ≥ q_β, el rayo k̃_C con q(C) = m₂ (q es creciente y continua en C ≥ y_β) tiene RVaR 0.
+- Si m₂ < q_β, el certificado da W = (1−u)κ > 0. □
+
+**Numérico [N].**
+- `experimentos/exp12_dfra_certificado.py` (salida `exp12_salida.txt`) arma el certificado en 1260 casos de sup y 2116 de inf con la cota activa: 25 valores de α × 15 de β × 10 de m₂ entre 2,01 y 200. No hay fallas (η ≥ 0 y el signo en el tercer punto), y en una grilla fina la violación máxima de ψ es 4·10⁻¹⁵.
+- exp11 (reducción 1-D) y exp10 (SLSQP sobre 201 rayos) coinciden con estos valores. Por ejemplo, en (0,9; 0,99) con m₂ = 4: sup 5,35839 e inf 2,70784. SLSQP queda a ≤ 4·10⁻³, por la grilla.
+
+**Lectura.** Bajo DFRA, los extremos con varianza son explícitos:
+- el peor caso agrega a Exp(1) una cola que arranca justo en VaR_α;
+- el mejor caso agrega una que arranca justo en VaR_β.
+
+Los dos regímenes de cada lado tienen forma cerrada, a diferencia de DFR, donde el régimen mixto queda como una ecuación escalar. La razón es que los rayos DFRA tienen salto, y ψ resulta cuasi-convexa en lugar de convexa-cóncava.
+
 ## 4. Novedad
 - arXiv (2026-12-03): no hay nada posterior sobre DFR combinado con RVaR, peor caso o distorsión. Los trabajos posteriores de Zou (2604.10657, 2609.*, 2610.37025) no tratan DFR.
 - OpenAlex y Crossref: no hay versión publicada ni citas. La charla de SUSTech del 27/10/2025 trata sólo IFR.
