@@ -656,3 +656,4 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 - 2026-12-03: **R30 → Proyecto 27** (`27-doumas-coleccionista`), reclamado.
 - 2026-12-03: **R29 (Proyecto 26), revisión aplicada.** Prueba correcta; corrección del enunciado: la Conjetura 1 vale si la ventana corta ≥ 2 grupos en longitud positiva y falla trivialmente si no, incluido el borde t = c_l, r = l que el autor no excluye.
 - 2026-12-03: **R29 (Proyecto 26), paquete.** Nota DRAFT en inglés (3 págs.) y apunte en castellano. Pendiente: canal (comentario en Risks o mail al autor), a decidir por Amadeo.
+- 2026-12-03: **R30 (Proyecto 27): probablemente ya resuelta.** Prueba propia [D] (ln M_{n+1} = ψ(ln M_n) con ψ contracción estricta; se reduce a −ln x < (1−x)/x), pero OpenAlex lista Giam, "Decreasing nature of a sequence related to the Coupon Collector's problem", SPL 236 (2026) 110790, que no pudimos leer. Pausado hasta compararlo.
