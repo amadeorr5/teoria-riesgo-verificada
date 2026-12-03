@@ -201,7 +201,10 @@ Lognormal, Gamma inversa & $\infty$ & el orden falla para toda frecuencia\\
 \begin{conexion}[Conexión: los teoremas de Park et al.\ son exactos]
 Con Poisson$(\lambda r)$ y Gamma$(\kappa)$, $q_n/r^\kappa=\lambda r^{1-\kappa}/(n+1)$: vale si y sólo
 si $\kappa\le1$, que es su Teorema~1. Con Poisson$(\lambda r^\beta)$, si y sólo si $\beta\ge\kappa$,
-que es su Teorema~2. Sus condiciones suficientes resultan también necesarias.
+que es su Teorema~2. Sus condiciones suficientes resultan también necesarias, para la clase de
+todas las previas con soporte en $\RR$. Para sus Teoremas~1 y~2 también dentro de su clase de
+previas con densidad (porque ahí el orden falla para toda previa no degenerada); para sus
+Teoremas~3 y~4, cuando $\RR$ es un intervalo.
 \end{conexion}
 
 % =====================================================================
@@ -215,6 +218,8 @@ $a(r)\ge a(r_0)(r/r_0)^\nu\to\infty$ es imposible salvo $a\equiv0$:
 \begin{corolario}[no-go]
 Con $B$ cóncava, $\nu<\infty$ y $\sup\RR=\infty$, sólo la Poisson funciona. La binomial negativa
 falla para alguna previa, con cualquier vínculo $r\mapsto(a(r),b(r))$ que cumpla la separación.
+Esa previa es de dos puntos; si la frecuencia es continua en $r$ y $\RR$ tiene interior, hay
+también una previa con densidad que falla.
 \end{corolario}
 
 Para la binomial negativa de media $\lambda r$ y Gamma$(\kappa)$, la función
@@ -224,7 +229,8 @@ $\varphi(r)=a(r)r^{-\kappa}=\lambda r^{1-\kappa}/(\rho+\lambda r)$ manda:
       previa no degenerada (agregando un siniestro suficientemente chico);
 \item si $\kappa<1$, $\varphi$ crece hasta $r^*=(1-\kappa)\rho/(\kappa\lambda)$ y después decrece. El
       orden vale si la previa vive en $(0,r^*]$ y falla si tiene densidad positiva y continua en
-      algún punto más allá de $r^*$ (por ejemplo, una previa Gamma). Entre ambos casos hay previas
+      algún punto más allá de $r^*$ (por ejemplo, una previa Gamma; la prueba completa, por
+      concentración de Laplace con cotas explícitas, está en los archivos del proyecto). Entre ambos casos hay previas
       discretas que lo cumplen, así que no es una dicotomía.
 \end{itemize}
 
