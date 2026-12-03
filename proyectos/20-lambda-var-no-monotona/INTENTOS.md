@@ -46,3 +46,8 @@
   - **Iff correcto** (Teorema 5 [D]): cadena + inmersión en ℝ. Los cortes "aislados por derecha" (tipo I) son numerables y se les abre un hueco. En los de tipo II se usa una Λ tipo Thomae, con h(z_k) = 1/k sobre un conjunto numerable denso por partes.
   - El Lema A vale en Ω general por la propiedad de downset, sin argumento por tramos.
 - **Abierto [C].** ¿La inmersión es automática para las inf-convoluciones de la Proposición 8?
+
+## Intento 5 (2026-12-03): ¿la inmersión es automática para la inf-convolución?
+- **Idea.** Una Λ₂ decreciente salvo una muesca en un punto y₀ hace que el supremo de L²_v deje de alcanzarse sólo en v₀ = −y₀, mientras el extremo −v sigue siendo estrictamente monótono. Con creencias heterogéneas, el reparto óptimo es único y permite intercambiar r (agente 1) por v (agente 2) con la misma suma. Así, en cada nivel a de un intervalo, un evento da (−∞, a] y otro (−∞, a).
+- **Resultado.** `INMERSION_INFCONV.md`, Teorema 6 [D]: la respuesta es no. Todos los S_E son semirrectas anidadas y aun así ρ no es ΛVaR^w.
+- La prueba es directa con los riesgos de prueba, sin pasar por el Teorema 5.
