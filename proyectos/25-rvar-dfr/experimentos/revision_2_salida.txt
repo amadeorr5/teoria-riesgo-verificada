@@ -1,0 +1,33 @@
+== K: núcleo y familia ==
+OK    K(c,d) = e^(-max)(2+|c-d|) por cuadratura (error 1.1e-16)
+OK    E g_(c,u) = 1 y E g_(c,u)^2 = 2 + 2cu + 2u^2(e^c-1-c) por cuadratura (error 1.8e-15)
+OK    E g^2 >= 2 para g = sum nu_j (y-c_j)+ con media 1 (500 g al azar)
+== F: fórmulas y reducción 1-D ==
+OK    fórmulas de (c) = reducción (b) por fuerza bruta (2e5 valores de c) en (0.3,0.6) κ=0.611, (0.5,0.9) κ=1.291, (0.8,0.95) κ=2.147, (0.9,0.99) κ=3.047, (0.95,0.975) κ=3.303, (0.99,0.999) κ=5.349 × 8 valores de m2
+OK    ū(κ-2) = 1, ū ∈ (0,1) en (κ-2, c0) para 120 valores de κ ∈ [2.05, 12]
+OK    M estrictamente decreciente en (κ-2, c0) para esos 120 κ (sólo numérico, como declara el texto)
+== P: programa convexo propio (planos de corte) ==
+      (0.3,0.6) m2=3.0: régimen 1, fórmula 0.61052, programa [0.61052, 0.61052] (1 it.)
+      (0.5,0.9) m2=2.2: régimen 2, fórmula 1.31503, programa [1.31499, 1.31499] (3 it.)
+      (0.5,0.9) m2=2.5: régimen 2, fórmula 1.33456, programa [1.33452, 1.33452] (3 it.)
+      (0.5,0.9) m2=4.0: régimen 1, fórmula 1.33748, programa [1.33742, 1.33742] (1 it.)
+      (0.9,0.99) m2=2.5: régimen 3 (1 raíz), fórmula 3.59819, programa [3.59819, 3.59819] (5 it.)
+      (0.9,0.99) m2=4.0: régimen 3 (1 raíz), fórmula 4.74637, programa [4.74637, 4.74637] (10 it.)
+      (0.9,0.99) m2=8.0: régimen 2, fórmula 6.64179, programa [6.64173, 6.64173] (5 it.)
+      (0.9,0.99) m2=20.0: régimen 1, fórmula 7.74264, programa [7.74246, 7.74246] (1 it.)
+      (0.95,0.975) m2=3.0: régimen 3 (1 raíz), fórmula 4.49880, programa [4.49879, 4.49879] (11 it.)
+      (0.95,0.975) m2=12.0: régimen 2, fórmula 9.06495, programa [9.06481, 9.06481] (5 it.)
+      (0.8,0.95) m2=2.3: régimen 3 (1 raíz), fórmula 2.30872, programa [2.30872, 2.30872] (7 it.)
+      (0.8,0.95) m2=3.5: régimen 2, fórmula 2.77852, programa [2.77851, 2.77851] (4 it.)
+OK    programa convexo (grilla de quiebres 0,02): cota inferior <= fórmula, y la fórmula queda dentro del margen de discretización
+== C: certificado KKT del régimen u = 1 ==
+      (0.5,0.9) m2=2.3: c1=0.1398, 2η=0.1510, max Ψ = -8.2e-07, RVaR(g*) = 1.323680 = λ + 2η m2 = 1.323680
+      (0.9,0.99) m2=8.0: c1=1.3863, 2η=0.6604, max Ψ = -9.4e-08, RVaR(g*) = 6.641792 = λ + 2η m2 = 6.641792
+      (0.95,0.975) m2=12.0: c1=1.7918, 2η=0.5108, max Ψ = -2.7e-06, RVaR(g*) = 9.064954 = λ + 2η m2 = 9.064954
+      (0.8,0.95) m2=3.2: c1=0.4700, 2η=0.6773, max Ψ = -9.4e-07, RVaR(g*) = 2.683738 = λ + 2η m2 = 2.683738
+OK    Ψ <= 0 en [0, y_β+6] por cuadratura, RVaR(g*) = λ + 2η m2 = (m2/2)(κ - ln(m2/2))
+== E: '= m2' contra '<= m2' ==
+      eps=0.01: E g^2 = 16.721, RVaR = 7.665977 (sup 7.742637)
+      eps=0.001: E g^2 = 15.575, RVaR = 7.734902 (sup 7.742637)
+OK    agregar eps e^C (Y-C)+ (C > y_β) no aporta a RVaR y sube E g^2; con C libre se ajusta a cualquier m2 mayor: el sup con '=' es el mismo, pero en el régimen 1 NO se alcanza con '=' (sólo con '<=')
+RESULTADO: TODO OK
