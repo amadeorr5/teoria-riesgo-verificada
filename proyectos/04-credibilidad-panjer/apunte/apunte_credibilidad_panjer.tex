@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+% paleta (Okabe-Ito)
+\definecolor{cizq}{HTML}{0072B2}
+\definecolor{cder}{HTML}{D55E00}
+\definecolor{cver}{HTML}{009E73}
+\definecolor{cros}{HTML}{CC79A7}
+\definecolor{cgris}{HTML}{9E9E9E}
+\definecolor{ctxt}{HTML}{333333}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\lest}{\le_{\mathrm{st}}}
+\newcommand{\lelr}{\le_{\mathrm{lr}}}
+\newcommand{\leH}{\le_{H}}
+
+\title{Órdenes de credibilidad en el modelo colectivo\\[3pt]
+\large Frecuencia de la clase de Panjer: cuándo un siniestro chico baja la prima\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Las Secciones~\ref{sec:credib}--\ref{sec:panjer} exponen herramientas
+conocidas y las citan. Las Secciones~\ref{sec:teo}--\ref{sec:bn} contienen resultados propios del
+proyecto 04 (la caracterización exacta, el no-go para la binomial negativa y el contraejemplo
+certificado en Lean), revisados internamente en una ronda adversarial. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{Credibilidad bayesiana y el orden de credibilidad}\label{sec:credib}
+% =====================================================================
+
+\begin{idea}
+En tarificación por experiencia, la prima del año que viene depende de lo que el asegurado reclamó.
+Lo mínimo que uno espera es coherencia: \emph{reclamar más (más siniestros, o siniestros más
+grandes) nunca debería abaratar la prima}. Park, Kim, Bae y Ahn \cite{PKBA2026} muestran que eso no
+es automático, y que depende de cómo interactúan la frecuencia y la severidad.
+\end{idea}
+
+\paragraph{El modelo.} Hay un efecto aleatorio $R>0$ común a frecuencia y severidad (el ``riesgo''
+del asegurado). Dado $R=r$:
+\begin{itemize}
+\item los conteos $N_t$ son independientes, con $\Prob(N_t=n\mid r)=p_{t,n}(r)$;
+\item los montos $Y_{t,k}$ son i.i.d.\ con densidad de escala $\frac1{\mu_tr}g\big(\frac{y}{\mu_tr}\big)$:
+      un $r$ mayor agranda los siniestros;
+\item el total del período es $S_t=\sum_{k\le N_t}Y_{t,k}$.
+\end{itemize}
+Una historia es $h=(n_{1:t},y_{1:t})$. La previa $\Pi$ de $R$ se actualiza por Bayes:
+\[
+\Pi_h(dr)\propto L(h\mid r)\,\Pi(dr),\qquad
+L(h\mid r)=\prod_j p_{j,n_j}(r)\prod_{k\le n_j}\tfrac1{\mu_jr}\,g\Big(\tfrac{y_{j,k}}{\mu_jr}\Big).
+\]
+
+\begin{definicion}[Park et al.\ \cite{PKBA2026}]
+$h\leH h'$ si en cada período $h'$ tiene al menos tantos siniestros y los primeros $n_j$ montos de
+$h'$ son mayores o iguales que los de $h$. El \emph{orden de credibilidad completo} vale para
+$\Pi$ si $[S_{t+1}\mid h]\lest[S_{t+1}\mid h']$ siempre que $h\leH h'$.
+\end{definicion}
+
+Recordemos que $X\lest Y$ significa $\Prob(X>x)\le\Prob(Y>x)$ para todo $x$ \cite{SS2007}.
+
+% =====================================================================
+\section{Razón de verosimilitudes y la desigualdad de Chebyshev}\label{sec:lr}
+% =====================================================================
+
+\begin{definicion}
+Dos leyes con densidades $f_1,f_2$ cumplen $f_1\lelr f_2$ si $f_2/f_1$ es no decreciente.
+\end{definicion}
+El orden $\lelr$ implica $\lest$ \cite[sección~1.C]{SS2007}. La herramienta clave es:
+
+\begin{lema}[Chebyshev]\label{lem:cheb}
+Si $f$ y $\ell$ son no decrecientes y $X,X'$ son i.i.d., entonces
+$\mathrm{Cov}(f(X),\ell(X))=\frac12\E[(f(X)-f(X'))(\ell(X)-\ell(X'))]\ge0$.
+\end{lema}
+
+\begin{conexion}[Conexión: por qué esto da monotonía de la posterior]
+Si la historia nueva multiplica la verosimilitud por un factor $\ell(r)$ creciente en $r$, entonces
+$\int f\,d\Pi_{h'}-\int f\,d\Pi_h=\mathrm{Cov}_{\Pi_h}(f,\ell)/\int\ell\,d\Pi_h\ge0$: la posterior
+se corre hacia los $r$ grandes. Si además $\Prob(S>x\mid r)$ crece en $r$, la predictiva sube.
+\end{conexion}
+
+% =====================================================================
+\section{La clase de Panjer}\label{sec:panjer}
+% =====================================================================
+
+Una ley de conteo está en la clase $(a,b,0)$ si $p_{n+1}/p_n=a+b/(n+1)$ para $n\ge0$ \cite{Panjer1981}.
+Son exactamente la Poisson ($a=0$), la binomial ($a<0$) y la binomial negativa ($0<a<1$). En la
+clase $(a,b,1)$ la recursión vale desde $n\ge1$ y $p_0$ es libre: entran las cero-modificadas y
+las truncadas (ETNB, logarítmica). Escribimos $q_n(r)=p_{n+1}(r)/p_n(r)$.
+
+\begin{ejemplo}
+Binomial negativa de forma $\rho$ y media $\lambda r$: $a(r)=\frac{\lambda r}{\rho+\lambda r}$,
+$b=(\rho-1)a$. La geométrica es $\rho=1$.
+\end{ejemplo}
+
+% =====================================================================
+\section{La caracterización exacta}\label{sec:teo}
+% =====================================================================
+
+\begin{idea}
+Cualquier historia mayor se obtiene con dos movimientos: \emph{subir un monto} y \emph{agregar un
+siniestro}. Cada uno multiplica la verosimilitud por un factor. El orden vale para toda previa si y
+sólo si cada factor es creciente en $r$. El movimiento delicado es agregar un siniestro
+\emph{chico}: la frecuencia dice ``un siniestro más, $r$ es grande'', pero la severidad dice ``un
+monto chico, $r$ es chico''.
+\end{idea}
+
+Sea $\Gamma_g(c)=\sup_{x>0}g(cx)/g(x)$ para $c>1$.
+
+\begin{teorema}[proyecto 04]\label{thm:main}
+Bajo una hipótesis de separación (la frecuencia depende de verdad de $r$; por ejemplo,
+$p_0(r)$ estrictamente decreciente), son equivalentes:
+\begin{enumerate}
+\item el orden de credibilidad completo vale para toda previa con soporte en $\RR$;
+\item vale para toda previa de dos puntos de $\RR$;
+\item (C1) la familia de escala es $\mathrm{TP}_2$ y (C2) para todo $n$ y $r_1<r_2$ en $\RR$,
+      $\;q_n(r_2)/q_n(r_1)\ge c\,\Gamma_g(c)$ con $c=r_2/r_1$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}[Idea de la prueba]
+Agregar un siniestro de monto $y$ multiplica la verosimilitud por
+$T(r)=q_n(r)\,\frac1{\mu r}g\big(\frac{y}{\mu r}\big)$, y pedir $T(r_2)\ge T(r_1)$ para todo $y$
+es exactamente (C2). Con (C1)--(C2) se aplica la conexión de la sección~\ref{sec:lr}. Al revés, con
+previa $\frac12(\delta_{r_1}+\delta_{r_2})$ la predictiva es afín en el peso posterior de $r_2$, y
+la separación obliga a que ese peso no baje.
+\end{proof}
+
+\begin{lema}
+Si $B(v)=\log g(e^v)$ es cóncava, $\Gamma_g(c)=c^{\nu-1}$ con $\nu=1+\lim_{x\to0}xg'(x)/g(x)$, y
+(C2) se lee: \emph{$q_n(r)/r^\nu$ es no decreciente}.
+\end{lema}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Severidad & $\nu$ & Comentario\\
+\midrule
+Gamma$(\kappa)$ & $\kappa$ & exponencial: $\nu=1$\\
+Weibull$(w)$ & $w$ & \\
+Lomax & $1$ & \\
+Lognormal, Gamma inversa & $\infty$ & el orden falla para toda frecuencia\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{conexion}[Conexión: los teoremas de Park et al.\ son exactos]
+Con Poisson$(\lambda r)$ y Gamma$(\kappa)$, $q_n/r^\kappa=\lambda r^{1-\kappa}/(n+1)$: vale si y sólo
+si $\kappa\le1$, que es su Teorema~1. Con Poisson$(\lambda r^\beta)$, si y sólo si $\beta\ge\kappa$,
+que es su Teorema~2. Sus condiciones suficientes resultan también necesarias.
+\end{conexion}
+
+% =====================================================================
+\section{La binomial negativa falla}\label{sec:bn}
+% =====================================================================
+
+En la clase $(a,b,0)$, $q_n$ es combinación convexa de $a$ y $a+b$, así que la condición es que
+$a/r^\nu$ y $(a+b)/r^\nu$ sean no decrecientes. Como $a<1$, si el soporte de $R$ no es acotado,
+$a(r)\ge a(r_0)(r/r_0)^\nu\to\infty$ es imposible salvo $a\equiv0$:
+
+\begin{corolario}[no-go]
+Con $B$ cóncava, $\nu<\infty$ y $\sup\RR=\infty$, sólo la Poisson funciona. La binomial negativa
+falla para alguna previa, con cualquier vínculo $r\mapsto(a(r),b(r))$ que cumpla la separación.
+\end{corolario}
+
+Para la binomial negativa de media $\lambda r$ y Gamma$(\kappa)$, la función
+$\varphi(r)=a(r)r^{-\kappa}=\lambda r^{1-\kappa}/(\rho+\lambda r)$ manda:
+\begin{itemize}
+\item si $\kappa\ge1$, $\varphi$ es estrictamente decreciente y el orden falla para \emph{toda}
+      previa no degenerada (agregando un siniestro suficientemente chico);
+\item si $\kappa<1$, $\varphi$ crece hasta $r^*=(1-\kappa)\rho/(\kappa\lambda)$ y después decrece. El
+      orden vale si la previa vive en $(0,r^*]$ y falla si tiene densidad positiva y continua en
+      algún punto más allá de $r^*$ (por ejemplo, una previa Gamma). Entre ambos casos hay previas
+      discretas que lo cumplen, así que no es una dicotomía.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.62\textwidth, height=5cm, xmin=0, xmax=10, ymin=0, ymax=0.4,
+  xlabel={$r$}, ylabel={$\varphi(r)$}, samples=120]
+\addplot[cizq, very thick, domain=0.001:10] {sqrt(x)/(2+x)};
+\addplot[cgris, dashed] coordinates {(2,0) (2,0.354)};
+\addplot[cder, only marks, mark=*, mark size=2pt] coordinates {(0.4,0.2635) (3,0.3464)};
+\node[font=\scriptsize, anchor=south west] at (axis cs:2,0.02) {$r^*=2$};
+\end{axis}
+\end{tikzpicture}
+\caption{$\varphi(r)=\sqrt r/(2+r)$ ($\rho=2$, $\lambda=1$, $\kappa=\frac12$). Los puntos naranjas son
+la previa $\{0.4;\,3\}$: pone masa más allá de $r^*$ y aun así cumple el orden, porque
+$\varphi(3)\ge\varphi(0.4)$.}
+\end{figure}
+
+\begin{ejemplo}[contraejemplo exacto, certificado en Lean]\label{ej:lean}
+Previa $\frac12(\delta_1+\delta_2)$, geométrica de media $r$, exponencial de media $r$. Historia $h$:
+un período sin siniestros. Historia $h'$: un siniestro de monto $y$. El peso posterior de $r=2$ es
+$w(h)=2/5$ y $w(h'_y)=4/(4+9e^{-y/2})$, y $\Prob(S_2>0\mid\cdot)=\frac12+\frac w6$. Con
+$y=2\log(6/5)$: $w=8/23$ y $\Prob(S_2>0\mid h')=77/138<17/30=\Prob(S_2>0\mid h)$.
+\end{ejemplo}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.62\textwidth, height=5cm, xmin=0, xmax=3, ymin=0.54, ymax=0.6,
+  xlabel={monto $y$ del siniestro agregado}, ylabel={$\Prob(S_2>0\mid\cdot)$}, samples=100,
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+  legend pos=south east]
+\addplot[cizq, very thick, domain=0:3] {0.5+(4/(4+9*exp(-x/2)))/6};
+\addlegendentry{con el siniestro ($h'$)}
+\addplot[cder, thick, dashed, domain=0:3] {17/30};
+\addlegendentry{sin siniestros ($h$)}
+\addplot[cgris, dotted] coordinates {(0.8109,0.54) (0.8109,0.5667)};
+\addplot[cver, only marks, mark=*, mark size=2pt] coordinates {(0.3646,0.5580)};
+\end{axis}
+\end{tikzpicture}
+\caption{Ejemplo~\ref{ej:lean}. Para $y<2\log(3/2)\approx0.811$ la curva azul queda debajo de la
+línea: un siniestro chico \emph{baja} la probabilidad de reclamar. El punto verde es $y=2\log(6/5)$.}
+\end{figure}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:gamma}
+Probar que $c\,\Gamma_g(c)\ge1$ para toda densidad $g$ y todo $c>1$. Calcular $\Gamma_g$ para la
+exponencial.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:weib}
+Calcular $\nu$ para la Weibull $g(x)=wx^{w-1}e^{-x^w}$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:pesos}
+Verificar $w(h)=2/5$, $w(h')=8/23$ y $\E[S_2\mid h']=47/23<11/5=\E[S_2\mid h]$ en el
+Ejemplo~\ref{ej:lean}.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:rstar}
+Para la binomial negativa de media $\lambda r$ y Gamma$(\kappa)$ con $\kappa<1$, mostrar que
+$\varphi(r)=\lambda r^{1-\kappa}/(\rho+\lambda r)$ alcanza su máximo en $r^*=(1-\kappa)\rho/(\kappa\lambda)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:bin}
+Para la binomial con $m$ fijo y probabilidad $p(r)$, escribir $q_n$ y deducir la condición del
+Teorema~\ref{thm:main} con $B$ cóncava.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:gamma}.} Si $g(cx)<g(x)/c$ para todo $x$, integrando,
+$1/c=\int g(cx)\,dx<\frac1c\int g=1/c$, absurdo. Para la exponencial,
+$g(cx)/g(x)=e^{-(c-1)x}\le1$ con supremo $1$ en $x\to0$: $\Gamma_g=1$.
+
+\textbf{\ref{ej:weib}.} $xg'/g=(w-1)-wx^w\to w-1$, así que $\nu=w$.
+
+\textbf{\ref{ej:pesos}.} $L(h\mid r)=p_0(r)=1/(1+r)$: $1/2$ y $1/3$, así que $w(h)=\frac{1/3}{5/6}=\frac25$.
+$L(h'\mid r)=\frac{r}{(1+r)^2}\cdot\frac1re^{-y/r}$: $\frac14\cdot\frac{25}{36}$ y $\frac19\cdot\frac56$,
+cuyo cociente da $w=\frac{8}{23}$. $\E[S\mid r]=r\cdot r$: $\frac{15}{23}\cdot1+\frac8{23}\cdot4=\frac{47}{23}$
+y $\frac35+\frac25\cdot4=\frac{11}5$.
+
+\textbf{\ref{ej:rstar}.} $(\log\varphi)'=\frac{1-\kappa}{r}-\frac{\lambda}{\rho+\lambda r}=0$ da
+$(1-\kappa)\rho=\kappa\lambda r$.
+
+\textbf{\ref{ej:bin}.} $q_n=\frac{m-n}{n+1}\cdot\frac{p}{1-p}$; el factor en $n$ no depende de $r$, así
+que la condición es que la chance $\frac{p(r)}{1-p(r)}$, dividida por $r^\nu$, sea no decreciente.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Lee et~al.(2026)]{LKSA2026}
+Hyemin Lee, Dohee Kim, Banghee So, and Jae~Youn Ahn.
+\newblock Counting models with excessive zeros ensuring stochastic monotonicity.
+\newblock Preprint, arXiv:2602.02398, 2026.
+\newblock \url{https://arxiv.org/abs/2602.02398}.
+
+\bibitem[Panjer(1981)]{Panjer1981}
+Harry~H. Panjer.
+\newblock Recursive evaluation of a family of compound distributions.
+\newblock \emph{ASTIN Bulletin}, 12(1):22--26, 1981.
+\newblock \doi{10.1017/S0515036100006796}.
+
+\bibitem[Park et~al.(2026)]{PKBA2026}
+Jihyun Park, Jieun Kim, Taehan Bae, and Jae~Youn Ahn.
+\newblock Can a small additional claim lower the premium? {C}redibility orders for collective risk
+  models.
+\newblock Preprint, arXiv:2607.25623, 2026.
+\newblock \url{https://arxiv.org/abs/2607.25623}.
+
+\bibitem[Shaked and Shanthikumar(2007)]{SS2007}
+Moshe Shaked and J.~George Shanthikumar.
+\newblock \emph{Stochastic Orders}.
+\newblock Springer Series in Statistics. Springer, New York, 2007.
+\newblock \doi{10.1007/978-0-387-34675-5}.
+\end{thebibliography}
+}
+
+\end{document}
