@@ -65,7 +65,8 @@ material de aprendizaje. Las Secciones~\ref{sec:defs}--\ref{sec:pregunta} expone
 Schied y lo citan. Las Secciones~\ref{sec:mecanismo}--\ref{sec:muesca} contienen resultados propios
 del proyecto 20: el contraejemplo, su variante finita (verificada en Lean), la caracterización en
 espacios finitos y generales, y una inf-convolución con conjuntos anidados que no es $\LVaR^w$. Cada
-parte pasó por una revisión interna independiente.
+parte pasó por una revisión interna hecha por agentes de IA independientes (instancias separadas que
+rehicieron las cuentas con código propio). No hubo árbitros humanos, y el autor todavía no leyó este material.
 Uso punto decimal.
 \end{minipage}
 \end{center}
@@ -127,7 +128,7 @@ escriben que ``it is unclear what the inf-convolution of multiple $\LVaR$ under 
 beliefs is''. Su pregunta es qué es la inf-convolución, no literalmente si es una $\LVaR$. El
 contraejemplo de este apunte da una respuesta negativa en la lectura de Liu--Schied. Con creencias
 homogéneas, la inf-convolución para $\Lambda$ generales está en Liu \cite{Liu2025} y en
-\cite[Teorema~3.4]{LTW2026}.
+\cite[Teorema~3.4]{LTW2026}, con un supuesto de atingibilidad.
 \end{conexion}
 
 % =====================================================================
@@ -333,13 +334,13 @@ $\lambda(x)-h(x)$, con $h$ chica en un conjunto numerable denso.
 \section{Una muesca de un punto alcanza}\label{sec:muesca}
 % =====================================================================
 
-¿Será automática la inmersión para las inf-convoluciones? No. Sea $\Omega=[0,1)$, con
+¿Será automática la inmersión para las inf-convoluciones? Con la convención ``$\le$'' del paper para los agentes, no. Sea $\Omega=[0,1)$, con
 $\Prob_1=$ Lebesgue y $\Prob_2$ de densidad $\frac12$ en $L=[0,\frac12)$ y $\frac32$ en $R=[\frac12,1)$.
 Sea $\Lambda_1$ decreciente: $\frac7{20}$ hasta $-\frac7{20}$, después $-y$, y $\frac1{100}$ desde
 $-\frac1{100}$. Sea $\Lambda_2=\Lambda_1$ salvo en el punto $y_0=-\frac9{40}$, donde vale $\frac9{80}$.
 
 \begin{teorema}\label{teo:muesca}
-Todos los $S_E$ de $\rho=\Lambda_1\mathrm{VaR}^{\Prob_1}\infc\Lambda_2\mathrm{VaR}^{\Prob_2}$ son $\R$,
+Con los funcionales de los agentes definidos con ``$\le$'', como en el paper, todos los $S_E$ de $\rho=\Lambda_1\mathrm{VaR}^{\Prob_1}\infc\Lambda_2\mathrm{VaR}^{\Prob_2}$ son $\R$,
 $\emptyset$ o semirrectas izquierdas (anidados), pero $\rho$ no es $\LVaR^w$ para ningún par $(w,\Lambda)$.
 \end{teorema}
 
