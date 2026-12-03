@@ -1,6 +1,10 @@
 # 24 — Inf-convolución contramonótona de distorsiones heterogéneas con agentes aversos al riesgo
 
-**Estado:** Reclamado; fuente leída (03/12/2026). Todavía no hay resultados.
+**Estado:** En exploración (03/12/2026).
+- **Novedad cotejada:** la tesis de Q. Ren (Waterloo 2026, Conclusión del cap. 3, §3.6) repite literalmente la frase de la fuente: el caso de h_i cóncavas heterogéneas "is not our focus". Sus fórmulas explícitas son para el caso homogéneo (cap. 2) y para agentes amantes del riesgo (cap. 3). El sec. 6.2 (trabajo futuro) no lo menciona. **No está resuelto ahí.**
+- [N] **Fórmula de capas** (Conjetura L), verificada contra fuerza bruta en `exp01`, con n = 2 (todas las asignaciones contramonótonas) y n = 3 (formas de Lauzier–Lin–Wang y pares): coincidencia en 30 de 30 casos para n = 2 y para n = 3 (diferencia 0); el valor es estrictamente mayor que ρ_{min h_i} en una parte de ellos (`exp01_resumen.txt`).
+  - Con X discreta de átomos x_1 < … < x_K: □⁻ρ_{h_i}(X) = x_1 + min_σ Σ_{k≥2} (x_k − x_{k−1}) Σ_i h_i(P(X ≥ x_k, σ(X) = i)).
+  - El mínimo es sobre las σ que asignan cada átomo x_2, …, x_K entero a un agente.
 **Inicio:** 2026-12-03 (radar R18)
 
 ## Enunciado

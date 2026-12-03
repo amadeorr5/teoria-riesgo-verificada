@@ -1,0 +1,60 @@
+caso 0: x=[0. 2. 4. 6.] p=[0.333 0.333 0.167 0.167] | n=2: fuerza bruta 2.588045, formas jackpot/scapegoat 2.588045, capas 2.588045, ρ_min(h) 2.588045
+         n=3: fuerza bruta 2.348861, capas 2.348861, ρ_min(h) 2.348861
+caso 1: x=[0. 1. 3. 4.] p=[0.167 0.167 0.5   0.167] | n=2: fuerza bruta 3.247517, formas jackpot/scapegoat 3.247517, capas 3.247517, ρ_min(h) 3.247517
+         n=3: fuerza bruta 2.581104, capas 2.581104, ρ_min(h) 2.581104
+caso 2: x=[3. 6. 9.] p=[0.333 0.333 0.333] | n=2: fuerza bruta 6.308653, formas jackpot/scapegoat 6.308653, capas 6.308653, ρ_min(h) 6.308653
+         n=3: fuerza bruta 6.308653, capas 6.308653, ρ_min(h) 6.308653
+caso 3: x=[1. 2. 4. 8.] p=[0.167 0.167 0.5   0.167] | n=2: fuerza bruta 4.240072, formas jackpot/scapegoat 4.240072, capas 4.240072, ρ_min(h) 4.222072
+         n=3: fuerza bruta 4.240072, capas 4.240072, ρ_min(h) 4.222072
+caso 4: x=[1. 5. 6. 8.] p=[0.167 0.167 0.5   0.167] | n=2: fuerza bruta 6.521344, formas jackpot/scapegoat 6.521344, capas 6.521344, ρ_min(h) 6.314964
+         n=3: fuerza bruta 5.436960, capas 5.436960, ρ_min(h) 5.436960
+caso 5: x=[1. 2. 4. 9.] p=[0.167 0.333 0.333 0.167] | n=2: fuerza bruta 4.232811, formas jackpot/scapegoat 4.232811, capas 4.232811, ρ_min(h) 4.231890
+         n=3: fuerza bruta 4.232811, capas 4.232811, ρ_min(h) 4.231890
+caso 6: x=[1. 2. 6. 7.] p=[0.167 0.333 0.167 0.333] | n=2: fuerza bruta 4.265776, formas jackpot/scapegoat 4.265776, capas 4.265776, ρ_min(h) 4.258746
+         n=3: fuerza bruta 4.265776, capas 4.265776, ρ_min(h) 4.258746
+caso 7: x=[0. 3. 5. 6.] p=[0.167 0.167 0.333 0.333] | n=2: fuerza bruta 4.863848, formas jackpot/scapegoat 4.863848, capas 4.863848, ρ_min(h) 4.736705
+         n=3: fuerza bruta 4.863848, capas 4.863848, ρ_min(h) 4.736705
+caso 8: x=[0. 3. 8.] p=[0.333 0.167 0.5  ] | n=2: fuerza bruta 5.123742, formas jackpot/scapegoat 5.123742, capas 5.123742, ρ_min(h) 5.123742
+         n=3: fuerza bruta 5.123742, capas 5.123742, ρ_min(h) 5.123742
+caso 9: x=[3. 4. 5. 8.] p=[0.333 0.167 0.333 0.167] | n=2: fuerza bruta 4.887649, formas jackpot/scapegoat 4.887649, capas 4.887649, ρ_min(h) 4.877082
+         n=3: fuerza bruta 4.845427, capas 4.845427, ρ_min(h) 4.845427
+caso 10: x=[0. 5. 7.] p=[0.333 0.333 0.333] | n=2: fuerza bruta 4.121367, formas jackpot/scapegoat 4.121367, capas 4.121367, ρ_min(h) 4.121367
+         n=3: fuerza bruta 4.121367, capas 4.121367, ρ_min(h) 4.121367
+caso 11: x=[0. 1. 6.] p=[0.333 0.333 0.333] | n=2: fuerza bruta 2.519728, formas jackpot/scapegoat 2.519728, capas 2.519728, ρ_min(h) 2.495689
+         n=3: fuerza bruta 2.519728, capas 2.519728, ρ_min(h) 2.495689
+caso 12: x=[3. 6. 8.] p=[0.333 0.333 0.333] | n=2: fuerza bruta 6.363137, formas jackpot/scapegoat 6.363137, capas 6.363137, ρ_min(h) 6.363137
+         n=3: fuerza bruta 6.363137, capas 6.363137, ρ_min(h) 6.280697
+caso 13: x=[0. 1. 6. 9.] p=[0.333 0.333 0.167 0.167] | n=2: fuerza bruta 3.674394, formas jackpot/scapegoat 3.674394, capas 3.674394, ρ_min(h) 3.608097
+         n=3: fuerza bruta 3.674394, capas 3.674394, ρ_min(h) 3.606680
+caso 14: x=[2. 5. 7.] p=[0.333 0.167 0.5  ] | n=2: fuerza bruta 5.571323, formas jackpot/scapegoat 5.571323, capas 5.571323, ρ_min(h) 5.571323
+         n=3: fuerza bruta 5.571323, capas 5.571323, ρ_min(h) 5.571323
+caso 15: x=[4. 5. 8.] p=[0.167 0.5   0.333] | n=2: fuerza bruta 5.953272, formas jackpot/scapegoat 5.953272, capas 5.953272, ρ_min(h) 5.953272
+         n=3: fuerza bruta 5.953272, capas 5.953272, ρ_min(h) 5.953272
+caso 16: x=[4. 5. 6.] p=[0.333 0.333 0.333] | n=2: fuerza bruta 5.189447, formas jackpot/scapegoat 5.189447, capas 5.189447, ρ_min(h) 5.189447
+         n=3: fuerza bruta 5.189447, capas 5.189447, ρ_min(h) 5.189447
+caso 17: x=[3. 8. 9.] p=[0.167 0.333 0.5  ] | n=2: fuerza bruta 8.204618, formas jackpot/scapegoat 8.204618, capas 8.204618, ρ_min(h) 8.204618
+         n=3: fuerza bruta 8.204618, capas 8.204618, ρ_min(h) 8.204618
+caso 18: x=[3. 6. 8.] p=[0.167 0.333 0.5  ] | n=2: fuerza bruta 6.669523, formas jackpot/scapegoat 6.669523, capas 6.669523, ρ_min(h) 6.669523
+         n=3: fuerza bruta 6.669523, capas 6.669523, ρ_min(h) 6.625536
+caso 19: x=[2. 3. 4. 9.] p=[0.5   0.167 0.167 0.167] | n=2: fuerza bruta 4.031895, formas jackpot/scapegoat 4.031895, capas 4.031895, ρ_min(h) 4.031895
+         n=3: fuerza bruta 4.031895, capas 4.031895, ρ_min(h) 4.031895
+caso 20: x=[0. 1. 2. 7.] p=[0.167 0.167 0.333 0.333] | n=2: fuerza bruta 3.263203, formas jackpot/scapegoat 3.263203, capas 3.263203, ρ_min(h) 3.263203
+         n=3: fuerza bruta 3.263203, capas 3.263203, ρ_min(h) 3.263203
+caso 21: x=[0. 1. 2. 9.] p=[0.167 0.167 0.333 0.333] | n=2: fuerza bruta 5.738505, formas jackpot/scapegoat 5.738505, capas 5.738505, ρ_min(h) 5.738505
+         n=3: fuerza bruta 3.876965, capas 3.876965, ρ_min(h) 3.876965
+caso 22: x=[0. 1. 3. 4.] p=[0.167 0.167 0.5   0.167] | n=2: fuerza bruta 2.553960, formas jackpot/scapegoat 2.553960, capas 2.553960, ρ_min(h) 2.500860
+         n=3: fuerza bruta 2.463405, capas 2.463405, ρ_min(h) 2.457649
+caso 23: x=[1. 3. 6.] p=[0.5   0.167 0.333] | n=2: fuerza bruta 3.044097, formas jackpot/scapegoat 3.044097, capas 3.044097, ρ_min(h) 3.044097
+         n=3: fuerza bruta 3.044097, capas 3.044097, ρ_min(h) 3.044097
+caso 24: x=[2. 5. 8. 9.] p=[0.167 0.333 0.333 0.167] | n=2: fuerza bruta 6.997476, formas jackpot/scapegoat 6.997476, capas 6.997476, ρ_min(h) 6.997476
+         n=3: fuerza bruta 6.846719, capas 6.846719, ρ_min(h) 6.743126
+caso 25: x=[0. 1. 4. 6.] p=[0.333 0.167 0.333 0.167] | n=2: fuerza bruta 2.918391, formas jackpot/scapegoat 2.918391, capas 2.918391, ρ_min(h) 2.918391
+         n=3: fuerza bruta 2.918391, capas 2.918391, ρ_min(h) 2.918391
+caso 26: x=[1. 4. 7. 9.] p=[0.167 0.333 0.167 0.333] | n=2: fuerza bruta 5.681979, formas jackpot/scapegoat 5.681979, capas 5.681979, ρ_min(h) 5.681979
+         n=3: fuerza bruta 5.681979, capas 5.681979, ρ_min(h) 5.681979
+caso 27: x=[0. 2. 8. 9.] p=[0.333 0.333 0.167 0.167] | n=2: fuerza bruta 4.521574, formas jackpot/scapegoat 4.521574, capas 4.521574, ρ_min(h) 4.487670
+         n=3: fuerza bruta 4.521574, capas 4.521574, ρ_min(h) 4.473238
+caso 28: x=[0. 4. 8. 9.] p=[0.5   0.167 0.167 0.167] | n=2: fuerza bruta 4.506169, formas jackpot/scapegoat 4.506169, capas 4.506169, ρ_min(h) 4.506169
+         n=3: fuerza bruta 4.506169, capas 4.506169, ρ_min(h) 4.506169
+caso 29: x=[1. 3. 7.] p=[0.333 0.5   0.167] | n=2: fuerza bruta 3.368249, formas jackpot/scapegoat 3.368249, capas 3.368249, ρ_min(h) 3.245499
+         n=3: fuerza bruta 3.368249, capas 3.368249, ρ_min(h) 3.245499
