@@ -1,0 +1,28 @@
+== A ==
+OK    n = 3..8, beta en {cota, cota/2, otro}: masa 1, alpha >= beta, lambda en Delta_n, c = ns <= 1; gamma = (1,...,1) = (1/n)11^T (n lambda), así que gamma ≺ n lambda y (i) cae con lambda' = n lambda
+OK    n = 3: alpha = 3, s = 1/4, lambda = (1/4,1/4,1/2), c = 3/4
+== C: construcción ==
+OK    n=3, beta=2/5: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (3/10), P(T=c) = 7/10; derecha <= 3/5
+OK    n=3, beta=1/3: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (5/12), P(T=c) = 7/12; derecha <= 1/2
+OK    n=4, beta=2/7: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (5/21), P(T=c) = 16/21; derecha <= 4/7
+OK    n=4, beta=1/7: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (13/21), P(T=c) = 8/21; derecha <= 2/7
+OK    n=5, beta=2/9: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (7/36), P(T=c) = 29/36; derecha <= 5/9
+OK    n=5, beta=1/9: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (43/72), P(T=c) = 29/72; derecha <= 5/18
+OK    n=6, beta=2/11: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (9/55), P(T=c) = 46/55; derecha <= 6/11
+OK    n=6, beta=1/11: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (32/55), P(T=c) = 23/55; derecha <= 3/11
+OK    n=7, beta=2/13: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (11/78), P(T=c) = 67/78; derecha <= 7/13
+OK    n=7, beta=1/13: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (89/156), P(T=c) = 67/156; derecha <= 7/26
+OK    n=8, beta=2/15: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (13/105), P(T=c) = 92/105; derecha <= 8/15
+OK    n=8, beta=1/15: cabezas suman c, colas = escalón beta, capacidad, sobrantes iguales (59/105), P(T=c) = 46/105; derecha <= 4/15
+OK    Monte Carlo n=3, beta=1/3: p-valores KS 0.46, 0.95, 0.47; P(suma = c) = 0.5838 (teórico 0.5833)
+OK    Monte Carlo n=4, beta=1/4: p-valores KS 0.18, 0.45, 0.61, 0.96; P(suma = c) = 0.6668 (teórico 0.6667)
+== D: diferencia y LP ==
+OK    beta[(n-1)(1-s)+s] - n beta/2 = beta[(n-3)/2 + 1/(2(n-1))]
+OK    n = 3, beta = 1/3: 7/12 contra <= 1/2
+OK    N=16: relajación (cota superior) izquierda 0.59722 (>= 7/12 = 0.58333), derecha 0.56250 (-> 1/2)
+OK    N=32: relajación (cota superior) izquierda 0.59028 (>= 7/12 = 0.58333), derecha 0.53125 (-> 1/2)
+OK    N=64: relajación (cota superior) izquierda 0.58681 (>= 7/12 = 0.58333), derecha 0.51562 (-> 1/2)
+== E: Prop. 2 ==
+OK    n = 3..8: la capacidad vale EXACTAMENTE hasta beta = 1/(n(1-s)) (la más exigida es la cabeza n, que no recibe su propia m_n = beta s); la hipótesis del texto, 1/(n(1-s)+s), es suficiente pero no óptima (n = 3: 4/9 contra 2/5). Las dos cotas son < 1: el uniforme (alpha = beta = 1) queda fuera, compatible con la Prop. 2
+OK    n = 3 con beta = 4/9 (alpha = 7/3): izquierda 7/9 contra derecha <= 2/3
+RESULTADO: TODO OK
