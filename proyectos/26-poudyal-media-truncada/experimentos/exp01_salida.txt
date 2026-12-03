@@ -1,0 +1,7 @@
+(1) max |g_paper - g_mezcla| (exponencial, ventanas en >= 2 grupos): 6.940940723243472e-05
+(2) Exp(theta): casos 2006, violaciones 0, peor g(b)-g(a) = 0
+(2) Pareto I, theta = 1/alfa: casos 2016, violaciones 0, peor g(b)-g(a) = 0
+(2) Normal(theta,1): casos 2016, violaciones 0, peor g(b)-g(a) = 0
+(2) Figura 1, ventana (2, 12) monótona en la grilla: True  límites aprox. 3.5 6.8844  (t+T)/2 = 7.0
+(2) Figura 1, ventana (0.05, 0.45) monótona en la grilla: True  límites aprox. 0.075 0.2414  (t+T)/2 = 0.25
+(3) lognormal(0, theta): ventanas con g no monótona en theta en [0.1, 6]: 3673 de 20000; ejemplo: ([0.0, 1.4299359319911962, 2.4129507333223175, 3.268794619492781, 3.3203054438106827, 5.1730815451306675], 0.7843549169399717, 4.847593705233665, [1.1075, 1.8365, 1.8462, 1.6592, 1.5356])

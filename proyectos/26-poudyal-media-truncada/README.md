@@ -1,0 +1,33 @@
+# 26 — Conjetura 1 de Poudyal: monotonía de la media truncada linealizada con datos agrupados
+
+**Estado:** Resuelta afirmativamente [D] (prueba en `PRUEBA.md`; núcleo en Lean sin `sorry`). Revisión independiente pendiente.
+**Inicio:** 2026-12-03 (radar R29)
+
+## Enunciado
+Datos agrupados con bordes c₀ < … < c_m, X ~ Exp(θ) (X = log(Y/x₀), Y Pareto I con α = 1/θ), ventana c_{l−1} < t ≤ c_l ≤ c_r < T ≤ c_{r+1}. La media linealizada g_{tT}(θ) (ec. (gTt1) de la fuente) es estrictamente creciente en θ (Conjetura 1 de la fuente).
+
+Resultado: vale siempre que [t,T] no esté contenida en un solo grupo (en ese caso g es constante), y más en general para toda familia MLR de un parámetro (estricta si la MLR es estricta en los grupos que corta la ventana). Sin MLR puede fallar (lognormal en σ, [N]).
+
+## Novedad / estado del arte
+- Fuente: C. Poudyal, *Risks* 12(3) (2024) 45, doi:10.3390/risks12030045; arXiv:2401.14593 (TeX leído). El autor la deja abierta ("it is complicated to come up with an analytic justification") y su Teorema 1 la asume.
+- Una sola cita (OpenAlex y Semantic Scholar, 03/12/2026), que no la trata. No hay prueba publicada.
+- Las herramientas (TP2, Karlin) son clásicas: el aporte es corto y definitivo, no una técnica nueva.
+
+## Plan de la demostración
+1. g es la media de una mezcla de uniformes por trozos, con pesos α_k P_{i_k}(θ) (Lema 1).
+2. MLR ⇒ probabilidades de grupos ordenados TP2 (Lema 2).
+3. Media ponderada de valores crecientes con pesos TP2 crece (Lema 3).
+
+## Estado de la formalización
+- Archivo: `lean/ConjeturaPoudyal.lean` (`media_estricta`, `tp2_exp`, `conjetura_poudyal`). Compila con `lake env lean` desde la raíz (≈ 1 min); 0 `sorry`; axiomas estándar.
+- No formalizado: la identidad entre la fórmula del paper y la mezcla (Lema 1), verificada en papel y numéricamente.
+
+## Decisiones
+- 2026-12-03: se trabaja en θ, como el paper; g crece en θ = 1/α (decrece en el índice de cola).
+- 2026-12-03: Lean solo para la exponencial (el caso del paper), vía Cauchy en lugar de integrales dobles.
+- 2026-12-03: no se escribe al autor ni se envía nada sin el OK de Amadeo.
+
+## Fuentes
+- C. Poudyal, "Robust Estimation of the Tail Index of a Single Parameter Pareto Distribution from Grouped Data", Risks 12(3):45 (2024), doi:10.3390/risks12030045; arXiv:2401.14593.
+- S. Karlin, *Total Positivity*, Vol. I, Stanford Univ. Press (1968) (composición de núcleos TP2).
+- M. Shaked, J. G. Shanthikumar, *Stochastic Orders*, Springer (2007), §1.C (orden de razón de verosimilitud).
