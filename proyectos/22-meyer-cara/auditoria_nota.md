@@ -69,3 +69,19 @@ Veredicto: todos los enunciados con valor de teorema (abstract, Teorema 1 y sus 
 7. **(7)** Agregar "On an atomless space" (o "Under the standing assumption that Ω is atomless") a los enunciados de los Lemas 2 y 4.
 8. **(8)** Agregar la hipótesis en la primera oración del abstract ("On an atomless space, we show that there are none") y, si se quiere, en el título ("… on atomless spaces").
 9. **(9)** Agregar a la caja los chequeos de novedad pendientes: abrir el registro UAB wp 50602 y comparar la v1 de la fuente.
+
+## Correcciones aplicadas (2026-12-03)
+
+Aplicadas con el OK de Amadeo, con IA como herramienta. La nota recompila (`latexmk -pdf`) sin referencias indefinidas.
+
+1. **Hecho (primera opción).** Abstract: el ejemplo de dos puntos, cuya propiedad v-Meyer es numérica y no está probada, "indica" que la caracterización falla sin la hipótesis. No se intentó la prueba analítica.
+2. **Hecho.** Abstract y Remark (ahora "the role of atomlessness"): lo que falla, aceptando la parte numérica, es la caracterización con λ = sup R_v = −1; no se sabe si ρ es γ-SD-consistente para algún γ ≤ −1.1465, así que el ejemplo no muestra que falle la respuesta "none do". No se calculó ese γ. `PRUEBA.md` (título del ejemplo y l. 141) corregido en el mismo sentido.
+3. **Hecho.** Se sacó "due to the internal reviewer" y "An independent reviewer": la caja, el Remark, Métodos y la declaración dicen que los chequeos internos fueron verificación independiente asistida por IA, no árbitros humanos, y que el ejemplo de dos puntos surgió de esos chequeos.
+4. **Hecho.** La declaración dice que el autor va a revisar todo antes de cualquier envío; la caja DRAFT queda.
+5. **No se pusieron números.** El texto de arXiv:2509.24747 v2 no está en el repo (se buscó en `proyectos/relevamientos/radar/` y en el proyecto; sólo hay etiquetas TeX y números de línea de la fuente en `PRUEBA.md` y `revision.md`). Para no adivinar, las etiquetas `thm:unbounded`, `thm:MARA`, `thm:repEXPSD`, `lem:certainty` y `lem:worst` se reemplazaron por descripciones en palabras, y la caja dice que los números de enunciado y de sección hay que completarlos desde la fuente. **Pendiente.**
+6. **Hecho con salvedad.** No se pudo cotejar `lem:worst` (misma razón). Se agregó una prueba directa corta de que el peor caso es v-Meyer: si ess inf Y < c < a = ess inf X, u_k = −exp(−k(v − v(a))) ∈ 𝒰_v (R_{u_k} = R_v + k v′ ≥ R_v), E u_k(X) ≥ −1 y E u_k(Y) ≤ −P(Y < c)·e^{k(v(a)−v(c))} → −∞. Ese argumento es nuevo del 2026-12-03, no pasó por la revisión interna ni está en `PRUEBA.md`; la caja lo dice y pide compararlo con el lema de la fuente. **Pendiente:** anotarlo en `PRUEBA.md` y revisarlo.
+7. **Hecho.** "On an atomless space" en los enunciados de los Lemas 2 y 4.
+8. **Hecho.** Abstract ("on an atomless probability space there are none") y título ("… on an atomless space …").
+9. **Hecho.** La caja lista los chequeos de novedad pendientes: registro UAB wp 50602 sin abrir (que sea Caballé–Esteban es una suposición) y v1 de la fuente sin comparar.
+
+Nota: los dos avisos "Overfull \hbox" del log (l. 97 y l. 129 del .tex) están en párrafos que no se tocaron.

@@ -132,13 +132,13 @@ Sean (Ω, 𝓕, ℙ) **sin átomos**, v ∈ 𝒰(ℝ) y ρ una medida de riesgo 
 - (a) Para **realizar leyes**. La invariancia en ley de ρ deja trabajar con leyes, pero las mezclas (1−q)H + qB con q arbitrario y las leyes L_n de la cadena tienen que ser leyes de variables en 𝒳. Esto se usa en los Lemas 3.1, 3.2 y 3.2' y en los pasos 1 y 3–5 del Teorema 3.3.
 - (b) En el **acoplamiento por cuantiles**: F ≤_st G implica que hay X ~ F e Y ~ G con X ≤ Y casi seguramente, de donde ρ(F) ≥ ρ(G). Esto se usa en el paso 9 del Lema 3.2, en el paso 4 del Lema 3.2' y en los pasos 1, 3 y 5 del Teorema 3.3.
 
-**En un espacio de dos puntos la conclusión falla** (ejemplo de la revisión del 2026-12-03, `revision.md` §7):
+**En un espacio de dos puntos la caracterización con λ = sup R_v falla [N]** (ejemplo de la revisión del 2026-12-03, `revision.md` §7):
 - Ω = {ω₁, ω₂} equiprobables y R_v = −√(1+x²), con sup R_v = −1.
 - ρ := −Φ, con Φ(x₁, x₂) = x₂ − C((x₂ − x₁)/2) para x₁ ≤ x₂, C(d) = ∫₀^d 2/(e^{2L(t)} + 1) dt y L = log v'.
 - ρ es monetaria, porque 0 ≤ C' ≤ 1.
 - ρ es v-Meyer **[N]**: se chequearon 300 pares en el borde de la relación, con la mejor traslación (`experimentos/revision.py` §5). No hay prueba analítica todavía [C].
 - ρ no es (−1)-SD-consistente: Φ(±4) = 3.3955 > CE_{−1}(±4) = 3.3072, y ±4 ≤_{−1} δ_{CE_{−1}(±4)}. De hecho viola la γ-SD-consistencia para todo γ > −1.1465.
-- Lectura: en un espacio finito no hay masas chicas para la cadena del Lema 3.2. La respuesta "none do" depende del marco sin átomos de la fuente.
+- Lectura: en un espacio finito no hay masas chicas para la cadena del Lema 3.2. Precisión (auditoría del 2026-12-03): aceptando el [N], el ejemplo muestra que en este espacio falla la caracterización con λ = sup R_v = −1 (Teorema 3.3(i)). No muestra que falle la respuesta "none do": no se sabe si ρ es γ-SD-consistente para algún γ ≤ −1.1465 [C].
 
 ### Corolario 3.4 (la pregunta abierta) [D]
 Para toda v ∈ 𝒰(ℝ), toda medida de riesgo v-Meyer es λ-SD-consistente para algún λ ∈ ℝ: sirve λ = b*(v) si es finito, y todo λ si b*(v) = ∞. **No existen v-Meyer que no sean λ-SD-consistentes para ningún λ.** La sugerencia de los autores ("none do") es cierta, sin hipótesis sobre v.
