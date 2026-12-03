@@ -1,0 +1,80 @@
+OK  A: Fréchet y |Cauchy| tienen K = -cot(pi G) cóncava en (0.1, 20) (máx K'' = -0.00024, -0.000126): super Cauchy, como prueba Müller
+OK  A: |Cauchy| respecto de Fréchet: F_Fr^-1(G) tiene K'' > 0 para x grande (0.00691): no super Fréchet, como prueba Müller
+OK  A: normal estándar: cuerda - K en (1,2,3) = 104.85 > 0 (no super Cauchy, control negativo)
+    (A: 0s)
+OK  B: alpha = 1/2: Kanter y serie = erfc(1/(2 sqrt s)) (err 1.34e-51, 1.34e-51)
+OK  B: alpha = 0.96: E Z^-1.0 por Kanter = 1.01833713946108 = Gamma(1-u/alpha)/Gamma(1-u) = 1.01833713946108 (normalización E e^-tZ = e^-t^alpha)
+OK  B: alpha = 0.96: E Z^0.5 por Kanter = 1.04289816215001 = Gamma(1-u/alpha)/Gamma(1-u) = 1.04289816215001 (normalización E e^-tZ = e^-t^alpha)
+    alpha=0.96 s=1.25: G_serie=0.879818494469216198115081 (n=457, cola<8.9e-46), G_Kanter=0.879818494469216198115081, dif=1.69e-47
+    alpha=0.96 s=1.4: G_serie=0.9138218478619071528222473 (n=303, cola<8.6e-46), G_Kanter=0.9138218478619071528222473, dif=6.41e-39
+    alpha=0.96 s=1.55: G_serie=0.9330759536700205201863861 (n=233, cola<6.9e-46), G_Kanter=0.9330759536700205201863861, dif=1.38e-33
+OK  B: alpha = 0.96: cuerda - K(s2) = 0.000816181953579 (serie) / 0.000816181953579 (Kanter) > 0: K no cóncava, Z no super Cauchy
+OK  B: alpha = 0.97: E Z^-1.0 por Kanter = 1.01347222347522 = Gamma(1-u/alpha)/Gamma(1-u) = 1.01347222347522 (normalización E e^-tZ = e^-t^alpha)
+OK  B: alpha = 0.97: E Z^0.5 por Kanter = 1.03144858085476 = Gamma(1-u/alpha)/Gamma(1-u) = 1.03144858085476 (normalización E e^-tZ = e^-t^alpha)
+    alpha=0.97 s=1.2: G_serie=0.8880296950023659957478692 (n=553, cola<1.0e-45), G_Kanter=0.8880296950023659957478692, dif=1.8e-43
+    alpha=0.97 s=1.5: G_serie=0.9443401990039188821234677 (n=249, cola<7.8e-46), G_Kanter=0.9443401990039188821234677, dif=5.91e-28
+    alpha=0.97 s=2.0: G_serie=0.9700121501882594395686804 (n=146, cola<5.3e-46), G_Kanter=0.9700121501882594396017856, dif=3.31e-20
+OK  B: alpha = 0.97: cuerda - K(s2) = 0.0111192636929 (serie) / 0.0111192636929 (Kanter) > 0: K no cóncava, Z no super Cauchy
+OK  B: mínimo de Gamma en 1.461632145 (Gamma creciente desde ahí: la cota de cola del autor vale)
+    (B: 9s)
+    S(1,1) x=3.0: G_Nolan=0.779296673358868394  G_GilPelaez=0.779296673358868394  dif=1.09e-20
+    S(1,1) x=8.0: G_Nolan=0.910953085258825171  G_GilPelaez=0.910953085258825171  dif=3.33e-20
+    S(1,1) x=20.0: G_Nolan=0.965528085874370217  G_GilPelaez=0.965528085874370217  dif=2.65e-20
+    scipy levy_stable (S1): [np.float64(0.7792966733588684), np.float64(0.9109530852588251), np.float64(0.9655280858743703)]
+OK  C: S(1,1): cuerda - K(8) = 0.07376988934 (Nolan) / 0.07376988934 (Gil-Pelaez) > 0: S(1,1) no super Cauchy
+OK  C: V(theta) creciente en una grilla de 399 puntos (y (log V)' > 0 se verifica a mano)
+OK  C: beta = 0.05 contra beta = 1: F_0.05^-1(G_1) en (3,8,20), cuerda - valor = 0.0702557 > 0: S(1,0.05) no <=_skew S(1,1) [N]
+    (C: 22s)
+OK  D: Lévy: 4 pi phi cot(2 pi Phibar) - (x - 3/x) >= 0 en x en (0, 10] (mín 3.7569)
+OK  D: 1/N^2 =_d 2 Z_{1/2} (cdf iguales): la versión de la prueba es la Lévy salvo escala
+OK  D: cot y >= 1/y - y/2 en (0, pi/2] (grilla)
+OK  D: x_q = 0.6744897502
+    (D: 1s)
+OK  E: alpha = 0.1: F~(y_m) = 0.365018 <= 1/2 [(M)], f~max = 0.03711 <= 1/sigma = 0.07836
+OK  E: alpha = 0.25: F~(y_m) = 0.351867 <= 1/2 [(M)], f~max = 0.0975 <= 1/sigma = 0.2013
+OK  E: alpha = 0.4: F~(y_m) = 0.332116 <= 1/2 [(M)], f~max = 0.1733 <= 1/sigma = 0.3403
+OK  E: alpha = 0.5: F~(y_m) = 0.317311 <= 1/2 [(M)], f~max = 0.242 <= 1/sigma = 0.4502
+OK  E: Var log Z = (pi^2/6)(alpha^-2 - 1) (alpha = 0.3: 16.63211112)
+OK  E: w creciente; w(1/2) = 2.0; w(0.5136) sqrt2/pi = 0.997396 <= 1
+    (E: 118s)
+OK  F: alpha = 0.95: máx (cuerda - K) en tríos consecutivos de [1.2, 1.7] = -1.8391e-5 (cóncava en la grilla) [N, umbral alpha* ~ 0.9553]
+OK  F: alpha = 0.956: máx (cuerda - K) en tríos consecutivos de [1.2, 1.7] = 2.9711e-6 (no cóncava) [N, umbral alpha* ~ 0.9553]
+    (F: 2s)
+OK  G: alpha = 0.2: máx f~ (grilla) = 0.0762977 <= k/e = 0.0919699
+OK  G: alpha = 0.35: máx f~ (grilla) = 0.145345 <= k/e = 0.198089
+OK  G: alpha = 0.5: máx f~ (grilla) = 0.241772 <= k/e = 0.367879
+OK  G: la densidad de -log E tiene máximo 1/e (en z = 0)
+OK  G: c = 2.045324 (en x = 0.0909567); cota analítica 2 + 1/(4(2pi^2/3-2)) = 2.05459; 1/c = 0.48892, 1/cota = 0.486716
+OK  G: z cot z <= 1 - z^2/3 y x/(1-x) <= x + 2x^2 (grillas)
+OK  G: con alpha = 1/2, alpha c = 1.0227 > 1 (el Teorema 6 no cubre 1/2; lo cubre la Prop. 2)
+    (G: 40s)
+    S(1,0.5) x=-4.0: Nolan 0.0366874150458052  Gil-Pelaez 0.0366874150458052  encierro del autor [0.036677, 0.036697]
+    S(1,0.5) x=-2.5: Nolan 0.0591250663998141  Gil-Pelaez 0.0591250663998141  encierro del autor [0.059115, 0.059135]
+    S(1,0.5) x=-1.0: Nolan 0.165443777209766  Gil-Pelaez 0.165443777209766  encierro del autor [0.165434, 0.165454]
+OK  H: S(1,0.5): G de Gil-Pelaez dentro de los encierros del autor; cuerda - K = 0.12894357 / 0.12894357 > 0
+    S(1,0.2) x=-5.0: Nolan 0.0490022399066176  Gil-Pelaez 0.0490022399185172  encierro del autor [0.0489997, 0.0490047]
+    S(1,0.2) x=-3.0: Nolan 0.0805452710721873  Gil-Pelaez 0.0805452710721873  encierro del autor [0.0805428, 0.0805478]
+    S(1,0.2) x=-1.0: Nolan 0.215475225659839  Gil-Pelaez 0.215475225659839  encierro del autor [0.2154727, 0.2154777]
+OK  H: S(1,0.2): G de Gil-Pelaez dentro de los encierros del autor; cuerda - K = 0.022819039 / 0.022819039 > 0
+OK  H: V(theta; beta) creciente en grillas para beta = 0.05, 0.2, 0.5, 1
+    (H: 3s)
+OK  I: (H1) exponentes iguales para sgn u = 1: (1-b)C + bY =d X - (2/pi) b log b, es decir X =d (1-b)C + bY + (2/pi) b log b
+OK  I: (H1) exponentes iguales para sgn u = -1: (1-b)C + bY =d X - (2/pi) b log b, es decir X =d (1-b)C + bY + (2/pi) b log b
+OK  I: (H2) E e^(-gY) = 0.802008878961 vs exp((2/pi) g log g) = 0.802008878961 (g = 0.5)
+OK  I: (H2) E e^(-gY) = 2.4170369777 vs exp((2/pi) g log g) = 2.4170369777 (g = 2.0)
+OK  I: (H1) en cdf: F_X(-2) por convolución = 0.075011203794, Gil-Pelaez = 0.0750112037476 (beta = 1/2)
+    beta=1/2  y=10.0: T=0.0149871980566  (lead-T) y^2/log y=0.040315  D(-y)=-1.2230887
+    beta=1/2  y=100.0: T=0.00157057146301  (lead-T) y^2/log y=0.045553  D(-y)=-2.6697355
+    beta=1/2  y=1000.0: T=0.000158826980225  (lead-T) y^2/log y=0.047477  D(-y)=-4.1296467
+    beta=1/2  y=10000.0: T=1.59110438742e-5  (lead-T) y^2/log y=0.04832  D(-y)=-5.5941292
+OK  I: D(-y) decrece (y = 10..10^4); pendiente en log y = ['-0.6283', '-0.634', '-0.636'] vs -(2b/(pi(1-b))) = -0.6366 [N]
+    (I: 717s)
+OK  J: 1/(pi sqrt2) en [0.225079079039, 0.225079079039] > 1/(2pi^2/3-2) en [0.218353184903, 0.218353184903] (intervalos, 40 dígitos); margen 0.0067259
+OK  J: sup psi en [0.2184, 1/2] <= 1.9552927 < 2 (cajas de intervalos, 20000 cajas)
+OK  J: 2 pi x cot(pi x) decreciente en (0, 1/2] (derivada < 0: sin(2u)/2 < u)
+OK  J: Lema 9 en ejemplos (uniforme con igualdad, exponencial, normal, triangular, Gumbel)
+OK  J: alpha = 0.3: S~(y_m) = 0.654205 >= 0.235947; hazard creciente y <= alpha: ['0.10223', '0.18393', '0.23653', '0.28151', '0.297'] [N]
+OK  J: alpha = 0.45: S~(y_m) = 0.675205 >= 0.25204; hazard creciente y <= alpha: ['0.057846', '0.30368', '0.40998', '0.44591', '0.44976'] [N]
+OK  J: alpha = 0.5: S~(y_m) = 0.682689 >= 0.259899; hazard creciente y <= alpha: ['0.027136', '0.35444', '0.47785', '0.49959', '0.5'] [N]
+    (J: 81s)
+RESULTADO: TODO OK (993s)
