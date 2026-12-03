@@ -1,0 +1,13 @@
+max(grilla - formula) sobre 2000 pares (a,b): 0.00e+00 (<= ~0)
+TVaR a=0.1: formula=1.111111  1/(1-a)=1.111111
+TVaR a=0.5: formula=2.000000  1/(1-a)=2.000000
+TVaR a=0.9: formula=10.000000  1/(1-a)=10.000000
+TVaR a=0.99: formula=100.000000  1/(1-a)=100.000000
+VaR a=0.3: formula=0.356675  Barlow-Marshall=0.356675
+VaR a=0.5: formula=0.693147  Barlow-Marshall=0.693147
+VaR a=0.9: formula=3.678796  Barlow-Marshall=3.678794
+RVaR(0.0,0.5): sup=0.306853 en c*=0.0000 (p = e^-c = 1.0000); Exp(1) da 0.306853
+RVaR(0.5,0.9): sup=1.337481 en c*=0.2908 (p = e^-c = 0.7477); Exp(1) da 1.290788
+RVaR(0.9,0.99): sup=7.742637 en c*=2.0467 (p = e^-c = 0.1292); Exp(1) da 3.046742
+RVaR(0.95,0.975): sup=10.000000 en c*=2.3026 (p = e^-c = 0.1000); Exp(1) da 3.302585
+violaciones con 3000 g convexas al azar: 0
