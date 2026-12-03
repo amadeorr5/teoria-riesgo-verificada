@@ -1,0 +1,13 @@
+reinicio 0: K=14 eps=2.0: margen M2 − M3 = -1.074e-01 (M2=37.481392, M3=37.588768)
+reinicio 1: K=13 eps=0.6: margen M2 − M3 = -4.633e-02 (M2=26.141263, M3=26.187596)
+reinicio 2: K=14 eps=0.6: margen M2 − M3 = -3.616e-02 (M2=27.863855, M3=27.900015)
+reinicio 3: K=13 eps=2.0: margen M2 − M3 = -1.267e-01 (M2=28.467787, M3=28.594462)
+reinicio 4: K=14 eps=0.6: margen M2 − M3 = -3.453e-02 (M2=32.331944, M3=32.366475)
+reinicio 5: K=13 eps=0.2: margen M2 − M3 = -1.053e-02 (M2=38.119447, M3=38.129975)
+reinicio 6: K=14 eps=0.6: margen M2 − M3 = -2.242e-02 (M2=35.112137, M3=35.134555)
+reinicio 7: K=14 eps=0.6: margen M2 − M3 = -8.563e-02 (M2=30.309474, M3=30.395109)
+reinicio 8: K=14 eps=0.6: margen M2 − M3 = -1.051e-02 (M2=26.990442, M3=27.000952)
+reinicio 9: K=13 eps=2.0: margen M2 − M3 = -1.116e-01 (M2=32.155151, M3=32.266738)
+reinicio 10: K=14 eps=2.0: margen M2 − M3 = -6.759e-02 (M2=19.482167, M3=19.549760)
+reinicio 11: K=13 eps=0.6: margen M2 − M3 = -6.359e-02 (M2=32.246843, M3=32.310433)
+máximo margen: -0.010510107285533365

@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cm}{\square^{-}}
+\newcommand{\essinf}{\operatorname{ess\,inf}}
+\newcommand{\esssup}{\operatorname{ess\,sup}}
+
+\title{Reparto de riesgo contramonótono\\[3pt]
+\large Agentes aversos al riesgo con distorsiones distintas\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como
+material de aprendizaje. Contiene el resultado del proyecto 24. Ghossoub, Ren y Wang~\cite{GRW2026} dejan sin
+resolver la fórmula cerrada de la inf-convolución contramonótona cuando todos los agentes son aversos al
+riesgo con distorsiones distintas y ninguno es ``el más tolerante''. Acá se resuelve para riesgos discretos.
+Los Teoremas 1--4 pasaron una ronda de revisión interna independiente. La conjetura de la sección~7 no está
+probada. No está formalizado en Lean. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+% =====================================================================
+\section{Medidas de distorsión}
+% =====================================================================
+
+Una \emph{función de distorsión} es $h\colon[0,1]\to[0,1]$ creciente, con $h(0)=0$ y $h(1)=1$. La medida de
+distorsión de un riesgo (pérdida) $Y$ es
+\[
+\rho_h(Y)=\int_0^\infty h(\Prob(Y\ge y))\,dy+\int_{-\infty}^0\big(h(\Prob(Y\ge y))-1\big)\,dy .
+\]
+Con $h(t)=t$ es la esperanza. Con $h(t)=\min(t/\alpha,1)$ es el TVaR (Expected Shortfall) de nivel $1-\alpha$.
+
+\begin{idea}
+$h$ ``infla'' las probabilidades de cola. Si $h$ es cóncava, las colas chicas pesan más que su probabilidad:
+el agente es averso al riesgo. Una consecuencia que se usa todo el tiempo: si $h$ es cóncava, $h(t)\ge t$.
+\end{idea}
+
+La \emph{dual} es $\tilde h(t)=1-h(1-t)$. Vale $\rho_h(Y)=-\rho_{\tilde h}(-Y)$. Si $h$ es cóncava, $\tilde h$
+es convexa y $\tilde h(t)\le t$.
+
+% =====================================================================
+\section{El problema}
+% =====================================================================
+
+Hay $n$ agentes que se reparten una pérdida total $X$: $X=X_1+\dots+X_n$. El agente $i$ mide su parte con
+$\rho_{h_i}$. La \emph{inf-convolución} es el menor costo total posible,
+$\inf\sum_i\rho_{h_i}(X_i)$.
+
+\begin{definicion}
+Dos variables son \emph{contramonótonas} si cuando una sube, la otra no sube: para casi todo par
+$(\omega,\omega')$, $(X(\omega)-X(\omega'))(Y(\omega)-Y(\omega'))\le0$. Un reparto es contramonótono si lo es de a
+pares. La \emph{inf-convolución contramonótona} $\cm_i\rho_{h_i}(X)$ es el ínfimo del costo total sobre los
+repartos contramonótonos.
+\end{definicion}
+
+\begin{conexion}[Conexión: ¿por qué contramonotonía?]
+Con agentes aversos al riesgo, lo óptimo es repartir de forma \emph{comonótona}: todos ganan o pierden juntos
+(teorema de mejora comonótona). La contramonotonía es el extremo opuesto: es la estructura de las loterías y
+de los seguros de tipo ``uno gana todo''. Ghossoub, Ren y Wang~\cite{GRW2025,GRW2026} estudian qué pasa si el
+mercado obliga a repartir de esa forma.
+\end{conexion}
+
+Ellos prueban que si alguna $h_j$ es el mínimo de todas, lo óptimo es darle todo $X$ al agente $j$. Cuando
+las $h_i$ se cruzan, dicen que la fórmula cerrada es ``challenging'' y no la buscan. Ese es el caso que se
+resuelve acá, para $X$ con finitos valores $x_1<\dots<x_K$ y probabilidades $p_k$.
+
+% =====================================================================
+\section{Jackpot y scapegoat}
+% =====================================================================
+
+Lauzier, Lin y Wang~\cite{LLW2023} probaron que, con $n\ge3$ y al menos tres partes no constantes, un reparto
+contramonótono tiene una de dos formas:
+\begin{itemize}
+\item \textbf{jackpot}: $X_i=(X-m)1_{A_i}+m_i$ con $m\le\essinf X$. Uno solo ``se lleva el premio'', el que
+está en $A_i$;
+\item \textbf{scapegoat} (chivo expiatorio): lo mismo con $m\ge\esssup X$. Uno solo ``paga el castigo''.
+\end{itemize}
+Acá $(A_i)$ es una partición del espacio y $\sum_im_i=m$.
+
+\begin{teorema}[vértices]
+Con $X$ discreta, el mejor jackpot cuesta
+\[
+J=x_1+\min_{\sigma}\sum_{k=2}^K(x_k-x_{k-1})\sum_ih_i\big(\Prob(X\ge x_k,\ \sigma(X)=i)\big),
+\]
+donde $\sigma$ asigna cada \emph{átomo entero} a un agente. El mejor scapegoat, $S$, es lo análogo con las
+duales $\tilde h_i$.
+\end{teorema}
+
+\begin{idea}[: ¿por qué átomos enteros?]
+Si el átomo $x_k$ se reparte entre agentes con masas $d_{i,k}$, el costo es una suma de $h_i$ cóncavas
+evaluadas en funciones lineales de las $d$: es cóncavo en $d$. Una función cóncava sobre un poliedro alcanza
+su mínimo en un vértice, y los vértices son ``cada átomo a un solo agente''. Partir un átomo nunca conviene.
+\end{idea}
+
+% =====================================================================
+\section{Dos agentes: caminos}
+% =====================================================================
+
+Con $n=2$ hay muchos más repartos contramonótonos. La herramienta es mirar $X_1$ y $-X_2$, que son
+\emph{comonótonas}: las dos son funciones crecientes de una misma uniforme $U$. Entonces
+$X=q(U)$, con $q=q_1-q_2$ una diferencia de crecientes.
+
+\begin{idea}[: el camino]
+Pensá $q$ como un camino en el tiempo $u\in(0,1)$ que visita cada valor $x_k$ durante un tiempo $p_k$. Cada
+subida la paga el agente 1, y cada bajada ``la cobra'' el agente 2. Una subida de tamaño $D$ cuando queda
+masa $T$ por recorrer cuesta $D\,h_1(T)$; una bajada de tamaño $D$ resta $D\,\tilde h_2(T)$. Conviene subir
+tarde ($h_1(T)$ chico) y bajar temprano ($\tilde h_2(T)$ grande).
+\end{idea}
+
+\begin{teorema}[fórmula exacta con dos agentes]
+Para cada orden $\pi$ de los átomos, sean $T_j$ la masa después del bloque $j$ y
+$D_j=x_{\pi(j+1)}-x_{\pi(j)}$. Entonces
+\[
+\cm(X)=\min_{\pi}\Big[x_{\pi(1)}+\sum_{j=1}^{K-1}\big(D_j^+h_1(T_j)-D_j^-\tilde h_2(T_j)\big)\Big].
+\]
+\end{teorema}
+
+Los repartos jackpot son los caminos en \textbf{V}: el agente 2 se queda con la bajada y el 1 con la subida.
+Los scapegoat son los caminos en $\boldsymbol\Lambda$. Con $K\le3$ todo orden es una V o una $\Lambda$, así que
+$\cm=\min(J,S)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=0.11cm]
+\draw[->] (0,0) -- (1.05,0) node[right]{\small $u$};
+\draw[->] (0,0) -- (0,27) node[above]{\small $q(u)$};
+\draw[cuno,very thick] (0,0) -- (0.05,0);
+\draw[cuno,dashed] (0.05,0) -- (0.05,23);
+\draw[cuno,very thick] (0.05,23) -- (0.3833,23);
+\draw[ctres,dashed] (0.3833,23) -- (0.3833,22);
+\draw[cuno,very thick] (0.3833,22) -- (0.9667,22);
+\draw[cuno,dashed] (0.9667,22) -- (0.9667,24);
+\draw[cuno,very thick] (0.9667,24) -- (1,24);
+\node[left] at (0,0) {\scriptsize 0};
+\node[above] at (0.2,23) {\scriptsize 23};
+\node[above] at (0.68,22) {\scriptsize 22};
+\node[above] at (0.99,24.5) {\scriptsize 24};
+\node[right,cuno] at (0.06,11) {\scriptsize sube: paga el agente 1};
+\node[below,ctres] at (0.42,21) {\scriptsize baja: cobra el agente 2};
+\end{tikzpicture}
+\caption{El camino óptimo del Ejemplo~\ref{ej:N}: forma ``N'' (sube, baja, sube). No es ni jackpot ni
+scapegoat.}
+\end{figure}
+
+\begin{ejemplo}[jackpot y scapegoat no alcanzan]\label{ej:N}
+Sean $h_1$ lineal por tramos por $(0,0),(\frac13,\frac25),(1,1)$ y $h_2$ por
+$(0,0),(\frac1{20},\frac3{40}),(\frac45,\frac{21}{25}),(1,1)$. Ninguna es el mínimo: cerca de $0$ es mayor
+$h_2$, y en $\frac13$ es mayor $h_1$. Sea $X\in\{0,22,23,24\}$ con probabilidades
+$\frac1{20},\frac7{12},\frac13,\frac1{30}$. El orden $(0,23,22,24)$ da
+\begin{itemize}
+\item $X_1=0,23,23,25$ y $X_2=0,0,-1,-1$ (en los átomos $0,23,22,24$);
+\item costo $\rho_{h_1}(X_1)+\rho_{h_2}(X_2)=22.045-0.585=21.46$;
+\end{itemize}
+mientras que el mejor jackpot cuesta $21.48$ y el mejor scapegoat $21.478$. El agente 2 cobra una bajada
+chica en el medio, cuando todavía queda mucha masa ($T$ grande), y eso paga.
+\end{ejemplo}
+
+Hay un contraejemplo parecido con $h_1$ y $h_2$ que se cruzan \emph{una sola vez}, así que ``cruzarse poco'' no
+alcanza para que basten jackpot y scapegoat.
+
+% =====================================================================
+\section{Tres o más agentes}
+% =====================================================================
+
+\begin{teorema}
+Con $n\ge3$,
+$\cm(X)=\min\{J,\ S,\ \text{el mejor valor de dos agentes para cada par }(i,j)\}$.
+\end{teorema}
+
+Si hay tres o más partes no constantes, el reparto es jackpot o scapegoat (Lauzier--Lin--Wang). Si hay dos,
+los demás reciben constantes y queda un problema de dos agentes. El término de pares hace falta: agregando al
+Ejemplo~\ref{ej:N} un tercer agente muy averso, $h_3(t)=\min(1,100t)$, $J$ y $S$ no cambian, y el par $(1,2)$
+sigue costando $21.46$.
+
+% =====================================================================
+\section{Calcular el mínimo}
+% =====================================================================
+
+Probar los $K!$ órdenes es caro. Pero el costo de cada paso depende sólo de dónde estoy, adónde voy y cuánta
+masa ya recorrí. Eso permite una programación dinámica sobre subconjuntos (como en el problema del viajante):
+\[
+g(S\cup\{b\},b)=\min_{a\in S}\big[g(S,a)+\text{costo del paso }a\to b\text{ con masa recorrida }p(S)\big],
+\]
+en $O(2^KK^2)$ operaciones. Con $K=12$ tarda segundos.
+
+% =====================================================================
+\section{Lo que falta}
+% =====================================================================
+
+\begin{conjetura}
+Siempre hay un camino óptimo con a lo sumo dos extremos interiores: V, $\Lambda$, N o N invertida.
+\end{conjetura}
+
+Se verificó en unos mil casos al azar con $K\le12$ y con una búsqueda adversarial hasta $K=14$. No apareció
+ningún contraejemplo. Para $X$ continua se sabe la cota inferior por discretización. La igualdad está probada
+si hay aleatorización extra; en general depende de esta conjetura.
+
+\begin{conexion}[Conexión: programación con funciones cóncavas]
+Dos ideas de este apunte sirven en muchos otros lugares. (1) Minimizar una función cóncava sobre un poliedro
+lleva a los vértices: es lo que dice que no conviene partir átomos. (2) Un orden de visita con costos que
+dependen de lo ya visitado se resuelve con programación dinámica sobre subconjuntos.
+\end{conexion}
+
+% =====================================================================
+\section{Para seguir estudiando}
+% =====================================================================
+
+\begin{itemize}
+\item Föllmer y Schied~\cite{FS2016}, cap.~4: medidas de riesgo, invariancia en ley y medidas de distorsión.
+\item Denneberg~\cite{Denneberg1994}: integral de Choquet y comonotonía (Prop.~4.5).
+\item Lauzier, Lin y Wang~\cite{LLW2023}: la caracterización de la contramonotonía de a pares.
+\item Ghossoub, Ren y Wang~\cite{GRW2025,GRW2026} y la tesis de Ren~\cite{Ren2026}.
+\end{itemize}
+
+% =====================================================================
+\section{Ejercicios}
+% =====================================================================
+
+\begin{ejercicio}\label{ej:ht}
+Probá que si $h$ es cóncava, $h(t)\ge t$ y $\tilde h(t)\le t$ en $[0,1]$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:jack}
+Probá que todo reparto jackpot es contramonótono de a pares, para cualquier partición $(A_i)$.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:k3}
+Mostrá que toda permutación de tres elementos es monótona o tiene un solo extremo interior. Deducí que con
+$K\le3$ átomos vale $\cm=\min(J,S)$ para dos agentes.
+\end{ejercicio}
+
+\begin{ejercicio}\label{ej:cuenta}
+Verificá a mano el costo $21.46$ del Ejemplo~\ref{ej:N}.
+\end{ejercicio}
+
+\subsection*{Soluciones}
+
+\textbf{\ref{ej:ht}.} Por concavidad, $h(t)=h((1-t)\cdot0+t\cdot1)\ge(1-t)h(0)+th(1)=t$. Entonces
+$\tilde h(t)=1-h(1-t)\le1-(1-t)=t$.
+
+\textbf{\ref{ej:jack}.} Si $X_i(\omega)>X_i(\omega')$, entonces $X_i(\omega)>m_i$, así que $\omega\in A_i$ y
+$X(\omega)>m$. Para $j\ne i$, $X_j(\omega)=m_j\le X_j(\omega')$, porque $X-m\ge0$.
+
+\textbf{\ref{ej:k3}.} Con tres elementos hay un solo lugar interior. Un orden monótono es una V (o una
+$\Lambda$) con un lado vacío, y con un extremo interior es una V o una $\Lambda$. Por la fórmula de dos
+agentes, el mínimo se alcanza en un camino jackpot o scapegoat.
+
+\textbf{\ref{ej:cuenta}.} $X_1$ vale $0$ con probabilidad $\frac1{20}$, $23$ con $\frac{11}{12}$ y $25$ con
+$\frac1{30}$. Entonces $\rho_{h_1}(X_1)=23\,h_1(\frac{19}{20})+2\,h_1(\frac1{30})=23\cdot0.955+2\cdot0.04=22.045$.
+$X_2$ vale $0$ con probabilidad $\frac{23}{60}$ y $-1$ con $\frac{37}{60}$, así que
+$\rho_{h_2}(X_2)=-1+h_2(\frac{23}{60})=-1+0.415=-0.585$.
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem{Denneberg1994}
+Dieter Denneberg.
+\newblock \emph{Non-Additive Measure and Integral}.
+\newblock Springer Netherlands, 1994. \doi{10.1007/978-94-017-2434-0}.
+
+\bibitem{FS2016}
+Hans Föllmer y Alexander Schied.
+\newblock \emph{Stochastic Finance: An Introduction in Discrete Time}, 4.\textordfeminine\ ed.
+\newblock De Gruyter, 2016. \doi{10.1515/9783110463453}.
+
+\bibitem{GRW2025}
+Mario Ghossoub, Qinghua Ren y Ruodu Wang.
+\newblock Counter-monotonic risk allocations and distortion risk measures.
+\newblock \emph{Scandinavian Actuarial Journal}, 2026(3):324--347, 2026. \doi{10.1080/03461238.2025.2522201}.
+
+\bibitem{GRW2026}
+Mario Ghossoub, Qinghua Ren y Ruodu Wang.
+\newblock Counter-monotonic risk sharing with heterogeneous distortion risk measures.
+\newblock \emph{Insurance: Mathematics and Economics}, 128:103236, 2026. \doi{10.1016/j.insmatheco.2026.103236}.
+\newblock (arXiv:2412.00655).
+
+\bibitem{LLW2023}
+Jean-Gabriel Lauzier, Liyuan Lin y Ruodu Wang.
+\newblock Pairwise counter-monotonicity.
+\newblock \emph{Insurance: Mathematics and Economics}, 111:279--287, 2023. \doi{10.1016/j.insmatheco.2023.05.006}.
+
+\bibitem{Ren2026}
+Qinghua Ren.
+\newblock \emph{Risk Sharing with Distortion Risk Measures Beyond Risk Aversion}.
+\newblock Tesis doctoral, University of Waterloo, 2026. hdl:10012/23679.
+\end{thebibliography}
+}
+
+\end{document}

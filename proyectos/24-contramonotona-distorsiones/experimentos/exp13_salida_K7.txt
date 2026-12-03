@@ -1,0 +1,10 @@
+caso 0: acumulado 4078 órdenes con ≥ 3 extremos; fallas {'B': 2, 'R': 24, 'S': 4, 'B+R+S': 0}
+caso 1: acumulado 8156 órdenes con ≥ 3 extremos; fallas {'B': 33, 'R': 71, 'S': 27, 'B+R+S': 0}
+caso 2: acumulado 12234 órdenes con ≥ 3 extremos; fallas {'B': 38, 'R': 100, 'S': 33, 'B+R+S': 0}
+caso 3: acumulado 16312 órdenes con ≥ 3 extremos; fallas {'B': 56, 'R': 138, 'S': 36, 'B+R+S': 0}
+caso 4: acumulado 20390 órdenes con ≥ 3 extremos; fallas {'B': 58, 'R': 160, 'S': 36, 'B+R+S': 0}
+caso 5: acumulado 24468 órdenes con ≥ 3 extremos; fallas {'B': 59, 'R': 183, 'S': 36, 'B+R+S': 0}
+caso 6: acumulado 28546 órdenes con ≥ 3 extremos; fallas {'B': 63, 'R': 201, 'S': 52, 'B+R+S': 0}
+caso 7: acumulado 32624 órdenes con ≥ 3 extremos; fallas {'B': 73, 'R': 216, 'S': 56, 'B+R+S': 0}
+fallas por familia: {'B': '73/32624', 'R': '216/32624', 'S': '56/32624', 'B+R+S': '0/32624'}
+ejemplos sin movida: []

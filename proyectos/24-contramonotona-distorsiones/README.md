@@ -14,6 +14,10 @@
   - Programación dinámica exacta O(2^K K²).
   - Los órdenes óptimos tienen ≤ 2 extremos interiores (V, Λ, N, И) [N]; queda como conjetura.
   - X general: cota inferior [D]; igualdad con aleatorización [D]; caso general condicionado a la conjetura [C].
+- **Intento 4 (03/12/2026).**
+  - Conjetura 3.2: sin contraejemplo en una búsqueda adversarial hasta K = 14 [N]; sin prueba (un intercambio necesita varias movidas).
+  - Revisiones de PRUEBA y PRUEBA_2 aplicadas.
+  - Paquete: `nota/` (DRAFT en inglés) y `apunte/`.
 - (Superado) [N] La fórmula de capas coincidía con la fuerza bruta en `exp01` (30/30). Con 6 celdas y K ≤ 4 los casos en que falla son raros.
 **Inicio:** 2026-12-03 (radar R18)
 

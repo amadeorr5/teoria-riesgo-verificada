@@ -1,0 +1,167 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cm}{\mathbin{\square^{-}}}
+\newcommand{\essinf}{\operatorname{ess\,inf}}
+\newcommand{\esssup}{\operatorname{ess\,sup}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\Sc}{\mathcal{S}}
+
+\title[Counter-monotonic risk sharing with concave distortions]{DRAFT --- Counter-monotonic risk sharing among risk-averse agents with heterogeneous distortion risk measures: an exact formula for discrete risks}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Ghossoub, Ren and Wang study the counter-monotonic inf-convolution $\square^-_{i}\rho_{h_i}$ of distortion risk measures. When all distortion functions $h_i$ are concave and none of them is the pointwise minimum, they leave its closed form aside as ``challenging, and \dots\ not our focus''. We settle the case of a discrete aggregate risk $X$ with $K$ atoms. For $n\ge3$ agents the value is the minimum of three explicit quantities: a jackpot term, a scapegoat term (each a minimum over assignments of whole atoms to agents) and the two-agent values of all pairs. For $n=2$ the value is the minimum, over the $K!$ orderings of the atoms, of an explicit sum, computable in $O(2^KK^2)$ time by dynamic programming. Exact rational counterexamples show that none of the terms can be dropped: jackpot and scapegoat allocations alone are not optimal already for $K=4$, even when $h_1$ and $h_2$ cross only once. For general $X$ the jackpot and scapegoat terms keep their form with Borel partitions. For the two-agent term we give a discretisation lower bound, and equality when an independent uniform random variable is available. Numerically the optimal orderings have at most two interior extrema; we state this as a conjecture.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Theorems~\ref{thm:vertex}--\ref{thm:two} and Propositions~\ref{prop:ce4}--\ref{prop:cross} passed internal independent reviews (3 December 2026), including a brute-force check over all cell orderings; their corrections are included. Section~\ref{sec:general} and Conjecture~\ref{conj:shape} are partial results and a conjecture, as labelled. The statement of the source refers to arXiv:2412.00655 v2. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\end{center}
+
+\section{Setting and the unsolved case}
+
+Let $(\Omega,\mathcal F,\Prob)$ be atomless and $X\in L^\infty$. Let $\mathcal H$ be the set of increasing $h\colon[0,1]\to[0,1]$ with $h(0)=0$ and $h(1)=1$. For $h\in\mathcal H$,
+\[
+\rho_h(Y)=\int_0^\infty h(\Prob(Y\ge y))\,dy+\int_{-\infty}^0\big(h(\Prob(Y\ge y))-1\big)\,dy,
+\]
+and the dual is $\tilde h(t)=1-h(1-t)$, so that $\rho_h(Y)=-\rho_{\tilde h}(-Y)$. If $h$ is concave (a jump at $0$ is allowed), then $h(t)\ge t\ge\tilde h(t)$ and $\tilde h$ is convex. A vector $(X_1,\dots,X_n)$ with $\sum_iX_i=X$ is a counter-monotonic allocation if every pair is counter-monotonic, and
+\[
+\cm_{i=1}^n\rho_{h_i}(X)=\inf\Big\{\sum_{i=1}^n\rho_{h_i}(X_i):(X_1,\dots,X_n)\text{ counter-monotonic},\ \textstyle\sum_iX_i=X\Big\}.
+\]
+This inf-convolution was introduced in \cite{GRW2025}. Ghossoub, Ren and Wang \cite{GRW2026} show that, with $h=\min_ih_i$ dually subadditive, $\cm\ge\rho_h$, with equality when some $h_j=h$. For concave heterogeneous $h_i$ their Conclusion says: ``finding a closed-form characterization of the counter-monotonic inf-convolution becomes challenging, and it is not our focus in this paper''. The thesis \cite{Ren2026} repeats this. We treat this unsolved case. Throughout, all $h_i$ are concave.
+
+For discrete $X$ we write $x_1<\dots<x_K$ for the atoms, $p_k=\Prob(X=x_k)>0$ and $\Delta_k=x_k-x_{k-1}$.
+
+\section{Jackpot and scapegoat allocations}
+
+Let $\J$ be the set of allocations $X_i=(X-m)1_{A_i}+m_i$ with $(A_i)$ a partition of $\Omega$, $\sum_im_i=m$ and $m\le\essinf X$, and let $\Sc$ be the same set with $m\ge\esssup X$. Every element of $\J\cup\Sc$ is counter-monotonic, for every partition: if $X_i(\omega)>X_i(\omega')$, then $\omega\in A_i$ and $X(\omega)>m$, so $X_j(\omega)=m_j\le X_j(\omega')$ for $j\ne i$.
+
+\begin{theorem}\label{thm:vertex}
+Let $X$ be discrete. Then $\inf_{\J}\sum_i\rho_{h_i}(X_i)=J$ and $\inf_{\Sc}\sum_i\rho_{h_i}(X_i)=S$, where
+\begin{align*}
+J&=x_1+\min_{\sigma}\sum_{k=2}^K\Delta_k\sum_{i=1}^nh_i\big(\Prob(X\ge x_k,\ \sigma(X)=i)\big),\\
+S&=x_K-\max_{\sigma}\sum_{k=2}^K\Delta_k\sum_{i=1}^n\tilde h_i\big(\Prob(X\le x_{k-1},\ \sigma(X)=i)\big),
+\end{align*}
+and $\sigma$ ranges over the maps $\{x_1,\dots,x_K\}\to\{1,\dots,n\}$. Both are attained with $A_i=\{\sigma(X)=i\}$: each atom goes whole to one agent.
+\end{theorem}
+
+\begin{proof}
+By translation invariance the cost of an element of $\J$ is $m+\sum_i\rho_{h_i}((X-m)1_{A_i})$. If $m<x_1$, then $\Prob((X-m)1_{A_i}\ge t)=\Prob(A_i)$ for $t\in(0,x_1-m]$, so the cost equals the cost at $m=x_1$ plus $(x_1-m)(\sum_ih_i(\Prob(A_i))-1)\ge0$. At $m=x_1$, with $d_{i,k}=\Prob(A_i,X=x_k)$, the cost is $x_1+\sum_{k\ge2}\Delta_k\sum_ih_i(\sum_{l\ge k}d_{i,l})$. It depends on the partition only through $d$, which ranges over a product of simplices; every $d$ is realised because $\{X=x_k\}$ can be split arbitrarily. The cost is concave in $d$, and a concave function on a polytope is bounded below by its minimum over the vertices. No continuity is needed, so a jump of $h_i$ at $0$ is harmless. The vertices are the maps $\sigma$. For $\Sc$, note that $(-X_i)$ is a jackpot allocation of $-X$ and $\sum_i\rho_{h_i}(X_i)=-\sum_i\rho_{\tilde h_i}(-X_i)$. The same steps with the convex $\tilde h_i$ and a supremum give $S$; the extra term for $m>x_K$ has the sign that makes $m=x_K$ optimal because $\tilde h_i(t)\le t$.
+\end{proof}
+
+With $\sigma\equiv j$ both forms give $\rho_{h_j}(X)$, so $J,S\le\min_j\rho_{h_j}(X)$. Neither form dominates the other: in random instances $S<J$ occurs.
+
+\begin{theorem}\label{thm:vertexgen}
+For any $X\in L^\infty$,
+\[
+\inf_{\J}\sum_i\rho_{h_i}(X_i)=\essinf X+\min_{(S_i)}\sum_i\int_{\essinf X}^{\esssup X}h_i\big(\Prob(X\ge x,\ X\in S_i)\big)\,dx,
+\]
+with the minimum over Borel partitions $(S_i)$ of $\R$, and analogously for $\Sc$ with $\tilde h_i$.
+\end{theorem}
+
+\begin{proof}
+The cost depends on the partition only through $f_i=\Prob(A_i\mid X)$, an element of the weak-$*$ compact convex set $F=\{f\in L^\infty(\mu_X)^n:f_i\ge0,\ \sum_if_i=1\}$. The cost
+\[\Phi(f)=\sum_i\int h_i\Big(\int1_{[x,\infty)}f_i\,d\mu_X\Big)\,dx\]
+is concave and weak-$*$ lower semicontinuous: the inner integral is weak-$*$ continuous, $h_i$ is lower semicontinuous, and Fatou's lemma applies. By Bauer's minimum principle \cite{Bauer1958} it attains its minimum at an extreme point of $F$. These are the indicator vectors $f_i=1_{S_i}$, realised by $A_i=\{X\in S_i\}$. Only extreme points need to be realised: a general $f$ may require randomisation independent of $X$, but every partition gives some $f\in F$, which is all the lower bound uses.
+\end{proof}
+
+\section{Reduction to pairs and the two-agent formula}
+
+\begin{theorem}\label{thm:reduction}
+Let $n\ge3$ and $X\in L^\infty$, and let $\cm_{ij}$ be the two-agent inf-convolution for $(h_i,h_j)$. Then
+\[
+\cm_{i=1}^n\rho_{h_i}(X)=\min\Big\{\inf_{\J},\ \inf_{\Sc},\ \min_{i\ne j}\cm_{ij}(X)\Big\}.
+\]
+\end{theorem}
+
+\begin{proof}
+If at least three components are non-degenerate, the allocation lies in $\J\cup\Sc$ by the characterisation of Lauzier, Lin and Wang \cite{LLW2023}, quoted as Proposition~1 in \cite{GRW2026}. If exactly two components $X_i,X_j$ are non-degenerate and the others are constants $c_l$, then $(X_i,X_j)$ is a counter-monotonic allocation of $X-\sum_lc_l$. The equivariance $\cm_{ij}(Y+c)=\cm_{ij}(Y)+c$ (shift one share by $c$) shows that its cost is at least $\cm_{ij}(X)$. Conversely, a two-agent counter-monotonic allocation completed with zeros is counter-monotonic, since constants are counter-monotonic with everything. With at most one non-degenerate component the cost is $\rho_{h_i}(X)$, which is in $\J$ with $\sigma\equiv i$.
+\end{proof}
+
+For $n=2$ and an ordering $\pi$ of the atoms, put $T_j=\sum_{l>j}p_{\pi(l)}$ (the mass after block $j$), $D_j=x_{\pi(j+1)}-x_{\pi(j)}$ and
+\[
+C(\pi)=x_{\pi(1)}+\sum_{j=1}^{K-1}\Big(D_j^+\,h_1(T_j)-D_j^-\,\tilde h_2(T_j)\Big).
+\]
+
+\begin{theorem}\label{thm:two}
+For $n=2$ and discrete $X$, $\ \cm\rho_{h_i}(X)=\min_{\pi}C(\pi)$. The minimum is attained by the deterministic allocation $X_1=x_{\pi(1)}+\sum_{l<j}D_l^+$ on $\{X=x_{\pi(j)}\}$, $X_2=X-X_1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Representation.} $(X_1,X_2)$ is counter-monotonic if and only if $(X_1,-X_2)$ is comonotonic, so $X_1=q_1(U)$ and $-X_2=q_2(U)$ with $q_1,q_2$ increasing and $U$ uniform \cite[Prop.~4.5]{Denneberg1994}, \cite[Lemma~A.32]{FS2016}. Put $q=q_1-q_2$, of bounded variation, with $q(U)=X$.
+
+\emph{Cost.} For bounded increasing $g$, $\rho_h(g(U))=g(0+)+\int_{(0,1)}h(1-u)\,dg(u)$. Hence the cost is $q(0+)+\int h_1(1-u)\,dq_1-\int\tilde h_2(1-u)\,dq_2$. Write $dq=\mu^+-\mu^-$. Then $\nu=dq_1-\mu^+=dq_2-\mu^-\ge0$, and the cost equals $q(0+)+\int h_1(1-u)\,d\mu^+-\int\tilde h_2(1-u)\,d\mu^-+\int(h_1-\tilde h_2)(1-u)\,d\nu$. The last term is nonnegative and vanishes for the minimal decomposition.
+
+\emph{Blocks.} If $X$ is discrete, the right-continuous version of $q$ takes values in the atoms, and its jumps are at least $\min_k\Delta_k$. Bounded variation then gives finitely many jumps, so $q$ is a finite sequence of blocks; every such sequence is realisable on an atomless space. For a fixed pattern of values the cost is concave in the block lengths, so it is minimised at a vertex: each value occupies a single block, and the other blocks of that value have length $0$. A zero-length block costs nothing extra to remove, because $D\mapsto D^+h_1(T)-D^-\tilde h_2(T)$ is sublinear ($h_1\ge\tilde h_2$).
+\end{proof}
+
+Jackpot and scapegoat allocations correspond to the orderings shaped like a V and a $\Lambda$. With $K\le3$ every ordering has one of these shapes, so $\cm=\min(J,S)$.
+
+\section{Counterexamples}
+
+\begin{proposition}[$n=2$, $K=4$]\label{prop:ce4}
+Let $h_1$ be piecewise linear through $(0,0),(\tfrac13,\tfrac25),(1,1)$ and $h_2$ through $(0,0),(\tfrac1{20},\tfrac3{40}),(\tfrac45,\tfrac{21}{25}),(1,1)$. Neither is the pointwise minimum. Let $X$ take the values $0,22,23,24$ with probabilities $\tfrac1{20},\tfrac7{12},\tfrac13,\tfrac1{30}$. Then $\cm(X)=\tfrac{1073}{50}<\min(J,S)=\tfrac{10739}{500}$. The minimum is attained by the N-shaped ordering $(0,23,22,24)$, that is, by $X_1=(0,23,23,25)$ and $X_2=(0,0,-1,-1)$ on the atoms $0,23,22,24$. Here $J=\tfrac{537}{25}=\rho_{h_1}(X)$, $\rho_{h_2}(X)=\tfrac{2696}{125}$ and $S=\tfrac{10739}{500}$.
+\end{proposition}
+
+Adding a third agent with $h_3(t)=\min(1,t/\varepsilon)$, for $\varepsilon=\tfrac1{100}$ or $\tfrac1{1000}$, leaves $J$ and $S$ unchanged. The pair allocation completed with $X_3=0$ still costs $\tfrac{1073}{50}$, so the pair term in Theorem~\ref{thm:reduction} cannot be dropped for $n=3$.
+
+\begin{proposition}[one crossing is not enough]\label{prop:cross}
+Let $h_1$ be piecewise linear through $(0,0),(\tfrac25,\tfrac34),(1,1)$ and $h_2$ through $(0,0),(\tfrac1{10},\tfrac3{10}),(1,1)$. These cross exactly once. Let $X$ take the values $0,10,12,35$ with probabilities $\tfrac1{50},\tfrac25,\tfrac{14}{25},\tfrac1{50}$. Then the ordering $(0,12,10,35)$ costs $\tfrac{14621}{1200}$, while $\min(J,S)=J=\tfrac{44341}{3600}$; the gap is $\tfrac{239}{1800}$.
+\end{proposition}
+
+All three facts were checked in exact rational arithmetic, computing $\rho_{h_i}$ from the laws of $X_1$ and $X_2$ and checking counter-monotonicity pair by pair. If $h_1\le h_2$ (for instance if $h_2$ is a concave transform of $h_1$), then $\cm=\rho_{h_1}$ by \cite{GRW2026}. We know no non-trivial condition on $(h_1,h_2)$ alone that gives $\cm=\min(J,S)$.
+
+\section{Computing the minimum, and the shape of optimal orderings}
+
+Each step of $C(\pi)$ depends only on the pair $(\pi(j),\pi(j+1))$ and on the mass already placed. Hence $g(S\cup\{b\},b)=\min_{a\in S}[g(S,a)+D^+h_1(1-p(S))-D^-\tilde h_2(1-p(S))]$, with $D=x_b-x_a$, computes $\min_\pi C(\pi)$ in $O(2^KK^2)$ operations.
+
+\begin{conjecture}\label{conj:shape}
+For all concave $h_1,h_2$ and all discrete $X$ there is an optimal ordering with at most two interior extrema, that is, of shape V, $\Lambda$, N or reversed N (down, up, down).
+\end{conjecture}
+
+Evidence:
+\begin{itemize}
+\item In about $1{,}050$ random instances with $K\le12$, and in every instance where $\min(J,S)$ fails, the optimum has at most two interior extrema.
+\item An adversarial search with $K\le14$ maximised the gap between the best ordering with at most two extrema and the best with at least three. The search hill-climbs over kinks of $h_i$, atoms and masses, using a dynamic program that tracks the number of extrema. The gap stayed negative.
+\item No single simple move suffices for an exchange argument. For $K=6,7$ and every ordering with at least three extrema there is always a move to an ordering with fewer extrema and no larger cost: relocating one block, reversing a segment or relocating a segment. But each of these families fails alone for some orderings.
+\end{itemize}
+
+\section{General risks: partial results}\label{sec:general}
+
+Let $\mu$ be the law of $X$ and $V(\mu)=\inf\{C(q)\}$, the infimum over bounded-variation rearrangements $q$ with $q_\#\mathrm{Leb}=\mu$. The cost $C(q)$ is the one in the proof of Theorem~\ref{thm:two}. The representation and cost steps of that proof give $\cm(X)\ge V(\mu)$ for every $X$. Two further facts hold. If a uniform random variable independent of $X$ exists, then $\cm(X)=V(\mu)$: define $U$ from the disintegration of Lebesgue measure along $q$. Moreover, writing $C$ level by level and averaging Riemann sums over random grid shifts gives $V(\mu)\ge\inf_sP(X_{N,s})-1/N$, where $X_{N,s}$ rounds $X$ down to the grid $s+\mathbb Z/N$ and $P$ is the discrete value of Theorem~\ref{thm:two}. A matching upper bound without extra randomisation would follow from a lifting lemma, of which we have only a sketch. The lemma loses about $(e_N+2)/N$, where $e_N$ is the number of interior extrema of the discrete optimum. Conjecture~\ref{conj:shape} would therefore give $\cm(X)=\lim_N\inf_sP(X_{N,s})$ for atomless laws and $h_i$ continuous at $0$. Whether the infimum is attained is open.
+
+\section{Methods}\label{sec:methods}
+Theorems~\ref{thm:vertex}--\ref{thm:two} are proved above. The numerical work was done in Python (double precision, HiGHS linear programs for the per-ordering check) and the counterexamples in exact rational arithmetic. Independent reviewers re-derived the proofs. They checked Theorem~\ref{thm:two} by brute force over all orderings of $7$ and $8$ equiprobable cells, which allows atoms split into non-contiguous blocks, and Theorem~\ref{thm:reduction} over integer allocations without using \cite{LLW2023}. Nothing here is formalised in Lean.
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, to run the computations described in Section~\ref{sec:methods} and to draft the text. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

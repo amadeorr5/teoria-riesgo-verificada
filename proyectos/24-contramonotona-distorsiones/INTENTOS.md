@@ -52,3 +52,17 @@
   - cota inferior por discretización con desplazamiento aleatorio de la grilla (sumas de Riemann de la forma por niveles, coárea) [D];
   - igualdad si hay una uniforme independiente [D];
   - igualdad en general condicionada a pocos extremos (Lema 2.3, esbozo) [C].
+
+## Intento 4 (2026-12-03): Conjetura 3.2 (≤ 2 extremos), revisiones y paquete
+- **Revisiones aplicadas.**
+  - `revision.md` sobre PRUEBA.md: equivariancia por traslación, sublinealidad en 3(e), realización en 1′, ρ_{h_2}(X) en la Prop. 4, el ejemplo N de 8 celdas del revisor, y "caso sin resolver" en el README.
+  - `revision_2.md` sobre PRUEBA_2.md: inf_s en la Prop. 2.1, el resumen y el Cor. 2.4; versión continua a derecha en la forma por niveles.
+- **`exp12`: búsqueda adversarial de un contraejemplo a la Conjetura 3.2.** Usa una programación dinámica con conteo de extremos y ascenso local, con K ≤ 14. Sin contraejemplo: M2 − M3 ≤ −5.7·10⁻³.
+- **`exp13`: movidas de intercambio.**
+  - Con K = 6, mover un bloque alcanza siempre.
+  - Con K = 7, cada familia (bloque, inversión, segmento) falla sola en algunos órdenes; la unión, nunca.
+  - No logré una prueba: el intercambio necesita varios tipos de movida.
+- **La conjetura queda [C], con evidencia [N].** Se pasa al paquete, como indicó el coordinador.
+- **Paquete:**
+  - `nota/main.tex` (DRAFT en inglés, con su PDF y `refs.bib` desde los DOI);
+  - `apunte/apunte_contramonotona_distorsiones.tex` (apunte en castellano, con su PDF).

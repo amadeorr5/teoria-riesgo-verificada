@@ -116,6 +116,18 @@ da P(X) = min_b g([K], b) en O(2^K K²) operaciones. Con K = 12 tarda segundos.
 - `exp11`, K = 10–12, 300 casos (h_i al azar o de dos tramos, que se cruzan): e = 0 en 297 casos, e = 1 en 3.
 - Los óptimos con e = 2 son raros. Sólo aparecen donde min(J, S) falla.
 
+**Pruebas de estrés de la conjetura (intento 4) [N].**
+- `exp12`: búsqueda adversarial. Una programación dinámica con estado (subconjunto, último, dirección, número de extremos) da M2 (mejor orden con ≤ 2 extremos) y M3 (mejor con ≥ 3). Se hace ascenso local sobre quiebres de h_i (3 a 6 por función), átomos y masas, maximizando M2 − M3.
+  - 80 reinicios con K = 6–9: máx(M2 − M3) = −8.8·10⁻³.
+  - 30 reinicios con K = 10–12: −5.7·10⁻³.
+  - 12 reinicios con K = 13–14: −1.1·10⁻².
+  - Nunca positivo.
+- `exp13`: ¿qué movida serviría para un argumento de intercambio? Para cada orden π con ≥ 3 extremos se busca π′ con menos extremos y C(π′) ≤ C(π):
+  - con K = 6 (12 casos, 5064 órdenes), mover un solo bloque alcanza siempre;
+  - con K = 7 (8 casos, 32624 órdenes), cada familia falla sola en algunos órdenes: mover un bloque en 73, invertir un segmento en 216, mover un segmento en 56;
+  - **la unión de las tres familias no falla nunca.**
+  - Conclusión: un argumento de intercambio necesita al menos tres tipos de movida, con un análisis de casos que no logré cerrar.
+
 **Conjetura 3.2 [C].** Para todo K, h_1 y h_2 cóncavas y X discreta, hay un orden óptimo con a lo sumo 2 extremos interiores. Es decir, el óptimo es V, Λ (jackpot o scapegoat), N o И.
 
 Interpretación de la forma N (sube, baja, sube):
