@@ -566,3 +566,24 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - Calcular el límite de c_k con aproximación normal y el desarrollo de Edgeworth, y certificar en Lean el contraejemplo con λ = 3/2 y k = 2: es un solo par, con el lado izquierdo en forma cerrada y una cola infinita que se acota.
   - Avisar a los autores (borrador en `correspondencia/`).
 - **Prioridad.** Media-alta: refutación limpia de una conjetura publicada, con una versión corregida accesible y en terreno discreto.
+
+### R28. Desigualdad clave de Levin–Leu: cociente de Muirhead estandarizado para la selección secuencial de Levin–Robbins–Leu (2026-12-03)
+- **Enunciado.** Sean enteros 1 ≤ b < c, 1 ≤ k ≤ c−b, un r > 0 y un vector de "odds" w₁ ≥ … ≥ w_c ≥ 1. El vector a = (a₁,…,a_c) es ordenado, con c−k componentes positivas y k nulas, y a_b ≥ r. Así a submayoriza débilmente a a* = (r,…,r,0,…,0), que tiene b componentes iguales a r.
+  - Para una permutación σ se escribe w^{σa} = ∏ w_{σ(i)}^{a_i}. Un "cociente de Muirhead estandarizado" es Σ_σ w^{σa} / Σ_σ w^{σa*}, con la suma sobre un conjunto de permutaciones.
+  - La **desigualdad clave** dice que F(a) > 0 para todo a ≠ a*, donde F es la ec. (2.1) de Levin–Leu. En palabras: una combinación, sobre los K ⊂ C∖B con |K| = k, de cocientes tomados sobre las coclases π_K S_{C∖K} supera al cociente sobre el grupo simétrico completo. Los pesos exactos están en la ec. (2.1), cuya extracción del PDF quedó ilegible, así que hay que transcribirlos del original.
+  - De ahí sale la fórmula de cota inferior para la probabilidad de selección correcta de toda la familia Levin–Robbins–Leu, con eliminación o reclutamiento adaptativo de poblaciones binomiales.
+- **Fuente.**
+  - B. Levin, C.-S. Leu, "Positivity of cumulative sums for multi-index function components explains the lower bound formula in the Levin–Robbins–Leu family…", *Sequential Analysis* (2021), arXiv:2009.02578. Lema 2.1: "we conjecture that the algorithm would continue to suffice for any larger c"; está verificado hasta c = 6.
+  - B. Levin, C.-S. Leu, "A key inequality for lower bound formulas for lattice event probabilities", *Seq. Anal.* 40(4) (2021) 554–574, doi:10.1080/07474946.2021.2010417.
+  - "Proof of a key inequality for lattice event probabilities with equal odds", *Seq. Anal.* (2022), doi:10.1080/07474946.2022.2129689. Su resumen dice que da una prueba rigurosa sólo para odds iguales, y para odds arbitrarios sólo en "a simple yet non-trivial prototype example".
+  - S. M. Ross, *MCAP* 28:74 (2026), doi:10.1007/s11009-026-10312-8, lo recuerda como conjetura verificada sólo en casos especiales (Leu–Levin 2008, *Stat. Sinica* 18).
+- **Estado.** Abierta para odds arbitrarios y c general. Según OpenAlex, los papers de 2021 y 2022 tienen sólo 2 citas y 1 cita, y ninguna la resuelve. En arXiv no aparece nada posterior.
+  - Los dos papers de Taylor & Francis no se pudieron leer; el enunciado preciso de arriba sale del preprint arXiv:2009.02578.
+- **Por qué nos sirve.** Es una desigualdad de mayorización entre sumas de monomios sobre grupos de permutaciones, del tipo Muirhead. Es pura combinatoria algebraica, con casos chicos verificables y certificables.
+  - Para c fijo, F(a) es un polinomio generalizado en w y la positividad de los "cusums" se reduce a desigualdades polinomiales. Se pueden atacar con SOS o con certificados de Pólya, que son exportables a Lean.
+  - Hay poca competencia: el tema lo trabajan sólo los autores.
+- **Primer ataque.**
+  - Conseguir los PDF de 2021 y 2022, a través de Amadeo o pidiéndoselos a los autores, para fijar el enunciado exacto de lo abierto.
+  - Reproducir la verificación hasta c = 6 y empujar a c = 7 u 8 con un algoritmo propio.
+  - Buscar una prueba general vía el lema de positividad de cusums (Lema 2.1), tratándolo como una desigualdad de Schur o Muirhead por bloques.
+- **Prioridad.** Media: el problema es concreto y discreto, pero queda fuera del núcleo actuarial y el enunciado es técnico.
