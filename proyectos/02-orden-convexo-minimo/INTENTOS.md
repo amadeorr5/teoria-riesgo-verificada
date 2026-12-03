@@ -226,3 +226,25 @@ Formato: número, fecha, idea en una línea, resultado, archivo.
     - Observaciones de redacción aplicadas en `teorema_niveles.md` y `teorema_L3.md`: el filtro de pares no depende de f, pero el catálogo depende de c por los rangos de sumas; a qué corrida corresponde cada conteo; las reglas sólo usan la convexidad de f_c; los .gz son la referencia de los registros.
     - El control de `exp80_rapido.py` ahora vacía la caché en cada caso (la clave no incluye c). El motor no cambió. Sigue con 0 discrepancias en 3000 casos.
     - **Teorema L3 (C3 con L = 3): demostrado, asistido por computadora, con todas las piezas revisadas** (`teorema_L3.md`).
+58. **(03/12) L = 4 (soporte {0..4}): estimación antes de correr** (sin corridas pesadas).
+    - **Arquitectura.** Se repite tal cual, con tres piezas:
+      - el caso T ≤ 1, que ya vale para cualquier soporte;
+      - un "K4" para μ chico;
+      - los niveles N_c y un Teorema R para L = 4.
+
+      El pegado no depende de L. En la partición, ahora E X_i ≤ 2 (la uniforme en {0..4}). Si el comportamiento de dos puntos vale desde μ ≥ m₀, el reparto codicioso deja μ_J < m₀ + 2, así que hace falta μ ≥ 2m₀ + 2 y los niveles a probar son m₀..2m₀+1. Con m₀ = 4 son c = 4..9 (seis niveles, uno más que con L = 3); con m₀ = 5, c = 5..11.
+    - **Catálogo** (script descartable; el filtro es la Σ-CM del par, que no depende de f, y S(y) − S(x) ≤ L). Como control reproduce exactamente las clases de L = 3 (19/7, 32/15, 48/27, 75/41 y 108/64). Para L = 4:
+      - c = 4: 88 G + 26 B;
+      - c = 5: 154 + 60;
+      - c = 6: 269 + 110;
+      - c = 7: 426 + 204;
+      - c = 8, 9: no terminaron en 3 min; extrapolando el factor de ~1,6 por nivel, unas 1000 y 1600.
+
+      En total unas 3500 clases para c = 4..9, contra 436 para L = 3 con c = 3..7, es decir unas 8 veces más.
+    - **Motor.** exp65 tiene fijados los valores 0..3: la enumeración de tipos, las filas de monotonía de Farkas (especiales v = 0..2, genéricas v = 1, 2) y R5. Hay que generalizarlo a valores 0..4 (especiales v = 0..3, genéricas v = 1..3), lo mismo exp80 y exp83, y eso necesita otra revisión. Por clase, |T| crece del orden de (5/4)^K por especial y bastante más por los multiconjuntos genéricos; el LP de Farkas y las ubicaciones de R5 crecen en proporción.
+    - **Costo estimado.** L = 3 (c = 3..7) llevó unos 37 min de CPU sumados con exp83. Para L = 4 serían 8 veces más clases, nodos de 3 a 10 veces más caros y árboles desconocidos: del orden de **10 a 100 horas de CPU**, más el código y su revisión.
+    - **Antes de eso, dos chequeos baratos por LP** (minutos):
+      1. ¿vale N_c (soporte en {⌊μ⌋, ⌊μ⌋+1}) para L = 4 con μ ≥ 4 en familias al azar con n = 3..6? Eso fija m₀ y la cantidad de niveles;
+      2. para T > 1 y μ < m₀, ¿qué forma tiene la mínima? Eso dice qué enunciado tendría "K4" (con L = 3 fue soporte en {1,2,3}).
+
+      Sólo si los dos dan bien vale la pena generalizar el motor y probar primero un nivel (c = 4).
