@@ -1,0 +1,2 @@
+identidad Φ = S2 (s_lo gaussiana): error máximo 2.1e-25
+Φ < 0 verificada con intervalos en [0,8]×[0,0.13]: 2427 cajas; máximo de las cotas superiores = -0.00033093

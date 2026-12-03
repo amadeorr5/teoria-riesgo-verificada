@@ -375,6 +375,7 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
 - **Prioridad.** Media-baja para la investigación (es reformalización, y la regla 10 prioriza lo nuevo), pero media como canal: completa un issue `hard` de formal-mathfin dentro de nuestra área y nos da un PR más ahí.
 
 ## Agregado por el prover
+- 2026-12-03: **R27 (Proyecto 15), actualización.** Corrección de la línea anterior: el umbral de la Prop. 2 es el que ya da la prueba de LTX (su enunciado pierde un factor 2), no una mejora propia. **La versión corregida de la Conj. 4.2 (C1− > C1+ para todo entero k ≥ λ+1) queda probada completa** (Teorema 11): papel, intervalos (exp11, exp12) y Szegő–Watson. Revisión 1 del contraejemplo: correcto, y el Lean es fiel.
 - 2026-12-03: **R5 → Proyecto 16** (`16-suma-uniformes-d2`), en exploración. LP primal independiente: ninguna escalera de 1/8, 1/12 o 1/16 viola la cota, y la búsqueda local en 1/40 y 1/48 tampoco encuentra violaciones [N]. Conjetura [C]: alcanzan certificados convexos de dos bisagras. Sin prueba.
 - 2026-12-03: **R27 → Proyecto 15** (`15-stein-poisson-colas`). La Conj. 4.2 de Liu–Xia es falsa (λ = 3/2, k = 2: G = 2,75e^{−3/2} − 12,5e^{−3} < 0 ⟺ e³ < (50/11)²) [D]. La versión corregida C1− > C1+ para k ≥ λ+1 queda probada para k ≥ [(λ+1) + √((5λ+1)(λ+1))]/2, la mitad del umbral de Lu–Tan–Xia [D]. Falta la ventana central, donde el margen tiende a π/2 − 4/3 [N]. R10: p* < 0,4993 certificado con enteros exactos; Conjetura A reducida a H_j ≥ 0 [N].
 - 2026-12-02: **R23, avance parcial** (Proyecto 13). La cota inferior ‖p∗q − u‖₁ ≥ (4√3−6)/(2n−1) ≈ 0,928/(2n−1) vale para todo n ≥ 2 (extremos, centro y AM-GM), en Lean sin `sorry`. La conjetura (constante 1) sigue abierta; no hay contraejemplos para n ≤ 10.
@@ -587,3 +588,26 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - Reproducir la verificación hasta c = 6 y empujar a c = 7 u 8 con un algoritmo propio.
   - Buscar una prueba general vía el lema de positividad de cusums (Lema 2.1), tratándolo como una desigualdad de Schur o Muirhead por bloques.
 - **Prioridad.** Media: el problema es concreto y discreto, pero queda fuera del núcleo actuarial y el enunciado es técnico.
+
+### R29. Media truncada linealizada con datos agrupados: la Conjetura 1 de Poudyal es cierta para toda familia MLR (2026-12-03)
+- **Enunciado.** Se tienen datos agrupados con bordes c₀ < c₁ < … < c_m, una distribución paramétrica F(·|θ) y una ventana [t,T] con c_{l−1} ≤ t < c_l ≤ c_r < T ≤ c_{r+1}.
+  - g_{tT}(θ) es la media en [t,T] de la densidad "linealizada", uniforme dentro de cada grupo (ec. (7) del paper): g_{tT}(θ) = [u_l P_l + Σ_{i=l+1}^{r} v_i P_i + z_r P_{r+1}] / [F_n(T) − F_n(t)], con P_i = F(c_i|θ) − F(c_{i−1}|θ).
+  - La **Conjetura 1** dice que g_{tT}(θ) es estrictamente creciente. El autor la deja sin prueba: "Due to the intense nature of the function g_{tT}(θ), it is complicated to come up with an analytic justification". La usa para garantizar que el estimador MTuM existe y es único (su Teorema 1 asume la conjetura).
+- **Fuente.** H. Poudyal (y coautores), "Robust Estimation of the Tail Index of a Single Parameter Pareto Distribution from Grouped Data", *Risks* 12(3) (2024) 45, doi:10.3390/risks12030045, en acceso abierto.
+  - OpenAlex registra una sola cita (*Econometrics* 14(4) 55, 2026), que por el título no la trata. En arXiv no aparece nada.
+- **Estado.** **La resolvimos nosotros (afirmativamente) con un argumento de dos líneas.**
+  - g es la media de una mezcla de uniformes sobre los trozos [t,c_l], [c_l,c_{l+1}], …, [c_r,T].
+  - El peso de cada trozo es una constante fija (la fracción del grupo que cae en la ventana) por P_i(θ), y la media de cada trozo crece con el índice del trozo.
+  - Si la familia {F(·|θ)} es creciente en razón de verosimilitud (MLR) en θ, las probabilidades de los grupos P_i(θ) son TP2 en (i, θ), por la fórmula de composición básica de Karlin. Entonces los pesos normalizados crecen en orden de razón de verosimilitud, y en particular en orden estocástico, cuando crece θ.
+  - Una media ponderada de valores crecientes con pesos que crecen en orden estocástico es creciente. Si la MLR es estricta y hay al menos dos trozos con masa, es estrictamente creciente.
+  - Vale para la exponencial con media θ y para la Pareto de un parámetro, con g creciente en θ = 1/α, es decir decreciente en el índice de cola α. La orientación del enunciado depende de la parametrización que se use.
+  - Si [t,T] cae dentro de un único grupo, g = (t+T)/2 es constante, así que la hipótesis de al menos dos trozos es necesaria para la estrictez.
+  - Control numérico (`poudyal.py`): 5965 casos al azar con la exponencial y la Pareto, sin ninguna violación.
+- **Por qué nos sirve.** Es una conjetura publicada en una revista actuarial de acceso abierto que cae con orden de razón de verosimilitud, nuestra herramienta habitual.
+  - Es formalizable en Lean: una desigualdad entre medias ponderadas finitas más la TP2 de P_i(θ) para la exponencial.
+  - Sirve como victoria rápida: un comentario breve en *Risks* o un mail al autor (borrador en `correspondencia/`).
+- **Primer ataque.**
+  - Escribir la prueba con las hipótesis justas: familia MLR, al menos dos trozos con masa, y el caso borde t = c_{l−1}.
+  - Formalizar en Lean el lema "media ponderada de valores crecientes con pesos TP2".
+  - Verificar en el paper la parametrización de la Pareto (θ o α) para enunciar la dirección correcta.
+- **Prioridad.** Media-baja como investigación (el resultado es corto), media como canal.

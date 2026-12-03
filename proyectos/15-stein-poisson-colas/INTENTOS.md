@@ -38,3 +38,9 @@
 - Prop. 3: el contraejemplo sólo usa la convención f(0) = f(1) del paper, no el Lema 4.1(iii). Se cita la convención y se quita la salvedad.
 - Prop. 2: se reescribe la presentación. La prueba de LTX ya da k*; lo nuevo es (⋆) y el contraejemplo. La hipótesis de (⋆) se debilita a c > 0.
 - Novedad: se mencionan los borradores comentados de la fuente LaTeX de LTX v2, que no son una refutación. Novak 2026 queda como riesgo residual para que Amadeo lo confirme.
+
+## Intento 5 (2026-12-03): cierre de la ventana central
+- El criterio S₂ en variables (w, ε) se convierte en una función elemental Φ de dos variables, con límite S₂^∞(z) cuando ε → 0.
+- sup_w Φ(w, ε) < 0 sólo para ε ≲ 0,164 (λ ≳ 37). Con ε = 0,21 o 0,165 los intervalos no cierran (Φ ≈ 0), así que el umbral se fijó en ε ≤ 0,13, que corresponde a x ≥ 96. Φ < 0 queda verificado con intervalos en [0, 8] × [0, 0,13] (`exp11`), y la cola w ≥ 8 es analítica.
+- **x ≤ 95:** el primer intento de intervalos ingenuos (dependencia) explotaba (51.000 cajas en x = 52). Usando las monotonías de s, r y c en λ alcanzan 103 cajas por x (`exp12`, 7241 cajas en total).
+- **Resultado:** Teorema 11 (PRUEBA §8). La Conjetura 4.2 corregida (k ≥ λ + 1) vale para todo λ > 0. La prueba combina papel y verificación con intervalos, y usa Szegő–Watson.

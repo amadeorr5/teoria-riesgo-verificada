@@ -4,7 +4,7 @@
 - Conjetura refutada en k = ⌈λ⌉, con un contraejemplo de forma cerrada: λ = 3/2, k = 2, G = 2,75E − 12,5E² < 0 con E = e^{−3/2}, lo que equivale a e^{3/2} < 50/11.
 - Reformulación exacta como cota inferior de un cociente de Mills (Lema 1).
 - La versión corregida (k ≥ λ+1) vale para k ≥ [(λ+1) + √((5λ+1)(λ+1))]/2 (Prop. 2). Ese umbral es lo que ya da la prueba de Lu–Tan–Xia (su enunciado pierde un factor 2). Lo nuevo es la reformulación (⋆) y el contraejemplo.
-- Falta la ventana central λ+1 ≤ k < ese umbral.
+- **La conjetura corregida está probada completa (Teorema 11, PRUEBA §8):** C1− > C1+ para todo λ > 0 y todo entero k ≥ λ+1. La prueba combina papel, dos verificaciones con aritmética de intervalos (exp11, exp12) y el resultado de Szegő–Watson sobre θ_n de Ramanujan. Falta revisión; la parte "gap exponencial" no se trata.
 - **Contraejemplo certificado en Lean** (`lean/Contraejemplo.lean`, sin `sorry`, axiomas estándar), a partir de las fórmulas cerradas del Lema 4.1(iii).
 - **Fuentes cotejadas el 03/12/2026:** enunciados de Liu–Xia y umbral de LTX confirmados. No se encontró ninguna refutación previa; el survey de Novak (2026) no se pudo leer (ver Novedad).
 

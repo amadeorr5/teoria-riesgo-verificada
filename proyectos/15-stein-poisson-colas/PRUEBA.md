@@ -86,3 +86,23 @@ donde s_lo es la cota del Lema 9 y L = L(x+1−λ). Por lo tanto **S₂ < 0 en R
 - **[C → plan]** Faltan dos cosas para cerrar la Conjetura 4.2 corregida.
   - (i) x ≤ 37: verificar H′ < 0 en R_x con aritmética de intervalos. Para x fijo todo es elemental: s es una suma finita, r = e^λx!/λ^x − s y m es explícita.
   - (ii) x ≥ 38: probar S₂ < 0 analíticamente. En escala z = (x−λ)/√λ, el límite es S₂^∞(z) = −2 − 2z² + √(2/π)·max(0, 1/ℓ − 2z) + 1/ℓ², con ℓ = (√(z²+4) − z)/2. Vale −0,20 en z = 0 y decrece. Hay que acotar las correcciones finitas de forma uniforme, o verificar con intervalos hasta un X₁ y usar la asintótica más allá.
+
+## 8. La Conjetura 4.2 corregida: prueba completa
+**Teorema 11 [D, asistido por computadora; usa Szegő–Watson].** Para todo λ > 0 y todo entero k ≥ λ + 1, C1−(λ,k) > C1+(λ,k).
+*Prueba.* Sea x = k − 1 ≥ λ y λ₀(x) = [−(x+2) + √(5x²+8x+4)]/2.
+1. **λ ≤ λ₀(x):** Prop. 2.
+2. **x ≤ 95 y λ ∈ [λ₀(x), x]:** verificación rigurosa con aritmética de intervalos (`exp12`; 7241 cajas, todas con cota inferior de Fm > 0).
+   - Se usa la forma (⋆), Fm = r(λ² + cs) − λxs > 0, con c > 0.
+   - En cada caja [u, v] se aprovechan las monotonías: s decrece en λ (suma finita de términos decrecientes), r crece (serie de potencias positiva) y c decrece. Entonces Fm ≥ r(u)(u² + c(v)s(v)) − v·x·s(u).
+   - Los valores en los extremos se encierran con intervalos: s es una suma finita y r = e^λx!/λ^x − s.
+3. **x ≥ 96 y λ ∈ [λ₀(x), x]:** aquí λ ≥ λ₀(96) = 59,22…, así que ε := 1/√λ ≤ 0,12994.
+   - Por el Cor. 10, H′/(λs) = Q ≤ S₂ ≤ Φ(w, ε), con w = (x−λ)/√λ ≥ 0. Φ es S₂ usando sólo la cota gaussiana de s, que da una cota mayor (§6, `exp11`).
+   - **w ∈ [0, 8]:** Φ < 0 en [0, 8] × [0, 0,13], verificado con intervalos (`exp11`: 2427 cajas, cota superior máxima −3,3·10⁻⁴).
+   - **w ≥ 8:** 1/ℓ(v) ≤ v + 1/v ≤ v + 1/8 y ρ = x/λ ≤ x/λ₀(x) ≤ 1,63. Por lo tanto el corchete de T₂ es ≤ 0,13 + 0,255ρ − w < 0 y Φ ≤ −2 − w² + ρ(0,51w + 0,065) < 0.
+   - Entonces H′ < 0 en [λ₀(x), x], así que H(λ) ≥ H(x). Además H(x) > 0 por el Teorema 5 (λ = x entero), y G = mb·H > 0. □
+
+*Qué es riguroso y qué no.*
+- Las pruebas en papel son los Lemas 1, 6, 8 y 9, la Prop. 2, el Cor. 10, el Teorema 5 y la cola w ≥ 8.
+- El Teorema 5 cita el resultado clásico 1/3 < θ_n < 1/2 (Szegő 1928; Watson 1929).
+- Las dos verificaciones con intervalos (`exp11`, `exp12`) usan `mpmath.iv` con 60 dígitos. No están en Lean.
+- Lo que **no** se prueba es la segunda parte de la conjetura ("the gap increases exponentially as a function of k − λ").
