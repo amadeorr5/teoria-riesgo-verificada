@@ -1,0 +1,188 @@
+% DRAFT -- pending reading and approval by the author. Not for circulation.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RVaR}{\mathrm{RVaR}}
+\newcommand{\TVaR}{\mathrm{TVaR}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\Exp}{\mathrm{Exp}}
+\newcommand{\K}{\mathcal{K}}
+
+\title[Extreme-case RVaR under DFR]{DRAFT --- Extreme-case Range Value-at-Risk under decreasing failure rate: closed forms with given mean and second moment}
+
+\author{Amadeo Rodr\'iguez Ribas}
+\address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
+\curraddr{ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}
+
+\date{Draft of 3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Su, Hu and Zou solved the extreme-case Range Value-at-Risk problem for distributions with increasing failure rate (IFR) and given mean, or given mean and second moment. They asked how to do the same for decreasing failure rate (DFR) distributions. We answer this for $0\le\alpha<\beta<1$. Write $\kappa=\RVaR_{\alpha,\beta}(\Exp(1))$ and normalise the mean to $1$. With the mean alone, the supremum is $\max(\kappa,e^{\kappa-1})$ and the infimum is $0$. With second moment $m_2$, the supremum has three regimes: it equals $e^{\kappa-1}$ for $m_2\ge 2e^{\kappa-1}$, and $\tfrac{m_2}{2}(\kappa-\ln\tfrac{m_2}{2})$ for $2e^{\kappa-2}\le m_2\le 2e^{\kappa-1}$. For smaller $m_2$ it is attained by a law with a two-step failure rate, and its value is given by an explicit scalar equation with a unique root. The infimum is $0$ exactly when $m_2\ge 2/(1-\beta)$. The tools are classical: the cumulative-hazard transform, the extreme rays of a cone of convex functions, and a Kuhn--Tucker certificate. What is new is the closed-form answer.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{DRAFT pending the author's reading.} Theorems~\ref{thm:mean} and~\ref{thm:mv} passed two rounds of internal independent review (3 December 2026), and their corrections are included. Proposition~\ref{prop:unique}, Theorem~\ref{thm:inf} and Corollary~\ref{cor:tvar} were written after the review and \emph{have not been reviewed}. The regime description in Theorem~\ref{thm:inf}(c) is checked numerically, not proved. Statements of \cite{SHZ2025} refer to arXiv:2506.23073 v1. Bibliographic data were exported from DOI metadata on 3 December 2026.}}
+\end{center}
+
+\section{The question}
+
+Let $\mathcal M$ be the laws on $\R_+$. Write $\VaR_u(F)=F^{-1}(u)$ (left quantile) and $\RVaR_{\alpha,\beta}(F)=(\beta-\alpha)^{-1}\int_\alpha^\beta\VaR_u(F)\,du$. Su, Hu and Zou \cite{SHZ2025} computed $\sup$ and $\inf$ of $\RVaR_{\alpha,\beta}$ over IFR laws with a given mean, or a given mean and second moment. They reduced each problem to one-parameter families of truncated or two-phase exponentials. The first item of their concluding section reads: ``How to find the extreme-case RVaR under the mean/variance ambiguity sets of distributions with DFR property or other ageing notions?'' This note answers the DFR part for $\beta<1$, and the supremum also for $\beta=1$. Other ageing notions are not treated.
+
+By positive homogeneity the mean is $1$. Put $y_u=-\ln(1-u)$ and
+\[
+\kappa=\RVaR_{\alpha,\beta}(\Exp(1))=\frac{(1-\alpha)(1+y_\alpha)-(1-\beta)(1+y_\beta)}{\beta-\alpha},
+\]
+with $(1-\beta)y_\beta=0$ if $\beta=1$. Note that $y_\alpha\le\kappa\le 1+y_\alpha$.
+
+\emph{Conventions.} Definition~2.1 of \cite{SHZ2025} requires a density. The convention of Barlow and Proschan (survival function log-convex on $(0,\infty)$, with a possible atom at $0$) is the one implicit in \cite{BM1964a}, and \cite{SHZ2025} use its IFR analogue when they count $\delta_1$ as IFR. Below, ``DFR'' means the second convention, the closure of the first. Every value is the same in both. We say explicitly when an extremum is attained only with an atom at $0$.
+
+\section{Representation}
+
+Let $Y\sim\Exp(1)$. For a DFR law $F$, $\Lambda=-\ln\bar F$ is concave, and $X=g(Y)$ with $g=\Lambda^{-1}$. Let $\K$ be the class of $g\colon[0,\infty)\to[0,\infty)$ that are convex and nondecreasing with $g(0)=0$. The laws of $g(Y)$, $g\in\K$, are exactly the DFR laws, with $g$ vanishing on $[0,c]$ exactly when there is an atom $1-e^{-c}$ at $0$. Every $g\in\K$ is $g(y)=\int_{[0,\infty)}(y-c)_+\,\nu(dc)$ with $\nu\ge 0$. Since $\E(Y-c)_+=e^{-c}$ and $\VaR_u(g(Y))=g(y_u)$, Fubini gives
+\[
+\E g(Y)=\int e^{-c}\,\nu(dc),\qquad \RVaR_{\alpha,\beta}(g(Y))=\int R(c)\,\nu(dc)=\int r(c)\,\pi(dc),
+\]
+where $R(c)=\RVaR_{\alpha,\beta}((Y-c)_+)$, $r(c)=e^cR(c)$ and $\pi(dc)=e^{-c}\nu(dc)$, a probability when the mean is $1$. Explicitly,
+\[
+r(c)=\begin{cases}e^c(\kappa-c), & 0\le c\le y_\alpha,\\[2pt] \dfrac{1-(1-\beta)(y_\beta-c+1)e^c}{\beta-\alpha}, & y_\alpha\le c<y_\beta,\\[4pt] 0, & c\ge y_\beta\ (\beta<1).\end{cases}
+\]
+For $\beta=1$, $r=1/(1-\alpha)$ on $[y_\alpha,\infty)$. The second moment is a quadratic form: $\E g(Y)^2=\iint K\,d\nu\,d\nu$, with $K(c,d)=\E[(Y-c)_+(Y-d)_+]=e^{-\max(c,d)}(2+|c-d|)$. Since $K(c,d)\ge 2e^{-c-d}$, every DFR law with mean $1$ has $m_2:=\E X^2\ge 2$, with equality only for $\Exp(1)$. We use the two-parameter family
+\[
+g_{c,u}(y)=(1-u)\,y+u\,e^{c}(y-c)_+,\qquad Q(c,u):=\E g_{c,u}(Y)^2=2+2cu+2u^2(e^c-1-c).
+\]
+For $0<u<1$, $g_{c,u}(Y)$ has a density and failure rate $1/(1-u)$ on $[0,(1-u)c)$ and $1/(1-u+ue^c)$ afterwards. For $u=1$ it is the mixture of an atom $1-e^{-c}$ at $0$ and an exponential with mean $e^c$.
+
+\section{Given mean}
+
+\begin{theorem}\label{thm:mean}
+Let $0\le\alpha<\beta\le 1$. Over DFR laws with mean $1$:
+\begin{enumerate}[label=(\alph*)]
+\item $\sup\RVaR_{\alpha,\beta}=\kappa$ if $\kappa\le 1$, attained by $\Exp(1)$. It equals $e^{\kappa-1}$ if $\kappa\ge1$, attained only by $(1-p)\delta_0+p\,\Exp(\text{mean }1/p)$ with $p=e^{1-\kappa}$. With a density required, it is not attained when $\kappa>1$.
+\item $\inf\RVaR_{\alpha,\beta}=0$ if $\beta<1$, and $1+y_\alpha=\TVaR_\alpha(\Exp(1))$ if $\beta=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$\RVaR$ is the $\pi$-average of $r$, so the extrema are $\sup r$ and $\inf r$. On $[0,y_\alpha]$, $r'(c)=e^c(\kappa-1-c)$. On $[y_\alpha,y_\beta)$, $r'\le 0$. Hence $r$ is maximal at $c^*=(\kappa-1)_+\le y_\alpha$, with $r(c)<r(c^*)$ for $c\ne c^*$. A $g$ with a density is strictly increasing, so its $\pi$ is not $\delta_{c^*}$ when $c^*>0$. For (b): if $\beta<1$, $r=0$ on $[y_\beta,\infty)$; if $\beta=1$, $r$ is increasing on $[0,y_\alpha]$ and $r=e^{y_\alpha}\ge 1+y_\alpha$ beyond.
+\end{proof}
+
+\begin{remark}
+These pieces are classical: the VaR limit $\beta\downarrow\alpha$ is the inverse of the Barlow--Marshall bound \cite{BM1964a,BM1964b}; $1/(1-\alpha)$ is the trivial TVaR bound; and the coherent infimum follows from $X\ge_{\mathrm{cx}}\Exp(1)$ \cite{SS2007}. New is the closed form for $0<\alpha<\beta<1$. The same argument applies to every $\rho=\int\VaR_u\,m(du)$ with $m\ge0$ finite and $\rho(\Exp(1))<\infty$: $\sup\rho=\sup_c e^c\rho((Y-c)_+)$. For IFR, $g$ is concave and the rays are $\min(y,c)$, i.e.\ the truncated exponentials of \cite{SHZ2025}; this gives a short proof of their reduction (Thm.~3.4 there), though not a closed form.
+\end{remark}
+
+\section{Given mean and second moment}
+
+Following \cite[\S4]{SHZ2025}, fix $\E X^2=m_2$ with equality. For $\beta<1$, the supremum and infimum over $\{\E X^2=m_2\}$ coincide with those over $\{\E X^2\le m_2\}$: add $\varepsilon e^C(Y-C)_+$ with $C\ge y_\beta$ large and rescale. Let $D(c)=e^c(\kappa-c)-\kappa$, so $\RVaR(g_{c,u})=\kappa+uD(c)$ for $c\le y_\alpha$, and
+\[
+\bar u(c)=\frac{cD'(c)-D(c)}{D(c)(e^c-1)-2D'(c)(e^c-1-c)},\qquad M(c)=Q(c,\bar u(c)).
+\]
+
+\begin{theorem}\label{thm:mv}
+Let $0\le\alpha<\beta<1$ and $m_2>2$, and let $V(m_2)$ be the supremum of $\RVaR_{\alpha,\beta}$ over DFR laws with mean $1$ and second moment $m_2$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Structure.} Over $\{\E X^2\le m_2\}$ the supremum is attained, and every maximiser is $g_{c,u}$ with $u\in[0,1]$ and $0<c<y_\alpha$. If the moment constraint binds, then $\kappa-2\le c\le\kappa-1$.
+\item \emph{Reduction.} $V(m_2)=\kappa+\max_{0\le c\le y_\alpha}u_{m_2}(c)\,D(c)^+$, where $u_{m_2}(c)=\min\{1,\ u: Q(c,u)=m_2\}$.
+\item \emph{Regimes.}
+\begin{enumerate}[label=\arabic*.]
+\item If $\kappa\le1$ or $m_2\ge 2e^{\kappa-1}$: $V=\max(\kappa,e^{\kappa-1})$ as in Theorem~\ref{thm:mean}. With equality $\E X^2=m_2$ this is not attained if $m_2>2e^{\kappa-1}$ (or $m_2>2$ when $\kappa\le1$).
+\item If $\kappa>1$ and $\max(2,2e^{\kappa-2})\le m_2\le 2e^{\kappa-1}$:
+\[
+V(m_2)=\frac{m_2}{2}\Bigl(\kappa-\ln\frac{m_2}{2}\Bigr),
+\]
+attained by $(1-p)\delta_0+p\,\Exp(\text{mean }1/p)$ with $p=2/m_2$.
+\item If $\kappa>2$ and $2<m_2<2e^{\kappa-2}$: $V(m_2)=\kappa+\bar u(c)D(c)$, where $c\in(\kappa-2,\kappa-1)$ solves $M(c)=m_2$ and $\bar u(c)\in(0,1)$. The maximiser $g_{c,\bar u(c)}$ is a DFR law with a density and a two-step failure rate.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof (outline; full details in the project file)]
+\emph{Existence.} Take a maximising sequence. The bound $g_n(y)\le\sqrt{m_2}e^{y/2}$ makes it equi-Lipschitz on compacts. Arzel\`a--Ascoli gives a limit in $\K$; uniform integrability keeps the mean, and Fatou keeps $\E g^2\le m_2$.
+
+\emph{Multipliers.} Separating the convex set $\{(\E g-1,\ b,\ \tau): b\ge\E g^2-m_2,\ \tau\le\RVaR(g)-V\}$ from $\{0\}\times(-\infty,0)\times(0,\infty)$ in $\R^3$ gives $\lambda\in\R$ and $\eta\ge0$. These satisfy $\RVaR(g)-\lambda(\E g-1)-\eta(\E g^2-m_2)\le V$ on all of $\K$; Slater's condition holds with $g=(1\pm\delta)y$. Directional derivatives at the maximiser $g^*$ give
+\[
+\psi(c):=R(c)-\lambda e^{-c}-2\eta\,\E[(Y-c)_+g^*(Y)]\le0,
+\]
+with equality on $\operatorname{supp}\nu^*$. Here $\psi\in C^1$, $\psi\to0$ at $\infty$, and $\psi''=e^{-c}\varphi$ with $\varphi=\mathbf 1_{(y_\alpha,y_\beta)}/(\beta-\alpha)-\lambda-2\eta g^*$. So $\varphi$ is nonincreasing on each of $[0,y_\alpha)$, $(y_\alpha,y_\beta)$ and $(y_\beta,\infty)$, and jumps by $\pm1/(\beta-\alpha)$ at $y_\alpha$ and $y_\beta$.
+
+\emph{Support.} If $\eta=0$ we are in Theorem~\ref{thm:mean}, whose maximiser is unique. If $\eta>0$, concavity of $\psi$ to the right of any interior contact point in $[y_\alpha,\infty)$ would force $\psi\equiv0$ up to $\infty$, which is impossible since $\varphi<0$ beyond $y_\beta$. Two contacts in $(0,y_\alpha)$ would force $g^*$ to be constant between them, which contradicts the support. So $\operatorname{supp}\nu^*\subset\{0,c_1\}$ with $0<c_1<y_\alpha$.
+
+\emph{Location of the kink.} To the right of $c_1$, $e^c\psi(c)$ equals $r(c)$ minus an affine function tangent at $c_1$. This forces $r'(c_1)\ge0$ and $r''(c_1)\le0$, i.e.\ $\kappa-2\le c_1\le\kappa-1$. This proves (a), and (b) follows.
+
+\emph{Regime 2.} This regime has a self-contained certificate. Take $c_1=\ln(m_2/2)$ and $2\eta=\kappa-c_1-1$. On $[0,c_1]$, $e^c\psi(c)=e^c(a-bc)-\lambda$ with $b=2+c_1-\kappa\ge0$ and $a-b=bc_1$, which is nondecreasing. On $[c_1,y_\alpha]$, $r$ is concave, and beyond $y_\alpha$ it is nonincreasing. Then
+\[
+\RVaR(g)\le\lambda+2\eta\,\E[gg^*]\le\lambda+2\eta m_2=\RVaR(g^*)
+\]
+for every feasible $g$.
+
+\emph{Regime 3.} Here $\eta>0$, and $u=1$ is excluded by $c_1\ge\kappa-2$. The Lagrange condition in $(c,u)$ is linear in $u$ and gives $u=\bar u(c)$.
+\end{proof}
+
+\begin{proposition}[not yet reviewed]\label{prop:unique}
+In regime~3 the root is unique: $M$ is strictly decreasing on $(\kappa-2,c_0)$, from $2e^{\kappa-2}$ to $2$, where $c_0$ is the first zero of $cD'-D$ after $\kappa-2$.
+\end{proposition}
+
+\begin{proof}
+With $s=\kappa-c$ and $E=e^c$, the numerator $N$ and denominator $\mathrm{Den}$ of $\bar u$ satisfy $\mathrm{Den}-N=E(2-s)(E-1-c)>0$ for $s<2$. Also $N>0$ on $[\kappa-2,c_0)$, so $\bar u\in(0,1)$ there.
+
+For each such $c$, take $u=\bar u(c)$ and $\eta$ from tangency. The contact condition at $0$ is then exactly $u=\bar u(c)$ (a symbolic identity). On $[0,c]$, $\psi$ is convex and then concave, with $\psi''(c)=\kappa-c-2<0$, so $\psi\le0$. This certifies $g_{c,\bar u(c)}$ as a maximiser for $m_2=M(c)$. Since $\eta>0$, equality in Cauchy--Schwarz shows it is the unique one. Two values of $c$ with the same $M$ would give two maximisers, so $M$ is injective, hence strictly monotone.
+\end{proof}
+
+\begin{theorem}[not yet reviewed]\label{thm:inf}
+Let $0\le\alpha<\beta<1$, $m_2>2$, and let $W(m_2)$ be the infimum of $\RVaR_{\alpha,\beta}$ over DFR laws with mean $1$ and second moment $m_2$.
+\begin{enumerate}[label=(\alph*)]
+\item $W(m_2)=0$ if and only if $m_2\ge 2/(1-\beta)$. In that case it is attained by laws with an atom of mass $\ge\beta$ at $0$.
+\item \emph{Certificate.} Let $c\in(y_\alpha,y_\beta)$ with $c\ge y_\beta-1$, and $u\in(0,1]$ with $Q(c,u)=m_2$. Suppose either $u=\bar u_-(c)$ ($\bar u$ with $D$ replaced by $D_-=\kappa-r$), or $u=1$ and $e^c(\kappa-r(c))+r'(c)(2e^c-2-c)\ge0$. Then $g_{c,u}$ is the unique minimiser, and $W(m_2)=\kappa-u(\kappa-r(c))$.
+\item \emph{Regimes (numerical, $\alpha>0$).} There is $c_1^-$ with $\bar u_-(c_1^-)=1$ such that:
+\begin{itemize}
+\item for $2<m_2\le 2e^{c_1^-}$, the minimiser is the two-step law of (b) with $u=\bar u_-(c)<1$;
+\item for $2e^{c_1^-}\le m_2<2/(1-\beta)$, $W=r(\ln(m_2/2))$, attained with an atom at $0$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Sketch]
+(a) If the infimum is $0$, the minimiser over $\{\E X^2\le m_2\}$ exists and has an atom $q\ge\beta$ at $0$. By memorylessness the positive part is DFR with mean $1/(1-q)$. Hence $m_2\ge 2/(1-q)\ge 2/(1-\beta)$. Conversely, rays at $c\ge y_\beta$ have $R=0$.
+
+(b) This mirrors Proposition~\ref{prop:unique} with $\psi_-=R-\lambda e^{-c}+2\eta h\ge0$. Now $\varphi_-$ is nondecreasing on $[0,c]$, and on $[c,\infty)$, $r$ is convex where $c\ge y_\beta-1$. Then $\RVaR(g)\ge\lambda-2\eta\E[gg^*]\ge\lambda-2\eta m_2$.
+
+(c) The conditions in (b) were checked numerically: on 2000 pairs $(\alpha,\beta)$ they fail only at $\alpha=0$, which is left open, and at grid resolution.
+\end{proof}
+
+\begin{corollary}[not yet reviewed]\label{cor:tvar}
+For $\beta=1$ ($\kappa=1+y_\alpha$), Theorem~\ref{thm:mv} holds verbatim. In particular, $\sup\TVaR_\alpha$ is $1/(1-\alpha)$ for $m_2\ge2/(1-\alpha)$, and $\tfrac{m_2}{2}(1+y_\alpha-\ln\tfrac{m_2}{2})$ for $\max(2,2e^{y_\alpha-1})\le m_2\le 2/(1-\alpha)$. The infimum is $1+y_\alpha$, not attained for $m_2>2$.
+\end{corollary}
+
+\section{Comparison with the IFR case and open points}
+
+For IFR with given mean and second moment, \cite[Thms.~4.5--4.6]{SHZ2025} reduce both extrema to two one-parameter families: two-phase constant failure rates, and delayed truncated exponentials. The DFR extremals here mirror them. Regime~3 is a two-phase failure rate, decreasing instead of increasing, and the atom-plus-exponential plays the role of the delay. For TVaR, IFR needs only the delayed family \cite[Thm.~4.4]{SHZ2025}. Under DFR the two-step law appears when $\alpha>1-1/e$ and $m_2<2e^{y_\alpha-1}$. In the DFR case two of the three regimes are in closed form, and the third is a scalar equation with a unique root.
+
+\emph{Open:} the regime conditions in Theorem~\ref{thm:inf}(c) (proof, and the case $\alpha=0$); DFRA and other ageing notions, where the cone is generated by $y\mathbf 1\{y\ge c\}$ and the rays have jumps.
+
+\section{Methods}\label{sec:methods}
+The proofs were checked numerically. First, the one-dimensional reductions were compared with SLSQP over $121$--$241$ discretised rays (maximum gap $5.5\cdot10^{-4}$, always attributable to the grid). Second, the Kuhn--Tucker certificates were evaluated on fine grids, with violations at round-off level only. Third, the regime formulas agree with the one-dimensional reduction to $10^{-8}$ across 6 pairs $(\alpha,\beta)$ and 9 values of $m_2$. An independent reviewer's own cutting-plane program reproduced 12 cases covering the three regimes of Theorem~\ref{thm:mv}. Scripts are in the project repository.
+
+\section*{AI use declaration}
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature and to run the computations described in Section~\ref{sec:methods}. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

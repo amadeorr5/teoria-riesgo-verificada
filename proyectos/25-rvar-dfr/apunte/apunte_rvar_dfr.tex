@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{cuno}{HTML}{0072B2}
+\definecolor{cdos}{HTML}{009E73}
+\definecolor{ctres}{HTML}{D55E00}
+\definecolor{cgris}{HTML}{9E9E9E}
+\pgfplotsset{apunte/.style={axis lines*=left, grid=major, grid style={black!12},
+  tick align=outside, tick style={black}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={draw=none, fill=none, font=\scriptsize},
+  legend cell align=left, scaled y ticks=false}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem{problema}{Problema abierto}
+\newtheorem{conjetura}{Conjetura}
+\theoremstyle{remark}
+\newtheorem{obs}{Observación}
+
+\newtcolorbox{idea}[1][]{colback=blue!4!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={Intuición#1}}
+\newtcolorbox{conexion}[1][]{colback=orange!5!white,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RVaR}{\mathrm{RVaR}}
+\newcommand{\TVaR}{\mathrm{TVaR}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\Exp}{\mathrm{Exp}}
+\newcommand{\K}{\mathcal{K}}
+
+\title{Peor y mejor caso del RVaR bajo tasa de falla decreciente\\[3pt]
+\large Formas cerradas con media y segundo momento dados\\
+\normalsize Apunte de estudio}
+\author{Amadeo Rodr\'iguez Ribas\\[2pt]
+  {\small Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires}\\
+  {\small ORCID: \href{https://orcid.org/0009-0006-9363-9605}{0009-0006-9363-9605}}}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\itshape Apunte personal de estudio, preparado con asistencia de IA (Claude, Anthropic) como material de aprendizaje. Contiene el resultado del proyecto 25, que responde la parte DFR de la primera pregunta abierta de Su, Hu y Zou~\cite{SHZ2025}. Los Teoremas~\ref{t:media} y~\ref{t:mv} pasaron dos rondas de revisión interna independiente. La unicidad de la raíz (Proposición~\ref{p:unica}), el Teorema~\ref{t:inf} y el caso TVaR no están revisados todavía. No está formalizado en Lean. Uso punto decimal.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\section{La pregunta}
+% =====================================================================
+
+Un actuario conoce la media (y quizá la varianza) de una pérdida $X\ge0$. Además sabe, por la física del riesgo, que la ley es \textbf{DFR}: la tasa de falla $\lambda(x)=f(x)/\bar F(x)$ es decreciente. Es el caso típico de las mezclas de exponenciales: cuanto más tiempo sobrevive algo, menos probable es que falle ya. ¿Cuánto puede valer, como máximo y como mínimo, un RVaR
+\[
+\RVaR_{\alpha,\beta}(X)=\frac{1}{\beta-\alpha}\int_\alpha^\beta \VaR_u(X)\,du\ ?
+\]
+Su, Hu y Zou~\cite{SHZ2025} lo resolvieron para tasa de falla \emph{creciente} (IFR). En sus conclusiones preguntan qué pasa con DFR. Este apunte da la respuesta para $\beta<1$ (y el sup también para $\beta=1$).
+
+Normalizamos la media a $1$, porque RVaR es positivamente homogéneo. Escribimos $y_u=-\ln(1-u)$, que es el cuantil de $\Exp(1)$, y
+\[
+\kappa=\RVaR_{\alpha,\beta}(\Exp(1))=\frac{(1-\alpha)(1+y_\alpha)-(1-\beta)(1+y_\beta)}{\beta-\alpha}.
+\]
+Siempre vale $y_\alpha\le\kappa\le 1+y_\alpha$: el RVaR queda entre el VaR y el TVaR.
+
+\begin{conexion}[Dos convenciones]
+Si se exige densidad (Def.~2.1 de~\cite{SHZ2025}), algunos extremos no se alcanzan. En la convención de Barlow--Proschan, que admite un átomo en $0$, sí se alcanzan, y los valores son los mismos. Decimos en cada caso cuál vale.
+\end{conexion}
+
+% =====================================================================
+\section{La idea central: todo es una transformación de la exponencial}
+% =====================================================================
+
+Sea $\Lambda=-\ln\bar F$ la tasa acumulada. DFR equivale a $\Lambda$ cóncava. Si $Y\sim\Exp(1)$, entonces $X\overset{d}{=}g(Y)$ con $g=\Lambda^{-1}$ \textbf{convexa}, no decreciente y $g(0)=0$. Llamamos $\K$ a esa clase de funciones.
+
+\begin{idea}
+Toda $g$ convexa con $g(0)=0$ es una \emph{suma de rampas}: $g(y)=\int(y-c)_+\,\nu(dc)$ con $\nu\ge0$. La media y el RVaR son \emph{lineales} en $g$, porque el cuantil de $g(Y)$ es $g(y_u)$. Entonces optimizar sobre las leyes DFR es optimizar una función lineal sobre un cono, y el óptimo está en un rayo, es decir en una sola rampa.
+\end{idea}
+
+Con $\E(Y-c)_+=e^{-c}$, una rampa normalizada $e^c(Y-c)_+$ tiene media $1$. Su ley es un átomo $1-e^{-c}$ en $0$ más una exponencial de media $e^c$. Su RVaR es
+\[
+r(c)=\begin{cases}e^c(\kappa-c), & c\le y_\alpha,\\ \dfrac{1-(1-\beta)(y_\beta-c+1)e^c}{\beta-\alpha}, & y_\alpha\le c<y_\beta,\\ 0, & c\ge y_\beta.\end{cases}
+\]
+Toda ley DFR con media $1$ tiene RVaR igual a un promedio de $r$.
+
+% =====================================================================
+\section{Sólo la media}
+% =====================================================================
+
+\begin{teorema}[revisado]\label{t:media}
+Sobre las leyes DFR con media $1$:
+\begin{itemize}
+\item $\sup\RVaR_{\alpha,\beta}=\kappa$ si $\kappa\le1$, alcanzado por $\Exp(1)$.
+\item $\sup\RVaR_{\alpha,\beta}=e^{\kappa-1}$ si $\kappa\ge1$, alcanzado por $(1-p)\delta_0+p\,\Exp(\text{media }1/p)$ con $p=e^{1-\kappa}$ (sólo con átomo en $0$).
+\item El inf es $0$ si $\beta<1$, y $1+y_\alpha$ si $\beta=1$.
+\end{itemize}
+\end{teorema}
+
+\begin{proof}
+Como RVaR es un promedio de $r$, el sup es $\max r$. En $[0,y_\alpha]$ vale $r'(c)=e^c(\kappa-1-c)$, así que el máximo está en $c^*=(\kappa-1)_+$ y vale $e^{c^*}(\kappa-c^*)$. Después de $y_\alpha$, $r$ decrece.
+\end{proof}
+
+\begin{obs}
+Con $\beta\downarrow\alpha$ se recupera la cota clásica de Barlow y Marshall~\cite{BM1964a} para el VaR. Con $\beta=1$ sale la cota trivial $1/(1-\alpha)$ del TVaR. Las piezas son clásicas. Lo nuevo es la forma cerrada para $0<\alpha<\beta<1$.
+\end{obs}
+
+% =====================================================================
+\section{Media y segundo momento}
+% =====================================================================
+
+Ahora fijamos también $\E X^2=m_2$. Para DFR con media $1$ vale $m_2\ge2$, con igualdad sólo en $\Exp(1)$ (el coeficiente de variación es $\ge1$). La restricción es cuadrática:
+\[
+\E g(Y)^2=\iint e^{-\max(c,d)}\bigl(2+|c-d|\bigr)\,\nu(dc)\,\nu(dd),
+\]
+así que ya no alcanza con una rampa. Lo que pasa es que alcanza con \textbf{una rampa más una pendiente en el origen}:
+\[
+g_{c,u}(y)=(1-u)\,y+u\,e^c(y-c)_+,\qquad \E g_{c,u}^2=2+2cu+2u^2(e^c-1-c).
+\]
+Si $0<u<1$, $g_{c,u}(Y)$ tiene densidad y una tasa de falla de \textbf{dos escalones}: vale $1/(1-u)$ y después baja a $1/(1-u+ue^c)$.
+
+\begin{teorema}[revisado]\label{t:mv}
+Sean $0\le\alpha<\beta<1$ y $m_2>2$. El sup $V(m_2)$ tiene tres regímenes:
+\begin{enumerate}
+\item Si $m_2\ge 2e^{\kappa-1}$ (o $\kappa\le1$), la varianza no importa y $V=\max(\kappa,e^{\kappa-1})$. Con $\E X^2=m_2$ exacto no se alcanza.
+\item Si $\max(2,2e^{\kappa-2})\le m_2\le 2e^{\kappa-1}$:
+\[
+V(m_2)=\frac{m_2}{2}\Bigl(\kappa-\ln\frac{m_2}{2}\Bigr),
+\]
+con extremo átomo + exponencial, $p=2/m_2$.
+\item Si $\kappa>2$ y $m_2<2e^{\kappa-2}$: el extremo es $g_{c,\bar u(c)}$ con $c\in(\kappa-2,\kappa-1)$, y $V=\kappa+\bar u(c)\,D(c)$, donde $D(c)=e^c(\kappa-c)-\kappa$ y
+\[
+\bar u(c)=\frac{cD'(c)-D(c)}{D(c)(e^c-1)-2D'(c)(e^c-1-c)},
+\]
+y $c$ resuelve $\E g_{c,\bar u(c)}^2=m_2$.
+\end{enumerate}
+\end{teorema}
+
+\begin{idea}[: por qué un solo quiebre]
+Las condiciones de Kuhn--Tucker dicen que una función $\psi(c)$ es $\le0$ en todos lados y vale $0$ donde $g$ tiene quiebres. Su segunda derivada es $e^{-c}\varphi(c)$ con $\varphi=\mathbf 1_{(y_\alpha,y_\beta)}/(\beta-\alpha)-\lambda-2\eta g(c)$. Como $g$ crece, $\varphi$ decrece en cada tramo: $\psi$ es primero convexa y después cóncava. Una función cóncava sólo puede tocar su máximo en un punto. Así que hay a lo sumo un quiebre interior, y además tiene que estar antes de $y_\alpha$.
+\end{idea}
+
+\begin{proposicion}[sin revisión]\label{p:unica}
+En el régimen 3, la ecuación $\E g_{c,\bar u(c)}^2=m_2$ tiene una única raíz.
+\end{proposicion}
+
+\begin{proof}[Idea]
+Cada punto de la rama tiene un certificado de Kuhn--Tucker, y el maximizador es único por la igualdad en Cauchy--Schwarz. Si dos $c$ dieran el mismo $m_2$, habría dos maximizadores.
+\end{proof}
+
+\begin{teorema}[sin revisión]\label{t:inf}
+El inf $W(m_2)$ con media $1$ y segundo momento $m_2$ ($\beta<1$) vale $0$ si y sólo si $m_2\ge 2/(1-\beta)$. Si $m_2$ es menor, el minimizador es también $g_{c,u}$, ahora con el quiebre dentro del tramo del RVaR, en $[y_\beta-1,y_\beta)$.
+\end{teorema}
+
+\begin{proof}[Idea de por qué no es $0$]
+Para que el RVaR valga $0$ hace falta un átomo $q\ge\beta$ en $0$. Por la falta de memoria, lo que queda es DFR con media $1/(1-q)$, así que $m_2\ge 2/(1-q)\ge 2/(1-\beta)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[apunte, width=0.8\textwidth, height=6cm, xmode=log, xlabel={$m_2$ (escala log)}, ylabel={RVaR$_{0.9,0.99}$},
+  legend pos=north west, xmin=2, xmax=200, ymin=0, ymax=8.5]
+\addplot[cuno, thick] coordinates {(2.020,3.0725) (2.686,3.7703) (3.352,4.3053) (4.018,4.7577) (4.684,5.1574) (5.350,5.5196) (6.016,5.8518) (6.681,6.1488) (7.347,6.4126) (8.013,6.6462) (8.679,6.8521) (9.345,7.0324) (10.011,7.1889) (10.677,7.3233) (11.343,7.4370) (12.009,7.5310) (12.675,7.6066) (13.341,7.6647) (14.007,7.7062) (14.673,7.7318) (15.339,7.7423) (16.004,7.7426) (16.670,7.7426) (17.336,7.7426) (18.002,7.7426) (18.668,7.7426) (19.334,7.7426) (20.000,7.7426) (22.000,7.7426) (31.368,7.7426) (40.737,7.7426) (50.105,7.7426) (59.474,7.7426) (68.842,7.7426) (78.211,7.7426) (87.579,7.7426) (96.947,7.7426) (106.316,7.7426) (115.684,7.7426) (125.053,7.7426) (134.421,7.7426) (143.789,7.7426) (153.158,7.7426) (162.526,7.7426) (171.895,7.7426) (181.263,7.7426) (190.632,7.7426) (200.000,7.7426)};
+\addlegendentry{sup $V(m_2)$}
+\addplot[ctres, thick] coordinates {(2.020,3.0403) (2.686,2.9199) (3.352,2.8471) (4.018,2.7897) (4.684,2.7407) (5.350,2.6972) (6.016,2.6578) (6.681,2.6214) (7.347,2.5874) (8.013,2.5555) (8.679,2.5252) (9.345,2.4964) (10.011,2.4689) (10.677,2.4424) (11.343,2.4170) (12.009,2.3924) (12.675,2.3686) (13.341,2.3456) (14.007,2.3232) (14.673,2.3014) (15.339,2.2801) (16.004,2.2594) (16.670,2.2392) (17.336,2.2194) (18.002,2.2000) (18.668,2.1811) (19.334,2.1625) (20.000,2.1442) (22.000,2.0914) (31.368,1.8731) (40.737,1.6875) (50.105,1.5232) (59.474,1.3743) (68.842,1.2370) (78.211,1.1091) (87.579,0.9888) (96.947,0.8749) (106.316,0.7665) (115.684,0.6628) (125.053,0.5634) (134.421,0.4676) (143.789,0.3752) (153.158,0.2858) (162.526,0.1991) (171.895,0.1152) (181.263,0.0504) (190.632,0.0124) (200.000,0.0000)};
+\addlegendentry{inf $W(m_2)$}
+\addplot[cgris, dashed] coordinates {(2,3.0467) (200,3.0467)};
+\addlegendentry{$\kappa=\RVaR(\Exp(1))$}
+\draw[cgris, densely dotted] (axis cs:5.697,0) -- (axis cs:5.697,8.5);
+\draw[cgris, densely dotted] (axis cs:15.485,0) -- (axis cs:15.485,8.5);
+\node[font=\scriptsize, cgris] at (axis cs:3.3,7.9) {mixto};
+\node[font=\scriptsize, cgris] at (axis cs:9.4,7.9) {$u=1$};
+\node[font=\scriptsize, cgris] at (axis cs:45,7.9) {sólo media};
+\end{axis}
+\end{tikzpicture}
+\caption{Sup e inf de $\RVaR_{0.9,0.99}$ bajo DFR con media $1$ y segundo momento $m_2$. Las líneas punteadas son los cambios de régimen del sup, en $2e^{\kappa-2}$ y $2e^{\kappa-1}$. El inf llega a $0$ en $m_2=2/(1-\beta)=200$.}
+\end{figure}
+
+\begin{corolario}[sin revisión]
+Con $\beta=1$ (TVaR), el Teorema~\ref{t:mv} vale con $\kappa=1+y_\alpha$. El inf es $1+y_\alpha$, y no se alcanza si $m_2>2$.
+\end{corolario}
+
+% =====================================================================
+\section{Espejo con IFR y lo que queda abierto}
+% =====================================================================
+
+\begin{conexion}[IFR $\leftrightarrow$ DFR]
+Para IFR, Su, Hu y Zou reducen todo a dos familias de un parámetro: tasas de falla de dos escalones (crecientes) y exponenciales demoradas. Para DFR aparecen los espejos: tasas de dos escalones \emph{decrecientes} (régimen 3) y el átomo en $0$ en lugar de la demora (régimen 2). La diferencia es que en DFR dos de los tres regímenes tienen forma cerrada.
+\end{conexion}
+
+\begin{problema}
+Probar las condiciones de régimen del inf (por ahora verificadas numéricamente), incluido el caso $\alpha=0$.
+\end{problema}
+
+\begin{problema}
+DFRA y otras nociones de envejecimiento. Para DFRA el cono está generado por $y\mathbf 1\{y\ge c\}$, con saltos.
+\end{problema}
+
+\begin{ejercicio}
+Verificar que $\E\bigl[(Y-c)_+(Y-d)_+\bigr]=e^{-\max(c,d)}(2+|c-d|)$ para $Y\sim\Exp(1)$, y deducir que $m_2\ge2$ para toda ley DFR con media $1$.
+\end{ejercicio}
+
+\begin{ejercicio}
+Con $(\alpha,\beta)=(0.5,0.9)$, calcular $\kappa$ y el sup con $m_2=2.5$ usando el régimen 2. (Respuesta: $\kappa\approx1.2908$, $V\approx1.3346$.)
+\end{ejercicio}
+
+{\small
+\begin{thebibliography}{9}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
+
+\bibitem[Barlow y Marshall(1964a)]{BM1964a}
+Richard E. Barlow y Albert W. Marshall.
+\newblock Bounds for distributions with monotone hazard rate, {I}.
+\newblock \emph{The Annals of Mathematical Statistics}, 35(3):1234--1257, 1964.
+\newblock \doi{10.1214/aoms/1177703281}.
+
+\bibitem[Barlow y Marshall(1964b)]{BM1964b}
+Richard E. Barlow y Albert W. Marshall.
+\newblock Bounds for distributions with monotone hazard rate, {II}.
+\newblock \emph{The Annals of Mathematical Statistics}, 35(3):1258--1274, 1964.
+\newblock \doi{10.1214/aoms/1177703282}.
+
+\bibitem[Su et~al.(2025)]{SHZ2025}
+Yuting Su, Taizhong Hu y Zhenfeng Zou.
+\newblock Extreme-case Range Value-at-Risk under Increasing Failure Rate.
+\newblock arXiv:2506.23073 v1, 2025.
+\newblock \doi{10.48550/arXiv.2506.23073}.
+\end{thebibliography}
+}
+
+\end{document}
