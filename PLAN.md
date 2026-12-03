@@ -719,3 +719,7 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   4. Revisar el caso α = 1 con una fórmula integral propia, sin scipy.
 - **Prioridad.** Alta: refuta una conjetura publicada en 2025 en ASTIN, con un cálculo reproducible; falta sólo el certificado riguroso. Scripts: `muller_q2.py`, `muller_q2c.py`, `muller_chk.py`, `muller_chk2.py`, `muller_scan.py` y `muller_scan1.py` en `proyectos/relevamientos/radar/`.
 - 2026-12-03: **Chequeo Zenodo de R30 (Doumas).** API pública: título, autor, "coupon collector", "alternating binomial sums", "collecting processes", y subidas de Z. He con coupon, collector, Doumas o Stirling. No hay nada sobre la conjetura de Doumas: los 9 registros de He con esas palabras son de combinatoria de permutaciones y particiones. El único antecedente sigue siendo Giam, SPL 236 (2026) 110790, que no pudimos leer.
+- 2026-12-03: **R32 → Proyecto 30** (`30-estables-super-cauchy`). Fuente verificada. Las dos conjeturas de la Sección 4 de Müller (ASTIN 2025) quedan **refutadas** [D, asistido por computadora, sin revisión]:
+  - Z_{24/25} (y Z_{97/100}) no es super Cauchy: K = −cot(πG) no es cóncava en tres puntos, con intervalos sobre la serie convergente.
+  - S(1,1) no es super Cauchy: Riemann monótono con intervalos. Entonces S(1,β) no crece en ≤_skew con β.
+  - Umbral α* ≈ 0,9553441 [N]. Lévy (α = 1/2) super Cauchy [D]. Para α ≤ 1/2, reducción a (M) "moda ≤ mediana de log Z" (Simon 2011, MSU) [D], con (M) verificada numéricamente.
