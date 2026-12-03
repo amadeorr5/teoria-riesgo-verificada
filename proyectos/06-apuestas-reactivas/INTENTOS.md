@@ -84,3 +84,17 @@
 - Lema 7 (PRUEBA §5), probado: τ(A) ≤ C′A^{−s}, s = log₂(q/p), por una desigualdad funcional para δ(u) = V(1) − V(1−u). `exp10` lo confirma con holgura (constante real ~0,2–0,8, contra C′ ~5–10).
 - La cota puntual v_a ≲ a^{−1−s} sigue pendiente. La heurística está escrita: v_a ≈ (p/2q)·v_{a/2} en promedio de paridad.
 - **Cota puntual: lo que da una inducción directa (esbozo, no probado en detalle).** Separando por paridad, V_o = tVV_e y V_e = 1/(1 − t²yV²), así que v_{2b+1} = tΣ_{i+j=b} v_i v_{2j} y v_{2b} = tΣ_{i+j=b−1} v_i v_{2j+1}. Una inducción v_a ≤ K(a+1)^{−γ} se puede intentar con constantes separadas por paridad y la cola del Lema 7 para los términos intermedios. Con el máximo de las dos constantes en el índice mitad, se cierra sólo si 2^γ < (1−p²)²/(pq(1+p²)): por ejemplo γ < 0,90 en p = 0,49. Eso queda por debajo del exponente verdadero 1 + s. Además, para una supersolución con cola φ ~ c^{−β} (β > log₂(1/q) ≈ 1) hace falta γ > 1. **Conclusión:** la inducción directa no alcanza cerca de 1/2. Hay que promediar la paridad a lo largo de las mitades sucesivas, en un argumento por bloques diádicos, en vez de tomar el máximo. Queda pendiente.
+
+## Intento 10 (2026-12-02): pedido del coordinador (B para j ≥ 1, cota puntual, bajar p*)
+- **Bajar p* con el certificado: no es posible por debajo de ≈ 0,4992.** El certificado acota N(2^k) por debajo, y N(2^k) ≤ g. En p = 0,499, g ≥ 0,9795 con F = 1280. Los incrementos por duplicación de F son 0,032 (de 320 a 640) y 0,0114 (de 640 a 1280), con razón 0,36, lo que extrapola a g(0,499) ≈ 0,986 < 1. Para 0,498 la tabla da todavía menos (0,926 con F = 640).
+  - Con la Conjetura A, sup N = g < 1 ahí, y ningún certificado de este tipo puede llegar a 0,499 o 0,498. Para eso habría que usar z que no sean potencias de 2, y la Conjetura B dice que no ayudan.
+  - Lo único alcanzable sería p ≈ 0,4992. g(0,4992) ≥ 0,99393 con F = 1280, sin saturar, y no está claro que pase 1.
+  - Costo de F = 2560: 757.322 estados y 2,50·10⁸ entradas, unas 4,1 veces lo de F = 1280. En punto flotante (exploratorio) serían ~2–3 h; el certificado entero, ~5–6 h para ~15–20 mil iteraciones, con ~6 GB de RAM.
+  - **No se corrió.** Queda a decisión del coordinador.
+- **Conjetura B para j ≥ 1:** reformulación exacta (Lema 12: B_j ⟺ D_jP ≥ 0) y condición suficiente H_j = D_jV ≥ 0 (Corolario 13), con fórmula cerrada.
+  - Numéricamente H_j ≥ 0 en todo lo calculado (exp14–15), con un margen que parece tender a ≈ 0,035 en t = 1/4.
+  - El primer intento con FFT (exp13) mostró negativos en t = 0,1, pero eran ruido numérico; las convoluciones directas los eliminan.
+  - Abierto: probar H_j ≥ 0.
+- **Cota puntual por bloques diádicos:** reducida a una desigualdad de Harnack (Lema 14), que vale numéricamente con c ≈ 0,45 (exp17).
+  - La monotonía por paridad, que daría la cota directamente, es falsa (exp16).
+  - Abierto: probar Harnack.

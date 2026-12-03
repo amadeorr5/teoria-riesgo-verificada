@@ -76,3 +76,28 @@ Ahora 2p/q > 1 y 2^m ≤ 1/u, así que la suma es ≤ (2p/q)^m/(2p/q − 1) y (p
 **Teorema 11 (asistido por computadora, aritmética entera exacta).** Para p = 0,4993, N(2^{10301}) ≥ 1,00159 > 1. Por lo tanto p* < 0,4993.
 *Prueba.* §3 (cadena de acarreos) y la construcción de `certificado/comun.py` dan una cota inferior de N(2^{r+1}): todas las entradas y la fuente son cotas inferiores enteras en escala 2⁻⁴⁸, la iteración usa pisos monótonos y la banda sólo descarta términos ≥ 0. `genera.py` calcula esa cota en forma exacta y `verifica.py` la recalcula de forma independiente (ver INTENTOS, intento 7). □
 *Estado:* certificado por cómputo, no formalizado en Lean.
+
+## 8. Conjetura B para todo j: reformulación y condición suficiente
+Notación: para una serie f, f(x) = f_e(x²) + x f_o(x²). Sean π_0 = 1, E_j = (π_j V)_e, O_j = (π_j V)_o, π_{j+1} = E_j (son series ≥ 0), y D_j = E_j − O_j.
+
+**Lema 12.** Para todo w ≥ 0, N(2^{j+1}w) = (E_jP)(w) y N(2^{j+1}w + 2^j) = (O_jP)(w), donde P = Σ_y N(y)x^y. Por lo tanto **B_j ⟺ D_j·P ≥ 0 coeficiente a coeficiente**.
+*Prueba.* De P(x) = V(x)P(x²) se obtiene Σ_y N(2^jy)x^y = π_j(x)P(x), por inducción en j. En efecto, extraer los múltiplos de 2 en π_jVP(x²) = (π_jV)P(x²) da (π_jV)_e·P. Por la misma cuenta, las posiciones impares dan (π_jV)_o·P. □ (Chequeo `exp13`: error 10⁻¹⁶.)
+
+**Corolario 13 (condición suficiente).** Como D_jP = (D_jV)P(x²) y P ≥ 0, alcanza con **H_j := D_j·V ≥ 0 coeficiente a coeficiente**. Explícitamente, si a = (π_j)_e y b = (π_j)_o, entonces H_j = V_e·V·[a(1 − tV) − b(1 − t y V)] (se usa V_o = tVV_e). Para j = 0 queda H_0 = V_e·V·(1 − tV). La condición más simple V(1 − tV) ≥ 0 falla en t = 0,249 (exp12), pero el factor V_e la corrige.
+*Numérico* (`exp14`, `exp15`, convoluciones directas, sin FFT):
+- H_j ≥ 0 para todos los coeficientes a < 4096 y j ≤ 7, en t ∈ {0,05; 0,1; 0,15; 0,2; 0,24; 0,249; 1/4}.
+- Con a < 2048, también para j ≤ 24 en t = 0,2499 y t = 1/4.
+- El margen relativo min H_j/(E_jV) en t = 1/4 decrece con j: 0,206; 0,135; 0,101; …; 0,0367 en j = 24. Los incrementos bajan con razón ≈ 0,85, lo que sugiere un límite ≈ 0,035 > 0.
+- El mínimo cae en índices 2^k − 2 y baja apenas al agrandar el rango (0,2058 → 0,2035 de a < 2048 a a < 4096).
+- **Conjetura B″: H_j ≥ 0 para todo j y t ≤ 1/4.** Implica B, y por lo tanto la A.
+
+**Qué falta.** Una prueba de H_j ≥ 0. Es una desigualdad de coeficientes de series algebraico-funcionales, sin restas entre índices distintos, lo que la vuelve más tratable que B. Al final de un rango finito, los coeficientes positivos de H_j se pueden certificar con aritmética exacta. Para la cola hace falta asintótica.
+
+## 9. Cota puntual de v: reducción a una desigualdad de Harnack
+**Lema 14.** Supongamos (Harnack) que existe c > 0 con v_{a′} ≥ c·v_a para todo a ≥ 2 y a/2 ≤ a′ ≤ a. Entonces, si 1/3 < p < 1/2, v_a ≤ (2^{1+s}C′/c)·a^{−1−s}.
+*Prueba.* τ(⌈a/2⌉) ≥ Σ_{a/2≤a′≤a} v_{a′} ≥ (a/2)·c·v_a. Se aplica el Lema 7. □
+*Numérico* (`exp16`, `exp17`):
+- v **no** es monótona en cada clase de paridad: v_{a+2} > v_a en la mitad de los índices, con cociente ≤ 1,374 para a ≥ 10.
+- Harnack sí se cumple: el mínimo de c(a) = min_{a/2≤a′≤a} v_{a′}/v_a por bloque diádico es 0,45–0,63 en p ∈ {0,4; 0,45; 0,49; 0,499}, para a < 2¹⁵.
+- En p = 0,4 baja muy despacio (0,4497 en el último bloque); en p ≥ 0,45 sube.
+- Probar Harnack desde v_{2b+1} = tΣ v_iv_{2j} y v_{2b} = tΣ v_iv_{2j+1} queda pendiente.
