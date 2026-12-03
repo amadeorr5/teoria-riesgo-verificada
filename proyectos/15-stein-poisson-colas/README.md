@@ -56,3 +56,4 @@ Y ~ Poisson(λ), h = 1[k,∞), y f es la solución de Stein λf(j+1) − jf(j) =
 ## Fuentes
 - Q. Liu, A. Xia, *On moderate deviations in Poisson approximation*, J. Appl. Probab. 57(3) (2020) 1005–1027, arXiv:1906.10016, §4.
 - Y. Lu, Y. Tan, C. H. Xia, *Relative Error of Scaled Poisson Approximation for Tail Distributions via Stein's Method*, MCAP (2026), arXiv:1810.04300, §2.4.
+- P. Flajolet, P. Grabner, P. Kirschenhofer, H. Prodinger, *On Ramanujan's Q-function*, J. Comput. Appl. Math. 58 (1995) 103–116. **Cotejado el 03/12/2026** en la fuente TeX del preprint (`ramanuja.tex`, enlazada desde https://www.finanz.math.tugraz.at/~prodinger/abs_97.htm): es el **Teorema 2** (§4), θ = 1/3 + 4/(135(n+k)) con k entre 8/45 y 2/21, para todo n ≥ 0, con la misma definición de θ que usamos. No se cotejó la versión de revista (la numeración podría diferir).

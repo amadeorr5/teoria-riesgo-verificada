@@ -28,14 +28,14 @@
 \begin{document}
 
 \begin{abstract}
-For $Y\sim\mathrm{Poisson}(\lambda)$ and the tail indicator $h=\mathbf 1_{[k,\infty)}$, Liu and Xia compared the increments of the Stein solution to the left and to the right of $k$, through two constants $C_1^-(\lambda,k)$ and $C_1^+(\lambda,k)$. They conjectured that $C_1^->C_1^+$ for all $k>\lambda$, with a gap that grows exponentially in $k-\lambda$. We show that the first part fails: for $\lambda=3/2$ and $k=2$, $C_1^-=4/9<C_1^+$. The inequality reduces to $e^{3}<(50/11)^2$, and we certify the counterexample in Lean~4 with Mathlib. We then prove the corrected statement $C_1^->C_1^+$ for every $\lambda>0$ and every integer $k\ge\lambda+1$. In the remaining strip $k=\lceil\lambda\rceil$ we locate the failure exactly. For $2\le k\le200$ the inequality holds if and only if $k-\lambda>c_k$, where $c_k$ is a unique zero certified by interval arithmetic. As $k\to\infty$, $c_k\to(3\pi-4)/(6\pi-12)\approx0.79199$, with first-order correction $-0.22837/\sqrt k$. The proofs combine a reformulation as a lower bound on a Poisson Mills ratio, the classical bounds of Szeg\H{o} and Watson on Ramanujan's $\theta_n$, the refinement of Flajolet, Grabner, Kirschenhofer and Prodinger, and interval-arithmetic certificates computed in Python. We do not address the exponential-gap part of the conjecture.
+For $Y\sim\mathrm{Poisson}(\lambda)$ and the tail indicator $h=\mathbf 1_{[k,\infty)}$, Liu and Xia compared the increments of the Stein solution to the left and to the right of $k$, through two constants $C_1^-(\lambda,k)$ and $C_1^+(\lambda,k)$. They conjectured that $C_1^->C_1^+$ for all $k>\lambda$, with a gap that grows exponentially in $k-\lambda$. We show that the first part fails: for $\lambda=3/2$ and $k=2$, $C_1^-=4/9<C_1^+$. The inequality reduces to $e^{3}<(50/11)^2$, and we certify the counterexample in Lean~4 with Mathlib. We then prove the corrected statement $C_1^->C_1^+$ for every $\lambda>0$ and every integer $k\ge\lambda+1$. In the remaining strip $k=\lceil\lambda\rceil$ we locate the failure exactly. For $2\le k\le200$ the inequality holds if and only if $k-\lambda>c_k$, where $c_k$ is a unique zero certified by interval arithmetic. As $k\to\infty$, every zero in the strip (we denote any of them by $c_k$ for $k>200$) tends to $(3\pi-4)/(6\pi-12)\approx0.79199$; assuming uniqueness, the first-order correction is $-0.22837/\sqrt k$. The proofs combine a reformulation as a lower bound on a Poisson Mills ratio, the classical bounds of Szeg\H{o} and Watson on Ramanujan's $\theta_n$, the refinement of Flajolet, Grabner, Kirschenhofer and Prodinger, and interval-arithmetic certificates computed in Python. We do not address the exponential-gap part of the conjecture.
 \end{abstract}
 
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{DRAFT pending the author's reading.} The results were checked in three internal review rounds. Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. The statements of Liu and Xia and of Lu, Tan and Xia were checked against their arXiv versions (arXiv:1906.10016 and arXiv:1810.04300), not against the journal versions. The statement of Flajolet et al.\ was checked against the authors' \TeX{} source. Open items for the author: (i) confirm that the survey by Novak (Probab.\ Surveys 23, 2026) does not already discuss the conjecture; (ii) decide whether to mention that commented-out drafts in the \LaTeX{} source of arXiv:1810.04300v2 already suspected the conjecture (they contain no counterexample and are unpublished material).}}
+\textbf{DRAFT pending the author's reading.} The results were checked in three internal review rounds. Bibliographic data were exported from DOI metadata and arXiv on 3 December 2026. The statements of Liu and Xia and of Lu, Tan and Xia were checked against their arXiv versions (arXiv:1906.10016 and arXiv:1810.04300), not against the journal versions. The statement of Flajolet et al.\ (Theorem~2) was checked on 3 December 2026 against the authors' preprint \TeX{} source (file \texttt{ramanuja.tex} on H.~Prodinger's web page), not against the journal version. Open items for the author: (i) confirm that the survey by Novak (Probab.\ Surveys 23, 2026) does not already discuss the conjecture; (ii) decide whether to mention that commented-out drafts in the \LaTeX{} source of arXiv:1810.04300v2 already suspected the conjecture (they contain no counterexample and are unpublished material).}}
 \end{center}
 
 \section{Introduction}
@@ -65,7 +65,7 @@ Lu, Tan and Xia \cite{LTX2026} proved the inequality for $k\ge(\lambda+1)+\sqrt{
 \begin{enumerate}[leftmargin=*]
 \item \textbf{Counterexample} (Proposition~\ref{prop:counter}): $\lambda=3/2$, $k=2$, with $C_1^-=4/9<C_1^+=0.4706\ldots$. It is certified in Lean.
 \item \textbf{Corrected conjecture} (Theorem~\ref{thm:corrected}): $C_1^->C_1^+$ for all $\lambda>0$ and all integers $k\ge\lambda+1$.
-\item \textbf{Exact boundary in the strip $k=\lceil\lambda\rceil$} (Proposition~\ref{prop:boundary} and Theorem~\ref{thm:limit}). For $2\le k\le200$, $C_1^->C_1^+$ if and only if $k-\lambda>c_k$. Moreover $c_k\to c_\infty=(3\pi-4)/(6\pi-12)$ and $c_k=c_\infty-A/\sqrt k+O(1/k)$ with $A=0.228367\ldots$.
+\item \textbf{Exact boundary in the strip $k=\lceil\lambda\rceil$} (Proposition~\ref{prop:boundary} and Theorem~\ref{thm:limit}). For $2\le k\le200$, $C_1^->C_1^+$ if and only if $k-\lambda>c_k$. Moreover $c_k\to c_\infty=(3\pi-4)/(6\pi-12)$, where for $k>200$ $c_k$ denotes any zero of $G(\cdot,k)$ in $(k-1,k)$; if the zero is unique, $c_k=c_\infty-A/\sqrt k+O(1/k)$ with $A=0.228367\ldots$.
 \end{enumerate}
 To our knowledge no counterexample to Conjecture~\ref{conj:LX} has been published. We found none in the papers citing \cite{LiuXia2020}, but see the box above.
 
@@ -166,7 +166,7 @@ C_1^-(\lambda,k)>C_1^+(\lambda,k)\iff k-\lambda>c_k .
 The proof is an interval certificate: 199 values of $k$, about $2\cdot10^5$ boxes. It encloses $G/m^2$ and its $\lambda$-derivative and checks the sign of $G$ outside a $10^{-25}$-neighbourhood of $\lambda_k^*$ and $\partial_\lambda(G/m^2)<0$ inside it. Values, rounded to five digits: $c_2=0.60245$, $c_3=0.64233$, $c_5=0.67991$, $c_{10}=0.71524$, $c_{20}=0.73883$, $c_{40}=0.75489$, $c_{100}=0.76878$, $c_{200}=0.77566$.
 
 \begin{theorem}\label{thm:limit}
-Let $c_\infty=(3\pi-4)/(6\pi-12)=0.791989\ldots$. For every $\epsilon>0$ there is $K$ such that, for $k\ge K$ and $\lambda\in(k-1,k)$: if $k-\lambda\ge c_\infty+\epsilon$ then $C_1^->C_1^+$, and if $k-\lambda\le c_\infty-\epsilon$ then $C_1^-<C_1^+$. In particular $c_k\to c_\infty$.
+Let $c_\infty=(3\pi-4)/(6\pi-12)=0.791989\ldots$. For every $\epsilon>0$ there is $K$ such that, for $k\ge K$ and $\lambda\in(k-1,k)$: if $k-\lambda\ge c_\infty+\epsilon$ then $C_1^->C_1^+$, and if $k-\lambda\le c_\infty-\epsilon$ then $C_1^-<C_1^+$. In particular $G(\cdot,k)$ has a zero in $(k-1,k)$ for large $k$, and if $c_k$ denotes any such zero (for $k\le200$ it is the unique zero of Proposition~\ref{prop:boundary}) then $c_k\to c_\infty$.
 \end{theorem}
 \begin{proof}[Outline]
 By Stirling, $\lambda m^2=1/(2\pi)+O(1/\lambda)$, uniformly in $t\in[-1,0]$. Writing $a=\tfrac12+m\alpha$, the refinement of Flajolet, Grabner, Kirschenhofer and Prodinger \cite[Theorem~2]{FGKP1995},
@@ -180,14 +180,14 @@ gives $\alpha=\tfrac23+t+o(1)$. The Szeg\H{o}--Watson bounds alone are not enoug
 and $f$ is increasing with its zero at $1+t=c_\infty$.
 \end{proof}
 
-\emph{First-order term.} Since $\theta_n-\tfrac13=O(1/n)$, the next term shifts the zero:
+\emph{First-order term.} Since $\theta_n-\tfrac13=O(1/n)$, the next term shifts the zero; here we assume that $c_k$ is the unique zero in $(k-1,k)$, which is proved only for $k\le200$:
 \[
 c_k=c_\infty-\frac{A}{\sqrt k}+O\Bigl(\frac1k\Bigr),\qquad A=\frac{\pi(3\pi-8)}{6\sqrt{2\pi}\,(\pi-2)^2}=0.228367\ldots .
 \]
 Numerically, $\sqrt k\,(c_\infty-c_k)=0.2680$, $0.2427$, $0.2346$, $0.2321$, $0.2295$, $0.2287$ and $0.22840$ for $k=2$, $10$, $40$, $100$, $10^3$, $10^4$ and $10^6$.
 
 \begin{remark}
-Uniqueness of the zero and $c_k<c_\infty$ for $k>200$ are supported numerically but not proved. If they hold, Conjecture~\ref{conj:LX} holds whenever $k-\lambda\ge c_\infty$ and fails whenever $k-\lambda\le c_2=0.6024\ldots$ with $k=\lceil\lambda\rceil$.
+Uniqueness of the zero, $c_k<c_\infty$ and $c_k\ge c_2$ for $k>200$ are supported numerically but not proved. If they hold, Conjecture~\ref{conj:LX} holds whenever $k-\lambda\ge c_\infty$ and fails whenever $k-\lambda\le c_2=0.6024\ldots$ with $k=\lceil\lambda\rceil$.
 \end{remark}
 
 \section{Methods and computer-assisted parts}\label{sec:methods}
@@ -223,7 +223,7 @@ Both files compile without \texttt{sorry}, and \texttt{\#print axioms} reports o
 \end{enumerate}
 
 \section*{AI use declaration}
-The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out computations and checks: symbolic manipulations, numerical exploration, the interval-arithmetic scripts listed in Section~\ref{sec:methods}, and the Lean formalisation. All results, proofs and references were reviewed by the author, who takes full responsibility for the content. The AI is not an author of this work.
+The author used AI tools (Anthropic's Claude) during this research to explore ideas, to search the literature, and to carry out computations and checks: symbolic manipulations, numerical exploration, the interval-arithmetic scripts listed in Section~\ref{sec:methods}, and the Lean formalisation. All results, proofs and references will be reviewed by the author before submission; the author takes full responsibility for the content. The AI is not an author of this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

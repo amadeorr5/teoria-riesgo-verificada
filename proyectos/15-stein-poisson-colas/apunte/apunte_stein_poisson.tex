@@ -270,7 +270,7 @@ Ramanujan definió $\theta_n$ por
 \]
 \begin{itemize}
 \item Szegő \cite{Szego1928} y Watson \cite{Watson1929} probaron que $\tfrac13<\theta_n<\tfrac12$.
-\item Flajolet, Grabner, Kirschenhofer y Prodinger \cite{FGKP1995} (Teorema 2) probaron la forma
+\item Flajolet, Grabner, Kirschenhofer y Prodinger \cite{FGKP1995} (Teorema 2; numeración cotejada el 3/12/2026 en la fuente \TeX{} del preprint, \texttt{ramanuja.tex}, en la página de Prodinger, no en la versión de revista) probaron la forma
       fina que había enunciado Ramanujan:
       \[
       \theta_n=\frac13+\frac{4}{135(n+k_n)},\qquad k_n\ \text{entre}\ \tfrac{2}{21}\ \text{y}\ \tfrac{8}{45}.
@@ -403,10 +403,11 @@ certificado por intervalos prueba que hay un único $c_k$ con
 \[
 C_1^->C_1^+\iff k-\lambda>c_k .
 \]
-Y cuando $k\to\infty$,
+Y cuando $k\to\infty$, si $c_k=k-\lambda^*$ con $\lambda^*\in(k-1,k)$ un punto donde $C_1^-=C_1^+$ (para $k>200$ la unicidad no está probada, así que vale para cualquiera de ellos),
 \[
-c_k\longrightarrow c_\infty=\frac{3\pi-4}{6\pi-12}=0.79199,\qquad c_k\approx c_\infty-\frac{0.2284}{\sqrt k}.
+c_k\longrightarrow c_\infty=\frac{3\pi-4}{6\pi-12}=0.79199,
 \]
+y, \emph{suponiendo} que el cero es único, $c_k\approx c_\infty-0.2284/\sqrt k$. Para $k>200$, la unicidad, $c_k<c_\infty$ y $c_k\ge c_2$ tienen apoyo numérico pero no están probadas.
 La prueba del límite usa Stirling y la forma fina de $\theta_n$ (FGKP): con $t=x-\lambda$,
 \[
 \frac{G}{\lambda}\approx f(t)=\frac{2t+1}{4}-\frac{t+2/3}{\pi},
