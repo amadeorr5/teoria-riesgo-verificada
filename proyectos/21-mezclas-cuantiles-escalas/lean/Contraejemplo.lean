@@ -2,7 +2,7 @@
 Proyecto 21 — Núcleo algebraico del contraejemplo a la versión (iii) de la conjetura de
 Chen–Liu–Liu–Wang (mezclas de cuantiles), con n = 2 y F = ley de U² (densidad 1/(2√x) en (0,1]).
 
-Para c ≤ min(a,1), b = 2 − a:
+Para 0 < c ≤ min(a, 2 − a), b = 2 − a (corregido; antes decía min(a,1), que está mal para a > 1):
 * máx P(X+Y = c) en D₂(F^a, F^b) = √c · (1/√a + 1/√b − √a/(√2√b) − √b/(√2√a))  (izquierda),
 * máx P(X+Y = c) en D₂(F, F)     = √c · (2 − √2)                                (derecha).
 Acá se prueba que izquierda > derecha para todo a ∈ (0,2) con a ≠ 1 (el factor √c se cancela),

@@ -5,16 +5,16 @@ Fecha: 2026-12-03. Marcas: **[D]** demostrado en papel, **[N]** numérico, **[L]
 
 ## 0. Enunciado de la fuente
 
-Chen, Liu, Liu y Wang, *Ordering and inequalities for mixtures on risk aggregation*, Math. Finance 32 (2022), doi:10.1111/mafi.12323. En arXiv:2007.12338 v2 (fuente TeX, `\label{conj4}`) es la conjetura de §7. Según He (Zenodo 2026), en la versión publicada es la Conjetura 9.1; no la leí. Texto:
+Chen, Liu, Liu y Wang, *Ordering and inequalities for mixtures on risk aggregation*, Math. Finance 32 (2022), doi:10.1111/mafi.12323. En arXiv:2007.12338 v2 (fuente TeX, `\label{conj4}`) es la Conjecture 1 de la Sección 9. Según He (Zenodo 2026), en la versión publicada es la Conjetura 9.1; no la leí. Texto:
 
 > For Λ ∈ Q_n and F ∈ M_D^n, we have D_n(F) ⊂ D_n(Λ ⊗ F). Weaker versions of this conjecture are:
 > (i) For F ∈ M_D, and λ, γ ∈ R_+^n, if γ ≺ λ, then D_n(F^{λ_1},…,F^{λ_n}) ⊂ D_n(F^{γ_1},…,F^{γ_n}).
 > (ii) For F_1,…,F_n ∈ M_D, D_n(F_1,…,F_n) ⊂ D_n(F,…,F) where F^{-1} = (1/n) Σ F_i^{-1}.
 > (iii) For F ∈ M_D and (λ_1,…,λ_n) ∈ Δ_n, D_n(F^{nλ_1},…,F^{nλ_n}) ⊂ D_n(F,…,F).
 
-Ahí, F^λ es la ley de λX con X ~ F, y M_D es la clase de leyes con densidad decreciente en su soporte. Los autores observan que "Both (i) and (ii) imply (iii)".
+Ahí, F^λ es la ley de λX con X ~ F, y M_D es la clase de leyes con densidad decreciente en su soporte. Leemos "decreciente" como **no creciente**: los ejemplos de §3 (escalonado) y §3b (uniforme) lo necesitan; el de §2 (U²) es estrictamente decreciente. Los autores observan que "Both (i) and (ii) imply (iii)".
 
-He (Zenodo, doi:10.5281/zenodo.24669508, 30/11/2026) refuta la principal y (ii) con dos leyes distintas. (i) y (iii) seguían abiertas.
+He (Zenodo, doi:10.5281/zenodo.24669508, 30/11/2026) refuta la principal y (ii) con dos leyes distintas, con la misma técnica de un átomo, y deja (i) y (iii) explícitamente "unresolved".
 
 ## 1. Lema (masa atómica máxima) [D]
 
@@ -29,7 +29,7 @@ Consecuencia: si m(G_1, G_2; c) > m(H_1, H_2; c), la ley T de X+Y construida en 
 
 ## 2. Teorema [D; núcleo algebraico en L]
 
-Sea F la ley de U², con U ~ U[0,1]: F(x) = √x y densidad f(x) = 1/(2√x) en (0,1], continua y estrictamente decreciente. Sean a ∈ (0,2) con a ≠ 1, b = 2 − a y c ∈ (0, min(a,1)]. Entonces
+Sea F la ley de U², con U ~ U[0,1]: F(x) = √x y densidad f(x) = 1/(2√x) en (0,1], continua y estrictamente decreciente. Sean a ∈ (0,2) con a ≠ 1, b = 2 − a y c ∈ (0, min(a, b)]. (La versión anterior decía min(a,1), que está mal para a > 1: con a = 1,5 y c = 0,8 la forma cerrada da 0,535, pero la masa verdadera es 0,283. Corrección de la revisión a84d308.) Entonces
   m(F^a, F^b; c) = √(2c) · (√(1+s) − 1)/s,  con s = √(ab) ∈ (0,1),
   m(F, F; c) = (2 − √2) √c,
 y la primera es estrictamente mayor. Por lo tanto D_2(F^a, F^{2−a}) ⊄ D_2(F, F) para todo a ≠ 1.
@@ -37,7 +37,7 @@ y la primera es estrictamente mayor. Por lo tanto D_2(F^a, F^{2−a}) ⊄ D_2(F,
 Es decir, la versión (iii) falla con n = 2 para **todo** λ = (a/2, 1 − a/2) ≠ (1/2, 1/2). La versión (i) falla con λ = (a, 2 − a) y γ = (1, 1) ≺ λ. La conjetura principal falla con Λ = (1/2) 𝟙𝟙ᵀ, porque la mezcla de cuantiles de (F^a, F^b) es (F, F). Así se obtiene, para la principal, un contraejemplo dentro de una familia de escala.
 
 *Prueba.*
-- **Derecha.** Como f es decreciente y c ≤ 1, para x < c/2 vale c − x > x, así que min(f(x), f(c−x)) = f(c−x). Por simetría, m = 2(F(c) − F(c/2)) = 2√c(1 − 1/√2) = (2 − √2)√c.
+- **Derecha.** Como f es decreciente y c ≤ min(a,b) ≤ 1, para x < c/2 vale c − x > x, así que min(f(x), f(c−x)) = f(c−x). Por simetría, m = 2(F(c) − F(c/2)) = 2√c(1 − 1/√2) = (2 − √2)√c.
 - **Izquierda.** F^a tiene densidad (1/2) a^{-1/2} x^{-1/2} en (0,a] y F^b tiene (1/2) b^{-1/2} y^{-1/2} en (0,b]. Como c ≤ a y c ≤ b, todo x ∈ (0,c) cae en los dos soportes. La primera densidad es mayor que la segunda en c − x si y sólo si ax < b(c − x), es decir, x < x* := bc/2, porque a + b = 2. Entonces
   m = [F^b(c) − F^b(c − x*)] + [F^a(c) − F^a(x*)] = √(c/b) − √(ac/(2b)) + √(c/a) − √(bc/(2a)),
   usando c − x* = ac/2.
@@ -76,7 +76,7 @@ mientras que P(U>2/3) + P(U<1/4) = 7/12. Así P(Sᶜ) ≥ 1/6 y P(S) ≤ 5/6 < 1
 **Consecuencias.**
 - D_2(U[0,2/3], U[0,4/3]) ⊄ D_2(U[0,1], U[0,1]).
 - Es un contraejemplo a (iii), a (i) y a la principal (con Λ = 𝟙𝟙ᵀ/2), con F **uniforme**.
-- Responde de manera negativa, para n = 2 y Λ = 𝟙𝟙ᵀ/2, la primera pregunta de §7 de la fuente: "whether the same conclusion holds for n = 2" para uniformes. Allí la Prop. 2 cubre n ≥ 3.
+- Responde de manera negativa, para n = 2 y Λ = 𝟙𝟙ᵀ/2, la primera pregunta de la Sección 9 de la fuente: "whether the same conclusion holds for n = 2" para uniformes. Allí la Prop. 2 cubre n ≥ 3.
 - El LP de celdas (`exp02`, grillas 1/36, 1/72, 1/144) da exactamente estos valores: máx P(S) es 15/16 a la izquierda y 5/6 a la derecha. Las dos cotas son ajustadas.
 
 ## 4. Verificación numérica [N]
@@ -87,5 +87,5 @@ mientras que P(U>2/3) + P(U<1/4) = 7/12. Así P(Sᶜ) ≥ 1/6 y P(S) ≤ 5/6 < 1
 
 ## 5. Qué queda abierto
 
-- (iii) y (i) con n ≥ 3. El argumento de un átomo no se traslada directamente, porque con n ≥ 3 y densidades decrecientes D_n(F,…,F) suele contener mezclas conjuntas (condición media-longitud de Wang–Wang 2016).
+- (iii) y (i) con n ≥ 3: **resuelto después, también falsas**, ver `PRUEBA_n3.md`. Nota original: el argumento de un átomo no se traslada directamente, porque con n ≥ 3 y densidades decrecientes D_n(F,…,F) suele contener mezclas conjuntas (condición media-longitud de Wang–Wang 2016).
 - Otros λ con F uniforme y n = 2: el ejemplo de §3b es sólo λ = (1/3, 2/3); falta ver para qué λ vale el argumento de dos átomos.

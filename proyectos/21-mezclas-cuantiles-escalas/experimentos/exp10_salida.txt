@@ -1,0 +1,4 @@
+marginal 0: KS p-valor = 0.951
+marginal 1: KS p-valor = 0.230
+marginal 2: KS p-valor = 0.916
+P(suma = 3/4) ≈ 0.5828 (esperado 7/12 = 0.5833); |suma - 3/4| máx en S = 1.11e-16
