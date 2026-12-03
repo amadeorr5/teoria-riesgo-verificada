@@ -1,6 +1,6 @@
 # 20 — Inf-convolución de ΛVaR bajo capacidades con Λ no monótona
 
-**Estado:** Respondida negativamente (03/12/2026), con prueba en papel [D], chequeo exacto [N], revisión independiente aprobada (`revision.md`) y variante finita en Lean [L]. Caracterización por anidamiento en `CARACTERIZACION.md` [D]. Falta la lectura de Amadeo.
+**Estado:** Respondida negativamente (03/12/2026), con prueba en papel [D], chequeo exacto [N], revisión independiente aprobada (`revision.md`) y variante finita en Lean [L]. Caracterización por anidamiento en `CARACTERIZACION.md` [D]. Con Ω infinito el anidamiento no alcanza; el iff correcto pide además que la cadena de los S*_E se sumerja en ℝ (`CARACTERIZACION_GENERAL.md` [D]). Falta la lectura de Amadeo.
 **Inicio:** 2026-12-03 (radar R19)
 
 ## Enunciado
