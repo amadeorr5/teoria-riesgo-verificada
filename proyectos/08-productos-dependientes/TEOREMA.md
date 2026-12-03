@@ -337,7 +337,7 @@ $$M_3(t)=\frac{(1-t)^4}{4t^4}+\frac{(2t-1)\,(287t^4-574t^3+4128t^2-3841t+1937)}{
 - En $t=\tfrac12$ da $\tfrac14$.
 - En $t=1$ da $\dfrac{1937}{5145}-\dfrac{256\sqrt7}{2401}\arctan\dfrac{\sqrt7}5=0{,}2391873538\ldots$.
 - Los dos arcotangentes que salen de la primitiva se suman en uno solo, porque $\tan(x+y)=\sqrt7(2t-1)/5$ y $1-\tan x\tan y>0$ en $[\tfrac12,1]$.
-- Rótulo: **[D]** (revisión 4). La primitiva $G(m)=Q(m)+C(t)rctanrac{2m-1}{\sqrt7}$ está guardada en `exp15b_primitiva.txt`; `exp15b_primitiva.py` comprueba simbólicamente $G'=R$ (identidad racional), evalúa exactamente $G(m_0)-G(1)+eta^4/4$ y combina los arcotangentes con $	an(x-y)=-\sqrt7(2t-1)/5$ y $1+xy=20/(7(t+2))>0$. Ya no depende de `integrate`. La concordancia a 30 dígitos queda como control.
+- Rótulo: **[D]** (revisión 4). La primitiva $G(m)=Q(m)+C(t)\arctan\frac{2m-1}{\sqrt7}$ está guardada en `exp15b_primitiva.txt`; `exp15b_primitiva.py` comprueba simbólicamente $G'=R$ (identidad racional), evalúa exactamente $G(m_0)-G(1)+\beta^4/4$ y combina los arcotangentes con $\tan(x-y)=-\sqrt7(2t-1)/5$ y $1+xy=20/(7(t+2))>0$. Ya no depende de `integrate`. La concordancia a 30 dígitos queda como control.
 
 **Controles [N]** (`exp15`):
 - el LP multimarginal extrapolado da $0{,}249955$, $0{,}249000$ y $0{,}244734$ en $t=0{,}6$, $0{,}75$ y $0{,}9$, contra $0{,}249975$, $0{,}248992$ y $0{,}244743$;
