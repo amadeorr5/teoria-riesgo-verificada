@@ -31,3 +31,6 @@ W(n) = u + 2n − Σ_{i≤n} Z_i, con Z_i i.i.d. en ℕ₀, h_k = P(Z = k) y h�
 - A. Grigutis, J. Šiaulys, *Recurrent sequences play for survival probability of discrete time risk model*, Symmetry 12 (2020) 2111.
 - A. Alencenovič, A. Grigutis, *Bi-seasonal discrete time risk model with income rate two*, Comm. Statist. Theory Methods (2022), arXiv:2104.14771 (Conjeturas 1 y 2, versión bi-estacional 3×3 / 2×2).
 - D. P. Coffman, *On n × n recurrent determinants originating from survival probabilities in homogeneous discrete time risk model*, tesis de maestría, Universidad de Vilnius (dir. A. Grigutis), epublications.vu.lt elaba:193202981.
+
+## R3 (misma familia): Conjetura 1 de Grigutis–Petkelis (arXiv:2607.11275)
+- `R3_PRUEBA.md`: prueba en papel de la no singularidad de la matriz (2.7) bajo E S_N < 0. §§0–5 cubren m_j ≤ 0 (con revisión independiente, `revision_R3.md`, y sus correcciones ya aplicadas). §6 cubre el caso general, con el sistema reducido y fusión de pasos; todavía sin revisar. También documenta una errata de índices en el Lema 1 (2.5) del paper. Experimentos: `exp05`–`exp07`. No está en Lean.
