@@ -518,3 +518,47 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - Derivar respecto de λ_j y reducir el signo a una desigualdad polinomial en el dominio de existencia (condición del Teorema 3.4).
   - Explorar numéricamente en todo el dominio antes de intentar la prueba, por si hay contraejemplos fuera de los parámetros de las figuras.
 - **Prioridad.** Baja-media: es concreta y probablemente accesible, pero el interés es acotado a un modelo puntual.
+
+### R26. Bonus-malus: razón de verosimilitud monótona de las probabilidades estacionarias con reglas no uniformes y varios siniestros (2026-12-02)
+- **Enunciado.** Se toma un bonus-malus con clases 0,…,K, donde la clase más alta tiene la prima más alta. El número de siniestros por año es N ~ Poisson(λ) y la regla de transición T(j, n) es no decreciente en la clase j y en n.
+  - π_λ es la distribución estacionaria. La propiedad MLR pide que π_{λ'}(j)/π_λ(j) sea creciente en j cuando λ' > λ.
+  - Ágoston–Papp la prueban para reglas uniformes con a lo sumo un siniestro por período: el año sin siniestros mueve un paso y el siniestro mueve d pasos.
+  - En sus conclusiones dejan abiertas explícitamente dos extensiones: (a) reglas no uniformes, donde el salto por siniestro depende de la clase; (b) más de un siniestro por período.
+- **Fuente.** K. C. Ágoston, D. Papp, "Stationary probabilities and the monotone likelihood ratio in bonus-malus systems", *ASTIN Bulletin* (publicado en línea el 04/09/2025), doi:10.1017/asb.2025.10059. La sección "Conclusions" dice: "The transition rules need not be uniform … and certainly more than one claim can occur in each period". Antecedente: Ágoston–Gyetvai, *PU.M.A.* 30 (2022) 43–53.
+  - OpenAlex registra una sola cita, arXiv:2607.25623, que trata de órdenes de credibilidad y no de esto. En arXiv no aparece nada sobre MLR en bonus-malus.
+- **Estado.** Abierto según los autores. Cálculo nuestro del 02/12/2026, con bajada de un paso por año sin siniestros y K ≤ 8 (scripts `bm.py`, `bm2.py`, `bmA.py` en `proyectos/relevamientos/radar/`):
+  - **(b) Varios siniestros con salto uniforme** (+h por siniestro, N Poisson): no aparece ninguna violación en 4000 casos al azar. Conjetura: la MLR vale.
+  - **(a) Regla no uniforme con un solo siniestro efectivo** (T(j,n) = T(j,1) para todo n ≥ 1): ninguna violación en 7000 casos. Conjetura: la MLR vale para toda regla monótona.
+  - **(a) y (b) juntas: la MLR es falsa.** Contraejemplo con K = 7, bajada de un paso sin siniestros, y destinos T(j,1), T(j,2) y T(j,≥3) por clase j = 0,…,7 iguales a (1,3,7), (2,3,7), (2,5,7), (3,5,7), (5,5,7), (5,7,7), (6,7,7), (7,7,7). Con λ = 0,18 y λ' = 0,33, el cociente π_{λ'}/π_λ vale 9,108 en la clase 5 y 7,210 en la clase 6, así que decrece. Se verificó con 50 dígitos (mpmath). Las violaciones son frecuentes (mínimo relativo −0,20).
+- **Por qué nos sirve.** Es discreto y finito: cadenas de Markov y recurrencias lineales, en la línea de los proyectos 03 y 04. Tiene una parte refutada, que ya sale como nota corta, y dos conjeturas positivas con chance real de prueba.
+  - El contraejemplo es un certificado de números racionales para Lean, si se toma λ racional y se trunca exactamente la Poisson, o se usa la forma cerrada.
+  - Responde a una pregunta explícita de un paper de ASTIN de 2025.
+- **Primer ataque.**
+  - Achicar el contraejemplo (K mínimo y regla más simple) y hacerlo exacto en racionales, por ejemplo con siniestros binomiales en vez de Poisson.
+  - Probar (b) adaptando las recurrencias lineales de Ágoston–Papp con salto +h y probabilidades Poisson. La MLR de la familia Poisson en λ y la total positividad TP2 del núcleo deberían alcanzar.
+  - Para (a), buscar una condición sobre T(j,·), por ejemplo que el salto j ↦ T(j,1) − j sea monótono, que caracterice cuándo vale la MLR.
+- **Prioridad.** Alta: es discreto, tiene un contraejemplo ya calculado, la pregunta es explícita, no hay competencia visible y encaja con nuestras herramientas.
+
+### R27. Constantes de Stein para colas de la Poisson: la Conjetura 4.2 de Liu–Xia es falsa en k = ⌈λ⌉ (2026-12-02)
+- **Enunciado.** Sea Y ~ Poisson(λ) y h = 1[k,∞). Se toma f, la solución de la ecuación de Stein λf(j+1) − j f(j) = h(j) − P(Y ≥ k), y se escribe Δf(i) = f(i+1) − f(i).
+  - Liu–Xia definen C1−(λ,k) = sup_{i≤k−1}|Δf(i)| / P(Y≥k) y C1+(λ,k) = sup_{i≥k}|Δf(i)| / P(Y≥k), con forma cerrada en su Lema 4.1(iii).
+  - Su **Conjetura 4.2** dice: "C1−(λ,k) > C1+(λ,k) for all k > λ, and the gap increases exponentially as a function of k − λ".
+  - Lu–Tan–Xia (MCAP 2026, Proposición 1) la prueban sólo para k ≥ (λ+1) + √((λ+1)(5λ+1)).
+- **Fuente.**
+  - Q. Liu, A. Xia, "On moderate deviations in Poisson approximation", *J. Appl. Probab.* 57(3) (2020) 1005–1027, doi:10.1017/jpr.2020.47, arXiv:1906.10016. La conjetura está en la Sección 4.
+  - Y. Lu, Y. Tan, C. H. Xia, "Relative Error of Scaled Poisson Approximation for Tail Distributions via Stein's Method", *Methodology and Computing in Applied Probability* (2026), doi:10.1007/s11009-026-10265-y, arXiv:1810.04300. La Sección 2.4 la trata como abierta salvo para k grande.
+  - Según OpenAlex citan a Liu–Xia: Lu–Tan–Xia, el survey de Probability Surveys 2022 sobre Poisson compuesta, uno de MCAP 2023 y el survey "Methods of Poisson approximation" (*Probab. Surveys* 2026, doi:10.1214/26-PS38). Este último no se pudo leer porque Project Euclid bloquea la descarga, así que falta confirmar que no la refute.
+- **Estado.** **Es falsa; lo calculamos nosotros el 02/12/2026.** Se verificó con dos cálculos independientes a 40–60 dígitos: la forma cerrada del Lema 4.1 (`lx.py`, `lx3.py`) y la resolución directa de la ecuación de Stein con colas exactas (`lx2.py`). Los scripts están en `proyectos/relevamientos/radar/`.
+  - Ejemplos: λ = 9,99 y k = 10 dan C1− = 0,07074 < C1+ = 0,08462. λ = 1,41 y k = 2 dan 0,50299 < 0,50656. λ = 100,8 y k = 101 dan 0,009012 < 0,009468.
+  - Patrón, en una grilla λ ∈ (0, 40) con paso 0,01 y k ≤ λ + 60: la conjetura falla **sólo en k = ⌈λ⌉**, y ahí falla exactamente cuando k − λ < c_k. Los valores son c_2 ≈ 0,60, c_10 ≈ 0,71 y c_40 ≈ 0,75; parece que c_k → 3/4.
+  - Para todo k ≥ ⌈λ⌉ + 1 no hubo ninguna violación.
+  - **Conjetura corregida:** C1−(λ,k) > C1+(λ,k) para todo entero k ≥ λ + 1. En k = ⌈λ⌉ la desigualdad vale si y sólo si k − λ ≥ c_k, con c_k creciente y de límite 3/4.
+- **Por qué nos sirve.** Es una desigualdad explícita entre cocientes de colas de la Poisson, discreta y sin teoría pesada. El contraejemplo es un certificado finito: alcanza con una suma truncada con cota de cola, o con λ racional y aritmética de intervalos.
+  - Liu–Xia y Lu–Tan–Xia son de JAP y MCAP, revistas que ya estamos barriendo, y la Poisson es la distribución de frecuencia actuarial por excelencia.
+  - Da para una nota corta con tres partes: contraejemplo, conjetura corregida y prueba para k ≥ λ + 1. La prueba puede salir con cotas de Mills para la Poisson.
+- **Primer ataque.**
+  - Reescribir el Lema 4.1(iii) como la desigualdad λ F(k−2) / ((k−1) F(k−1)) < k F̄(k+1) / (λ F̄(k)), con F(n) = P(Y ≤ n) y F̄(n) = P(Y ≥ n).
+  - Probarla para k ≥ λ + 1 con las cotas de razón de colas de la Poisson, del tipo de Glynn o de las desigualdades de Turán para la función gamma incompleta.
+  - Calcular el límite de c_k con aproximación normal y el desarrollo de Edgeworth, y certificar en Lean el contraejemplo con λ = 3/2 y k = 2: es un solo par, con el lado izquierdo en forma cerrada y una cola infinita que se acota.
+  - Avisar a los autores (borrador en `correspondencia/`).
+- **Prioridad.** Media-alta: refutación limpia de una conjetura publicada, con una versión corregida accesible y en terreno discreto.
