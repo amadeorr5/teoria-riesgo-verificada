@@ -24,3 +24,9 @@ bitacora/
 
 # Versión de envío a revistas (contiene datos de contacto)
 proyectos/*/envio_*/
+.subida/
+
+# Barrido del buscador: texto de papers de terceros, no se publica
+proyectos/relevamientos/radar/
+# Indices auxiliares de LaTeX
+*.toc
