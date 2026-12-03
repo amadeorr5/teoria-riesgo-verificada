@@ -1,9 +1,8 @@
 # Niveles $c=4,5,6,7$ ($\mathcal N_4,\dots,\mathcal N_7$) y la conjetura C3 para $L=3$
 
-Estado: **verificación por computadora completa.** Niveles $c=4$ y $c=5$: **revisados y aceptados como demostrados, asistidos por computadora** (`revision_niveles_4_5.md`, ee1d768). Niveles $c=6$ y $c=7$: **en revisión**.
+Estado: **DEMOSTRADO, con prueba asistida por computadora, y revisado.** Los niveles $c=4,5$ están revisados en `revision_niveles_4_5.md` (ee1d768) y los niveles $c=6,7$ en `revision_niveles_6_7.md` (89af55f). Las dos revisiones son chequeos independientes hechos con asistencia de IA y aceptan los niveles como demostrados, asistidos por computadora.
 - Las 47 + 75 + 116 + 172 clases de los niveles $c=4..7$ cierran con certificados de Farkas exactos en $\mathbb Q$, y lo mismo las 26 de $c=3$ como control.
-- Si la revisión de $c=6,7$ lo confirma, junto con el Teorema R (`reduccion_niveles.md`, revisado), $c=3$ (`teorema_c3.md`, revisado), K3 y el caso $T\le1$, queda **probada (asistida por computadora) la conjetura C3 para $L=3$**: para toda familia finita de pmf no crecientes en $\{0,1,2,3\}$ existe la suma mínima en orden convexo.
-- Hasta esa revisión, C3 ($L=3$) se informa como **verificada por computadora, con los niveles 6–7 sin revisar**.
+- Junto con el Teorema R (`reduccion_niveles.md`, revisado), $c=3$ (`teorema_c3.md`, revisado), K3 y el caso $T\le1$, esto prueba la conjetura C3 para $L=3$, asistida por computadora: para toda familia finita de pmf no crecientes en $\{0,1,2,3\}$ existe la suma mínima en orden convexo. El enunciado preciso está en `teorema_L3.md`.
 
 Autor: Amadeo Rodríguez Ribas (FCE-UBA, ORCID 0009-0006-9363-9605). La IA se usó para explorar ideas y para escribir y correr la verificación por computadora.
 
@@ -56,7 +55,7 @@ En los dos casos, $D:=S(y)-S(x)\ge2$.
      - Si $m'>m$, $\sum S^2$ sube y $\sum f$ no baja. No hay mejora.
      - Si $m'=m$, las dos sumas no cambian y el intercambio es neutro.
 
-     Así, "mejora para $(\sum f,\sum S^2)$" equivale a $m'<m$ para toda $f$ convexa, y `par_valido` es exactamente la Σ-CM del par. El catálogo es el mismo para todo $c$; que `exp77_nivel.py` lo arme con $f_2$, antes de fijar $f_c$, no cambia nada. La revisión de $c=4,5$ lo reconstruyó por fuerza bruta y es idéntico.
+     Así, "mejora para $(\sum f,\sum S^2)$" equivale a $m'<m$ para toda $f$ convexa, y `par_valido` es exactamente la Σ-CM del par. **El filtro no depende de $f$.** El catálogo sí depende de $c$, a través de los rangos de sumas: 26, 47, 75, 116 y 172 clases para $c=3..7$. Por eso no cambia nada que `exp77_nivel.py` aplique el filtro con $f_2$, antes de fijar $f_c$. Las revisiones de $c=4,5$ y $c=6,7$ reconstruyeron el catálogo por su cuenta y es idéntico.
 5. **Dentro de cada clase.** La búsqueda acota el soporte por $S\in[S(x),S(y)]$ (extremos) y por $S\in[S(y)-3,S(x)+3]$ (Σ-CM frente a $x$ y a $y$).
 
 Así, toda violación de (G) o (B), con cualquier $n$, cae en una clase del catálogo, y cada clase se refuta con un árbol finito cuyas hojas son certificados exactos que valen para cualquier cantidad de coordenadas genéricas.
@@ -86,7 +85,9 @@ En exp78 y exp83, `hay_mejora` interviene sólo en dos lugares:
 
 Por cada clase se recalculan (a) con la versión original y la acelerada, y se comprueba que todo conjunto elegido en un nodo interno es incompatible con la original. Las hojas no usan `hay_mejora`: son certificados exactos sobre vivos($T$, excl).
 
-Resultado (`exp84_c3a5.txt`, sobre los árboles **exp83** de la tabla de arriba): $c=3$: 165; $c=4$: 844; $c=5$: 728. Estos números son la **suma sobre las clases** de los incompatibles distintos de cada clase; un mismo conjunto que aparece en dos clases cuenta dos veces. En los tres niveles las raíces son iguales, no hay fallas y todas las hojas son Farkas exacto. Para $c=6$ y $c=7$ la re-verificación se cortó a mano, sin resultado, para dejarles la CPU a los revisores: recalcular $T$ con la versión original es lento en las clases con muchos presentes. Queda a cargo de la revisión independiente, igual que el resto.
+Resultado (`exp84_c3a5.txt`, sobre los árboles **exp83** de la tabla de arriba): $c=3$: 165; $c=4$: 844; $c=5$: 728. Estos números son la **suma sobre las clases** de los incompatibles distintos de cada clase; un mismo conjunto que aparece en dos clases cuenta dos veces. En los tres niveles las raíces son iguales, no hay fallas y todas las hojas son Farkas exacto. Para $c=6$ y $c=7$, exp84 se cortó a mano sin resultado, para dejarles la CPU a los revisores: recalcular $T$ con la versión original es lento en las clases con muchos presentes. **El chequeo completo de $c=6,7$ es la revisión independiente** (`revision_niveles_6_7.md`), no exp84. Ahí se verificaron todas las hojas (590 + 714) y todos los nodos internos (508 + 575) con código exacto escrito desde cero, con 0 fallas.
+
+*Nota sobre el control de exp80.* `exp80_rapido.control()` usaba una sola caché para varios $c$, con una clave que no incluye $c$, así que el control era imperfecto. Las corridas reales no se ven afectadas, porque cada proceso usa un solo $c$. El control ahora vacía la caché en cada caso; el motor no cambió.
 
 ## Otras corridas (concuerdan)
 - **Primera pasada con exp80** (orden de exp78), registros en `exp80_*`, `exp81_*` y `exp77_c{6,7}_registro_exp80.txt.gz`:
@@ -99,5 +100,5 @@ Resultado (`exp84_c3a5.txt`, sobre los árboles **exp83** de la tabla de arriba)
 
 ## Qué falta
 - $c=4,5$: revisados (`revision_niveles_4_5.md`). Ahí se reconstruyó el catálogo por fuerza bruta, se re-verificaron todas las hojas y todos los nodos internos con código exacto propio, se confirmó exp80 como equivalencia exacta (0 discrepancias en 8000 estados) y coinciden los sha256.
-- $c=6,7$: revisión independiente en curso.
-- Recién después, pasar C3 ($L=3$) a "demostrado" en el README, el apunte y la nota.
+- $c=6,7$: revisados (`revision_niveles_6_7.md`). Ahí se reconstruyó el catálogo por su cuenta y salió idéntico, se verificaron todas las hojas y todos los nodos internos con código exacto desde cero, con 0 fallas, y coinciden los sha256.
+- Queda la nota y, si es viable, Lean para las partes en papel.

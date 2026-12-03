@@ -1,4 +1,5 @@
 # sha256 de los registros de exp83 (exp83_niveles.sh: MOTOR_R5=exp83_peso SUFIJO=_exp83 exp77_nivel.py c 3 150). Cada registro trae hojas y nodos internos.
+# Los .txt NO se conservan: la referencia son los .gz. La linea "(texto)" es el sha256 del contenido descomprimido del .gz.
 efdb37c55aac706e1340fbe68dada8881d81c7408ce35ba1a75eb6dfe9feee10 *exp77_c3_registro_exp83.txt  (texto)
 f09811dda532929d1653591f62b97af9d3b1a4d68041aa15ead996b9fba04a1d *exp77_c3_registro_exp83.txt.gz
 65b843b53e8bce15f32649d7356e9addf3ce8e5a4dead3b852fd32428918abab *exp77_c4_registro_exp83.txt  (texto)

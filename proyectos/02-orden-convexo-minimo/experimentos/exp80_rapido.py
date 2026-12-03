@@ -35,6 +35,7 @@ def control(n=3000, semilla=1):
     rnd = random.Random(semilla); malos = 0
     for i in range(n):
         c = rnd.choice([3, 4, 5, 6, 7]); M.f2 = E.fk(c)
+        _CACHE.clear()   # la clave de la caché no incluye c: en el control se vacía en cada caso (el motor usa un solo c por proceso)
         k = rnd.choice([2, 3, 4]); d = rnd.randint(1, 5)
         pts = [tuple(rnd.choice([0, 0, 1, 2, 3]) for _ in range(d)) for _ in range(k)]
         if hay_mejora_rapido(pts) != ORIGINAL(pts): malos += 1
