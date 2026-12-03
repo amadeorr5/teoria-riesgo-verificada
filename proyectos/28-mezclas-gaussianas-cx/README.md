@@ -1,6 +1,6 @@
 # 28 — Orden convexo: gaussiana contra mezcla de n ≥ 3 gaussianas centradas (radar R8)
 
-**Estado:** Triage hecho (03/12). La parte "¿proyecciones ⇒ orden convexo?" está **refutada** por un registro anónimo de Zenodo, y verificamos su prueba a mano [D]. Sigue **abierta** la pregunta de Jourdain–Pagès: ¿el acoplamiento gaussiano (1.5) es necesario para el orden convexo centrado? Sin ataque todavía: a decidir.
+**Estado:** Q1 respondida **negativamente** [D, sin revisión] (03/12): con n = 3 y d = 2 hay un ejemplo con orden convexo centrado y sin el acoplamiento gaussiano (1.5) de Jourdain–Pagès (`PRUEBA.md`, Teorema 2; λ ∈ [π/√3, 2), p. ej. λ = 19/10 en coordenadas racionales). La parte "proyecciones ⇒ cx" ya estaba refutada por Zenodo, y la verificamos [D].
 **Inicio:** 2026-12-03
 
 ## Enunciado
@@ -33,7 +33,7 @@ Numérica en `experimentos/exp01`: brecha por cuadratura 0,00333 > 37/18432 ≈ 
 - **(Q1)** ¿El orden convexo centrado, N(0,Σ) ≤_cx Σ p_i N(0,Σ_i), implica (1.5)? Es decir, ¿el certificado de acoplamiento gaussiano es también necesario?
 - **(Q2)** ¿(1.6) ⇔ (1.5)? ¿Orden centrado ⇔ (1.6)?
 - **(Q3)** Para la familia de la Prop. 3 de Zenodo con p ≤ 2/3, ¿vale el orden convexo? El registro no afirma nada.
-- **Idea de ataque para Q1.** Un acoplamiento no gaussiano de los Z_i ~ N(0,Σ_i) con N(0,Σ) ≤_cx Σ p_i Z_i también es suficiente (por martingala, tomando un índice independiente). Si en d = 2 y n = 3 hay casos donde un acoplamiento no gaussiano funciona y el SDP (1.5) es infactible, eso responde Q1 negativamente. Hace falta un SDP: cvxpy no está instalado en el `.venv`.
+- **Q1 resuelta (03/12):** ver `PRUEBA.md`. Idea original: Un acoplamiento no gaussiano de los Z_i ~ N(0,Σ_i) con N(0,Σ) ≤_cx Σ p_i Z_i también es suficiente (por martingala, tomando un índice independiente). Si en d = 2 y n = 3 hay casos donde un acoplamiento no gaussiano funciona y el SDP (1.5) es infactible, eso responde Q1 negativamente. Hace falta un SDP: cvxpy no está instalado en el `.venv`.
 
 ## Decisiones
 - 2026-12-03: no se reformaliza el contraejemplo de Zenodo en Lean (esperanzas gaussianas en 2D; costo alto y poco valor). Se informa al coordinador antes de atacar Q1.

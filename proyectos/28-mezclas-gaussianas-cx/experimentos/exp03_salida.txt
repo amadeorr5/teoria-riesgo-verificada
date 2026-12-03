@@ -1,0 +1,8 @@
+P(I=i): [0.3333835 0.332652  0.3339645]
+g | I=0: media +0.0014, var 0.9978, KS p-valor 0.675
+g | I=1: media +0.0026, var 0.9992, KS p-valor 0.854
+g | I=2: media -0.0006, var 1.0011, KS p-valor 0.450
+max |E[Y-X | celda]| en errores estándar: 2.22
+E |x|+|y|: X 1.5949  Y 1.8853
+E max(|x|,|y|): X 1.1278  Y 1.3799
+E |Z|^3: X 3.7596  Y 10.9378

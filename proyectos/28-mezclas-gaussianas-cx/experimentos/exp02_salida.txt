@@ -1,0 +1,15 @@
+lam = 2 factible: True
+lam = sqrt(3) factible: False
+lam = 1.86603: factible
+lam = 1.79904: factible
+lam = 1.76554: factible
+lam = 1.74880: factible
+lam = 1.74042: factible
+lam = 1.73624: factible
+lam = 1.73414: factible
+lam = 1.73310: factible
+lam = 1.73257: factible
+lam = 1.73231: factible
+lam = 1.73218: factible
+lam = 1.73212: factible
+umbral de la construcción angular ~ 1.7320835162105315  (sqrt3 = 1.7320508075688772 )
