@@ -104,7 +104,7 @@ donde s_lo es la cota del Lema 9 y L = L(x+1−λ). Por lo tanto **S₂ < 0 en R
 
 *Qué es riguroso y qué no.*
 - Las pruebas en papel son los Lemas 1, 6, 8 y 9, la Prop. 2, el Cor. 10, el Teorema 5 y la cola w ≥ 8.
-- El Teorema 5 cita el resultado clásico 1/3 < θ_n < 1/2: G. Szegő, "Über einige von S. Ramanujan gestellte Aufgaben", J. London Math. Soc. 3 (1928) 225–232; G. N. Watson, "Theorems stated by Ramanujan (V): approximations connected with e^x", Proc. London Math. Soc. (2) 29 (1929) 293–308.
+- El Teorema 5 cita el resultado clásico 1/3 < θ_n < 1/2: G. Szegő, "Über einige von S. Ramanujan gestellte Aufgaben", J. London Math. Soc. 3 (1928) 225–232; G. N. Watson, "Theorems stated by Ramanujan (V): approximations connected with e^x", Proc. London Math. Soc. (2) 29 (1929) 293–308. (Títulos, volúmenes y páginas de Szegő y Watson dados de memoria: **a verificar**.)
 - Las dos verificaciones con intervalos (`exp11`, `exp12`) usan `mpmath.iv` con 60 dígitos. No están en Lean.
 - Lo que **no** se prueba es la segunda parte de la conjetura ("the gap increases exponentially as a function of k − λ").
 
