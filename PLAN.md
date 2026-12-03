@@ -611,3 +611,4 @@ Problemas concretos sin demostrar (abiertos, conjeturas, huecos declarados) que 
   - Formalizar en Lean el lema "media ponderada de valores crecientes con pesos TP2".
   - Verificar en el paper la parametrización de la Pareto (θ o α) para enunciar la dirección correcta.
 - **Prioridad.** Media-baja como investigación (el resultado es corto), media como canal.
+- 2026-12-03: **R27 (Proyecto 15), frontera.** La conjetura original falla en k = ⌈λ⌉ exactamente cuando k − λ < c_k: probado con intervalos para k ≤ 200 (cero único). c_k → c_∞ = (3π−4)/(6π−12) ≈ 0,792 [D, Stirling + θ_n → 1/3], no 3/4 como decía el radar; c_k ≈ c_∞ − 0,2284/√k. Teorema 5 (borde entero) en Lean: n = 1 incondicional, n ≥ 2 condicional a Szegő–Watson.

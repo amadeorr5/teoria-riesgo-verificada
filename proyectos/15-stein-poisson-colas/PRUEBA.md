@@ -106,3 +106,44 @@ donde s_lo es la cota del Lema 9 y L = L(x+1−λ). Por lo tanto **S₂ < 0 en R
 - El Teorema 5 cita el resultado clásico 1/3 < θ_n < 1/2 (Szegő 1928; Watson 1929).
 - Las dos verificaciones con intervalos (`exp11`, `exp12`) usan `mpmath.iv` con 60 dígitos. No están en Lean.
 - Lo que **no** se prueba es la segunda parte de la conjetura ("the gap increases exponentially as a function of k − λ").
+
+## 9. La frontera exacta en k = ⌈λ⌉ (la conjetura original)
+Sea k ≥ 2 y λ ∈ (k−1, k), así que k = ⌈λ⌉ y x = k − 1 < λ. Escribimos t := x − λ ∈ (−1, 0) y k − λ = 1 + t. El Teorema 11 cubre k ≥ λ + 1; lo único que falta para la conjetura original (k > λ) es esta franja.
+
+**Proposición 12 [D, asistido por computadora] (k ≤ 200).** Para cada entero 2 ≤ k ≤ 200, G(·, k) tiene exactamente un cero λ*_k en (k−1, k). G > 0 en (k−1, λ*_k) y G < 0 en (λ*_k, k). Con c_k := k − λ*_k:
+ **C1−(λ, k) > C1+(λ, k) ⟺ k − λ > c_k** (con igualdad en k − λ = c_k).
+*Prueba.* Verificación con aritmética de intervalos (`exp14`, `mpmath.iv` a 60 dígitos, 199 valores de k, ≈ 2·10⁵ cajas).
+- Se encierra G/m² = s(cr − λx) + λ²r con las mismas monotonías que `exp12`: s decrece, r crece, c decrece.
+- La derivada se encierra con s′ = −1 − sδ, r′ = 1 − rδ, δ = (x−λ)/λ (§6).
+- Se verifica: G > 0 en [x, λ*_k − 10⁻²⁵], G < 0 en [λ*_k + 10⁻²⁵, k], y d(G/m²)/dλ < 0 en el intervalo intermedio. □
+Valores (cifras exactas del encierro): c_2 = 0,60245…, c_3 = 0,64233…, c_5 = 0,67991…, c_10 = 0,71524…, c_20 = 0,73883…, c_40 = 0,75489…, c_100 = 0,76878…, c_200 = 0,77566…. Para k = 2 la falla es λ ∈ (1,397…, 2), y λ = 3/2 (Prop. 3) cae adentro.
+
+**Teorema 13 [D, con Stirling y θ_n → 1/3] (límite).** Sea c_∞ := (3π − 4)/(6π − 12) = 0,791989…. Para todo ε > 0 existe K tal que, para k ≥ K y λ ∈ (k−1, k):
+- si k − λ ≥ c_∞ + ε, C1− > C1+;
+- si k − λ ≤ c_∞ − ε, C1− < C1+.
+En particular, si c_k está definido (cero único), **c_k → c_∞**. *El radar decía 3/4; el límite correcto es c_∞ ≈ 0,792* (c_40 ≈ 0,755 todavía está lejos).
+*Prueba.* Todo es uniforme en t ∈ [−1, 0].
+1. **m.** Por Stirling, m = π_x(λ) = (2πx)^{−1/2}·e^{−t²/(2λ)+O(1/λ)}, así que λm² = 1/(2π) + O(1/λ).
+2. **a.** Como ∂_λ P(Y ≤ x) = −π_x(λ), a(λ) = a(x) − ∫_x^λ π_x(u) du. En λ = x (entero) vale a(x) = 1/2 + τ_x π_x(x), con τ_x = 1 − θ_x → 2/3 (Ramanujan; Szegő, Watson). Para u ∈ [x, x+1], π_x(u)/π_x(x) = exp(−(u−x) + x log(u/x)) = 1 + O(1/x). Por lo tanto a = 1/2 + mα y b = 1/2 − mα, con α = τ_x + t + O(1/x) = 2/3 + t + o(1).
+3. **G.** Con x = λ + t: (x−λ)(x+λ) + x = λ(2t+1) + t² + t y xa − λb = t/2 + mα(2λ + t). Entonces
+ G/λ = (2t+1)/4 − 2λm²α − mt/2 + O(1/λ) = f(t) + O(λ^{−1/2}),  f(t) := (2t+1)/4 − (t + 2/3)/π.
+4. **Conclusión.** f es lineal con f′ = 1/2 − 1/π > 0, y su cero es t_∞ = (8 − 3π)/(6π − 12), o sea k − λ = 1 + t_∞ = c_∞. Como el error es uniforme, G tiene el signo de f fuera de un entorno de t_∞ que se achica. □
+
+**Corrección de primer orden [D si θ_n = 1/3 + O(1/n); N].** Con θ_n − 1/3 = O(1/n) (desarrollo clásico de Ramanujan, probado por Szegő y Watson), el término −mt/2 desplaza el cero:
+ **c_k = c_∞ − A/√k + O(1/k)**, A = π(3π − 8)/(6√(2π)(π − 2)²) = 0,228367….
+*Numérico* (`exp13`, raíz con 40 dígitos): √k(c_∞ − c_k) = 0,2680; 0,2427; 0,2346; 0,2321; 0,2295; 0,2287; 0,22840 para k = 2, 10, 40, 100, 1000, 10⁴, 10⁶. Además k·(c_k − c_∞ + A/√k) ≈ −0,0335 para k = 10³–10⁶, consistente con O(1/k).
+
+**Resumen de la conjetura original (k > λ).**
+- **[D]** Vale si k ≥ λ + 1 (Teorema 11).
+- **[D]** Para k = ⌈λ⌉ ≤ 200: vale ⟺ k − λ > c_k (Prop. 12).
+- **[D]** Para k grande vale si k − λ ≥ c_∞ + ε y falla si k − λ ≤ c_∞ − ε (Teorema 13).
+- **[N]** El cero es único para todo k (grilla de 400 puntos en k ≤ 150 con `exp13`; intervalos en k ≤ 200). c_k es creciente en k y c_k ∈ [c_2, c_∞) = [0,6024…, 0,7920…).
+- **[C]** Unicidad del cero y c_k < c_∞ para todo k > 200. Si se confirma, la conjetura vale siempre que k − λ ≥ c_∞ y falla siempre que k − λ ≤ c_2 = 0,6024….
+
+## 10. El Teorema 5 en Lean
+`lean/Borde.lean` compila sin `sorry` (`#print axioms`: `propext`, `Classical.choice`, `Quot.sound`).
+- `borde_de_G`: en λ = n, k = n + 1, si b > 0 y ab − n·m·(a − b) > 0, entonces C1+ < C1− (Lema 1 en el borde, con C1± del Lema 4.1(iii)).
+- `pmf_sq_le`: π_n(n)²·2πn ≤ 1, de `Stirling.le_factorial_stirling` de Mathlib.
+- `borde_uno`: **n = 1, incondicional** (sale de e > 8/3, `Real.exp_one_gt_d9`).
+- `borde_condicional`: **n ≥ 2, condicional**. La hipótesis es la desigualdad de Szegő–Watson, P(Y ≤ n−1) + θπ_n = 1/2 con 1/3 < θ < 1/2, para el n dado. Usa π > 3,14 (`Real.pi_gt_d2`).
+- Lo que no está en Lean: la desigualdad de Szegő–Watson (no está en Mathlib; formalizarla es un proyecto aparte) y, como en el contraejemplo, la identificación de C1± con sup|Δf|/P(Y ≥ k) (Lema 4.1(iii) de Liu–Xia).

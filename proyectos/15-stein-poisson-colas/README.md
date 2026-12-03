@@ -5,6 +5,7 @@
 - Reformulación exacta como cota inferior de un cociente de Mills (Lema 1).
 - La versión corregida (k ≥ λ+1) vale para k ≥ [(λ+1) + √((5λ+1)(λ+1))]/2 (Prop. 2). Ese umbral es lo que ya da la prueba de Lu–Tan–Xia (su enunciado pierde un factor 2). Lo nuevo es la reformulación (⋆) y el contraejemplo.
 - **La conjetura corregida está probada completa (Teorema 11, PRUEBA §8):** C1− > C1+ para todo λ > 0 y todo entero k ≥ λ+1. La prueba combina papel, dos verificaciones con aritmética de intervalos (exp11, exp12) y el resultado de Szegő–Watson sobre θ_n de Ramanujan. Falta revisión; la parte "gap exponencial" no se trata.
+- **Frontera exacta en k = ⌈λ⌉ (PRUEBA §9):** para k ≤ 200, C1− > C1+ ⟺ k − λ > c_k, con cero único (intervalos, exp14). c_k → c_∞ = (3π−4)/(6π−12) ≈ 0,79199 (Teorema 13, con Stirling y θ_n → 1/3) y c_k ≈ c_∞ − 0,2284/√k. Unicidad para k > 200: numérica. Pendiente de revisión.
 - **Contraejemplo certificado en Lean** (`lean/Contraejemplo.lean`, sin `sorry`, axiomas estándar), a partir de las fórmulas cerradas del Lema 4.1(iii).
 - **Fuentes cotejadas el 03/12/2026:** enunciados de Liu–Xia y umbral de LTX confirmados. No se encontró ninguna refutación previa; el survey de Novak (2026) no se pudo leer (ver Novedad).
 
@@ -16,7 +17,7 @@ Y ~ Poisson(λ), h = 1[k,∞), y f es la solución de Stein λf(j+1) − jf(j) =
 - **Lo que se ataca:**
   - (a) Refutación en k = ⌈λ⌉.
   - (b) La versión corregida: C1− > C1+ para todo entero k ≥ λ + 1.
-  - (c) La frontera en k = ⌈λ⌉: c_k → 3/4.
+  - (c) La frontera en k = ⌈λ⌉: falla ⟺ k − λ < c_k, con c_k → c_∞ = (3π−4)/(6π−12) ≈ 0,792 (el radar decía 3/4).
 
 ## Novedad / estado del arte
 - **Liu–Xia, cotejado** (arXiv:1906.10016, p. 17–18, versión descargada el 03/12/2026):
@@ -46,6 +47,7 @@ Y ~ Poisson(λ), h = 1[k,∞), y f es la solución de Stein λf(j+1) − jf(j) =
   - C1± se definen exactamente como en el Lema 4.1(iii) de Liu–Xia.
   - `contraejemplo` dice: 3/2 < 2 ∧ C1−(3/2, 2) < C1+(3/2, 2), y se prueba C1− = 4/9.
   - La única cota numérica es `Real.exp_one_lt_d9`, de la que sale e^{−3/2} > 11/50.
+- `lean/Borde.lean` (Teorema 5, borde λ = n, k = n+1) compila sin `sorry`: n = 1 incondicional; n ≥ 2 condicional a Szegő–Watson (hipótesis), con Stirling de Mathlib (PRUEBA §10).
 - Fuera de Lean queda la identificación de C1± con sup|Δf|/P(Y≥k), que es el Lema 4.1(iii) del paper. Está chequeada numéricamente resolviendo la ecuación de Stein (`exp04`).
 
 ## Decisiones

@@ -44,3 +44,11 @@
 - sup_w Φ(w, ε) < 0 sólo para ε ≲ 0,164 (λ ≳ 37). Con ε = 0,21 o 0,165 los intervalos no cierran (Φ ≈ 0), así que el umbral se fijó en ε ≤ 0,13, que corresponde a x ≥ 96. Φ < 0 queda verificado con intervalos en [0, 8] × [0, 0,13] (`exp11`), y la cola w ≥ 8 es analítica.
 - **x ≤ 95:** el primer intento de intervalos ingenuos (dependencia) explotaba (51.000 cajas en x = 52). Usando las monotonías de s, r y c en λ alcanzan 103 cajas por x (`exp12`, 7241 cajas en total).
 - **Resultado:** Teorema 11 (PRUEBA §8). La Conjetura 4.2 corregida (k ≥ λ + 1) vale para todo λ > 0. La prueba combina papel y verificación con intervalos, y usa Szegő–Watson.
+
+## Intento 6 (2026-12-03): la frontera c_k en k = ⌈λ⌉ y el borde en Lean
+- **El límite no es 3/4.** El radar extrapolaba desde k ≤ 40 (c_40 ≈ 0,755). La expansión uniforme G/λ = (2t+1)/4 − (t + 2/3)/π + O(λ^{−1/2}), con t = x − λ, da c_k → c_∞ = (3π − 4)/(6π − 12) ≈ 0,79199 (Teorema 13). El ingrediente es a = 1/2 + m(τ_x + t + O(1/x)), que sale de integrar ∂_λ a = −m desde el borde entero, donde vale Ramanujan.
+- El término siguiente predice c_k = c_∞ − A/√k + O(1/k) con A = π(3π − 8)/(6√(2π)(π − 2)²) ≈ 0,22837. Coincide con exp13 hasta k = 10⁶ (√k(c_∞ − c_k) = 0,22840).
+- **exp14:** cero único de G en (k−1, k) para 2 ≤ k ≤ 200, con intervalos y el mismo truco de monotonías que exp12; la derivada se encierra en un entorno de 10⁻²⁵ del cero. Tardó ≈ 45 min. Los c_k salen crecientes en k.
+  - Tropiezo: exp14 importaba exp13 sin guarda `__main__`, así que las primeras líneas de `exp14_log.txt` son la salida de exp13 (repetida). Se agregó la guarda a exp13 después de la corrida; no se volvió a correr exp14.
+- **Lean del Teorema 5** (`lean/Borde.lean`): Stirling viene de Mathlib (`Stirling.le_factorial_stirling`). Szegő–Watson entra como hipótesis, y n = 1 es incondicional. Dos arreglos: `field_simp` no simplificaba l/(l+1−1) (se reescribió antes) y `nlinarith` necesitó pasos intermedios para m < 1/2.
+- **Abierto:** unicidad del cero y c_k < c_∞ para k > 200 [N]; brecha exponencial (opcional, no se atacó).
