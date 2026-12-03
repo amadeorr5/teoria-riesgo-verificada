@@ -1,0 +1,13 @@
+OK  P1: W = (1-w) U_a + w Unif[a+1..b], w = t/(b+1): identidad exacta en 1330 casos (b <= 20); fallas []
+OK  P2: absorción exacta (X ~ U_k, V ~ W, X+V ~ W' = lam' U_(a+k) + (1-lam') U_b con el mismo t; = U_b en el borde) en 8645 casos con k+a+t <= b, b <= 20 (1330 de borde); fallas []
+OK  P2: el escalón de dos bloques es no creciente sii k+a+t <= b, en 14630 casos (k = 0..d-1); fallas []
+    (P1-P2: 13s)
+OK  P3: 648 familias (A2-4*) con k <= 12, b <= 16; absorber cualquiera de las 3 uniformes da (A2-3) válida ((N), mismo M, t <= d'-1); además k3+a+t<b <=> k1+k2+b>2M; fallas []
+    (P3: 0s)
+OK  P4: pegado condicional exacto en 147 pares (familia (A2-4*) con b <= 10, U_k absorbida): marginales U_k1, U_k2, U_k3, W y suma = M en todo el soporte; fallas []
+    (P4: 2s)
+RESULTADO: TODO OK
+
+# Comparación de conteos con a2_09 del autor: python revision_absorcion.py 25 12 15 0 (sólo P2 y P3)
+OK  P2: absorción exacta (X ~ U_k, V ~ W, X+V ~ W' = lam' U_(a+k) + (1-lam') U_b con el mismo t; = U_b en el borde) en 20150 casos con k+a+t <= b, b <= 25 (2600 de borde); fallas []
+OK  P3: 498 familias (A2-4*) con k <= 12, b <= 15; absorber cualquiera de las 3 uniformes da (A2-3) válida ((N), mismo M, t <= d'-1); además k3+a+t<b <=> k1+k2+b>2M; fallas []
