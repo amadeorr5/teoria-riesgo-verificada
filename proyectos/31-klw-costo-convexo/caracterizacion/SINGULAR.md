@@ -16,7 +16,7 @@ para la que **ninguna JM es óptima**: un acoplamiento intercambiable que no es 
 **Corolario (caracterización completa en 𝓕_U′).** Para n ≥ 3, 2 ≤ k ≤ n−1 y f convexa: f es válida en 𝓕_U′ ⟺ f(x) = αx² + βx + γ con α ≥ 0.
 - ⟹: por el Teorema E, ν_s = 0; por (D1) del Teorema D (probado en 𝓕_U ⊂ 𝓕_U′), g es constante en casi todo punto. Entonces f'' = α·Lebesgue y f es cuadrática.
 - ⟸: Teorema 4 de KLW.
-- Con k = 2 el contraejemplo cae en 𝓕_U (anchos iguales, porque k − 1 = 1), así que con k = 2 la caracterización vale en 𝓕_U. Con 3 ≤ k ≤ n−2 y anchos iguales sigue abierto (no sé construir el acoplamiento del Paso 2 con anchos iguales).
+- Con k = 2 el contraejemplo cae en 𝓕_U (anchos iguales, porque k − 1 = 1), así que con k = 2 la caracterización vale en 𝓕_U. Con 3 ≤ k ≤ n−2 y anchos iguales sigue abierto (no sé construir el acoplamiento del Paso 2 con anchos iguales). **Actualización (2026-12-03):** cerrado por el Teorema E′ en `ANCHOS_IGUALES.md` (k−1 cúmulos en p), revisado en `revision_3.md`.
 
 ## Prueba
 
@@ -44,7 +44,7 @@ Con A₀ = promedio sobre L de f(s_L) (igual para los dos acoplamientos, porque 
 
 **Observaciones.**
 - La prueba no usa nada sobre g en a: el quiebre (o la masa singular) domina al orden h², que es donde vive el término de la parte absolutamente continua.
-- Con un átomo de masa d en a la brecha es de orden h: ≥ C(n,k)⁻¹ η d hδ/2 − O(h²).
+- Con un átomo de masa d en a la brecha es de orden h: ≥ C(n,k)⁻¹ η d hδ/2 − O(h²). La revisión 3 (§1, parte C) lo confirmó a 50 dígitos contra la JM esférica, con la constante exacta C(n,k)⁻¹ Σ_{L∋1} r_L/4.
 - Con k = n − 1 el Teorema E ya estaba cubierto por (D2); acá sale de nuevo.
 - Para k ≥ 3 el acoplamiento del Paso 2 necesita que el cúmulo de p sea k − 1 veces más ancho. Por eso la clase es 𝓕_U′ y no 𝓕_U.
 

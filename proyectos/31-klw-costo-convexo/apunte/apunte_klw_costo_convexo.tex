@@ -56,7 +56,7 @@
 
 Koike, Lin y Wang probaron que, con costo cuadrático, una mezcla conjunta intercambiable es óptima en un problema de transporte con incertidumbre sobre qué componentes participan. Preguntaron si pasa lo mismo con cualquier costo convexo. Acá se muestra que no, y se caracteriza cuándo sí.
 
-Revisión. Las Secciones 2 y 3 pasaron una ronda de revisión interna hecha por un agente de IA independiente (una instancia separada, con código propio). La Sección 4 pasó una segunda ronda de revisión interna (\texttt{revision\_2.md}, también por un agente de IA independiente): rehízo la prueba paso por paso y confirmó a 50 dígitos las constantes de orden $h^2$. La conjetura sigue siendo conjetura. No hubo árbitros humanos, y el autor todavía no leyó este material. Uso punto decimal. La numeración de los resultados de Koike--Lin--Wang es la de arXiv v4; la de la revista no está chequeada.
+Revisión. Las Secciones 2 y 3 pasaron una ronda de revisión interna hecha por un agente de IA independiente (una instancia separada, con código propio). La Sección 4 pasó dos rondas más, también por agentes de IA independientes. La ronda 2 (\texttt{revision\_2.md}) cubrió el teorema de la parte absolutamente continua: rehízo la prueba y confirmó a 50 dígitos las constantes de orden $h^2$. La ronda 3 (\texttt{revision\_3.md}) cubrió el teorema de la parte singular y el corolario: rehízo las dos pruebas (anchos iguales y anchos libres), certificó en exacto los 13 LP de control y confirmó a 50 dígitos la brecha de orden $h$ para un átomo. No hubo árbitros humanos, y el autor todavía no leyó este material. Uso punto decimal. La numeración de los resultados de Koike--Lin--Wang es la de arXiv v4; la de la revista no está chequeada.
 \end{minipage}
 \end{center}
 
@@ -151,9 +151,9 @@ Se escribe $f=$ afín $+\sum_jd_j(x-j)_+$, con $d_j=\Delta^2f(j)\ge0$. Los acopl
 \section{¿Qué $f$ sirven para toda $F$?}
 % =====================================================================
 
-\emph{Todo lo de esta sección es} \lab{probado en papel; revisado} (\texttt{revision\_2.md}), salvo la conjetura del final.
+\emph{Todo lo de esta sección es} \lab{probado en papel; revisado} (\texttt{revision\_2.md} y \texttt{revision\_3.md}).
 
-Sea $\mathcal F_U$ la clase de las mezclas $\frac1n\sum_l\mathrm{Unif}[x_l-h,x_l+h]$. Decimos que $f$ es \emph{válida} para $(n,k)$ si para toda $F\in\mathcal F_U$ que sea $n$-CM alguna JM es óptima con $\M_k$.
+Sea $\mathcal F_U$ la clase de las mezclas $\frac1n\sum_l\mathrm{Unif}[x_l-h,x_l+h]$. Decimos que $f$ es \emph{válida} para $(n,k)$ si para toda $F\in\mathcal F_U$ que sea $n$-CM alguna JM es óptima con $\M_k$. Ojo: la validez cuantifica sobre todas las $F$ de la clase. Es una propiedad de $f$ sola, no del par $(f,F)$.
 
 Con $k=1$ o $k=n$ cualquier $f$ convexa sirve. Escribimos $f''=g\,dx+\nu_s$ (parte absolutamente continua más parte singular).
 
@@ -179,8 +179,43 @@ Sean $n\ge3$ y $2\le k\le n-1$.
 \item \emph{(b).} Con $k=n-1$, toda JM da $\E f(c-X)$ y la condición es lineal en $f$. Se puede molificar $f$: la clase es invariante por traslaciones, y trasladar $F$ en $-t/k$ traslada en $-t$ tanto cada $S_K$ como el término de las JM, porque $c'-X'=c-X-\tfrac{n-1}{k}t=c-X-t$ (acá se usa $k=n-1$). Después (a) da que $f$ es cuadrática. La recíproca es el Teorema~4 de Koike--Lin--Wang.
 \end{enumerate}
 
+Con $2\le k\le n-2$ las JM no valen todas lo mismo y no se puede molificar. La parte singular se trata con otro argumento, de primer orden.
+
+\begin{teorema}[parte singular]
+Sean $n\ge3$, $2\le k\le n-1$ y $f$ convexa con $\nu_s\ne0$. Hay $p\ne p'$ y $h>0$ tales que
+\[
+F=\tfrac{k-1}{n}\,\mathrm{Unif}[p\pm h]+\tfrac{n-k+1}{n}\,\mathrm{Unif}[p'\pm h]\in\mathcal F_U
+\]
+es $n$-CM y ninguna JM es óptima con $\M_k$.
+\end{teorema}
+
+\textbf{Idea de la prueba.}
+\begin{enumerate}
+\item \emph{Dónde poner el quiebre.} Una medida singular respecto de Lebesgue tiene derivada simétrica infinita en casi todo punto respecto de sí misma. Hay entonces un $a$ con $\nu(B(a,r))/r\to\infty$. Se ponen $k-1$ cúmulos en $p$ y $n-k+1$ en $p'$, con $(k-1)p+p'=a$. Los otros centros posibles ($ip+(k-i)p'$, $i\le k-2$) se eligen como puntos de Alexandrov.
+\item \emph{El acoplamiento que gana.} Los $k-1$ puntos de $A$ (cerca de $p$) se mueven $\langle u_i,\xi\rangle$, con $|\sum u_i|=1$, y todos los de $B$ se mueven $Y=-\langle\sum u_i,\xi\rangle$. Todos los desplazamientos son uniformes en $[-1,1]$, así que los anchos son iguales. Cada grupo $A\cup\{j\}$ suma \emph{exactamente} $a$. No es JM: la suma total es constante más $(n-k)hY$.
+\item \emph{Toda JM paga en $a$.} Con $h$ chico, toda JM toma $k-1$ puntos cerca de $p$. El mínimo $c^*$ de $\sum_j\E|W_j|$ sobre las JM, con $W_j$ el desplazamiento del grupo $A\cup\{j\}$, es positivo. Si fuera $0$, todos los $U_j$ de $B$ serían un mismo $Y$, y la suma cero daría $(n-k)Y=0$. Como $\E W_j=0$, hay masa a los dos lados del $0$. La parte singular cobra entonces del orden de $h\,\nu(B(a,ch))\gg h^2$.
+\item El resto difiere en $O(h^2)$, así que para $h$ chico el acoplamiento le gana a toda JM.
+\end{enumerate}
+
+\begin{corolario}[caracterización]
+Sean $n\ge3$ y $2\le k\le n-1$. Una $f$ convexa es válida para $(n,k)$ si y sólo si $f(x)=\alpha x^2+\beta x+\gamma$ con $\alpha\ge0$. En efecto, el teorema de la parte singular da $\nu_s=0$, el teorema anterior da $g$ constante, y la recíproca es el Teorema~4 de Koike--Lin--Wang.
+\end{corolario}
+
+\begin{obs}
+\begin{itemize}
+\item \emph{Anchos libres.} Una versión anterior ponía un solo cúmulo en $p$, de ancho $(k-1)h$. Sirve para mezclas con anchos libres, pero queda subsumida porque $\mathcal F_U$ está contenida en esa clase.
+\item \emph{Con un átomo la brecha es de orden $h$.} La revisión 3 lo confirmó a 50 dígitos contra la JM esférica. Un ejemplo exacto: $f=x^2+x_+$, $n=4$, $k=2$, $F$ en $\pm\{0.4,0.5,0.6\}$ con pesos $1/12$ (negativos) y $1/4$ (positivos). El óptimo es $76/75$, la mejor JM da $51/50$ y la brecha es $1/150$.
+\item \emph{Validez contra una $F$ fija.} Para una $F$ dada, una $f$ no cuadrática puede tener JM óptima. La Sección 3 es el ejemplo: con $F=U\{0,1,2\}$ sirve toda $f$ con $\Delta^2f(2)\le\Delta^2f(1)+\Delta^2f(3)$, por ejemplo $(x-1)_+$.
+\item \emph{Clases más grandes.} Si una clase de marginales $n$-CM con varianza finita contiene a $\mathcal F_U$ (por ejemplo, todas las que tienen densidad), la caracterización vale igual.
+\end{itemize}
+\end{obs}
+
 \begin{conexion}{Lo que queda abierto}
-Con $2\le k\le n-2$, el caso en que $f''$ tiene parte singular y parte absolutamente continua constante, por ejemplo $x^2+(x)_+$. \textbf{Conjetura:} también ahí, válida $\iff$ cuadrática. Tampoco está hecha la caracterización con $\M_{\rm all}$.
+\begin{itemize}
+\item Clases que no contienen a $\mathcal F_U$: leyes en una red (ahí aparecen artefactos periódicos), unimodales, o una familia paramétrica fija.
+\item Otros $\M$: $\M_{\rm all}$ u otros simétricos. Hay contraejemplos, pero no hay caracterización.
+\item Para una $f$ no cuadrática fija, describir las $F$ con JM óptima. Sólo está hecho el caso de la Sección 3.
+\end{itemize}
 \end{conexion}
 
 \begin{ejercicio}

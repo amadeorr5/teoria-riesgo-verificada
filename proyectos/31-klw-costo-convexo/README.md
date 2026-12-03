@@ -1,6 +1,6 @@
 # 31 — KLW, pregunta 4: ¿una mezcla conjunta intercambiable resuelve el transporte con costo convexo bajo incertidumbre sobre K?
 
-**Estado:** Respondida negativamente [D, certificados racionales exactos; caso n = 3 en Lean], **revisado** (verificación independiente asistida por IA, `revision.md`, 079975e: las 8 filas reproducidas con LP exactos propios sin imponer simetría, 16/16 certificados; caracterización n = 3 probada; Lean fiel). Caracterización general: Teorema D en `caracterizacion/CARACTERIZACION.md` [D, **revisado**: `revision_2.md`, 55a23c4, verificación independiente asistida por IA]. (03/12/2026)
+**Estado:** Respondida negativamente [D, certificados racionales exactos; caso n = 3 en Lean], **revisado** (verificación independiente asistida por IA, `revision.md`, 079975e: las 8 filas reproducidas con LP exactos propios sin imponer simetría, 16/16 certificados; caracterización n = 3 probada; Lean fiel). Caracterización general: Teorema D en `caracterizacion/CARACTERIZACION.md` [D, **revisado**: `revision_2.md`, 55a23c4, verificación independiente asistida por IA]; parte singular: Teoremas E y E′ [D, **revisado**: `revision_3.md`, d56b471]. **En 𝓕_U, f válida ⟺ cuadrática para todo n ≥ 3 y 2 ≤ k ≤ n−1.** (03/12/2026)
 **Inicio:** 2026-12-03 (radar R33, commit 14fb3e7)
 
 ## Enunciado (texto literal de la fuente)
@@ -51,9 +51,9 @@ Contraejemplos, con valores exactos. En cada uno hay un acoplamiento intercambia
 - No encontramos brechas con n = 4 y F = U{−1,0,1} (ni con {0,1,2}), ni con n = 5, F en {−1,0,1} con pesos (0,2; 0,6; 0,2) y k = 3.
 
 ## Paquete (2026-12-03)
-- `nota/main.tex` (inglés, DRAFT). Las Secciones 2–3 (revision.md) y la Sección 4, Teorema D (revision_2.md), están revisadas; la conjetura sigue como conjetura.
+- `nota/main.tex` (inglés, DRAFT). Las Secciones 2–3 (revision.md) y la Sección 4 (Teorema D en revision_2.md; Teoremas E′/E y el Corolario de caracterización en revision_3.md) están revisadas. La conjetura de la §4 pasó a teorema en 𝓕_U.
 - `apunte/apunte_klw_costo_convexo.tex` (castellano).
-- Paquete completo tras la revisión 2 (2026-12-03). Nada se manda sin el OK de Amadeo.
+- Paquete completo tras la revisión 3 (2026-12-03). Nada se manda sin el OK de Amadeo.
 
 ## Estado de la formalización
 - `lean/KLWPregunta4.lean`, sobre ℚ: el caso n = 3 completo.
@@ -64,12 +64,13 @@ Contraejemplos, con valores exactos. En cada uno hay un acoplamiento intercambia
 - Compila sin `sorry` ni advertencias (`lake env lean`, Mathlib del repo, 2026-12-03; salida en `lean/compila_salida.txt`).
 
 ## Caracterización (`caracterizacion/CARACTERIZACION.md`) [D, revisado en revision_2.md]
-- **Teorema D.** Sean n ≥ 3, 2 ≤ k ≤ n−1 y M = {|K| = k}. Para f convexa, si alguna JM es óptima para toda F n-CM de la clase 𝓕_U (mezclas de n uniformes de igual ancho), entonces la parte absolutamente continua de f'' es constante (D1). Con k = n − 1 eso equivale a que f sea cuadrática (αx² + βx + γ, α ≥ 0) (D2). Con 2 ≤ k ≤ n − 2 y parte singular, abierto (conjetura: también cuadrática). La implicación ⟸ vale para toda F n-CM de varianza finita: es el Teorema 4 de KLW. Con k = 1 o k = n, toda f convexa sirve.
+- **Teorema D.** Sean n ≥ 3, 2 ≤ k ≤ n−1 y M = {|K| = k}. Para f convexa, si alguna JM es óptima para toda F n-CM de la clase 𝓕_U (mezclas de n uniformes de igual ancho), entonces la parte absolutamente continua de f'' es constante (D1). Con k = n − 1 eso equivale a que f sea cuadrática (αx² + βx + γ, α ≥ 0) (D2). Con parte singular, cerrado por el Teorema E′ (en 𝓕_U) y el Teorema E (en 𝓕_U′), revisados en revision_3.md: **en 𝓕_U, válida ⟺ cuadrática para todo 2 ≤ k ≤ n−1**. La implicación ⟸ vale para toda F n-CM de varianza finita: es el Teorema 4 de KLW. Con k = 1 o k = n, toda f convexa sirve.
 - Prueba: cúmulos chicos alrededor de dos centros, un acoplamiento esférico (Arquímedes) y un desarrollo de segundo orden. Controles numéricos: car03 y car04.
-- **Teorema E** (`caracterizacion/SINGULAR.md`) [D, **sin revisión**]: si f'' tiene parte singular no nula, para todo 2 ≤ k ≤ n−1 hay F = (1/n)Unif[p ± (k−1)h] + ((n−1)/n)Unif[p′ ± h], n-CM, en la que ninguna JM es óptima. Con (D1): en la clase 𝓕_U′ (pesos 1/n, anchos libres), válida ⟺ cuadrática para todo 2 ≤ k ≤ n−1. En 𝓕_U (anchos iguales) sigue abierto con 3 ≤ k ≤ n−2. Controles exactos: car05 (x² + x₊, brecha 1/150 con n = 4, k = 2), car06. **No está en la nota ni en el apunte** hasta que se revise.
-- **Teorema E′** (`caracterizacion/ANCHOS_IGUALES.md`) [D, **sin revisión**]: lo mismo con anchos iguales, poniendo k−1 cúmulos en p. Con (D1): en 𝓕_U, válida ⟺ cuadrática para todo 2 ≤ k ≤ n−1 (la conjetura de la §4 de la nota, probada en 𝓕_U). Control exacto: car07. Tampoco está en la nota.
+- **Teorema E** (`caracterizacion/SINGULAR.md`) [D, **revisado**: `revision_3.md`, d56b471]: si f'' tiene parte singular no nula, para todo 2 ≤ k ≤ n−1 hay F = (1/n)Unif[p ± (k−1)h] + ((n−1)/n)Unif[p′ ± h], n-CM, en la que ninguna JM es óptima. Con (D1): en la clase 𝓕_U′ (pesos 1/n, anchos libres), válida ⟺ cuadrática para todo 2 ≤ k ≤ n−1. En 𝓕_U (anchos iguales) sigue abierto con 3 ≤ k ≤ n−2. Controles exactos: car05 (x² + x₊, brecha 1/150 con n = 4, k = 2), car06. Queda como observación en la nota (E′ lo subsume).
+- **Teorema E′** (`caracterizacion/ANCHOS_IGUALES.md`) [D, **revisado**: `revision_3.md`]: lo mismo con anchos iguales, poniendo k−1 cúmulos en p. Con (D1): en 𝓕_U, válida ⟺ cuadrática para todo 2 ≤ k ≤ n−1 (la conjetura de la §4 de la nota, probada en 𝓕_U). Control exacto: car07. En la nota es el Teorema `thm:sing`, con el Corolario `cor:char` (la conjetura pasa a teorema en 𝓕_U).
 
 ## Abierto
+- Clases de marginales que no contienen a 𝓕_U (en una red, unimodales, una familia paramétrica fija). Toda clase de leyes n-CM con varianza finita que contenga a 𝓕_U (por ejemplo, con densidad) tiene la misma caracterización.
 - M = todo 2^[n] y otros M simétricos: la caracterización no está hecha.
 - Para una f fija (no cuadrática), describir las F para las que alguna JM es óptima. Para n = 3, U{0,1,2} y k = 2 está hecho (Δ²f(2) ≤ Δ²f(1) + Δ²f(3)).
 

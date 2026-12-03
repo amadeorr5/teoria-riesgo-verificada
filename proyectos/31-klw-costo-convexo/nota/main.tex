@@ -21,7 +21,7 @@
 \newcommand{\lab}[1]{\textup{[\emph{#1}]}}
 \newcommand{\file}[1]{\texttt{\detokenize{#1}}}
 
-\title[Joint mixes and convex costs under uncertainty]{DRAFT --- Joint mixes need not be optimal for convex costs under uncertainty on the set of components: an answer to a question of Koike, Lin and Wang}
+\title[Joint mixes and convex costs under uncertainty]{DRAFT --- Joint mixes and convex costs under uncertainty on the set of components: an answer to a question of Koike, Lin and Wang, and a characterisation of the valid costs}
 
 \author{Amadeo Rodr\'iguez Ribas}
 \address{Facultad de Ciencias Econ\'omicas, Universidad de Buenos Aires, Buenos Aires, Argentina}
@@ -32,7 +32,7 @@
 \begin{document}
 
 \begin{abstract}
-Koike, Lin and Wang (Math.\ Oper.\ Res.\ 2024) showed that, for identical $n$-completely mixable marginals and a symmetric uncertainty set $\M$ over subsets $K\subseteq[n]$, an exchangeable joint mix minimises $\sup_{\mu\in\M}\sum_K\E f(\sum_{i\in K}X_i)\,\mu(K)$ when $f(x)=x^2$, and asked whether the same holds for a general convex $f$. We show that it does not. With $\M$ the laws on the subsets of a fixed size $k$, the smallest counterexample has $n=3$, $k=2$, $F$ uniform on $\{0,1,2\}$ and $f(x)=(x-2)_+$: every joint mix gives $1/3$, while an exchangeable coupling gives $2/9$. Exact rational certificates give further counterexamples with strictly convex $f$, with $f(x)=3^x$, and with $\M$ the set of all laws on $2^{[n]}$. For $n=3$, $k=2$ and $F$ uniform on $\{0,1,2\}$, a joint mix is optimal if and only if $\Delta^2f(2)\le\Delta^2f(1)+\Delta^2f(3)$. Finally, for every $n\ge3$ and $2\le k\le n-1$, a second-order argument with small clusters shows that if some joint mix is optimal for every marginal in a class of mixtures of uniforms, then the absolutely continuous part of $f''$ is constant. For $k=n-1$ this means that $f$ is quadratic. The characterisation was reviewed in a second round of internal, AI-assisted independent checking.
+Koike, Lin and Wang (Math.\ Oper.\ Res.\ 2024) showed that, for identical $n$-completely mixable marginals and a symmetric uncertainty set $\M$ over subsets $K\subseteq[n]$, an exchangeable joint mix minimises $\sup_{\mu\in\M}\sum_K\E f(\sum_{i\in K}X_i)\,\mu(K)$ when $f(x)=x^2$, and asked whether the same holds for a general convex $f$. We show that it does not. With $\M$ the laws on the subsets of a fixed size $k$, the smallest counterexample has $n=3$, $k=2$, $F$ uniform on $\{0,1,2\}$ and $f(x)=(x-2)_+$: every joint mix gives $1/3$, while an exchangeable coupling gives $2/9$. Exact rational certificates give further counterexamples with strictly convex $f$, with $f(x)=3^x$, and with $\M$ the set of all laws on $2^{[n]}$. For $n=3$, $k=2$ and $F$ uniform on $\{0,1,2\}$, a joint mix is optimal if and only if $\Delta^2f(2)\le\Delta^2f(1)+\Delta^2f(3)$. Finally, we characterise the valid costs. Let $\mathcal F_U$ be the class of equal-weight mixtures of $n$ uniform laws of equal width. For every $n\ge3$ and $2\le k\le n-1$, some joint mix is optimal for every $n$-completely mixable $F\in\mathcal F_U$ if and only if $f$ is quadratic. Necessity has two parts. A second-order argument with small clusters shows that the absolutely continuous part of $f''$ must be constant. A first-order argument shows that $f''$ can have no singular part: the clusters are placed so that a coupling which is not a joint mix puts the relevant partial sums exactly at a point where the singular mass concentrates. Sufficiency is the theorem of Koike, Lin and Wang. The same characterisation therefore holds for every class of finite-variance $n$-completely mixable marginals that contains $\mathcal F_U$, for instance those with a density. For a single fixed $F$, a non-quadratic $f$ can still admit an optimal joint mix.
 \end{abstract}
 
 \maketitle
@@ -42,7 +42,8 @@ Koike, Lin and Wang (Math.\ Oper.\ Res.\ 2024) showed that, for identical $n$-co
 \textbf{DRAFT pending the author's reading.} Labels: \lab{proved on paper}; \lab{computer-assisted, exact}; \lab{reviewed}; \lab{not yet reviewed}; \lab{conjecture}.
 \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
 \item Sections~\ref{sec:counter} and~\ref{sec:n3} passed one round of internal independent review on 3 December 2026 (file \file{revision.md}). That review reproduced every row of Table~\ref{tab:counter} with its own exact linear programmes, without imposing symmetry, and proved the characterisation of Proposition~\ref{prop:n3}. It also found the Lean file faithful.
-\item Section~\ref{sec:char} passed a second round of internal review on 3 December 2026 (\file{revision_2.md}; AI-assisted independent check). That review re-derived the proof of Theorem~\ref{thm:char} step by step and confirmed the order-$h^2$ constants at 50 digits with closed forms. The conjecture at the end of that section remains a conjecture.
+\item Section~\ref{sec:char} passed two further rounds on 3 December 2026. The second round (\file{revision_2.md}) covered Theorem~\ref{thm:char}: it re-derived the proof step by step and confirmed the order-$h^2$ constants at 50 digits with closed forms. The third round (\file{revision_3.md}) covered Theorem~\ref{thm:sing} and Corollary~\ref{cor:char}, and the unequal-width variant in Remark~\ref{rem:sing}. It re-derived both proofs step by step, certified all 13 control linear programmes exactly with its own code, and confirmed the order-$h$ gap for an atom at 50 digits against the spherical JM.
+\item All three rounds were AI-assisted independent checks.
 \end{itemize}
 The internal reviews were independent checks carried out by AI agents (separate AI instances that re-derived the arguments and re-computed the results with their own code), not human referees; the author will review everything before any submission. Theorem and proposition numbers of \cite{KLW} follow arXiv:2204.11438v4; the numbering of the journal version was not checked. File names refer to the project directory \file{proyectos/31-klw-costo-convexo/}.}}
 \end{center}
@@ -147,11 +148,11 @@ For instance, $f(x)=r^x$ satisfies the condition on this support, because $r^2\l
 
 \section{Which convex costs work for every marginal?}\label{sec:char}
 
-All results in this section are \lab{proved on paper; reviewed} (\file{revision_2.md}; AI-assisted independent check), except the conjecture, which remains a conjecture. Fix $n\ge3$ and $2\le k\le n-1$; for $k\in\{1,n\}$ every convex $f$ works (with $k=1$ the objective does not depend on the coupling, and with $k=n$ use Jensen's inequality). Let $\mathcal F_U$ be the class of mixtures
+All results in this section are \lab{proved on paper; reviewed}: Theorem~\ref{thm:char} in \file{revision_2.md}, and Theorem~\ref{thm:sing}, Corollary~\ref{cor:char} and Remark~\ref{rem:sing} in \file{revision_3.md} (AI-assisted independent checks). Fix $n\ge3$ and $2\le k\le n-1$; for $k\in\{1,n\}$ every convex $f$ works (with $k=1$ the objective does not depend on the coupling, and with $k=n$ use Jensen's inequality). Let $\mathcal F_U$ be the class of mixtures
 \[
 F=\frac1n\sum_{l=1}^n\mathrm{Unif}[x_l-h,x_l+h],\qquad x_1,\dots,x_n\in\R\ (\text{repetitions allowed}),\ h>0.
 \]
-Call $f$ \emph{valid for $(n,k)$} if, for every $n$-CM $F\in\mathcal F_U$, some JM minimises \eqref{eq:P} with $\M=\M_k$. Write $f''=g\,dx+\nu_s$ for the Lebesgue decomposition of the second-derivative measure.
+Call $f$ \emph{valid for $(n,k)$} if, for every $n$-CM $F\in\mathcal F_U$, some JM minimises \eqref{eq:P} with $\M=\M_k$. Validity thus quantifies over all $n$-CM marginals of the class, for fixed $n$ and $k$. It is a property of $f$ alone, not of a pair $(f,F)$. Write $f''=g\,dx+\nu_s$ for the Lebesgue decomposition of the second-derivative measure.
 
 \begin{theorem}\label{thm:char}
 \begin{enumerate}[label=(\alph*)]
@@ -187,13 +188,58 @@ For (b), every JM gives $\E f(S_{[n]\setminus\{j\}})=\E f(c-X)$. By Lemma~\ref{l
 \begin{remark}
 \begin{enumerate}[label=(\alph*)]
 \item The counterexamples of Theorem~\ref{thm:char} have densities and compact support. Their exact values, computed by quadrature (\file{caracterizacion/car03_construccion.py} and \file{car04_dos_centros.py}), are negative and of order $h^2$ for $f\in\{e^x,\cosh x,x^4,x_+^3\}$, $3\le n\le6$ and $2\le k\le n-1$. They are positive for $f(x)=x^2$. The numerical gap is measured as follows. For $k=n-1$ every JM has the same value, so the gap is against every JM at every $h$. For $k\le n-2$ it is against the spherical JM ($r=1$); the comparison with every JM holds at second order, by the proof. The quadrature is accurate to 25--30 digits, but \file{car04} builds its vectors in double precision. The review (\file{revision_2.md}) recomputed the gaps with closed forms at 50 digits and found that gap$/h^2$ converges to the predicted constant. \lab{numerical}
-\item For $2\le k\le n-2$ the joint mixes do not all have the same value, validity is not linear in $f$, and the mollification step of (b) does not apply. The case in which $f''$ has a nonzero singular part and constant absolutely continuous part (for instance $f(x)=x^2+(x)_+$) is left open.
+\item For $2\le k\le n-2$ the joint mixes do not all have the same value, validity is not linear in $f$, and the mollification step of (b) does not apply. The remaining case, in which $f''$ has a nonzero singular part (for instance $f(x)=x^2+(x)_+$), is settled by Theorem~\ref{thm:sing} below, by a first-order argument instead of mollification.
 \end{enumerate}
 \end{remark}
 
-\begin{conjecture}\lab{conjecture}
-For every $n\ge3$ and $2\le k\le n-1$, a convex $f$ is valid for $(n,k)$ if and only if it is quadratic.
-\end{conjecture}
+\begin{theorem}\label{thm:sing}
+Let $n\ge3$, $2\le k\le n-1$, and let $f$ be convex with $\nu_s\ne0$. Then there are $p\ne p'$ and $h>0$ such that
+\[
+F=\frac{k-1}{n}\,\mathrm{Unif}[p-h,p+h]+\frac{n-k+1}{n}\,\mathrm{Unif}[p'-h,p'+h]\in\mathcal F_U
+\]
+is $n$-CM and no JM minimises \eqref{eq:P} with $\M=\M_k$. In particular, $f$ is not valid for $(n,k)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+\emph{Centres.} By the differentiation theorem for measures (a positive measure singular to Lebesgue measure has infinite symmetric derivative almost everywhere with respect to itself), there is a point $a$ with $\nu(B(a,r))/r\to\infty$ as $r\to0$; this holds $\nu_s$-almost everywhere. Choose $\delta\ne0$ such that $a-j\delta$ is an Alexandrov point of $f$ for $j=1,\dots,k-1$ (almost every $\delta$ works). Put $p'=(a-(k-1)\delta)/k$ and $p=p'+\delta$, so that $(k-1)p+p'=a$. Take $h<|\delta|/(2n)$. Let $A$ be the $k-1$ slots near $p$ and $B$ the $n-k+1$ slots near $p'$.
+
+\emph{$F$ is $n$-CM.} Use the spherical coupling with the vertices of a regular $n$-gon.
+
+\emph{A better coupling.} Take unit vectors $u_i$, $i\in A$, in the plane with $w=\sum_{i\in A}u_i$ of norm $1$. Give slot $i\in A$ the offset $\langle u_i,\xi\rangle$, and give every slot of $B$ the same offset $Y=-\langle w,\xi\rangle$. Then shuffle the slots uniformly at random. All offsets are $\mathrm{Unif}[-1,1]$, so the marginals are $F$. The coupling is exchangeable but not a JM: its sum is a constant plus $(n-k)hY$. Every group $A\cup\{j\}$, $j\in B$, sums to exactly $a$.
+
+\emph{Every JM.} For small $h$, every JM has exactly $k-1$ points near $p$. Its offsets lie in the compact set $\Pi$ of laws with $\mathrm{Unif}[-1,1]$ marginals and zero sum. Write $W_j=\sum_{i\in A}U_i+U_j$ for $j\in B$. Then $c^*=\min_\Pi\sum_{j\in B}\E|W_j|>0$. Indeed, $c^*=0$ would force all $U_j$, $j\in B$, to equal one $Y$ with $\sum_AU_i=-Y$, and then $0=\sum_lU_l=(n-k)Y$. Since $\E W_j=0$ and $|W_j|\le k$, each JM has some $j$ with $P(W_j\ge\delta_0)\ge\eta$ and $P(W_j\le-\delta_0)\ge\eta$, where $\delta_0,\eta>0$ do not depend on the JM or on $h$.
+
+\emph{Comparison.} Let $\Phi_a(z)=f(a+z)-f(a)-f'_-(a)z\ge0$. Then $\Phi_a(t)+\Phi_a(-t)\ge\frac t2\,\nu(B(a,t/2))$. The groups with another composition are centred at Alexandrov points, so they contribute equally to both couplings up to $O(h^2)$, uniformly. Hence the average of any JM exceeds the value of the better coupling by at least
+\[
+\binom nk^{-1}\eta\,\frac{h\delta_0}{2}\,\nu\big(B(a,h\delta_0/2)\big)-O(h^2),
+\]
+which is positive for small $h$. A JM's maximum over $K$ is at least its average.
+\end{proof}
+
+\begin{corollary}[characterisation]\label{cor:char}
+Let $n\ge3$ and $2\le k\le n-1$. A convex $f$ is valid for $(n,k)$, that is, some JM is optimal with $\M_k$ for every $n$-CM $F\in\mathcal F_U$, if and only if $f(x)=\alpha x^2+\beta x+\gamma$ with $\alpha\ge0$.
+\end{corollary}
+
+\begin{proof}
+If $f$ is valid, Theorem~\ref{thm:sing} gives $\nu_s=0$, and Theorem~\ref{thm:char}(a) gives that $g$ is constant almost everywhere. So $f''$ is a constant multiple of Lebesgue measure, and $f$ is quadratic. The converse is Theorem~\ref{thm:KLW}, since every $F\in\mathcal F_U$ has finite variance.
+\end{proof}
+
+\begin{remark}\label{rem:sing}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Unequal widths.} An earlier version used one cluster at $p$ of width $(k-1)h$ and $n-1$ clusters at $p'$ of width $h$. That gives the same conclusion for the class of equal-weight mixtures of uniforms with free widths, which contains $\mathcal F_U$. Theorem~\ref{thm:sing} subsumes it (\file{caracterizacion/SINGULAR.md}; \file{ANCHOS_IGUALES.md} has the version above).
+\item \emph{Size of the gap.} If $\nu$ has an atom of mass $d$ at $a$, the gap is of order $h$. For $f(x)=x^2+(x)_+$ the review (\file{revision_3.md}) confirmed this at 50 digits against the spherical JM: gap$/h$ converges to the exact constant $\binom nk^{-1}\sum_{L\ni1}r_L/4$ in the unequal-width construction. The comparison with every JM is the bound of the proof. \lab{numerical}
+\item \emph{Exact discrete checks.} Discrete versions of both constructions give rational certificates. For example, take $f(x)=x^2+(x)_+$, $n=4$, $k=2$, and $F$ on $\pm\{2/5,1/2,3/5\}$ with weight $1/12$ on each negative point and $1/4$ on each positive point. The optimal value is $76/75$, the best JM gives $51/50$, and the gap is $1/150$. Further gaps hold for $(n,k)=(5,3),(6,3),(6,4)$ with equal widths. These are in \file{car05} and \file{car07}, all re-certified in the review. \lab{computer-assisted, exact}
+\item \emph{Validity versus a fixed marginal.} Corollary~\ref{cor:char} quantifies over the whole class. For one fixed $F$, a non-quadratic $f$ may still admit an optimal JM. Proposition~\ref{prop:n3} is the example: for $n=3$, $k=2$ and $F$ uniform on $\{0,1,2\}$, every convex $f$ with $\Delta^2f(2)\le\Delta^2f(1)+\Delta^2f(3)$ works, for instance $f(x)=(x-1)_+$.
+\item \emph{Other classes.} Let $\mathcal C$ be any class of finite-variance $n$-CM marginals that contains $\mathcal F_U$, for instance all $n$-CM laws with a density. Then validity over $\mathcal C$ is again equivalent to $f$ being quadratic: necessity follows from $\mathcal F_U\subseteq\mathcal C$, and sufficiency from Theorem~\ref{thm:KLW}.
+\end{enumerate}
+\end{remark}
+
+\subsection*{What remains open}
+\begin{itemize}[leftmargin=1.2em]
+\item Classes of marginals that do not contain $\mathcal F_U$. Examples are lattice-supported laws, where an exploratory grid computation for $n=3$ found periodic artefacts, unimodal laws, and a fixed parametric family. For these, the set of valid $f$ may be larger than the quadratics.
+\item Uncertainty sets other than $\M_k$, for instance the set of all laws on $2^{[n]}$, or other symmetric $\M$. The counterexamples of Section~\ref{sec:counter} include $\M_{\rm all}$, but no characterisation is available there.
+\item For a fixed non-quadratic $f$, describing the marginals $F$ for which some JM is optimal. This is done only in the case of Proposition~\ref{prop:n3}.
+\end{itemize}
 
 \section{Methods}\label{sec:methods}
 Exact computations used Python with rational arithmetic (\texttt{fractions}). Floating-point linear programmes (HiGHS) only propose supports and potentials, which are then rounded to rationals and checked exactly. The independent review used its own code, with a different formulation (no symmetry imposed and no grouping by cardinality), and reproduced all eight rows. The Lean file was compiled against the Mathlib version pinned in the repository and uses only the standard axioms.
